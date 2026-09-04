@@ -1,12 +1,9 @@
-import type { Env, KanaAttemptInput } from '../types';
+import type { Env } from '../types';
+import type { KanaAttemptInput } from '../schemas';
 import { jsonResponse } from '../cors';
 import { generateId } from '../id';
 
 export async function recordKanaAttempt(env: Env, userId: string, origin: string | null, body: KanaAttemptInput): Promise<Response> {
-  if (!body?.kanaId || typeof body.correct !== 'boolean') {
-    return jsonResponse({ error: 'kanaId e correct são obrigatórios' }, { status: 400 }, origin);
-  }
-
   const now = body.timestamp ?? new Date().toISOString();
 
   await env.DB.prepare(

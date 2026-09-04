@@ -1,4 +1,5 @@
-import type { Env, SyncPayload } from '../types';
+import type { Env } from '../types';
+import type { SyncPayload } from '../schemas';
 import { jsonResponse } from '../cors';
 import { generateId } from '../id';
 

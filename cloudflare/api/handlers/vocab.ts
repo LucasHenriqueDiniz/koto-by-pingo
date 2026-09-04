@@ -1,4 +1,5 @@
-import type { Env, WordAttemptInput } from '../types';
+import type { Env } from '../types';
+import type { WordAttemptInput } from '../schemas';
 import { jsonResponse } from '../cors';
 import { generateId } from '../id';
 
@@ -10,10 +11,6 @@ const WEAK_REASON_COLUMNS = {
 } as const;
 
 export async function recordVocabAttempt(env: Env, userId: string, origin: string | null, body: WordAttemptInput): Promise<Response> {
-  if (!body?.wordId || typeof body.correct !== 'boolean') {
-    return jsonResponse({ error: 'wordId e correct são obrigatórios' }, { status: 400 }, origin);
-  }
-
   const now = new Date().toISOString();
 
   await env.DB.prepare(

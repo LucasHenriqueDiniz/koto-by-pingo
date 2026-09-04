@@ -1,4 +1,5 @@
 import type { Env } from '../types';
+import type { PreferencesInput } from '../schemas';
 import { jsonResponse } from '../cors';
 
 export async function getPreferences(env: Env, userId: string, origin: string | null): Promise<Response> {
@@ -8,11 +9,7 @@ export async function getPreferences(env: Env, userId: string, origin: string | 
   return jsonResponse({ preferences }, {}, origin);
 }
 
-export async function putPreferences(env: Env, userId: string, origin: string | null, body: unknown): Promise<Response> {
-  if (typeof body !== 'object' || body === null || Array.isArray(body)) {
-    return jsonResponse({ error: 'Corpo deve ser um objeto JSON' }, { status: 400 }, origin);
-  }
-
+export async function putPreferences(env: Env, userId: string, origin: string | null, body: PreferencesInput): Promise<Response> {
   const now = new Date().toISOString();
   const json = JSON.stringify(body);
 

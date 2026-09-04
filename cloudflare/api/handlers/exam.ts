@@ -1,12 +1,9 @@
-import type { Env, ExamAttemptInput } from '../types';
+import type { Env } from '../types';
+import type { ExamAttemptInput } from '../schemas';
 import { jsonResponse } from '../cors';
 import { generateId } from '../id';
 
 export async function recordExamAttempt(env: Env, userId: string, origin: string | null, body: ExamAttemptInput): Promise<Response> {
-  if (!body?.examId || !body.examSlug || !Array.isArray(body.answers)) {
-    return jsonResponse({ error: 'examId, examSlug e answers são obrigatórios' }, { status: 400 }, origin);
-  }
-
   const attemptId = generateId();
   const now = new Date().toISOString();
 

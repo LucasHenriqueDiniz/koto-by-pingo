@@ -67,7 +67,8 @@ The shape those packages gestured at — one OpenAPI spec generating a Zod valid
 and a typed client for the app — is good, and this repo has neither half. **The Worker validates
 nothing**: `cloudflare/api/index.ts:35` does `body as SyncPayload` and line 52 does
 `body as KanaAttemptInput`, which are TypeScript casts erased at runtime. Whatever a client posts is
-trusted. `zod` is not a dependency. That is filed separately rather than smuggled into a deletion.
+trusted. `zod` is not a dependency. That is filed separately rather than smuggled into a deletion —
+it became `slice-04-runtime-validation.md`, which chose hand-written Zod over a spec and says why.
 
 ### Plumbing the delete exposed
 
