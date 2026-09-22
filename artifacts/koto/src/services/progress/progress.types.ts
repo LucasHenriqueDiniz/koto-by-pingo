@@ -106,3 +106,26 @@ export interface StudySessionRecord {
   itemsCount: number;
   correctCount: number;
 }
+
+export interface StreakRecord {
+  currentStreak: number;
+  longestStreak: number;
+  /** Data local (YYYY-MM-DD) da última atividade registrada. */
+  lastActiveDate: string;
+}
+
+export interface XpRecord {
+  totalXp: number;
+}
+
+export interface LevelInfo {
+  level: number;
+  totalXp: number;
+  xpIntoLevel: number;
+  xpToNextLevel: number;
+  progressPct: number;
+}
+
+export interface AchievementUnlock {
+  unlockedAt: string;
+}

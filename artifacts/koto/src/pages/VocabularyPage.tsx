@@ -41,6 +41,13 @@ const categoryLabels: Record<string, string> = {
   saudações: 'Saudações', números: 'Números', família: 'Família',
   comida: 'Comida', cores: 'Cores', tempo: 'Tempo',
   lugares: 'Lugares', verbos: 'Verbos', adjetivos: 'Adjetivos',
+  transporte: 'Transporte', conceitos: 'Conceitos', 'advérbios': 'Advérbios',
+  'emoções': 'Emoções', tecnologia: 'Tecnologia', diversos: 'Diversos',
+  casa: 'Casa', 'saúde': 'Saúde', cotidiano: 'Cotidiano', estudo: 'Estudo',
+  'relações': 'Relações', lazer: 'Lazer', 'comunicação': 'Comunicação',
+  natureza: 'Natureza', 'linguagem polida': 'Linguagem Polida', trabalho: 'Trabalho',
+  corpo: 'Corpo', posição: 'Posição', compras: 'Compras', 'emergências': 'Emergências',
+  pessoas: 'Pessoas', sociedade: 'Sociedade', esportes: 'Esportes',
 };
 
 function getFilteredWords(filter: FilterType, category: string): VocabularyWord[] {

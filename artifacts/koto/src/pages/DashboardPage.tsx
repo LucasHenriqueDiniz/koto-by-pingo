@@ -30,6 +30,9 @@ import {
   getWeeklyActivity,
   getActivityHeatmap,
   getWeakKana,
+  getStreak,
+  getLevelInfo,
+  getAchievements,
 } from '../services/progress/progress.local';
 import type { KanaScript } from '../types/kana';
 import type { KanjiJlptLevel } from '../types/kanji';
@@ -68,6 +71,10 @@ export function DashboardPage() {
   const heatmap = getActivityHeatmap(10);
   const vocabStats = getVocabStats();
   const kanjiStats = getKanjiStats();
+  const streak = getStreak();
+  const levelInfo = getLevelInfo();
+  const achievements = getAchievements();
+  const unlockedAchievements = achievements.filter(a => !a.locked).length;
   const weakKanaIds = getWeakKana(basicKana.map(k => k.id), 4);
   const nextReviews = weakKanaIds.map(id => basicKana.find(k => k.id === id)).filter((k): k is NonNullable<typeof k> => !!k);
 
@@ -104,9 +111,21 @@ export function DashboardPage() {
   return (
     <div>
       <PageHeader title="Progresso" description="Acompanhe sua evolução nos estudos.">
-        <div className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 bg-muted border border-border rounded-full opacity-70" title="Sequência de dias — em desenvolvimento">
-          <MaterialIcon name="local_fire_department" size={16} className="text-[--color-text-secondary]" />
-          <span className="text-xs font-medium text-[--color-text-secondary]">Sequência: em breve</span>
+        <div
+          className={`hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 border rounded-full ${
+            streak.currentStreak > 0 ? 'bg-accent border-[#fecaca]' : 'bg-muted border-border'
+          }`}
+          title="Dias seguidos com pelo menos um treino"
+        >
+          <MaterialIcon
+            name="local_fire_department"
+            filled={streak.currentStreak > 0}
+            size={16}
+            className={streak.currentStreak > 0 ? 'text-primary' : 'text-[--color-text-secondary]'}
+          />
+          <span className={`text-xs font-medium ${streak.currentStreak > 0 ? 'text-primary' : 'text-[--color-text-secondary]'}`}>
+            Sequência: {streak.currentStreak} {streak.currentStreak === 1 ? 'dia' : 'dias'}
+          </span>
         </div>
       </PageHeader>
 
@@ -235,6 +254,22 @@ export function DashboardPage() {
 
           {/* Right column */}
           <div className="flex flex-col gap-4">
+            <div className="bg-card border border-border rounded-2xl p-5">
+              <div className="flex items-center justify-between mb-1">
+                <h3 className="font-heading text-sm font-bold text-foreground">Nível {levelInfo.level}</h3>
+                <span className="text-xs font-semibold text-[--color-text-secondary]">{levelInfo.totalXp} XP</span>
+              </div>
+              <p className="text-xs text-[--color-text-secondary] mb-3">
+                {levelInfo.xpIntoLevel}/{levelInfo.xpToNextLevel} XP para o nível {levelInfo.level + 1}
+              </p>
+              <div className="h-1.5 bg-muted rounded-full overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{ width: `${levelInfo.progressPct}%`, background: 'linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--foreground)) 100%)' }}
+                />
+              </div>
+            </div>
+
             <div className="bg-card border border-border rounded-2xl p-5">
               <h3 className="font-heading text-sm font-bold text-foreground mb-0.5">Atividade semanal</h3>
               <p className="text-xs text-[--color-text-secondary] mb-4">{weeklyTotal} tentativas esta semana</p>
@@ -375,21 +410,18 @@ export function DashboardPage() {
 
         <AdPlaceholder slot="banner" />
 
-        {/* Achievements — PLACEHOLDER (ver docs/TODO_GAMIFICATION.md) */}
+        {/* Conquistas — reais, avaliadas em services/progress/progress.local.ts#getAchievements */}
         <section className="bg-card border border-border rounded-2xl p-7">
           <div className="flex items-center justify-between mb-5">
             <div>
               <h2 className="font-heading text-base font-bold text-foreground mb-0.5">Conquistas</h2>
-              <p className="text-xs text-[--color-text-secondary]">Em breve</p>
+              <p className="text-xs text-[--color-text-secondary]">{unlockedAchievements} de {achievements.length} desbloqueadas</p>
             </div>
           </div>
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
-            <AchievementBadge icon="local_fire_department" label="Chama Viva" description="14 dias seguidos" locked />
-            <AchievementBadge icon="bolt" label="Primeiros Passos" description="Vogais dominadas" locked />
-            <AchievementBadge icon="menu_book" label="Vocabularista" description="47 palavras" locked />
-            <AchievementBadge icon="assignment" label="1º Simulado" description="JLPT N5 completo" locked />
-            <AchievementBadge icon="dark_mode" label="Coruja Noturna" description="Estudar após 23h" locked />
-            <AchievementBadge icon="workspace_premium" label="Mestre Katakana" description="Dominar todos os 46" locked />
+            {achievements.map(a => (
+              <AchievementBadge key={a.id} icon={a.icon} label={a.label} description={a.description} locked={a.locked} />
+            ))}
           </div>
         </section>
 

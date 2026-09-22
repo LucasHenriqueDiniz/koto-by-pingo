@@ -1,15 +1,19 @@
 # TODO — Feature: Simulados JLPT
 
-**Status:** MVP implementado com N5 e N4 mini. Expansão planejada.
+**Status:** N5 e N4 ampliados para simulados respeitáveis (20 e 16 questões). N3/N2/N1 ainda não
+implementados — deixados para depois por decisão do produto.
 
 ---
 
 ## Estrutura atual
 
-- 2 simulados: JLPT N5 Mini (7 questões) e JLPT N4 Mini (5 questões)
+- 2 simulados: JLPT N5 Mini (20 questões: 10 vocabulário + 5 leitura + 5 gramática) e
+  JLPT N4 Mini (16 questões: 7 vocabulário + 6 gramática + 3 leitura)
 - Seções: vocabulário, leitura, gramática
 - Resultado com revisão por questão e explicações
 - Progresso salvo no localStorage
+- Ainda não é um simulado "Completo" no sentido oficial (~35-40 questões, 4 seções incl.
+  escuta) — ver tabela de status abaixo.
 
 ---
 
@@ -114,10 +118,10 @@ Editar `src/data/mockExams.ts`:
 
 | Feature | Status |
 |---------|--------|
-| Simulado N5 Mini | ✅ implementado |
-| Simulado N4 Mini | ✅ implementado |
+| Simulado N5 Mini (20 questões) | ✅ implementado |
+| Simulado N4 Mini (16 questões) | ✅ implementado |
 | Timer por seção | não implementado |
 | Histórico completo | parcial (localStorage) |
 | Revisão por erro | ✅ implementado |
-| Banco de questões | mínimo |
-| N3 / N2 / N1 | não implementado |
+| Banco de questões | ampliado (36 questões no total), ainda abaixo do volume de um simulado oficial |
+| N3 / N2 / N1 | não implementado — deixado para depois por decisão do produto |

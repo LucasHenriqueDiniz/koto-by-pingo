@@ -1,8 +1,10 @@
 import { storageGet, storageSet, storageClear } from '../../utils/storage';
 import { generateId } from '../../utils/scoring';
 import { vocabulary } from '../../data/vocabulary';
-import { allKana, KANA_GROUPS } from '../../data/kana';
+import { allKana, katakana, KANA_GROUPS } from '../../data/kana';
 import { kanji, KANJI_LEVELS } from '../../data/kanji';
+import { ACHIEVEMENTS } from '../../data/achievements';
+import type { AchievementContext } from '../../data/achievements';
 import type {
   KanaProgress,
   VocabProgress,
@@ -14,10 +16,15 @@ import type {
   KanjiProgress,
   KanjiLevelStats,
   KanjiCharacterStats,
+  StreakRecord,
+  XpRecord,
+  LevelInfo,
+  AchievementUnlock,
 } from './progress.types';
 import type { WordAttemptInput, WeakReason } from '../../types/vocabulary';
 import type { KanaGroup, KanaTrainingMode } from '../../types/kana';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../../types/kanji';
+import type { MaterialIconName } from '../../components/ui/MaterialIcon';
 
 const KEYS = {
   KANA: 'kana_progress',
@@ -28,7 +35,70 @@ const KEYS = {
   SESSIONS: 'sessions',
   TRACING: 'tracing_practice',
   REMOTE_SYNC: 'remote_sync',
+  STREAK: 'streak',
+  XP: 'xp',
+  ACHIEVEMENTS: 'achievements',
 } as const;
+
+// XP concedido por ação (ver docs/TODO_GAMIFICATION.md).
+const XP_CORRECT = 10;
+const XP_INCORRECT = 2;
+const XP_EXAM_COMPLETE = 50;
+
+function localDateKey(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+// ---------- STREAK ----------
+export function getStreak(): StreakRecord {
+  return storageGet<StreakRecord>(KEYS.STREAK) ?? { currentStreak: 0, longestStreak: 0, lastActiveDate: '' };
+}
+
+/** Atualiza a ofensiva diária. Idempotente — chamar várias vezes no mesmo dia não altera nada. */
+function recordDailyActivity(): void {
+  const streak = getStreak();
+  const today = localDateKey(new Date());
+  if (streak.lastActiveDate === today) return;
+
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+
+  streak.currentStreak = streak.lastActiveDate === localDateKey(yesterday) ? streak.currentStreak + 1 : 1;
+  streak.longestStreak = Math.max(streak.longestStreak, streak.currentStreak);
+  streak.lastActiveDate = today;
+  storageSet(KEYS.STREAK, streak);
+}
+
+// ---------- XP / NÍVEL ----------
+export function getXp(): XpRecord {
+  return storageGet<XpRecord>(KEYS.XP) ?? { totalXp: 0 };
+}
+
+function addXp(amount: number): void {
+  const xp = getXp();
+  xp.totalXp += amount;
+  storageSet(KEYS.XP, xp);
+}
+
+/** Curva de nível: subir do nível N exige N * 150 XP (cumulativo). */
+export function getLevelInfo(): LevelInfo {
+  const { totalXp } = getXp();
+  let level = 1;
+  let consumed = 0;
+  while (totalXp - consumed >= level * 150) {
+    consumed += level * 150;
+    level += 1;
+  }
+  const xpIntoLevel = totalXp - consumed;
+  const xpToNextLevel = level * 150;
+  return {
+    level,
+    totalXp,
+    xpIntoLevel,
+    xpToNextLevel,
+    progressPct: Math.round((xpIntoLevel / xpToNextLevel) * 100),
+  };
+}
 
 // ---------- KANA ----------
 export function getKanaProgress(): KanaProgress {
@@ -51,6 +121,10 @@ export function recordKanaAttempt(
   });
   progress.lastUpdated = new Date().toISOString();
   storageSet(KEYS.KANA, progress);
+  if (!opts?.skipped) {
+    recordDailyActivity();
+    addXp(correct ? XP_CORRECT : XP_INCORRECT);
+  }
 }
 
 export function getKanaMistakes(): Record<string, number> {
@@ -209,6 +283,10 @@ export function recordKanjiAttempt(
   });
   progress.lastUpdated = new Date().toISOString();
   storageSet(KEYS.KANJI, progress);
+  if (!opts?.skipped) {
+    recordDailyActivity();
+    addXp(correct ? XP_CORRECT : XP_INCORRECT);
+  }
 }
 
 /** Per-kanji stats map: kanjiId → { attempts, correct } (tentativas puladas não contam). */
@@ -383,6 +461,9 @@ export function recordWordAttempt(input: WordAttemptInput): void {
   legacyProg.attempts.push({ vocabId: input.wordId, correct: input.correct, timestamp: now });
   legacyProg.lastUpdated = now;
   storageSet(KEYS.VOCAB, legacyProg);
+
+  recordDailyActivity();
+  addXp(input.correct ? XP_CORRECT : XP_INCORRECT);
 }
 
 export function recordVocabAttempt(vocabId: string, correct: boolean): void {
@@ -450,6 +531,8 @@ export function saveExamAttempt(attempt: Omit<ExamAttemptRecord, 'id'>): ExamAtt
   const full: ExamAttemptRecord = { ...attempt, id: generateId() };
   attempts.push(full);
   storageSet(KEYS.EXAMS, attempts);
+  recordDailyActivity();
+  addXp(XP_EXAM_COMPLETE);
   return full;
 }
 
@@ -609,6 +692,84 @@ export function getActivityHeatmap(weeks = 10): HeatmapDay[][] {
     result.push(week);
   }
   return result;
+}
+
+// ---------- CONQUISTAS ----------
+function hasStudiedAfterHour(hour: number): boolean {
+  const attempts = [
+    ...getKanaProgress().attempts,
+    ...getKanjiProgress().attempts,
+    ...getVocabProgress().attempts,
+  ];
+  return attempts.some(a => new Date(a.timestamp).getHours() >= hour);
+}
+
+function buildAchievementContext(): AchievementContext {
+  const kanaMap = getKanaStatsMap();
+  const masteredKanaIds = new Set(
+    allKana
+      .filter(k => {
+        const s = kanaMap[k.id];
+        return !!s && s.attempts >= 5 && s.correct / s.attempts >= 0.85;
+      })
+      .map(k => k.id),
+  );
+  const masteredKatakanaBasicCount = katakana.filter(
+    k => k.group === 'basic' && masteredKanaIds.has(k.id),
+  ).length;
+
+  return {
+    streakLongest: getStreak().longestStreak,
+    masteredKanaIds,
+    masteredKatakanaBasicCount,
+    vocabMastered: getVocabStats().mastered,
+    examsCompleted: getExamAttempts().length,
+    studiedAfterHour23: hasStudiedAfterHour(23),
+  };
+}
+
+export interface AchievementView {
+  id: string;
+  label: string;
+  description: string;
+  icon: MaterialIconName;
+  locked: boolean;
+  unlockedAt?: string;
+}
+
+function getAchievementUnlocks(): Record<string, AchievementUnlock> {
+  return storageGet<Record<string, AchievementUnlock>>(KEYS.ACHIEVEMENTS) ?? {};
+}
+
+/**
+ * Avalia o catálogo de conquistas (data/achievements.ts) contra o progresso atual.
+ * Uma vez desbloqueada, a conquista permanece desbloqueada (persistida com `unlockedAt`)
+ * mesmo que a estatística que a originou mude depois.
+ */
+export function getAchievements(): AchievementView[] {
+  const unlocks = getAchievementUnlocks();
+  const ctx = buildAchievementContext();
+  let changed = false;
+
+  const views = ACHIEVEMENTS.map((achievement) => {
+    let unlock = unlocks[achievement.id];
+    if (!unlock && achievement.isUnlocked(ctx)) {
+      unlock = { unlockedAt: new Date().toISOString() };
+      unlocks[achievement.id] = unlock;
+      changed = true;
+    }
+    return {
+      id: achievement.id,
+      label: achievement.label,
+      description: achievement.description,
+      icon: achievement.icon,
+      locked: !unlock,
+      unlockedAt: unlock?.unlockedAt,
+    };
+  });
+
+  if (changed) storageSet(KEYS.ACHIEVEMENTS, unlocks);
+  return views;
 }
 
 // ---------- TRAÇADO (placeholder, ver docs/TODO_TRACING.md) ----------

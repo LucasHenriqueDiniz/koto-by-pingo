@@ -65,12 +65,12 @@ artifacts/koto/src/
     vocabulary/  — FlashcardMode, WordSelectionMode, MatchingPairsMode,
                    TranslationQuizMode, VocabularyCard, VocabularyQuiz
     quiz/        — QuizCard, MultipleChoiceQuestion, ResultSummary
-  pages/         — Todas as páginas do app (incluindo KanaHubPage e as 5 sub-páginas /kana/*)
-  data/          — kana.ts, kanaWords.ts, vocabulary.ts, mockExams.ts
+  pages/         — Todas as páginas do app (Kana, Kanji, Vocabulário, Simulados, Dashboard...)
+  data/          — kana.ts, kanaWords.ts, vocabulary.ts, kanji.ts, mockExams.ts
   hooks/         — useLocalStorage, useStudyProgress, useKanaQueue, useKanaTrainer, useKanaFilters
   services/
     progress/    — Acesso ao localStorage (nunca acessar direto)
-    auth/        — Placeholder para Clerk
+    auth/        — Autenticação via Clerk (auth.clerk.ts)
     exams/       — Lógica de simulados
   types/         — Tipos TypeScript
   utils/         — kana, scoring, seo, storage
@@ -94,28 +94,31 @@ Chaves utilizadas (prefixo `koto:`):
 
 ---
 
-## Como o Clerk entrará depois
+## Autenticação com Clerk
 
-O arquivo `src/services/auth/auth.placeholder.ts` tem comentários `TODO` indicando cada ponto de integração.
+Já integrada via `@clerk/react` (não `@clerk/clerk-react`, que foi descontinuado) em
+`src/services/auth/auth.clerk.ts`. Login é opcional — sem ele, tudo continua em `localStorage`.
 
-Para integrar o Clerk:
-1. `pnpm --filter @workspace/koto add @clerk/clerk-react`
-2. Adicionar `VITE_CLERK_PUBLISHABLE_KEY` às variáveis de ambiente
-3. Envolver `<App>` com `<ClerkProvider>`
-4. Substituir as funções do placeholder pelas APIs do Clerk
+Para rodar localmente, crie `artifacts/koto/.env.local` (não versionado) com:
+```bash
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
+```
+
+Veja `docs/TODO_CLERK_AUTH.md` para detalhes do fluxo de sincronização pós-login.
 
 ---
 
-## Como o Cloudflare D1 entrará depois
+## Backend Cloudflare D1
 
-O arquivo `cloudflare/schema.sql` contém todas as tabelas necessárias.
+O schema e a integração já estão implementados (`cloudflare/schema.sql`, `src/services/progress/progress.remote.ts`,
+`cloudflare/api/`). Falta apenas ativar a instância real:
 
-Para ativar:
 1. Criar o banco: `npx wrangler d1 create koto_by_pingo`
 2. Copiar `wrangler.example.toml` → `wrangler.toml` e preencher `database_id`
 3. Aplicar migrations: `npx wrangler d1 migrations apply koto_by_pingo`
-4. Implementar as rotas da API em `cloudflare/api/`
-5. Substituir os stubs em `services/progress/progress.remote.placeholder.ts`
+4. Configurar o secret do Worker: `wrangler secret put CLERK_SECRET_KEY`
+
+Veja `docs/TODO_CLOUDFLARE_D1.md` para detalhes.
 
 ---
 

@@ -182,6 +182,71 @@ export const kanji: KanjiItem[] = [
   { id: 'kj-143', character: '業', onyomi: ['ギョウ'], kunyomi: [], meaningPt: 'negócio / trabalho', jlptLevel: 'N4', strokeCount: 13, examples: [{ japanese: '授業', reading: 'じゅぎょう', meaningPt: 'aula' }] },
   { id: 'kj-144', character: '授', onyomi: ['ジュ'], kunyomi: [], meaningPt: 'ensinar / conceder', jlptLevel: 'N4', strokeCount: 11, examples: [{ japanese: '授業', reading: 'じゅぎょう', meaningPt: 'aula' }] },
   { id: 'kj-145', character: '族', onyomi: ['ゾク'], kunyomi: [], meaningPt: 'família / clã', jlptLevel: 'N4', strokeCount: 11, examples: [{ japanese: '家族', reading: 'かぞく', meaningPt: 'família' }] },
+
+  // ---------- N4 (segundo lote, +30 kanji) ----------
+  // Pessoas e pronomes
+  { id: 'kj-146', character: '私', onyomi: ['シ'], kunyomi: ['わたし'], meaningPt: 'eu', jlptLevel: 'N4', strokeCount: 7, examples: [{ japanese: '私', reading: 'わたし', meaningPt: 'eu' }] },
+  { id: 'kj-147', character: '達', onyomi: ['タツ'], kunyomi: ['たち'], meaningPt: 'chegar / (sufixo plural)', jlptLevel: 'N4', strokeCount: 12, examples: [{ japanese: '友達', reading: 'ともだち', meaningPt: 'amigo(a)' }] },
+  { id: 'kj-148', character: '方', onyomi: ['ホウ'], kunyomi: ['かた'], meaningPt: 'direção / pessoa (polido) / modo', jlptLevel: 'N4', strokeCount: 4, examples: [{ japanese: '使い方', reading: 'つかいかた', meaningPt: 'modo de usar' }] },
+  { id: 'kj-149', character: '者', onyomi: ['シャ'], kunyomi: ['もの'], meaningPt: 'pessoa', jlptLevel: 'N4', strokeCount: 8, examples: [{ japanese: '医者', reading: 'いしゃ', meaningPt: 'médico' }] },
+  { id: 'kj-150', character: '若', onyomi: ['ジャク'], kunyomi: ['わか'], meaningPt: 'jovem', jlptLevel: 'N4', strokeCount: 8, examples: [{ japanese: '若い', reading: 'わかい', meaningPt: 'jovem' }] },
+
+  // Qualidades e comparações
+  { id: 'kj-151', character: '重', onyomi: ['ジュウ'], kunyomi: ['おも'], meaningPt: 'pesado / importante', jlptLevel: 'N4', strokeCount: 9, examples: [{ japanese: '重い', reading: 'おもい', meaningPt: 'pesado' }] },
+  { id: 'kj-152', character: '軽', onyomi: ['ケイ'], kunyomi: ['かる'], meaningPt: 'leve', jlptLevel: 'N4', strokeCount: 12, examples: [{ japanese: '軽い', reading: 'かるい', meaningPt: 'leve' }] },
+  { id: 'kj-153', character: '太', onyomi: ['タイ'], kunyomi: ['ふと'], meaningPt: 'grosso / gordo', jlptLevel: 'N4', strokeCount: 4, examples: [{ japanese: '太い', reading: 'ふとい', meaningPt: 'grosso' }] },
+  { id: 'kj-154', character: '細', onyomi: ['サイ'], kunyomi: ['ほそ'], meaningPt: 'fino', jlptLevel: 'N4', strokeCount: 11, examples: [{ japanese: '細い', reading: 'ほそい', meaningPt: 'fino' }] },
+  { id: 'kj-155', character: '深', onyomi: ['シン'], kunyomi: ['ふか'], meaningPt: 'profundo', jlptLevel: 'N4', strokeCount: 11, examples: [{ japanese: '深い', reading: 'ふかい', meaningPt: 'profundo' }] },
+  { id: 'kj-156', character: '広', onyomi: ['コウ'], kunyomi: ['ひろ'], meaningPt: 'amplo', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '広い', reading: 'ひろい', meaningPt: 'amplo' }] },
+  { id: 'kj-157', character: '強', onyomi: ['キョウ'], kunyomi: ['つよ'], meaningPt: 'forte', jlptLevel: 'N4', strokeCount: 11, examples: [{ japanese: '強い', reading: 'つよい', meaningPt: 'forte' }] },
+  { id: 'kj-158', character: '弱', onyomi: ['ジャク'], kunyomi: ['よわ'], meaningPt: 'fraco', jlptLevel: 'N4', strokeCount: 10, examples: [{ japanese: '弱い', reading: 'よわい', meaningPt: 'fraco' }] },
+  { id: 'kj-159', character: '速', onyomi: ['ソク'], kunyomi: ['はや'], meaningPt: 'rápido', jlptLevel: 'N4', strokeCount: 10, examples: [{ japanese: '速い', reading: 'はやい', meaningPt: 'rápido' }] },
+  { id: 'kj-160', character: '近', onyomi: ['キン'], kunyomi: ['ちか'], meaningPt: 'perto', jlptLevel: 'N4', strokeCount: 7, examples: [{ japanese: '近い', reading: 'ちかい', meaningPt: 'perto' }] },
+  { id: 'kj-161', character: '遠', onyomi: ['エン'], kunyomi: ['とお'], meaningPt: 'longe', jlptLevel: 'N4', strokeCount: 13, examples: [{ japanese: '遠い', reading: 'とおい', meaningPt: 'longe' }] },
+
+  // Saúde
+  { id: 'kj-162', character: '死', onyomi: ['シ'], kunyomi: ['し'], meaningPt: 'morte', jlptLevel: 'N4', strokeCount: 6, examples: [{ japanese: '死ぬ', reading: 'しぬ', meaningPt: 'morrer' }] },
+  { id: 'kj-163', character: '病', onyomi: ['ビョウ'], kunyomi: ['やまい'], meaningPt: 'doença', jlptLevel: 'N4', strokeCount: 10, examples: [{ japanese: '病気', reading: 'びょうき', meaningPt: 'doença' }] },
+  { id: 'kj-164', character: '院', onyomi: ['イン'], kunyomi: [], meaningPt: 'instituição (hospital/templo)', jlptLevel: 'N4', strokeCount: 10, examples: [{ japanese: '病院', reading: 'びょういん', meaningPt: 'hospital' }] },
+  { id: 'kj-165', character: '医', onyomi: ['イ'], kunyomi: [], meaningPt: 'medicina', jlptLevel: 'N4', strokeCount: 7, examples: [{ japanese: '医者', reading: 'いしゃ', meaningPt: 'médico' }] },
+
+  // Ações do dia a dia (parte 2)
+  { id: 'kj-166', character: '送', onyomi: ['ソウ'], kunyomi: ['おく'], meaningPt: 'enviar', jlptLevel: 'N4', strokeCount: 9, examples: [{ japanese: '送る', reading: 'おくる', meaningPt: 'enviar' }] },
+  { id: 'kj-167', character: '受', onyomi: ['ジュ'], kunyomi: ['う'], meaningPt: 'receber', jlptLevel: 'N4', strokeCount: 8, examples: [{ japanese: '受ける', reading: 'うける', meaningPt: 'receber' }] },
+  { id: 'kj-168', character: '渡', onyomi: ['ト'], kunyomi: ['わた'], meaningPt: 'atravessar / entregar', jlptLevel: 'N4', strokeCount: 12, examples: [{ japanese: '渡る', reading: 'わたる', meaningPt: 'atravessar' }] },
+  { id: 'kj-169', character: '払', onyomi: ['フツ'], kunyomi: ['はら'], meaningPt: 'pagar', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '払う', reading: 'はらう', meaningPt: 'pagar' }] },
+  { id: 'kj-170', character: '返', onyomi: ['ヘン'], kunyomi: ['かえ'], meaningPt: 'devolver', jlptLevel: 'N4', strokeCount: 7, examples: [{ japanese: '返す', reading: 'かえす', meaningPt: 'devolver' }] },
+  { id: 'kj-171', character: '貸', onyomi: ['タイ'], kunyomi: ['か'], meaningPt: 'emprestar (dar)', jlptLevel: 'N4', strokeCount: 12, examples: [{ japanese: '貸す', reading: 'かす', meaningPt: 'emprestar' }] },
+  { id: 'kj-172', character: '借', onyomi: ['シャク'], kunyomi: ['か'], meaningPt: 'emprestar (tomar)', jlptLevel: 'N4', strokeCount: 10, examples: [{ japanese: '借りる', reading: 'かりる', meaningPt: 'pegar emprestado' }] },
+  { id: 'kj-173', character: '忘', onyomi: ['ボウ'], kunyomi: ['わす'], meaningPt: 'esquecer', jlptLevel: 'N4', strokeCount: 7, examples: [{ japanese: '忘れる', reading: 'わすれる', meaningPt: 'esquecer' }] },
+  { id: 'kj-174', character: '覚', onyomi: ['カク'], kunyomi: ['おぼ'], meaningPt: 'lembrar / memorizar', jlptLevel: 'N4', strokeCount: 12, examples: [{ japanese: '覚える', reading: 'おぼえる', meaningPt: 'memorizar' }] },
+  { id: 'kj-175', character: '決', onyomi: ['ケツ'], kunyomi: ['き'], meaningPt: 'decidir', jlptLevel: 'N4', strokeCount: 7, examples: [{ japanese: '決める', reading: 'きめる', meaningPt: 'decidir' }] },
+
+  // ---------- N4 (terceiro lote, +24 kanji) ----------
+  { id: 'kj-176', character: '発', onyomi: ['ハツ', 'ホツ'], kunyomi: [], meaningPt: 'partida; emissão', jlptLevel: 'N4', strokeCount: 9, examples: [{ japanese: '出発', reading: 'しゅっぱつ', meaningPt: 'partida' }] },
+  { id: 'kj-177', character: '地', onyomi: ['チ', 'ジ'], kunyomi: [], meaningPt: 'terra; região', jlptLevel: 'N4', strokeCount: 6, examples: [{ japanese: '地図', reading: 'ちず', meaningPt: 'mapa' }] },
+  { id: 'kj-178', character: '場', onyomi: ['ジョウ'], kunyomi: ['ば'], meaningPt: 'lugar', jlptLevel: 'N4', strokeCount: 12, examples: [{ japanese: '場所', reading: 'ばしょ', meaningPt: 'lugar' }] },
+  { id: 'kj-179', character: '員', onyomi: ['イン'], kunyomi: [], meaningPt: 'membro; funcionário', jlptLevel: 'N4', strokeCount: 10, examples: [{ japanese: '店員', reading: 'てんいん', meaningPt: 'atendente' }] },
+  { id: 'kj-180', character: '手', onyomi: ['シュ'], kunyomi: ['て', 'た'], meaningPt: 'mão', jlptLevel: 'N4', strokeCount: 4, examples: [{ japanese: '上手', reading: 'じょうず', meaningPt: 'habilidoso' }] },
+  { id: 'kj-181', character: '力', onyomi: ['リョク', 'リキ'], kunyomi: ['ちから'], meaningPt: 'força', jlptLevel: 'N4', strokeCount: 2, examples: [{ japanese: '力', reading: 'ちから', meaningPt: 'força' }] },
+  { id: 'kj-182', character: '代', onyomi: ['ダイ', 'タイ'], kunyomi: ['か.わる', 'か.える', 'よ', 'しろ'], meaningPt: 'substituição; geração', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '時代', reading: 'じだい', meaningPt: 'época' }] },
+  { id: 'kj-183', character: '動', onyomi: ['ドウ'], kunyomi: ['うご.く', 'うご.かす'], meaningPt: 'mover', jlptLevel: 'N4', strokeCount: 11, examples: [{ japanese: '動物', reading: 'どうぶつ', meaningPt: 'animal' }] },
+  { id: 'kj-184', character: '京', onyomi: ['キョウ', 'ケイ', 'キン'], kunyomi: ['みやこ'], meaningPt: 'capital', jlptLevel: 'N4', strokeCount: 8, examples: [{ japanese: '東京', reading: 'とうきょう', meaningPt: 'Tóquio' }] },
+  { id: 'kj-185', character: '目', onyomi: ['モク', 'ボク'], kunyomi: ['め', 'ま'], meaningPt: 'olho; item', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '目的', reading: 'もくてき', meaningPt: 'objetivo' }] },
+  { id: 'kj-186', character: '通', onyomi: ['ツウ', 'ツ'], kunyomi: ['とお.る', 'とお.す', 'かよ.う'], meaningPt: 'passar; transitar', jlptLevel: 'N4', strokeCount: 10, examples: [{ japanese: '交通', reading: 'こうつう', meaningPt: 'trânsito; transporte' }] },
+  { id: 'kj-187', character: '理', onyomi: ['リ'], kunyomi: [], meaningPt: 'razão; princípio', jlptLevel: 'N4', strokeCount: 11, examples: [{ japanese: '料理', reading: 'りょうり', meaningPt: 'culinária; prato' }] },
+  { id: 'kj-188', character: '田', onyomi: ['デン'], kunyomi: ['た'], meaningPt: 'arrozal', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '田舎', reading: 'いなか', meaningPt: 'interior; zona rural' }] },
+  { id: 'kj-189', character: '題', onyomi: ['ダイ'], kunyomi: [], meaningPt: 'tema; questão', jlptLevel: 'N4', strokeCount: 18, examples: [{ japanese: '宿題', reading: 'しゅくだい', meaningPt: 'tarefa de casa' }] },
+  { id: 'kj-190', character: '不', onyomi: ['フ', 'ブ'], kunyomi: [], meaningPt: 'não; negativo', jlptLevel: 'N4', strokeCount: 4, examples: [{ japanese: '不便', reading: 'ふべん', meaningPt: 'inconveniente' }] },
+  { id: 'kj-191', character: '用', onyomi: ['ヨウ'], kunyomi: ['もち.いる'], meaningPt: 'uso; assunto', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '用事', reading: 'ようじ', meaningPt: 'afazer; compromisso' }] },
+  { id: 'kj-192', character: '度', onyomi: ['ド', 'ト', 'タク'], kunyomi: ['たび'], meaningPt: 'grau; vez', jlptLevel: 'N4', strokeCount: 9, examples: [{ japanese: '今度', reading: 'こんど', meaningPt: 'desta vez; próxima vez' }] },
+  { id: 'kj-193', character: '公', onyomi: ['コウ', 'ク'], kunyomi: ['おおやけ'], meaningPt: 'público', jlptLevel: 'N4', strokeCount: 4, examples: [{ japanese: '公園', reading: 'こうえん', meaningPt: 'parque' }] },
+  { id: 'kj-194', character: '持', onyomi: ['ジ'], kunyomi: ['も.つ'], meaningPt: 'segurar; possuir', jlptLevel: 'N4', strokeCount: 9, examples: [{ japanese: '気持ち', reading: 'きもち', meaningPt: 'sentimento' }] },
+  { id: 'kj-195', character: '野', onyomi: ['ヤ', 'ショ'], kunyomi: ['の'], meaningPt: 'campo; selvagem', jlptLevel: 'N4', strokeCount: 11, examples: [{ japanese: '野菜', reading: 'やさい', meaningPt: 'verdura; legume' }] },
+  { id: 'kj-196', character: '以', onyomi: ['イ'], kunyomi: ['もっ.て'], meaningPt: 'a partir de; por meio de', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '以上', reading: 'いじょう', meaningPt: 'acima; pelo menos' }] },
+  { id: 'kj-197', character: '思', onyomi: ['シ'], kunyomi: ['おも.う'], meaningPt: 'pensar; sentir', jlptLevel: 'N4', strokeCount: 9, examples: [{ japanese: '思い出', reading: 'おもいで', meaningPt: 'lembrança' }] },
+  { id: 'kj-198', character: '正', onyomi: ['セイ', 'ショウ'], kunyomi: ['ただ.しい', 'ただ.す', 'まさ'], meaningPt: 'correto', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '正しい', reading: 'ただしい', meaningPt: 'correto' }] },
+  { id: 'kj-199', character: '心', onyomi: ['シン'], kunyomi: ['こころ'], meaningPt: 'coração; mente', jlptLevel: 'N4', strokeCount: 4, examples: [{ japanese: '心配', reading: 'しんぱい', meaningPt: 'preocupação' }] },
 ];
 
 export function getKanjiByLevel(level: KanjiItem['jlptLevel']): KanjiItem[] {
