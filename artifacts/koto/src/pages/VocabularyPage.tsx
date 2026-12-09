@@ -7,7 +7,7 @@ import { WordSelectionMode } from '../components/vocabulary/WordSelectionMode';
 import { MatchingPairsMode } from '../components/vocabulary/MatchingPairsMode';
 import { TranslationQuizMode } from '../components/vocabulary/TranslationQuizMode';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '../components/ui/sheet';
 import { updatePageSEO } from '../utils/seo';
 import { shuffle } from '../utils/scoring';
@@ -134,7 +134,7 @@ export function VocabularyPage() {
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-7">
         {!inMode ? (
           <>
-            <AdPlaceholder slot="banner" />
+            <AdSlot slot="banner" />
 
             {/* Training modes — Kana-style cards */}
             <section>

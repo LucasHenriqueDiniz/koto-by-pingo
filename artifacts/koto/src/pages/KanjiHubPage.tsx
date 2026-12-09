@@ -4,7 +4,7 @@ import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { KANJI_MODES, KANJI_MODE_ICONS, KANJI_MODE_TAGS } from '../components/kanji/KanjiModeSelector';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { getKanjiStats, getKanjiAccuracy } from '../services/progress/progress.local';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -68,7 +68,7 @@ export function KanjiHubPage() {
           </div>
         </section>
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         {/* Training modes */}
         <section>

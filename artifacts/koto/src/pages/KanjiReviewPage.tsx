@@ -7,7 +7,7 @@ import { getMasteredKanji, getNeverSeenKanji, getWeakKanji, getKanjiCharacterSta
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 
 const DISPLAY_LIMIT = 24;
@@ -51,7 +51,7 @@ export function KanjiReviewPage() {
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
         <KanjiSubNav />
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-3">

@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 kanban: cd9aa652-5434-4db8-a55f-59d116e5ebd3
 ---
 

@@ -6,7 +6,7 @@ import type { KanjiItem } from '../types/kanji';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
 import { KanaStrokeViewer } from '../components/kana/KanaStrokeViewer';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
 import { updatePageSEO } from '../utils/seo';
 
@@ -34,7 +34,7 @@ export function KanjiLearnPage() {
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
         <KanjiSubNav />
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         {levels.map(level => (
           <section key={level} className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">

@@ -41,7 +41,8 @@ artifacts/koto/src/
 │   ├── quiz/                    ← MultipleChoiceQuestion, QuizCard, ResultSummary
 │   ├── vocabulary/              ← FlashcardMode, WordSelectionMode, MatchingPairsMode,
 │   │                              TranslationQuizMode, VocabularyCard, VocabularyQuiz
-│   └── ui/                      ← Shadcn + custom components (AdPlaceholder, PageHeader,
+│   ├── ads/AdSlot.tsx           ← the only way a page shows an ad (rules: CLAUDE.md §4)
+│   └── ui/                      ← Shadcn + custom components (PageHeader,
 │                                  StatCard, ProgressBar, ModuleBadge, Spinner...)
 │
 ├── data/

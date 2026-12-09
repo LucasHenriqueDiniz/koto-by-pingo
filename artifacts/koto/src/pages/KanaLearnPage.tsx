@@ -7,7 +7,7 @@ import { KanaStrokeViewer } from '../components/kana/KanaStrokeViewer';
 import { KanaGroupFilter, KANA_GROUP_LABELS } from '../components/kana/KanaGroupFilter';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
 import { updatePageSEO } from '../utils/seo';
 
@@ -66,7 +66,7 @@ export function KanaLearnPage() {
           />
         </div>
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         {sections.length === 0 && (
           <p className="text-center text-muted-foreground text-sm py-8">Nenhum caractere disponível para este filtro.</p>

@@ -4,7 +4,7 @@ import { mockExams } from '../data/mockExams';
 import type { Section } from '../types/exams';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { getExamAttempts } from '../services/progress/progress.local';
 
@@ -135,7 +135,7 @@ export function ExamsPage() {
           </div>
         </section>
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         {/* History */}
         {sorted.length > 0 && (

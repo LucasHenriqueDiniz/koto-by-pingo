@@ -3,7 +3,7 @@ import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import type { KanaItem } from '../../../types/kana';
 import { allKana } from '../../../data/kana';
 import { shuffle } from '../../../utils/scoring';
-import { speakJapanese } from '../../../utils/japaneseAudio';
+import { usePlatform } from '../../../contexts/PlatformContext';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
 import { KanaStats } from '../KanaStats';
@@ -16,6 +16,7 @@ const WAVE_BARS = 7;
 
 export function ListeningMode({ items }: ListeningModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
+  const { speech } = usePlatform();
   const [speaking, setSpeaking] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -30,8 +31,11 @@ export function ListeningMode({ items }: ListeningModeProps) {
 
   const speak = useCallback(() => {
     if (!current || speaking) return;
-    speakJapanese(current.character, 0.8, () => setSpeaking(true), () => setSpeaking(false));
-  }, [current, speaking]);
+    speech.speak(current.character, 0.8, {
+      onStart: () => setSpeaking(true),
+      onEnd: () => setSpeaking(false),
+    });
+  }, [current, speaking, speech]);
 
   const handleSelect = useCallback((romaji: string) => {
     if (!current || selected) return;

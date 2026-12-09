@@ -5,7 +5,7 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 import { KANJI_MODE_LABELS } from '../components/kanji/KanjiModeSelector';
 import { KANJI_MODE_COMPONENTS } from '../components/kanji/modes';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import {
   Sheet,
   SheetContent,
@@ -75,7 +75,7 @@ export function KanjiTrainPage() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         <div className="bg-card border border-border rounded-3xl shadow-sm p-8 sm:p-10">
           <ModeComponent key={trainerKey} items={filteredItems} />

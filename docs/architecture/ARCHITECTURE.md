@@ -44,6 +44,14 @@ Koto's web build talks to the device through three ports, chosen at startup by `
 | `reminders` | none (no-op) | local notification |
 | `speech` | Web Speech API | device TTS through the WebView |
 
+Where they live (slice 2 of plan play-app, 2026-12-09):
+
+- `src/ports/{ads,reminders,speech}.ts` are the contracts; `src/ports/platform.ts` bundles them.
+- `src/adapters/web/` holds the web set. The web `ads` adapter still renders the dashed placeholder; the real AdSense unit replaces it once the site is approved.
+- `main.tsx` is the composition root and the only file that constructs an adapter. Components read the set through `usePlatform()` (`contexts/PlatformContext.tsx`), and pages show ads only through `<AdSlot>`.
+- The `ads` port is a **component**, `Slot`, not the pitch's `showBanner(slot)` / `hideBanner()`. A web ad is an element inside the page, so the page has to say where it goes. The Android adapter's `Slot` can call AdMob's show and hide on mount and unmount.
+- This diverges from the house layout (`ports/driven/`, `adapters/driven/<resource>/`) on purpose. These three are the app's only driven ports, and the plan's checks name `adapters/web`.
+
 The "no ads" entitlement is **not** a fourth port. It is a property of the Android `ads` adapter: the adapter asks Play Billing whether `remove_ads` is owned, and if so it renders nothing. The web adapter never sells it.
 
 ## Decisions

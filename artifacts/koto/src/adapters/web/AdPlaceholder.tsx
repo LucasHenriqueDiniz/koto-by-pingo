@@ -1,9 +1,6 @@
-interface AdPlaceholderProps {
-  slot?: string;
-  className?: string;
-}
+import type { AdSlotProps } from '../../ports/ads';
 
-export function AdPlaceholder({ slot = 'banner', className = '' }: AdPlaceholderProps) {
+export function AdPlaceholder({ slot = 'banner', className = '' }: AdSlotProps) {
   return (
     <div
       className={`w-full border border-dashed border-border rounded-lg bg-muted/30 flex items-center justify-center ${className}`}

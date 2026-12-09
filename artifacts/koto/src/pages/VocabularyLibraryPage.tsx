@@ -5,7 +5,7 @@ import type { VocabularyWord } from '../types/vocabulary';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { WordListCard } from '../components/vocabulary/WordListCard';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { getWordProgressMap } from '../services/progress/progress.local';
 import type { WordProgressRecord } from '../services/progress/progress.types';
@@ -322,7 +322,7 @@ export function VocabularyLibraryPage() {
           </div>
         )}
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
       </div>
     </div>
   );

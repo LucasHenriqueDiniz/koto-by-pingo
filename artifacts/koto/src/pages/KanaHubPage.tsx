@@ -5,7 +5,7 @@ import { KANA_MODES, KANA_MODE_ICONS, KANA_MODE_TAGS } from '../components/kana/
 import { BentoCharacterGrid } from '../components/kana/BentoCharacterGrid';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { getKanaStats, getKanaAccuracy } from '../services/progress/progress.local';
 import { getKanaByScript, getKanaByGroup } from '../data/kana';
@@ -72,7 +72,7 @@ export function KanaHubPage() {
           </div>
         </section>
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         {/* Training modes */}
         <section>

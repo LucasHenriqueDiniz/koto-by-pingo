@@ -6,7 +6,7 @@ import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
 import { StatCard } from '../components/ui/StatCard';
 import { ProgressBar } from '../components/ui/ProgressBar';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { getAccuracyColor } from '../utils/scoring';
 
@@ -61,7 +61,7 @@ export function KanaStatsPage() {
           </div>
         </div>
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         <div className="bg-card border border-border rounded-2xl p-5 sm:p-6">
           <div className="flex items-center justify-between flex-wrap gap-3">

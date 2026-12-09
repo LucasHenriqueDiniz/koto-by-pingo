@@ -5,7 +5,7 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { AchievementBadge } from '../components/ui/AchievementBadge';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { WeeklyActivityChart } from '../components/progress/WeeklyActivityChart';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { SyncProgressBanner } from '../components/ui/SyncProgressBanner';
 import {
   AlertDialog,
@@ -373,7 +373,7 @@ export function DashboardPage() {
           </div>
         </section>
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         {/* Achievements — PLACEHOLDER (see docs/TODO_GAMIFICATION.md) */}
         <section className="bg-card border border-border rounded-2xl p-7">
