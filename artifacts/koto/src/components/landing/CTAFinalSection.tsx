@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { LANDING_ASSETS } from '@/constants/landingAssets';
+import { Link } from 'wouter';
 
 export function CTAFinalSection() {
   return (
@@ -22,8 +23,8 @@ export function CTAFinalSection() {
           </p>
         </div>
 
-        <Button size="lg" className="bg-primary hover:bg-primary/90 w-full sm:w-auto">
-          Estudar agora
+        <Button asChild size="lg" className="bg-primary hover:bg-primary/90 w-full sm:w-auto">
+          <Link href="/kana">Estudar agora</Link>
         </Button>
 
         <p className="text-sm text-text-secondary">

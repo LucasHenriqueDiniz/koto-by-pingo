@@ -38,7 +38,7 @@ export function ExamsPage() {
 
   return (
     <div>
-      <PageHeader title="Simulados JLPT" description="Teste seu nível com questões no formato oficial." />
+      <PageHeader title="Simulados JLPT" description="Teste seu nível com mini simulados inspirados no JLPT." />
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-7">
         {/* Hero */}
@@ -48,12 +48,12 @@ export function ExamsPage() {
           </div>
           <div className="flex-1 relative z-10">
             <div className="flex items-center gap-2 mb-2.5 flex-wrap">
-              <span className="bg-primary text-primary-foreground text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide">Simulado Oficial</span>
-              <span className="bg-background/10 text-background/70 text-[11px] font-semibold px-2.5 py-1 rounded-full">Formato JLPT real</span>
+              <span className="bg-primary text-primary-foreground text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide">Não oficial</span>
+              <span className="bg-background/10 text-background/70 text-[11px] font-semibold px-2.5 py-1 rounded-full">Inspirado no JLPT</span>
             </div>
             <h2 className="font-heading text-2xl font-bold text-background mb-2">Teste seus conhecimentos</h2>
             <p className="text-sm text-background/60 leading-relaxed max-w-md">
-              Simulados baseados no formato oficial do JLPT com seções de vocabulário, gramática, leitura e escuta.
+              Mini simulados inspirados no JLPT, com questões de vocabulário, leitura e gramática. O JLPT é aplicado pela Japan Foundation e pelo JEES; o Koto não tem vínculo com essas instituições.
             </p>
           </div>
           <div className="flex gap-5 relative z-10 flex-shrink-0">

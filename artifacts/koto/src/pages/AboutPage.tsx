@@ -55,8 +55,8 @@ export function AboutPage() {
             <h2 className="text-base font-semibold mb-2">Tecnologia</h2>
             <p className="text-muted-foreground leading-relaxed">
               O Koto by Pingo é um aplicativo web desenvolvido com tecnologias modernas e funciona diretamente no
-              navegador. O progresso do usuário é armazenado localmente no dispositivo, sem necessidade de criar
-              conta. Futuramente, suporte a conta de usuário será adicionado para sincronização entre dispositivos.
+              navegador. O progresso fica salvo no dispositivo, sem necessidade de criar conta. Entrar é opcional: com
+              uma conta, o progresso sincroniza entre dispositivos.
             </p>
           </section>
 

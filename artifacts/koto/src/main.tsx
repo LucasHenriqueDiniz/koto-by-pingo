@@ -11,7 +11,7 @@ import "./index.css";
 // Composition root: the only place that knows which adapters exist. The Android build
 // (plan play-app, slice 3) adds its set here, picked by Capacitor.isNativePlatform().
 const platform: Platform = {
-  ads: createWebAds(),
+  ads: createWebAds({ showPlaceholders: import.meta.env.DEV }),
   reminders: createWebReminders(),
   speech: createWebSpeech(window.speechSynthesis),
 };

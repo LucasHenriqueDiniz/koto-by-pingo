@@ -65,10 +65,10 @@ export function HomePage() {
           </div>
         </div>
         <Link
-          href="/aulas"
+          href="/kana"
           className="flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-foreground font-semibold text-sm hover:border-primary hover:text-primary transition-colors"
         >
-          Ver percurso <MaterialIcon name="arrow_forward" size={18} />
+          Treinar kana <MaterialIcon name="arrow_forward" size={18} />
         </Link>
       </motion.div>
 

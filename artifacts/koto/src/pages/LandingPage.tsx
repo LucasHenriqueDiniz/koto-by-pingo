@@ -7,7 +7,6 @@ import { HowItWorksSection } from '@/components/landing/HowItWorksSection';
 import { ProductMockSection } from '@/components/landing/ProductMockSection';
 import { LearningPathPreview } from '@/components/landing/LearningPathPreview';
 import { GamificationSection } from '@/components/landing/GamificationSection';
-import { AppDownloadSection } from '@/components/landing/AppDownloadSection';
 import { FeaturesGrid } from '@/components/landing/FeaturesGrid';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { CTAFinalSection } from '@/components/landing/CTAFinalSection';
@@ -26,7 +25,7 @@ export default function LandingPage() {
   useEffect(() => {
     updatePageSEO(
       'Aprenda Japonês Grátis | Koto',
-      'Hiragana, katakana e vocabulário N5 em treinos diários, 100% offline. Feito para brasileiros.'
+      'Hiragana, katakana e vocabulário N5 em treinos diários, sem cadastro. Feito para brasileiros.'
     );
   }, []);
 
@@ -55,9 +54,6 @@ export default function LandingPage() {
 
         {/* 5. Gamification */}
         <GamificationSection />
-
-        {/* 6. App download (NEW) */}
-        <AppDownloadSection />
 
         {/* 7. Why Koto is different */}
         <FeaturesGrid />

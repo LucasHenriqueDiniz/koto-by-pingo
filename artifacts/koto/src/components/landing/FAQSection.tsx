@@ -16,7 +16,7 @@ const faqs = [
     id: '2',
     question: 'Preciso de internet?',
     answer:
-      'Não, funciona 100% offline. Seu progresso é salvo localmente. Se você fizer login, sincroniza com sua conta.',
+      'Para abrir o site, sim. Seu progresso fica salvo no navegador, e, se você fizer login, sincroniza com sua conta.',
   },
   {
     id: '3',
@@ -38,7 +38,7 @@ const faqs = [
   {
     id: '6',
     question: 'Para qual nível de japonês?',
-    answer: 'Começamos no N5 (básico). Mais níveis em breve.',
+    answer: 'Hoje o Koto cobre o N5 e parte do N4.',
   },
 ];
 

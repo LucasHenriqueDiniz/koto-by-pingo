@@ -13,28 +13,28 @@ const features: Feature[] = [
     id: 'focus',
     title: 'Sem distrações',
     description:
-      'Foco em hiragana, katakana e vocabulário N5. Sem propagandas ou distrações.',
+      'Foco em hiragana, katakana e vocabulário N5, sem distrações durante o treino.',
     icon: 'target',
   },
   {
     id: 'offline',
-    title: '100% Offline',
+    title: 'Sem cadastro',
     description:
-      'Aprenda sem internet. Seu progresso fica salvo localmente e sincroniza quando você faz login.',
+      'Seu progresso fica salvo no navegador, sem criar conta. Se você fizer login, ele sincroniza com sua conta.',
     icon: 'cloud_off',
   },
   {
     id: 'gamification',
-    title: 'Gamificação leve',
+    title: 'Progresso visível',
     description:
-      'Streaks, badges visuais e progresso rastreado te mantêm voltando.',
+      'Precisão por grupo de kana, revisão dos caracteres difíceis e estatísticas mostram o que treinar.',
     icon: 'emoji_events',
   },
   {
     id: 'brazilian',
     title: 'Feito para brasileiros',
     description:
-      'Interface em português, exemplos culturais, comunidade BR.',
+      'Interface e explicações em português, para quem estuda japonês a partir do português.',
     icon: 'language',
   },
   {

@@ -13,7 +13,6 @@ interface NavLink {
 
 const navLinks: NavLink[] = [
   { href: '/', label: 'Início', icon: 'home', exact: true },
-  { href: '/aulas', label: 'Aulas Extras', icon: 'auto_stories' },
   { href: '/kana', label: 'Kana', icon: 'translate' },
   { href: '/kanji', label: 'Kanji', icon: 'language' },
   { href: '/vocabulario', label: 'Vocabulário', icon: 'menu_book', exact: true },

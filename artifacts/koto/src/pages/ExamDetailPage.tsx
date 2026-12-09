@@ -38,7 +38,7 @@ export function ExamDetailPage() {
       setSelectedExam(null);
       setView('hub');
     }
-    updatePageSEO('Simulados JLPT', 'Treine com simulados baseados no formato oficial do JLPT.');
+    updatePageSEO('Simulados JLPT', 'Treine com mini simulados inspirados no JLPT.');
   }, [slug]);
 
   useEffect(() => {
