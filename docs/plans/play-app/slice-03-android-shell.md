@@ -16,6 +16,7 @@ kanban: 56608cb0-6c13-4279-ace2-1933f7e118cb
 - Decision D5: Capacitor 8.6.3, not 9, because the billing plugin stops at 8.
 - An upload keystore. **The owner creates it** and stores it base64-encoded as an Actions secret with its passwords. It is never committed.
 - A package name chosen with the `naming` skill. It is permanent once published (pitch question 7).
+- **The AdSense loader must not reach the APK.** Slice 1 put `adsbygoogle.js` in `index.html` as a static tag, so the review's crawler sees it in the raw HTML. The native build has to drop it, for example with a Vite `transformIndexHtml` hook keyed on the build mode, because the app's ads are AdMob's (slice 4), and serving AdSense inside an app's WebView is a separate integration this plan does not take on. Test: `grep -c adsbygoogle android/app/src/main/assets/public/index.html` is 0.
 
 **Tests**
 - On a real phone, install the workflow's APK artifact with `adb install` and check:
