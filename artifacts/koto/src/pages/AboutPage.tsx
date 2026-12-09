@@ -1,11 +1,8 @@
-import { useEffect } from 'react';
-import { updatePageSEO } from '../utils/seo';
+import { usePageSEO } from '../hooks/usePageSEO';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 
 export function AboutPage() {
-  useEffect(() => {
-    updatePageSEO('Sobre o Koto by Pingo', 'Saiba mais sobre o Koto by Pingo, app de treino de japonês para brasileiros.');
-  }, []);
+  usePageSEO('Sobre o Koto by Pingo', 'Saiba mais sobre o Koto by Pingo, app de treino de japonês para brasileiros.');
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">

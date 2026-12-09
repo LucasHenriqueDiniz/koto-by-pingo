@@ -18,6 +18,7 @@ const navLinks: NavLink[] = [
   { href: '/vocabulario', label: 'Vocabulário', icon: 'menu_book', exact: true },
   { href: '/vocabulario/treinar', label: 'Treino Vocab', icon: 'sports_esports' },
   { href: '/simulados', label: 'Simulados', icon: 'assignment' },
+  { href: '/guias', label: 'Guias', icon: 'auto_stories' },
   { href: '/progresso', label: 'Progresso', icon: 'trending_up' },
 ];
 

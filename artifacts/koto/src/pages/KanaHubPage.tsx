@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { KANA_MODES, KANA_MODE_ICONS, KANA_MODE_TAGS } from '../components/kana/KanaModeSelector';
@@ -6,7 +6,9 @@ import { BentoCharacterGrid } from '../components/kana/BentoCharacterGrid';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
 import { AdSlot } from '../components/ads/AdSlot';
-import { updatePageSEO } from '../utils/seo';
+import { usePageSEO } from '../hooks/usePageSEO';
+import { HubGuide } from '../components/content/HubGuide';
+import { HUB_GUIDES } from '../data/hubGuides';
 import { getKanaStats, getKanaAccuracy } from '../services/progress/progress.local';
 import { getKanaByScript, getKanaByGroup } from '../data/kana';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -17,9 +19,7 @@ export function KanaHubPage() {
   const [, setKanaMode] = useLocalStorage<KanaTrainingMode>('kana_train_mode', 'typing');
   const [gridScript, setGridScript] = useState<KanaScript>('hiragana');
 
-  useEffect(() => {
-    updatePageSEO('Kana', 'Aprenda, treine e acompanhe seu progresso em hiragana e katakana.');
-  }, []);
+  usePageSEO('Kana', 'Aprenda, treine e acompanhe seu progresso em hiragana e katakana.');
 
   const stats = getKanaStats();
   const accuracy = getKanaAccuracy();
@@ -139,6 +139,8 @@ export function KanaHubPage() {
           </div>
           <MaterialIcon name="arrow_forward" size={20} className="text-primary flex-shrink-0" />
         </Link>
+
+        <HubGuide guide={HUB_GUIDES.kana} />
       </div>
     </div>
   );

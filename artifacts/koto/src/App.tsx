@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from 'wouter';
+import { Switch, Route, Redirect, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -19,9 +19,10 @@ import { KanjiStatsPage } from './pages/KanjiStatsPage';
 import { KanjiSettingsPage } from './pages/KanjiSettingsPage';
 import { VocabularyPage } from './pages/VocabularyPage';
 import { VocabularyLibraryPage } from './pages/VocabularyLibraryPage';
-import { AulasExtrasPage } from './pages/AulasExtrasPage';
 import { ExamsPage } from './pages/ExamsPage';
 import { ExamDetailPage } from './pages/ExamDetailPage';
+import { GuidesPage } from './pages/GuidesPage';
+import { GuidePage } from './pages/GuidePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { AboutPage } from './pages/AboutPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -68,7 +69,10 @@ function AppShellRoutes() {
         <Route path="/kanji/revisar" component={KanjiReviewPage} />
         <Route path="/kanji/estatisticas" component={KanjiStatsPage} />
         <Route path="/kanji/configurar" component={KanjiSettingsPage} />
-        <Route path="/aulas" component={AulasExtrasPage} />
+        {/* The nine planned lessons never got content; old links land on the guides instead. */}
+        <Route path="/aulas"><Redirect to="/guias" replace /></Route>
+        <Route path="/guias" component={GuidesPage} />
+        <Route path="/guias/:slug" component={GuidePage} />
         <Route path="/vocabulario" component={VocabularyLibraryPage} />
         <Route path="/vocabulario/treinar" component={VocabularyPage} />
         <Route path="/simulados" component={ExamsPage} />
@@ -85,7 +89,12 @@ function AppShellRoutes() {
   );
 }
 
-function App() {
+interface AppProps {
+  /** The path to render on the server (build-time prerender); unset in the browser. */
+  ssrPath?: string;
+}
+
+function App({ ssrPath }: AppProps = {}) {
   useEffect(() => {
     applyTheme();
   }, []);
@@ -94,7 +103,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ActiveSessionProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath}>
             <Router />
           </WouterRouter>
           <Toaster />

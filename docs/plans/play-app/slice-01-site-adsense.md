@@ -28,7 +28,8 @@ AdSense review and Google indexing both take days to weeks and need no app code,
 
 **In the branch, not live.** It reaches production when the branch merges to `main`:
 - `ads.txt`, the loader in `<head>`, `sitemap.xml` (11 URLs), the `Sitemap:` line in `robots.txt`, and `lang="pt-BR"`;
-- the audit fixes that need no fact from the owner (commit `2343ed4`).
+- the audit fixes that need no fact from the owner (commit `2343ed4`);
+- the content work on branch `claude/koto-adsense-content`: every sitemap route prerendered at build, the hub copy, 3 guides, the longer exams, and no "em breve" left.
 
 **Baseline before any of it:**
 - `sitestats adsense-sites` lists 4 sites, none of them Koto;
@@ -41,9 +42,9 @@ AdSense review and Google indexing both take days to weeks and need no app code,
 |---|---|---|
 | ADS-AUTHOR-01 | the About page names no person and no registered company, and `pingoconcursos.com.br` is not registered | owner decides, agent writes |
 | ADS-AUTHOR-02, ADS-PUB-06 | `/contato`'s form throws the message away and says it was received; `contato@pingoconcursos.com.br` has no mail server | owner gives a mailbox he reads |
-| ADS-CONTENT-03, ADS-CONTENT-01 | the drill pages have a median of 100 words, and every route's HTML is empty without JS | prerender the sitemap's routes; 300+ original words on the 6 hub pages; exams to 10+ questions |
-| ADS-COMPLETE-02 | no guide or article; the reference wants 3 of 1,200+ words | content, signed with the owner's identity |
-| ADS-COMPLETE-01 | 18 "em breve" markers across 7 pages | code |
+| ADS-CONTENT-03, ADS-CONTENT-01 | ~~the drill pages have a median of 100 words, and every route's HTML is empty without JS~~ fixed in `claude/koto-adsense-content`: 17 routes prerendered; the 6 hubs measure 569–1,018 main-content words in the built HTML (`analyze_text_depth.py`), against 0 live | done in the branch |
+| ADS-COMPLETE-02 | 3 guides of 1,645 / 1,763 / 1,907 words at `/guias/:slug`, in the sitemap. The author byline is a TODO in `GuidePage.tsx` | the owner's identity (ADS-AUTHOR-01) for the byline |
+| ADS-COMPLETE-01 | ~~18 "em breve" markers across 7 pages~~ none left: only levels with data are shown, and the dead placeholders are gone | done in the branch |
 | ADS-PRIV-04 | no consent message for the EEA, UK and Switzerland | owner, in AdSense |
 | ADS-CONTENT-04 | `/entrar` shows Clerk's "Development mode" badge | owner decides: hide sign-in on the web during review, or accept it |
 

@@ -2,7 +2,10 @@
 
 ### Pages
 Every page opens with `<PageHeader title="..." description="..." color="#hex" />`.
-It calls `updatePageSEO(title, description)` in a `useEffect`.
+It calls `usePageSEO(title, description)` (`hooks/usePageSEO.ts`) during render. A page listed in
+`public/sitemap.xml` must use it: the build-time prerender reads the title and description through it,
+and `scripts/prerender.mjs` fails the build when a sitemap page declares none. Older pages still call
+`updatePageSEO` in a `useEffect`, which works in the browser but is invisible to the prerender.
 Main container: `<div className="max-w-6xl mx-auto px-4 py-6">`.
 
 ### Responsive layout

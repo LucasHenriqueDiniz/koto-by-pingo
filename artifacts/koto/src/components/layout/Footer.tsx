@@ -18,6 +18,7 @@ export function Footer() {
         </div>
         <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4" aria-label="Links institucionais">
           {[
+            { href: '/guias', label: 'Guias' },
             { href: '/sobre', label: 'Sobre' },
             { href: '/privacidade', label: 'Privacidade' },
             { href: '/termos', label: 'Termos' },

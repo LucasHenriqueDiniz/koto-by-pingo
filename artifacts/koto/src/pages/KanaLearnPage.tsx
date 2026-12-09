@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { getRowLabel } from '../data/kana';
 import type { KanaGroup, KanaItem } from '../types/kana';
 import { useKanaFilters } from '../hooks/useKanaFilters';
@@ -9,7 +9,9 @@ import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
 import { AdSlot } from '../components/ads/AdSlot';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
-import { updatePageSEO } from '../utils/seo';
+import { usePageSEO } from '../hooks/usePageSEO';
+import { HubGuide } from '../components/content/HubGuide';
+import { HUB_GUIDES } from '../data/hubGuides';
 
 function groupByRow(items: KanaItem[]): { row: string; items: KanaItem[] }[] {
   const order: string[] = [];
@@ -31,9 +33,7 @@ export function KanaLearnPage() {
 
   const [strokeItem, setStrokeItem] = useState<KanaItem | null>(null);
 
-  useEffect(() => {
-    updatePageSEO('Aprender Kana', 'Tabela de referência de hiragana e katakana organizada por grupos e linhas, com exemplos de palavras.');
-  }, []);
+  usePageSEO('Aprender Kana', 'Tabela de referência de hiragana e katakana organizada por grupos e linhas, com exemplos de palavras.');
 
   const sections = useMemo(() => {
     const order: KanaGroup[] = [];
@@ -106,6 +106,8 @@ export function KanaLearnPage() {
             </div>
           </section>
         ))}
+
+        <HubGuide guide={HUB_GUIDES.kanaLearn} />
       </div>
 
       <Dialog open={!!strokeItem} onOpenChange={open => { if (!open) setStrokeItem(null); }}>

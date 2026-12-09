@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { mockExams } from '../data/mockExams';
+import { countQuestions, mockExams } from '../data/mockExams';
 import type { Section } from '../types/exams';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { AdSlot } from '../components/ads/AdSlot';
-import { updatePageSEO } from '../utils/seo';
+import { usePageSEO } from '../hooks/usePageSEO';
+import { HubGuide } from '../components/content/HubGuide';
+import { HUB_GUIDES } from '../data/hubGuides';
 import { getExamAttempts } from '../services/progress/progress.local';
 
 const ALL_LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'] as const;
@@ -22,9 +23,10 @@ const SECTION_ICONS: Record<Section['type'], MaterialIconName> = {
 export function ExamsPage() {
   const [, setLocation] = useLocation();
 
-  useEffect(() => {
-    updatePageSEO('Simulados JLPT', 'Simulados no formato JLPT N5, N4 e mais. Teste seu nível com questões organizadas por seção.');
-  }, []);
+  usePageSEO(
+    'Mini simulados inspirados no JLPT',
+    'Mini simulados não oficiais inspirados no JLPT N5 e N4, com vocabulário, leitura e gramática e a explicação de cada resposta.',
+  );
 
   const attempts = getExamAttempts();
   const sorted = [...attempts].sort((a, b) => (b.completedAt ?? '').localeCompare(a.completedAt ?? ''));
@@ -33,8 +35,9 @@ export function ExamsPage() {
     ? Math.round(attempts.reduce((sum, a) => sum + (a.correctAnswers / a.totalQuestions) * 100, 0) / attempts.length)
     : 0;
 
-  const examsByLevel = (level: string) => mockExams.filter(e => e.level === level);
-  const currentLevel = ALL_LEVELS.find(lv => examsByLevel(lv).length > 0) ?? 'N5';
+  // One card per level that has an exam, easiest first. Levels without one are not shown.
+  const examLevels = ALL_LEVELS.flatMap(level => mockExams.filter(exam => exam.level === level).slice(0, 1));
+  const currentLevel = examLevels[0]?.level ?? 'N5';
 
   return (
     <div>
@@ -78,57 +81,47 @@ export function ExamsPage() {
         <section>
           <h3 className="font-heading text-lg font-bold text-foreground mb-4">Escolha um simulado</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {ALL_LEVELS.map(level => {
-              const levelExams = examsByLevel(level);
-              const available = levelExams.length > 0;
-              const exam = levelExams[0];
-              const recommended = level === 'N5';
-              const totalQuestions = exam?.sections.reduce((sum, s) => sum + s.questions.length, 0) ?? 0;
+            {examLevels.map(exam => {
+              const recommended = exam.level === 'N5';
 
               return (
                 <div
-                  key={level}
-                  className={`bg-card border rounded-2xl p-6 flex flex-col ${recommended ? 'border-2 border-primary' : 'border-border'} ${!available && 'opacity-60'}`}
-                  data-testid={`exam-level-${level}`}
+                  key={exam.id}
+                  className={`bg-card border rounded-2xl p-6 flex flex-col ${recommended ? 'border-2 border-primary' : 'border-border'}`}
+                  data-testid={`exam-level-${exam.level}`}
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <span className={`font-heading text-3xl font-extrabold leading-none block ${available ? 'text-primary' : 'text-muted-foreground'}`}>{level}</span>
-                      <span className="text-sm text-[--color-text-secondary] font-semibold">{LEVEL_NAMES[level]}</span>
+                      <span className="font-heading text-3xl font-extrabold leading-none block text-primary">{exam.level}</span>
+                      <span className="text-sm text-[--color-text-secondary] font-semibold">{LEVEL_NAMES[exam.level]}</span>
                     </div>
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${available ? 'bg-accent text-primary' : 'bg-muted text-muted-foreground'}`}>
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-accent text-primary">
                       <MaterialIcon name="assignment" filled size={22} />
                     </div>
                   </div>
 
-                  {available && exam ? (
-                    <>
-                      <div className="flex flex-col gap-2 mb-4">
-                        {exam.sections.map(sec => (
-                          <div key={sec.id} className="flex items-center justify-between text-xs">
-                            <span className="flex items-center gap-1.5 text-[--color-text-secondary]">
-                              <MaterialIcon name={SECTION_ICONS[sec.type]} size={15} className="text-muted-foreground" />
-                              {sec.title}
-                            </span>
-                            <span className="text-muted-foreground font-semibold">{sec.timeLimitMinutes ?? '—'} min</span>
-                          </div>
-                        ))}
+                  <div className="flex flex-col gap-2 mb-4">
+                    {exam.sections.map(sec => (
+                      <div key={sec.id} className="flex items-center justify-between text-xs">
+                        <span className="flex items-center gap-1.5 text-[--color-text-secondary]">
+                          <MaterialIcon name={SECTION_ICONS[sec.type]} size={15} className="text-muted-foreground" />
+                          {sec.title}
+                        </span>
+                        <span className="text-muted-foreground font-semibold">{sec.timeLimitMinutes ?? '—'} min</span>
                       </div>
-                      <div className="flex items-center gap-2 px-3.5 py-2.5 bg-background rounded-lg mb-4 text-xs text-[--color-text-secondary]">
-                        <MaterialIcon name="schedule" size={16} />
-                        <span className="font-semibold text-foreground">{exam.estimatedMinutes} min no total</span>
-                        <span className="ml-auto">{totalQuestions} questões</span>
-                      </div>
-                      <button
-                        onClick={() => setLocation(`/simulados/${exam.slug}`)}
-                        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors mt-auto"
-                      >
-                        Iniciar agora <MaterialIcon name="arrow_forward" size={18} />
-                      </button>
-                    </>
-                  ) : (
-                    <p className="text-sm text-[--color-text-secondary] mt-auto">Em breve</p>
-                  )}
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2 px-3.5 py-2.5 bg-background rounded-lg mb-4 text-xs text-[--color-text-secondary]">
+                    <MaterialIcon name="schedule" size={16} />
+                    <span className="font-semibold text-foreground">{exam.estimatedMinutes} min no total</span>
+                    <span className="ml-auto">{countQuestions(exam)} questões</span>
+                  </div>
+                  <button
+                    onClick={() => setLocation(`/simulados/${exam.slug}`)}
+                    className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors mt-auto"
+                  >
+                    Iniciar agora <MaterialIcon name="arrow_forward" size={18} />
+                  </button>
                 </div>
               );
             })}
@@ -169,6 +162,8 @@ export function ExamsPage() {
             </div>
           </section>
         )}
+
+        <HubGuide guide={HUB_GUIDES.exams} />
       </div>
     </div>
   );

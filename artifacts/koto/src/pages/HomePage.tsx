@@ -154,24 +154,6 @@ export function HomePage() {
               </div>
             </div>
           </div>
-
-          {/* XP / streak — placeholder (see docs/TODO_GAMIFICATION.md) */}
-          <div className="bg-card border border-border rounded-2xl p-5">
-            <div className="flex items-center gap-3 mb-3.5">
-              <MaterialIcon name="local_fire_department" filled size={24} className="text-primary" />
-              <div>
-                <div className="text-sm font-bold text-foreground">Ofensiva diária</div>
-                <div className="text-xs text-[--color-text-secondary]">Em breve: ganhe XP treinando.</div>
-              </div>
-              <span className="ml-auto text-primary font-bold text-sm">0 XP</span>
-            </div>
-            <div className="w-full h-1.5 bg-accent rounded-full overflow-hidden">
-              <div className="h-full bg-primary rounded-full" style={{ width: '0%' }} />
-            </div>
-            <div className="flex justify-between mt-2 text-[11px] text-[--color-text-secondary]">
-              <span>0 / 1000 XP</span><span>Próximo nível</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>

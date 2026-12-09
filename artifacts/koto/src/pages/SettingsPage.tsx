@@ -16,11 +16,6 @@ const THEME_OPTIONS: { value: AppSettings['theme']; label: string; icon: Materia
 
 const GOAL_OPTIONS = [5, 10, 15, 20, 30];
 
-const LANGUAGES: { flag: string; label: string; enabled: boolean }[] = [
-  { flag: '🇧🇷', label: 'Português (BR)', enabled: true },
-  { flag: '🇺🇸', label: 'English', enabled: false },
-  { flag: '🇯🇵', label: '日本語', enabled: false },
-];
 
 function SectionHeader({ icon, title }: { icon: MaterialIconName; title: string }) {
   return (
@@ -113,14 +108,6 @@ export function SettingsPage() {
             </div>
             <div className="border-t border-border divide-y divide-border">
               <SettingsToggleRow
-                icon="notifications"
-                label="Lembrete diário"
-                description="Em breve: notificação para estudar."
-                checked={settings.dailyReminders}
-                onCheckedChange={v => patch({ dailyReminders: v })}
-                data-testid="setting-reminders"
-              />
-              <SettingsToggleRow
                 icon="chevron_left"
                 label="Recolher menu durante o treino"
                 description="Esconde a barra lateral automaticamente ao iniciar um treino ou simulado."
@@ -175,27 +162,15 @@ export function SettingsPage() {
             </div>
           </section>
 
-          {/* Language — placeholder (pt-BR is the only active option) */}
+          {/* Language: the interface is pt-BR only */}
           <section className="bg-card border border-card-border rounded-2xl p-6 flex flex-col gap-4">
             <SectionHeader icon="language" title="Idioma da Interface" />
-            <div className="flex flex-col gap-2">
-              {LANGUAGES.map(lang => (
-                <div
-                  key={lang.label}
-                  className={`flex items-center justify-between px-3.5 py-3 rounded-xl border-2 ${
-                    lang.enabled ? 'bg-accent border-primary' : 'bg-card border-border opacity-60'
-                  }`}
-                  title={lang.enabled ? undefined : 'Em breve'}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-xl">{lang.flag}</span>
-                    <span className={`text-sm font-bold ${lang.enabled ? 'text-foreground' : 'text-[--color-text-secondary]'}`}>
-                      {lang.label}
-                    </span>
-                  </div>
-                  {lang.enabled && <MaterialIcon name="check_circle" filled size={18} className="text-primary" />}
-                </div>
-              ))}
+            <div className="flex items-center justify-between px-3.5 py-3 rounded-xl border-2 bg-accent border-primary">
+              <div className="flex items-center gap-2.5">
+                <span className="text-xl">🇧🇷</span>
+                <span className="text-sm font-bold text-foreground">Português (BR)</span>
+              </div>
+              <MaterialIcon name="check_circle" filled size={18} className="text-primary" />
             </div>
           </section>
 

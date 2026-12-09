@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { useStudyProgress } from '../hooks/useStudyProgress';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AchievementBadge } from '../components/ui/AchievementBadge';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { WeeklyActivityChart } from '../components/progress/WeeklyActivityChart';
 import { AdSlot } from '../components/ads/AdSlot';
@@ -103,12 +102,7 @@ export function DashboardPage() {
 
   return (
     <div>
-      <PageHeader title="Progresso" description="Acompanhe sua evolução nos estudos.">
-        <div className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 bg-muted border border-border rounded-full opacity-70" title="Sequência de dias — em desenvolvimento">
-          <MaterialIcon name="local_fire_department" size={16} className="text-[--color-text-secondary]" />
-          <span className="text-xs font-medium text-[--color-text-secondary]">Sequência: em breve</span>
-        </div>
-      </PageHeader>
+      <PageHeader title="Progresso" description="Acompanhe sua evolução nos estudos." />
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
         <SyncProgressBanner hasLocalProgress={!isEmpty} />
@@ -374,24 +368,6 @@ export function DashboardPage() {
         </section>
 
         <AdSlot slot="banner" />
-
-        {/* Achievements — PLACEHOLDER (see docs/TODO_GAMIFICATION.md) */}
-        <section className="bg-card border border-border rounded-2xl p-7">
-          <div className="flex items-center justify-between mb-5">
-            <div>
-              <h2 className="font-heading text-base font-bold text-foreground mb-0.5">Conquistas</h2>
-              <p className="text-xs text-[--color-text-secondary]">Em breve</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
-            <AchievementBadge icon="local_fire_department" label="Chama Viva" description="14 dias seguidos" locked />
-            <AchievementBadge icon="bolt" label="Primeiros Passos" description="Vogais dominadas" locked />
-            <AchievementBadge icon="menu_book" label="Vocabularista" description="47 palavras" locked />
-            <AchievementBadge icon="assignment" label="1º Simulado" description="JLPT N5 completo" locked />
-            <AchievementBadge icon="dark_mode" label="Coruja Noturna" description="Estudar após 23h" locked />
-            <AchievementBadge icon="workspace_premium" label="Mestre Katakana" description="Dominar todos os 46" locked />
-          </div>
-        </section>
 
         {/* Reset */}
         <div className="border-t border-border pt-6">

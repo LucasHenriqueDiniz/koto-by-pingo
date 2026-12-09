@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from 'react';
-import { updatePageSEO } from '../utils/seo';
+import { type ReactNode } from 'react';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -19,9 +19,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
 }
 
 export function PrivacyPage() {
-  useEffect(() => {
-    updatePageSEO('Política de Privacidade', 'Política de privacidade do Koto by Pingo — como seus dados são tratados.');
-  }, []);
+  usePageSEO('Política de Privacidade', 'Política de privacidade do Koto by Pingo — como seus dados são tratados.');
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">

@@ -1,0 +1,57 @@
+import { renderToString } from 'react-dom/server';
+import { ClerkProvider } from '@clerk/react';
+import App from './App';
+import { createWebAds } from './adapters/web/ads';
+import { createWebReminders } from './adapters/web/reminders';
+import { createWebSpeech } from './adapters/web/speech';
+import { PlatformProvider } from './contexts/PlatformContext';
+import { PageMetaCollector, type PageMeta } from './hooks/usePageSEO';
+import { pageDescription, pageTitle } from './utils/seo';
+import type { Platform } from './ports/platform';
+
+/**
+ * Build-time prerender entry (scripts/prerender.mjs). Renders one route the way a first-time,
+ * signed-out visitor sees it, so crawlers that run no JavaScript still get the page's text.
+ *
+ * The browser does not hydrate this markup: main.tsx mounts with createRoot, which replaces it.
+ * Progress lives in localStorage and the session in Clerk, neither of which exists here, so the
+ * client's first render would not match anyway.
+ */
+const platform: Platform = {
+  ads: createWebAds({ showPlaceholders: false }),
+  reminders: createWebReminders(),
+  speech: createWebSpeech(undefined),
+};
+
+export interface RenderedPage {
+  /** The markup that goes inside #root. */
+  html: string;
+  /** The full <title>, or null when the route declared none through usePageSEO. */
+  title: string | null;
+  description: string;
+}
+
+/**
+ * The Clerk provider renders signed-out on the server whatever the key, and loads nothing there;
+ * it is present only because components call Clerk's hooks. An empty key keeps the prerender
+ * working in CI, which builds without VITE_CLERK_PUBLISHABLE_KEY.
+ */
+const CLERK_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? '';
+
+export function render(path: string): RenderedPage {
+  const meta: PageMeta = {};
+  const html = renderToString(
+    <ClerkProvider publishableKey={CLERK_KEY}>
+      <PlatformProvider platform={platform}>
+        <PageMetaCollector.Provider value={meta}>
+          <App ssrPath={path} />
+        </PageMetaCollector.Provider>
+      </PlatformProvider>
+    </ClerkProvider>,
+  );
+  return {
+    html,
+    title: meta.title === undefined ? null : pageTitle(meta.title),
+    description: pageDescription(meta.description),
+  };
+}

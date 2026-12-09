@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useUser } from '@clerk/react';
 import { useLocation } from 'wouter';
-import { updatePageSEO } from '@/utils/seo';
+import { usePageSEO } from '@/hooks/usePageSEO';
 import { LandingHero } from '@/components/landing/LandingHero';
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection';
 import { ProductMockSection } from '@/components/landing/ProductMockSection';
@@ -22,12 +22,10 @@ export default function LandingPage() {
     }
   }, [user, setLocation]);
 
-  useEffect(() => {
-    updatePageSEO(
-      'Aprenda Japonês Grátis | Koto',
-      'Hiragana, katakana e vocabulário N5 em treinos diários, sem cadastro. Feito para brasileiros.'
-    );
-  }, []);
+  usePageSEO(
+    'Aprenda Japonês Grátis',
+    'Hiragana, katakana e vocabulário N5 em treinos diários, sem cadastro. Feito para brasileiros.',
+  );
 
   if (user) {
     return null;

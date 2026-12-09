@@ -129,7 +129,7 @@ actually done.
 - [docs/claude/patterns.md](docs/claude/patterns.md) — read when touching pages, layout, kana/vocab/kanji progress, kana modes, filters, hooks or the mascot
 - [docs/claude/how-to-add-content.md](docs/claude/how-to-add-content.md) — read when adding a page, vocabulary words or mock-exam questions
 - [docs/claude/storage-keys.md](docs/claude/storage-keys.md) — read when reading, adding or renaming a `koto:` localStorage key
-- [docs/claude/feature-docs.md](docs/claude/feature-docs.md) — read when working on auth, D1 sync, gamification, tracing, exams or `/aulas`
+- [docs/claude/feature-docs.md](docs/claude/feature-docs.md) — read when working on auth, D1 sync, gamification, tracing, exams or `/guias`
 - [docs/claude/brand.md](docs/claude/brand.md) — read when touching colors, fonts or the mascot's look
 - [docs/claude/ecosystem-and-todoist.md](docs/claude/ecosystem-and-todoist.md) — read when planning work or changing the Clerk + D1 pattern (mirrored in concursos-app)
 - [docs/claude/commit-hook.md](docs/claude/commit-hook.md) — read when committing, or when the commit-msg hook does not run

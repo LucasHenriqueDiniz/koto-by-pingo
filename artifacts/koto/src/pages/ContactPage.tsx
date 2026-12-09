@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react';
-import { updatePageSEO } from '../utils/seo';
+import { useState } from 'react';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 export function ContactPage() {
-  useEffect(() => {
-    updatePageSEO('Contato', 'Entre em contato com a equipe do Koto by Pingo.');
-  }, []);
+  usePageSEO('Contato', 'Entre em contato com a equipe do Koto by Pingo.');
 
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
