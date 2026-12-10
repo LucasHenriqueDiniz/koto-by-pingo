@@ -10,24 +10,29 @@
 // on both sides. Only the first screen of a route is covered: what a click reveals needs a browser.
 
 import { execFileSync } from 'node:child_process';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROUTES = [
-  '/', '/entrar', '/home',
-  '/kana', '/kana/aprender', '/kana/treinar', '/kana/revisar', '/kana/estatisticas', '/kana/configurar',
-  '/kanji', '/kanji/aprender', '/kanji/treinar', '/kanji/revisar', '/kanji/estatisticas', '/kanji/configurar',
-  '/guias', '/guias/hiragana-pronuncia', '/guias/katakana-portugues', '/guias/jlpt-n5',
-  '/vocabulario', '/vocabulario/treinar',
-  '/simulados', '/simulados/jlpt-n5-mini', '/simulados/jlpt-n4-mini',
-  '/progresso', '/configuracoes', '/sobre', '/privacidade', '/termos', '/contato', '/rota-que-nao-existe',
+const NOT_FOUND_ROUTE = '/rota-que-nao-existe';
+const APP_ROUTES = [
+  '/entrar', '/home',
+  '/kana/treinar', '/kana/revisar', '/kana/estatisticas', '/kana/configurar',
+  '/kanji/treinar', '/kanji/revisar', '/kanji/estatisticas', '/kanji/configurar',
+  '/vocabulario/treinar', '/progresso', '/configuracoes', NOT_FOUND_ROUTE,
 ];
 
 const [outDirArg, locale = 'pt-BR'] = process.argv.slice(2);
 if (!outDirArg) throw new Error('usage: node scripts/render-routes.mjs <outDir> [locale]');
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// The public pages, guide and exam slugs included, come from the sitemap the prerender uses, so a
+// renamed slug cannot leave this check rendering a "not found" page on both sides.
+const sitemap = await readFile(path.join(appRoot, 'public/sitemap.xml'), 'utf8');
+const sitemapRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
+if (sitemapRoutes.length === 0) throw new Error('render-routes: public/sitemap.xml lists no <loc>');
+const ROUTES = [...new Set([...sitemapRoutes, ...APP_ROUTES])];
 const outDir = path.resolve(outDirArg);
 const serverDir = path.join(appRoot, 'node_modules/.cache/render-routes', `${process.pid}-${Date.now()}`);
 
@@ -53,6 +58,9 @@ const { render } = await import(pathToFileURL(path.join(serverDir, 'entry-server
 for (const route of ROUTES) {
   Math.random = seededRandom(42);
   const page = render(route, locale);
+  if (page.notFound && route !== NOT_FOUND_ROUTE) {
+    throw new Error(`render-routes: ${route} rendered its "not found" state`);
+  }
   const file = path.join(outDir, locale, route === '/' ? 'index.html' : `${route.slice(1)}.html`);
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, `<title>${page.title}</title>\n<meta name="description" content="${page.description}">\n${page.html}\n`);
