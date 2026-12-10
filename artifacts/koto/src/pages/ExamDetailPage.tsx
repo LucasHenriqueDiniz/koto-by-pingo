@@ -129,7 +129,7 @@ export function ExamDetailPage() {
   const [isTimerActive, setIsTimerActive] = useState(false);
   const timerInterval = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  usePageSEO(exam ? `${exam.title} inspirado no JLPT` : 'Simulado não encontrado', exam?.description);
+  usePageSEO(exam ? `${exam.title} inspirado no JLPT` : 'Simulado não encontrado', exam?.description, { notFound: !exam });
 
   // A different exam in the URL starts over at its intro.
   useEffect(() => {

@@ -113,6 +113,9 @@ for (const { pathname } of urls) {
         'not have (it rendered the 404 page), or the page sets its title in an effect instead of usePageSEO.',
     );
   }
+  if (page.notFound) {
+    throw new Error(`prerender: ${pathname} rendered its "not found" state; the sitemap lists a slug the app does not have.`);
+  }
   const file = outputFile(pathname);
   const target = path.join(distDir, file);
   await mkdir(path.dirname(target), { recursive: true });

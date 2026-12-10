@@ -5,6 +5,8 @@ import { updatePageSEO } from '../utils/seo';
 export interface PageMeta {
   title?: string;
   description?: string;
+  /** The page is the "not found" state of a route with a parameter, such as an unknown slug. */
+  notFound?: boolean;
 }
 
 /**
@@ -20,11 +22,12 @@ export const PageMetaCollector = createContext<PageMeta | null>(null);
  * effect: the prerendered HTML takes its <title> and description from what this records, and an
  * effect never runs during the prerender.
  */
-export function usePageSEO(title?: string, description?: string): void {
+export function usePageSEO(title?: string, description?: string, options: { notFound?: boolean } = {}): void {
   const collector = useContext(PageMetaCollector);
   if (collector) {
     collector.title = title;
     collector.description = description;
+    collector.notFound = options.notFound ?? false;
   }
 
   useEffect(() => {

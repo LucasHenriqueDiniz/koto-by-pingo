@@ -29,6 +29,8 @@ export interface RenderedPage {
   /** The full <title>, or null when the route declared none through usePageSEO. */
   title: string | null;
   description: string;
+  /** True when the route rendered its "not found" state, such as a guide slug that does not exist. */
+  notFound: boolean;
 }
 
 /**
@@ -53,5 +55,6 @@ export function render(path: string): RenderedPage {
     html,
     title: meta.title === undefined ? null : pageTitle(meta.title),
     description: pageDescription(meta.description),
+    notFound: meta.notFound ?? false,
   };
 }

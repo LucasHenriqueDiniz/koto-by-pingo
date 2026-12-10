@@ -57,7 +57,7 @@ export function GuidePage() {
   const { slug } = useParams<{ slug: string }>();
   const guide = slug ? getGuideBySlug(slug) : undefined;
 
-  usePageSEO(guide?.title ?? 'Guia não encontrado', guide?.description);
+  usePageSEO(guide?.title ?? 'Guia não encontrado', guide?.description, { notFound: !guide });
 
   if (!guide) {
     return (
