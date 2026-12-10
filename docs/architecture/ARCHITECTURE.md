@@ -70,7 +70,7 @@ Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]
 
 **Decision.**
 - The interface speaks pt-BR and English. The strings live in `src/strings/<locale>/<namespace>.ts`. pt-BR is the source, and the English catalogue is typed as `typeof` it, so a missing or extra key fails `tsc`. `build` now runs `tsc` first, so it fails the build too.
-- The locale is the saved preference (Settings → Idioma: Automático, Português (Brasil), English). Under "Automático" it is the first device language that is Portuguese or English, and any other language falls back to pt-BR (`strings/locale.ts`, `pickLocale`). It is read in `main.tsx` and held by `contexts/LocaleContext.tsx`.
+- The locale is the saved preference (Settings → Idioma: Automático, Português (Brasil), English), and it starts as Português (Brasil). English is something the visitor picks, never something the device decides on its own: Googlebot and the AdSense crawler run with an English device, and following it would show them an English page while the site is reviewed and indexed in pt-BR. Under "Automático", chosen by hand, it is the first device language that is Portuguese or English, and any other language falls back to pt-BR (`strings/locale.ts`, `pickLocale`). It is read in `main.tsx` and held by `contexts/LocaleContext.tsx`.
 - Learning content carries both languages:
   - `meaningPt` and `meaningEn` on kana examples, kana words, kanji and vocabulary;
   - the mock exams use `LocalizedText` per field, and a Japanese answer option is written once with `sameInEveryLocale`.

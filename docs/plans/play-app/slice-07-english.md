@@ -6,7 +6,7 @@ kanban: ee1c79a4-f4a7-4e61-8d20-abd777579e23
 # Slice 7 — English UI and meanings
 
 **Delivers**
-- typed string catalogues, one pair per area: `src/strings/pt-BR/<namespace>.ts` (the source) and `src/strings/en/<namespace>.ts`. The locale comes from the device and can be overridden in Settings → Idioma;
+- typed string catalogues, one pair per area: `src/strings/pt-BR/<namespace>.ts` (the source) and `src/strings/en/<namespace>.ts`. The locale starts as pt-BR and is changed in Settings → Idioma (Automático, Português (Brasil), English); it does not follow the device unless the visitor picks Automático, so an English-language crawler still gets pt-BR;
 - `meaningEn` on 145 kanji and their 102 inline examples, 45 vocabulary words, 14 kana words and 46 kana examples;
 - English titles, prompts, options and explanations for the 32 mock-exam questions (16 each in N5 and N4, since PR #16 grew them from 12);
 - the CLAUDE.md product-language rule updated, as decision D9 in `docs/architecture/ARCHITECTURE.md`.

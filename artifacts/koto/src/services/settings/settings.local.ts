@@ -25,7 +25,9 @@ const DEFAULT_SETTINGS: AppSettings = {
   showRomajiEverywhere: false,
   dailyGoalMinutes: 15,
   autoCollapseSidebarInTraining: true,
-  language: 'auto',
+  // pt-BR until the visitor picks otherwise: a crawler with an English device (Googlebot, the
+  // AdSense review) must get the pt-BR page it indexes, not an English render of it.
+  language: 'pt-BR',
 };
 
 export function getSettings(): AppSettings {

@@ -10,7 +10,7 @@ export type Locale = (typeof LOCALES)[number];
 /** The product's language: what the prerendered HTML is in, and the fallback for any other device language. */
 export const DEFAULT_LOCALE: Locale = 'pt-BR';
 
-/** 'auto' follows the device; a locale pins the interface to it (Settings → Idioma). */
+/** A locale pins the interface to it; 'auto' follows the device. Both are picked in Settings → Idioma; the default is pt-BR. */
 export type LanguagePreference = 'auto' | Locale;
 
 /** A piece of content written once per locale. Leaving a locale out fails the typecheck, and so the build. */
