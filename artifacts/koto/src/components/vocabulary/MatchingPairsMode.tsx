@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
 import { recordWordAttempt } from '../../services/progress/progress.local';
+import { useLocale, useStrings } from '../../contexts/LocaleContext';
+import { meaningIn, type Locale } from '../../strings/locale';
 
 type PairMode = 'reading' | 'meaning' | 'reading_and_meaning';
 
@@ -14,35 +16,31 @@ interface MatchingPairsModeProps {
 
 type PairState = 'idle' | 'selected' | 'correct' | 'wrong';
 
+/** One card of a pair. Its text is derived at render time, so a meaning always shows in the current locale. */
 interface PairItem {
   wordId: string;
-  displayText: string;
+  word: VocabularyWord;
   state: PairState;
 }
 
 const BATCH_SIZE = 6;
 
-function buildBatch(words: VocabularyWord[], pairMode: PairMode): { left: PairItem[]; right: PairItem[] } {
+function buildBatch(words: VocabularyWord[]): { left: PairItem[]; right: PairItem[] } {
   const batch = shuffle([...words]).slice(0, BATCH_SIZE);
-  const left: PairItem[] = batch.map(w => ({
-    wordId: w.id,
-    displayText: w.japanese,
-    state: 'idle',
-  }));
-  const right: PairItem[] = shuffle(batch.map(w => ({
-    wordId: w.id,
-    displayText: pairMode === 'reading'
-      ? w.romaji
-      : pairMode === 'meaning'
-      ? w.meaningPt
-      : `${w.romaji} — ${w.meaningPt}`,
-    state: 'idle' as PairState,
-  })));
-  return { left, right };
+  const toItem = (w: VocabularyWord): PairItem => ({ wordId: w.id, word: w, state: 'idle' });
+  return { left: batch.map(toItem), right: shuffle(batch.map(toItem)) };
+}
+
+function rightText(word: VocabularyWord, pairMode: PairMode, locale: Locale): string {
+  if (pairMode === 'reading') return word.romaji;
+  if (pairMode === 'meaning') return meaningIn(word, locale);
+  return `${word.romaji} — ${meaningIn(word, locale)}`;
 }
 
 export function MatchingPairsMode({ words, pairMode = 'reading_and_meaning', onAttempt }: MatchingPairsModeProps) {
-  const [batch, setBatch] = useState(() => buildBatch(words, pairMode));
+  const t = useStrings().vocabulary;
+  const { locale } = useLocale();
+  const [batch, setBatch] = useState(() => buildBatch(words));
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [correct, setCorrect] = useState(0);
   const [total, setTotal] = useState(0);
@@ -100,10 +98,10 @@ export function MatchingPairsMode({ words, pairMode = 'reading_and_meaning', onA
   }, [selectedLeft, batch, onAttempt]);
 
   const handleNewBatch = useCallback(() => {
-    setBatch(buildBatch(words, pairMode));
+    setBatch(buildBatch(words));
     setBatchDone(false);
     setSelectedLeft(null);
-  }, [words, pairMode]);
+  }, [words]);
 
   const getItemStyle = (item: PairItem, isLeft: boolean): string => {
     const isSelected = isLeft && item.wordId === selectedLeft;
@@ -120,17 +118,17 @@ export function MatchingPairsMode({ words, pairMode = 'reading_and_meaning', onA
           <p className="text-2xl font-bold text-foreground">
             {BATCH_SIZE}/{BATCH_SIZE}
           </p>
-          <p className="text-sm text-muted-foreground mt-1">Pares formados neste round</p>
+          <p className="text-sm text-muted-foreground mt-1">{t.pairs.roundDone}</p>
         </div>
         <div className="text-sm text-muted-foreground">
-          Sessão: {correct}/{total} correto{total !== 1 ? 's' : ''}
+          {t.pairs.sessionScore(correct, total)}
         </div>
         <button
           onClick={handleNewBatch}
           className="px-8 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm"
           data-testid="matching-pairs-next-batch-btn"
         >
-          Novo round
+          {t.pairs.newRound}
         </button>
       </div>
     );
@@ -141,14 +139,14 @@ export function MatchingPairsMode({ words, pairMode = 'reading_and_meaning', onA
       {/* Stats */}
       {total > 0 && (
         <div className="text-sm text-center text-muted-foreground">
-          {matched}/{batch.left.length} pares encontrados
+          {t.pairs.found(matched, batch.left.length)}
           {' — '}
-          Acertos: <strong className="text-foreground">{correct}/{total}</strong>
+          {t.session.correctLabel}<strong className="text-foreground">{correct}/{total}</strong>
         </div>
       )}
 
       <p className="text-xs text-muted-foreground text-center">
-        Clique em uma palavra japonesa, depois no par correspondente.
+        {t.pairs.instructions}
       </p>
 
       {/* Two-column grid */}
@@ -165,7 +163,7 @@ export function MatchingPairsMode({ words, pairMode = 'reading_and_meaning', onA
               style={{ fontFamily: "'Noto Sans JP', sans-serif", fontSize: '1.1rem' }}
               data-testid={`matching-left-${item.wordId}`}
             >
-              {item.displayText}
+              {item.word.japanese}
             </motion.button>
           ))}
         </div>
@@ -181,7 +179,7 @@ export function MatchingPairsMode({ words, pairMode = 'reading_and_meaning', onA
               className={`border-2 rounded-xl px-3 py-3 text-center transition-all text-xs font-medium leading-tight ${getItemStyle(item, false)}`}
               data-testid={`matching-right-${item.wordId}`}
             >
-              {item.displayText}
+              {rightText(item.word, pairMode, locale)}
             </motion.button>
           ))}
         </div>

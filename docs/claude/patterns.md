@@ -11,7 +11,6 @@ Main container: `<div className="max-w-6xl mx-auto px-4 py-6">`.
 ### Responsive layout
 ```
 Desktop (>= 1024px):   DesktopSidebar (fixed w-60) + main with lg:pl-60
-                       xl+ also shows RightStudyPanel
 Tablet (768–1023px):   no sidebar — MobileTopBar + MobileBottomNav (same pattern as mobile)
 Mobile (< 768px):      MobileTopBar + MobileBottomNav (pb-16 on main, up to lg)
 ```

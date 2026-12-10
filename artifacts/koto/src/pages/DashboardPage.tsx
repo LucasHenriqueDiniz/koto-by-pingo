@@ -18,6 +18,8 @@ import {
   AlertDialogTrigger,
 } from '../components/ui/alert-dialog';
 import { useKanjiFilters } from '../hooks/useKanjiFilters';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { meaningIn } from '../strings/locale';
 import { updatePageSEO } from '../utils/seo';
 import { getKanaByScript, getKanaByGroup } from '../data/kana';
 import { getKanjiByLevel, KANJI_LEVELS_AVAILABLE } from '../data/kanji';
@@ -48,9 +50,14 @@ export function DashboardPage() {
   const [kanaSet, setKanaSet] = useState<KanaScript>('hiragana');
   const [kanjiLevelView, setKanjiLevelView] = useState<KanjiJlptLevel>('N4');
   const { level: kanjiUserLevel } = useKanjiFilters();
+  const t = useStrings().app.progress;
+  const { locale } = useLocale();
 
   useEffect(() => {
-    updatePageSEO('Progresso', 'Acompanhe seu progresso nos estudos de japonês: kana, vocabulário e simulados.');
+    updatePageSEO(t.seoTitle, t.seoDescription);
+  }, [t]);
+
+  useEffect(() => {
     refresh();
   }, [refresh]);
 
@@ -81,19 +88,19 @@ export function DashboardPage() {
   if (isEmpty) {
     return (
       <div>
-        <PageHeader title="Progresso" description="Acompanhe sua evolução nos estudos." />
+        <PageHeader title={t.title} description={t.description} />
         <div className="max-w-6xl mx-auto px-4 py-16 flex flex-col items-center gap-4 text-center">
           <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center">
             <MaterialIcon name="trending_up" size={32} className="text-primary" />
           </div>
           <div>
-            <p className="text-base font-medium text-foreground">Nenhum treino registrado.</p>
+            <p className="text-base font-medium text-foreground">{t.empty.title}</p>
             <p className="text-sm text-[--color-text-secondary] mt-1">
-              Comece com kana para criar sua base, depois passe para vocabulário e simulados.
+              {t.empty.hint}
             </p>
           </div>
           <Link href="/kana/treinar" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold">
-            <MaterialIcon name="bolt" filled size={18} /> Começar agora
+            <MaterialIcon name="bolt" filled size={18} />{` ${t.empty.start}`}
           </Link>
         </div>
       </div>
@@ -102,7 +109,7 @@ export function DashboardPage() {
 
   return (
     <div>
-      <PageHeader title="Progresso" description="Acompanhe sua evolução nos estudos." />
+      <PageHeader title={t.title} description={t.description} />
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
         <SyncProgressBanner hasLocalProgress={!isEmpty} />
@@ -116,8 +123,8 @@ export function DashboardPage() {
               <span className="font-heading text-2xl font-extrabold text-foreground">{masteredCount}</span>
               <span className="text-xs font-semibold text-[--color-text-secondary]">/{basicKana.length} kana</span>
             </div>
-            <span className="text-xs font-semibold text-[--color-text-secondary]">Kana dominados</span>
-            <span className="text-[11px] font-semibold text-[hsl(var(--tertiary))] mt-1">{masteryPct}% do total completo</span>
+            <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.masteredKana}</span>
+            <span className="text-[11px] font-semibold text-[hsl(var(--tertiary))] mt-1">{t.stats.kanaComplete(masteryPct)}</span>
           </div>
 
           {/* Mastered kanji — REAL */}
@@ -127,8 +134,8 @@ export function DashboardPage() {
               <span className="font-heading text-2xl font-extrabold text-foreground">{kanjiStats.mastered}</span>
               <span className="text-xs font-semibold text-[--color-text-secondary]">/{kanjiStats.total} kanji</span>
             </div>
-            <span className="text-xs font-semibold text-[--color-text-secondary]">Kanji dominados</span>
-            <span className="text-[11px] font-semibold text-[hsl(var(--tertiary))] mt-1">{kanjiStats.seen} já vistos</span>
+            <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.masteredKanji}</span>
+            <span className="text-[11px] font-semibold text-[hsl(var(--tertiary))] mt-1">{t.stats.kanjiSeen(kanjiStats.seen)}</span>
           </div>
 
           {/* Vocabulary — REAL */}
@@ -136,10 +143,10 @@ export function DashboardPage() {
             <MaterialIcon name="menu_book" filled size={24} className="text-primary" />
             <div className="flex items-baseline gap-1 mt-1">
               <span className="font-heading text-2xl font-extrabold text-foreground">{vocabStats.mastered}</span>
-              <span className="text-xs font-semibold text-[--color-text-secondary]">/{vocabStats.total} palavras</span>
+              <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.outOfWords(vocabStats.total)}</span>
             </div>
-            <span className="text-xs font-semibold text-[--color-text-secondary]">Vocabulário dominado</span>
-            <span className="text-[11px] font-semibold text-[hsl(var(--tertiary))] mt-1">{vocabStats.seen} já vistas</span>
+            <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.masteredVocabulary}</span>
+            <span className="text-[11px] font-semibold text-[hsl(var(--tertiary))] mt-1">{t.stats.wordsSeen(vocabStats.seen)}</span>
           </div>
 
           {/* Weekly activity — REAL */}
@@ -147,10 +154,10 @@ export function DashboardPage() {
             <MaterialIcon name="schedule" filled size={24} className="text-primary" />
             <div className="flex items-baseline gap-1 mt-1">
               <span className="font-heading text-2xl font-extrabold text-foreground">{weeklyTotal}</span>
-              <span className="text-xs font-semibold text-[--color-text-secondary]">tentativas</span>
+              <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.attemptsUnit(weeklyTotal)}</span>
             </div>
-            <span className="text-xs font-semibold text-[--color-text-secondary]">Esta semana</span>
-            <span className="text-[11px] text-[--color-text-secondary] mt-1">Kana + kanji + vocabulário</span>
+            <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.thisWeek}</span>
+            <span className="text-[11px] text-[--color-text-secondary] mt-1">{t.stats.weekScope}</span>
           </div>
         </section>
 
@@ -160,9 +167,9 @@ export function DashboardPage() {
           <div className="bg-card border border-border rounded-2xl p-7">
             <div className="flex items-start justify-between gap-3 mb-4 flex-wrap">
               <div>
-                <h2 className="font-heading text-base font-bold text-foreground mb-0.5">Domínio de Kana</h2>
+                <h2 className="font-heading text-base font-bold text-foreground mb-0.5">{t.kanaMastery.title}</h2>
                 <p className="text-xs text-[--color-text-secondary]">
-                  {masteredCount} de {basicKana.length} dominados · {masteryPct}% completo · grupo básico
+                  {t.kanaMastery.summary(masteredCount, basicKana.length, masteryPct)}
                 </p>
               </div>
               <div className="flex gap-1.5">
@@ -214,15 +221,15 @@ export function DashboardPage() {
             <div className="flex items-center gap-5 mt-4 pt-3.5 border-t border-border flex-wrap">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-foreground" />
-                <span className="text-xs text-[--color-text-secondary]">Dominado ({masteredCount})</span>
+                <span className="text-xs text-[--color-text-secondary]">{t.legend.mastered(masteredCount)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-accent border border-[#fecaca]" />
-                <span className="text-xs text-[--color-text-secondary]">Aprendendo ({learningCount})</span>
+                <span className="text-xs text-[--color-text-secondary]">{t.legend.learning(learningCount)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-background border border-border" />
-                <span className="text-xs text-[--color-text-secondary]">Novo</span>
+                <span className="text-xs text-[--color-text-secondary]">{t.legend.new}</span>
               </div>
             </div>
           </div>
@@ -230,18 +237,18 @@ export function DashboardPage() {
           {/* Right column */}
           <div className="flex flex-col gap-4">
             <div className="bg-card border border-border rounded-2xl p-5">
-              <h3 className="font-heading text-sm font-bold text-foreground mb-0.5">Atividade semanal</h3>
-              <p className="text-xs text-[--color-text-secondary] mb-4">{weeklyTotal} tentativas esta semana</p>
+              <h3 className="font-heading text-sm font-bold text-foreground mb-0.5">{t.weekly.title}</h3>
+              <p className="text-xs text-[--color-text-secondary] mb-4">{t.weekly.summary(weeklyTotal)}</p>
               <WeeklyActivityChart data={weekly} />
             </div>
 
             <div className="bg-card border border-border rounded-2xl p-5">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-heading text-sm font-bold text-foreground">Próximas revisões</h3>
-                <Link href="/kana/revisar" className="text-xs font-bold text-primary hover:underline">Ver todas →</Link>
+                <h3 className="font-heading text-sm font-bold text-foreground">{t.reviews.title}</h3>
+                <Link href="/kana/revisar" className="text-xs font-bold text-primary hover:underline">{t.reviews.seeAll}</Link>
               </div>
               {nextReviews.length === 0 ? (
-                <p className="text-xs text-[--color-text-secondary]">Nenhum kana difícil agora. Bom trabalho!</p>
+                <p className="text-xs text-[--color-text-secondary]">{t.reviews.none}</p>
               ) : (
                 <div className="flex flex-col gap-1.5">
                   {nextReviews.map(k => {
@@ -268,9 +275,9 @@ export function DashboardPage() {
           <section className="bg-card border border-border rounded-2xl p-7">
             <div className="flex items-start justify-between gap-3 mb-4 flex-wrap">
               <div>
-                <h2 className="font-heading text-base font-bold text-foreground mb-0.5">Domínio de Kanji</h2>
+                <h2 className="font-heading text-base font-bold text-foreground mb-0.5">{t.kanjiMastery.title}</h2>
                 <p className="text-xs text-[--color-text-secondary]">
-                  {kanjiMasteredCount} de {kanjiViewItems.length} dominados · {kanjiMasteryPct}% completo
+                  {t.kanjiMastery.summary(kanjiMasteredCount, kanjiViewItems.length, kanjiMasteryPct)}
                 </p>
               </div>
               <div className="flex gap-1.5">
@@ -306,7 +313,7 @@ export function DashboardPage() {
                     ? 'bg-accent border-[#fecaca] text-primary'
                     : 'bg-background border-border text-muted-foreground/40';
                 return (
-                  <div key={k.id} className={`rounded-lg border py-2 flex flex-col items-center gap-0.5 ${cellClass}`} title={k.meaningPt}>
+                  <div key={k.id} className={`rounded-lg border py-2 flex flex-col items-center gap-0.5 ${cellClass}`} title={meaningIn(k, locale)}>
                     <span className="font-japanese text-lg font-bold leading-none">{k.character}</span>
                     <span className="text-[9px] font-semibold opacity-60 tracking-wide uppercase">{k.onyomi[0] ?? k.kunyomi[0] ?? ''}</span>
                   </div>
@@ -317,15 +324,15 @@ export function DashboardPage() {
             <div className="flex items-center gap-5 mt-4 pt-3.5 border-t border-border flex-wrap">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-foreground" />
-                <span className="text-xs text-[--color-text-secondary]">Dominado ({kanjiMasteredCount})</span>
+                <span className="text-xs text-[--color-text-secondary]">{t.legend.mastered(kanjiMasteredCount)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-accent border border-[#fecaca]" />
-                <span className="text-xs text-[--color-text-secondary]">Aprendendo ({kanjiLearningCount})</span>
+                <span className="text-xs text-[--color-text-secondary]">{t.legend.learning(kanjiLearningCount)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-background border border-border" />
-                <span className="text-xs text-[--color-text-secondary]">Novo</span>
+                <span className="text-xs text-[--color-text-secondary]">{t.legend.new}</span>
               </div>
             </div>
           </section>
@@ -335,18 +342,18 @@ export function DashboardPage() {
         <section className="bg-card border border-border rounded-2xl p-7">
           <div className="flex items-start justify-between flex-wrap gap-3 mb-5">
             <div>
-              <h2 className="font-heading text-base font-bold text-foreground mb-0.5">Calendário de atividade</h2>
-              <p className="text-xs text-[--color-text-secondary]">Últimas {heatmap.length} semanas</p>
+              <h2 className="font-heading text-base font-bold text-foreground mb-0.5">{t.calendar.title}</h2>
+              <p className="text-xs text-[--color-text-secondary]">{t.calendar.lastWeeks(heatmap.length)}</p>
             </div>
             <div className="flex items-center gap-1">
-              <span className="text-[11px] text-[--color-text-secondary] mr-0.5">menos</span>
+              <span className="text-[11px] text-[--color-text-secondary] mr-0.5">{t.calendar.less}</span>
               {HEATMAP_COLORS.map(c => <span key={c} className={`w-3.5 h-3.5 rounded-[3px] ${c}`} />)}
-              <span className="text-[11px] text-[--color-text-secondary] ml-0.5">mais</span>
+              <span className="text-[11px] text-[--color-text-secondary] ml-0.5">{t.calendar.more}</span>
             </div>
           </div>
           <div className="flex gap-1 overflow-x-auto">
             <div className="flex flex-col gap-1 mr-0.5 flex-shrink-0">
-              {['Sg', 'Te', 'Qa', 'Qi', 'Sx', 'Sb', 'Do'].map((d, i) => (
+              {t.calendar.weekdays.map((d, i) => (
                 <div key={i} className="w-5 h-4 flex items-center justify-center text-[8px] font-semibold text-[--color-text-secondary]">{d}</div>
               ))}
             </div>
@@ -358,7 +365,7 @@ export function DashboardPage() {
                     <div
                       key={day.date}
                       className={`w-4 h-4 rounded-[3px] ${HEATMAP_COLORS[level]} ${day.isToday ? 'ring-2 ring-primary' : ''}`}
-                      title={`${day.date}: ${day.count} tentativas`}
+                      title={t.calendar.dayTitle(day.date, day.count)}
                     />
                   );
                 })}
@@ -373,8 +380,8 @@ export function DashboardPage() {
         <div className="border-t border-border pt-6">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
-              <p className="text-sm font-medium text-foreground">Resetar progresso</p>
-              <p className="text-xs text-[--color-text-secondary]">Remove todos os dados de treino do dispositivo.</p>
+              <p className="text-sm font-medium text-foreground">{t.reset.title}</p>
+              <p className="text-xs text-[--color-text-secondary]">{t.reset.description}</p>
             </div>
             <AlertDialog>
               <AlertDialogTrigger asChild>
@@ -383,24 +390,24 @@ export function DashboardPage() {
                   data-testid="reset-progress-btn"
                 >
                   <MaterialIcon name="restart_alt" size={16} />
-                  Resetar
+                  {t.reset.button}
                 </button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Resetar todo o progresso?</AlertDialogTitle>
+                  <AlertDialogTitle>{t.reset.confirmTitle}</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Isso apaga permanentemente suas tentativas de kana, kanji, vocabulário e simulados salvas neste dispositivo. Essa ação não pode ser desfeita.
+                    {t.reset.confirmDescription}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                  <AlertDialogCancel>{t.reset.cancel}</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={reset}
                     className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     data-testid="reset-progress-confirm"
                   >
-                    Confirmar reset
+                    {t.reset.confirm}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

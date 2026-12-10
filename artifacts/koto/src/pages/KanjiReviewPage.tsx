@@ -9,6 +9,8 @@ import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
 import { AdSlot } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { meaningIn } from '../strings/locale';
 
 const DISPLAY_LIMIT = 24;
 
@@ -18,10 +20,11 @@ function resolveItems(ids: string[]): KanjiItem[] {
 }
 
 function MiniCard({ item }: { item: KanjiItem }) {
+  const { locale } = useLocale();
   return (
     <div className="flex flex-col items-center justify-center w-20 h-20 rounded-2xl border-2 border-border bg-card shadow-sm" data-testid="kanji-character-card">
       <span className="text-3xl font-medium" style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{item.character}</span>
-      <span className="text-[10px] text-muted-foreground mt-1 text-center px-1 truncate w-full">{item.meaningPt}</span>
+      <span className="text-[10px] text-muted-foreground mt-1 text-center px-1 truncate w-full">{meaningIn(item, locale)}</span>
     </div>
   );
 }
@@ -29,10 +32,11 @@ function MiniCard({ item }: { item: KanjiItem }) {
 export function KanjiReviewPage() {
   const [, setLocation] = useLocation();
   const [, setOnlyWeak] = useLocalStorage('kanji_only_weak', false);
+  const review = useStrings().kanji.review;
 
   useEffect(() => {
-    updatePageSEO('Revisar Kanji', 'Revise os kanji difíceis, nunca vistos e os que você já domina.');
-  }, []);
+    updatePageSEO(review.seoTitle, review.seoDescription);
+  }, [review.seoTitle, review.seoDescription]);
 
   const allIds = useMemo(() => allKanji.map(k => k.id), []);
   const weakItems = useMemo(() => resolveItems(getWeakKanji(allIds, 100)), [allIds]);
@@ -46,7 +50,7 @@ export function KanjiReviewPage() {
 
   return (
     <div>
-      <PageHeader title="Revisar Kanji" description="Foque nos kanji difíceis, nunca vistos e veja os que você já domina." color="#F59F00" />
+      <PageHeader title={review.title} description={review.description} color="#F59F00" />
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
         <KanjiSubNav />
@@ -57,10 +61,10 @@ export function KanjiReviewPage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <h2 className="font-heading text-lg font-bold text-foreground">
-                Difíceis <span className="text-[--color-text-secondary] font-normal text-base">({weakItems.length})</span>
+                {`${review.weakTitle} `}<span className="text-[--color-text-secondary] font-normal text-base">({weakItems.length})</span>
               </h2>
               <p className="text-xs text-[--color-text-secondary] mt-0.5">
-                Pelo menos 3 tentativas e menos de 60% de acerto.
+                {review.weakRule}
               </p>
             </div>
             {weakItems.length > 0 && (
@@ -70,12 +74,12 @@ export function KanjiReviewPage() {
                 data-testid="kanji-review-practice-weak-btn"
               >
                 <MaterialIcon name="bolt" filled size={16} />
-                Praticar agora
+                {review.practiceNow}
               </button>
             )}
           </div>
           {weakItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nenhum kanji com baixa precisão no momento. Continue treinando!</p>
+            <p className="text-sm text-muted-foreground">{review.weakEmpty}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {weakItems.slice(0, DISPLAY_LIMIT).map(item => {
@@ -89,7 +93,7 @@ export function KanjiReviewPage() {
               })}
               {weakItems.length > DISPLAY_LIMIT && (
                 <div className="flex items-center justify-center text-sm text-muted-foreground px-3">
-                  +{weakItems.length - DISPLAY_LIMIT} mais
+                  +{weakItems.length - DISPLAY_LIMIT}{review.more}
                 </div>
               )}
             </div>
@@ -99,12 +103,12 @@ export function KanjiReviewPage() {
         <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground">
-              Nunca vistos <span className="text-[--color-text-secondary] font-normal text-base">({neverSeenItems.length})</span>
+              {`${review.neverSeenTitle} `}<span className="text-[--color-text-secondary] font-normal text-base">({neverSeenItems.length})</span>
             </h2>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">Kanji que você ainda não treinou nenhuma vez.</p>
+            <p className="text-xs text-[--color-text-secondary] mt-0.5">{review.neverSeenRule}</p>
           </div>
           {neverSeenItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Você já praticou todos os kanji ao menos uma vez.</p>
+            <p className="text-sm text-muted-foreground">{review.neverSeenEmpty}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {neverSeenItems.slice(0, DISPLAY_LIMIT).map(item => (
@@ -112,7 +116,7 @@ export function KanjiReviewPage() {
               ))}
               {neverSeenItems.length > DISPLAY_LIMIT && (
                 <div className="flex items-center justify-center text-sm text-muted-foreground px-3">
-                  +{neverSeenItems.length - DISPLAY_LIMIT} mais
+                  +{neverSeenItems.length - DISPLAY_LIMIT}{review.more}
                 </div>
               )}
             </div>
@@ -122,12 +126,12 @@ export function KanjiReviewPage() {
         <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground">
-              Dominados <span className="text-[--color-text-secondary] font-normal text-base">({masteredItems.length})</span>
+              {`${review.masteredTitle} `}<span className="text-[--color-text-secondary] font-normal text-base">({masteredItems.length})</span>
             </h2>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">Pelo menos 5 tentativas e 85% ou mais de acerto.</p>
+            <p className="text-xs text-[--color-text-secondary] mt-0.5">{review.masteredRule}</p>
           </div>
           {masteredItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Continue treinando para dominar seus primeiros kanji.</p>
+            <p className="text-sm text-muted-foreground">{review.masteredEmpty}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {masteredItems.slice(0, DISPLAY_LIMIT).map(item => (
@@ -135,7 +139,7 @@ export function KanjiReviewPage() {
               ))}
               {masteredItems.length > DISPLAY_LIMIT && (
                 <div className="flex items-center justify-center text-sm text-muted-foreground px-3">
-                  +{masteredItems.length - DISPLAY_LIMIT} mais
+                  +{masteredItems.length - DISPLAY_LIMIT}{review.more}
                 </div>
               )}
             </div>

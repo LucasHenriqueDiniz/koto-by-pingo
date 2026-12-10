@@ -1,6 +1,8 @@
 import type { VocabularyWord } from '../../types/vocabulary';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { usePlatform } from '../../contexts/PlatformContext';
+import { useLocale, useStrings } from '../../contexts/LocaleContext';
+import { meaningIn } from '../../strings/locale';
 
 interface WordListCardProps {
   word: VocabularyWord;
@@ -11,6 +13,8 @@ interface WordListCardProps {
 
 export function WordListCard({ word, mastery, categoryLabel }: WordListCardProps) {
   const { speech } = usePlatform();
+  const t = useStrings().vocabulary.wordList;
+  const { locale } = useLocale();
   const handleSpeak = () => speech.speak(word.kana, 0.85);
 
   return (
@@ -25,7 +29,7 @@ export function WordListCard({ word, mastery, categoryLabel }: WordListCardProps
             <span className="text-[--color-text-secondary] opacity-40">•</span>
             <span className="text-sm text-[--color-text-secondary] italic">{word.romaji}</span>
           </div>
-          <h4 className="font-heading text-lg font-bold text-foreground truncate">{word.meaningPt}</h4>
+          <h4 className="font-heading text-lg font-bold text-foreground truncate">{meaningIn(word, locale)}</h4>
           <div className="flex gap-2 mt-2 flex-wrap">
             <span className="px-2 py-0.5 bg-[hsl(var(--tertiary))]/15 text-[hsl(var(--tertiary))] rounded text-xs font-medium">{categoryLabel}</span>
             <span className="px-2 py-0.5 bg-muted text-[--color-text-secondary] rounded text-xs font-medium">{word.level}</span>
@@ -35,7 +39,7 @@ export function WordListCard({ word, mastery, categoryLabel }: WordListCardProps
 
       <div className="flex items-center gap-4 flex-shrink-0">
         <div className="flex flex-col items-end">
-          <span className="text-xs text-[--color-text-secondary] uppercase mb-1">Domínio</span>
+          <span className="text-xs text-[--color-text-secondary] uppercase mb-1">{t.mastery}</span>
           <div className="flex gap-1">
             {Array.from({ length: 5 }).map((_, i) => (
               <span key={i} className={`w-2 h-2 rounded-full ${i < mastery ? 'bg-primary' : 'bg-muted'}`} />
@@ -44,7 +48,7 @@ export function WordListCard({ word, mastery, categoryLabel }: WordListCardProps
         </div>
         <button
           onClick={handleSpeak}
-          aria-label={`Ouvir ${word.kana}`}
+          aria-label={t.listen(word.kana)}
           className="p-3 text-[--color-text-secondary] hover:text-primary hover:bg-accent transition-colors rounded-full"
         >
           <MaterialIcon name="volume_up" size={22} />

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { KanaItem } from '../../types/kana';
 import { getKanaStatsMap } from '../../services/progress/progress.local';
+import { useStrings } from '../../contexts/LocaleContext';
 
 interface BentoCharacterGridProps {
   items: KanaItem[];
@@ -17,6 +18,7 @@ function classify(attempts: number, correct: number): MasteryState {
 /** Bento grid of every kana in the filter, with a visual mastery state (real data). */
 export function BentoCharacterGrid({ items }: BentoCharacterGridProps) {
   const statsMap = useMemo(() => getKanaStatsMap(), []);
+  const neverSeen = useStrings().kana.grid.neverSeen;
 
   return (
     <div className="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-12 gap-2">
@@ -38,7 +40,7 @@ export function BentoCharacterGrid({ items }: BentoCharacterGridProps) {
           <div key={kana.id} className="group">
             <div
               className={`aspect-square rounded-md border flex flex-col items-center justify-center relative transition-all group-hover:border-primary group-hover:shadow-sm ${cellClass}`}
-              title={`${kana.romaji.toUpperCase()} — ${attempts > 0 ? `${Math.round(ratio * 100)}% (${attempts}x)` : 'nunca visto'}`}
+              title={`${kana.romaji.toUpperCase()} — ${attempts > 0 ? `${Math.round(ratio * 100)}% (${attempts}x)` : neverSeen}`}
             >
               <span className="text-base font-bold text-foreground font-japanese">{kana.character}</span>
               {attempts > 0 && (

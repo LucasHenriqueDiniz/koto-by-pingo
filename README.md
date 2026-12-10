@@ -68,7 +68,6 @@ artifacts/koto/src/
                    KanaSubNav, modes/ (the 7 kana training modes)
     vocabulary/  — FlashcardMode, WordSelectionMode, MatchingPairsMode,
                    TranslationQuizMode, VocabularyCard, VocabularyQuiz
-    quiz/        — QuizCard, MultipleChoiceQuestion, ResultSummary
   pages/         — every page of the app (including KanaHubPage and the 5 /kana/* sub-pages)
   data/          — kana.ts, kanaWords.ts, vocabulary.ts, mockExams.ts
   hooks/         — useLocalStorage, useStudyProgress, useKanaQueue, useKanaTrainer, useKanaFilters

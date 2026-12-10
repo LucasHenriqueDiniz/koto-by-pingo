@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { vocabulary, categories } from '../data/vocabulary';
+import { vocabulary, categories, categoryLabel } from '../data/vocabulary';
 import type { VocabularyWord } from '../types/vocabulary';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
@@ -11,17 +11,20 @@ import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
 import { getWordProgressMap } from '../services/progress/progress.local';
 import type { WordProgressRecord } from '../services/progress/progress.types';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { meaningIn } from '../strings/locale';
 
-const categoryLabels: Record<string, { label: string; emoji: string }> = {
-  saudações: { label: 'Saudações', emoji: '👋' },
-  números: { label: 'Números', emoji: '🔢' },
-  família: { label: 'Família', emoji: '👨‍👩‍👧' },
-  comida: { label: 'Comida', emoji: '🍱' },
-  cores: { label: 'Cores', emoji: '🎨' },
-  tempo: { label: 'Tempo', emoji: '🕐' },
-  lugares: { label: 'Lugares', emoji: '📍' },
-  verbos: { label: 'Verbos', emoji: '⚡' },
-  adjetivos: { label: 'Adjetivos', emoji: '✨' },
+/** Keyed by the stored category value; the labels live in the vocabulary catalogue. */
+const categoryEmoji: Record<string, string> = {
+  saudações: '👋',
+  números: '🔢',
+  família: '👨‍👩‍👧',
+  comida: '🍱',
+  cores: '🎨',
+  tempo: '🕐',
+  lugares: '📍',
+  verbos: '⚡',
+  adjetivos: '✨',
 };
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
@@ -43,20 +46,24 @@ function masteryOf(word: VocabularyWord, map: Record<string, WordProgressRecord>
   return Math.max(1, Math.round((rec.correct / rec.attempts) * 5));
 }
 
-const STATUS_STYLES: Record<Status, { strip: string; badge: string; label: string }> = {
-  mastered: { strip: 'bg-[hsl(var(--tertiary))]', badge: 'bg-[hsl(var(--tertiary))]/15 text-[hsl(var(--tertiary))]', label: 'Dominada' },
-  learning: { strip: 'bg-primary', badge: 'bg-accent text-primary', label: 'Aprendendo' },
-  new: { strip: 'bg-border', badge: 'bg-muted text-[--color-text-secondary]', label: 'Nova' },
+const STATUS_STYLES: Record<Status, { strip: string; badge: string }> = {
+  mastered: { strip: 'bg-[hsl(var(--tertiary))]', badge: 'bg-[hsl(var(--tertiary))]/15 text-[hsl(var(--tertiary))]' },
+  learning: { strip: 'bg-primary', badge: 'bg-accent text-primary' },
+  new: { strip: 'bg-border', badge: 'bg-muted text-[--color-text-secondary]' },
 };
 
 export function VocabularyLibraryPage() {
+  const t = useStrings().vocabulary;
+  const lib = t.library;
+  const { locale } = useLocale();
+  const labelOf = (category: string) => categoryLabel(t.categories, category);
   const [query, setQuery] = useState('');
   const [level, setLevel] = useState('N5');
   const [category, setCategory] = useState('todas');
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [page, setPage] = useState(1);
 
-  usePageSEO('Vocabulário — Biblioteca', 'Explore o vocabulário japonês N5: busque, filtre por categoria e ouça a pronúncia de cada palavra.');
+  usePageSEO(lib.seoTitle, lib.seoDescription);
 
   const progressMap = useMemo(() => getWordProgressMap(), []);
   // Only the levels that have words get a tab, in JLPT order.
@@ -76,10 +83,10 @@ export function VocabularyLibraryPage() {
         w.japanese.toLowerCase().includes(q) ||
         w.kana.toLowerCase().includes(q) ||
         w.romaji.toLowerCase().includes(q) ||
-        w.meaningPt.toLowerCase().includes(q)
+        meaningIn(w, locale).toLowerCase().includes(q)
       );
     });
-  }, [levelWords, query, category]);
+  }, [levelWords, query, category, locale]);
 
   const pageSize = view === 'grid' ? PAGE_SIZE_GRID : PAGE_SIZE_LIST;
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -92,14 +99,14 @@ export function VocabularyLibraryPage() {
 
   return (
     <div>
-      <PageHeader title="Vocabulário" description="Explore e ouça as palavras do seu caminho.">
+      <PageHeader title={lib.title} description={lib.description}>
         <Link
           href="/vocabulario/treinar"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
           data-testid="vocab-train-cta"
         >
           <MaterialIcon name="sports_esports" filled size={18} />
-          Treinar
+          {lib.practiceCta}
         </Link>
       </PageHeader>
 
@@ -110,15 +117,17 @@ export function VocabularyLibraryPage() {
             <span className="text-[180px] font-bold leading-none">語</span>
           </div>
           <div className="flex-1 relative z-10 w-full">
-            <h2 className="font-heading text-xl font-bold text-background mb-1.5">Banco de palavras</h2>
-            <p className="text-sm text-background/60 mb-5">{levelWords.length} palavras · {masteredCount} dominadas</p>
+            <h2 className="font-heading text-xl font-bold text-background mb-1.5">{lib.wordBank}</h2>
+            <p className="text-sm text-background/60 mb-5">
+              {levelWords.length}{lib.wordCountSuffix(levelWords.length)}{masteredCount}{lib.masteredCountSuffix(masteredCount)}
+            </p>
             <div className="flex items-center bg-background/10 border border-background/20 rounded-xl px-4 max-w-md focus-within:border-background/50 transition-colors">
               <MaterialIcon name="search" size={20} className="text-background/50 flex-shrink-0" />
               <input
                 value={query}
                 onChange={e => { setQuery(e.target.value); resetPage(); }}
                 className="flex-1 border-none py-3 px-2.5 text-sm bg-transparent text-background placeholder:text-background/50 outline-none"
-                placeholder="Buscar por palavra, kana ou significado…"
+                placeholder={lib.searchPlaceholder}
                 type="text"
                 data-testid="vocab-search"
               />
@@ -132,15 +141,15 @@ export function VocabularyLibraryPage() {
           <div className="flex gap-3 relative z-10 flex-shrink-0">
             <div className="bg-background/[0.08] border border-background/10 rounded-xl px-5 py-4 text-center min-w-[80px]">
               <div className="font-heading text-2xl font-extrabold text-background">{masteredCount}</div>
-              <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">Dominadas</div>
+              <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">{lib.stats.mastered}</div>
             </div>
             <div className="bg-background/[0.08] border border-background/10 rounded-xl px-5 py-4 text-center min-w-[80px]">
               <div className="font-heading text-2xl font-extrabold text-primary">{learningCount}</div>
-              <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">Aprendendo</div>
+              <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">{lib.stats.learning}</div>
             </div>
             <div className="bg-background/[0.08] border border-background/10 rounded-xl px-5 py-4 text-center min-w-[80px]">
               <div className="font-heading text-2xl font-extrabold text-background/40">{newCount}</div>
-              <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">Novas</div>
+              <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">{lib.stats.new}</div>
             </div>
           </div>
         </section>
@@ -175,10 +184,10 @@ export function VocabularyLibraryPage() {
                 category === 'todas' ? 'bg-primary border-primary text-primary-foreground' : 'bg-card border-border text-[--color-text-secondary] hover:border-primary hover:text-primary'
               }`}
             >
-              Todas
+              {lib.allCategories}
             </button>
             {categories.map(cat => {
-              const meta = categoryLabels[cat] ?? { label: cat, emoji: '' };
+              const emoji = categoryEmoji[cat] ?? '';
               const active = category === cat;
               return (
                 <button
@@ -188,8 +197,8 @@ export function VocabularyLibraryPage() {
                     active ? 'bg-primary border-primary text-primary-foreground' : 'bg-card border-border text-[--color-text-secondary] hover:border-primary hover:text-primary'
                   }`}
                 >
-                  {meta.emoji && <span>{meta.emoji}</span>}
-                  {meta.label}
+                  {emoji && <span>{emoji}</span>}
+                  {labelOf(cat)}
                 </button>
               );
             })}
@@ -200,14 +209,14 @@ export function VocabularyLibraryPage() {
               <button
                 onClick={() => { setView('grid'); resetPage(); }}
                 className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors ${view === 'grid' ? 'bg-primary text-primary-foreground' : 'text-[--color-text-secondary] hover:text-foreground'}`}
-                aria-label="Visualização em grade"
+                aria-label={lib.gridView}
               >
                 <MaterialIcon name="grid_view" size={18} />
               </button>
               <button
                 onClick={() => { setView('list'); resetPage(); }}
                 className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors ${view === 'list' ? 'bg-primary text-primary-foreground' : 'text-[--color-text-secondary] hover:text-foreground'}`}
-                aria-label="Visualização em lista"
+                aria-label={lib.listView}
               >
                 <MaterialIcon name="view_list" size={18} />
               </button>
@@ -220,13 +229,13 @@ export function VocabularyLibraryPage() {
           <div className="flex items-center gap-2.5 px-4 py-2.5 bg-accent border border-primary/30 rounded-xl">
             <MaterialIcon name="filter_list" filled size={18} className="text-primary" />
             <span className="text-sm font-semibold text-primary flex-1">
-              {filtered.length} palavra{filtered.length !== 1 ? 's' : ''}
-              {category !== 'todas' && ` · ${categoryLabels[category]?.label ?? category}`}
+              {lib.filteredCount(filtered.length)}
+              {category !== 'todas' && ` · ${labelOf(category)}`}
               {query.trim() && ` · "${query.trim()}"`}
             </span>
             <button onClick={clearFilters} className="flex items-center gap-1 text-xs font-bold text-primary hover:opacity-70">
               <MaterialIcon name="close" size={16} />
-              Limpar filtro
+              {lib.clearFilter}
             </button>
           </div>
         )}
@@ -235,10 +244,10 @@ export function VocabularyLibraryPage() {
         {pageItems.length === 0 ? (
           <div className="flex flex-col items-center gap-3 py-20 text-center">
             <MaterialIcon name="search_off" size={64} className="text-border" />
-            <h3 className="font-heading text-xl font-bold text-foreground">Nenhuma palavra encontrada</h3>
-            <p className="text-sm text-[--color-text-secondary]">Tente outro termo ou limpe os filtros.</p>
+            <h3 className="font-heading text-xl font-bold text-foreground">{lib.emptyTitle}</h3>
+            <p className="text-sm text-[--color-text-secondary]">{lib.emptyHint}</p>
             <button onClick={clearFilters} className="mt-1 px-6 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-bold">
-              Limpar filtros
+              {lib.clearFilters}
             </button>
           </div>
         ) : view === 'grid' ? (
@@ -246,20 +255,20 @@ export function VocabularyLibraryPage() {
             {pageItems.map(word => {
               const status = statusOf(word, progressMap);
               const s = STATUS_STYLES[status];
-              const meta = categoryLabels[word.category] ?? { label: word.category, emoji: '' };
+              const emoji = categoryEmoji[word.category] ?? '';
               return (
                 <div key={word.id} className="bg-card border border-card-border rounded-2xl overflow-hidden hover:border-primary hover:shadow-sm hover:-translate-y-0.5 transition-all">
                   <div className={`h-1 ${s.strip}`} />
                   <div className="p-4">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <span className="font-japanese text-3xl font-bold text-foreground leading-none">{word.japanese}</span>
-                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0 ${s.badge}`}>{s.label}</span>
+                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0 ${s.badge}`}>{lib.status[status]}</span>
                     </div>
                     <p className="font-japanese text-xs text-[--color-text-secondary] mb-2">{word.kana}</p>
-                    <p className="text-sm font-semibold text-foreground leading-snug">{word.meaningPt}</p>
+                    <p className="text-sm font-semibold text-foreground leading-snug">{meaningIn(word, locale)}</p>
                     <div className="flex items-center justify-between mt-3">
                       <span className="text-[11px] font-semibold px-2 py-0.5 bg-background border border-border rounded-full text-[--color-text-secondary] whitespace-nowrap">
-                        {meta.emoji} {meta.label}
+                        {emoji} {labelOf(word.category)}
                       </span>
                       <button className="w-7 h-7 rounded-full border border-border flex items-center justify-center text-[--color-text-secondary] hover:border-primary hover:text-primary hover:bg-accent transition-colors">
                         <MaterialIcon name="volume_up" size={16} />
@@ -277,7 +286,7 @@ export function VocabularyLibraryPage() {
                 key={word.id}
                 word={word}
                 mastery={masteryOf(word, progressMap)}
-                categoryLabel={categoryLabels[word.category]?.label ?? word.category}
+                categoryLabel={labelOf(word.category)}
               />
             ))}
           </section>
@@ -290,7 +299,7 @@ export function VocabularyLibraryPage() {
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={safePage === 1}
               className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card text-[--color-text-secondary] hover:border-primary hover:text-primary transition-all disabled:opacity-40"
-              aria-label="Página anterior"
+              aria-label={lib.previousPage}
             >
               <MaterialIcon name="chevron_left" size={20} />
             </button>
@@ -311,7 +320,7 @@ export function VocabularyLibraryPage() {
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={safePage === totalPages}
               className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card text-[--color-text-secondary] hover:border-primary hover:text-primary transition-all disabled:opacity-40"
-              aria-label="Próxima página"
+              aria-label={lib.nextPage}
             >
               <MaterialIcon name="chevron_right" size={20} />
             </button>

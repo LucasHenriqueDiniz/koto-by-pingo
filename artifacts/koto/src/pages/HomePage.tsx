@@ -6,31 +6,35 @@ import { updatePageSEO } from '../utils/seo';
 import { getKanaStats, getKanaAccuracy, getWeeklyActivity } from '../services/progress/progress.local';
 import { getWordOfDay } from '../utils/dailyWord';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { meaningIn } from '../strings/locale';
+import type { Strings } from '../strings';
 import type { KanaTrainingMode } from '../types/kana';
 
+/** A kana training mode that has a quick-start button, and so a label in the catalogue. */
+type QuickModeId = Extract<KanaTrainingMode, keyof Strings['app']['home']['quickModes']>;
+
 interface QuickMode {
-  mode: KanaTrainingMode;
-  label: string;
+  mode: QuickModeId;
   icon: MaterialIconName;
 }
 
 const QUICK_MODES: QuickMode[] = [
-  { mode: 'flashcards', label: 'Flashcards', icon: 'style' },
-  { mode: 'multiple_choice', label: 'Quiz', icon: 'quiz' },
-  { mode: 'listening', label: 'Escuta', icon: 'hearing' },
-  { mode: 'tracing', label: 'Desenhar', icon: 'stylus' },
+  { mode: 'flashcards', icon: 'style' },
+  { mode: 'multiple_choice', icon: 'quiz' },
+  { mode: 'listening', icon: 'hearing' },
+  { mode: 'tracing', icon: 'stylus' },
 ];
 
 export function HomePage() {
   const [, navigate] = useLocation();
   const [, setKanaMode] = useLocalStorage<KanaTrainingMode>('kana_train_mode', 'typing');
+  const home = useStrings().app.home;
+  const { locale } = useLocale();
 
   useEffect(() => {
-    updatePageSEO(
-      'Koto by Pingo — Seu painel de estudos de japonês',
-      'Continue de onde parou: treine kana, vocabulário e simulados com progresso real, no seu ritmo.',
-    );
-  }, []);
+    updatePageSEO(home.seoTitle, home.seoDescription);
+  }, [home]);
 
   const stats = getKanaStats();
   const accuracy = getKanaAccuracy();
@@ -54,13 +58,13 @@ export function HomePage() {
         className="flex items-center justify-between flex-wrap gap-4"
       >
         <div>
-          <h1 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground mb-2">Olá! Bom trabalho 🌸</h1>
+          <h1 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground mb-2">{home.greeting}</h1>
         </div>
         <Link
           href="/kana"
           className="flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-foreground font-semibold text-sm hover:border-primary hover:text-primary transition-colors"
         >
-          Treinar kana <MaterialIcon name="arrow_forward" size={18} />
+          {`${home.practiceKana} `}<MaterialIcon name="arrow_forward" size={18} />
         </Link>
       </motion.div>
 
@@ -72,8 +76,8 @@ export function HomePage() {
           <div className="relative overflow-hidden bg-primary rounded-2xl p-7 text-primary-foreground flex items-center gap-6">
             <div className="absolute -right-5 -bottom-8 font-japanese font-bold text-[160px] leading-none opacity-10 pointer-events-none select-none">さ</div>
             <div className="flex-1 relative z-10 min-w-0">
-              <div className="text-[11px] font-bold uppercase tracking-widest opacity-70 mb-2">Continue de onde parou</div>
-              <div className="font-heading text-xl font-extrabold mb-1">Treino de Kana</div>
+              <div className="text-[11px] font-bold uppercase tracking-widest opacity-70 mb-2">{home.resumeEyebrow}</div>
+              <div className="font-heading text-xl font-extrabold mb-1">{home.resumeTitle}</div>
               <div className="font-japanese text-lg tracking-widest opacity-85 mb-4">あ か さ た な</div>
               <div className="flex items-center gap-3">
                 <div className="flex-1 h-1 bg-white/25 rounded-full overflow-hidden">
@@ -86,13 +90,13 @@ export function HomePage() {
               href="/kana/treinar"
               className="relative z-10 flex items-center gap-1.5 bg-white/20 border border-white/30 px-5 py-3 rounded-full font-bold text-sm whitespace-nowrap hover:bg-white/30 transition-colors flex-shrink-0"
             >
-              Continuar <MaterialIcon name="arrow_forward" size={18} />
+              {`${home.resume} `}<MaterialIcon name="arrow_forward" size={18} />
             </Link>
           </div>
 
           {/* Quick access */}
           <div>
-            <div className="text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider mb-3.5">Acesso rápido</div>
+            <div className="text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider mb-3.5">{home.quickAccess}</div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {QUICK_MODES.map(q => (
                 <button
@@ -104,7 +108,7 @@ export function HomePage() {
                   <div className="w-11 h-11 bg-accent rounded-xl flex items-center justify-center text-primary">
                     <MaterialIcon name={q.icon} filled size={24} />
                   </div>
-                  <span className="text-sm font-bold text-foreground">{q.label}</span>
+                  <span className="text-sm font-bold text-foreground">{home.quickModes[q.mode]}</span>
                 </button>
               ))}
             </div>
@@ -113,17 +117,17 @@ export function HomePage() {
           {/* Mini stats */}
           <div className="grid grid-cols-3 gap-3">
             <div className="bg-card border border-border rounded-xl p-4">
-              <div className="text-[11px] text-[--color-text-secondary] font-semibold uppercase tracking-wider mb-1.5">Kana dominados</div>
+              <div className="text-[11px] text-[--color-text-secondary] font-semibold uppercase tracking-wider mb-1.5">{home.masteredKana}</div>
               <div className="font-heading text-xl font-extrabold text-foreground">
                 {stats.mastered}<span className="text-sm text-muted-foreground/50">/{stats.total}</span>
               </div>
             </div>
             <div className="bg-card border border-border rounded-xl p-4">
-              <div className="text-[11px] text-[--color-text-secondary] font-semibold uppercase tracking-wider mb-1.5">Precisão</div>
+              <div className="text-[11px] text-[--color-text-secondary] font-semibold uppercase tracking-wider mb-1.5">{home.accuracy}</div>
               <div className="font-heading text-xl font-extrabold text-[hsl(var(--tertiary))]">{accuracy}%</div>
             </div>
             <div className="bg-card border border-border rounded-xl p-4">
-              <div className="text-[11px] text-[--color-text-secondary] font-semibold uppercase tracking-wider mb-1.5">Hoje</div>
+              <div className="text-[11px] text-[--color-text-secondary] font-semibold uppercase tracking-wider mb-1.5">{home.today}</div>
               <div className="font-heading text-xl font-extrabold text-foreground">{todayCount}</div>
             </div>
           </div>
@@ -134,14 +138,14 @@ export function HomePage() {
           {/* Word of the day */}
           <div className="bg-foreground rounded-2xl overflow-hidden relative">
             <div className="p-5 pb-0 relative">
-              <div className="text-[10px] font-bold tracking-widest uppercase text-background/50 mb-3">Palavra do dia</div>
+              <div className="text-[10px] font-bold tracking-widest uppercase text-background/50 mb-3">{home.wordOfDay}</div>
               <div className="font-japanese text-[110px] font-extrabold text-background leading-none mb-2">{wordOfDay.japanese}</div>
               <div className="absolute right-3 top-7 font-japanese text-[180px] font-extrabold text-background opacity-[0.04] leading-none pointer-events-none">{wordOfDay.japanese}</div>
             </div>
             <div className="bg-primary px-5 py-4 flex items-center gap-3">
               <span className="text-2xl">✨</span>
               <div>
-                <div className="font-heading text-sm font-extrabold text-primary-foreground uppercase tracking-wide">{wordOfDay.meaningPt} · {wordOfDay.kana}</div>
+                <div className="font-heading text-sm font-extrabold text-primary-foreground uppercase tracking-wide">{meaningIn(wordOfDay, locale)} · {wordOfDay.kana}</div>
                 <div className="text-[11px] text-primary-foreground/70 mt-0.5">{wordOfDay.romaji}</div>
               </div>
             </div>

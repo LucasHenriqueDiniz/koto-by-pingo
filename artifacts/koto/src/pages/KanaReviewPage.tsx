@@ -10,6 +10,7 @@ import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
 import { AdSlot } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
+import { useStrings } from '../contexts/LocaleContext';
 
 const DISPLAY_LIMIT = 24;
 
@@ -21,10 +22,11 @@ function resolveItems(ids: string[]): KanaItem[] {
 export function KanaReviewPage() {
   const [, setLocation] = useLocation();
   const [, setOnlyWeak] = useLocalStorage('kana_only_weak', false);
+  const review = useStrings().kana.review;
 
   useEffect(() => {
-    updatePageSEO('Revisar Kana', 'Revise os caracteres difíceis, nunca vistos e os que você já domina.');
-  }, []);
+    updatePageSEO(review.seoTitle, review.seoDescription);
+  }, [review]);
 
   const allIds = useMemo(() => allKana.map(k => k.id), []);
   const weakItems = useMemo(() => resolveItems(getWeakKana(allIds, 100)), [allIds]);
@@ -38,7 +40,7 @@ export function KanaReviewPage() {
 
   return (
     <div>
-      <PageHeader title="Revisar Kana" description="Foque nos caracteres difíceis, nunca vistos e veja os que você já domina." color="#F59F00" />
+      <PageHeader title={review.title} description={review.description} color="#F59F00" />
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
         <KanaSubNav />
@@ -49,10 +51,10 @@ export function KanaReviewPage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <h2 className="font-heading text-lg font-bold text-foreground">
-                Difíceis <span className="text-[--color-text-secondary] font-normal text-base">({weakItems.length})</span>
+                {review.weakTitle}<span className="text-[--color-text-secondary] font-normal text-base">({weakItems.length})</span>
               </h2>
               <p className="text-xs text-[--color-text-secondary] mt-0.5">
-                Pelo menos 3 tentativas e menos de 60% de acerto.
+                {review.weakRule}
               </p>
             </div>
             {weakItems.length > 0 && (
@@ -62,12 +64,12 @@ export function KanaReviewPage() {
                 data-testid="kana-review-practice-weak-btn"
               >
                 <MaterialIcon name="bolt" filled size={16} />
-                Praticar agora
+                {review.practiceNow}
               </button>
             )}
           </div>
           {weakItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nenhum caractere com baixa precisão no momento. Continue treinando!</p>
+            <p className="text-sm text-muted-foreground">{review.weakEmpty}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {weakItems.slice(0, DISPLAY_LIMIT).map(item => {
@@ -81,7 +83,7 @@ export function KanaReviewPage() {
               })}
               {weakItems.length > DISPLAY_LIMIT && (
                 <div className="flex items-center justify-center text-sm text-muted-foreground px-3">
-                  +{weakItems.length - DISPLAY_LIMIT} mais
+                  +{weakItems.length - DISPLAY_LIMIT}{review.moreSuffix}
                 </div>
               )}
             </div>
@@ -91,12 +93,12 @@ export function KanaReviewPage() {
         <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground">
-              Nunca vistos <span className="text-[--color-text-secondary] font-normal text-base">({neverSeenItems.length})</span>
+              {review.neverSeenTitle}<span className="text-[--color-text-secondary] font-normal text-base">({neverSeenItems.length})</span>
             </h2>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">Caracteres que você ainda não treinou nenhuma vez.</p>
+            <p className="text-xs text-[--color-text-secondary] mt-0.5">{review.neverSeenRule}</p>
           </div>
           {neverSeenItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Você já praticou todos os caracteres ao menos uma vez.</p>
+            <p className="text-sm text-muted-foreground">{review.neverSeenEmpty}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {neverSeenItems.slice(0, DISPLAY_LIMIT).map(item => (
@@ -104,7 +106,7 @@ export function KanaReviewPage() {
               ))}
               {neverSeenItems.length > DISPLAY_LIMIT && (
                 <div className="flex items-center justify-center text-sm text-muted-foreground px-3">
-                  +{neverSeenItems.length - DISPLAY_LIMIT} mais
+                  +{neverSeenItems.length - DISPLAY_LIMIT}{review.moreSuffix}
                 </div>
               )}
             </div>
@@ -114,12 +116,12 @@ export function KanaReviewPage() {
         <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground">
-              Dominados <span className="text-[--color-text-secondary] font-normal text-base">({masteredItems.length})</span>
+              {review.masteredTitle}<span className="text-[--color-text-secondary] font-normal text-base">({masteredItems.length})</span>
             </h2>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">Pelo menos 5 tentativas e 85% ou mais de acerto.</p>
+            <p className="text-xs text-[--color-text-secondary] mt-0.5">{review.masteredRule}</p>
           </div>
           {masteredItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Continue treinando para dominar seus primeiros caracteres.</p>
+            <p className="text-sm text-muted-foreground">{review.masteredEmpty}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {masteredItems.slice(0, DISPLAY_LIMIT).map(item => (
@@ -127,7 +129,7 @@ export function KanaReviewPage() {
               ))}
               {masteredItems.length > DISPLAY_LIMIT && (
                 <div className="flex items-center justify-center text-sm text-muted-foreground px-3">
-                  +{masteredItems.length - DISPLAY_LIMIT} mais
+                  +{masteredItems.length - DISPLAY_LIMIT}{review.moreSuffix}
                 </div>
               )}
             </div>

@@ -2,8 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { useKanaFilters } from '../hooks/useKanaFilters';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import { KanaGroupFilter, KANA_GROUP_LABELS } from '../components/kana/KanaGroupFilter';
-import { KANA_MODE_LABELS } from '../components/kana/KanaModeSelector';
+import { KanaGroupFilter } from '../components/kana/KanaGroupFilter';
 import { KANA_MODE_COMPONENTS } from '../components/kana/modes';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
@@ -17,18 +16,15 @@ import {
 } from '../components/ui/sheet';
 import { updatePageSEO } from '../utils/seo';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
+import { useStrings } from '../contexts/LocaleContext';
 import type { KanaGroup, KanaTrainingMode } from '../types/kana';
 
 const HINT_MODES: KanaTrainingMode[] = ['typing', 'flashcards', 'tracing'];
 
-const SCRIPT_LABELS: Record<string, string> = {
-  hiragana: 'Hiragana',
-  katakana: 'Katakana',
-  mixed: 'Misto',
-};
-
 export function KanaTrainPage() {
   useRegisterActiveSession(true);
+  const t = useStrings().kana;
+  const train = t.train;
 
   const {
     script, setScript, groupPrefs, setGroupPrefs, onlyWeak, setOnlyWeak, filteredItems,
@@ -39,11 +35,8 @@ export function KanaTrainPage() {
   const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
-    updatePageSEO(
-      'Treinar Kana',
-      'Treine hiragana e katakana com 7 modos diferentes: digitação, flashcards, escolha rápida, pares, escuta, montar palavra e traçado.',
-    );
-  }, []);
+    updatePageSEO(train.seoTitle, train.seoDescription);
+  }, [train]);
 
   const resetTrainer = useCallback(() => setTrainerKey(k => k + 1), []);
 
@@ -66,9 +59,9 @@ export function KanaTrainPage() {
 
   const groupsLabel = useMemo(() => {
     const active = (Object.keys(groupPrefs) as KanaGroup[]).filter(g => groupPrefs[g]);
-    if (active.length === 4) return 'Todos os grupos';
-    return active.map(g => KANA_GROUP_LABELS[g]).join(', ') || 'Nenhum grupo';
-  }, [groupPrefs]);
+    if (active.length === 4) return train.allGroups;
+    return active.map(g => t.groups[g]).join(', ') || train.noGroups;
+  }, [groupPrefs, t, train]);
 
   return (
     <div>
@@ -81,11 +74,11 @@ export function KanaTrainPage() {
             data-testid="kana-train-exit"
           >
             <MaterialIcon name="arrow_back" size={18} />
-            Modos
+            {train.back}
           </Link>
           <div className="flex-1 text-center min-w-0">
-            <h1 className="font-heading text-base font-bold text-foreground truncate">{KANA_MODE_LABELS[trainMode]}</h1>
-            <p className="text-xs text-[--color-text-secondary] truncate">{SCRIPT_LABELS[script]} · {groupsLabel}</p>
+            <h1 className="font-heading text-base font-bold text-foreground truncate">{t.modes[trainMode].label}</h1>
+            <p className="text-xs text-[--color-text-secondary] truncate">{t.scripts[script]} · {groupsLabel}</p>
           </div>
           <button
             onClick={() => setShowFilters(true)}
@@ -93,7 +86,7 @@ export function KanaTrainPage() {
             data-testid="kana-train-configure"
           >
             <MaterialIcon name="tune" size={18} />
-            Configurar
+            {train.configure}
           </button>
         </div>
       </div>
@@ -111,8 +104,8 @@ export function KanaTrainPage() {
       <Sheet open={showFilters} onOpenChange={setShowFilters}>
         <SheetContent data-testid="kana-train-filters-drawer">
           <SheetHeader>
-            <SheetTitle>Configuração</SheetTitle>
-            <SheetDescription>Ajuste o escopo do treino atual</SheetDescription>
+            <SheetTitle>{train.drawerTitle}</SheetTitle>
+            <SheetDescription>{train.drawerDescription}</SheetDescription>
           </SheetHeader>
           <div className="mt-6 space-y-5">
             <KanaGroupFilter
@@ -127,7 +120,7 @@ export function KanaTrainPage() {
               <div className="border-t border-border pt-1">
                 <SettingsToggleRow
                   icon="stylus"
-                  label="Mostrar leitura como dica"
+                  label={train.romajiHint}
                   checked={showRomajiHint}
                   onCheckedChange={setShowRomajiHint}
                   data-testid="kana-romaji-hint-toggle"

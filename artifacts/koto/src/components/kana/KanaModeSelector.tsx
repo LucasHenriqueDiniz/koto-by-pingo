@@ -1,26 +1,17 @@
 import type { MaterialIconName } from '../ui/MaterialIcon';
 import type { KanaTrainingMode } from '../../types/kana';
+import { useStrings } from '../../contexts/LocaleContext';
 
-interface ModeConfig {
-  value: KanaTrainingMode;
-  label: string;
-  description: string;
-}
-
-export const KANA_MODES: ModeConfig[] = [
-  { value: 'typing', label: 'Digitação', description: 'Digite o romaji do kana' },
-  { value: 'flashcards', label: 'Flashcards', description: 'Vire a carta e avalie' },
-  { value: 'multiple_choice', label: 'Escolha rápida', description: 'Escolha o romaji certo' },
-  { value: 'matching_pairs', label: 'Combinar pares', description: 'Combine kana e romaji' },
-  { value: 'listening', label: 'Escuta', description: 'Ouça e responda' },
-  { value: 'word_builder', label: 'Montar palavra', description: 'Monte palavras com kana' },
-  { value: 'tracing', label: 'Traçado', description: 'Veja e pratique o desenho' },
+/** The modes in display order. Labels, descriptions and tags live in `t.kana.modes`. */
+export const KANA_MODES: KanaTrainingMode[] = [
+  'typing',
+  'flashcards',
+  'multiple_choice',
+  'matching_pairs',
+  'listening',
+  'word_builder',
+  'tracing',
 ];
-
-export const KANA_MODE_LABELS: Record<KanaTrainingMode, string> = KANA_MODES.reduce(
-  (acc, mode) => ({ ...acc, [mode.value]: mode.label }),
-  {} as Record<KanaTrainingMode, string>,
-);
 
 export const KANA_MODE_ICONS: Record<KanaTrainingMode, MaterialIconName> = {
   typing: 'keyboard',
@@ -32,38 +23,29 @@ export const KANA_MODE_ICONS: Record<KanaTrainingMode, MaterialIconName> = {
   tracing: 'stylus',
 };
 
-export const KANA_MODE_TAGS: Record<KanaTrainingMode, string> = {
-  typing: 'Escrita',
-  flashcards: 'Clássico',
-  multiple_choice: 'Rápido',
-  matching_pairs: 'Memória',
-  listening: 'Áudio',
-  word_builder: 'Vocabulário',
-  tracing: 'Traçado',
-};
-
 interface KanaModeSelectorProps {
   value: KanaTrainingMode;
   onChange: (mode: KanaTrainingMode) => void;
 }
 
 export function KanaModeSelector({ value, onChange }: KanaModeSelectorProps) {
+  const modes = useStrings().kana.modes;
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" data-testid="kana-mode-selector">
       {KANA_MODES.map(mode => {
-        const active = value === mode.value;
+        const active = value === mode;
         return (
           <button
-            key={mode.value}
+            key={mode}
             type="button"
-            onClick={() => onChange(mode.value)}
+            onClick={() => onChange(mode)}
             className={`rounded-xl border-2 px-3 py-2.5 text-left transition-colors ${
               active ? 'border-primary bg-accent' : 'border-border bg-card hover:bg-muted'
             }`}
-            data-testid={`kana-mode-${mode.value}`}
+            data-testid={`kana-mode-${mode}`}
           >
-            <p className={`text-sm font-semibold ${active ? 'text-primary' : 'text-foreground'}`}>{mode.label}</p>
-            <p className="hidden sm:block text-xs text-muted-foreground mt-0.5">{mode.description}</p>
+            <p className={`text-sm font-semibold ${active ? 'text-primary' : 'text-foreground'}`}>{modes[mode].label}</p>
+            <p className="hidden sm:block text-xs text-muted-foreground mt-0.5">{modes[mode].description}</p>
           </button>
         );
       })}

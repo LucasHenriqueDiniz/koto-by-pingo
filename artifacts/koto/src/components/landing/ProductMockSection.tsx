@@ -1,16 +1,27 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { useStrings } from '@/contexts/LocaleContext';
+import type { Strings } from '@/strings';
+
+type DemoModeId = keyof Strings['landing']['lessonDemo']['modes'];
+
+const demoModes: { id: DemoModeId; icon: string }[] = [
+  { id: 'quiz', icon: 'quiz' },
+  { id: 'typing', icon: 'edit' },
+  { id: 'listening', icon: 'headphones' },
+];
 
 export function ProductMockSection() {
+  const copy = useStrings().landing.lessonDemo;
   return (
     <section className="py-16 md:py-24 space-y-12 bg-gradient-to-b from-accent/30 to-transparent">
       <div className="text-center space-y-3">
         <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
-          Assim funciona uma lição
+          {copy.title}
         </h2>
         <p className="text-text-secondary">
-          Interface limpa pensada para você aprender de verdade
+          {copy.subtitle}
         </p>
       </div>
 
@@ -26,7 +37,7 @@ export function ProductMockSection() {
           {/* Header with progress */}
           <div className="bg-gradient-to-r from-primary/10 to-accent/10 p-4 md:p-6 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-foreground">Pergunta 1 / 10</span>
+              <span className="text-sm font-medium text-foreground">{copy.questionCount}</span>
               <span className="text-xs text-text-secondary">Hiragana</span>
             </div>
             <div className="w-full bg-secondary rounded-full h-2">
@@ -37,11 +48,11 @@ export function ProductMockSection() {
           {/* Content */}
           <CardContent className="p-6 md:p-8 space-y-8 text-center">
             <div>
-              <p className="text-sm text-text-secondary mb-4">Qual é o som?</p>
+              <p className="text-sm text-text-secondary mb-4">{copy.prompt}</p>
               <div className="text-6xl font-bold text-primary font-japanese mb-2">
                 「か」
               </div>
-              <p className="text-xs text-text-secondary">Pressione a resposta correta</p>
+              <p className="text-xs text-text-secondary">{copy.hint}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -68,11 +79,11 @@ export function ProductMockSection() {
             <div className="flex items-center justify-center gap-6 text-sm text-text-secondary pt-4 border-t border-secondary">
               <div className="flex items-center gap-2">
                 <MaterialIcon name="flash_on" className="text-orange-500" />
-                <span>5 certas de 6</span>
+                <span>{copy.score}</span>
               </div>
               <div className="flex items-center gap-2">
                 <MaterialIcon name="star" className="text-yellow-500" />
-                <span>83% de precisão</span>
+                <span>{copy.accuracy}</span>
               </div>
             </div>
           </CardContent>
@@ -81,13 +92,9 @@ export function ProductMockSection() {
 
       {/* Mode examples below */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto pt-8">
-        {[
-          { icon: 'quiz', title: 'Quiz Rápido', desc: '4 opções de resposta' },
-          { icon: 'edit', title: 'Typing', desc: 'Digite o romaji' },
-          { icon: 'headphones', title: 'Listening', desc: 'Ouça e responda' },
-        ].map((mode) => (
+        {demoModes.map((mode) => (
           <motion.div
-            key={mode.title}
+            key={mode.id}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -96,8 +103,8 @@ export function ProductMockSection() {
             <Card className="border-2 hover:border-primary transition-colors h-full">
               <CardContent className="p-4 text-center space-y-2">
                 <MaterialIcon name={mode.icon} className="text-2xl text-primary mx-auto" />
-                <h3 className="font-bold text-foreground text-sm">{mode.title}</h3>
-                <p className="text-xs text-text-secondary">{mode.desc}</p>
+                <h3 className="font-bold text-foreground text-sm">{copy.modes[mode.id].title}</h3>
+                <p className="text-xs text-text-secondary">{copy.modes[mode.id].description}</p>
               </CardContent>
             </Card>
           </motion.div>

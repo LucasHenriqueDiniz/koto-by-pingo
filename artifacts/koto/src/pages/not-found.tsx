@@ -2,11 +2,14 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { updatePageSEO } from "@/utils/seo";
+import { useStrings } from "../contexts/LocaleContext";
 
 export default function NotFound() {
+  const t = useStrings();
+  const notFound = t.common.notFound;
   useEffect(() => {
-    updatePageSEO("Página não encontrada — Koto", "A página que você procura não existe.");
-  }, []);
+    updatePageSEO(notFound.seoTitle, notFound.seoDescription);
+  }, [notFound]);
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center px-4">
@@ -16,14 +19,14 @@ export default function NotFound() {
         </div>
         <h1 className="text-2xl font-heading font-bold text-foreground mb-2">404</h1>
         <p className="text-muted-foreground mb-6">
-          Esta página não existe ou foi movida.
+          {notFound.message}
         </p>
         <Link
           href="/"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
         >
           <MaterialIcon name="home" size={18} />
-          Voltar ao início
+          {notFound.backHome}
         </Link>
       </div>
     </div>

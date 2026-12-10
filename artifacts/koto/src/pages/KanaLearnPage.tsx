@@ -4,7 +4,7 @@ import type { KanaGroup, KanaItem } from '../types/kana';
 import { useKanaFilters } from '../hooks/useKanaFilters';
 import { KanaCharacterCard } from '../components/kana/KanaCharacterCard';
 import { KanaStrokeViewer } from '../components/kana/KanaStrokeViewer';
-import { KanaGroupFilter, KANA_GROUP_LABELS } from '../components/kana/KanaGroupFilter';
+import { KanaGroupFilter } from '../components/kana/KanaGroupFilter';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
 import { AdSlot } from '../components/ads/AdSlot';
@@ -12,6 +12,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { usePageSEO } from '../hooks/usePageSEO';
 import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { meaningIn } from '../strings/locale';
 
 function groupByRow(items: KanaItem[]): { row: string; items: KanaItem[] }[] {
   const order: string[] = [];
@@ -33,7 +35,10 @@ export function KanaLearnPage() {
 
   const [strokeItem, setStrokeItem] = useState<KanaItem | null>(null);
 
-  usePageSEO('Aprender Kana', 'Tabela de referência de hiragana e katakana organizada por grupos e linhas, com exemplos de palavras.');
+  const t = useStrings().kana;
+  const learn = t.learn;
+  const { locale } = useLocale();
+  usePageSEO(learn.seoTitle, learn.seoDescription);
 
   const sections = useMemo(() => {
     const order: KanaGroup[] = [];
@@ -50,7 +55,7 @@ export function KanaLearnPage() {
 
   return (
     <div>
-      <PageHeader title="Aprender Kana" description="Consulte a tabela de hiragana e katakana organizada por grupos e linhas." color="#0284C7" />
+      <PageHeader title={learn.title} description={learn.description} color="#0284C7" />
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
         <KanaSubNav />
@@ -69,12 +74,12 @@ export function KanaLearnPage() {
         <AdSlot slot="banner" />
 
         {sections.length === 0 && (
-          <p className="text-center text-muted-foreground text-sm py-8">Nenhum caractere disponível para este filtro.</p>
+          <p className="text-center text-muted-foreground text-sm py-8">{learn.noItems}</p>
         )}
 
         {sections.map(({ group, rows }) => (
           <section key={group} className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-foreground">{KANA_GROUP_LABELS[group]}</h2>
+            <h2 className="font-heading text-lg font-bold text-foreground">{t.groups[group]}</h2>
             <div className="space-y-4">
               {rows.map(({ row, items }) => (
                 <div key={row}>
@@ -86,7 +91,7 @@ export function KanaLearnPage() {
                           type="button"
                           onClick={() => setStrokeItem(item)}
                           className="rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/40"
-                          title="Ver ordem dos traços"
+                          title={learn.viewStrokeOrder}
                           data-testid={`kana-learn-card-${item.id}`}
                         >
                           <KanaCharacterCard character={item.character} romaji={item.romaji} showRomaji size="sm" />
@@ -95,7 +100,7 @@ export function KanaLearnPage() {
                           <p className="text-[11px] text-muted-foreground text-center max-w-28 leading-tight">
                             <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{item.examples[0].word}</span>
                             {' · '}
-                            {item.examples[0].meaningPt}
+                            {meaningIn(item.examples[0], locale)}
                           </p>
                         )}
                       </div>
@@ -117,10 +122,10 @@ export function KanaLearnPage() {
               <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }} className="text-2xl">
                 {strokeItem?.character}
               </span>
-              Ordem dos traços
+              {learn.strokeOrder}
             </DialogTitle>
             <DialogDescription>
-              {strokeItem?.romaji ? `Romaji: ${strokeItem.romaji}` : 'Acompanhe a animação e depois pratique em Treinar > Traçado.'}
+              {strokeItem?.romaji ? learn.romaji(strokeItem.romaji) : learn.strokeHint}
             </DialogDescription>
           </DialogHeader>
           {strokeItem && <KanaStrokeViewer character={strokeItem.character} />}

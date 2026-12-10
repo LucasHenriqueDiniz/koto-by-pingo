@@ -1,17 +1,17 @@
 import { usePageSEO } from '../hooks/usePageSEO';
 import { CONTACT_EMAIL } from '../constants/contact';
+import { useStrings } from '../contexts/LocaleContext';
 
 export function ContactPage() {
-  usePageSEO('Contato', 'Entre em contato com a equipe do Koto by Pingo.');
+  const contact = useStrings().common.contact;
+  usePageSEO(contact.seoTitle, contact.seoDescription);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
       <div className="max-w-2xl space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-foreground mb-2">Contato</h1>
-          <p className="text-muted-foreground text-sm">
-            Para dúvidas, sugestões, erros no conteúdo ou pedidos sobre privacidade, escreva para:
-          </p>
+          <h1 className="text-2xl font-bold text-foreground mb-2">{contact.title}</h1>
+          <p className="text-muted-foreground text-sm">{contact.intro}</p>
         </div>
 
         <a
@@ -23,12 +23,11 @@ export function ContactPage() {
         </a>
 
         <div className="text-sm text-muted-foreground leading-relaxed space-y-2">
-          <p>Dizer no assunto do que se trata ajuda a responder mais rápido:</p>
+          <p>{contact.subjectHint}</p>
           <ul className="list-disc pl-5 space-y-1">
-            <li>dúvida sobre o app;</li>
-            <li>erro no conteúdo, com a página e o caractere ou a palavra;</li>
-            <li>sugestão;</li>
-            <li>privacidade e LGPD, como pedir a exclusão dos dados da sua conta.</li>
+            {contact.subjects.map(subject => (
+              <li key={subject}>{subject}</li>
+            ))}
           </ul>
         </div>
       </div>

@@ -4,6 +4,8 @@ import type { KanjiItem } from '../../../types/kanji';
 import { recordKanjiAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
 import { KanaStats } from '../../kana/KanaStats';
+import { useLocale, useStrings } from '../../../contexts/LocaleContext';
+import { meaningIn } from '../../../strings/locale';
 
 interface FlashcardsModeProps {
   items: KanjiItem[];
@@ -15,6 +17,9 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
   const [flipped, setFlipped] = useState(false);
   const [answered, setAnswered] = useState(false);
+  const t = useStrings();
+  const copy = t.kanji.flashcards;
+  const { locale } = useLocale();
 
   useEffect(() => () => endSession('kanji'), [endSession]);
 
@@ -34,7 +39,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
   if (!current) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Nenhum kanji disponível para este filtro.
+        {t.kanji.session.empty}
       </div>
     );
   }
@@ -66,7 +71,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             >
               {current.character}
             </span>
-            <p className="text-xs text-muted-foreground mt-4">Clique para revelar</p>
+            <p className="text-xs text-muted-foreground mt-4">{copy.clickToReveal}</p>
           </div>
 
           {/* Back */}
@@ -75,7 +80,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
             <span className="text-2xl font-bold text-foreground" data-testid="kanji-flashcard-meaning">
-              {current.meaningPt}
+              {meaningIn(current, locale)}
             </span>
             <p className="text-sm text-muted-foreground font-mono">
               {current.onyomi.length > 0 && <>on: {current.onyomi.join(', ')}</>}
@@ -85,7 +90,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             {example && (
               <p className="text-sm text-muted-foreground mt-2">
                 <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{example.japanese}</span>
-                {' '}({example.reading}) — {example.meaningPt}
+                {' '}({example.reading}) — {meaningIn(example, locale)}
               </p>
             )}
           </div>
@@ -99,7 +104,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
           className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
           data-testid="kanji-flashcard-next-btn"
         >
-          Próximo
+          {t.kanji.session.next}
         </button>
       ) : flipped ? (
         <div className="flex gap-2 w-full">
@@ -108,14 +113,14 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             className="flex-1 py-3 rounded-xl border-2 border-[#E5484D] text-[#B4232A] bg-[#FFE5E7] text-sm font-semibold"
             data-testid="kanji-flashcard-wrong-btn"
           >
-            Errei
+            {copy.missed}
           </button>
           <button
             onClick={() => handleResult(true)}
             className="flex-1 py-3 rounded-xl border-2 border-[#2F9E44] text-[#166534] bg-[#DCFCE7] text-sm font-semibold"
             data-testid="kanji-flashcard-correct-btn"
           >
-            Acertei
+            {copy.gotIt}
           </button>
         </div>
       ) : (
@@ -124,7 +129,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
           className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
           data-testid="kanji-flashcard-reveal-btn"
         >
-          Ver resposta
+          {copy.showAnswer}
         </button>
       )}
 

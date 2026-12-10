@@ -7,15 +7,24 @@ import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
 import { useCurrentUser } from '../services/auth/auth.clerk';
 import { getSettings, updateSettings, type AppSettings } from '../services/settings/settings.local';
 import { updatePageSEO } from '../utils/seo';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { LOCALES, type LanguagePreference, type Locale } from '../strings/locale';
 
-const THEME_OPTIONS: { value: AppSettings['theme']; label: string; icon: MaterialIconName }[] = [
-  { value: 'light', label: 'Claro', icon: 'light_mode' },
-  { value: 'dark', label: 'Escuro', icon: 'dark_mode' },
-  { value: 'system', label: 'Auto', icon: 'contrast' },
+const THEME_OPTIONS: { value: AppSettings['theme']; icon: MaterialIconName }[] = [
+  { value: 'light', icon: 'light_mode' },
+  { value: 'dark', icon: 'dark_mode' },
+  { value: 'system', icon: 'contrast' },
 ];
 
 const GOAL_OPTIONS = [5, 10, 15, 20, 30];
 
+/** Each language is named in itself, whatever the interface speaks, so a reader can always find their own. */
+const LANGUAGE_NAMES: Record<Locale, string> = {
+  'pt-BR': 'Português (Brasil)',
+  en: 'English',
+};
+
+const LANGUAGE_OPTIONS: LanguagePreference[] = ['auto', ...LOCALES];
 
 function SectionHeader({ icon, title }: { icon: MaterialIconName; title: string }) {
   return (
@@ -31,17 +40,25 @@ function SectionHeader({ icon, title }: { icon: MaterialIconName; title: string 
 export function SettingsPage() {
   const { user, isAuthenticated } = useCurrentUser();
   const [settings, setSettings] = useState<AppSettings>(() => getSettings());
+  const t = useStrings().app.settings;
+  const { setPreference } = useLocale();
 
   useEffect(() => {
-    updatePageSEO('Configurações', 'Ajuste tema, sons e preferências do Koto by Pingo.');
-  }, []);
+    updatePageSEO(t.seoTitle, t.seoDescription);
+  }, [t]);
 
   const patch = (p: Partial<AppSettings>) => setSettings(updateSettings(p));
-  const initial = (user?.displayName ?? 'V').charAt(0).toUpperCase();
+  const chooseLanguage = (language: LanguagePreference) => {
+    setPreference(language);
+    setSettings(getSettings());
+  };
+  // The visitor's name comes from the catalogue; a signed-in user's from their account.
+  const displayName = !user || user.isAnonymous ? t.profile.guestName : user.displayName;
+  const initial = displayName.charAt(0).toUpperCase();
 
   return (
     <div>
-      <PageHeader title="Configurações" description="Personalize sua experiência no Koto." />
+      <PageHeader title={t.title} description={t.description} />
 
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
         {/* Profile */}
@@ -58,15 +75,15 @@ export function SettingsPage() {
           </Show>
 
           <div className="flex-1 text-center sm:text-left min-w-0">
-            <h2 className="font-heading text-xl font-bold text-foreground truncate">{user?.displayName ?? 'Visitante'}</h2>
+            <h2 className="font-heading text-xl font-bold text-foreground truncate">{displayName}</h2>
             {isAuthenticated && user?.email ? (
               <p className="text-sm text-[--color-text-secondary] truncate mb-3">{user.email}</p>
             ) : (
-              <p className="text-sm text-[--color-text-secondary] mb-3">Seu progresso fica salvo neste dispositivo.</p>
+              <p className="text-sm text-[--color-text-secondary] mb-3">{t.profile.localOnly}</p>
             )}
             <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-              <span className="bg-accent text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/30">Iniciante</span>
-              <span className="bg-muted text-[--color-text-secondary] text-xs font-bold px-3 py-1 rounded-full">Treino local 🔥</span>
+              <span className="bg-accent text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/30">{t.profile.levelBadge}</span>
+              <span className="bg-muted text-[--color-text-secondary] text-xs font-bold px-3 py-1 rounded-full">{t.profile.localBadge}</span>
             </div>
           </div>
 
@@ -76,7 +93,7 @@ export function SettingsPage() {
               className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors"
             >
               <MaterialIcon name="login" size={18} />
-              Entrar
+              {t.profile.signIn}
             </Link>
           )}
         </section>
@@ -85,10 +102,10 @@ export function SettingsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Study */}
           <section className="bg-card border border-card-border rounded-2xl p-6 flex flex-col gap-5">
-            <SectionHeader icon="school" title="Estudo" />
+            <SectionHeader icon="school" title={t.study.title} />
             <div>
               <div className="flex justify-between items-center mb-2.5">
-                <span className="text-sm font-semibold text-foreground">Meta diária</span>
+                <span className="text-sm font-semibold text-foreground">{t.study.dailyGoal}</span>
                 <span className="text-sm font-bold text-primary">{settings.dailyGoalMinutes} min</span>
               </div>
               <div className="flex bg-background border border-border rounded-lg p-0.5 gap-0.5">
@@ -109,8 +126,8 @@ export function SettingsPage() {
             <div className="border-t border-border divide-y divide-border">
               <SettingsToggleRow
                 icon="chevron_left"
-                label="Recolher menu durante o treino"
-                description="Esconde a barra lateral automaticamente ao iniciar um treino ou simulado."
+                label={t.study.collapseSidebar.label}
+                description={t.study.collapseSidebar.description}
                 checked={settings.autoCollapseSidebarInTraining}
                 onCheckedChange={v => patch({ autoCollapseSidebarInTraining: v })}
                 data-testid="setting-auto-collapse-sidebar"
@@ -120,9 +137,9 @@ export function SettingsPage() {
 
           {/* Appearance */}
           <section className="bg-card border border-card-border rounded-2xl p-6 flex flex-col gap-5">
-            <SectionHeader icon="palette" title="Aparência" />
+            <SectionHeader icon="palette" title={t.appearance.title} />
             <div>
-              <span className="block text-sm font-semibold text-foreground mb-2.5">Tema</span>
+              <span className="block text-sm font-semibold text-foreground mb-2.5">{t.appearance.theme}</span>
               <div className="flex bg-background border border-border rounded-lg p-0.5 gap-0.5">
                 {THEME_OPTIONS.map(opt => {
                   const active = settings.theme === opt.value;
@@ -136,7 +153,7 @@ export function SettingsPage() {
                       data-testid={`theme-${opt.value}`}
                     >
                       <MaterialIcon name={opt.icon} filled={active} size={16} />
-                      {opt.label}
+                      {t.appearance.themes[opt.value]}
                     </button>
                   );
                 })}
@@ -145,16 +162,16 @@ export function SettingsPage() {
             <div className="border-t border-border divide-y divide-border">
               <SettingsToggleRow
                 icon="translate"
-                label="Mostrar romaji por padrão"
-                description="Exibe a leitura romaji como dica."
+                label={t.appearance.romaji.label}
+                description={t.appearance.romaji.description}
                 checked={settings.showRomajiEverywhere}
                 onCheckedChange={v => patch({ showRomajiEverywhere: v })}
                 data-testid="setting-romaji"
               />
               <SettingsToggleRow
                 icon="volume_up"
-                label="Sons de feedback"
-                description="Toque ao acertar ou errar."
+                label={t.appearance.sound.label}
+                description={t.appearance.sound.description}
                 checked={settings.soundEffects}
                 onCheckedChange={v => patch({ soundEffects: v })}
                 data-testid="setting-sound"
@@ -162,32 +179,47 @@ export function SettingsPage() {
             </div>
           </section>
 
-          {/* Language: the interface is pt-BR only */}
+          {/* Language: 'auto' follows the device; choosing one switches the interface at once */}
           <section className="bg-card border border-card-border rounded-2xl p-6 flex flex-col gap-4">
-            <SectionHeader icon="language" title="Idioma da Interface" />
-            <div className="flex items-center justify-between px-3.5 py-3 rounded-xl border-2 bg-accent border-primary">
-              <div className="flex items-center gap-2.5">
-                <span className="text-xl">🇧🇷</span>
-                <span className="text-sm font-bold text-foreground">Português (BR)</span>
+            <SectionHeader icon="language" title={t.language.title} />
+            <div>
+              <div className="flex bg-background border border-border rounded-lg p-0.5 gap-0.5">
+                {LANGUAGE_OPTIONS.map(option => {
+                  const active = settings.language === option;
+                  return (
+                    <button
+                      key={option}
+                      onClick={() => chooseLanguage(option)}
+                      className={`flex-1 flex items-center justify-center px-1.5 py-2 rounded-md text-xs font-bold text-center leading-tight transition-colors ${
+                        active ? 'bg-card shadow-sm text-foreground' : 'text-[--color-text-secondary] hover:text-foreground'
+                      }`}
+                      lang={option === 'auto' ? undefined : option}
+                      aria-pressed={active}
+                      data-testid={`language-${option}`}
+                    >
+                      {option === 'auto' ? t.language.auto : LANGUAGE_NAMES[option]}
+                    </button>
+                  );
+                })}
               </div>
-              <MaterialIcon name="check_circle" filled size={18} className="text-primary" />
+              <p className="text-xs text-[--color-text-secondary] mt-2">{t.language.autoHint}</p>
             </div>
           </section>
 
           {/* Account / Data */}
           <section className="bg-card border border-card-border rounded-2xl p-6 flex flex-col gap-3">
-            <SectionHeader icon="manage_accounts" title="Conta e dados" />
+            <SectionHeader icon="manage_accounts" title={t.account.title} />
             <Link
               href="/progresso"
               className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary hover:bg-accent transition-colors"
             >
               <MaterialIcon name="trending_up" size={20} className="text-[--color-text-secondary]" />
-              Ver progresso e resetar dados
+              {t.account.progressLink}
             </Link>
             <Show when="signed-in">
               <div className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl">
                 <UserButton />
-                <span className="text-sm font-semibold text-foreground">Gerenciar conta</span>
+                <span className="text-sm font-semibold text-foreground">{t.account.manage}</span>
               </div>
             </Show>
             <Show when="signed-out">
@@ -196,7 +228,7 @@ export function SettingsPage() {
                 className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary hover:bg-accent transition-colors"
               >
                 <MaterialIcon name="login" size={20} className="text-[--color-text-secondary]" />
-                Entrar para sincronizar
+                {t.account.signInToSync}
               </Link>
             </Show>
           </section>

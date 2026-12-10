@@ -7,26 +7,30 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { KANJI_LEVELS_AVAILABLE } from '../data/kanji';
 import { updatePageSEO } from '../utils/seo';
 import type { KanjiTrainingMode } from '../types/kanji';
+import { useStrings } from '../contexts/LocaleContext';
 
 export function KanjiSettingsPage() {
   const { level, setLevel, onlyWeak, setOnlyWeak } = useKanjiFilters();
   const [trainMode, setTrainMode] = useLocalStorage<KanjiTrainingMode>('kanji_train_mode', 'flashcards');
+  const t = useStrings();
+  const settings = t.kanji.settings;
+  const filters = t.kanji.filters;
 
   useEffect(() => {
-    updatePageSEO('Configurar Kanji', 'Ajuste o nível JLPT, o modo de treino padrão e os filtros de kanji.');
-  }, []);
+    updatePageSEO(settings.seoTitle, settings.seoDescription);
+  }, [settings.seoTitle, settings.seoDescription]);
 
   return (
     <div>
-      <PageHeader title="Configurar Kanji" description="Ajuste suas preferências de aprendizado e treino de kanji." color="#16A34A" />
+      <PageHeader title={settings.title} description={settings.description} color="#16A34A" />
 
       <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
         <KanjiSubNav />
 
         <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 className="font-heading text-lg font-bold text-foreground">Nível e filtros</h2>
+          <h2 className="font-heading text-lg font-bold text-foreground">{settings.levelAndFilters}</h2>
           <div>
-            <p className="text-sm font-medium text-foreground mb-2">Nível JLPT</p>
+            <p className="text-sm font-medium text-foreground mb-2">{filters.jlptLevel}</p>
             <div className="flex flex-wrap gap-2">
               {KANJI_LEVELS_AVAILABLE.map(l => (
                 <button
@@ -51,12 +55,12 @@ export function KanjiSettingsPage() {
               className="h-4 w-4 rounded border-border accent-[#E5484D]"
               data-testid="kanji-settings-only-weak-checkbox"
             />
-            Apenas problemáticos
+            {filters.onlyWeak}
           </label>
         </section>
 
         <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 className="font-heading text-lg font-bold text-foreground">Modo de treino padrão</h2>
+          <h2 className="font-heading text-lg font-bold text-foreground">{settings.defaultMode}</h2>
           <KanjiModeSelector value={trainMode} onChange={setTrainMode} />
         </section>
       </div>

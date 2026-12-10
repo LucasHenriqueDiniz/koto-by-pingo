@@ -1,19 +1,9 @@
 import type { KanaGroup, KanaType } from '../../types/kana';
-
-export const KANA_GROUP_LABELS: Record<KanaGroup, string> = {
-  basic: 'Básico',
-  dakuten: 'Dakuten (゛)',
-  handakuten: 'Handakuten (゜)',
-  yoon: 'Yōon (ゃゅょ)',
-};
+import { useStrings } from '../../contexts/LocaleContext';
 
 const GROUP_ORDER: KanaGroup[] = ['basic', 'dakuten', 'handakuten', 'yoon'];
 
-const SCRIPT_OPTIONS: { value: KanaType; label: string }[] = [
-  { value: 'hiragana', label: 'Hiragana' },
-  { value: 'katakana', label: 'Katakana' },
-  { value: 'mixed', label: 'Misto' },
-];
+const SCRIPT_OPTIONS: KanaType[] = ['hiragana', 'katakana', 'mixed'];
 
 interface KanaGroupFilterProps {
   script: KanaType;
@@ -32,6 +22,8 @@ export function KanaGroupFilter({
   onlyWeak,
   onOnlyWeakChange,
 }: KanaGroupFilterProps) {
+  const t = useStrings().kana;
+
   const toggleGroup = (group: KanaGroup) => {
     onGroupPrefsChange({ ...groupPrefs, [group]: !groupPrefs[group] });
   };
@@ -39,28 +31,28 @@ export function KanaGroupFilter({
   return (
     <div className="space-y-4" data-testid="kana-group-filter">
       <div>
-        <p className="text-sm font-medium text-foreground mb-2">Script</p>
+        <p className="text-sm font-medium text-foreground mb-2">{t.filter.script}</p>
         <div className="flex flex-wrap gap-2">
-          {SCRIPT_OPTIONS.map(opt => (
+          {SCRIPT_OPTIONS.map(option => (
             <button
-              key={opt.value}
+              key={option}
               type="button"
-              onClick={() => onScriptChange(opt.value)}
+              onClick={() => onScriptChange(option)}
               className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                script === opt.value
+                script === option
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-muted text-muted-foreground hover:text-foreground'
               }`}
-              data-testid={`kana-script-${opt.value}`}
+              data-testid={`kana-script-${option}`}
             >
-              {opt.label}
+              {t.scripts[option]}
             </button>
           ))}
         </div>
       </div>
 
       <div>
-        <p className="text-sm font-medium text-foreground mb-2">Grupos</p>
+        <p className="text-sm font-medium text-foreground mb-2">{t.filter.groups}</p>
         <div className="flex flex-wrap gap-2">
           {GROUP_ORDER.map(group => (
             <button
@@ -75,7 +67,7 @@ export function KanaGroupFilter({
               data-testid={`kana-group-${group}`}
               aria-pressed={groupPrefs[group]}
             >
-              {KANA_GROUP_LABELS[group]}
+              {t.groups[group]}
             </button>
           ))}
         </div>
@@ -89,7 +81,7 @@ export function KanaGroupFilter({
           className="h-4 w-4 rounded border-border accent-[#E5484D]"
           data-testid="kana-only-weak-checkbox"
         />
-        Apenas problemáticos
+        {t.filter.onlyWeak}
       </label>
     </div>
   );

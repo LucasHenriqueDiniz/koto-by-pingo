@@ -4,6 +4,7 @@ import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useCurrentUser } from '../../services/auth/auth.clerk';
 import { syncProgressToRemote } from '../../services/progress/progress.remote';
 import { hasSyncedToRemote, markSyncedToRemote } from '../../services/progress/progress.local';
+import { useStrings } from '../../contexts/LocaleContext';
 
 interface SyncProgressBannerProps {
   hasLocalProgress: boolean;
@@ -14,6 +15,7 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
   const { isAuthenticated, user } = useCurrentUser();
   const { getToken } = useAuth();
   const [status, setStatus] = useState<'idle' | 'syncing' | 'done' | 'error'>('idle');
+  const t = useStrings().app.syncBanner;
 
   if (!isAuthenticated || !hasLocalProgress || hasSyncedToRemote() || status === 'done') {
     return null;
@@ -35,11 +37,9 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
       <div className="flex items-center gap-3">
         <MaterialIcon name="cloud_upload" size={20} className="text-primary flex-shrink-0" />
         <div>
-          <p className="text-sm font-medium text-foreground">Sincronize seu progresso</p>
+          <p className="text-sm font-medium text-foreground">{t.title}</p>
           <p className="text-xs text-muted-foreground">
-            {status === 'error'
-              ? 'Não foi possível sincronizar agora. Tente novamente.'
-              : 'Você tem progresso salvo neste dispositivo. Deseja vinculá-lo à sua conta?'}
+            {status === 'error' ? t.error : t.prompt}
           </p>
         </div>
       </div>
@@ -50,14 +50,14 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
         data-testid="sync-progress-btn"
       >
         {status === 'syncing' ? (
-          'Sincronizando...'
+          t.syncing
         ) : status === 'error' ? (
           <>
-            <MaterialIcon name="warning" size={14} /> Tentar de novo
+            <MaterialIcon name="warning" size={14} /> {t.retry}
           </>
         ) : (
           <>
-            <MaterialIcon name="check" size={14} /> Sincronizar
+            <MaterialIcon name="check" size={14} /> {t.sync}
           </>
         )}
       </button>

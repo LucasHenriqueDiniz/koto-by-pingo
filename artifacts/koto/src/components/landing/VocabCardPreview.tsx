@@ -1,4 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { useStrings } from '@/contexts/LocaleContext';
+import type { Strings } from '@/strings';
 
 export interface VocabItem {
   character: string;
@@ -10,16 +12,20 @@ export interface VocabCardPreviewProps {
   items?: VocabItem[];
 }
 
-const defaultItems: VocabItem[] = [
-  { character: '犬', romaji: 'inu', meaning: 'cachorro' },
-  { character: '猫', romaji: 'neko', meaning: 'gato' },
-  { character: '本', romaji: 'hon', meaning: 'livro' },
+/** The words shown when no items are passed; each meaning comes from the catalogue, by romaji. */
+const defaultWords: { character: string; romaji: keyof Strings['landing']['vocabPreview'] }[] = [
+  { character: '犬', romaji: 'inu' },
+  { character: '猫', romaji: 'neko' },
+  { character: '本', romaji: 'hon' },
 ];
 
-export function VocabCardPreview({ items = defaultItems }: VocabCardPreviewProps) {
+export function VocabCardPreview({ items }: VocabCardPreviewProps) {
+  const meanings = useStrings().landing.vocabPreview;
+  const shown: VocabItem[] =
+    items ?? defaultWords.map((word) => ({ ...word, meaning: meanings[word.romaji] }));
   return (
     <div className="flex gap-4 overflow-x-auto pb-2">
-      {items.map((item, index) => (
+      {shown.map((item, index) => (
         <Card key={index} className="flex-shrink-0 w-28 border-2">
           <CardContent className="p-4 text-center space-y-2">
             <div className="text-3xl font-bold text-primary font-japanese">

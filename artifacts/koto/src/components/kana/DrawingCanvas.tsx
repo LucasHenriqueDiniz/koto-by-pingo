@@ -1,5 +1,6 @@
 import { useRef, useEffect, useCallback } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { useStrings } from '../../contexts/LocaleContext';
 
 interface DrawingCanvasProps {
   strokes: string[];
@@ -12,6 +13,7 @@ export function DrawingCanvas({ strokes }: DrawingCanvasProps) {
   const drawing = useRef(false);
   const points = useRef<{ x: number; y: number }[]>([]);
   const dprRef = useRef(1);
+  const clearLabel = useStrings().kana.canvas.clear;
 
   const drawGuide = useCallback(() => {
     const canvas = canvasRef.current;
@@ -153,7 +155,7 @@ export function DrawingCanvas({ strokes }: DrawingCanvasProps) {
         className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border text-sm text-muted-foreground hover:bg-muted transition-colors"
       >
         <MaterialIcon name="ink_eraser" size={14} />
-        Limpar
+        {clearLabel}
       </button>
     </div>
   );

@@ -5,49 +5,28 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { useStrings } from '@/contexts/LocaleContext';
+import type { Strings } from '@/strings';
 
-const faqs = [
-  {
-    id: '1',
-    question: 'Preciso pagar algo?',
-    answer: 'Não, Koto é 100% grátis e sempre será.',
-  },
-  {
-    id: '2',
-    question: 'Preciso de internet?',
-    answer:
-      'Para abrir o site, sim. Seu progresso fica salvo no navegador, e, se você fizer login, sincroniza com sua conta.',
-  },
-  {
-    id: '3',
-    question: 'Por onde começo?',
-    answer:
-      'Comece no botão "Começar agora" e escolha seu script preferido: hiragana ou katakana.',
-  },
-  {
-    id: '4',
-    question: 'Quanto tempo leva por dia?',
-    answer: 'De 5 a 15 minutos. Você controla o tempo.',
-  },
-  {
-    id: '5',
-    question: 'Meu progresso fica salvo?',
-    answer:
-      'Sim, tudo fica salvo no seu dispositivo. Se fazer login, sincroniza com sua conta.',
-  },
-  {
-    id: '6',
-    question: 'Para qual nível de japonês?',
-    answer: 'Hoje o Koto cobre o N5 e parte do N4.',
-  },
+type FaqKey = keyof Strings['landing']['faq']['items'];
+
+/** The accordion value of each question, in display order; the text comes from the catalogue. */
+const faqs: { id: string; key: FaqKey }[] = [
+  { id: '1', key: 'cost' },
+  { id: '2', key: 'internet' },
+  { id: '3', key: 'whereToStart' },
+  { id: '4', key: 'dailyTime' },
+  { id: '5', key: 'savedProgress' },
+  { id: '6', key: 'level' },
 ];
 
 export function FAQSection() {
+  const copy = useStrings().landing.faq;
   return (
     <section className="py-12 md:py-20 space-y-8 max-w-2xl mx-auto">
       <div className="text-center space-y-2">
         <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
-          Dúvidas comuns
+          {copy.title}
         </h2>
       </div>
 
@@ -65,10 +44,10 @@ export function FAQSection() {
               className="border-2 rounded-lg px-4"
             >
               <AccordionTrigger className="hover:no-underline hover:text-primary">
-                <span className="font-medium text-left">{faq.question}</span>
+                <span className="font-medium text-left">{copy.items[faq.key].question}</span>
               </AccordionTrigger>
               <AccordionContent className="text-text-secondary">
-                {faq.answer}
+                {copy.items[faq.key].answer}
               </AccordionContent>
             </AccordionItem>
           ))}

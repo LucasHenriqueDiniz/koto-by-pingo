@@ -12,6 +12,7 @@ export interface KanjiExampleWord {
   japanese: string;
   reading: string;
   meaningPt: string;
+  meaningEn: string;
 }
 
 export interface KanjiItem {
@@ -23,6 +24,7 @@ export interface KanjiItem {
   /** Multiple kun'yomi readings (in hiragana). */
   kunyomi: string[];
   meaningPt: string;
+  meaningEn: string;
   jlptLevel: KanjiJlptLevel;
   strokeCount?: number;
   /** ids in vocabulary.ts, only when the kanji already appears in a registered word. */

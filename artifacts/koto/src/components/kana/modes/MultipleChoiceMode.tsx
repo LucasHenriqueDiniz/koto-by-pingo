@@ -6,6 +6,7 @@ import { shuffle } from '../../../utils/scoring';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
 import { KanaStats } from '../KanaStats';
+import { useStrings } from '../../../contexts/LocaleContext';
 
 interface MultipleChoiceModeProps {
   items: KanaItem[];
@@ -14,6 +15,7 @@ interface MultipleChoiceModeProps {
 export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
   const [selected, setSelected] = useState<string | null>(null);
+  const t = useStrings().kana;
 
   useEffect(() => () => endSession(), [endSession]);
 
@@ -40,7 +42,7 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   if (!current) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Nenhum caractere disponível para este filtro.
+        {t.trainer.noItems}
       </div>
     );
   }
@@ -48,7 +50,7 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   return (
     <div className="flex flex-col items-center gap-7 w-full max-w-md mx-auto">
       <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-[0.14em] text-center">
-        Escolha o romaji correto
+        {t.multipleChoice.prompt}
       </p>
 
       <AnimatePresence mode="wait">
@@ -97,8 +99,8 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
             className="text-sm font-bold"
             style={{ color: selected === current.romaji ? '#00846d' : '#ba1a1a' }}
           >
-            {selected === current.romaji ? 'Correto! Continue.' : (
-              <>Quase. A resposta era <span className="font-mono">{current.romaji}</span>.</>
+            {selected === current.romaji ? t.trainer.correctContinue : (
+              <>{t.trainer.almostBefore}<span className="font-mono">{current.romaji}</span>{t.trainer.almostAfter}</>
             )}
           </motion.p>
         )}
@@ -111,7 +113,7 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
           className="px-12 py-3.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
           data-testid="kana-mc-next-btn"
         >
-          Próximo
+          {t.trainer.next}
         </button>
       )}
 

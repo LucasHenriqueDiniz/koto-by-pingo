@@ -4,6 +4,8 @@ import type { KanjiItem } from '../../../types/kanji';
 import { shuffle } from '../../../utils/scoring';
 import { recordKanjiAttempt } from '../../../services/progress/progress.local';
 import { MaterialIcon } from '../../ui/MaterialIcon';
+import { useLocale, useStrings } from '../../../contexts/LocaleContext';
+import { meaningIn } from '../../../strings/locale';
 
 const PAIR_COLORS = ['#0284C7', '#AC2B2F', '#7C3AED', '#0D9488', '#C2410C', '#65A30D'];
 
@@ -13,9 +15,10 @@ interface MatchingPairsModeProps {
 
 type PairState = 'idle' | 'selected' | 'correct' | 'wrong';
 
+/** One button of the grid: the kanji on the left, its meaning (in the current locale) on the right. */
 interface PairItem {
   kanjiId: string;
-  displayText: string;
+  kanji: KanjiItem;
   state: PairState;
 }
 
@@ -23,8 +26,8 @@ const BATCH_SIZE = 6;
 
 function buildBatch(items: KanjiItem[], size: number): { left: PairItem[]; right: PairItem[] } {
   const batch = shuffle([...items]).slice(0, size);
-  const left: PairItem[] = batch.map(k => ({ kanjiId: k.id, displayText: k.character, state: 'idle' }));
-  const right: PairItem[] = shuffle(batch.map(k => ({ kanjiId: k.id, displayText: k.meaningPt, state: 'idle' as PairState })));
+  const left: PairItem[] = batch.map(k => ({ kanjiId: k.id, kanji: k, state: 'idle' }));
+  const right: PairItem[] = shuffle(batch.map(k => ({ kanjiId: k.id, kanji: k, state: 'idle' as PairState })));
   return { left, right };
 }
 
@@ -36,6 +39,8 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
   const [total, setTotal] = useState(0);
   const [batchDone, setBatchDone] = useState(false);
   const [matchColor, setMatchColor] = useState<Record<string, string>>({});
+  const copy = useStrings().kanji.matchingPairs;
+  const { locale } = useLocale();
 
   const itemMap = useMemo(() => new Map(items.map(k => [k.id, k])), [items]);
 
@@ -104,7 +109,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
   if (size < 2) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Selecione pelo menos 2 kanji para jogar este modo.
+        {copy.tooFew}
       </div>
     );
   }
@@ -116,17 +121,17 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
           <p className="text-2xl font-bold text-foreground">
             {batch.left.length}/{batch.left.length}
           </p>
-          <p className="text-sm text-muted-foreground mt-1">Pares formados neste round</p>
+          <p className="text-sm text-muted-foreground mt-1">{copy.roundDone}</p>
         </div>
         <div className="text-sm text-muted-foreground">
-          Sessão: {correct}/{total} correto{total !== 1 ? 's' : ''}
+          {copy.sessionScore(correct, total)}
         </div>
         <button
           onClick={handleNewBatch}
           className="px-8 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm"
           data-testid="kanji-matching-next-batch-btn"
         >
-          Novo round
+          {copy.newRound}
         </button>
       </div>
     );
@@ -136,11 +141,11 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
     <div className="flex flex-col gap-4 w-full">
       <div className="flex items-center justify-between">
         <p className="text-xs text-muted-foreground">
-          Clique em um kanji, depois no significado correspondente.
+          {copy.instructions}
         </p>
         {total > 0 && (
           <p className="text-xs text-muted-foreground">
-            {matched}/{batch.left.length} pares · <strong className="text-foreground">{correct}/{total}</strong> acertos
+            {matched}/{batch.left.length}{copy.pairsSuffix}<strong className="text-foreground">{correct}/{total}</strong>{copy.correctSuffix}
           </p>
         )}
       </div>
@@ -174,7 +179,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
                   <MaterialIcon name="check" size={10} className="text-white" />
                 </span>
               )}
-              {item.displayText}
+              {item.kanji.character}
             </motion.button>
           ))}
         </div>
@@ -198,7 +203,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
                   <MaterialIcon name="check" size={10} className="text-white" />
                 </span>
               )}
-              {item.displayText}
+              {meaningIn(item.kanji, locale)}
             </motion.button>
           ))}
         </div>

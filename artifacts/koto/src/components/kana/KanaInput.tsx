@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react';
+import { useStrings } from '../../contexts/LocaleContext';
 
 interface KanaInputProps {
   value: string;
@@ -14,10 +15,11 @@ export function KanaInput({
   onChange,
   onSubmit,
   disabled = false,
-  placeholder = 'Digite o romaji...',
+  placeholder,
   className,
 }: KanaInputProps) {
   const ref = useRef<HTMLInputElement>(null);
+  const defaultPlaceholder = useStrings().kana.input.placeholder;
 
   useEffect(() => {
     if (!disabled) ref.current?.focus();
@@ -36,7 +38,7 @@ export function KanaInput({
         }
       }}
       disabled={disabled}
-      placeholder={placeholder}
+      placeholder={placeholder ?? defaultPlaceholder}
       autoComplete="off"
       autoCorrect="off"
       autoCapitalize="off"

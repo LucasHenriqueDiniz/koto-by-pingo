@@ -1,12 +1,19 @@
 import { Link } from 'wouter';
 import { MaterialIcon } from '../ui/MaterialIcon';
+import { useLocale } from '../../contexts/LocaleContext';
 import type { HubGuide as HubGuideContent } from '../../types/guides';
 
 /**
  * The guidance block a hub shows below its tool: how to use it, tips for Brazilians, and a FAQ.
  * It is editorial content, so it sits after the exercises and never inside one (CLAUDE.md §4).
+ *
+ * It is written for Brazilians in Portuguese and has no English version, so the English interface
+ * leaves it out rather than mixing languages (ARCHITECTURE.md, "Interface language").
  */
 export function HubGuide({ guide }: { guide: HubGuideContent }) {
+  const { locale } = useLocale();
+  if (locale !== 'pt-BR') return null;
+
   return (
     <section className="bg-card border border-border rounded-2xl p-6 sm:p-8 space-y-8" data-testid="hub-guide">
       <div>

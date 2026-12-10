@@ -3,6 +3,9 @@ import { motion } from 'framer-motion';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { recordWordAttempt } from '../../services/progress/progress.local';
 import { shuffle } from '../../utils/scoring';
+import { categoryLabel } from '../../data/vocabulary';
+import { useLocale, useStrings } from '../../contexts/LocaleContext';
+import { meaningIn } from '../../strings/locale';
 
 interface FlashcardModeProps {
   words: VocabularyWord[];
@@ -10,6 +13,8 @@ interface FlashcardModeProps {
 }
 
 export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
+  const t = useStrings().vocabulary;
+  const { locale } = useLocale();
   const [queue] = useState(() => shuffle([...words]));
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -39,9 +44,9 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
       {/* Stats */}
       {total > 0 && (
         <div className="text-sm text-center text-muted-foreground">
-          Acertos: <strong className="text-foreground">{correct}/{total}</strong>
+          {t.session.correctLabel}<strong className="text-foreground">{correct}/{total}</strong>
           {' — '}
-          Precisão: <strong className="text-foreground">{Math.round((correct / total) * 100)}%</strong>
+          {t.session.accuracyLabel}<strong className="text-foreground">{Math.round((correct / total) * 100)}%</strong>
         </div>
       )}
 
@@ -77,7 +82,7 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
                 {current.kana}
               </span>
             )}
-            <p className="text-xs text-muted-foreground mt-4">Clique para revelar</p>
+            <p className="text-xs text-muted-foreground mt-4">{t.session.revealHint}</p>
           </div>
 
           {/* Back */}
@@ -86,10 +91,13 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
             style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
             <span className="text-2xl font-semibold text-foreground text-center mb-2" data-testid="flashcard-meaning">
-              {current.meaningPt}
+              {meaningIn(current, locale)}
             </span>
             <span className="text-sm text-muted-foreground font-mono">{current.romaji}</span>
-            <span className="text-xs text-muted-foreground mt-1">{current.category} · {current.level}</span>
+            {/* The category shows lowercase, as the stored pt-BR values always did. */}
+            <span className="text-xs text-muted-foreground mt-1">
+              {categoryLabel(t.categories, current.category).toLocaleLowerCase(locale)} · {current.level}
+            </span>
           </div>
         </motion.div>
       </div>
@@ -102,14 +110,14 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
             className="flex-1 py-3 rounded-xl border-2 border-[#E5484D] text-[#B4232A] bg-[#FFE5E7] text-sm font-semibold"
             data-testid="flashcard-wrong-btn"
           >
-            Errei
+            {t.session.missedIt}
           </button>
           <button
             onClick={() => handleResult(true)}
             className="flex-1 py-3 rounded-xl border-2 border-[#2F9E44] text-[#166534] bg-[#DCFCE7] text-sm font-semibold"
             data-testid="flashcard-correct-btn"
           >
-            Acertei
+            {t.session.gotIt}
           </button>
         </div>
       ) : (
@@ -118,7 +126,7 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
           className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
           data-testid="flashcard-reveal-btn"
         >
-          Ver resposta
+          {t.session.showAnswer}
         </button>
       )}
     </div>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { getKanaStats, getKanaGroupStats, resetKanaProgress } from '../services/progress/progress.local';
-import { KANA_GROUP_LABELS } from '../components/kana/KanaGroupFilter';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
 import { StatCard } from '../components/ui/StatCard';
@@ -9,15 +8,18 @@ import { ProgressBar } from '../components/ui/ProgressBar';
 import { AdSlot } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { getAccuracyColor } from '../utils/scoring';
+import { useStrings } from '../contexts/LocaleContext';
 
 export function KanaStatsPage() {
   const [stats, setStats] = useState(() => getKanaStats());
   const [groupStats, setGroupStats] = useState(() => getKanaGroupStats());
   const [confirmReset, setConfirmReset] = useState(false);
+  const t = useStrings().kana;
+  const page = t.stats;
 
   useEffect(() => {
-    updatePageSEO('Estatísticas de Kana', 'Acompanhe sua precisão geral e por grupo de kana.');
-  }, []);
+    updatePageSEO(page.seoTitle, page.seoDescription);
+  }, [page]);
 
   const handleReset = () => {
     if (!confirmReset) {
@@ -32,27 +34,27 @@ export function KanaStatsPage() {
 
   return (
     <div>
-      <PageHeader title="Estatísticas de Kana" description="Acompanhe sua precisão geral e por grupo de kana." color="#7C3AED" />
+      <PageHeader title={page.title} description={page.description} color="#7C3AED" />
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
         <KanaSubNav />
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <StatCard label="Total" value={stats.total} icon="menu_book" color="#006856" />
-          <StatCard label="Vistos" value={stats.seen} icon="visibility" color="#565e74" />
-          <StatCard label="Dominados" value={stats.mastered} icon="star" iconFilled color="#F59F00" />
-          <StatCard label="Difíceis" value={stats.weak} icon="warning" color="#ac2b2f" />
+          <StatCard label={page.total} value={stats.total} icon="menu_book" color="#006856" />
+          <StatCard label={page.seen} value={stats.seen} icon="visibility" color="#565e74" />
+          <StatCard label={page.mastered} value={stats.mastered} icon="star" iconFilled color="#F59F00" />
+          <StatCard label={page.weak} value={stats.weak} icon="warning" color="#ac2b2f" />
         </div>
 
         <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 className="font-heading text-lg font-bold text-foreground">Precisão por grupo</h2>
+          <h2 className="font-heading text-lg font-bold text-foreground">{page.byGroup}</h2>
           <div className="space-y-3">
             {groupStats.map(g => (
               <div key={g.group}>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-muted-foreground">{KANA_GROUP_LABELS[g.group]}</span>
+                  <span className="text-muted-foreground">{t.groups[g.group]}</span>
                   <span className="font-medium text-foreground">
-                    {g.attempts > 0 ? `${g.correct}/${g.attempts} — ${g.accuracy}%` : 'Sem dados'}
+                    {g.attempts > 0 ? `${g.correct}/${g.attempts} — ${g.accuracy}%` : page.noData}
                   </span>
                 </div>
                 <ProgressBar value={g.accuracy} color={getAccuracyColor(g.accuracy)} />
@@ -66,8 +68,8 @@ export function KanaStatsPage() {
         <div className="bg-card border border-border rounded-2xl p-5 sm:p-6">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
-              <p className="text-sm font-bold text-foreground">Resetar progresso de kana</p>
-              <p className="text-xs text-[--color-text-secondary] mt-0.5">Remove apenas o histórico de tentativas de kana, sem afetar vocabulário ou simulados.</p>
+              <p className="text-sm font-bold text-foreground">{page.resetTitle}</p>
+              <p className="text-xs text-[--color-text-secondary] mt-0.5">{page.resetDescription}</p>
             </div>
             <div className="flex items-center gap-2">
               {confirmReset && (
@@ -76,7 +78,7 @@ export function KanaStatsPage() {
                   className="text-xs text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-lg border border-border transition-colors"
                   data-testid="cancel-reset-kana-progress-btn"
                 >
-                  Cancelar
+                  {page.cancel}
                 </button>
               )}
               <button
@@ -89,7 +91,7 @@ export function KanaStatsPage() {
                 data-testid="reset-kana-progress-btn"
               >
                 <MaterialIcon name="restart_alt" size={16} />
-                {confirmReset ? 'Confirmar reset' : 'Resetar'}
+                {confirmReset ? page.confirmReset : page.reset}
               </button>
             </div>
           </div>

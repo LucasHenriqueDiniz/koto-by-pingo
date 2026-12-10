@@ -1,64 +1,31 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { useStrings } from '@/contexts/LocaleContext';
+import type { Strings } from '@/strings';
+
+type FeatureId = keyof Strings['landing']['features']['items'];
 
 interface Feature {
-  id: string;
-  title: string;
-  description: string;
+  id: FeatureId;
   icon: string;
 }
 
 const features: Feature[] = [
-  {
-    id: 'focus',
-    title: 'Sem distrações',
-    description:
-      'Foco em hiragana, katakana e vocabulário N5, sem distrações durante o treino.',
-    icon: 'target',
-  },
-  {
-    id: 'offline',
-    title: 'Sem cadastro',
-    description:
-      'Seu progresso fica salvo no navegador, sem criar conta. Se você fizer login, ele sincroniza com sua conta.',
-    icon: 'cloud_off',
-  },
-  {
-    id: 'gamification',
-    title: 'Progresso visível',
-    description:
-      'Precisão por grupo de kana, revisão dos caracteres difíceis e estatísticas mostram o que treinar.',
-    icon: 'emoji_events',
-  },
-  {
-    id: 'brazilian',
-    title: 'Feito para brasileiros',
-    description:
-      'Interface e explicações em português, para quem estuda japonês a partir do português.',
-    icon: 'language',
-  },
-  {
-    id: 'modes',
-    title: 'Múltiplos modos de estudo',
-    description:
-      'Typing, flashcards, listening, quiz, matching. Escolha como aprender.',
-    icon: 'library_books',
-  },
-  {
-    id: 'progress',
-    title: 'Progresso visível',
-    description:
-      'Gráficos reais, estatísticas por grupo/caractere, meta diária.',
-    icon: 'trending_up',
-  },
+  { id: 'focus', icon: 'target' },
+  { id: 'noSignUp', icon: 'cloud_off' },
+  { id: 'accuracy', icon: 'emoji_events' },
+  { id: 'language', icon: 'language' },
+  { id: 'modes', icon: 'library_books' },
+  { id: 'charts', icon: 'trending_up' },
 ];
 
 export function FeaturesGrid() {
+  const copy = useStrings().landing.features;
   return (
     <section className="py-12 md:py-20 space-y-8">
       <div className="text-center space-y-2">
         <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
-          Por que escolher Koto
+          {copy.title}
         </h2>
       </div>
 
@@ -76,10 +43,10 @@ export function FeaturesGrid() {
                 />
                 <div className="space-y-2 flex-1">
                   <h3 className="font-heading text-lg font-bold text-foreground">
-                    {feature.title}
+                    {copy.items[feature.id].title}
                   </h3>
                   <p className="text-sm text-text-secondary leading-relaxed">
-                    {feature.description}
+                    {copy.items[feature.id].description}
                   </p>
                 </div>
               </div>

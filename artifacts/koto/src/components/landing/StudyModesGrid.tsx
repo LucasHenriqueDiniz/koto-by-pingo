@@ -1,20 +1,21 @@
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { Card, CardContent } from '@/components/ui/card';
+import { useStrings } from '@/contexts/LocaleContext';
+import type { Strings } from '@/strings';
 
 export interface StudyMode {
-  id: string;
-  label: string;
+  id: keyof Strings['landing']['studyModes'];
   icon: string;
 }
 
 const modes: StudyMode[] = [
-  { id: 'typing', label: 'Typing', icon: 'edit' },
-  { id: 'flashcards', label: 'Flashcards', icon: 'collections' },
-  { id: 'quiz', label: 'Quiz', icon: 'quiz' },
-  { id: 'listening', label: 'Listening', icon: 'headphones' },
-  { id: 'matching', label: 'Matching', icon: 'shuffle' },
-  { id: 'word_builder', label: 'Word Builder', icon: 'construction' },
-  { id: 'tracing', label: 'Tracing', icon: 'draw' },
+  { id: 'typing', icon: 'edit' },
+  { id: 'flashcards', icon: 'collections' },
+  { id: 'quiz', icon: 'quiz' },
+  { id: 'listening', icon: 'headphones' },
+  { id: 'matching', icon: 'shuffle' },
+  { id: 'wordBuilder', icon: 'construction' },
+  { id: 'tracing', icon: 'draw' },
 ];
 
 export interface StudyModesGridProps {
@@ -22,6 +23,7 @@ export interface StudyModesGridProps {
 }
 
 export function StudyModesGrid({ className = '' }: StudyModesGridProps) {
+  const labels = useStrings().landing.studyModes;
   return (
     <div className={`grid grid-cols-4 md:grid-cols-7 gap-3 ${className}`}>
       {modes.map((mode) => (
@@ -31,7 +33,7 @@ export function StudyModesGrid({ className = '' }: StudyModesGridProps) {
               name={mode.icon}
               className="text-2xl text-primary"
             />
-            <p className="text-xs font-medium text-foreground">{mode.label}</p>
+            <p className="text-xs font-medium text-foreground">{labels[mode.id]}</p>
           </CardContent>
         </Card>
       ))}

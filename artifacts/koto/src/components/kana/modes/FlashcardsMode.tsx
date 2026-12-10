@@ -4,6 +4,8 @@ import type { KanaItem } from '../../../types/kana';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
 import { KanaStats } from '../KanaStats';
+import { useLocale, useStrings } from '../../../contexts/LocaleContext';
+import { meaningIn } from '../../../strings/locale';
 
 interface FlashcardsModeProps {
   items: KanaItem[];
@@ -15,6 +17,8 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
   const [flipped, setFlipped] = useState(false);
   const [answered, setAnswered] = useState(false);
+  const t = useStrings().kana;
+  const { locale } = useLocale();
 
   useEffect(() => () => endSession(), [endSession]);
 
@@ -34,7 +38,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
   if (!current) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Nenhum caractere disponível para este filtro.
+        {t.trainer.noItems}
       </div>
     );
   }
@@ -66,7 +70,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             >
               {current.character}
             </span>
-            <p className="text-xs text-muted-foreground mt-4">Clique para revelar</p>
+            <p className="text-xs text-muted-foreground mt-4">{t.flashcards.tapToReveal}</p>
           </div>
 
           {/* Back */}
@@ -80,7 +84,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             {example && (
               <p className="text-sm text-muted-foreground mt-3">
                 <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{example.word}</span>
-                {' '}({example.reading}) — {example.meaningPt}
+                {' '}({example.reading}) — {meaningIn(example, locale)}
               </p>
             )}
           </div>
@@ -94,7 +98,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
           className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
           data-testid="kana-flashcard-next-btn"
         >
-          Próximo
+          {t.trainer.next}
         </button>
       ) : flipped ? (
         <div className="flex gap-2 w-full">
@@ -103,14 +107,14 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             className="flex-1 py-3 rounded-xl border-2 border-[#E5484D] text-[#B4232A] bg-[#FFE5E7] text-sm font-semibold"
             data-testid="kana-flashcard-wrong-btn"
           >
-            Errei
+            {t.flashcards.missedIt}
           </button>
           <button
             onClick={() => handleResult(true)}
             className="flex-1 py-3 rounded-xl border-2 border-[#2F9E44] text-[#166534] bg-[#DCFCE7] text-sm font-semibold"
             data-testid="kana-flashcard-correct-btn"
           >
-            Acertei
+            {t.flashcards.gotIt}
           </button>
         </div>
       ) : (
@@ -119,7 +123,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
           className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
           data-testid="kana-flashcard-reveal-btn"
         >
-          Ver resposta
+          {t.flashcards.reveal}
         </button>
       )}
 

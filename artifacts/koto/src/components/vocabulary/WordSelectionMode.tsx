@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
 import { recordWordAttempt } from '../../services/progress/progress.local';
+import { useLocale, useStrings } from '../../contexts/LocaleContext';
+import { meaningIn } from '../../strings/locale';
 
 interface WordSelectionModeProps {
   words: VocabularyWord[];
@@ -18,6 +20,8 @@ function buildReadingOptions(correct: VocabularyWord, pool: VocabularyWord[]): s
 }
 
 export function WordSelectionMode({ words, showTranslationHint, onAttempt }: WordSelectionModeProps) {
+  const t = useStrings().vocabulary;
+  const { locale } = useLocale();
   const [queue] = useState(() => shuffle([...words]));
   const [index, setIndex] = useState(0);
   const [options, setOptions] = useState<string[]>(() => buildReadingOptions(queue[0], words));
@@ -56,9 +60,9 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
       {/* Stats */}
       {total > 0 && (
         <div className="text-sm text-center text-muted-foreground">
-          Acertos: <strong className="text-foreground">{correct}/{total}</strong>
+          {t.session.correctLabel}<strong className="text-foreground">{correct}/{total}</strong>
           {' — '}
-          Precisão: <strong className="text-foreground">{Math.round((correct / total) * 100)}%</strong>
+          {t.session.accuracyLabel}<strong className="text-foreground">{Math.round((correct / total) * 100)}%</strong>
         </div>
       )}
 
@@ -72,7 +76,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
           className="bg-card border-2 border-border rounded-2xl p-8 text-center"
           data-testid="word-selection-question"
         >
-          <p className="text-xs text-muted-foreground mb-1">Qual é a leitura?</p>
+          <p className="text-xs text-muted-foreground mb-1">{t.session.readingQuestion}</p>
           <span
             className="text-5xl font-medium block my-3"
             style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
@@ -81,7 +85,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
           </span>
           {showTranslationHint && (
             <span className="inline-block mt-1 text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full">
-              {current.meaningPt}
+              {meaningIn(current, locale)}
             </span>
           )}
         </motion.div>
@@ -120,7 +124,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
         >
           {selected !== current.romaji && (
             <p className="text-center text-sm text-muted-foreground">
-              A leitura correta era{' '}
+              {t.session.correctReadingWas}{' '}
               <span className="font-bold font-mono text-foreground">{current.romaji}</span>
               {' — '}
               <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{current.kana}</span>
@@ -131,7 +135,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
             className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
             data-testid="word-selection-next-btn"
           >
-            Próxima
+            {t.session.next}
           </button>
         </motion.div>
       )}

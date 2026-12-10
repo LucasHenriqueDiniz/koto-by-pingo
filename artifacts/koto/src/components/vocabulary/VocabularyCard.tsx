@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import type { VocabularyWord } from '../../types/vocabulary';
+import { useLocale, useStrings } from '../../contexts/LocaleContext';
+import { meaningIn } from '../../strings/locale';
 
 interface VocabularyCardProps {
   word: VocabularyWord;
@@ -8,6 +10,8 @@ interface VocabularyCardProps {
 }
 
 export function VocabularyCard({ word, onNext }: VocabularyCardProps) {
+  const t = useStrings().vocabulary;
+  const { locale } = useLocale();
   const [flipped, setFlipped] = useState(false);
 
   const handleFlip = () => setFlipped(f => !f);
@@ -51,7 +55,7 @@ export function VocabularyCard({ word, onNext }: VocabularyCardProps) {
                 {word.kana}
               </span>
             )}
-            <p className="text-xs text-muted-foreground mt-4">Clique para revelar</p>
+            <p className="text-xs text-muted-foreground mt-4">{t.session.revealHint}</p>
           </div>
 
           {/* Back */}
@@ -60,7 +64,7 @@ export function VocabularyCard({ word, onNext }: VocabularyCardProps) {
             style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
             <span className="text-2xl font-semibold text-foreground text-center" data-testid="vocab-meaning">
-              {word.meaningPt}
+              {meaningIn(word, locale)}
             </span>
             <span className="text-sm text-muted-foreground mt-2">{word.romaji}</span>
           </div>
@@ -73,7 +77,7 @@ export function VocabularyCard({ word, onNext }: VocabularyCardProps) {
           className="flex-1 py-2.5 rounded-xl border border-border text-sm text-muted-foreground hover:bg-muted transition-colors"
           data-testid="vocab-flip-btn"
         >
-          {flipped ? 'Ver frente' : 'Ver tradução'}
+          {flipped ? t.session.showFront : t.session.showTranslation}
         </button>
         {onNext && (
           <button
@@ -81,7 +85,7 @@ export function VocabularyCard({ word, onNext }: VocabularyCardProps) {
             className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
             data-testid="vocab-next-btn"
           >
-            Próxima
+            {t.session.next}
           </button>
         )}
       </div>

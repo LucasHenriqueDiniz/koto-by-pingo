@@ -1,13 +1,15 @@
 import { Link } from 'wouter';
 import { Show, UserButton } from '@clerk/react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import { useActiveSession, CONFIRM_LEAVE_SESSION_MESSAGE } from '../../contexts/ActiveSessionContext';
+import { useActiveSession } from '../../contexts/ActiveSessionContext';
+import { useStrings } from '../../contexts/LocaleContext';
 
 export function MobileTopBar() {
   const { isSessionActive } = useActiveSession();
+  const t = useStrings();
 
   const guardNav = (e: React.MouseEvent) => {
-    if (isSessionActive && !window.confirm(CONFIRM_LEAVE_SESSION_MESSAGE)) {
+    if (isSessionActive && !window.confirm(t.common.confirmLeaveSession)) {
       e.preventDefault();
     }
   };
@@ -28,7 +30,7 @@ export function MobileTopBar() {
         <Show when="signed-out">
           <Link
             href="/entrar"
-            aria-label="Entrar"
+            aria-label={t.common.nav.signIn}
             className="p-2 rounded-lg text-[--color-text-secondary] hover:text-foreground hover:bg-muted transition-colors"
             data-testid="mobile-sign-in"
             onClick={guardNav}

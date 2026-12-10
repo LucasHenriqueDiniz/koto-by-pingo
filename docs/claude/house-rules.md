@@ -26,7 +26,11 @@ rules are in the plugin — invoke the skill (`/hexagram:<skill>`) rather than c
 has no standard.
 
 **On `language` specifically:** code, comments, docstrings, test names, docs, README, commit
-messages and branch names are all English. The **product** is pt-BR, and that is not an exception
-to the rule — the app's UI copy, the learning content (`meaningPt`, exam prompts, explanations,
-category and tag values) and the API error strings are the artefact being described, so they stay
-in Portuguese. Translating them would be a product regression, not a cleanup.
+messages and branch names are all English. The **product** speaks pt-BR first and English second,
+and that is not an exception to the rule — the UI copy and the learning content are the artefact
+being described. pt-BR is the source: every interface string lives in
+`src/strings/pt-BR/<namespace>.ts`, with its English in `src/strings/en/` (typed, so a missing key
+fails the build), and learning content carries both (`meaningPt` + `meaningEn`, `LocalizedText` in
+the mock exams). Never write UI copy inline in a component, and never drop or "clean up" the pt-BR
+side. The guides, hub guides, About/Privacy/Terms and the API error strings stay pt-BR only.
+Decision D9 in `docs/architecture/ARCHITECTURE.md`; how-to in `src/strings/README.md`.
