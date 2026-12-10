@@ -41,7 +41,7 @@ AdSense review and Google indexing both take days to weeks and need no app code,
 | ID | what | who |
 |---|---|---|
 | ADS-AUTHOR-01 | the About page names no person and no registered company, and `pingoconcursos.com.br` is not registered | owner decides, agent writes |
-| ADS-AUTHOR-02, ADS-PUB-06 | `/contato`'s form throws the message away and says it was received; `contato@pingoconcursos.com.br` has no mail server | owner gives a mailbox he reads |
+| ADS-AUTHOR-02 | the fake form is gone, and `/contato` is a `mailto:` to `CONTACT_EMAIL` (`constants/contact.ts`). The address is a **placeholder that bounces** (`pingoconcursos.com.br` is not registered) | waits for the domain; see below |
 | ADS-CONTENT-03, ADS-CONTENT-01 | ~~the drill pages have a median of 100 words, and every route's HTML is empty without JS~~ fixed in `claude/koto-adsense-content`: 17 routes prerendered; the 6 hubs measure 569–1,018 main-content words in the built HTML (`analyze_text_depth.py`), against 0 live | done in the branch |
 | ADS-COMPLETE-02 | 3 guides of 1,645 / 1,763 / 1,907 words at `/guias/:slug`, in the sitemap. The author byline is a TODO in `GuidePage.tsx` | the owner's identity (ADS-AUTHOR-01) for the byline |
 | ADS-COMPLETE-01 | ~~18 "em breve" markers across 7 pages~~ none left: only levels with data are shown, and the dead placeholders are gone | done in the branch |
@@ -49,3 +49,8 @@ AdSense review and Google indexing both take days to weeks and need no app code,
 | ADS-CONTENT-04 | `/entrar` shows Clerk's "Development mode" badge | owner decides: hide sign-in on the web during review, or accept it |
 
 Search Console does not wait on any of these. AdSense should: a review requested now would be judged on the blockers above.
+
+**The contact address waits for a domain (owner, 2026-12-09).** The owner will probably buy a domain for Koto, so no address was created on one of his existing zones. When the domain exists:
+1. Add it to Cloudflare, then Email Routing → enable → custom address `contato@` → forward to the owner's inbox. The destination address needs verifying once.
+2. Change `CONTACT_EMAIL` in `artifacts/koto/src/constants/contact.ts`, the only place the address is written.
+3. Revisit D8: the AdSense site, the Search Console property, `ads.txt`, the sitemap URLs and `robots.txt` then belong on the domain, not on `pages.dev`. Add the site to AdSense on whichever host stays canonical.
