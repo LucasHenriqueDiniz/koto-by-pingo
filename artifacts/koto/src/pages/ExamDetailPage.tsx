@@ -7,7 +7,9 @@ import { AdSlot } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { countQuestions, getExamBySlug } from '../data/mockExams';
 import { saveExamAttempt } from '../services/progress/progress.local';
-import { useRegisterActiveSession, CONFIRM_LEAVE_SESSION_MESSAGE } from '../contexts/ActiveSessionContext';
+import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
+import type { Locale } from '../strings/locale';
 import type { Exam, Question, Section } from '../types/exams';
 
 type ViewState = 'intro' | 'exam' | 'results';
@@ -25,37 +27,40 @@ function isLongJapaneseText(text: string): boolean {
   return text.length > 10;
 }
 
-function optionText(question: Question, optionId: string | undefined): string | undefined {
-  return question.options.find(option => option.id === optionId)?.text;
+function optionText(question: Question, optionId: string | undefined, locale: Locale): string | undefined {
+  return question.options.find(option => option.id === optionId)?.text[locale];
 }
 
 function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) => void }) {
   const totalQuestions = countQuestions(exam);
+  const t = useStrings();
+  const { locale } = useLocale();
+  const intro = t.exams.intro;
 
   return (
     <div>
-      <PageHeader title={exam.title} description={`Nível ${exam.level} · não oficial, inspirado no JLPT`} />
+      <PageHeader title={exam.title[locale]} description={intro.headerDescription(exam.level)} />
 
       <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
         <section className="bg-card border border-border rounded-2xl p-6 sm:p-7 space-y-5">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="bg-primary text-primary-foreground text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide">Não oficial</span>
-            <span className="bg-accent text-primary text-[11px] font-semibold px-2.5 py-1 rounded-full">Inspirado no JLPT {exam.level}</span>
+            <span className="bg-primary text-primary-foreground text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide">{t.exams.unofficial}</span>
+            <span className="bg-accent text-primary text-[11px] font-semibold px-2.5 py-1 rounded-full">{intro.inspiredByLevel}{exam.level}</span>
           </div>
-          <p className="text-sm text-foreground leading-relaxed">{exam.description}</p>
+          <p className="text-sm text-foreground leading-relaxed">{exam.description[locale]}</p>
 
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="bg-background border border-border rounded-xl py-3">
               <div className="font-heading text-2xl font-extrabold text-foreground">{totalQuestions}</div>
-              <div className="text-[11px] text-[--color-text-secondary] uppercase tracking-wider">questões</div>
+              <div className="text-[11px] text-[--color-text-secondary] uppercase tracking-wider">{intro.stats.questions}</div>
             </div>
             <div className="bg-background border border-border rounded-xl py-3">
               <div className="font-heading text-2xl font-extrabold text-foreground">{exam.sections.length}</div>
-              <div className="text-[11px] text-[--color-text-secondary] uppercase tracking-wider">seções</div>
+              <div className="text-[11px] text-[--color-text-secondary] uppercase tracking-wider">{intro.stats.sections}</div>
             </div>
             <div className="bg-background border border-border rounded-xl py-3">
               <div className="font-heading text-2xl font-extrabold text-foreground">{exam.estimatedMinutes}</div>
-              <div className="text-[11px] text-[--color-text-secondary] uppercase tracking-wider">minutos</div>
+              <div className="text-[11px] text-[--color-text-secondary] uppercase tracking-wider">{intro.stats.minutes}</div>
             </div>
           </div>
 
@@ -66,7 +71,7 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
               data-testid="exam-start-timed"
             >
               <MaterialIcon name="timer" size={18} />
-              Simulado cronometrado
+              {intro.startTimed}
             </button>
             <button
               onClick={() => onStart('treino')}
@@ -74,19 +79,21 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
               data-testid="exam-start-practice"
             >
               <MaterialIcon name="school" size={18} />
-              Treino livre, sem tempo
+              {intro.startPractice}
             </button>
           </div>
         </section>
 
         <section className="bg-card border border-border rounded-2xl p-6 sm:p-7">
-          <h2 className="font-heading text-lg font-bold text-foreground mb-3">O que cai</h2>
+          <h2 className="font-heading text-lg font-bold text-foreground mb-3">{intro.coverageTitle}</h2>
           <ul className="divide-y divide-border">
             {exam.sections.map(section => (
               <li key={section.id} className="flex items-center justify-between py-2.5 text-sm">
-                <span className="font-semibold text-foreground">{section.title}</span>
+                <span className="font-semibold text-foreground">{section.title[locale]}</span>
                 <span className="text-[--color-text-secondary]">
-                  {section.questions.length} questões{section.timeLimitMinutes ? ` · cerca de ${section.timeLimitMinutes} min` : ''}
+                  {section.questions.length}
+                  {t.exams.questionsUnit(section.questions.length)}
+                  {section.timeLimitMinutes ? intro.aboutMinutes(section.timeLimitMinutes) : ''}
                 </span>
               </li>
             ))}
@@ -94,19 +101,13 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
         </section>
 
         <section className="bg-card border border-border rounded-2xl p-6 sm:p-7 space-y-3">
-          <h2 className="font-heading text-lg font-bold text-foreground">Como funciona</h2>
+          <h2 className="font-heading text-lg font-bold text-foreground">{intro.howItWorksTitle}</h2>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-foreground leading-relaxed marker:text-primary">
-            <li>No simulado cronometrado, um relógio corre durante a prova e a barra no topo mostra quanto falta do tempo sugerido. Ele não encerra a prova: serve para você medir o próprio ritmo.</li>
-            <li>No treino livre não há relógio. Use para estudar com calma, lendo cada explicação.</li>
-            <li>Depois de escolher uma alternativa, a resposta certa e a explicação aparecem na hora. Você pode voltar às questões anteriores e trocar de seção pelas abas.</li>
-            <li>No fim, o resultado mostra o acerto por seção e revê cada questão, com a sua resposta, a correta e o porquê.</li>
-            <li>O resultado fica salvo neste navegador e aparece no histórico da página de simulados.</li>
+            {intro.howItWorks.map(item => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
-          <p className="text-xs text-[--color-text-secondary] leading-relaxed">
-            Estas questões foram escritas para o Koto e não reproduzem provas reais. O JLPT é aplicado pela Japan Foundation e
-            pelo JEES e tem uma seção de compreensão auditiva, que este mini simulado não tem; o Koto não tem vínculo com essas
-            instituições.
-          </p>
+          <p className="text-xs text-[--color-text-secondary] leading-relaxed">{intro.disclaimer}</p>
         </section>
 
         <AdSlot slot="banner" />
@@ -128,8 +129,14 @@ export function ExamDetailPage() {
   const [timerSeconds, setTimerSeconds] = useState(0);
   const [isTimerActive, setIsTimerActive] = useState(false);
   const timerInterval = useRef<ReturnType<typeof setInterval> | null>(null);
+  const t = useStrings();
+  const { locale } = useLocale();
 
-  usePageSEO(exam ? `${exam.title} inspirado no JLPT` : 'Simulado não encontrado', exam?.description, { notFound: !exam });
+  usePageSEO(
+    exam ? t.exams.intro.seoTitle(exam.title[locale]) : t.exams.notFound.title,
+    exam?.description[locale],
+    { notFound: !exam },
+  );
 
   // A different exam in the URL starts over at its intro.
   useEffect(() => {
@@ -152,18 +159,16 @@ export function ExamDetailPage() {
   if (!exam) {
     return (
       <div>
-        <PageHeader title="Simulado não encontrado" description="Este simulado não existe ou foi removido." />
+        <PageHeader title={t.exams.notFound.title} description={t.exams.notFound.description} />
         <div className="max-w-md mx-auto px-4 py-16 text-center space-y-5">
           <MaterialIcon name="search_off" size={48} className="text-muted-foreground mx-auto" />
-          <p className="text-sm text-[--color-text-secondary]">
-            Verifique o link ou volte para escolher outro simulado.
-          </p>
+          <p className="text-sm text-[--color-text-secondary]">{t.exams.notFound.hint}</p>
           <Link
             href="/simulados"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
           >
             <MaterialIcon name="arrow_back" size={18} />
-            Ver simulados
+            {t.exams.notFound.back}
           </Link>
         </div>
       </div>
@@ -181,7 +186,7 @@ export function ExamDetailPage() {
   };
 
   const abandonExam = () => {
-    if (confirm(CONFIRM_LEAVE_SESSION_MESSAGE)) {
+    if (confirm(t.common.confirmLeaveSession)) {
       setIsTimerActive(false);
       setView('intro');
     }
@@ -257,10 +262,11 @@ export function ExamDetailPage() {
     const timeFormatted = `${Math.floor(timerSeconds / 60)}:${(timerSeconds % 60).toString().padStart(2, '0')}`;
     const estimatedTotal = exam.estimatedMinutes * 60;
     const timerPct = Math.max(0, Math.min(100, ((estimatedTotal - timerSeconds) / estimatedTotal) * 100));
+    const session = t.exams.session;
 
     return (
       <div>
-        <PageHeader title={`Simulado · ${exam.level}`} description={exam.title}>
+        <PageHeader title={session.title(exam.level)} description={exam.title[locale]}>
           {examMode === 'simulado' && (
             <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-primary border border-primary/30 text-sm font-bold">
               <MaterialIcon name="schedule" size={16} />
@@ -272,7 +278,7 @@ export function ExamDetailPage() {
             className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:border-primary hover:text-primary transition-colors text-sm font-bold"
           >
             <MaterialIcon name="close" size={18} />
-            Abandonar
+            {session.quit}
           </button>
         </PageHeader>
 
@@ -292,7 +298,7 @@ export function ExamDetailPage() {
           {examMode === 'treino' && (
             <div className="flex items-center gap-3 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-700 text-sm font-bold">
               <MaterialIcon name="school" filled size={18} />
-              Treino livre — sem limite de tempo
+              {session.practiceBanner}
             </div>
           )}
 
@@ -315,7 +321,7 @@ export function ExamDetailPage() {
                   }`}
                 >
                   <MaterialIcon name="assignment" size={16} />
-                  {sec.title}
+                  {sec.title[locale]}
                   {isDone && <MaterialIcon name="check_circle" filled size={14} className="text-emerald-600" />}
                 </button>
               );
@@ -330,19 +336,19 @@ export function ExamDetailPage() {
                 <MaterialIcon name="help_outline" filled size={20} />
               </div>
               <div>
-                <div className="font-heading text-base font-bold">{section.title}</div>
-                <div className="text-xs opacity-60 mt-0.5">{section.questions.length} questões nesta seção</div>
+                <div className="font-heading text-base font-bold">{section.title[locale]}</div>
+                <div className="text-xs opacity-60 mt-0.5">{session.sectionQuestions(section.questions.length)}</div>
               </div>
               <div className="ml-auto text-xs opacity-70 font-semibold">
-                Questão {questionIdx + 1} de {section.questions.length}
+                {session.position(questionIdx + 1, section.questions.length)}
               </div>
             </div>
 
             {/* Question content */}
             <div className="px-7 py-8 space-y-6">
               <div>
-                <div className="text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">Questão</div>
-                <p className="text-base font-semibold leading-relaxed">{question.prompt}</p>
+                <div className="text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{session.questionLabel}</div>
+                <p className="text-base font-semibold leading-relaxed">{question.prompt[locale]}</p>
               </div>
 
               {question.japaneseText && (
@@ -390,7 +396,7 @@ export function ExamDetailPage() {
                       >
                         {String.fromCharCode(65 + idx)}
                       </div>
-                      <span className="font-japanese flex-1 font-semibold">{opt.text}</span>
+                      <span className="font-japanese flex-1 font-semibold">{opt.text[locale]}</span>
                       <AnimatePresence>
                         {isAnswered && (
                           <motion.div
@@ -417,8 +423,8 @@ export function ExamDetailPage() {
                   animate={{ opacity: 1, y: 0 }}
                   className="bg-accent/20 border border-primary/30 rounded-lg p-4"
                 >
-                  <div className="text-xs font-bold text-primary uppercase mb-2">Explicação</div>
-                  <p className="text-sm text-foreground leading-relaxed">{question.explanation}</p>
+                  <div className="text-xs font-bold text-primary uppercase mb-2">{session.explanation}</div>
+                  <p className="text-sm text-foreground leading-relaxed">{question.explanation[locale]}</p>
                 </motion.div>
               )}
             </div>
@@ -431,7 +437,7 @@ export function ExamDetailPage() {
                 className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-sm font-bold"
               >
                 <MaterialIcon name="arrow_back" size={16} />
-                Anterior
+                {session.previous}
               </button>
 
               {/* Progress dots */}
@@ -447,7 +453,7 @@ export function ExamDetailPage() {
                           ? 'bg-emerald-500'
                           : 'bg-border'
                     }`}
-                    title={`Questão ${idx + 1}`}
+                    title={session.questionNumber(idx + 1)}
                   />
                 ))}
               </div>
@@ -457,8 +463,8 @@ export function ExamDetailPage() {
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity text-sm font-bold"
               >
                 {questionIdx === section.questions.length - 1 && sectionIdx === exam.sections.length - 1
-                  ? 'Finalizar'
-                  : 'Próximo'}
+                  ? session.finish
+                  : session.next}
                 <MaterialIcon name="arrow_forward" size={16} />
               </button>
             </div>
@@ -466,7 +472,7 @@ export function ExamDetailPage() {
 
           {/* Progress summary */}
           <div className="text-xs text-[--color-text-secondary] text-center font-semibold">
-            {answeredQuestions} de {totalQuestions} questões respondidas
+            {session.answered(answeredQuestions, totalQuestions)}
           </div>
         </div>
       </div>
@@ -474,12 +480,14 @@ export function ExamDetailPage() {
   }
 
   // Results
+  const results = t.exams.results;
   const totalQuestions = countQuestions(exam);
   const sectionResults = exam.sections.map(section => {
     const answered = section.questions.filter(q => answers[answerKey(section, q)]);
     const correct = answered.filter(q => answers[answerKey(section, q)] === q.correctOptionId).length;
     return {
-      name: section.title,
+      id: section.id,
+      name: section.title[locale],
       answered: answered.length,
       correct,
       score: answered.length > 0 ? Math.round((correct / answered.length) * 100) : 0,
@@ -491,7 +499,7 @@ export function ExamDetailPage() {
 
   return (
     <div>
-      <PageHeader title="Resultado · Simulado" description={exam.title} />
+      <PageHeader title={results.title} description={exam.title[locale]} />
       <div className="max-w-2xl mx-auto px-4 py-8 space-y-7">
         {/* Score hero */}
         <motion.div
@@ -500,35 +508,35 @@ export function ExamDetailPage() {
           className="bg-foreground text-background rounded-2xl p-8 text-center space-y-6"
         >
           <div>
-            <div className="text-xs font-bold opacity-50 uppercase tracking-widest mb-2">Resultado · {exam.level} · não oficial</div>
+            <div className="text-xs font-bold opacity-50 uppercase tracking-widest mb-2">{results.scoreLabel(exam.level)}</div>
             <div className="font-heading text-6xl font-bold text-primary mb-2">{accuracy}%</div>
             <div className="text-lg font-bold">
-              {accuracy >= 80 ? '✨ Excelente!' : accuracy >= 60 ? '👍 Bom!' : '💪 Continue praticando'}
+              {accuracy >= 80 ? results.excellent : accuracy >= 60 ? results.good : results.keepPracticing}
             </div>
           </div>
           <div className="flex justify-center gap-8 pt-4 border-t border-border">
             <div className="text-center">
               <div className="font-heading text-2xl font-bold">{correctTotal}</div>
-              <div className="text-xs opacity-60 mt-1">Corretas</div>
+              <div className="text-xs opacity-60 mt-1">{results.correct}</div>
             </div>
             <div className="w-px bg-border" />
             <div className="text-center">
               <div className="font-heading text-2xl font-bold text-red-500">{answeredTotal - correctTotal}</div>
-              <div className="text-xs opacity-60 mt-1">Incorretas</div>
+              <div className="text-xs opacity-60 mt-1">{results.incorrect}</div>
             </div>
             <div className="w-px bg-border" />
             <div className="text-center">
               <div className="font-heading text-2xl font-bold opacity-40">{totalQuestions - answeredTotal}</div>
-              <div className="text-xs opacity-60 mt-1">Puladas</div>
+              <div className="text-xs opacity-60 mt-1">{results.skipped}</div>
             </div>
           </div>
         </motion.div>
 
         {/* Section breakdown */}
         <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
-          <h3 className="font-heading text-lg font-bold">Desempenho por seção</h3>
+          <h3 className="font-heading text-lg font-bold">{results.bySectionTitle}</h3>
           {sectionResults.map((result, idx) => (
-            <div key={result.name} className="space-y-2">
+            <div key={result.id} className="space-y-2">
               <div className="flex justify-between items-center text-sm font-semibold">
                 <span>{result.name}</span>
                 <span className="text-primary">{result.score}%</span>
@@ -552,23 +560,23 @@ export function ExamDetailPage() {
             className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-bold hover:opacity-90 transition-opacity"
           >
             <MaterialIcon name="replay" size={20} />
-            Refazer simulado
+            {results.retake}
           </button>
           <Link
             href="/simulados"
             className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-card border border-border rounded-lg font-bold hover:border-primary transition-colors"
           >
             <MaterialIcon name="home" size={20} />
-            Voltar
+            {results.back}
           </Link>
         </div>
 
         {/* Every question, with the answer given, the right one and why */}
         <section className="bg-card border border-border rounded-2xl p-6 space-y-5" data-testid="exam-review">
-          <h3 className="font-heading text-lg font-bold">Revisão das questões</h3>
+          <h3 className="font-heading text-lg font-bold">{results.reviewTitle}</h3>
           {exam.sections.map(section => (
             <div key={section.id} className="space-y-4">
-              <h4 className="text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider">{section.title}</h4>
+              <h4 className="text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider">{section.title[locale]}</h4>
               <ol className="space-y-4">
                 {section.questions.map(question => {
                   const given = answers[answerKey(section, question)];
@@ -583,21 +591,28 @@ export function ExamDetailPage() {
                           size={18}
                           className={`flex-shrink-0 mt-0.5 ${status === 'correct' ? 'text-emerald-600' : status === 'wrong' ? 'text-red-600' : 'text-muted-foreground'}`}
                         />
-                        <p className="text-sm font-semibold text-foreground">{question.prompt}</p>
+                        <p className="text-sm font-semibold text-foreground">{question.prompt[locale]}</p>
                       </div>
                       {question.japaneseText && (
                         <p className="font-japanese text-sm text-foreground bg-background rounded-lg px-3 py-2" lang="ja">{question.japaneseText}</p>
                       )}
                       <p className="text-sm text-[--color-text-secondary]">
-                        Sua resposta: <span className="font-japanese font-semibold text-foreground">{optionText(question, given) ?? 'não respondida'}</span>
+                        {results.yourAnswer}
+                        <span className="font-japanese font-semibold text-foreground">
+                          {optionText(question, given, locale) ?? results.notAnswered}
+                        </span>
                         {!isCorrect && (
                           <>
-                            {' · '}Correta: <span className="font-japanese font-semibold text-emerald-700">{optionText(question, question.correctOptionId)}</span>
+                            {' · '}
+                            {results.correctAnswer}
+                            <span className="font-japanese font-semibold text-emerald-700">
+                              {optionText(question, question.correctOptionId, locale)}
+                            </span>
                           </>
                         )}
                       </p>
                       {question.explanation && (
-                        <p className="text-sm text-foreground leading-relaxed">{question.explanation}</p>
+                        <p className="text-sm text-foreground leading-relaxed">{question.explanation[locale]}</p>
                       )}
                     </li>
                   );

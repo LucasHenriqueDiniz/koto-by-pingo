@@ -4,8 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { LANDING_ASSETS } from '@/constants/landingAssets';
+import { useStrings } from '@/contexts/LocaleContext';
 
 export function LandingHero() {
+  const hero = useStrings().landing.hero;
   return (
     <section className="relative py-16 md:py-28 overflow-hidden">
       {/* Radial gradient background */}
@@ -21,28 +23,28 @@ export function LandingHero() {
         >
           <div className="flex gap-2 flex-wrap">
             <Badge className="bg-primary/20 text-primary border border-primary/40">
-              ✓ Sem cadastro
+              {hero.badges.noSignUp}
             </Badge>
             <Badge className="bg-tertiary/20 text-tertiary border border-tertiary/40">
-              ✓ Grátis
+              {hero.badges.free}
             </Badge>
             <Badge className="bg-blue-500/20 text-blue-700 border border-blue-500/40">
-              Web App
+              {hero.badges.webApp}
             </Badge>
           </div>
 
           <div>
             <h1 className="font-heading text-5xl md:text-6xl font-bold text-foreground mb-4 leading-tight">
-              Aprenda japonês em treinos curtos todos os dias
+              {hero.title}
             </h1>
             <p className="text-xl text-text-secondary leading-relaxed">
-              Comece por hiragana, katakana e vocabulário N5 com lições rápidas, progresso visual e o Pingo te acompanhando.
+              {hero.subtitle}
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-4">
             <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white font-medium text-base h-12">
-              <Link href="/kana">Começar agora</Link>
+              <Link href="/kana">{hero.start}</Link>
             </Button>
             <Button
               size="lg"
@@ -52,7 +54,7 @@ export function LandingHero() {
                 document.getElementById('how-works')?.scrollIntoView({ behavior: 'smooth' });
               }}
             >
-              Ver como funciona
+              {hero.seeHowItWorks}
             </Button>
           </div>
         </motion.div>
@@ -67,7 +69,7 @@ export function LandingHero() {
           {/* Main Pingo Image */}
           <motion.img
             src={LANDING_ASSETS.hero}
-            alt="Pingo com laptop estudando"
+            alt={hero.imageAlt}
             className="w-full max-w-xs object-contain mx-auto"
             animate={{ y: [0, -15, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
@@ -83,7 +85,7 @@ export function LandingHero() {
             <Card className="w-32 border-2 border-primary bg-gradient-to-br from-primary/10 to-accent/20 shadow-xl">
               <CardContent className="p-4 text-center space-y-2">
                 <div className="text-2xl font-bold text-primary">92%</div>
-                <div className="text-xs font-medium text-text-secondary">de precisão</div>
+                <div className="text-xs font-medium text-text-secondary">{hero.accuracyLabel}</div>
               </CardContent>
             </Card>
           </motion.div>
@@ -117,7 +119,7 @@ export function LandingHero() {
           >
             <Card className="border-2 border-primary bg-gradient-to-br from-primary/10 to-accent/20 shadow-xl">
               <CardContent className="p-4 text-center space-y-3">
-                <div className="text-xs font-medium text-text-secondary">Qual é o som?</div>
+                <div className="text-xs font-medium text-text-secondary">{hero.quizPrompt}</div>
                 <div className="text-3xl font-bold text-primary font-japanese">「あ」</div>
                 <div className="flex gap-2 justify-center flex-wrap">
                   {['a', 'i', 'u', 'e'].map((opt, i) => (

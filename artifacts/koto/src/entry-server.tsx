@@ -4,10 +4,12 @@ import App from './App';
 import { createWebAds } from './adapters/web/ads';
 import { createWebReminders } from './adapters/web/reminders';
 import { createWebSpeech } from './adapters/web/speech';
+import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { PageMetaCollector, type PageMeta } from './hooks/usePageSEO';
 import { pageDescription, pageTitle } from './utils/seo';
 import type { Platform } from './ports/platform';
+import { DEFAULT_LOCALE, type Locale } from './strings/locale';
 
 /**
  * Build-time prerender entry (scripts/prerender.mjs). Renders one route the way a first-time,
@@ -40,14 +42,22 @@ export interface RenderedPage {
  */
 const CLERK_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? '';
 
-export function render(path: string): RenderedPage {
+const NO_DEVICE_LANGUAGES: readonly string[] = [];
+
+/**
+ * The prerender passes only the path, so every static page is pt-BR, the product's language.
+ * `locale` exists for scripts/render-routes.mjs, which renders the English pages to compare them.
+ */
+export function render(path: string, locale: Locale = DEFAULT_LOCALE): RenderedPage {
   const meta: PageMeta = {};
   const html = renderToString(
     <ClerkProvider publishableKey={CLERK_KEY}>
       <PlatformProvider platform={platform}>
-        <PageMetaCollector.Provider value={meta}>
-          <App ssrPath={path} />
-        </PageMetaCollector.Provider>
+        <LocaleProvider initialLocale={locale} deviceLanguages={NO_DEVICE_LANGUAGES}>
+          <PageMetaCollector.Provider value={meta}>
+            <App ssrPath={path} />
+          </PageMetaCollector.Provider>
+        </LocaleProvider>
       </PlatformProvider>
     </ClerkProvider>,
   );

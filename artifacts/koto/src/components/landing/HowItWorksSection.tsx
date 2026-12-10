@@ -1,37 +1,27 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { useStrings } from '@/contexts/LocaleContext';
+import type { Strings } from '@/strings';
 
-const steps = [
-  {
-    number: '1',
-    title: 'Escolha um caminho',
-    description: 'Comece por hiragana, katakana ou vocabulário N5',
-    icon: 'checklist',
-  },
-  {
-    number: '2',
-    title: 'Faça treinos curtos',
-    description: '5-15 minutos por dia. Quiz, flashcards, typing, revisão',
-    icon: 'flash_on',
-  },
-  {
-    number: '3',
-    title: 'Volte amanhã',
-    description: 'A revisão traz de volta o que você errou, e as estatísticas mostram o avanço',
-    icon: 'trending_up',
-  },
+type StepId = keyof Strings['landing']['howItWorks']['steps'];
+
+const steps: { id: StepId; number: string; icon: string }[] = [
+  { id: 'choosePath', number: '1', icon: 'checklist' },
+  { id: 'practice', number: '2', icon: 'flash_on' },
+  { id: 'comeBack', number: '3', icon: 'trending_up' },
 ];
 
 export function HowItWorksSection() {
+  const copy = useStrings().landing.howItWorks;
   return (
     <section className="py-16 md:py-24 space-y-12 bg-gradient-to-b from-transparent via-accent/20 to-transparent">
       <div className="text-center space-y-3">
         <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
-          Como funciona
+          {copy.title}
         </h2>
         <p className="text-text-secondary max-w-xl mx-auto">
-          Três passos simples para começar sua jornada no japonês
+          {copy.subtitle}
         </p>
       </div>
 
@@ -63,10 +53,10 @@ export function HowItWorksSection() {
                 />
                 <div className="space-y-2">
                   <h3 className="font-heading text-lg font-bold text-foreground">
-                    {step.title}
+                    {copy.steps[step.id].title}
                   </h3>
                   <p className="text-sm text-text-secondary leading-relaxed">
-                    {step.description}
+                    {copy.steps[step.id].description}
                   </p>
                 </div>
               </CardContent>

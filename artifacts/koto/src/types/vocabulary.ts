@@ -10,6 +10,7 @@ export interface VocabularyExample {
   japanese: string;
   kana: string;
   meaningPt: string;
+  meaningEn: string;
 }
 
 export interface VocabularyWord {
@@ -18,6 +19,7 @@ export interface VocabularyWord {
   kana: string;
   romaji: string;
   meaningPt: string;
+  meaningEn: string;
   category: string;
   level: string;
   tags?: string[];

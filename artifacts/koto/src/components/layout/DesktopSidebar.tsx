@@ -1,29 +1,33 @@
 import { Link, useLocation } from 'wouter';
 import { Show, UserButton } from '@clerk/react';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
-import { useActiveSession, CONFIRM_LEAVE_SESSION_MESSAGE } from '../../contexts/ActiveSessionContext';
+import { useActiveSession } from '../../contexts/ActiveSessionContext';
+import { useStrings } from '../../contexts/LocaleContext';
+import type { Strings } from '../../strings';
 
 interface NavLink {
   href: string;
-  label: string;
+  label: keyof Strings['common']['nav'];
+  /** Fixed per link, so the test ids do not change with the language. */
+  testId: string;
   icon: MaterialIconName;
   /** When true, active only on an exact match (avoids clashing with sub-routes). */
   exact?: boolean;
 }
 
 const navLinks: NavLink[] = [
-  { href: '/', label: 'Início', icon: 'home', exact: true },
-  { href: '/kana', label: 'Kana', icon: 'translate' },
-  { href: '/kanji', label: 'Kanji', icon: 'language' },
-  { href: '/vocabulario', label: 'Vocabulário', icon: 'menu_book', exact: true },
-  { href: '/vocabulario/treinar', label: 'Treino Vocab', icon: 'sports_esports' },
-  { href: '/simulados', label: 'Simulados', icon: 'assignment' },
-  { href: '/guias', label: 'Guias', icon: 'auto_stories' },
-  { href: '/progresso', label: 'Progresso', icon: 'trending_up' },
+  { href: '/', label: 'home', testId: 'início', icon: 'home', exact: true },
+  { href: '/kana', label: 'kana', testId: 'kana', icon: 'translate' },
+  { href: '/kanji', label: 'kanji', testId: 'kanji', icon: 'language' },
+  { href: '/vocabulario', label: 'vocabulary', testId: 'vocabulário', icon: 'menu_book', exact: true },
+  { href: '/vocabulario/treinar', label: 'vocabularyTraining', testId: 'treino vocab', icon: 'sports_esports' },
+  { href: '/simulados', label: 'exams', testId: 'simulados', icon: 'assignment' },
+  { href: '/guias', label: 'guides', testId: 'guias', icon: 'auto_stories' },
+  { href: '/progresso', label: 'progress', testId: 'progresso', icon: 'trending_up' },
 ];
 
 const bottomLinks: NavLink[] = [
-  { href: '/configuracoes', label: 'Configurações', icon: 'settings' },
+  { href: '/configuracoes', label: 'settings', testId: 'configurações', icon: 'settings' },
 ];
 
 interface DesktopSidebarProps {
@@ -34,6 +38,8 @@ interface DesktopSidebarProps {
 export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarProps) {
   const [location] = useLocation();
   const { isSessionActive } = useActiveSession();
+  const t = useStrings();
+  const nav = t.common.nav;
 
   const isActive = (href: string, exact?: boolean) => {
     if (href === '/') return location === '/' || location === '';
@@ -42,7 +48,7 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
   };
 
   const guardNav = (e: React.MouseEvent) => {
-    if (isSessionActive && !window.confirm(CONFIRM_LEAVE_SESSION_MESSAGE)) {
+    if (isSessionActive && !window.confirm(t.common.confirmLeaveSession)) {
       e.preventDefault();
     }
   };
@@ -59,7 +65,7 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
       className={`hidden lg:flex flex-col fixed top-0 left-0 h-screen bg-card border-r border-border z-30 py-6 px-3 gap-6 transition-all duration-200 ${
         collapsed ? 'w-20' : 'w-64'
       }`}
-      aria-label="Navegação lateral"
+      aria-label={nav.sidebarLabel}
       data-testid="desktop-sidebar"
       data-collapsed={collapsed}
     >
@@ -81,7 +87,7 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
       {/* Collapse toggle */}
       <button
         onClick={onToggleCollapse}
-        aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
+        aria-label={collapsed ? nav.expandMenu : nav.collapseMenu}
         data-testid="sidebar-collapse-toggle"
         className="flex items-center justify-center w-full py-2 rounded-lg text-[--color-text-secondary] hover:bg-muted hover:text-foreground transition-colors -mt-3"
       >
@@ -97,12 +103,12 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
               key={link.href}
               href={link.href}
               className={linkClass(active)}
-              data-testid={`sidebar-link-${link.label.toLowerCase()}`}
+              data-testid={`sidebar-link-${link.testId}`}
               onClick={guardNav}
-              title={collapsed ? link.label : undefined}
+              title={collapsed ? nav[link.label] : undefined}
             >
               <MaterialIcon name={link.icon} size={22} />
-              {!collapsed && link.label}
+              {!collapsed && nav[link.label]}
             </Link>
           );
         })}
@@ -117,12 +123,12 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
               key={link.href}
               href={link.href}
               className={linkClass(active)}
-              data-testid={`sidebar-link-${link.label.toLowerCase()}`}
+              data-testid={`sidebar-link-${link.testId}`}
               onClick={guardNav}
-              title={collapsed ? link.label : undefined}
+              title={collapsed ? nav[link.label] : undefined}
             >
               <MaterialIcon name={link.icon} size={22} />
-              {!collapsed && link.label}
+              {!collapsed && nav[link.label]}
             </Link>
           );
         })}
@@ -134,16 +140,16 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
             className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium w-full text-left text-[--color-text-secondary] hover:bg-muted hover:text-foreground transition-colors ${collapsed ? 'justify-center' : ''}`}
             data-testid="sidebar-sign-in"
             onClick={guardNav}
-            title={collapsed ? 'Entrar' : undefined}
+            title={collapsed ? nav.signIn : undefined}
           >
             <MaterialIcon name="login" size={22} />
-            {!collapsed && 'Entrar'}
+            {!collapsed && nav.signIn}
           </Link>
         </Show>
         <Show when="signed-in">
           <div className={`flex items-center gap-3 px-4 py-2 ${collapsed ? 'justify-center' : ''}`} data-testid="sidebar-user-button">
             <UserButton />
-            {!collapsed && <span className="text-sm font-medium text-foreground">Minha conta</span>}
+            {!collapsed && <span className="text-sm font-medium text-foreground">{nav.myAccount}</span>}
           </div>
         </Show>
       </div>

@@ -19,7 +19,9 @@
 artifacts/koto/src/
 ├── App.tsx                      ← main routing (Wouter); takes ssrPath when prerendered
 ├── main.tsx                     ← entry point (createRoot, no hydration)
-├── entry-server.tsx             ← render(path) for the build-time prerender (scripts/prerender.mjs)
+├── entry-server.tsx             ← render(path, locale = 'pt-BR') for the build-time prerender (scripts/prerender.mjs)
+├── strings/                     ← interface catalogues: pt-BR/ is the source, en/ is typed against it (README.md inside)
+│   └── locale.ts                ← Locale, pickLocale (preference + device), LocalizedText, meaningIn
 │
 ├── components/
 │   ├── brand/                   ← Logo, BrandMark, PingoMascot (5 SVG variants)
@@ -38,7 +40,7 @@ artifacts/koto/src/
 │   │       ├── WordBuilderMode.tsx   (build words from kanaWords)
 │   │       └── TracingMode.tsx       (placeholder — see docs/TODO_TRACING.md)
 │   ├── layout/                  ← AppLayout, DesktopSidebar, ResponsiveAppShell,
-│   │                              MobileBottomNav, MobileTopBar, RightStudyPanel, Footer
+│   │                              MobileBottomNav, MobileTopBar, Footer
 │   ├── quiz/                    ← MultipleChoiceQuestion, QuizCard, ResultSummary
 │   ├── vocabulary/              ← FlashcardMode, WordSelectionMode, MatchingPairsMode,
 │   │                              TranslationQuizMode, VocabularyCard, VocabularyQuiz
@@ -106,7 +108,7 @@ artifacts/koto/src/
 │   │   ├── progress.remote.ts   ← syncProgressToRemote() / fetchProgressFromRemote() (D1 through Workers)
 │   │   └── progress.types.ts    ← the service's internal types
 │   └── settings/
-│       └── settings.local.ts    ← app preferences (theme, sounds, romaji); applyTheme() applies .dark
+│       └── settings.local.ts    ← app preferences (theme, sounds, romaji, interface language); applyTheme() applies .dark
 │
 ├── types/
 │   ├── kana.ts                  ← KanaItem, KanaType

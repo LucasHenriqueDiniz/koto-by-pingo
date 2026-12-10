@@ -3,21 +3,23 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
 import { recordVocabAttempt } from '../../services/progress/progress.local';
+import { useLocale, useStrings } from '../../contexts/LocaleContext';
+import { meaningIn } from '../../strings/locale';
 
 interface VocabularyQuizProps {
   words: VocabularyWord[];
 }
 
-function buildOptions(correct: VocabularyWord, pool: VocabularyWord[]): { id: string; text: string }[] {
+/** The answer plus three distractors; each option shows its meaning in the current locale and is checked by id. */
+function buildOptions(correct: VocabularyWord, pool: VocabularyWord[]): VocabularyWord[] {
   const distractors = pool.filter(w => w.id !== correct.id);
   const shuffled = shuffle(distractors).slice(0, 3);
-  return shuffle([
-    { id: correct.id, text: correct.meaningPt },
-    ...shuffled.map(w => ({ id: w.id, text: w.meaningPt })),
-  ]);
+  return shuffle([correct, ...shuffled]);
 }
 
 export function VocabularyQuiz({ words }: VocabularyQuizProps) {
+  const t = useStrings().vocabulary;
+  const { locale } = useLocale();
   const [queue] = useState(() => shuffle(words));
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -52,9 +54,9 @@ export function VocabularyQuiz({ words }: VocabularyQuizProps) {
       {/* Stats */}
       {total > 0 && (
         <div className="flex items-center gap-4 text-sm justify-center">
-          <span className="text-muted-foreground">Acertos: <strong className="text-foreground">{correct}/{total}</strong></span>
+          <span className="text-muted-foreground">{t.session.correctLabel}<strong className="text-foreground">{correct}/{total}</strong></span>
           <span className="text-muted-foreground">
-            Precisão: <strong className="text-foreground">{Math.round((correct / total) * 100)}%</strong>
+            {t.session.accuracyLabel}<strong className="text-foreground">{Math.round((correct / total) * 100)}%</strong>
           </span>
         </div>
       )}
@@ -69,7 +71,7 @@ export function VocabularyQuiz({ words }: VocabularyQuizProps) {
           className="bg-card border-2 border-border rounded-2xl p-8 text-center"
           data-testid="quiz-question"
         >
-          <p className="text-xs text-muted-foreground mb-3">O que significa?</p>
+          <p className="text-xs text-muted-foreground mb-3">{t.session.meaningQuestion}</p>
           <span
             className="text-5xl font-medium"
             style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
@@ -103,7 +105,7 @@ export function VocabularyQuiz({ words }: VocabularyQuizProps) {
               className={`border-2 rounded-xl px-3 py-3 text-sm font-medium text-center transition-all ${style}`}
               data-testid={`quiz-option-${option.id}`}
             >
-              {option.text}
+              {meaningIn(option, locale)}
             </button>
           );
         })}
@@ -117,7 +119,7 @@ export function VocabularyQuiz({ words }: VocabularyQuizProps) {
           className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
           data-testid="quiz-next-btn"
         >
-          Próxima
+          {t.session.next}
         </motion.button>
       )}
     </div>

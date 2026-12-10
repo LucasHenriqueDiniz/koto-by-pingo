@@ -6,6 +6,7 @@ import { recordTracingPractice, getTracingPracticeMap, recordKanaAttempt } from 
 import { DrawingCanvas } from '../DrawingCanvas';
 import { fetchStrokes } from '../../../data/strokeData';
 import { MaterialIcon } from '../../ui/MaterialIcon';
+import { useStrings } from '../../../contexts/LocaleContext';
 
 interface TracingModeProps {
   items: KanaItem[];
@@ -17,6 +18,7 @@ export function TracingMode({ items, showRomajiHint }: TracingModeProps) {
   const [practiceMap, setPracticeMap] = useState(() => getTracingPracticeMap());
   const [strokes, setStrokes] = useState<string[]>([]);
   const [hintRevealed, setHintRevealed] = useState(false);
+  const t = useStrings().kana;
 
   // Free-practice (any kanji)
   const [freeChar, setFreeChar] = useState('');
@@ -47,7 +49,7 @@ export function TracingMode({ items, showRomajiHint }: TracingModeProps) {
   if (!freeMode && !current) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Nenhum caractere disponível para este filtro.
+        {t.trainer.noItems}
       </div>
     );
   }
@@ -62,7 +64,7 @@ export function TracingMode({ items, showRomajiHint }: TracingModeProps) {
         className="flex items-center gap-2 text-xs text-[--color-text-secondary] hover:text-primary transition-colors w-fit"
       >
         <MaterialIcon name="info" size={15} />
-        Quer ver a ordem dos traços antes? Consulte Aprender
+        {t.tracing.strokeOrderLink}
       </Link>
 
       {/* Free kanji toggle */}
@@ -75,7 +77,7 @@ export function TracingMode({ items, showRomajiHint }: TracingModeProps) {
               : 'border-border text-muted-foreground hover:bg-muted'
           }`}
         >
-          {freeMode ? '← Voltar para kana' : 'Praticar qualquer kanji'}
+          {freeMode ? t.tracing.backToKana : t.tracing.anyKanji}
         </button>
       </div>
 
@@ -92,7 +94,7 @@ export function TracingMode({ items, showRomajiHint }: TracingModeProps) {
             style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
           />
           <p className="text-xs text-muted-foreground flex-1">
-            Digite um caractere (kanji, hiragana ou katakana) para desenhar.
+            {t.tracing.freeHint}
           </p>
         </div>
       )}
@@ -115,7 +117,7 @@ export function TracingMode({ items, showRomajiHint }: TracingModeProps) {
               data-testid="kana-tracing-reveal-hint-btn"
             >
               <MaterialIcon name="visibility" size={15} />
-              Mostrar dica
+              {t.tracing.showHint}
             </button>
           )}
           <div className="text-right">
@@ -123,17 +125,17 @@ export function TracingMode({ items, showRomajiHint }: TracingModeProps) {
               <p className="text-sm text-muted-foreground">{current.romaji}</p>
             )}
             {hintRevealed && (
-              <p className="text-xs" style={{ color: '#E5484D' }}>conta como errado</p>
+              <p className="text-xs" style={{ color: '#E5484D' }}>{t.tracing.countsAsWrong}</p>
             )}
             {practiceCount > 0 && (
-              <p className="text-xs text-muted-foreground">praticado {practiceCount}×</p>
+              <p className="text-xs text-muted-foreground">{t.tracing.practiced}{practiceCount}×</p>
             )}
           </div>
         </div>
       )}
 
       {!freeMode && current && !hintRevealed && (
-        <p className="text-xs text-muted-foreground -mt-2">Desenhe este kana de memória.</p>
+        <p className="text-xs text-muted-foreground -mt-2">{t.tracing.drawFromMemory}</p>
       )}
 
       {/* Drawing test */}
@@ -146,13 +148,13 @@ export function TracingMode({ items, showRomajiHint }: TracingModeProps) {
             onClick={() => next()}
             className="flex-1 py-2.5 rounded-xl border border-border text-muted-foreground text-sm hover:bg-muted transition-colors"
           >
-            Pular
+            {t.tracing.skip}
           </button>
           <button
             onClick={handlePracticed}
             className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
           >
-            Marcar como praticado
+            {t.tracing.markPracticed}
           </button>
         </div>
       )}

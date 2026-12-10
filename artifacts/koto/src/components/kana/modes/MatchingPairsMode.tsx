@@ -4,6 +4,7 @@ import type { KanaItem } from '../../../types/kana';
 import { shuffle } from '../../../utils/scoring';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { MaterialIcon } from '../../ui/MaterialIcon';
+import { useStrings } from '../../../contexts/LocaleContext';
 
 const PAIR_COLORS = ['#0284C7', '#AC2B2F', '#7C3AED', '#0D9488', '#C2410C', '#65A30D'];
 
@@ -36,6 +37,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
   const [total, setTotal] = useState(0);
   const [batchDone, setBatchDone] = useState(false);
   const [matchColor, setMatchColor] = useState<Record<string, string>>({});
+  const t = useStrings().kana.matching;
 
   const itemMap = useMemo(() => new Map(items.map(k => [k.id, k])), [items]);
 
@@ -104,7 +106,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
   if (size < 2) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Selecione pelo menos 2 caracteres para jogar este modo.
+        {t.tooFew}
       </div>
     );
   }
@@ -116,17 +118,17 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
           <p className="text-2xl font-bold text-foreground">
             {batch.left.length}/{batch.left.length}
           </p>
-          <p className="text-sm text-muted-foreground mt-1">Pares formados neste round</p>
+          <p className="text-sm text-muted-foreground mt-1">{t.roundDone}</p>
         </div>
         <div className="text-sm text-muted-foreground">
-          Sessão: {correct}/{total} correto{total !== 1 ? 's' : ''}
+          {t.sessionSummary(correct, total)}
         </div>
         <button
           onClick={handleNewBatch}
           className="px-8 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm"
           data-testid="kana-matching-next-batch-btn"
         >
-          Novo round
+          {t.newRound}
         </button>
       </div>
     );
@@ -136,11 +138,11 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
     <div className="flex flex-col gap-4 w-full">
       <div className="flex items-center justify-between">
         <p className="text-xs text-muted-foreground">
-          Clique em um kana, depois no romaji correspondente.
+          {t.instructions}
         </p>
         {total > 0 && (
           <p className="text-xs text-muted-foreground">
-            {matched}/{batch.left.length} pares · <strong className="text-foreground">{correct}/{total}</strong> acertos
+            {matched}/{batch.left.length}{t.pairsSuffix}<strong className="text-foreground">{correct}/{total}</strong>{t.correctSuffix}
           </p>
         )}
       </div>

@@ -5,6 +5,7 @@ import { useKanaTrainer } from '../../../hooks/useKanaTrainer';
 import { KanaInput } from '../KanaInput';
 import { KanaStats } from '../KanaStats';
 import { MaterialIcon } from '../../ui/MaterialIcon';
+import { useStrings } from '../../../contexts/LocaleContext';
 
 interface TypingModeProps {
   items: KanaItem[];
@@ -31,6 +32,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
   } = useKanaTrainer(items);
 
   const [inputValue, setInputValue] = useState('');
+  const t = useStrings().kana;
 
   useEffect(() => () => endSession(), [endSession]);
 
@@ -52,7 +54,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
   if (!current) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Nenhum caractere disponível para este filtro.
+        {t.trainer.noItems}
       </div>
     );
   }
@@ -60,7 +62,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
   return (
     <div className="flex flex-col items-center gap-7 w-full max-w-md mx-auto">
       <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-[0.14em] text-center">
-        Escreva o romaji deste kana
+        {t.typing.prompt}
       </p>
 
       <AnimatePresence mode="wait">
@@ -80,19 +82,19 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
 
       {showRomajiHint && feedback === 'idle' && (
         <p className="text-sm text-[--color-text-secondary] -mt-3">
-          Leitura: <span className="font-mono font-semibold text-foreground">{current.romaji}</span>
+          {t.typing.reading}<span className="font-mono font-semibold text-foreground">{current.romaji}</span>
         </p>
       )}
 
       <div className="h-5 text-center -mt-1">
         {feedback === 'correct' && (
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm font-bold" style={{ color: '#00846d' }}>
-            Correto! Continue.
+            {t.trainer.correctContinue}
           </motion.p>
         )}
         {feedback === 'wrong' && (
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm font-bold" style={{ color: '#ba1a1a' }}>
-            Quase. A resposta era <span className="font-mono">{current.romaji}</span>.
+            {t.trainer.almostBefore}<span className="font-mono">{current.romaji}</span>{t.trainer.almostAfter}
           </motion.p>
         )}
       </div>
@@ -113,7 +115,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
               className="bg-primary text-primary-foreground rounded-xl px-6 py-2.5 m-1.5 font-bold text-sm disabled:opacity-40 transition-opacity flex-shrink-0"
               data-testid="kana-submit-btn"
             >
-              Verificar
+              {t.trainer.check}
             </button>
           </div>
           <button
@@ -121,7 +123,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
             className="text-sm text-muted-foreground hover:text-foreground self-center font-semibold transition-colors"
             data-testid="kana-skip-btn"
           >
-            Não sei
+            {t.typing.dontKnow}
           </button>
         </div>
       ) : (
@@ -131,7 +133,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
           className="px-12 py-3.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
           data-testid="kana-next-btn"
         >
-          Próximo
+          {t.trainer.next}
         </button>
       )}
 

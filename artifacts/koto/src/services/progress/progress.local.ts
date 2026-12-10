@@ -516,15 +516,13 @@ export function getProgressSummary() {
 export interface DailyActivity {
   /** ISO date (YYYY-MM-DD) of the day. */
   date: string;
-  /** Short pt-BR weekday label, as rendered (`Seg`, `Ter`, ...). */
-  label: string;
+  /** Day of the week, 0 = Sunday to 6 = Saturday (`Date.getDay()`); the interface names it. */
+  weekday: number;
   /** Total attempts (kana + vocabulary) recorded on that day. */
   count: number;
   /** Whether this day is today. */
   isToday: boolean;
 }
-
-const WEEKDAY_LABELS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 /**
  * Activity for the last 7 days (today included), aggregating kana and vocabulary
@@ -554,7 +552,7 @@ export function getWeeklyActivity(): DailyActivity[] {
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     days.push({
       date: key,
-      label: WEEKDAY_LABELS[d.getDay()],
+      weekday: d.getDay(),
       count: counts[key] ?? 0,
       isToday: i === 0,
     });

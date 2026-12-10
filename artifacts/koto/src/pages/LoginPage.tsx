@@ -4,20 +4,23 @@ import { SignIn } from '@clerk/react';
 import { useCurrentUser } from '../services/auth/auth.clerk';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { updatePageSEO } from '../utils/seo';
+import { useStrings } from '../contexts/LocaleContext';
+import type { Strings } from '../strings';
 
-const features: { icon: MaterialIconName; text: string }[] = [
-  { icon: 'bolt', text: 'Treinos adaptativos por nível' },
-  { icon: 'emoji_events', text: 'Progresso salvo na conta, em qualquer dispositivo' },
-  { icon: 'hearing', text: 'Treino de escuta e pronúncia' },
+const features: { id: keyof Strings['app']['signIn']['features']; icon: MaterialIconName }[] = [
+  { id: 'adaptive', icon: 'bolt' },
+  { id: 'progress', icon: 'emoji_events' },
+  { id: 'listening', icon: 'hearing' },
 ];
 
 export function LoginPage() {
   const [, setLocation] = useLocation();
   const { isAuthenticated } = useCurrentUser();
+  const t = useStrings().app.signIn;
 
   useEffect(() => {
-    updatePageSEO('Entrar — Koto by Pingo', 'Entre na sua conta Koto para sincronizar seu progresso de japonês.');
-  }, []);
+    updatePageSEO(t.seoTitle, t.seoDescription);
+  }, [t]);
 
   useEffect(() => {
     if (isAuthenticated) setLocation('/');
@@ -38,17 +41,17 @@ export function LoginPage() {
           <div className="w-12 h-0.5 bg-white/35 rounded-full" />
           <div>
             <p className="font-heading text-2xl font-bold text-white leading-tight mb-2.5">
-              Aprenda japonês<br />do jeito certo.
+              {t.heroLine1}<br />{t.heroLine2}
             </p>
             <p className="text-sm text-white/70 leading-relaxed max-w-[240px] mx-auto">
-              Kana, vocabulário e escuta — tudo em um só lugar.
+              {t.heroSubtitle}
             </p>
           </div>
           <div className="flex flex-col gap-2.5 w-full">
             {features.map(f => (
-              <div key={f.text} className="flex items-center gap-2.5 bg-white/10 rounded-xl px-4 py-2.5">
+              <div key={f.id} className="flex items-center gap-2.5 bg-white/10 rounded-xl px-4 py-2.5">
                 <MaterialIcon name={f.icon} filled size={20} className="text-white flex-shrink-0" />
-                <span className="text-sm text-white/90 font-medium text-left">{f.text}</span>
+                <span className="text-sm text-white/90 font-medium text-left">{t.features[f.id]}</span>
               </div>
             ))}
           </div>
@@ -78,7 +81,7 @@ export function LoginPage() {
             }}
           />
           <p className="text-xs text-[--color-text-secondary] text-center max-w-xs">
-            Entrar é opcional — o Koto funciona sem conta. Faça login apenas para sincronizar seu progresso entre dispositivos.
+            {t.optionalNote}
           </p>
         </div>
       </div>

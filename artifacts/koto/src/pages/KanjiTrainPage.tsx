@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'wouter';
 import { useKanjiFilters } from '../hooks/useKanjiFilters';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import { KANJI_MODE_LABELS } from '../components/kanji/KanjiModeSelector';
+import { useKanjiModeCopy } from '../components/kanji/KanjiModeSelector';
 import { KANJI_MODE_COMPONENTS } from '../components/kanji/modes';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { AdSlot } from '../components/ads/AdSlot';
@@ -15,6 +15,7 @@ import {
 } from '../components/ui/sheet';
 import { updatePageSEO } from '../utils/seo';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
+import { useStrings } from '../contexts/LocaleContext';
 import { KANJI_LEVELS_AVAILABLE } from '../data/kanji';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../types/kanji';
 
@@ -25,13 +26,14 @@ export function KanjiTrainPage() {
   const [trainMode] = useLocalStorage<KanjiTrainingMode>('kanji_train_mode', 'flashcards');
   const [trainerKey, setTrainerKey] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
+  const t = useStrings();
+  const train = t.kanji.train;
+  const filters = t.kanji.filters;
+  const modeCopy = useKanjiModeCopy();
 
   useEffect(() => {
-    updatePageSEO(
-      'Treinar Kanji',
-      'Treine kanji do N5 com 4 modos diferentes: flashcards, escolha rápida, pares e traçado.',
-    );
-  }, []);
+    updatePageSEO(train.seoTitle, train.seoDescription);
+  }, [train.seoTitle, train.seoDescription]);
 
   const resetTrainer = useCallback(() => setTrainerKey(k => k + 1), []);
 
@@ -57,10 +59,10 @@ export function KanjiTrainPage() {
             data-testid="kanji-train-exit"
           >
             <MaterialIcon name="arrow_back" size={18} />
-            Modos
+            {train.exit}
           </Link>
           <div className="flex-1 text-center min-w-0">
-            <h1 className="font-heading text-base font-bold text-foreground truncate">{KANJI_MODE_LABELS[trainMode]}</h1>
+            <h1 className="font-heading text-base font-bold text-foreground truncate">{modeCopy(trainMode).label}</h1>
             <p className="text-xs text-[--color-text-secondary] truncate">{level}</p>
           </div>
           <button
@@ -69,7 +71,7 @@ export function KanjiTrainPage() {
             data-testid="kanji-train-configure"
           >
             <MaterialIcon name="tune" size={18} />
-            Configurar
+            {train.settings}
           </button>
         </div>
       </div>
@@ -85,12 +87,12 @@ export function KanjiTrainPage() {
       <Sheet open={showFilters} onOpenChange={setShowFilters}>
         <SheetContent data-testid="kanji-train-filters-drawer">
           <SheetHeader>
-            <SheetTitle>Configuração</SheetTitle>
-            <SheetDescription>Ajuste o escopo do treino atual</SheetDescription>
+            <SheetTitle>{train.drawerTitle}</SheetTitle>
+            <SheetDescription>{train.drawerDescription}</SheetDescription>
           </SheetHeader>
           <div className="mt-6 space-y-5">
             <div>
-              <p className="text-sm font-medium text-foreground mb-2">Nível JLPT</p>
+              <p className="text-sm font-medium text-foreground mb-2">{filters.jlptLevel}</p>
               <div className="flex flex-wrap gap-2">
                 {KANJI_LEVELS_AVAILABLE.map(l => (
                   <button
@@ -116,7 +118,7 @@ export function KanjiTrainPage() {
                 className="h-4 w-4 rounded border-border accent-[#E5484D]"
                 data-testid="kanji-only-weak-checkbox"
               />
-              Apenas problemáticos
+              {filters.onlyWeak}
             </label>
           </div>
         </SheetContent>

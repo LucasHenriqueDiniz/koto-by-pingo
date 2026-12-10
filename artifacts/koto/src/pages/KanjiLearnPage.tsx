@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'wouter';
 import { kanji } from '../data/kanji';
 import { vocabulary } from '../data/vocabulary';
-import type { KanjiItem } from '../types/kanji';
+import type { KanjiExampleWord, KanjiItem } from '../types/kanji';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
 import { KanaStrokeViewer } from '../components/kana/KanaStrokeViewer';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -11,25 +11,29 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { usePageSEO } from '../hooks/usePageSEO';
 import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { meaningIn } from '../strings/locale';
 
-function resolveExample(item: KanjiItem) {
+function resolveExample(item: KanjiItem): KanjiExampleWord | undefined {
   if (item.exampleWordIds?.length) {
     const word = vocabulary.find(w => w.id === item.exampleWordIds![0]);
-    if (word) return { japanese: word.japanese, reading: word.kana, meaningPt: word.meaningPt };
+    if (word) return { japanese: word.japanese, reading: word.kana, meaningPt: word.meaningPt, meaningEn: word.meaningEn };
   }
   return item.examples?.[0];
 }
 
 export function KanjiLearnPage() {
   const [strokeItem, setStrokeItem] = useState<KanjiItem | null>(null);
+  const learn = useStrings().kanji.learn;
+  const { locale } = useLocale();
 
-  usePageSEO('Aprender Kanji', 'Tabela de referência de kanji do N5 e N4 com leituras, significado e exemplos de palavras.');
+  usePageSEO(learn.seoTitle, learn.seoDescription);
 
   const levels = Array.from(new Set(kanji.map(k => k.jlptLevel)));
 
   return (
     <div>
-      <PageHeader title="Aprender Kanji" description="Consulte a tabela de kanji por nível JLPT, com leituras, significado e exemplos." color="#0284C7" />
+      <PageHeader title={learn.title} description={learn.description} color="#0284C7" />
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
         <KanjiSubNav />
@@ -49,19 +53,19 @@ export function KanjiLearnPage() {
                     onClick={() => setStrokeItem(item)}
                     className="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-border bg-background p-3 hover:border-primary/40 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40"
                     data-testid={`kanji-learn-card-${item.id}`}
-                    title="Ver ordem dos traços"
+                    title={learn.cardTitle}
                   >
                     <span className="text-4xl font-medium" style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>
                       {item.character}
                     </span>
-                    <span className="text-xs font-semibold text-foreground text-center">{item.meaningPt}</span>
+                    <span className="text-xs font-semibold text-foreground text-center">{meaningIn(item, locale)}</span>
                     <span className="text-[11px] text-muted-foreground font-mono text-center">
                       {item.onyomi[0] ?? item.kunyomi[0] ?? ''}
                     </span>
                     {example && (
                       <p className="text-[11px] text-muted-foreground text-center leading-tight">
                         <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{example.japanese}</span>
-                        {' · '}{example.meaningPt}
+                        {' · '}{meaningIn(example, locale)}
                       </p>
                     )}
                   </button>
@@ -81,12 +85,12 @@ export function KanjiLearnPage() {
               <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }} className="text-2xl">
                 {strokeItem?.character}
               </span>
-              Ordem dos traços
+              {learn.strokeOrder}
             </DialogTitle>
             <DialogDescription>
               {strokeItem
-                ? `${strokeItem.meaningPt} — on: ${strokeItem.onyomi.join(', ') || '—'} · kun: ${strokeItem.kunyomi.join(', ') || '—'}`
-                : 'Acompanhe a animação e depois pratique em Treinar > Traçado.'}
+                ? `${meaningIn(strokeItem, locale)} — on: ${strokeItem.onyomi.join(', ') || '—'} · kun: ${strokeItem.kunyomi.join(', ') || '—'}`
+                : learn.strokeOrderHint}
             </DialogDescription>
           </DialogHeader>
           {strokeItem && <KanaStrokeViewer character={strokeItem.character} />}
@@ -95,7 +99,7 @@ export function KanjiLearnPage() {
               href="/kanji/treinar"
               className="text-sm text-primary font-medium hover:underline text-center block mt-1"
             >
-              Praticar este kanji →
+              {learn.practiceThis}
             </Link>
           )}
         </DialogContent>

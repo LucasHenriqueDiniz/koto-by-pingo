@@ -1,26 +1,29 @@
 import { Link, useLocation } from 'wouter';
+import { useStrings } from '../../contexts/LocaleContext';
+import type { Strings } from '../../strings';
 
 interface SubNavTab {
   href: string;
-  label: string;
+  label: Exclude<keyof Strings['kana']['subNav'], 'label'>;
 }
 
 const TABS: SubNavTab[] = [
-  { href: '/kana', label: 'Visão geral' },
-  { href: '/kana/aprender', label: 'Aprender' },
-  { href: '/kana/treinar', label: 'Treinar' },
-  { href: '/kana/revisar', label: 'Revisar' },
-  { href: '/kana/estatisticas', label: 'Estatísticas' },
-  { href: '/kana/configurar', label: 'Configurar' },
+  { href: '/kana', label: 'overview' },
+  { href: '/kana/aprender', label: 'learn' },
+  { href: '/kana/treinar', label: 'train' },
+  { href: '/kana/revisar', label: 'review' },
+  { href: '/kana/estatisticas', label: 'stats' },
+  { href: '/kana/configurar', label: 'settings' },
 ];
 
 export function KanaSubNav() {
   const [location] = useLocation();
+  const subNav = useStrings().kana.subNav;
 
   return (
     <nav
       className="flex gap-1 overflow-x-auto pb-1 mb-5 -mx-1 px-1"
-      aria-label="Navegação de Kana"
+      aria-label={subNav.label}
       data-testid="kana-sub-nav"
     >
       {TABS.map(tab => {
@@ -34,7 +37,7 @@ export function KanaSubNav() {
             }`}
             data-testid={`kana-subnav-${tab.href === '/kana' ? 'hub' : tab.href.split('/').pop()}`}
           >
-            {tab.label}
+            {subNav[tab.label]}
           </Link>
         );
       })}

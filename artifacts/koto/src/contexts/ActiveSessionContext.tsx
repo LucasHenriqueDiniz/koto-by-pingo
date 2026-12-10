@@ -1,8 +1,5 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
 
-export const CONFIRM_LEAVE_SESSION_MESSAGE =
-  'Você tem um treino em andamento. Sair agora vai descartar o progresso desta sessão. Deseja continuar?';
-
 interface ActiveSessionContextValue {
   isSessionActive: boolean;
   setSessionActive: (active: boolean) => void;

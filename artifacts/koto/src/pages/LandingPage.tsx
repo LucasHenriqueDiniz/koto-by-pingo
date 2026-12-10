@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useUser } from '@clerk/react';
 import { useLocation } from 'wouter';
 import { usePageSEO } from '@/hooks/usePageSEO';
+import { useStrings } from '@/contexts/LocaleContext';
 import { LandingHero } from '@/components/landing/LandingHero';
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection';
 import { ProductMockSection } from '@/components/landing/ProductMockSection';
@@ -15,6 +16,7 @@ import { Footer } from '@/components/layout/Footer';
 export default function LandingPage() {
   const { user } = useUser();
   const [, setLocation] = useLocation();
+  const seo = useStrings().landing.seo;
 
   useEffect(() => {
     if (user) {
@@ -22,10 +24,7 @@ export default function LandingPage() {
     }
   }, [user, setLocation]);
 
-  usePageSEO(
-    'Aprenda Japonês Grátis',
-    'Hiragana, katakana e vocabulário N5 em treinos diários, sem cadastro. Feito para brasileiros.',
-  );
+  usePageSEO(seo.title, seo.description);
 
   if (user) {
     return null;

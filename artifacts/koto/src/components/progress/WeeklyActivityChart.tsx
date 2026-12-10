@@ -1,4 +1,5 @@
 import type { DailyActivity } from '@/services/progress/progress.local';
+import { useStrings } from '../../contexts/LocaleContext';
 
 interface WeeklyActivityChartProps {
   data: DailyActivity[];
@@ -6,6 +7,7 @@ interface WeeklyActivityChartProps {
 
 /** Weekly activity bar chart (real data). Reproduced from the mockup without recharts. */
 export function WeeklyActivityChart({ data }: WeeklyActivityChartProps) {
+  const chart = useStrings().app.weeklyChart;
   const max = Math.max(1, ...data.map(d => d.count));
 
   return (
@@ -24,7 +26,7 @@ export function WeeklyActivityChart({ data }: WeeklyActivityChartProps) {
               />
             </div>
             <span className={`text-xs ${day.isToday ? 'font-bold text-primary' : 'text-[--color-text-secondary]'}`}>
-              {day.isToday ? 'Hoje' : day.label}
+              {day.isToday ? chart.today : chart.weekdays[day.weekday]}
             </span>
           </div>
         );

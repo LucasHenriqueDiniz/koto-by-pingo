@@ -18,6 +18,7 @@ export interface KanaExample {
   word: string;
   reading: string;
   meaningPt: string;
+  meaningEn: string;
 }
 
 export interface KanaItem {

@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
-import { vocabulary, categories } from '../data/vocabulary';
+import { vocabulary, categories, categoryLabel } from '../data/vocabulary';
 import type { VocabularyTrainingMode, VocabularyWord } from '../types/vocabulary';
 import { FlashcardMode } from '../components/vocabulary/FlashcardMode';
 import { WordSelectionMode } from '../components/vocabulary/WordSelectionMode';
@@ -19,29 +19,22 @@ import {
 } from '../services/progress/progress.local';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
+import { useStrings } from '../contexts/LocaleContext';
 
 type FilterType = 'todos' | 'neverSeen' | 'weak' | 'mastered';
 
+/** The copy for each mode lives in the vocabulary catalogue, under train.modes[value]. */
 interface ModeMeta {
   value: VocabularyTrainingMode;
-  title: string;
-  desc: string;
   icon: MaterialIconName;
-  tag: string;
 }
 
 const MODE_CARDS: ModeMeta[] = [
-  { value: 'flashcards', title: 'Flashcards', desc: 'Vire o card e avalie sua memória.', icon: 'style', tag: 'Clássico' },
-  { value: 'translation_quiz', title: 'Múltipla escolha', desc: 'Escolha o significado correto entre 4 opções.', icon: 'quiz', tag: 'Rápido' },
-  { value: 'matching_pairs', title: 'Ligar pares', desc: 'Combine cada palavra ao seu significado.', icon: 'join_inner', tag: 'Memória' },
-  { value: 'word_selection', title: 'Seleção de leitura', desc: 'Escolha a leitura correta da palavra.', icon: 'spellcheck', tag: 'Leitura' },
+  { value: 'flashcards', icon: 'style' },
+  { value: 'translation_quiz', icon: 'quiz' },
+  { value: 'matching_pairs', icon: 'join_inner' },
+  { value: 'word_selection', icon: 'spellcheck' },
 ];
-
-const categoryLabels: Record<string, string> = {
-  saudações: 'Saudações', números: 'Números', família: 'Família',
-  comida: 'Comida', cores: 'Cores', tempo: 'Tempo',
-  lugares: 'Lugares', verbos: 'Verbos', adjetivos: 'Adjetivos',
-};
 
 function getFilteredWords(filter: FilterType, category: string): VocabularyWord[] {
   const weakIds = new Set(getWeakWords(100));
@@ -61,6 +54,8 @@ function getFilteredWords(filter: FilterType, category: string): VocabularyWord[
 }
 
 export function VocabularyPage() {
+  const t = useStrings().vocabulary;
+  const train = t.train;
   const [mode, setMode] = useLocalStorage<VocabularyTrainingMode>('vocab_mode', 'flashcards');
   const [category, setCategory] = useState('todos');
   const [filter, setFilter] = useState<FilterType>('todos');
@@ -73,8 +68,8 @@ export function VocabularyPage() {
   useRegisterActiveSession(inMode);
 
   useEffect(() => {
-    updatePageSEO('Treino de Vocabulário', 'Estude vocabulário japonês N5 com flashcards, seleção de leitura, combinação de pares e quiz de tradução.');
-  }, []);
+    updatePageSEO(train.seoTitle, train.seoDescription);
+  }, [train]);
 
   const words = getFilteredWords(filter, category);
   const stats = getVocabStats();
@@ -118,16 +113,23 @@ export function VocabularyPage() {
 
   const activeMeta = MODE_CARDS.find(m => m.value === mode);
 
+  const scopeOptions: { value: FilterType; label: string }[] = [
+    { value: 'todos', label: train.config.scopeAll(vocabulary.length) },
+    { value: 'neverSeen', label: train.config.scopeNew(stats.neverSeen) },
+    { value: 'weak', label: train.config.scopeWeak(stats.weak) },
+    { value: 'mastered', label: train.config.scopeMastered(stats.mastered) },
+  ];
+
   return (
     <div>
-      <PageHeader title="Treino · Vocabulário" description="Treine palavras N5 com quatro modos de estudo.">
+      <PageHeader title={train.title} description={train.description}>
         <button
           onClick={() => setShowConfig(true)}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-card text-foreground text-sm font-medium hover:bg-muted transition-colors"
           data-testid="vocab-configure-header"
         >
           <MaterialIcon name="tune" size={18} />
-          Configurar
+          {train.settings}
         </button>
       </PageHeader>
 
@@ -138,7 +140,7 @@ export function VocabularyPage() {
 
             {/* Training modes — Kana-style cards */}
             <section>
-              <h2 className="font-heading text-xl font-bold text-foreground mb-4">Modos de treino</h2>
+              <h2 className="font-heading text-xl font-bold text-foreground mb-4">{train.modesTitle}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {MODE_CARDS.map(mc => (
                   <button
@@ -151,14 +153,14 @@ export function VocabularyPage() {
                       <div className="w-11 h-11 rounded-xl bg-accent flex items-center justify-center text-primary flex-shrink-0">
                         <MaterialIcon name={mc.icon} filled size={22} />
                       </div>
-                      <span className="text-[11px] font-bold text-[--color-text-secondary] bg-background border border-border px-2 py-0.5 rounded-full">{mc.tag}</span>
+                      <span className="text-[11px] font-bold text-[--color-text-secondary] bg-background border border-border px-2 py-0.5 rounded-full">{train.modes[mc.value].tag}</span>
                     </div>
                     <div>
-                      <h3 className="font-heading text-base font-bold text-foreground mb-0.5">{mc.title}</h3>
-                      <p className="text-xs text-[--color-text-secondary] leading-relaxed">{mc.desc}</p>
+                      <h3 className="font-heading text-base font-bold text-foreground mb-0.5">{train.modes[mc.value].title}</h3>
+                      <p className="text-xs text-[--color-text-secondary] leading-relaxed">{train.modes[mc.value].desc}</p>
                     </div>
                     <div className="flex items-center gap-1 text-primary text-sm font-bold">
-                      Praticar <MaterialIcon name="arrow_forward" size={16} />
+                      {train.practice}<MaterialIcon name="arrow_forward" size={16} />
                     </div>
                   </button>
                 ))}
@@ -173,7 +175,7 @@ export function VocabularyPage() {
                 </div>
                 <div>
                   <div className="font-heading text-2xl font-extrabold text-foreground">{words.length}</div>
-                  <div className="text-xs text-[--color-text-secondary] font-semibold mt-0.5">Palavras disponíveis</div>
+                  <div className="text-xs text-[--color-text-secondary] font-semibold mt-0.5">{train.stats.available}</div>
                 </div>
               </div>
               <div className="bg-card border border-border rounded-2xl p-5 flex items-center gap-4">
@@ -182,7 +184,7 @@ export function VocabularyPage() {
                 </div>
                 <div>
                   <div className="font-heading text-2xl font-extrabold text-foreground">{stats.weak}</div>
-                  <div className="text-xs text-[--color-text-secondary] font-semibold mt-0.5">Difíceis para revisar</div>
+                  <div className="text-xs text-[--color-text-secondary] font-semibold mt-0.5">{train.stats.weak}</div>
                 </div>
               </div>
               <div className="bg-card border border-border rounded-2xl p-5 flex items-center gap-4">
@@ -191,7 +193,7 @@ export function VocabularyPage() {
                 </div>
                 <div>
                   <div className="font-heading text-2xl font-extrabold text-[hsl(var(--tertiary))]">{stats.mastered}</div>
-                  <div className="text-xs text-[--color-text-secondary] font-semibold mt-0.5">Palavras dominadas</div>
+                  <div className="text-xs text-[--color-text-secondary] font-semibold mt-0.5">{train.stats.mastered}</div>
                 </div>
               </div>
             </section>
@@ -203,14 +205,14 @@ export function VocabularyPage() {
               <button
                 onClick={() => setInMode(false)}
                 className="w-9 h-9 rounded-full border border-border bg-card flex items-center justify-center text-[--color-text-secondary] hover:border-primary hover:text-primary transition-colors flex-shrink-0"
-                aria-label="Voltar aos modos"
+                aria-label={train.backToModes}
               >
                 <MaterialIcon name="arrow_back" size={20} />
               </button>
               <div className="flex-1 min-w-0">
-                <h3 className="font-heading text-base font-bold text-foreground">{activeMeta?.title}</h3>
+                <h3 className="font-heading text-base font-bold text-foreground">{activeMeta && train.modes[activeMeta.value].title}</h3>
                 <p className="text-xs text-[--color-text-secondary]">
-                  {sessionTotal > 0 ? `${sessionCorrect}/${sessionTotal} acertos nesta sessão` : `${words.length} palavras`}
+                  {sessionTotal > 0 ? train.sessionScore(sessionCorrect, sessionTotal) : train.wordCount(words.length)}
                 </p>
               </div>
             </div>
@@ -218,7 +220,7 @@ export function VocabularyPage() {
             {/* Hint for the word-selection mode */}
             {mode === 'word_selection' && (
               <div className="flex items-center justify-between gap-3 bg-card border border-border rounded-xl px-4 py-2.5">
-                <span className="text-sm font-medium text-foreground">Mostrar tradução como dica</span>
+                <span className="text-sm font-medium text-foreground">{train.translationHint}</span>
                 <button
                   role="switch"
                   aria-checked={showTranslationHint}
@@ -233,7 +235,7 @@ export function VocabularyPage() {
 
             {words.length === 0 ? (
               <div className="text-center py-12 text-[--color-text-secondary] text-sm">
-                Nenhuma palavra encontrada para este filtro.
+                {train.noWords}
               </div>
             ) : (
               <div>{renderMode()}</div>
@@ -246,19 +248,14 @@ export function VocabularyPage() {
       <Sheet open={showConfig} onOpenChange={setShowConfig}>
         <SheetContent data-testid="vocab-config-drawer">
           <SheetHeader>
-            <SheetTitle>Configuração</SheetTitle>
-            <SheetDescription>Filtre quais palavras entram no treino</SheetDescription>
+            <SheetTitle>{train.config.title}</SheetTitle>
+            <SheetDescription>{train.config.description}</SheetDescription>
           </SheetHeader>
           <div className="mt-6 space-y-5">
             <div className="space-y-2">
-              <p className="text-sm font-semibold text-foreground">Escopo</p>
+              <p className="text-sm font-semibold text-foreground">{train.config.scope}</p>
               <div className="flex gap-1.5 flex-wrap">
-                {([
-                  { value: 'todos', label: `Todas (${vocabulary.length})` },
-                  { value: 'neverSeen', label: `Novas (${stats.neverSeen})` },
-                  { value: 'weak', label: `Difíceis (${stats.weak})` },
-                  { value: 'mastered', label: `Dominadas (${stats.mastered})` },
-                ] as { value: FilterType; label: string }[]).map(f => (
+                {scopeOptions.map(f => (
                   <button
                     key={f.value}
                     onClick={() => handleFilterChange(f.value)}
@@ -273,7 +270,7 @@ export function VocabularyPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <p className="text-sm font-semibold text-foreground">Categoria</p>
+              <p className="text-sm font-semibold text-foreground">{train.config.category}</p>
               <div className="flex flex-wrap gap-1.5" data-testid="vocab-categories">
                 <button
                   onClick={() => handleCategoryChange('todos')}
@@ -282,7 +279,7 @@ export function VocabularyPage() {
                   }`}
                   data-testid="vocab-category-todos"
                 >
-                  Todas as categorias
+                  {train.config.allCategories}
                 </button>
                 {categories.map(cat => (
                   <button
@@ -293,7 +290,7 @@ export function VocabularyPage() {
                     }`}
                     data-testid={`vocab-category-${cat}`}
                   >
-                    {categoryLabels[cat] ?? cat}
+                    {categoryLabel(t.categories, cat)}
                   </button>
                 ))}
               </div>

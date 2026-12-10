@@ -1,4 +1,5 @@
 import type { Question } from '../../types/exams';
+import { useLocale } from '../../contexts/LocaleContext';
 
 interface MultipleChoiceQuestionProps {
   question: Question;
@@ -8,11 +9,12 @@ interface MultipleChoiceQuestionProps {
 }
 
 export function MultipleChoiceQuestion({ question, selectedOptionId, onSelect, showResult = false }: MultipleChoiceQuestionProps) {
+  const { locale } = useLocale();
   return (
     <div className="space-y-4" data-testid="mcq-question">
       {/* Prompt */}
       <div className="space-y-2">
-        <p className="text-base font-medium text-foreground">{question.prompt}</p>
+        <p className="text-base font-medium text-foreground">{question.prompt[locale]}</p>
         {question.japaneseText && (
           <div className="text-3xl font-medium py-3 text-center" style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>
             {question.japaneseText}
@@ -50,7 +52,7 @@ export function MultipleChoiceQuestion({ question, selectedOptionId, onSelect, s
               <span className="flex-shrink-0 w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-bold">
                 {labels[i]}
               </span>
-              <span>{option.text}</span>
+              <span>{option.text[locale]}</span>
             </button>
           );
         })}
@@ -59,7 +61,7 @@ export function MultipleChoiceQuestion({ question, selectedOptionId, onSelect, s
       {showResult && question.explanation && (
         <div className="bg-muted rounded-xl px-4 py-3 text-sm text-muted-foreground">
           <span className="font-semibold text-foreground">Explicação: </span>
-          {question.explanation}
+          {question.explanation[locale]}
         </div>
       )}
     </div>

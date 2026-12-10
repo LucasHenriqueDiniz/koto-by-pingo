@@ -7,6 +7,7 @@ import { usePlatform } from '../../../contexts/PlatformContext';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
 import { KanaStats } from '../KanaStats';
+import { useStrings } from '../../../contexts/LocaleContext';
 
 interface ListeningModeProps {
   items: KanaItem[];
@@ -19,6 +20,7 @@ export function ListeningMode({ items }: ListeningModeProps) {
   const { speech } = usePlatform();
   const [speaking, setSpeaking] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const t = useStrings().kana;
 
   useEffect(() => () => endSession(), [endSession]);
 
@@ -53,7 +55,7 @@ export function ListeningMode({ items }: ListeningModeProps) {
   if (!current) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Nenhum caractere disponível para este filtro.
+        {t.trainer.noItems}
       </div>
     );
   }
@@ -62,7 +64,7 @@ export function ListeningMode({ items }: ListeningModeProps) {
     <div className="flex flex-col items-center gap-7 w-full max-w-md mx-auto">
       <div className="bg-background border border-border rounded-2xl px-8 py-10 flex flex-col items-center gap-5 w-full">
         <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-[0.14em] text-center">
-          Ouça e escolha o kana correto
+          {t.listening.prompt}
         </p>
 
         <button
@@ -111,8 +113,8 @@ export function ListeningMode({ items }: ListeningModeProps) {
 
       {selected && (
         <p className="text-sm font-bold -mt-1" style={{ color: selected === current.romaji ? '#2F9E44' : '#E5484D' }}>
-          {selected === current.romaji ? 'Correto! Continue.' : (
-            <>Quase. A resposta era <span className="font-mono">{current.romaji}</span>.</>
+          {selected === current.romaji ? t.trainer.correctContinue : (
+            <>{t.trainer.almostBefore}<span className="font-mono">{current.romaji}</span>{t.trainer.almostAfter}</>
           )}
         </p>
       )}
@@ -124,7 +126,7 @@ export function ListeningMode({ items }: ListeningModeProps) {
           className="px-12 py-3.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
           data-testid="kana-listening-next-btn"
         >
-          Próximo
+          {t.trainer.next}
         </button>
       )}
 

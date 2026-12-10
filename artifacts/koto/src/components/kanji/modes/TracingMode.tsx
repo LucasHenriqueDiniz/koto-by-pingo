@@ -6,6 +6,8 @@ import { recordTracingPractice, getTracingPracticeMap, recordKanjiAttempt } from
 import { DrawingCanvas } from '../../kana/DrawingCanvas';
 import { fetchStrokes } from '../../../data/strokeData';
 import { MaterialIcon } from '../../ui/MaterialIcon';
+import { useLocale, useStrings } from '../../../contexts/LocaleContext';
+import { meaningIn } from '../../../strings/locale';
 
 interface TracingModeProps {
   items: KanjiItem[];
@@ -16,6 +18,9 @@ export function TracingMode({ items }: TracingModeProps) {
   const [practiceMap, setPracticeMap] = useState(() => getTracingPracticeMap());
   const [strokes, setStrokes] = useState<string[]>([]);
   const [hintRevealed, setHintRevealed] = useState(false);
+  const t = useStrings();
+  const copy = t.kanji.tracing;
+  const { locale } = useLocale();
 
   useEffect(() => {
     if (!current?.character) return;
@@ -39,7 +44,7 @@ export function TracingMode({ items }: TracingModeProps) {
   if (!current) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Nenhum kanji disponível para este filtro.
+        {t.kanji.session.empty}
       </div>
     );
   }
@@ -53,7 +58,7 @@ export function TracingMode({ items }: TracingModeProps) {
         className="flex items-center gap-2 text-xs text-[--color-text-secondary] hover:text-primary transition-colors w-fit"
       >
         <MaterialIcon name="info" size={15} />
-        Quer ver a ordem dos traços antes? Consulte Aprender
+        {copy.strokeOrderLink}
       </Link>
 
       <div className="flex items-center justify-between">
@@ -72,24 +77,24 @@ export function TracingMode({ items }: TracingModeProps) {
             data-testid="kanji-tracing-reveal-hint-btn"
           >
             <MaterialIcon name="visibility" size={15} />
-            Mostrar dica
+            {copy.showHint}
           </button>
         )}
         <div className="text-right">
           {hintRevealed && (
-            <p className="text-sm text-muted-foreground">{current.meaningPt}</p>
+            <p className="text-sm text-muted-foreground">{meaningIn(current, locale)}</p>
           )}
           {hintRevealed && (
-            <p className="text-xs" style={{ color: '#E5484D' }}>conta como errado</p>
+            <p className="text-xs" style={{ color: '#E5484D' }}>{copy.countsAsWrong}</p>
           )}
           {practiceCount > 0 && (
-            <p className="text-xs text-muted-foreground">praticado {practiceCount}×</p>
+            <p className="text-xs text-muted-foreground">{copy.practicedPrefix}{practiceCount}×</p>
           )}
         </div>
       </div>
 
       {!hintRevealed && (
-        <p className="text-xs text-muted-foreground -mt-2">Desenhe este kanji de memória.</p>
+        <p className="text-xs text-muted-foreground -mt-2">{copy.drawFromMemory}</p>
       )}
 
       <DrawingCanvas strokes={hintRevealed ? strokes : []} />
@@ -99,13 +104,13 @@ export function TracingMode({ items }: TracingModeProps) {
           onClick={() => next()}
           className="flex-1 py-2.5 rounded-xl border border-border text-muted-foreground text-sm hover:bg-muted transition-colors"
         >
-          Pular
+          {copy.skip}
         </button>
         <button
           onClick={handlePracticed}
           className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
         >
-          Marcar como praticado
+          {copy.markPracticed}
         </button>
       </div>
     </div>

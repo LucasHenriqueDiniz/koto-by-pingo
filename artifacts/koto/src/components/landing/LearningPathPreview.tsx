@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { LANDING_ASSETS } from '@/constants/landingAssets';
+import { useStrings } from '@/contexts/LocaleContext';
 import { KanaGridPreview } from './KanaGridPreview';
 import { VocabCardPreview } from './VocabCardPreview';
 import { StudyModesGrid } from './StudyModesGrid';
 
 export function LearningPathPreview() {
+  const copy = useStrings().landing.learningPath;
   return (
     <section
       id="learning-path"
@@ -13,9 +15,9 @@ export function LearningPathPreview() {
     >
       <div className="text-center space-y-2">
         <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
-          Comece pelo essencial
+          {copy.title}
         </h2>
-        <p className="text-text-secondary">Aprenda os fundamentos do japonês</p>
+        <p className="text-text-secondary">{copy.subtitle}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
@@ -29,7 +31,7 @@ export function LearningPathPreview() {
         >
           <img
             src={LANDING_ASSETS.learningPreview}
-            alt="Pingo estudando com cartão de hiragana"
+            alt={copy.imageAlt}
             className="w-32 h-auto"
           />
         </motion.div>
@@ -45,9 +47,9 @@ export function LearningPathPreview() {
           >
             <Card className="border-2">
               <CardHeader>
-                <CardTitle>Hiragana & Katakana</CardTitle>
+                <CardTitle>{copy.kana.title}</CardTitle>
                 <CardDescription>
-                  Os dois scripts fundamentais do japonês
+                  {copy.kana.description}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -65,9 +67,9 @@ export function LearningPathPreview() {
           >
             <Card className="border-2">
               <CardHeader>
-                <CardTitle>Vocabulário N5</CardTitle>
+                <CardTitle>{copy.vocabulary.title}</CardTitle>
                 <CardDescription>
-                  Palavras essenciais para iniciantes
+                  {copy.vocabulary.description}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -85,9 +87,9 @@ export function LearningPathPreview() {
           >
             <Card className="border-2">
               <CardHeader>
-                <CardTitle>Modos de Estudo</CardTitle>
+                <CardTitle>{copy.studyModes.title}</CardTitle>
                 <CardDescription>
-                  Escolha o jeito que funciona para você
+                  {copy.studyModes.description}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">

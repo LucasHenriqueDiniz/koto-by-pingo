@@ -16,3 +16,4 @@
 | `koto:kana_train_mode` | `KanaTrainingMode` (default / last-used training mode) |
 | `koto:tracing_practice` | `Record<kanaId, number>` (how many times "mark as practised" was hit in TracingMode) |
 | `koto:remote_sync` | `boolean` (local progress has already been synced to the account through D1) |
+| `koto:app_settings` | `AppSettings` (`settings.local.ts`): theme, sounds, romaji, daily goal, sidebar collapse, and `language` (`'auto' \| 'pt-BR' \| 'en'`, default `'auto'`) |

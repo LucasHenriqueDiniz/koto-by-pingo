@@ -1,7 +1,10 @@
 import { Link } from 'wouter';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { useStrings } from '../../contexts/LocaleContext';
 
 export function Footer() {
+  const t = useStrings();
+  const footer = t.common.footer;
   return (
     <footer className="border-t border-border bg-card mt-auto">
       <div className="max-w-6xl mx-auto px-4 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
@@ -13,22 +16,22 @@ export function Footer() {
             <span className="font-heading text-lg font-bold text-foreground">Koto</span>
           </div>
           <p className="text-xs text-[--color-text-secondary] opacity-60">
-            &copy; {new Date().getFullYear()} Pingo Concursos. Todos os direitos reservados.
+            &copy; {new Date().getFullYear()}{footer.rights}
           </p>
         </div>
-        <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4" aria-label="Links institucionais">
+        <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4" aria-label={footer.linksLabel}>
           {[
-            { href: '/guias', label: 'Guias' },
-            { href: '/sobre', label: 'Sobre' },
-            { href: '/privacidade', label: 'Privacidade' },
-            { href: '/termos', label: 'Termos' },
-            { href: '/contato', label: 'Contato' },
+            { href: '/guias', label: footer.guides, testId: 'guias' },
+            { href: '/sobre', label: footer.about, testId: 'sobre' },
+            { href: '/privacidade', label: footer.privacy, testId: 'privacidade' },
+            { href: '/termos', label: footer.terms, testId: 'termos' },
+            { href: '/contato', label: footer.contact, testId: 'contato' },
           ].map(link => (
             <Link
               key={link.href}
               href={link.href}
               className="text-sm text-[--color-text-secondary] hover:text-primary hover:underline transition-colors"
-              data-testid={`footer-link-${link.label.toLowerCase()}`}
+              data-testid={`footer-link-${link.testId}`}
             >
               {link.label}
             </Link>

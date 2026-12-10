@@ -1,0 +1,10 @@
+import { app } from './app';
+import { common } from './common';
+import { exams } from './exams';
+import { kana } from './kana';
+import { kanji } from './kanji';
+import { landing } from './landing';
+import { vocabulary } from './vocabulary';
+
+/** The source catalogue: its shape is the type every other locale must match. */
+export const ptBR = { app, common, exams, kana, kanji, landing, vocabulary };

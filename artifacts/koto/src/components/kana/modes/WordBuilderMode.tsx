@@ -6,6 +6,8 @@ import { shuffle } from '../../../utils/scoring';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
 import { KanaStats } from '../KanaStats';
+import { useLocale, useStrings } from '../../../contexts/LocaleContext';
+import { meaningIn } from '../../../strings/locale';
 
 interface WordBuilderModeProps {
   items: KanaItem[];
@@ -48,6 +50,8 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
   const [selected, setSelected] = useState<BlockItem[]>([]);
   const [feedback, setFeedback] = useState<'idle' | 'correct' | 'wrong'>('idle');
   const [hintShown, setHintShown] = useState(false);
+  const t = useStrings().kana;
+  const { locale } = useLocale();
 
   useEffect(() => () => endSession(), [endSession]);
 
@@ -86,7 +90,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
   if (!current) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Nenhuma palavra disponível para este filtro.
+        {t.wordBuilder.noWords}
       </div>
     );
   }
@@ -95,7 +99,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
     <div className="flex flex-col items-center gap-5 w-full max-w-sm mx-auto">
       <div className="flex flex-col items-center gap-1.5">
         <p className="text-sm text-muted-foreground text-center">
-          Monte a palavra: <strong className="text-foreground">{current.meaningPt}</strong>
+          {t.wordBuilder.buildPrompt}<strong className="text-foreground">{meaningIn(current, locale)}</strong>
         </p>
         {feedback === 'idle' && (
           hintShown ? (
@@ -108,7 +112,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
               className="text-xs text-muted-foreground hover:text-primary underline transition-colors"
               data-testid="kana-word-builder-hint-btn"
             >
-              Mostrar dica (romaji)
+              {t.wordBuilder.showHint}
             </button>
           )
         )}
@@ -135,8 +139,8 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
       {feedback !== 'idle' && (
         <p className="text-sm font-medium text-center" style={{ color: feedback === 'correct' ? '#2F9E44' : '#E5484D' }}>
           {feedback === 'correct'
-            ? 'Correto!'
-            : `Quase. A resposta era ${current.word} (${current.romaji}).`}
+            ? t.wordBuilder.correct
+            : t.wordBuilder.wrong(current.word, current.romaji)}
         </p>
       )}
 
@@ -162,7 +166,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
           className="w-full py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-40"
           data-testid="kana-word-builder-check-btn"
         >
-          Verificar
+          {t.trainer.check}
         </button>
       ) : (
         <button
@@ -171,7 +175,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
           className="w-full py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
           data-testid="kana-word-builder-next-btn"
         >
-          Próxima palavra
+          {t.wordBuilder.nextWord}
         </button>
       )}
 

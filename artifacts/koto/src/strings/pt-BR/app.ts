@@ -1,0 +1,172 @@
+/** The pages a learner keeps coming back to: home (/home), progress, settings and sign-in. */
+export const app = {
+  home: {
+    seoTitle: 'Koto by Pingo — Seu painel de estudos de japonês',
+    seoDescription: 'Continue de onde parou: treine kana, vocabulário e simulados com progresso real, no seu ritmo.',
+    greeting: 'Olá! Bom trabalho 🌸',
+    practiceKana: 'Treinar kana',
+    resumeEyebrow: 'Continue de onde parou',
+    resumeTitle: 'Treino de Kana',
+    resume: 'Continuar',
+    quickAccess: 'Acesso rápido',
+    /** Labels of the quick-start buttons, by kana training mode. */
+    quickModes: {
+      flashcards: 'Flashcards',
+      multiple_choice: 'Quiz',
+      listening: 'Escuta',
+      tracing: 'Desenhar',
+    },
+    masteredKana: 'Kana dominados',
+    accuracy: 'Precisão',
+    today: 'Hoje',
+    wordOfDay: 'Palavra do dia',
+  },
+  progress: {
+    seoTitle: 'Progresso',
+    seoDescription: 'Acompanhe seu progresso nos estudos de japonês: kana, vocabulário e simulados.',
+    title: 'Progresso',
+    description: 'Acompanhe sua evolução nos estudos.',
+    empty: {
+      title: 'Nenhum treino registrado.',
+      hint: 'Comece com kana para criar sua base, depois passe para vocabulário e simulados.',
+      start: 'Começar agora',
+    },
+    stats: {
+      masteredKana: 'Kana dominados',
+      kanaComplete: (percent: number) => `${percent}% do total completo`,
+      masteredKanji: 'Kanji dominados',
+      kanjiSeen: (count: number) => `${count} já vistos`,
+      /** Follows the mastered count: "12/120 palavras". */
+      outOfWords: (total: number) => `/${total} palavras`,
+      masteredVocabulary: 'Vocabulário dominado',
+      wordsSeen: (count: number) => `${count} já vistas`,
+      /** Unit next to this week's attempt count. pt-BR keeps the plural for every count, as before. */
+      attemptsUnit: (_count: number) => 'tentativas',
+      thisWeek: 'Esta semana',
+      weekScope: 'Kana + kanji + vocabulário',
+    },
+    kanaMastery: {
+      title: 'Domínio de Kana',
+      summary: (mastered: number, total: number, percent: number) =>
+        `${mastered} de ${total} dominados · ${percent}% completo · grupo básico`,
+    },
+    kanjiMastery: {
+      title: 'Domínio de Kanji',
+      summary: (mastered: number, total: number, percent: number) =>
+        `${mastered} de ${total} dominados · ${percent}% completo`,
+    },
+    legend: {
+      mastered: (count: number) => `Dominado (${count})`,
+      learning: (count: number) => `Aprendendo (${count})`,
+      new: 'Novo',
+    },
+    weekly: {
+      title: 'Atividade semanal',
+      summary: (count: number) => `${count} tentativas esta semana`,
+    },
+    reviews: {
+      title: 'Próximas revisões',
+      seeAll: 'Ver todas →',
+      none: 'Nenhum kana difícil agora. Bom trabalho!',
+    },
+    calendar: {
+      title: 'Calendário de atividade',
+      lastWeeks: (weeks: number) => `Últimas ${weeks} semanas`,
+      less: 'menos',
+      more: 'mais',
+      /** Row labels of the calendar, Monday first. */
+      weekdays: ['Sg', 'Te', 'Qa', 'Qi', 'Sx', 'Sb', 'Do'],
+      dayTitle: (date: string, count: number) => `${date}: ${count} tentativas`,
+    },
+    reset: {
+      title: 'Resetar progresso',
+      description: 'Remove todos os dados de treino do dispositivo.',
+      button: 'Resetar',
+      confirmTitle: 'Resetar todo o progresso?',
+      confirmDescription:
+        'Isso apaga permanentemente suas tentativas de kana, kanji, vocabulário e simulados salvas neste dispositivo. Essa ação não pode ser desfeita.',
+      cancel: 'Cancelar',
+      confirm: 'Confirmar reset',
+    },
+  },
+  weeklyChart: {
+    today: 'Hoje',
+    /** Short weekday names, Sunday first, indexed by Date.getDay(). */
+    weekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+  },
+  syncBanner: {
+    title: 'Sincronize seu progresso',
+    prompt: 'Você tem progresso salvo neste dispositivo. Deseja vinculá-lo à sua conta?',
+    error: 'Não foi possível sincronizar agora. Tente novamente.',
+    syncing: 'Sincronizando...',
+    retry: 'Tentar de novo',
+    sync: 'Sincronizar',
+  },
+  settings: {
+    seoTitle: 'Configurações',
+    seoDescription: 'Ajuste tema, sons e preferências do Koto by Pingo.',
+    title: 'Configurações',
+    description: 'Personalize sua experiência no Koto.',
+    profile: {
+      /** Shown for a visitor who has not signed in. */
+      guestName: 'Visitante',
+      localOnly: 'Seu progresso fica salvo neste dispositivo.',
+      levelBadge: 'Iniciante',
+      localBadge: 'Treino local 🔥',
+      signIn: 'Entrar',
+    },
+    study: {
+      title: 'Estudo',
+      dailyGoal: 'Meta diária',
+      collapseSidebar: {
+        label: 'Recolher menu durante o treino',
+        description: 'Esconde a barra lateral automaticamente ao iniciar um treino ou simulado.',
+      },
+    },
+    appearance: {
+      title: 'Aparência',
+      theme: 'Tema',
+      /** By AppSettings['theme']. */
+      themes: {
+        light: 'Claro',
+        dark: 'Escuro',
+        system: 'Auto',
+      },
+      romaji: {
+        label: 'Mostrar romaji por padrão',
+        description: 'Exibe a leitura romaji como dica.',
+      },
+      sound: {
+        label: 'Sons de feedback',
+        description: 'Toque ao acertar ou errar.',
+      },
+    },
+    language: {
+      title: 'Idioma da Interface',
+      /** The 'auto' option. The languages themselves are named in their own language, in the page. */
+      auto: 'Automático',
+      autoHint: 'Automático segue o idioma do seu dispositivo.',
+    },
+    account: {
+      title: 'Conta e dados',
+      progressLink: 'Ver progresso e resetar dados',
+      manage: 'Gerenciar conta',
+      signInToSync: 'Entrar para sincronizar',
+    },
+  },
+  signIn: {
+    seoTitle: 'Entrar — Koto by Pingo',
+    seoDescription: 'Entre na sua conta Koto para sincronizar seu progresso de japonês.',
+    /** The hero headline, split by a line break. */
+    heroLine1: 'Aprenda japonês',
+    heroLine2: 'do jeito certo.',
+    heroSubtitle: 'Kana, vocabulário e escuta — tudo em um só lugar.',
+    features: {
+      adaptive: 'Treinos adaptativos por nível',
+      progress: 'Progresso salvo na conta, em qualquer dispositivo',
+      listening: 'Treino de escuta e pronúncia',
+    },
+    optionalNote:
+      'Entrar é opcional — o Koto funciona sem conta. Faça login apenas para sincronizar seu progresso entre dispositivos.',
+  },
+};

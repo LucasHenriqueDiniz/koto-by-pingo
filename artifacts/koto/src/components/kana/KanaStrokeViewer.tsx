@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { fetchStrokes } from '../../data/strokeData';
+import { useStrings } from '../../contexts/LocaleContext';
 
 interface StrokePathProps {
   d: string;
@@ -53,6 +54,7 @@ const STROKE_DURATION = 600;
 const STROKE_PAUSE = 300;
 
 export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
+  const t = useStrings().kana.strokeViewer;
   const [strokes, setStrokes] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -110,7 +112,7 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-52 text-muted-foreground text-sm">
-        Carregando traçado...
+        {t.loading}
       </div>
     );
   }
@@ -118,7 +120,7 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
   if (notFound) {
     return (
       <div className="flex items-center justify-center h-52 text-muted-foreground text-sm text-center px-4">
-        Traçado não disponível para este caractere.
+        {t.notFound}
       </div>
     );
   }
@@ -148,17 +150,17 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
 
       <p className="text-xs text-muted-foreground">
         {revealed === 0
-          ? `${strokes.length} traço${strokes.length !== 1 ? 's' : ''}`
+          ? t.strokeCount(strokes.length)
           : allDone
-          ? 'Traçado completo ✓'
-          : `Traço ${revealed} de ${strokes.length}`}
+          ? t.complete
+          : t.strokeProgress(revealed, strokes.length)}
       </p>
 
       <div className="flex items-center gap-2">
         <button
           onClick={handleReset}
           className="p-2 rounded-xl border border-border text-muted-foreground hover:bg-muted transition-colors"
-          title="Reiniciar"
+          title={t.restart}
         >
           <MaterialIcon name="skip_previous" size={16} />
         </button>
@@ -167,13 +169,13 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
           className="px-5 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium flex items-center gap-1.5 hover:opacity-90 transition-opacity"
         >
           {playing ? <MaterialIcon name="pause" size={15} /> : <MaterialIcon name="play_arrow" size={15} />}
-          {playing ? 'Pausar' : allDone ? 'Repetir' : revealed === 0 ? 'Animar' : 'Continuar'}
+          {playing ? t.pause : allDone ? t.replay : revealed === 0 ? t.play : t.resume}
         </button>
         <button
           onClick={handleNext}
           disabled={allDone}
           className="p-2 rounded-xl border border-border text-muted-foreground hover:bg-muted transition-colors disabled:opacity-40"
-          title="Próximo traço"
+          title={t.nextStroke}
         >
           <MaterialIcon name="chevron_right" size={16} />
         </button>
