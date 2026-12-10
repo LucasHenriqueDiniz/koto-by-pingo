@@ -55,14 +55,6 @@ export function HomePage() {
       >
         <div>
           <h1 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground mb-2">Olá! Bom trabalho 🌸</h1>
-          <div className="flex items-center gap-2.5 flex-wrap">
-            {/* Level/streak placeholder — see docs/TODO_GAMIFICATION.md */}
-            <span className="bg-accent text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/30">Nível não definido</span>
-            <span className="flex items-center gap-1.5 text-[--color-text-secondary] text-sm">
-              <MaterialIcon name="local_fire_department" filled size={18} className="text-primary" />
-              0 dias de ofensiva
-            </span>
-          </div>
         </div>
         <Link
           href="/kana"

@@ -73,7 +73,7 @@ export function LandingHero() {
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
           />
 
-          {/* Card 1: Streak (top-right) */}
+          {/* Card 1: Accuracy (top-right) */}
           <motion.div
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -82,8 +82,8 @@ export function LandingHero() {
           >
             <Card className="w-32 border-2 border-primary bg-gradient-to-br from-primary/10 to-accent/20 shadow-xl">
               <CardContent className="p-4 text-center space-y-2">
-                <div className="text-2xl font-bold text-primary">🔥 7</div>
-                <div className="text-xs font-medium text-text-secondary">dia streak</div>
+                <div className="text-2xl font-bold text-primary">92%</div>
+                <div className="text-xs font-medium text-text-secondary">de precisão</div>
               </CardContent>
             </Card>
           </motion.div>

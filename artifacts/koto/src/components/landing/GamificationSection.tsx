@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { LANDING_ASSETS } from '@/constants/landingAssets';
-import { StreakDisplay } from './StreakDisplay';
-import { BadgeUnlock } from './BadgeUnlock';
 
 export function GamificationSection() {
   return (
@@ -22,13 +20,6 @@ export function GamificationSection() {
           viewport={{ once: true }}
           className="space-y-8"
         >
-          {/* Streak */}
-          <Card className="border-2">
-            <CardContent className="p-6">
-              <StreakDisplay currentDay={5} totalDays={7} />
-            </CardContent>
-          </Card>
-
           {/* Progress */}
           <Card className="border-2">
             <CardContent className="p-6 space-y-3">
@@ -47,16 +38,17 @@ export function GamificationSection() {
             </CardContent>
           </Card>
 
-          {/* Badges */}
+          {/* Review */}
           <Card className="border-2">
-            <CardContent className="p-6">
-              <p className="text-sm font-medium text-foreground mb-4">
-                Badges & Conquistas
-              </p>
-              <div className="flex justify-around">
-                <BadgeUnlock emoji="🥇" label="Iniciante" unlocked={true} />
-                <BadgeUnlock emoji="🥈" label="Hiragana Master" unlocked={false} />
-                <BadgeUnlock emoji="🥉" label="Katakana Master" unlocked={false} />
+            <CardContent className="p-6 space-y-3">
+              <div className="text-sm font-medium text-foreground">
+                Para revisar: os caracteres que você mais erra
+              </div>
+              <div className="flex gap-2 font-japanese text-2xl text-primary">
+                <span>ぬ</span>
+                <span>め</span>
+                <span>ソ</span>
+                <span>ン</span>
               </div>
             </CardContent>
           </Card>

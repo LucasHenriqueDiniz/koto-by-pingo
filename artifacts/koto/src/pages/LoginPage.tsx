@@ -7,7 +7,7 @@ import { updatePageSEO } from '../utils/seo';
 
 const features: { icon: MaterialIconName; text: string }[] = [
   { icon: 'bolt', text: 'Treinos adaptativos por nível' },
-  { icon: 'emoji_events', text: 'Progresso com ofensivas e conquistas' },
+  { icon: 'emoji_events', text: 'Progresso salvo na conta, em qualquer dispositivo' },
   { icon: 'hearing', text: 'Treino de escuta e pronúncia' },
 ];
 

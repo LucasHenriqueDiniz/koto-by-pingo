@@ -18,7 +18,7 @@ const steps = [
   {
     number: '3',
     title: 'Volte amanhã',
-    description: 'Streak, badges e progresso visível te mantêm motivado',
+    description: 'A revisão traz de volta o que você errou, e as estatísticas mostram o avanço',
     icon: 'trending_up',
   },
 ];

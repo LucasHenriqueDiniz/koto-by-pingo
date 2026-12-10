@@ -26,8 +26,8 @@ export function ProductMockSection() {
           {/* Header with progress */}
           <div className="bg-gradient-to-r from-primary/10 to-accent/10 p-4 md:p-6 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-foreground">Lição 1 / 10</span>
-              <span className="text-xs text-text-secondary">6 XP</span>
+              <span className="text-sm font-medium text-foreground">Pergunta 1 / 10</span>
+              <span className="text-xs text-text-secondary">Hiragana</span>
             </div>
             <div className="w-full bg-secondary rounded-full h-2">
               <div className="bg-primary w-1/10 h-full rounded-full" />
@@ -68,11 +68,11 @@ export function ProductMockSection() {
             <div className="flex items-center justify-center gap-6 text-sm text-text-secondary pt-4 border-t border-secondary">
               <div className="flex items-center gap-2">
                 <MaterialIcon name="flash_on" className="text-orange-500" />
-                <span>Streak: 5</span>
+                <span>5 certas de 6</span>
               </div>
               <div className="flex items-center gap-2">
                 <MaterialIcon name="star" className="text-yellow-500" />
-                <span>+10 XP</span>
+                <span>83% de precisão</span>
               </div>
             </div>
           </CardContent>
