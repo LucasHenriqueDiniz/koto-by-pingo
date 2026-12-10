@@ -41,13 +41,12 @@ artifacts/koto/src/
 │   │       └── TracingMode.tsx       (placeholder — see docs/TODO_TRACING.md)
 │   ├── layout/                  ← AppLayout, DesktopSidebar, ResponsiveAppShell,
 │   │                              MobileBottomNav, MobileTopBar, Footer
-│   ├── quiz/                    ← MultipleChoiceQuestion, QuizCard, ResultSummary
 │   ├── vocabulary/              ← FlashcardMode, WordSelectionMode, MatchingPairsMode,
 │   │                              TranslationQuizMode, VocabularyCard, VocabularyQuiz
 │   ├── ads/AdSlot.tsx           ← the only way a page shows an ad (rules: CLAUDE.md §4)
 │   ├── content/HubGuide.tsx     ← "Como usar / Dicas para brasileiros / FAQ" block at the foot of a hub
 │   └── ui/                      ← Shadcn + custom components (PageHeader,
-│                                  StatCard, ProgressBar, ModuleBadge, Spinner...)
+│                                  StatCard, ProgressBar, Spinner...)
 │
 ├── data/
 │   ├── kana.ts                  ← 46 hiragana + 46 katakana + dakuten/handakuten/yoon,
