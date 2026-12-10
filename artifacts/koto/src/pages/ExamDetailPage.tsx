@@ -199,15 +199,18 @@ export function ExamDetailPage() {
         }),
     );
 
-    saveExamAttempt({
-      examId: exam.id,
-      examSlug: exam.slug,
-      startedAt: new Date(Date.now() - timerSeconds * 1000).toISOString(),
-      completedAt: new Date().toISOString(),
-      totalQuestions: answered.length,
-      correctAnswers: answered.filter(answer => answer.isCorrect).length,
-      answers: answered,
-    });
+    // An attempt with no answer has no score; saving it would show NaN% in the history.
+    if (answered.length > 0) {
+      saveExamAttempt({
+        examId: exam.id,
+        examSlug: exam.slug,
+        startedAt: new Date(Date.now() - timerSeconds * 1000).toISOString(),
+        completedAt: new Date().toISOString(),
+        totalQuestions: answered.length,
+        correctAnswers: answered.filter(answer => answer.isCorrect).length,
+        answers: answered,
+      });
+    }
 
     setView('results');
   };
@@ -221,8 +224,10 @@ export function ExamDetailPage() {
     const question = section?.questions[questionIdx];
     if (!section || !question) return null;
 
+    // The right answer shows as soon as one is picked, so the first pick is final.
     const handleAnswer = (optionId: string) => {
-      setAnswers(prev => ({ ...prev, [answerKey(section, question)]: optionId }));
+      const key = answerKey(section, question);
+      setAnswers(prev => (prev[key] ? prev : { ...prev, [key]: optionId }));
     };
 
     const goNextQuestion = () => {
@@ -362,12 +367,15 @@ export function ExamDetailPage() {
                     <motion.button
                       key={opt.id}
                       onClick={() => handleAnswer(opt.id)}
-                      className={`w-full flex items-center gap-4 p-4 rounded-lg border-2 transition-all text-left ${
+                      disabled={isAnswered}
+                      className={`w-full flex items-center gap-4 p-4 rounded-lg border-2 transition-all text-left disabled:cursor-default ${
                         isSelected
                           ? isCorrect
                             ? 'border-emerald-500 bg-emerald-50'
                             : 'border-red-500 bg-red-50'
-                          : 'border-border bg-background hover:border-primary'
+                          : isAnswered
+                            ? 'border-border bg-background'
+                            : 'border-border bg-background hover:border-primary'
                       }`}
                       layout
                     >
