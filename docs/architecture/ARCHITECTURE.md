@@ -20,7 +20,8 @@ Pingo is two products in two repos. Each product ships a **site** and an **Andro
 ```
 koto-by-pingo/
 ├── artifacts/koto/        the web app (React 19, Vite, Wouter) — also the app's webDir
-│   └── src/ports/         ads · reminders · speech — the only platform seams (pitch: play-app)
+│   ├── src/ports/         ads · reminders · speech — the only platform seams (pitch: play-app)
+│   └── src/strings/       pt-BR and English interface catalogues (D9)
 ├── artifacts/koto/android Capacitor's generated project, committed
 ├── cloudflare/            Worker + D1 for optional sync
 └── docs/                  pitches · research · plans · this file
@@ -56,7 +57,32 @@ The "no ads" entitlement is **not** a fourth port. It is a property of the Andro
 
 ## Decisions
 
-Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`).
+Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app.
+
+### D9 — Interface language: pt-BR first, English typed against it
+
+**Status.** Proposed on 2026-12-10 on branch `claude/koto-english-ui` (slice 7). It holds once the owner merges that branch.
+
+**Context.**
+- The play-app pitch takes Koto to Play outside Brazil, which needs an English interface.
+- Until now the product rule (CLAUDE.md, "On `language`") said the UI copy and the learning content are pt-BR, and that translating them is a regression.
+- The site is prerendered in pt-BR for Google and the AdSense review (`scripts/prerender.mjs`), and that HTML must stay pt-BR.
+
+**Decision.**
+- The interface speaks pt-BR and English. The strings live in `src/strings/<locale>/<namespace>.ts`. pt-BR is the source, and the English catalogue is typed as `typeof` it, so a missing or extra key fails `tsc`. `build` now runs `tsc` first, so it fails the build too.
+- The locale is the saved preference (Settings → Idioma: Automático, Português (Brasil), English). Under "Automático" it is the first device language that is Portuguese or English, and any other language falls back to pt-BR (`strings/locale.ts`, `pickLocale`). It is read in `main.tsx` and held by `contexts/LocaleContext.tsx`.
+- Learning content carries both languages:
+  - `meaningPt` and `meaningEn` on kana examples, kana words, kanji and vocabulary;
+  - the mock exams use `LocalizedText` per field, and a Japanese answer option is written once with `sameInEveryLocale`.
+- The prerender always renders pt-BR. The browser mounts with `createRoot`, not `hydrateRoot`, so an English visitor gets the pt-BR static page replaced by the English render once the script runs. There is no hydration to mismatch; the cost is a moment of Portuguese before the app loads.
+- Editorial and legal content stays pt-BR: the `/guias` articles, the hub guides, About, Privacy, Terms and the API's error strings. The hub guides speak to Brazilians, so the English interface hides them instead of mixing languages.
+- Routes keep their Portuguese paths (`/kana/treinar`).
+- No i18n library: two locales and typed objects need none, and it adds no dependency.
+
+**Rules out.**
+- Per-locale routes (`/en/...`), English static HTML and `hreflang`: the site's search presence stays pt-BR.
+- An i18n library (i18next, FormatJS) until a third locale or ICU plural rules make one worth it.
+- Translating the guides and the legal pages as part of the interface. Each is content work with its own review.
 
 ### D8 — Sites stay on free hosts and go into AdSense as they are
 
