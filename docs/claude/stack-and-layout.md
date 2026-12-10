@@ -17,8 +17,9 @@
 
 ```
 artifacts/koto/src/
-├── App.tsx                      ← main routing (Wouter)
-├── main.tsx                     ← entry point
+├── App.tsx                      ← main routing (Wouter); takes ssrPath when prerendered
+├── main.tsx                     ← entry point (createRoot, no hydration)
+├── entry-server.tsx             ← render(path) for the build-time prerender (scripts/prerender.mjs)
 │
 ├── components/
 │   ├── brand/                   ← Logo, BrandMark, PingoMascot (5 SVG variants)
@@ -41,7 +42,9 @@ artifacts/koto/src/
 │   ├── quiz/                    ← MultipleChoiceQuestion, QuizCard, ResultSummary
 │   ├── vocabulary/              ← FlashcardMode, WordSelectionMode, MatchingPairsMode,
 │   │                              TranslationQuizMode, VocabularyCard, VocabularyQuiz
-│   └── ui/                      ← Shadcn + custom components (AdPlaceholder, PageHeader,
+│   ├── ads/AdSlot.tsx           ← the only way a page shows an ad (rules: CLAUDE.md §4)
+│   ├── content/HubGuide.tsx     ← "Como usar / Dicas para brasileiros / FAQ" block at the foot of a hub
+│   └── ui/                      ← Shadcn + custom components (PageHeader,
 │                                  StatCard, ProgressBar, ModuleBadge, Spinner...)
 │
 ├── data/
@@ -51,9 +54,12 @@ artifacts/koto/src/
 │   ├── vocabulary.ts            ← 105 words (45 N5 + 60 N4) across 15 categories + helpers
 │   ├── kanji.ts                 ← KanjiItem[] by jlptLevel (N5, N4...), cross-linked to vocabulary.ts through exampleWordIds
 │   ├── strokeData.ts            ← stroke-order data (see docs/TODO_TRACING.md)
-│   └── mockExams.ts             ← N5 Mini + N4 Mini (questions + sections)
+│   ├── mockExams.ts             ← N5 Mini + N4 Mini, 16 questions in 4 sections each
+│   ├── hubGuides.ts             ← the HubGuide copy for the 6 hubs (pt-BR)
+│   └── guides/                  ← one file per /guias/:slug article + index.ts (list, lookup, date format)
 │
 ├── hooks/
+│   ├── usePageSEO.ts            ← title/description for a page; also read by the prerender
 │   ├── useKanaQueue.ts          ← generic queue/session (queue, current, registerResult, endSession...)
 │   ├── useKanaTrainer.ts        ← useKanaQueue<KanaItem> wrapper for TypingMode (takes KanaItem[])
 │   ├── useKanaFilters.ts        ← shared preferences for script/groups/troublesome-only
@@ -77,10 +83,11 @@ artifacts/koto/src/
 │   ├── KanjiSettingsPage.tsx    ← /kanji/configurar — kanji training preferences
 │   ├── VocabularyLibraryPage.tsx ← /vocabulario — browsable library (search, N5-N2 filter, pagination)
 │   ├── VocabularyPage.tsx       ← /vocabulario/treinar — 4 modes + smart filters
-│   ├── AulasExtrasPage.tsx      ← /aulas — supplementary material (placeholder, see docs/TODO_AULAS_EXTRAS.md)
-│   ├── ExamsPage.tsx            ← mock-exam hub (hero, N1-N5 levels, history)
-│   ├── ExamDetailPage.tsx       ← taking and reviewing a mock exam
-│   ├── DashboardPage.tsx        ← /progresso — real stats + gamification placeholders
+│   ├── GuidesPage.tsx           ← /guias — list of guides (/aulas redirects here)
+│   ├── GuidePage.tsx            ← /guias/:slug — one guide, rendered from data/guides
+│   ├── ExamsPage.tsx            ← mock-exam hub (hero, one card per level that has an exam, history)
+│   ├── ExamDetailPage.tsx       ← intro screen, timed or free mode, results with per-question review
+│   ├── DashboardPage.tsx        ← /progresso — real stats
 │   ├── LoginPage.tsx            ← /entrar — split screen + Clerk <SignIn/> (outside AppLayout)
 │   ├── SettingsPage.tsx         ← /configuracoes — profile + theme + preferences (settings.local.ts)
 │   ├── AboutPage.tsx / ContactPage.tsx / PrivacyPage.tsx / TermsPage.tsx
@@ -111,6 +118,6 @@ artifacts/koto/src/
 └── utils/
     ├── kana.ts                  ← checkAnswer() (normalises the input)
     ├── scoring.ts               ← calcAccuracy, shuffle, generateId
-    ├── seo.ts                   ← updatePageSEO()
+    ├── seo.ts                   ← updatePageSEO(), pageTitle(), pageDescription()
     └── storage.ts               ← storageGet/storageSet/storageClear (prefix "koto:")
 ```

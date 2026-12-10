@@ -12,4 +12,4 @@
 |------|---------|
 | `docs/TODO_TRACING.md` | Kana stroke-tracing feature (SVG stroke order) |
 | `docs/TODO_EXAMS.md` | Expanding the JLPT N3/N2/N1 mock exams, timer, history |
-| `docs/TODO_AULAS_EXTRAS.md` | The `/aulas` page (supplementary Cure Dolly-style material) — visual placeholder |
+| `docs/TODO_AULAS_EXTRAS.md` | Video lessons — the old `/aulas` placeholder was removed; `/aulas` now redirects to `/guias` |

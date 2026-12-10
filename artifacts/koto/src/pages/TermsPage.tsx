@@ -1,10 +1,7 @@
-import { useEffect } from 'react';
-import { updatePageSEO } from '../utils/seo';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 export function TermsPage() {
-  useEffect(() => {
-    updatePageSEO('Termos de Uso', 'Termos de uso do Koto by Pingo — condições de utilização do aplicativo.');
-  }, []);
+  usePageSEO('Termos de Uso', 'Termos de uso do Koto by Pingo — condições de utilização do aplicativo.');
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">

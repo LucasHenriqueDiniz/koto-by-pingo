@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { vocabulary, categories } from '../data/vocabulary';
 import type { VocabularyWord } from '../types/vocabulary';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { WordListCard } from '../components/vocabulary/WordListCard';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
-import { updatePageSEO } from '../utils/seo';
+import { AdSlot } from '../components/ads/AdSlot';
+import { usePageSEO } from '../hooks/usePageSEO';
+import { HubGuide } from '../components/content/HubGuide';
+import { HUB_GUIDES } from '../data/hubGuides';
 import { getWordProgressMap } from '../services/progress/progress.local';
 import type { WordProgressRecord } from '../services/progress/progress.types';
 
@@ -22,7 +24,7 @@ const categoryLabels: Record<string, { label: string; emoji: string }> = {
   adjetivos: { label: 'Adjetivos', emoji: '✨' },
 };
 
-const LEVELS = ['N5', 'N4', 'N3', 'N2'];
+const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const PAGE_SIZE_GRID = 12;
 const PAGE_SIZE_LIST = 10;
 
@@ -54,12 +56,11 @@ export function VocabularyLibraryPage() {
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [page, setPage] = useState(1);
 
-  useEffect(() => {
-    updatePageSEO('Vocabulário — Biblioteca', 'Explore o vocabulário japonês N5: busque, filtre por categoria e ouça a pronúncia de cada palavra.');
-  }, []);
+  usePageSEO('Vocabulário — Biblioteca', 'Explore o vocabulário japonês N5: busque, filtre por categoria e ouça a pronúncia de cada palavra.');
 
   const progressMap = useMemo(() => getWordProgressMap(), []);
-  const availableLevels = useMemo(() => new Set(vocabulary.map(w => w.level)), []);
+  // Only the levels that have words get a tab, in JLPT order.
+  const levels = useMemo(() => LEVELS.filter(lv => vocabulary.some(w => w.level === lv)), []);
 
   const levelWords = useMemo(() => vocabulary.filter(w => w.level === level), [level]);
   const masteredCount = levelWords.filter(w => statusOf(w, progressMap) === 'mastered').length;
@@ -146,22 +147,17 @@ export function VocabularyLibraryPage() {
 
         {/* JLPT tabs */}
         <div className="inline-flex bg-card border border-border rounded-full p-1 gap-0.5">
-          {LEVELS.map(lv => {
-            const enabled = availableLevels.has(lv);
+          {levels.map(lv => {
             const count = vocabulary.filter(w => w.level === lv).length;
             return (
               <button
                 key={lv}
-                disabled={!enabled}
                 onClick={() => { setLevel(lv); resetPage(); }}
                 className={`px-4 py-2 rounded-full text-sm whitespace-nowrap transition-colors ${
                   level === lv
                     ? 'bg-primary text-primary-foreground font-extrabold'
-                    : enabled
-                    ? 'text-[--color-text-secondary] font-semibold hover:text-foreground'
-                    : 'text-[--color-text-secondary] font-semibold opacity-40 cursor-not-allowed'
+                    : 'text-[--color-text-secondary] font-semibold hover:text-foreground'
                 }`}
-                title={enabled ? undefined : 'Em breve'}
                 data-testid={`vocab-level-${lv}`}
               >
                 {lv} <span className="text-xs opacity-70 ml-1">({count})</span>
@@ -322,7 +318,9 @@ export function VocabularyLibraryPage() {
           </div>
         )}
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
+
+        <HubGuide guide={HUB_GUIDES.vocabulary} />
       </div>
     </div>
   );

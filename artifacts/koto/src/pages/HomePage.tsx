@@ -55,20 +55,12 @@ export function HomePage() {
       >
         <div>
           <h1 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground mb-2">Olá! Bom trabalho 🌸</h1>
-          <div className="flex items-center gap-2.5 flex-wrap">
-            {/* Level/streak placeholder — see docs/TODO_GAMIFICATION.md */}
-            <span className="bg-accent text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/30">Nível não definido</span>
-            <span className="flex items-center gap-1.5 text-[--color-text-secondary] text-sm">
-              <MaterialIcon name="local_fire_department" filled size={18} className="text-primary" />
-              0 dias de ofensiva
-            </span>
-          </div>
         </div>
         <Link
-          href="/aulas"
+          href="/kana"
           className="flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-foreground font-semibold text-sm hover:border-primary hover:text-primary transition-colors"
         >
-          Ver percurso <MaterialIcon name="arrow_forward" size={18} />
+          Treinar kana <MaterialIcon name="arrow_forward" size={18} />
         </Link>
       </motion.div>
 
@@ -152,24 +144,6 @@ export function HomePage() {
                 <div className="font-heading text-sm font-extrabold text-primary-foreground uppercase tracking-wide">{wordOfDay.meaningPt} · {wordOfDay.kana}</div>
                 <div className="text-[11px] text-primary-foreground/70 mt-0.5">{wordOfDay.romaji}</div>
               </div>
-            </div>
-          </div>
-
-          {/* XP / streak — placeholder (see docs/TODO_GAMIFICATION.md) */}
-          <div className="bg-card border border-border rounded-2xl p-5">
-            <div className="flex items-center gap-3 mb-3.5">
-              <MaterialIcon name="local_fire_department" filled size={24} className="text-primary" />
-              <div>
-                <div className="text-sm font-bold text-foreground">Ofensiva diária</div>
-                <div className="text-xs text-[--color-text-secondary]">Em breve: ganhe XP treinando.</div>
-              </div>
-              <span className="ml-auto text-primary font-bold text-sm">0 XP</span>
-            </div>
-            <div className="w-full h-1.5 bg-accent rounded-full overflow-hidden">
-              <div className="h-full bg-primary rounded-full" style={{ width: '0%' }} />
-            </div>
-            <div className="flex justify-between mt-2 text-[11px] text-[--color-text-secondary]">
-              <span>0 / 1000 XP</span><span>Próximo nível</span>
             </div>
           </div>
         </div>

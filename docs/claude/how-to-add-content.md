@@ -1,9 +1,20 @@
 ## How to add a new page
 
 1. Create `src/pages/SomePage.tsx`
-2. Export the component function with `PageHeader` + `updatePageSEO`
+2. Export the component function with `PageHeader` + `usePageSEO`
 3. Add the route in `App.tsx`
 4. Add the link in `DesktopSidebar.tsx` and `MobileBottomNav.tsx`
+5. If search engines should index it, add it to `public/sitemap.xml`. The build then prerenders it
+   to `dist/public/<path>.html` (see `scripts/prerender.mjs`), so its text is in the HTML without JS.
+
+## How to add a guide (`/guias/:slug`)
+
+1. Create `src/data/guides/<slug>.ts` exporting a `Guide` (`src/types/guides.ts`): intro, sections
+   of paragraph/list/table/callout blocks, practice links and sources. Copy is pt-BR.
+2. Add it to the `guides` array in `src/data/guides/index.ts`.
+3. Add `/guias/<slug>` to `public/sitemap.xml`.
+
+The author byline is still a TODO in `GuidePage.tsx` until the site owner's identity is decided.
 
 ## How to add vocabulary words
 

@@ -21,7 +21,10 @@ if (port !== undefined && (Number.isNaN(port) || port <= 0)) {
 // explicitly to serve from a sub-path.
 const basePath = process.env.BASE_PATH ?? "/";
 
-export default defineConfig({
+// `vite build --ssr src/entry-server.tsx` is the second step of `build`: it bundles the app for
+// Node so scripts/prerender.mjs can render each sitemap route to static HTML. That bundle goes to
+// dist/server, outside the published dist/public, and gets no copy of public/.
+export default defineConfig(({ isSsrBuild }) => ({
   base: basePath,
   plugins: [
     react(),
@@ -35,8 +38,9 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    outDir: path.resolve(import.meta.dirname, isSsrBuild ? "dist/server" : "dist/public"),
     emptyOutDir: true,
+    copyPublicDir: !isSsrBuild,
   },
   server: {
     ...(port === undefined ? {} : { port, strictPort: true }),
@@ -51,4 +55,4 @@ export default defineConfig({
     host: "0.0.0.0",
     allowedHosts: true,
   },
-});
+}));

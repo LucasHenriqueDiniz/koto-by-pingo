@@ -1,6 +1,6 @@
 import type { VocabularyWord } from '../../types/vocabulary';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import { speakJapanese } from '../../utils/japaneseAudio';
+import { usePlatform } from '../../contexts/PlatformContext';
 
 interface WordListCardProps {
   word: VocabularyWord;
@@ -10,7 +10,8 @@ interface WordListCardProps {
 }
 
 export function WordListCard({ word, mastery, categoryLabel }: WordListCardProps) {
-  const handleSpeak = () => speakJapanese(word.kana, 0.85, () => {}, () => {});
+  const { speech } = usePlatform();
+  const handleSpeak = () => speech.speak(word.kana, 0.85);
 
   return (
     <div className="bg-card border border-card-border rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all hover:-translate-y-0.5 hover:shadow-sm">

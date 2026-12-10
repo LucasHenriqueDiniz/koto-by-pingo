@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'wouter';
 import { kanji } from '../data/kanji';
 import { vocabulary } from '../data/vocabulary';
@@ -6,9 +6,11 @@ import type { KanjiItem } from '../types/kanji';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
 import { KanaStrokeViewer } from '../components/kana/KanaStrokeViewer';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
-import { updatePageSEO } from '../utils/seo';
+import { usePageSEO } from '../hooks/usePageSEO';
+import { HubGuide } from '../components/content/HubGuide';
+import { HUB_GUIDES } from '../data/hubGuides';
 
 function resolveExample(item: KanjiItem) {
   if (item.exampleWordIds?.length) {
@@ -21,9 +23,7 @@ function resolveExample(item: KanjiItem) {
 export function KanjiLearnPage() {
   const [strokeItem, setStrokeItem] = useState<KanjiItem | null>(null);
 
-  useEffect(() => {
-    updatePageSEO('Aprender Kanji', 'Tabela de referência de kanji do N5 e N4 com leituras, significado e exemplos de palavras.');
-  }, []);
+  usePageSEO('Aprender Kanji', 'Tabela de referência de kanji do N5 e N4 com leituras, significado e exemplos de palavras.');
 
   const levels = Array.from(new Set(kanji.map(k => k.jlptLevel)));
 
@@ -34,7 +34,7 @@ export function KanjiLearnPage() {
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
         <KanjiSubNav />
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         {levels.map(level => (
           <section key={level} className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
@@ -70,6 +70,8 @@ export function KanjiLearnPage() {
             </div>
           </section>
         ))}
+
+        <HubGuide guide={HUB_GUIDES.kanjiLearn} />
       </div>
 
       <Dialog open={!!strokeItem} onOpenChange={open => { if (!open) setStrokeItem(null); }}>

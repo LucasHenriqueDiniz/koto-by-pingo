@@ -7,7 +7,7 @@ import { updatePageSEO } from '../utils/seo';
 
 const features: { icon: MaterialIconName; text: string }[] = [
   { icon: 'bolt', text: 'Treinos adaptativos por nível' },
-  { icon: 'emoji_events', text: 'Progresso com ofensivas e conquistas' },
+  { icon: 'emoji_events', text: 'Progresso salvo na conta, em qualquer dispositivo' },
   { icon: 'hearing', text: 'Treino de escuta e pronúncia' },
 ];
 
@@ -78,7 +78,7 @@ export function LoginPage() {
             }}
           />
           <p className="text-xs text-[--color-text-secondary] text-center max-w-xs">
-            Entrar é opcional — o Koto funciona offline. Faça login apenas para sincronizar seu progresso entre dispositivos.
+            Entrar é opcional — o Koto funciona sem conta. Faça login apenas para sincronizar seu progresso entre dispositivos.
           </p>
         </div>
       </div>

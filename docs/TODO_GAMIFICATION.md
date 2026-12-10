@@ -1,8 +1,10 @@
 # TODO — Gamification (streak, XP/level, achievements)
 
-> **Status:** ❌ not implemented. The UI already exists as a **visual placeholder** (built during
-> the 2026-06 design refactor). The numbers on screen (streak, XP, "Top 5%", achievements, weekly
-> goals) are hard-coded mocks. This document describes what is missing to make them real.
+> **Status:** ❌ not implemented. The placeholders built during the 2026-06 design refactor were
+> **removed** on 2026-12-09 (the "Sequência: em breve" pill and the locked achievements grid on
+> `DashboardPage`, the 0 XP card on `HomePage`), because the AdSense audit flags "coming soon" UI as
+> thin content. The "Where it shows" lines below describe where each one used to be; put the UI back
+> only together with the real data. `components/ui/AchievementBadge.tsx` is kept for that.
 
 The project rule still holds: **all persistent state goes through
 `src/services/progress/progress.local.ts`** (prefix `koto:`). Do not add a parallel sync/auth

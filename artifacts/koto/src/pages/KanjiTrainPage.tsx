@@ -5,7 +5,7 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 import { KANJI_MODE_LABELS } from '../components/kanji/KanjiModeSelector';
 import { KANJI_MODE_COMPONENTS } from '../components/kanji/modes';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import {
   Sheet,
   SheetContent,
@@ -15,7 +15,7 @@ import {
 } from '../components/ui/sheet';
 import { updatePageSEO } from '../utils/seo';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
-import { KANJI_LEVELS, KANJI_LEVELS_AVAILABLE as LEVELS_AVAILABLE } from '../data/kanji';
+import { KANJI_LEVELS_AVAILABLE } from '../data/kanji';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../types/kanji';
 
 export function KanjiTrainPage() {
@@ -75,7 +75,7 @@ export function KanjiTrainPage() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         <div className="bg-card border border-border rounded-3xl shadow-sm p-8 sm:p-10">
           <ModeComponent key={trainerKey} items={filteredItems} />
@@ -92,27 +92,19 @@ export function KanjiTrainPage() {
             <div>
               <p className="text-sm font-medium text-foreground mb-2">Nível JLPT</p>
               <div className="flex flex-wrap gap-2">
-                {KANJI_LEVELS.map(l => {
-                  const available = LEVELS_AVAILABLE.includes(l);
-                  return (
-                    <button
-                      key={l}
-                      type="button"
-                      disabled={!available}
-                      onClick={() => handleLevelChange(l)}
-                      className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                        level === l
-                          ? 'bg-primary text-primary-foreground'
-                          : available
-                          ? 'bg-muted text-muted-foreground hover:text-foreground'
-                          : 'bg-muted text-muted-foreground/40 cursor-not-allowed'
-                      }`}
-                      data-testid={`kanji-level-${l}`}
-                    >
-                      {l}{!available && ' (em breve)'}
-                    </button>
-                  );
-                })}
+                {KANJI_LEVELS_AVAILABLE.map(l => (
+                  <button
+                    key={l}
+                    type="button"
+                    onClick={() => handleLevelChange(l)}
+                    className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+                      level === l ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'
+                    }`}
+                    data-testid={`kanji-level-${l}`}
+                  >
+                    {l}
+                  </button>
+                ))}
               </div>
             </div>
 

@@ -190,5 +190,5 @@ export function getKanjiByLevel(level: KanjiItem['jlptLevel']): KanjiItem[] {
 
 export const KANJI_LEVELS: KanjiItem['jlptLevel'][] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
-/** Levels with data loaded in the app (the rest show as coming soon in the UI). */
+/** Levels with data loaded in the app. Only these are offered in the UI. */
 export const KANJI_LEVELS_AVAILABLE: KanjiItem['jlptLevel'][] = ['N5', 'N4'];

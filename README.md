@@ -62,7 +62,8 @@ artifacts/koto/src/
     brand/       — Logo, BrandMark, AppIcon, PingoMascot, MascotMessage
     layout/      — AppLayout, ResponsiveAppShell, DesktopSidebar, MobileTopBar,
                    MobileBottomNav, RightStudyPanel, Footer
-    ui/          — generic components (Shadcn/UI + ProgressBar, StatCard, AdPlaceholder, etc.)
+    ads/         — AdSlot, the one way a page shows an ad
+    ui/          — generic components (Shadcn/UI + ProgressBar, StatCard, etc.)
     kana/        — KanaInput, KanaStats, KanaCharacterCard, KanaModeSelector, KanaGroupFilter,
                    KanaSubNav, modes/ (the 7 kana training modes)
     vocabulary/  — FlashcardMode, WordSelectionMode, MatchingPairsMode,

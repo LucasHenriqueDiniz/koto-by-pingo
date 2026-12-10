@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { KANJI_MODES, KANJI_MODE_ICONS, KANJI_MODE_TAGS } from '../components/kanji/KanjiModeSelector';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
-import { updatePageSEO } from '../utils/seo';
+import { AdSlot } from '../components/ads/AdSlot';
+import { usePageSEO } from '../hooks/usePageSEO';
+import { HubGuide } from '../components/content/HubGuide';
+import { HUB_GUIDES } from '../data/hubGuides';
 import { getKanjiStats, getKanjiAccuracy } from '../services/progress/progress.local';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { KanjiTrainingMode } from '../types/kanji';
@@ -14,9 +15,7 @@ export function KanjiHubPage() {
   const [, navigate] = useLocation();
   const [, setKanjiMode] = useLocalStorage<KanjiTrainingMode>('kanji_train_mode', 'flashcards');
 
-  useEffect(() => {
-    updatePageSEO('Kanji', 'Aprenda, treine e acompanhe seu progresso em kanji do N5 e N4.');
-  }, []);
+  usePageSEO('Kanji', 'Aprenda, treine e acompanhe seu progresso em kanji do N5 e N4.');
 
   const stats = getKanjiStats();
   const accuracy = getKanjiAccuracy();
@@ -68,7 +67,7 @@ export function KanjiHubPage() {
           </div>
         </section>
 
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         {/* Training modes */}
         <section>
@@ -114,6 +113,8 @@ export function KanjiHubPage() {
             Ver vocabulário <MaterialIcon name="arrow_forward" size={16} />
           </Link>
         </section>
+
+        <HubGuide guide={HUB_GUIDES.kanji} />
       </div>
     </div>
   );

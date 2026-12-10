@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -20,7 +21,7 @@ export function LandingHero() {
         >
           <div className="flex gap-2 flex-wrap">
             <Badge className="bg-primary/20 text-primary border border-primary/40">
-              ✓ 100% Offline
+              ✓ Sem cadastro
             </Badge>
             <Badge className="bg-tertiary/20 text-tertiary border border-tertiary/40">
               ✓ Grátis
@@ -40,8 +41,8 @@ export function LandingHero() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-4">
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-medium text-base h-12">
-              Começar agora
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white font-medium text-base h-12">
+              <Link href="/kana">Começar agora</Link>
             </Button>
             <Button
               size="lg"
@@ -72,7 +73,7 @@ export function LandingHero() {
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
           />
 
-          {/* Card 1: Streak (top-right) */}
+          {/* Card 1: Accuracy (top-right) */}
           <motion.div
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -81,8 +82,8 @@ export function LandingHero() {
           >
             <Card className="w-32 border-2 border-primary bg-gradient-to-br from-primary/10 to-accent/20 shadow-xl">
               <CardContent className="p-4 text-center space-y-2">
-                <div className="text-2xl font-bold text-primary">🔥 7</div>
-                <div className="text-xs font-medium text-text-secondary">dia streak</div>
+                <div className="text-2xl font-bold text-primary">92%</div>
+                <div className="text-xs font-medium text-text-secondary">de precisão</div>
               </CardContent>
             </Card>
           </motion.div>

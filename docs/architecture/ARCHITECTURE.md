@@ -1,0 +1,165 @@
+---
+tags:
+  - architecture
+  - status/active
+---
+
+# Architecture — Koto by Pingo, and the Pingo platform around it
+
+## The shape
+
+Pingo is two products in two repos. Each product ships a **site** and an **Android app** from its own code:
+
+| product | repo | site | Android app | backend |
+|---|---|---|---|---|
+| Koto (Japanese) | `koto-by-pingo` (public) | Vite SPA on Pages, `koto-by-pingo.pages.dev` | Capacitor 8 shell around the same build | Worker `koto-by-pingo` + D1 `koto_by_pingo` |
+| Pingo questions apps (ENEM first, CNH second) | `concursos-app` (private) | Expo static web export on Pages | Expo native, built on Expo Build (EAS) | Worker `concursos-app-spike` + D1 of the same name |
+
+`concursos-scrapper` feeds the questions D1 and ships nothing to users.
+
+```
+koto-by-pingo/
+├── artifacts/koto/        the web app (React 19, Vite, Wouter) — also the app's webDir
+│   └── src/ports/         ads · reminders · speech — the only platform seams (pitch: play-app)
+├── artifacts/koto/android Capacitor's generated project, committed
+├── cloudflare/            Worker + D1 for optional sync
+└── docs/                  pitches · research · plans · this file
+```
+
+What the two products share is **convention, not code**:
+
+- Clerk JWT checked in the Worker, with data scoped `WHERE user_id = ?`;
+- the ad-placement rules (CLAUDE.md §4);
+- one AdMob account;
+- one Play developer account;
+- one tester list.
+
+## Ports
+
+Koto's web build talks to the device through three ports, chosen at startup by `Capacitor.isNativePlatform()`:
+
+| port | web adapter | Android adapter |
+|---|---|---|
+| `ads` | AdSense slot | AdMob banner behind UMP consent |
+| `reminders` | none (no-op) | local notification |
+| `speech` | Web Speech API | device TTS through the WebView |
+
+Where they live (slice 2 of plan play-app, 2026-12-09):
+
+- `src/ports/{ads,reminders,speech}.ts` are the contracts; `src/ports/platform.ts` bundles them.
+- `src/adapters/web/` holds the web set. The web `ads` adapter renders nothing until AdSense approves the site; the real ad unit goes there then. An empty placeholder box on every page read as a site under construction (AdSense audit, 2026-12-09).
+- `main.tsx` is the composition root and the only file that constructs an adapter. Components read the set through `usePlatform()` (`contexts/PlatformContext.tsx`), and pages show ads only through `<AdSlot>`.
+- The `ads` port is a **component**, `Slot`, not the pitch's `showBanner(slot)` / `hideBanner()`. A web ad is an element inside the page, so the page has to say where it goes. The Android adapter's `Slot` can call AdMob's show and hide on mount and unmount.
+- This diverges from the house layout (`ports/driven/`, `adapters/driven/<resource>/`) on purpose. These three are the app's only driven ports, and the plan's checks name `adapters/web`.
+
+The "no ads" entitlement is **not** a fourth port. It is a property of the Android `ads` adapter: the adapter asks Play Billing whether `remove_ads` is owned, and if so it renders nothing. The web adapter never sells it.
+
+## Decisions
+
+Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`).
+
+### D8 — Sites stay on free hosts and go into AdSense as they are
+
+**Context.**
+- Koto's site lives only at `koto-by-pingo.pages.dev`, and nothing is to be spent.
+- AdSense accepts as a site any subdomain on a platform in the public suffix list, and `pages.dev` is on that list.
+
+**Decision.**
+- Koto's site is added to AdSense as `koto-by-pingo.pages.dev`.
+- The questions site is an Expo static export on Pages, with one pre-rendered page per ENEM question, under the 20,000-file free limit.
+
+**Rules out.**
+- Buying a domain before AdSense has said no to `pages.dev`.
+- Server-side rendering for the questions site.
+
+### D7 — No accounts in the first app releases
+
+**Context.**
+- Clerk production instances need "a domain you own", Expo apps included, and both products run on Clerk development instances.
+- The questions app grades answers only for signed-in users (`POST /api/attempts` is behind `requireAuth`).
+
+**Decision.**
+- Both v1 apps ship with sign-in hidden and everything kept on the device.
+- The questions Worker gains an anonymous way to grade an answer.
+- Accounts and sync come back as their own slice once a production domain is chosen, preferably a subdomain of a domain already owned, if Clerk accepts it.
+
+**Rules out.** Shipping a Clerk development instance in a store build.
+
+### D6 — "No ads" is one Play one-time product, checked on the device
+
+**Context.**
+- Play requires Play Billing for "an ad-free version of an app".
+- RevenueCat is free under US$2,500 of monthly tracked revenue, but it adds an account, and its current SDKs need React Native 0.88 or Capacitor 8+.
+
+**Decision.**
+- Each app sells a one-time product `remove_ads`, priced around R$ 9,90.
+- The app acknowledges the purchase and restores it on start by querying Play.
+- The libraries are `expo-iap` in the questions app and `capacitor-plugin-cdv-purchase` in Koto.
+- There is no server-side validation and no ad-free tier on the web.
+
+**Rules out.** Subscriptions, RevenueCat, and Stripe on the sites.
+
+### D5 — Koto's Android shell is Capacitor 8.6, not 9
+
+**Context.** `capacitor-plugin-cdv-purchase` 13.20.0 declares `@capacitor/core ^6 || ^7 || ^8`. Capacitor 8.6.3 shipped on 2026-11-25. AdMob 8.5.1 and local-notifications 8.3.1 both exist on the 8 line.
+
+**Decision.**
+- The shell uses Capacitor 8.6 with `@capacitor-community/admob` 8.5 and `@capacitor/local-notifications` 8.3.
+- The build runs on GitHub Actions, which is free on this public repo, because this Mac has no JDK or Android SDK.
+
+**Rules out.** The 9.x versions named in `docs/pitches/play-app.md` until the billing plugin supports 9.
+
+### D4 — The questions app moves to Expo SDK 57 before ads
+
+**Context.**
+- `react-native-google-mobile-ads` 17.5 needs React Native ≥ 0.86, and the app runs SDK 54 (RN 0.81.5).
+- The QI app ships `react-native-google-mobile-ads` ^16.4 on SDK 57 and is live on Play.
+
+**Decision.** Upgrade to SDK 57 and copy the QI app's AdMob setup, including its Kotlin-metadata config plugin.
+
+**Rules out.** SDK 58 for now: nothing in the house has shipped on it yet.
+
+### D3 — The questions app goes first, as an ENEM-only listing; CNH is its second
+
+**Context.**
+- The bank holds every ENEM from 2009 to 2024 (3,830 questions), which the gov.br footer licenses under CC BY-ND 3.0.
+- It holds only 3,584 questions from 62 public-service exams and 2,300 from vestibulares, all scraped from sites whose terms forbid it.
+- Play newcomers get a median of 1,388 installs/month for ENEM against 210 for generalist concursos, and ENEM search interest climbs from February.
+- CONTRAN 1.020/2025 makes the SENATRAN *Banco Nacional de Questões* public: 1,500 items, each with an official explanation, and the pool the theory exam draws from.
+
+**Decision.**
+- The first Play listing is ENEM only. Items are shown unaltered and credited "Fonte: Inep — ENEM <ano>", with no INEP or ENEM logo (Portaria Inep 591/2026, art. 10).
+- Vestibular and concursos stay in the D1 and out of the app.
+- CNH is the second listing: an `APP_VARIANT` of the same codebase, fed from the official bank. It replaces the 441 unofficial DETRAN questions.
+- Koto's shell and the CNH extraction are built during the ENEM closed test.
+
+**Rules out.**
+- A generalist "concursos" listing.
+- Scraping more concursos.
+- Showing scraped content in a store app.
+
+### D2 — Koto stays a web app wrapped for Android
+
+**Context.**
+- Expo DOM components migrate "on a per-component basis" and render SPA-only. Their deep links do not reconcile with Expo Router.
+- Rewriting Koto in React Native means rewriting seven kana modes, vocabulary, kanji and mock exams.
+
+**Decision.** Koto keeps its DOM UI. Android gets it through Capacitor, with the ports above.
+
+**Rules out.**
+- An Expo rewrite of Koto.
+- Embedding Koto in the questions app.
+
+### D1 — Two repos, one per product
+
+**Context.**
+- The products use different UI runtimes: React DOM and React Native.
+- What they could share is a JWT check, prose rules and a boolean.
+- Expo does not support two React Native versions in one workspace.
+- Koto's workspace enforces `minimumReleaseAge: 1440` on pnpm, and `concursos-app` uses npm.
+
+**Decision.**
+- `koto-by-pingo` and `concursos-app` stay separate.
+- More verticals on the question engine (CNH first) become **app variants** of `concursos-app`: one codebase, several package names through Expo's `APP_VARIANT`, not new repos.
+
+**Rules out.** A `pingo` monorepo, until two products share code that is more than a convention.

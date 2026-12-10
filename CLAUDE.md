@@ -77,7 +77,10 @@ sync local progress to the account (the `SyncProgressBanner` banner on the dashb
 Do not add a second auth or sync service alongside these — extend the existing ones.
 
 ### 4. AdSense rules
-**Never put `<AdPlaceholder>` inside:**
+Every ad goes through `<AdSlot>` (`components/ads/AdSlot.tsx`), which renders whatever the platform's ads
+adapter puts there. The page decides where a slot goes; these rules decide where it may.
+
+**Never put `<AdSlot>` inside:**
 - An exercise card (flashcard, question, matching pair)
 - Next to action buttons (`Verificar`, `Próximo`, `Acertei`, `Errei`, `Confirmar` — check, next,
   got it right, got it wrong, confirm)
@@ -113,7 +116,7 @@ actually done.
 - ❌ Install `@clerk/clerk-react` (discontinued — use `@clerk/react`, already wired in)
 - ❌ Add a second auth or sync service alongside `auth.clerk.ts`/`progress.remote.ts`
 - ❌ Use implicit `any` in TypeScript
-- ❌ Put `<AdPlaceholder>` inside an exercise card
+- ❌ Put `<AdSlot>` inside an exercise card, or render an ad component directly instead of `<AdSlot>`
 - ❌ Duplicate nav logic (AppLayout already handles all of it)
 - ❌ Reach for `import.meta.env` outside `main.tsx` or `App.tsx` for the base URL
 
@@ -126,7 +129,7 @@ actually done.
 - [docs/claude/patterns.md](docs/claude/patterns.md) — read when touching pages, layout, kana/vocab/kanji progress, kana modes, filters, hooks or the mascot
 - [docs/claude/how-to-add-content.md](docs/claude/how-to-add-content.md) — read when adding a page, vocabulary words or mock-exam questions
 - [docs/claude/storage-keys.md](docs/claude/storage-keys.md) — read when reading, adding or renaming a `koto:` localStorage key
-- [docs/claude/feature-docs.md](docs/claude/feature-docs.md) — read when working on auth, D1 sync, gamification, tracing, exams or `/aulas`
+- [docs/claude/feature-docs.md](docs/claude/feature-docs.md) — read when working on auth, D1 sync, gamification, tracing, exams or `/guias`
 - [docs/claude/brand.md](docs/claude/brand.md) — read when touching colors, fonts or the mascot's look
 - [docs/claude/ecosystem-and-todoist.md](docs/claude/ecosystem-and-todoist.md) — read when planning work or changing the Clerk + D1 pattern (mirrored in concursos-app)
 - [docs/claude/commit-hook.md](docs/claude/commit-hook.md) — read when committing, or when the commit-msg hook does not run

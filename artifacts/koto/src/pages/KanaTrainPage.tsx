@@ -7,7 +7,7 @@ import { KANA_MODE_LABELS } from '../components/kana/KanaModeSelector';
 import { KANA_MODE_COMPONENTS } from '../components/kana/modes';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
-import { AdPlaceholder } from '../components/ui/AdPlaceholder';
+import { AdSlot } from '../components/ads/AdSlot';
 import {
   Sheet,
   SheetContent,
@@ -99,7 +99,7 @@ export function KanaTrainPage() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-        <AdPlaceholder slot="banner" />
+        <AdSlot slot="banner" />
 
         {/* Training — elevated card */}
         <div className="bg-card border border-border rounded-3xl shadow-sm p-8 sm:p-10">

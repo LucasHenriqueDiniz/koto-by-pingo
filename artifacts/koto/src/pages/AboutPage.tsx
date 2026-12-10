@@ -1,11 +1,8 @@
-import { useEffect } from 'react';
-import { updatePageSEO } from '../utils/seo';
+import { usePageSEO } from '../hooks/usePageSEO';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 
 export function AboutPage() {
-  useEffect(() => {
-    updatePageSEO('Sobre o Koto by Pingo', 'Saiba mais sobre o Koto by Pingo, app de treino de japonês para brasileiros.');
-  }, []);
+  usePageSEO('Sobre o Koto by Pingo', 'Saiba mais sobre o Koto by Pingo, app de treino de japonês para brasileiros.');
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
@@ -55,8 +52,8 @@ export function AboutPage() {
             <h2 className="text-base font-semibold mb-2">Tecnologia</h2>
             <p className="text-muted-foreground leading-relaxed">
               O Koto by Pingo é um aplicativo web desenvolvido com tecnologias modernas e funciona diretamente no
-              navegador. O progresso do usuário é armazenado localmente no dispositivo, sem necessidade de criar
-              conta. Futuramente, suporte a conta de usuário será adicionado para sincronização entre dispositivos.
+              navegador. O progresso fica salvo no dispositivo, sem necessidade de criar conta. Entrar é opcional: com
+              uma conta, o progresso sincroniza entre dispositivos.
             </p>
           </section>
 

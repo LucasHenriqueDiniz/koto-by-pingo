@@ -1,0 +1,127 @@
+// Third step of `build`: writes one static HTML file per route in public/sitemap.xml, so a
+// crawler that runs no JavaScript gets the page's text instead of an empty <div id="root">.
+//
+// Output layout, and why it is not <route>/index.html:
+//   /              -> dist/public/index.html
+//   /kana          -> dist/public/kana.html
+//   /kana/aprender -> dist/public/kana/aprender.html
+// Cloudflare Pages serves /kana from kana.html with a 200. From kana/index.html it would answer
+// /kana with a redirect to /kana/ (html_handling "auto-trailing-slash", the default), so every
+// URL in the sitemap would be a redirect. `vite preview` resolves /kana to kana.html the same way.
+//
+// index.html is also the SPA fallback (public/_redirects), so a route that is not prerendered,
+// like /kana/treinar, receives the landing page's markup. A one-line inline script clears #root
+// when the URL is not the one the file was rendered for, so that route shows nothing until React
+// mounts, as before, instead of flashing the landing page. A custom shell file for the fallback
+// is not an option: under `wrangler pages dev`, a rule `/* /shell 200` shadows every static
+// asset, robots.txt and ads.txt included, while `/* /index.html 200` does not.
+//
+// The browser does not hydrate any of this; main.tsx mounts with createRoot, which replaces it.
+
+import { readFile, mkdir, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const distDir = path.join(appRoot, 'dist/public');
+const serverDir = path.join(appRoot, 'dist/server');
+const ROOT_DIV = '<div id="root"></div>';
+
+function escapeHtml(text) {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+/**
+ * Replaces exactly one match, or throws: a template that changed shape must fail the build.
+ * The replacement is always a function, so a "$" in a title or in the markup is never read as a
+ * replacement pattern.
+ */
+function replaceOnce(html, pattern, replace, what) {
+  const count = html.match(new RegExp(pattern.source, 'g'))?.length ?? 0;
+  if (count !== 1) throw new Error(`prerender: expected exactly one ${what} in index.html, found ${count}`);
+  return html.replace(pattern, replace);
+}
+
+function setMeta(html, attribute, name, value) {
+  const pattern = new RegExp(`(<meta ${attribute}="${name}" content=")[^"]*(")`);
+  return replaceOnce(html, pattern, (_, open, close) => `${open}${value}${close}`, `meta ${name}`);
+}
+
+/**
+ * framer-motion renders each element's `initial` state on the server, and the landing page's
+ * scroll-in sections start at opacity 0. Without JavaScript they would stay invisible, so the
+ * hidden starting state is dropped from the static markup; React re-renders it on mount anyway.
+ */
+function revealMotionInitialState(markup) {
+  return markup.replace(/ style="([^"]*)"/g, (attribute, declarations) => {
+    const parts = declarations.split(';').filter(Boolean);
+    if (!parts.includes('opacity:0')) return attribute;
+    const kept = parts.filter(part => !part.startsWith('opacity:') && !part.startsWith('transform:'));
+    return kept.length > 0 ? ` style="${kept.join(';')}"` : '';
+  });
+}
+
+function clearIfServedForAnotherRoute(pathname) {
+  // JSON.stringify keeps the path a valid JS string literal; "<" cannot occur in a sitemap path.
+  return (
+    '<script>(function(){var r=document.getElementById("root");' +
+    `if(r&&location.pathname!==${JSON.stringify(pathname)})r.replaceChildren();})();</script>`
+  );
+}
+
+function fillTemplate(template, { pathname, html, title, description }) {
+  const safeTitle = escapeHtml(title);
+  const safeDescription = escapeHtml(description);
+  let page = template;
+  page = replaceOnce(page, /<title>[^<]*<\/title>/, () => `<title>${safeTitle}</title>`, '<title>');
+  page = setMeta(page, 'name', 'description', safeDescription);
+  page = setMeta(page, 'property', 'og:title', safeTitle);
+  page = setMeta(page, 'property', 'og:description', safeDescription);
+  page = setMeta(page, 'name', 'twitter:title', safeTitle);
+  page = setMeta(page, 'name', 'twitter:description', safeDescription);
+  page = replaceOnce(
+    page,
+    new RegExp(ROOT_DIV),
+    () => `<div id="root">${revealMotionInitialState(html)}</div>\n    ${clearIfServedForAnotherRoute(pathname)}`,
+    ROOT_DIV,
+  );
+  return page;
+}
+
+function outputFile(pathname) {
+  if (pathname === '/') return 'index.html';
+  return `${pathname.replace(/^\/|\/$/g, '')}.html`;
+}
+
+const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
+const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
+if (urls.length === 0) throw new Error('prerender: sitemap.xml lists no <loc>');
+
+const { render } = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href);
+
+const rows = [];
+for (const { pathname } of urls) {
+  const page = render(pathname);
+  if (page.title === null) {
+    throw new Error(
+      `prerender: ${pathname} declared no title. Either the sitemap lists a route the app does ` +
+        'not have (it rendered the 404 page), or the page sets its title in an effect instead of usePageSEO.',
+    );
+  }
+  if (page.notFound) {
+    throw new Error(`prerender: ${pathname} rendered its "not found" state; the sitemap lists a slug the app does not have.`);
+  }
+  const file = outputFile(pathname);
+  const target = path.join(distDir, file);
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, fillTemplate(template, { pathname, ...page }));
+  rows.push(`${pathname.padEnd(48)} -> ${file}`);
+}
+
+await rm(serverDir, { recursive: true, force: true });
+console.log(`prerendered ${rows.length} routes from sitemap.xml:\n  ${rows.join('\n  ')}`);
