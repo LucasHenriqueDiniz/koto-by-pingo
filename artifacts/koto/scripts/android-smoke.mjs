@@ -47,7 +47,10 @@ function check(what, ok, detail = '') {
   console.log(`ok  ${what} ${detail}`);
 }
 
-/** Starts the app and returns a function that evaluates an expression in its page. */
+/**
+ * Starts the app and returns a function that evaluates an expression in its page, as if the user
+ * had touched the screen: Chromium may skip a page opened without a touch when going back.
+ */
 async function open() {
   adb('shell', 'am', 'start', '-W', '-n', ACTIVITY);
   const pid = await until('the app process', () => adb('shell', 'pidof', PACKAGE).trim());
@@ -76,7 +79,7 @@ async function open() {
         if (error || result.exceptionDetails) reject(new Error(JSON.stringify(error ?? result.exceptionDetails)));
         else resolve(result.result.value);
       });
-      socket.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }));
+      socket.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true, userGesture: true } }));
     });
   await until('the app to render', () => page(`document.querySelector('nav') !== null`));
   return page;
@@ -93,10 +96,12 @@ const onTop = () => adb('shell', 'dumpsys', 'activity', 'activities').match(/top
 adb('install', '-r', apk);
 adb('shell', 'pm', 'clear', PACKAGE);
 adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable');
+await until('the device to go offline', () => adb('shell', 'dumpsys', 'connectivity').includes('Active default network: none'));
 
 let page = await open();
 check('a cold start with no network opens the study home', (await page('location.pathname')) === '/', await page('navigator.userAgent'));
-check('the device is offline', (await page('navigator.onLine')) === false);
+// Not navigator.onLine: without the ACCESS_NETWORK_STATE permission a WebView always says it is online.
+check('the app cannot reach the network', await page(`fetch('https://cdn.jsdelivr.net/', { mode: 'no-cors' }).then(() => false, () => true)`));
 check('nothing links to the sign-in', (await page(`document.querySelectorAll('a[href="/entrar"]').length`)) === 0);
 for (const font of ['Inter', 'Plus Jakarta Sans', 'Noto Sans JP', 'Material Symbols Outlined']) {
   const faces = await page(`document.fonts.load("24px '${font}'", 'あa').then(faces => faces.filter(f => f.status === 'loaded').length)`);
