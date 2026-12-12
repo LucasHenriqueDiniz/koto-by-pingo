@@ -1,15 +1,15 @@
-## Feature documentation
+# Feature documentation
 
-| File | Subject | Status |
+The `TODO_*.md` files are planning notes and some predate the code. Where one disagrees with the code or with
+this table, the code wins.
+
+| File | Subject | Where it stands |
 |------|---------|--------|
-| `docs/TODO_CLERK_AUTH.md` | Authentication with Clerk | ✅ implemented |
-| `docs/TODO_CLOUDFLARE_D1.md` | Cloudflare D1 + Workers backend | ✅ implemented — real database (`koto_by_pingo`) and the Worker deployed to production |
-| `docs/TODO_GAMIFICATION.md` | Streak, XP/level, achievements | ✅ implemented — only the weekly goals are missing |
+| `docs/TODO_CLERK_AUTH.md` | Sign-in with Clerk | built |
+| `docs/TODO_CLOUDFLARE_D1.md` | D1 + Workers backend | built and deployed (`docs/deploy.md`) |
+| `docs/TODO_GAMIFICATION.md` | Streak, XP/level, achievements | **not built**. The placeholders were removed on 2026-12-09, because the AdSense audit counts "coming soon" UI as thin content: add the UI back only with real data |
+| `docs/TODO_TRACING.md` | Stroke tracing | partly built: animated stroke order on `/kana/aprender` and a drawing canvas in the tracing mode. The drawing is not checked against the strokes |
+| `docs/TODO_EXAMS.md` | JLPT mock exams | N5 and N4 minis are live, 16 questions each. N3 to N1 are not written |
+| `docs/TODO_AULAS_EXTRAS.md` | Video lessons | **not built**. `/aulas` redirects to `/guias` |
 
-## Documented TODOs (do not implement without being asked)
-
-| File | Subject |
-|------|---------|
-| `docs/TODO_TRACING.md` | Kana stroke-tracing feature (SVG stroke order) |
-| `docs/TODO_EXAMS.md` | Expanding the JLPT N3/N2/N1 mock exams, timer, history |
-| `docs/TODO_AULAS_EXTRAS.md` | Video lessons — the old `/aulas` placeholder was removed; `/aulas` now redirects to `/guias` |
+Do not start an unbuilt part without being asked.

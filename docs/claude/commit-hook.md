@@ -1,6 +1,6 @@
-## Commit hook
+# Commit hook
 
-`.githooks/commit-msg` strips AI attribution trailers from commit messages. Git does not version
+`.githooks/commit-msg` strips AI attribution trailers from commit messages, so one that goes missing after a commit is expected. Git does not version
 `.git/hooks`, so what makes the hook run is one line of local config — and a fresh clone does not
 have it. The root `prepare` script sets it on `pnpm install`, and only when nothing else claims it:
 

@@ -1,139 +1,106 @@
 # CLAUDE.md — Koto by Pingo
 
-A guide for AI agents working on this project. Read it before editing any file.
+**Koto by Pingo** is a Japanese-learning web app for Brazilian beginners: kana, kanji, vocabulary and
+JLPT-style mock exams. Tagline: _"Japonês em pequenos treinos diários."_ (Japanese in small daily drills.)
 
----
-## What this project is
+- `artifacts/koto/` is the app: React 19 + Vite + TypeScript, prerendered to static HTML at build.
+- `cloudflare/` is an optional backend (Workers + D1) that syncs progress to a signed-in account.
+- Progress lives in `localStorage`. Every drill works with no account and no backend; signing in
+  (Clerk) only adds the sync.
+- A push to `main` deploys both the site and the API to production (`docs/deploy.md`).
 
-**Koto by Pingo** is a Japanese-learning web app for Brazilian students.
-Tagline: _"Japonês em pequenos treinos diários."_ (Japanese in small daily drills.)
-
-- **localStorage is the primary source.** All progress keeps working fully offline, signed in or not.
-- **Real authentication through Clerk** (`@clerk/react`). Signing in is optional — anonymous
-  visitors use the app normally.
-- **An optional backend on Cloudflare D1 + Workers** (`cloudflare/`) — it syncs local progress to
-  the user's account once they sign in (on-demand sync, see `docs/TODO_CLOUDFLARE_D1.md`).
-- **Works fully offline** after the first load, signed in or not.
-
-Main artifact: `artifacts/koto/` — a React + Vite + TypeScript app.
-
----
-
-## Scripts
+## Commands
 
 ```bash
-# Development
-pnpm --filter @workspace/koto run dev
-
-# Production build (must pass with no TS errors)
-pnpm --filter @workspace/koto run build
-
-# Preview the build
-pnpm --filter @workspace/koto run preview
+pnpm --filter @workspace/koto run dev     # Vite dev server
+pnpm --filter @workspace/koto run build   # tsc, client bundle, SSR bundle, prerender
+pnpm --filter @workspace/koto run serve   # serve the build
+pnpm run build                            # what CI runs: typecheck and build of every package
 ```
 
-Layout: `artifacts/koto/src/` (app), `cloudflare/` (Workers + D1), `docs/`. Full tree in [docs/claude/stack-and-layout.md](docs/claude/stack-and-layout.md).
+There is no test suite and no linter. A change is done when the app's `build` passes and, if it shows
+on screen, you have seen it in the browser. Changes to learning data have their own check, in the
+`learning-content` skill.
 
----
+The app needs `VITE_CLERK_PUBLISHABLE_KEY` to run: without it `main.tsx` throws before rendering and the
+page is blank, with the error only in the browser console. The build passes either way.
 
-## House rules
+## Language
 
-⚠️ **`.claude/rules/` does not exist here, and that is deliberate.** Nothing was forgotten and
-nothing needs to be copied in. If you go looking for a local rules directory and find none, the
-rules are in the plugin — invoke the skill (`/hexagram:<skill>`) rather than concluding this repo
-has no standard.
+Code, comments, docs, commit messages and branch names are in English. The **product** speaks pt-BR
+first and English second, because the UI copy and the learning content are the artefact itself:
 
-**On `language` specifically:** code, comments, docstrings, test names, docs, README, commit
-messages and branch names are all English. The **product** speaks pt-BR first and English second,
-and that is not an exception to the rule — the UI copy and the learning content are the artefact
-being described. pt-BR is the source: every interface string lives in
-`src/strings/pt-BR/<namespace>.ts`, with its English in `src/strings/en/` (typed, so a missing key
-fails the build), and learning content carries both (`meaningPt` + `meaningEn`, `LocalizedText` in
-the mock exams). Never write UI copy inline in a component, and never drop or "clean up" the pt-BR
-side. The guides, hub guides, About/Privacy/Terms and the API error strings stay pt-BR only.
-Decision D9 in `docs/architecture/ARCHITECTURE.md`; how-to in `src/strings/README.md`.
+- Interface strings live in `src/strings/pt-BR/<namespace>.ts` (the source), with the English in
+  `src/strings/en/`, typed against it, so a missing key fails the build. Never write UI copy inline
+  in a component. How-to: `artifacts/koto/src/strings/README.md`.
+- Learning content carries both languages (`meaningPt` + `meaningEn`, `LocalizedText` in the mock
+  exams). Never drop or "clean up" the pt-BR side.
+- The guides, hub guides, About/Privacy/Terms and the API error strings stay pt-BR only.
 
----
+The reasons are decision D9 in `docs/architecture/ARCHITECTURE.md`.
 
-## Absolute rules — never violate
+## Rules
 
-### 1. localStorage only through the service
-```
-✅ import { recordWordAttempt } from '../services/progress/progress.local';
-❌ localStorage.setItem(...)   ← forbidden in components and pages
-```
-Every read and write of persistent state goes through `services/progress/progress.local.ts`.
-All keys are prefixed `koto:` — defined in `utils/storage.ts`.
+Code comments and other docs cite these by number ("CLAUDE.md §4"), so keep the numbering.
 
-### 2. Routing is Wouter, not React Router
-```tsx
-✅ import { Link, useLocation } from 'wouter';
-❌ import { Link } from 'react-router-dom';
-```
-The base path comes from `import.meta.env.BASE_URL` (already configured in App.tsx).
+### 1. localStorage only through the services
+Components and pages never call `localStorage` directly. `utils/storage.ts` is the only file that
+does; it adds the `koto:` prefix. On top of it:
+- learning progress: `services/progress/progress.local.ts`
+- app settings: `services/settings/settings.local.ts`
+- a page's UI preference (mode, filter): the `useLocalStorage` hook
 
-### 3. Clerk + Cloudflare D1 are already wired
-- Auth: `src/services/auth/auth.clerk.ts` (`@clerk/react`, `<ClerkProvider>` in `main.tsx`)
-- Remote sync: `src/services/progress/progress.remote.ts` (the Workers API in `cloudflare/api/`)
+### 2. Routing is Wouter
+`import { Link, useLocation } from 'wouter'`. Do not add `react-router-dom`. The base path is already set
+in `App.tsx` from `import.meta.env.BASE_URL`; do not read it for that anywhere else.
 
-Signing in is **optional**: without it, everything stays in `localStorage`. With it, the user can
-sync local progress to the account (the `SyncProgressBanner` banner on the dashboard).
-Do not add a second auth or sync service alongside these — extend the existing ones.
+### 3. One auth service, one sync service
+Auth is `services/auth/auth.clerk.ts` on `@clerk/react` (its predecessor `@clerk/clerk-react` is
+discontinued: do not install it). Sync is `services/progress/progress.remote.ts`, calling the Workers API
+in `cloudflare/api/`. Extend these instead of adding a second one beside them.
 
-### 4. AdSense rules
-Every ad goes through `<AdSlot>` (`components/ads/AdSlot.tsx`), which renders whatever the platform's ads
-adapter puts there. The page decides where a slot goes; these rules decide where it may.
+### 4. AdSense placement
+Every ad goes through `<AdSlot>` (`components/ads/AdSlot.tsx`), never an ad component directly. The page
+decides where a slot goes; these rules decide where it may.
 
-**Never put `<AdSlot>` inside:**
-- An exercise card (flashcard, question, matching pair)
-- Next to action buttons (`Verificar`, `Próximo`, `Acertei`, `Errei`, `Confirmar` — check, next,
-  got it right, got it wrong, confirm)
-- Between answer options
+**Never put `<AdSlot>`:**
+- inside an exercise card (flashcard, question, matching pair)
+- next to action buttons (`Verificar`, `Próximo`, `Acertei`, `Errei`, `Confirmar`: check, next, got it
+  right, got it wrong, confirm)
+- between answer options
 
 **It may go:**
-- Before a session starts (above the trainer)
-- After a session ends (on the result screen)
-- In the right sidebar (desktop), with ≥ 16px spacing
-- Between editorial blocks (About page, between paragraphs)
+- before a session starts (above the trainer)
+- after a session ends (on the result screen)
+- in the right sidebar (desktop), with ≥ 16px spacing
+- between editorial blocks (About page, between paragraphs)
 
-### 5. Strict TypeScript — no implicit `any`
-```bash
-pnpm --filter @workspace/koto run build   # must pass with no errors
-```
+### 5. Strict TypeScript
+No implicit `any`; the build must pass with no errors.
 
----
+### 6. Navigation belongs to `AppLayout`
+It already handles the sidebar, the top bar and the bottom nav. Do not rebuild nav inside a page.
 
-## Task management — Todoist
+## Todoist
 
-**When you finish something that corresponds to a Todoist item, update Todoist before ending the
-session**: mark it complete (`complete-tasks`), or update the description if the work revealed the
-task was incomplete or out of date, or create a new task if a finding or loose end came up that did
-not exist before. The backlog is only a source of truth while it stays in sync with what was
-actually done.
+The backlog is the Todoist project "Pingo — Koto & Concursos" (label `koto`); check it when planning or
+asked what is left. When you finish something that matches an item there, update it before ending the
+session: complete it, correct its description if the work showed it was out of date, or add a task for a
+loose end. It is only useful while it matches what was done.
 
----
+## House conventions
 
-## What NOT to do
-
-- ❌ `localStorage.getItem/setItem` directly in a component
-- ❌ Install `react-router-dom` (this repo uses Wouter)
-- ❌ Install `@clerk/clerk-react` (discontinued — use `@clerk/react`, already wired in)
-- ❌ Add a second auth or sync service alongside `auth.clerk.ts`/`progress.remote.ts`
-- ❌ Use implicit `any` in TypeScript
-- ❌ Put `<AdSlot>` inside an exercise card, or render an ad component directly instead of `<AdSlot>`
-- ❌ Duplicate nav logic (AppLayout already handles all of it)
-- ❌ Reach for `import.meta.env` outside `main.tsx` or `App.tsx` for the base URL
-
----
+The `hexagram` plugin's skills (architecture, naming, git, testing, workflow and others) are the house
+conventions across the owner's repos. Use the matching one when the plugin is installed. When it is not,
+this file and `docs/claude/` are the whole standard; the absence of `.claude/rules/` is deliberate.
 
 ## Read on demand
 
-- [docs/claude/house-rules.md](docs/claude/house-rules.md) — read when you need the `hexagram` skill list
-- [docs/claude/stack-and-layout.md](docs/claude/stack-and-layout.md) — read when choosing a library or finding where a file lives
-- [docs/claude/patterns.md](docs/claude/patterns.md) — read when touching pages, layout, kana/vocab/kanji progress, kana modes, filters, hooks or the mascot
-- [docs/claude/how-to-add-content.md](docs/claude/how-to-add-content.md) — read when adding a page, vocabulary words or mock-exam questions
-- [docs/claude/storage-keys.md](docs/claude/storage-keys.md) — read when reading, adding or renaming a `koto:` localStorage key
-- [docs/claude/feature-docs.md](docs/claude/feature-docs.md) — read when working on auth, D1 sync, gamification, tracing, exams or `/guias`
-- [docs/claude/brand.md](docs/claude/brand.md) — read when touching colors, fonts or the mascot's look
-- [docs/claude/ecosystem-and-todoist.md](docs/claude/ecosystem-and-todoist.md) — read when planning work or changing the Clerk + D1 pattern (mirrored in concursos-app)
-- [docs/claude/commit-hook.md](docs/claude/commit-hook.md) — read when committing, or when the commit-msg hook does not run
+- [stack-and-layout.md](docs/claude/stack-and-layout.md): choosing a library, or finding where something lives
+- [patterns.md](docs/claude/patterns.md): pages, guides, layout, progress functions, training modes, filters, hooks
+- [storage-keys.md](docs/claude/storage-keys.md): reading, adding or renaming a `koto:` key
+- [feature-docs.md](docs/claude/feature-docs.md): auth, D1 sync, gamification, tracing, exams, lessons
+- [brand.md](docs/claude/brand.md): colors, fonts, the mascot
+- [ecosystem.md](docs/claude/ecosystem.md): the sibling repos and the Clerk + D1 pattern they share
+- [commit-hook.md](docs/claude/commit-hook.md): what the commit-msg hook removes, and why it may not run
+- [docs/deploy.md](docs/deploy.md): deploys, build variables, secrets, the API's failure modes
