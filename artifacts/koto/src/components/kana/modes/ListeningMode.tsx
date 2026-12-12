@@ -19,6 +19,7 @@ export function ListeningMode({ items }: ListeningModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
   const { speech } = usePlatform();
   const [speaking, setSpeaking] = useState(false);
+  const [noVoice, setNoVoice] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const t = useStrings().kana;
 
@@ -34,8 +35,12 @@ export function ListeningMode({ items }: ListeningModeProps) {
   const speak = useCallback(() => {
     if (!current || speaking) return;
     speech.speak(current.character, 0.8, {
-      onStart: () => setSpeaking(true),
+      onStart: () => {
+        setSpeaking(true);
+        setNoVoice(false);
+      },
       onEnd: () => setSpeaking(false),
+      onUnavailable: () => setNoVoice(true),
     });
   }, [current, speaking, speech]);
 
@@ -85,6 +90,12 @@ export function ListeningMode({ items }: ListeningModeProps) {
             />
           ))}
         </div>
+
+        {noVoice && (
+          <p role="status" className="text-xs text-[--color-text-secondary] text-center" data-testid="kana-listening-no-voice">
+            {t.listening.noVoice}
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full" data-testid="kana-listening-options">

@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { useUser } from '@clerk/react';
 import { useLocation } from 'wouter';
 import { usePageSEO } from '@/hooks/usePageSEO';
 import { useStrings } from '@/contexts/LocaleContext';
+import { usePlatform } from '@/contexts/PlatformContext';
 import { LandingHero } from '@/components/landing/LandingHero';
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection';
 import { ProductMockSection } from '@/components/landing/ProductMockSection';
@@ -14,19 +14,20 @@ import { CTAFinalSection } from '@/components/landing/CTAFinalSection';
 import { Footer } from '@/components/layout/Footer';
 
 export default function LandingPage() {
-  const { user } = useUser();
+  const { accounts } = usePlatform();
+  const { isAuthenticated } = accounts.useCurrentUser();
   const [, setLocation] = useLocation();
   const seo = useStrings().landing.seo;
 
   useEffect(() => {
-    if (user) {
+    if (isAuthenticated) {
       setLocation('/home');
     }
-  }, [user, setLocation]);
+  }, [isAuthenticated, setLocation]);
 
   usePageSEO(seo.title, seo.description);
 
-  if (user) {
+  if (isAuthenticated) {
     return null;
   }
 

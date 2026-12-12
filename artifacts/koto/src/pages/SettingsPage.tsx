@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
-import { Show, UserButton } from '@clerk/react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
-import { useCurrentUser } from '../services/auth/auth.clerk';
 import { getSettings, updateSettings, type AppSettings } from '../services/settings/settings.local';
 import { updatePageSEO } from '../utils/seo';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { usePlatform } from '../contexts/PlatformContext';
 import { LOCALES, type LanguagePreference, type Locale } from '../strings/locale';
 
 const THEME_OPTIONS: { value: AppSettings['theme']; icon: MaterialIconName }[] = [
@@ -38,7 +37,8 @@ function SectionHeader({ icon, title }: { icon: MaterialIconName; title: string 
 }
 
 export function SettingsPage() {
-  const { user, isAuthenticated } = useCurrentUser();
+  const { accounts } = usePlatform();
+  const { user, isAuthenticated } = accounts.useCurrentUser();
   const [settings, setSettings] = useState<AppSettings>(() => getSettings());
   const t = useStrings().app.settings;
   const { setPreference } = useLocale();
@@ -63,16 +63,16 @@ export function SettingsPage() {
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
         {/* Profile */}
         <section className="bg-card border border-card-border rounded-2xl p-6 md:p-7 flex flex-col sm:flex-row items-center gap-6">
-          <Show when="signed-in">
+          <accounts.SignedIn>
             <div className="flex-shrink-0">
-              <UserButton />
+              <accounts.UserButton />
             </div>
-          </Show>
-          <Show when="signed-out">
+          </accounts.SignedIn>
+          <accounts.SignedOut>
             <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-[#ce4445] flex items-center justify-center text-primary-foreground font-heading text-3xl font-extrabold flex-shrink-0">
               {initial}
             </div>
-          </Show>
+          </accounts.SignedOut>
 
           <div className="flex-1 text-center sm:text-left min-w-0">
             <h2 className="font-heading text-xl font-bold text-foreground truncate">{displayName}</h2>
@@ -87,7 +87,7 @@ export function SettingsPage() {
             </div>
           </div>
 
-          {!isAuthenticated && (
+          {accounts.available && !isAuthenticated && (
             <Link
               href="/entrar"
               className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors"
@@ -216,21 +216,23 @@ export function SettingsPage() {
               <MaterialIcon name="trending_up" size={20} className="text-[--color-text-secondary]" />
               {t.account.progressLink}
             </Link>
-            <Show when="signed-in">
+            <accounts.SignedIn>
               <div className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl">
-                <UserButton />
+                <accounts.UserButton />
                 <span className="text-sm font-semibold text-foreground">{t.account.manage}</span>
               </div>
-            </Show>
-            <Show when="signed-out">
-              <Link
-                href="/entrar"
-                className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary hover:bg-accent transition-colors"
-              >
-                <MaterialIcon name="login" size={20} className="text-[--color-text-secondary]" />
-                {t.account.signInToSync}
-              </Link>
-            </Show>
+            </accounts.SignedIn>
+            {accounts.available && (
+              <accounts.SignedOut>
+                <Link
+                  href="/entrar"
+                  className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary hover:bg-accent transition-colors"
+                >
+                  <MaterialIcon name="login" size={20} className="text-[--color-text-secondary]" />
+                  {t.account.signInToSync}
+                </Link>
+              </accounts.SignedOut>
+            )}
           </section>
         </div>
       </div>

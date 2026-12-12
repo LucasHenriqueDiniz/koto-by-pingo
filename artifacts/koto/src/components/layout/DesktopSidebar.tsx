@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'wouter';
-import { Show, UserButton } from '@clerk/react';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { useActiveSession } from '../../contexts/ActiveSessionContext';
+import { usePlatform } from '../../contexts/PlatformContext';
 import { useStrings } from '../../contexts/LocaleContext';
 import type { Strings } from '../../strings';
 
@@ -38,6 +38,7 @@ interface DesktopSidebarProps {
 export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarProps) {
   const [location] = useLocation();
   const { isSessionActive } = useActiveSession();
+  const { accounts } = usePlatform();
   const t = useStrings();
   const nav = t.common.nav;
 
@@ -134,24 +135,26 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
         })}
 
         {/* Authentication */}
-        <Show when="signed-out">
-          <Link
-            href="/entrar"
-            className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium w-full text-left text-[--color-text-secondary] hover:bg-muted hover:text-foreground transition-colors ${collapsed ? 'justify-center' : ''}`}
-            data-testid="sidebar-sign-in"
-            onClick={guardNav}
-            title={collapsed ? nav.signIn : undefined}
-          >
-            <MaterialIcon name="login" size={22} />
-            {!collapsed && nav.signIn}
-          </Link>
-        </Show>
-        <Show when="signed-in">
+        {accounts.available && (
+          <accounts.SignedOut>
+            <Link
+              href="/entrar"
+              className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium w-full text-left text-[--color-text-secondary] hover:bg-muted hover:text-foreground transition-colors ${collapsed ? 'justify-center' : ''}`}
+              data-testid="sidebar-sign-in"
+              onClick={guardNav}
+              title={collapsed ? nav.signIn : undefined}
+            >
+              <MaterialIcon name="login" size={22} />
+              {!collapsed && nav.signIn}
+            </Link>
+          </accounts.SignedOut>
+        )}
+        <accounts.SignedIn>
           <div className={`flex items-center gap-3 px-4 py-2 ${collapsed ? 'justify-center' : ''}`} data-testid="sidebar-user-button">
-            <UserButton />
+            <accounts.UserButton />
             {!collapsed && <span className="text-sm font-medium text-foreground">{nav.myAccount}</span>}
           </div>
-        </Show>
+        </accounts.SignedIn>
       </div>
     </aside>
   );

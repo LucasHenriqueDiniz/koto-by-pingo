@@ -81,6 +81,7 @@ export const kana = {
   },
   listening: {
     prompt: 'Ouça e escolha o kana correto',
+    noVoice: 'Este aparelho não conseguiu falar em japonês. Instale a voz japonesa nas configurações de conversão de texto em voz e tente de novo.',
   },
   multipleChoice: {
     prompt: 'Escolha o romaji correto',

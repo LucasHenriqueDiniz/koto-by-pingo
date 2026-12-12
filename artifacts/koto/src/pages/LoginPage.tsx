@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { SignIn } from '@clerk/react';
-import { useCurrentUser } from '../services/auth/auth.clerk';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
+import { usePlatform } from '../contexts/PlatformContext';
 import type { Strings } from '../strings';
 
 const features: { id: keyof Strings['app']['signIn']['features']; icon: MaterialIconName }[] = [
@@ -15,7 +14,8 @@ const features: { id: keyof Strings['app']['signIn']['features']; icon: Material
 
 export function LoginPage() {
   const [, setLocation] = useLocation();
-  const { isAuthenticated } = useCurrentUser();
+  const { accounts } = usePlatform();
+  const { isAuthenticated } = accounts.useCurrentUser();
   const t = useStrings().app.signIn;
 
   useEffect(() => {
@@ -59,27 +59,13 @@ export function LoginPage() {
         <p className="absolute bottom-6 text-xs text-white/40">© {new Date().getFullYear()} Pingo Concursos</p>
       </div>
 
-      {/* Right panel — Clerk SignIn */}
+      {/* Right panel — the sign-in form */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-background">
         <div className="w-full max-w-md flex flex-col items-center gap-6">
           <div className="text-center md:hidden">
             <span className="font-heading font-extrabold text-2xl text-primary">Koto</span>
           </div>
-          <SignIn
-            routing="hash"
-            appearance={{
-              variables: {
-                colorPrimary: '#ac2b2f',
-                fontFamily: 'Inter, system-ui, sans-serif',
-                borderRadius: '0.625rem',
-              },
-              elements: {
-                rootBox: 'w-full',
-                card: 'shadow-none border border-border bg-card',
-                headerTitle: 'font-heading',
-              },
-            }}
-          />
+          <accounts.SignInForm />
           <p className="text-xs text-[--color-text-secondary] text-center max-w-xs">
             {t.optionalNote}
           </p>

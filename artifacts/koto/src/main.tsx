@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { ClerkProvider } from "@clerk/react";
 import App from "./App";
+import { createWebAccounts } from "./adapters/web/accounts";
 import { createWebAds } from "./adapters/web/ads";
 import { createWebReminders } from "./adapters/web/reminders";
 import { createWebSpeech } from "./adapters/web/speech";
@@ -9,14 +10,17 @@ import { PlatformProvider } from "./contexts/PlatformContext";
 import { getSettings } from "./services/settings/settings.local";
 import { pickLocale } from "./strings/locale";
 import type { Platform } from "./ports/platform";
+import "./fonts.web.css";
 import "./index.css";
 
-// Composition root: the only place that knows which adapters exist. The Android build
-// (plan play-app, slice 3) adds its set here, picked by Capacitor.isNativePlatform().
+// Composition root of the site. The Android app has its own, main.android.tsx, so neither bundle
+// carries the other's adapters.
 const platform: Platform = {
+  accounts: createWebAccounts(),
   ads: createWebAds({ showPlaceholders: import.meta.env.DEV }),
   reminders: createWebReminders(),
   speech: createWebSpeech(window.speechSynthesis),
+  hasLanding: true,
 };
 
 // The interface language. createRoot below replaces the prerendered pt-BR markup instead of

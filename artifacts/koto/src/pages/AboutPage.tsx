@@ -1,7 +1,14 @@
 import { usePageSEO } from '../hooks/usePageSEO';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { usePlatform } from '../contexts/PlatformContext';
+
+const TECHNOLOGY =
+  'O Koto by Pingo é um aplicativo web desenvolvido com tecnologias modernas e funciona diretamente no ' +
+  'navegador. O progresso fica salvo no dispositivo, sem necessidade de criar conta.';
+const OPTIONAL_ACCOUNT = ' Entrar é opcional: com uma conta, o progresso sincroniza entre dispositivos.';
 
 export function AboutPage() {
+  const { accounts } = usePlatform();
   usePageSEO('Sobre o Koto by Pingo', 'Saiba mais sobre o Koto by Pingo, app de treino de japonês para brasileiros.');
 
   return (
@@ -51,9 +58,7 @@ export function AboutPage() {
           <section>
             <h2 className="text-base font-semibold mb-2">Tecnologia</h2>
             <p className="text-muted-foreground leading-relaxed">
-              O Koto by Pingo é um aplicativo web desenvolvido com tecnologias modernas e funciona diretamente no
-              navegador. O progresso fica salvo no dispositivo, sem necessidade de criar conta. Entrar é opcional: com
-              uma conta, o progresso sincroniza entre dispositivos.
+              {accounts.available ? TECHNOLOGY + OPTIONAL_ACCOUNT : TECHNOLOGY}
             </p>
           </section>
 

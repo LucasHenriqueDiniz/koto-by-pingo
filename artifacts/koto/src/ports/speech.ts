@@ -2,6 +2,8 @@ export interface SpeakCallbacks {
   onStart?: () => void;
   /** Fires once when speaking stops, including when it fails or never starts. */
   onEnd?: () => void;
+  /** Fires, before `onEnd`, when the platform reports that it could not speak Japanese. */
+  onUnavailable?: () => void;
 }
 
 /** Speaking Japanese text aloud. */

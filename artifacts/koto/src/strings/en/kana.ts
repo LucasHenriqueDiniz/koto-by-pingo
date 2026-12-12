@@ -78,6 +78,7 @@ export const kana: typeof source = {
   },
   listening: {
     prompt: 'Listen and pick the right kana',
+    noVoice: 'This device could not speak Japanese. Install the Japanese voice in its text-to-speech settings and try again.',
   },
   multipleChoice: {
     prompt: 'Pick the right romaji',

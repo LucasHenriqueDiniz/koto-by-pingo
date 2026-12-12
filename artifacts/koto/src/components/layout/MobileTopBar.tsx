@@ -1,11 +1,12 @@
 import { Link } from 'wouter';
-import { Show, UserButton } from '@clerk/react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useActiveSession } from '../../contexts/ActiveSessionContext';
+import { usePlatform } from '../../contexts/PlatformContext';
 import { useStrings } from '../../contexts/LocaleContext';
 
 export function MobileTopBar() {
   const { isSessionActive } = useActiveSession();
+  const { accounts } = usePlatform();
   const t = useStrings();
 
   const guardNav = (e: React.MouseEvent) => {
@@ -27,22 +28,24 @@ export function MobileTopBar() {
           <span className="font-heading text-lg font-bold text-foreground">Koto</span>
         </Link>
 
-        <Show when="signed-out">
-          <Link
-            href="/entrar"
-            aria-label={t.common.nav.signIn}
-            className="p-2 rounded-lg text-[--color-text-secondary] hover:text-foreground hover:bg-muted transition-colors"
-            data-testid="mobile-sign-in"
-            onClick={guardNav}
-          >
-            <MaterialIcon name="account_circle" size={24} />
-          </Link>
-        </Show>
-        <Show when="signed-in">
+        {accounts.available && (
+          <accounts.SignedOut>
+            <Link
+              href="/entrar"
+              aria-label={t.common.nav.signIn}
+              className="p-2 rounded-lg text-[--color-text-secondary] hover:text-foreground hover:bg-muted transition-colors"
+              data-testid="mobile-sign-in"
+              onClick={guardNav}
+            >
+              <MaterialIcon name="account_circle" size={24} />
+            </Link>
+          </accounts.SignedOut>
+        )}
+        <accounts.SignedIn>
           <div data-testid="mobile-user-button">
-            <UserButton />
+            <accounts.UserButton />
           </div>
-        </Show>
+        </accounts.SignedIn>
       </div>
     </header>
   );

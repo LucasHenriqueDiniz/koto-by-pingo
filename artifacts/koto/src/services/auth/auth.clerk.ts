@@ -1,18 +1,13 @@
 import { useUser, useClerk } from '@clerk/react';
+import { ANONYMOUS_SESSION } from './auth.anonymous';
 import type { AuthUser, AuthSession } from './auth.types';
-
-const ANONYMOUS_USER: AuthUser = {
-  id: 'anonymous',
-  displayName: 'Visitante',
-  isAnonymous: true,
-};
 
 /** Current user session, backed by Clerk. While the session loads, returns the anonymous visitor. */
 export function useCurrentUser(): AuthSession {
   const { user, isSignedIn, isLoaded } = useUser();
 
   if (!isLoaded || !isSignedIn || !user) {
-    return { user: ANONYMOUS_USER, isAuthenticated: false };
+    return ANONYMOUS_SESSION;
   }
 
   const authUser: AuthUser = {

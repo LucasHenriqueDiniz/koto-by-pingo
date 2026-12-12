@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { ClerkProvider } from '@clerk/react';
 import App from './App';
+import { createWebAccounts } from './adapters/web/accounts';
 import { createWebAds } from './adapters/web/ads';
 import { createWebReminders } from './adapters/web/reminders';
 import { createWebSpeech } from './adapters/web/speech';
@@ -20,9 +21,11 @@ import { DEFAULT_LOCALE, type Locale } from './strings/locale';
  * client's first render would not match anyway.
  */
 const platform: Platform = {
+  accounts: createWebAccounts(),
   ads: createWebAds({ showPlaceholders: false }),
   reminders: createWebReminders(),
   speech: createWebSpeech(undefined),
+  hasLanding: true,
 };
 
 export interface RenderedPage {

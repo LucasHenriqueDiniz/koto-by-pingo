@@ -34,15 +34,18 @@ import NotFound from '@/pages/not-found';
 import { useEffect } from 'react';
 import { applyTheme } from './services/settings/settings.local';
 import { ActiveSessionProvider } from './contexts/ActiveSessionContext';
+import { usePlatform } from './contexts/PlatformContext';
 
 const queryClient = new QueryClient();
 
 function Router() {
+  const { accounts, hasLanding } = usePlatform();
+
   return (
     <Switch>
       {/* Full-screen routes, outside the app shell */}
-      <Route path="/" component={LandingPage} />
-      <Route path="/entrar" component={LoginPage} />
+      {hasLanding && <Route path="/" component={LandingPage} />}
+      {accounts.available && <Route path="/entrar" component={LoginPage} />}
 
       {/* Every other route inside the default layout */}
       <Route>
@@ -56,6 +59,8 @@ function AppShellRoutes() {
   return (
     <AppLayout>
       <Switch>
+        {/* Reached only on a platform without the landing page, which otherwise takes "/" above. */}
+        <Route path="/" component={HomePage} />
         <Route path="/home" component={HomePage} />
         <Route path="/kana" component={KanaHubPage} />
         <Route path="/kana/aprender" component={KanaLearnPage} />
