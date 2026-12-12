@@ -19,8 +19,8 @@ Pingo is two products in two repos. Each product ships a **site** and an **Andro
 
 ```
 koto-by-pingo/
-├── artifacts/koto/        the web app (React 19, Vite, Wouter) — also the app's webDir
-│   ├── src/ports/         ads · reminders · speech — the only platform seams (pitch: play-app)
+├── artifacts/koto/        the web app (React 19, Vite, Wouter); `build:android` bundles it for the app
+│   ├── src/ports/         ads · reminders · speech · accounts — the only platform seams (pitch: play-app)
 │   └── src/strings/       pt-BR and English interface catalogues (D9)
 ├── artifacts/koto/android Capacitor's generated project, committed
 ├── cloudflare/            Worker + D1 for optional sync
@@ -37,23 +37,26 @@ What the two products share is **convention, not code**:
 
 ## Ports
 
-Koto's web build talks to the device through three ports, chosen at startup by `Capacitor.isNativePlatform()`:
+Koto talks to its platform through four ports. Each build has its own composition root, so the choice is made at build time, and the app's bundle has no Clerk and no AdSense in it:
 
 | port | web adapter | Android adapter |
 |---|---|---|
 | `ads` | AdSense slot | AdMob banner behind UMP consent |
 | `reminders` | none (no-op) | local notification |
-| `speech` | Web Speech API | device TTS through the WebView |
+| `speech` | Web Speech API | device TTS, through a Capacitor plugin |
+| `accounts` | Clerk | none (D7) |
+
+Until slices 4 and 6 are done, the app uses the web `ads` and `reminders` adapters, which do nothing.
 
 Where they live (slice 2 of plan play-app, 2026-12-09):
 
-- `src/ports/{ads,reminders,speech}.ts` are the contracts; `src/ports/platform.ts` bundles them.
+- `src/ports/{ads,reminders,speech,accounts}.ts` are the contracts; `src/ports/platform.ts` bundles them.
 - `src/adapters/web/` holds the web set. The web `ads` adapter renders nothing until AdSense approves the site; the real ad unit goes there then. An empty placeholder box on every page read as a site under construction (AdSense audit, 2026-12-09).
-- `main.tsx` is the composition root and the only file that constructs an adapter. Components read the set through `usePlatform()` (`contexts/PlatformContext.tsx`), and pages show ads only through `<AdSlot>`.
+- `main.tsx` is the site's composition root and `main.android.tsx` the app's (slice 3). Only they, and `entry-server.tsx` for the prerender, construct adapters. Components read the set through `usePlatform()` (`contexts/PlatformContext.tsx`), and pages show ads only through `<AdSlot>`.
 - The `ads` port is a **component**, `Slot`, not the pitch's `showBanner(slot)` / `hideBanner()`. A web ad is an element inside the page, so the page has to say where it goes. The Android adapter's `Slot` can call AdMob's show and hide on mount and unmount.
-- This diverges from the house layout (`ports/driven/`, `adapters/driven/<resource>/`) on purpose. These three are the app's only driven ports, and the plan's checks name `adapters/web`.
+- This diverges from the house layout (`ports/driven/`, `adapters/driven/<resource>/`) on purpose. These are the app's only driven ports, and the plan's checks name `adapters/web`.
 
-The "no ads" entitlement is **not** a fourth port. It is a property of the Android `ads` adapter: the adapter asks Play Billing whether `remove_ads` is owned, and if so it renders nothing. The web adapter never sells it.
+The "no ads" entitlement is **not** a port. It is a property of the Android `ads` adapter: the adapter asks Play Billing whether `remove_ads` is owned, and if so it renders nothing. The web adapter never sells it.
 
 ## Decisions
 
