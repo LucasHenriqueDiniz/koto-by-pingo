@@ -17,7 +17,7 @@ kanban: 56608cb0-6c13-4279-ace2-1933f7e118cb
 - Slice 2.
 - Decision D5: Capacitor 8.6.3, not 9, because the billing plugin stops at 8.
 - For the AAB only, an upload keystore. **The owner creates it** and stores it base64-encoded as an Actions secret with its passwords. It is never committed. The test APK does not need it: it is signed with the public key in `android/app/debug.keystore`, and installs as `<package>.debug` beside a release build.
-- A package name. `com.lhdiniz.koto` is **provisional**, and confirming it is a condition of slice 8.
+- The package name `com.pingo.koto` and the display name "Pingo Koto" (decision D10). Confirming on Play that the package name is free is a condition of slice 8.
 - **The AdSense loader must not reach the APK.** Slice 1 put `adsbygoogle.js` in `index.html` as a static tag, so the review's crawler sees it in the raw HTML. `scripts/vite-android-shell.ts` drops it from the app's build and fails the build if any remote script or stylesheet is left in the page. The app's ads are AdMob's (slice 4).
 
 **Tests**

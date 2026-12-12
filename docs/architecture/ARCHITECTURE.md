@@ -60,7 +60,23 @@ The "no ads" entitlement is **not** a port. It is a property of the Android `ads
 
 ## Decisions
 
-Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app.
+Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app, and D10 with slice 3.
+
+### D10 — Koto's Android app is `com.pingo.koto`, "Pingo Koto" on the phone
+
+**Context.**
+- The package name is permanent once an app is on Play (pitch `play-app`, question 7).
+- Koto is one of several Pingo apps, and the owner wants their names to show it.
+- Play does not ask for the domain behind a package name to be owned.
+
+**Decision.** Made by the owner on 2026-12-12, except the display name, which follows from it and can still change.
+- Package name: `com.pingo.koto`. No app on the store had it that day, which does not prove it is free: only the Play Console can, so that is a condition of slice 8. If it is taken, `com.pingoapps.koto`.
+- Display name of the app: "Pingo Koto". The site stays "Koto", with the same mascot and address.
+- URL scheme, if the app ever needs one: `pingokoto`.
+- The Java code keeps the namespace `app.koto`. Nobody outside the project sees it, and so the package name stays in one place, `capacitor.config.ts`.
+
+**Rules out.**
+- `com.lhdiniz.koto` and `com.lhdiniz.pingo.koto`: the owner does not want their own name in it.
 
 ### D9 — Interface language: pt-BR first, English typed against it
 
