@@ -16,85 +16,96 @@ import { getPreferences, putPreferences } from './handlers/preferences';
  * `GET /api/user/preferences`) read no query parameters either, so there is nothing on
  * them left to validate.
  */
+async function route(request: Request, env: Env, origin: string | null): Promise<Response> {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders(origin) });
+  }
+
+  const { pathname } = new URL(request.url);
+
+  const userId = await requireUserId(request, env);
+  if (!userId) {
+    return jsonResponse({ error: 'Não autenticado' }, { status: 401 }, origin);
+  }
+
+  let body: unknown;
+  if (request.method === 'POST' || request.method === 'PUT') {
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse({ error: 'JSON inválido' }, { status: 400 }, origin);
+    }
+  }
+
+  if (pathname === '/api/progress/sync' && request.method === 'POST') {
+    const parsed = parseBody(syncPayloadSchema, body, origin);
+    if (!parsed.ok) return parsed.response;
+
+    await ensureUser(env.DB, userId, parsed.data.displayName, parsed.data.email);
+    return syncProgress(env, userId, origin, parsed.data);
+  }
+
+  if (pathname === '/api/progress' && request.method === 'GET') {
+    await ensureUser(env.DB, userId);
+    return getProgress(env, userId, origin);
+  }
+
+  if (pathname === '/api/progress/reset' && request.method === 'DELETE') {
+    await ensureUser(env.DB, userId);
+    return resetProgress(env, userId, origin);
+  }
+
+  if (pathname === '/api/kana/attempt' && request.method === 'POST') {
+    const parsed = parseBody(kanaAttemptSchema, body, origin);
+    if (!parsed.ok) return parsed.response;
+
+    await ensureUser(env.DB, userId);
+    return recordKanaAttempt(env, userId, origin, parsed.data);
+  }
+
+  if (pathname === '/api/vocab/attempt' && request.method === 'POST') {
+    const parsed = parseBody(wordAttemptSchema, body, origin);
+    if (!parsed.ok) return parsed.response;
+
+    await ensureUser(env.DB, userId);
+    return recordVocabAttempt(env, userId, origin, parsed.data);
+  }
+
+  if (pathname === '/api/exam/attempt' && request.method === 'POST') {
+    const parsed = parseBody(examAttemptSchema, body, origin);
+    if (!parsed.ok) return parsed.response;
+
+    await ensureUser(env.DB, userId);
+    return recordExamAttempt(env, userId, origin, parsed.data);
+  }
+
+  if (pathname === '/api/user/preferences' && request.method === 'GET') {
+    await ensureUser(env.DB, userId);
+    return getPreferences(env, userId, origin);
+  }
+
+  if (pathname === '/api/user/preferences' && request.method === 'PUT') {
+    const parsed = parseBody(preferencesSchema, body, origin);
+    if (!parsed.ok) return parsed.response;
+
+    await ensureUser(env.DB, userId);
+    return putPreferences(env, userId, origin, parsed.data);
+  }
+
+  return jsonResponse({ error: 'Não encontrado' }, { status: 404 }, origin);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = request.headers.get('Origin');
 
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders(origin) });
+    try {
+      return await route(request, env, origin);
+    } catch (error) {
+      // Cloudflare's own 500 has no CORS headers, so the browser reports a CORS failure to the app
+      // and hides that the Worker broke.
+      console.error(error);
+      return jsonResponse({ error: 'Erro interno' }, { status: 500 }, origin);
     }
-
-    const { pathname } = new URL(request.url);
-
-    const userId = await requireUserId(request, env);
-    if (!userId) {
-      return jsonResponse({ error: 'Não autenticado' }, { status: 401 }, origin);
-    }
-
-    let body: unknown;
-    if (request.method === 'POST' || request.method === 'PUT') {
-      try {
-        body = await request.json();
-      } catch {
-        return jsonResponse({ error: 'JSON inválido' }, { status: 400 }, origin);
-      }
-    }
-
-    if (pathname === '/api/progress/sync' && request.method === 'POST') {
-      const parsed = parseBody(syncPayloadSchema, body, origin);
-      if (!parsed.ok) return parsed.response;
-
-      await ensureUser(env.DB, userId, parsed.data.displayName, parsed.data.email);
-      return syncProgress(env, userId, origin, parsed.data);
-    }
-
-    if (pathname === '/api/progress' && request.method === 'GET') {
-      await ensureUser(env.DB, userId);
-      return getProgress(env, userId, origin);
-    }
-
-    if (pathname === '/api/progress/reset' && request.method === 'DELETE') {
-      await ensureUser(env.DB, userId);
-      return resetProgress(env, userId, origin);
-    }
-
-    if (pathname === '/api/kana/attempt' && request.method === 'POST') {
-      const parsed = parseBody(kanaAttemptSchema, body, origin);
-      if (!parsed.ok) return parsed.response;
-
-      await ensureUser(env.DB, userId);
-      return recordKanaAttempt(env, userId, origin, parsed.data);
-    }
-
-    if (pathname === '/api/vocab/attempt' && request.method === 'POST') {
-      const parsed = parseBody(wordAttemptSchema, body, origin);
-      if (!parsed.ok) return parsed.response;
-
-      await ensureUser(env.DB, userId);
-      return recordVocabAttempt(env, userId, origin, parsed.data);
-    }
-
-    if (pathname === '/api/exam/attempt' && request.method === 'POST') {
-      const parsed = parseBody(examAttemptSchema, body, origin);
-      if (!parsed.ok) return parsed.response;
-
-      await ensureUser(env.DB, userId);
-      return recordExamAttempt(env, userId, origin, parsed.data);
-    }
-
-    if (pathname === '/api/user/preferences' && request.method === 'GET') {
-      await ensureUser(env.DB, userId);
-      return getPreferences(env, userId, origin);
-    }
-
-    if (pathname === '/api/user/preferences' && request.method === 'PUT') {
-      const parsed = parseBody(preferencesSchema, body, origin);
-      if (!parsed.ok) return parsed.response;
-
-      await ensureUser(env.DB, userId);
-      return putPreferences(env, userId, origin, parsed.data);
-    }
-
-    return jsonResponse({ error: 'Não encontrado' }, { status: 404 }, origin);
   },
 } satisfies ExportedHandler<Env>;
