@@ -67,6 +67,11 @@ it.** That is exactly one field.
 - `module`, `mode` and `group` are stored and handed back, nothing more. They stay
   bounded strings so the app can ship a new training mode — or a whole new study
   module — without this Worker being redeployed first.
+- Ids cannot be empty, except `selectedOptionId` in an exam answer: there an empty
+  string is a question left unanswered. Only the exam pages of 2026-06-10 to
+  2026-06-24 saved it, through `submitExam` in `services/exams/exams.local.ts`,
+  which nothing has called since. The attempts are still in those browsers, and one
+  refused answer refuses the whole sync.
 - Unknown keys are stripped, not rejected: `.strict()` would turn any additive
   client change into a sync outage until the Worker caught up.
 - Counts are non-negative integers because `user_progress_summary` accumulates
