@@ -22,13 +22,8 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
 
-      # The shared libs are checked separately because the artifacts consume them
-      # already compiled — an error here surfaces in both artifacts.
-
-      # `build` here does NOT duplicate Cloudflare. Pages publishes a single package
-      # (artifacts/koto); the script is `typecheck && pnpm -r --if-present run build`,
-      # which reaches the other 9 in the workspace — api-server, mockup-sandbox,
-      # cloudflare, and the api-client-react/api-spec/api-zod/db libs. No host builds
-      # those, so this step is the only thing that looks at them.
+      # `typecheck && pnpm -r --if-present run build`: the whole workspace, not only the app
+      # that Pages publishes. It is what checks the API (cloudflare), artifacts/mockup-sandbox
+      # and scripts.
       - name: Typecheck & build workspace
         run: pnpm run build

@@ -88,10 +88,11 @@ export async function ensureUser(db: D1Database, userId: string, displayName?: s
     return;
   }
 
-  await db
-    .prepare('INSERT INTO users (id, clerk_id, display_name, email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(userId, userId, displayName ?? 'Usuário', email ?? null, now, now)
-    .run();
-
-  await db.prepare('INSERT INTO user_progress_summary (user_id, updated_at) VALUES (?, ?)').bind(userId, now).run();
+  // Both rows or neither, and no error when another first request got here before this one.
+  await db.batch([
+    db
+      .prepare('INSERT INTO users (id, clerk_id, display_name, email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING')
+      .bind(userId, userId, displayName ?? 'Usuário', email ?? null, now, now),
+    db.prepare('INSERT INTO user_progress_summary (user_id, updated_at) VALUES (?, ?) ON CONFLICT DO NOTHING').bind(userId, now),
+  ]);
 }

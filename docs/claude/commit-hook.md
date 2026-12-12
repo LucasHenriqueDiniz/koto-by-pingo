@@ -5,7 +5,7 @@
 have it. The root `prepare` script sets it on `pnpm install`, and only when nothing else claims it:
 
 ```
-git config --get core.hooksPath >/dev/null 2>&1 || git config core.hooksPath .githooks
+git config --get core.hooksPath || git config core.hooksPath .githooks || exit 0
 ```
 
 If you already point `core.hooksPath` somewhere else, the script leaves your value alone and this

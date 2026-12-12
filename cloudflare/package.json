@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --config ../wrangler.toml",
+    "dev": "wrangler dev --config wrangler.toml --compatibility-date 2026-06-16",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

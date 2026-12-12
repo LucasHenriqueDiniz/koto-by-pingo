@@ -51,20 +51,48 @@ export async function resetProgress(env: Env, userId: string, origin: string | n
   return jsonResponse({ ok: true }, {}, origin);
 }
 
+/**
+ * Row ids that come out the same every time the same history is sent.
+ *
+ * The client sends everything it has, and sends it again when the first answer got lost, so the
+ * ids cannot be random: each record would be stored a second time. A record is the user plus what
+ * identifies it, plus its position among the records that share that key, because the word builder
+ * records one kana twice in the same millisecond for a word like "ちち".
+ */
+function stableIds(userId: string): (...key: string[]) => string {
+  const seen = new Map<string, number>();
+  return (...key) => {
+    const base = [userId, ...key].join(':');
+    const position = seen.get(base) ?? 0;
+    seen.set(base, position + 1);
+    return `${base}:${position}`;
+  };
+}
+
+/**
+ * Stores a client's history. Safe to repeat: a record that is already stored stays as it is, and
+ * the summary is counted from the stored rows, in the same transaction that adds them.
+ */
 export async function syncProgress(env: Env, userId: string, origin: string | null, body: SyncPayload): Promise<Response> {
   const now = new Date().toISOString();
   const statements: D1PreparedStatement[] = [];
 
   const kana = body.kana ?? [];
+  const kanaRowId = stableIds(userId);
   for (const attempt of kana) {
+    // Without a timestamp there is nothing to recognise the attempt by. The app always sends one.
+    const id = attempt.timestamp ? kanaRowId(attempt.kanaId, attempt.timestamp) : generateId();
     statements.push(
       env.DB.prepare(
         `INSERT INTO kana_attempts (id, user_id, session_id, kana_id, input, is_correct, attempted_at, mode, kana_group, skipped)
-         VALUES (?, ?, NULL, ?, '', ?, ?, ?, ?, ?)`,
-      ).bind(generateId(), userId, attempt.kanaId, attempt.correct ? 1 : 0, attempt.timestamp ?? now, attempt.mode ?? null, attempt.group ?? null, attempt.skipped ? 1 : 0),
+         VALUES (?, ?, NULL, ?, '', ?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO NOTHING`,
+      ).bind(id, userId, attempt.kanaId, attempt.correct ? 1 : 0, attempt.timestamp ?? now, attempt.mode ?? null, attempt.group ?? null, attempt.skipped ? 1 : 0),
     );
   }
 
+  // These are totals, not events, so two devices cannot be added up. The longer history wins;
+  // otherwise a device that has just started would erase the other one's.
   const wordProgress = body.wordProgress ?? [];
   for (const word of wordProgress) {
     statements.push(
@@ -78,7 +106,8 @@ export async function syncProgress(env: Env, userId: string, origin: string | nu
            weak_reading = excluded.weak_reading,
            weak_meaning = excluded.weak_meaning,
            weak_listening = excluded.weak_listening,
-           weak_typing = excluded.weak_typing`,
+           weak_typing = excluded.weak_typing
+         WHERE excluded.attempts >= word_progress.attempts`,
       ).bind(
         userId,
         word.wordId,
@@ -94,33 +123,36 @@ export async function syncProgress(env: Env, userId: string, origin: string | nu
   }
 
   const exams = body.exams ?? [];
+  const examRowId = stableIds(userId);
   for (const exam of exams) {
-    const attemptId = generateId();
+    const attemptId = examRowId(exam.examSlug, exam.startedAt);
     statements.push(
       env.DB.prepare(
         `INSERT INTO exam_attempts (id, user_id, exam_id, exam_slug, started_at, completed_at, total_questions, correct_answers)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO NOTHING`,
       ).bind(attemptId, userId, exam.examId, exam.examSlug, exam.startedAt, exam.completedAt ?? now, exam.totalQuestions, exam.correctAnswers),
     );
 
-    for (const answer of exam.answers) {
+    exam.answers.forEach((answer, position) => {
       statements.push(
-        env.DB.prepare(`INSERT INTO exam_answers (id, attempt_id, question_id, selected_option_id, is_correct) VALUES (?, ?, ?, ?, ?)`).bind(
-          generateId(),
-          attemptId,
-          answer.questionId,
-          answer.selectedOptionId,
-          answer.isCorrect ? 1 : 0,
-        ),
+        env.DB.prepare(
+          `INSERT INTO exam_answers (id, attempt_id, question_id, selected_option_id, is_correct) VALUES (?, ?, ?, ?, ?)
+           ON CONFLICT(id) DO NOTHING`,
+        ).bind(`${attemptId}:${position}`, attemptId, answer.questionId, answer.selectedOptionId, answer.isCorrect ? 1 : 0),
       );
-    }
+    });
   }
 
   const sessions = body.sessions ?? [];
+  const sessionRowId = stableIds(userId);
   for (const session of sessions) {
     statements.push(
-      env.DB.prepare(`INSERT INTO study_sessions (id, user_id, module, started_at, ended_at, items_count, correct_count) VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(
-        generateId(),
+      env.DB.prepare(
+        `INSERT INTO study_sessions (id, user_id, module, started_at, ended_at, items_count, correct_count) VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO NOTHING`,
+      ).bind(
+        sessionRowId(session.module, session.startedAt),
         userId,
         session.module,
         session.startedAt,
@@ -131,29 +163,22 @@ export async function syncProgress(env: Env, userId: string, origin: string | nu
     );
   }
 
-  if (statements.length > 0) {
-    await env.DB.batch(statements);
-  }
+  statements.push(
+    env.DB.prepare(
+      `UPDATE user_progress_summary
+       SET total_sessions = (SELECT COUNT(*) FROM study_sessions WHERE user_id = ?1),
+           kana_total = (SELECT COUNT(*) FROM kana_attempts WHERE user_id = ?1 AND skipped = 0),
+           kana_correct = (SELECT COUNT(*) FROM kana_attempts WHERE user_id = ?1 AND skipped = 0 AND is_correct = 1),
+           vocab_total = (SELECT COALESCE(SUM(attempts), 0) FROM word_progress WHERE user_id = ?1),
+           vocab_correct = (SELECT COALESCE(SUM(correct), 0) FROM word_progress WHERE user_id = ?1),
+           exams_completed = (SELECT COUNT(*) FROM exam_attempts WHERE user_id = ?1),
+           last_study_at = ?2,
+           updated_at = ?2
+       WHERE user_id = ?1`,
+    ).bind(userId, now),
+  );
 
-  const kanaTotal = kana.filter(a => !a.skipped).length;
-  const kanaCorrect = kana.filter(a => !a.skipped && a.correct).length;
-  const vocabTotal = wordProgress.reduce((sum, w) => sum + w.attempts, 0);
-  const vocabCorrect = wordProgress.reduce((sum, w) => sum + w.correct, 0);
-
-  await env.DB.prepare(
-    `UPDATE user_progress_summary
-     SET total_sessions = total_sessions + ?,
-         kana_total = kana_total + ?,
-         kana_correct = kana_correct + ?,
-         vocab_total = vocab_total + ?,
-         vocab_correct = vocab_correct + ?,
-         exams_completed = exams_completed + ?,
-         last_study_at = ?,
-         updated_at = ?
-     WHERE user_id = ?`,
-  )
-    .bind(sessions.length, kanaTotal, kanaCorrect, vocabTotal, vocabCorrect, exams.length, now, now, userId)
-    .run();
+  await env.DB.batch(statements);
 
   return jsonResponse(
     { ok: true, synced: { kana: kana.length, words: wordProgress.length, exams: exams.length, sessions: sessions.length } },
