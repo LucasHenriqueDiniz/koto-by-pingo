@@ -22,8 +22,8 @@ import { z } from 'zod';
  *    first. The applied migrations put no CHECK constraint on any of them, so nothing
  *    below the Worker demands a closed set either.
  * 3. **Everything that reaches D1 is bounded.** Counts are non-negative integers because
- *    `user_progress_summary` accumulates them with `+` and never subtracts, and strings
- *    have a maximum length because a column that will take 2 MB will take 2 MB.
+ *    `user_progress_summary` adds them up, and strings have a maximum length because a
+ *    column that will take 2 MB will take 2 MB.
  */
 
 const MAX_ID_LENGTH = 128;
@@ -34,8 +34,7 @@ const MAX_EMAIL_LENGTH = 320;
 
 /**
  * A single counter's ceiling. It is not a measurement of anybody's study history; it is the
- * point past which a number is evidence of a broken or hostile client rather than of work,
- * and these are added to summary columns that only ever grow.
+ * point past which a number is evidence of a broken or hostile client rather than of work.
  */
 const MAX_COUNT = 1_000_000;
 
@@ -44,10 +43,9 @@ const MAX_COUNT = 1_000_000;
  * into its own prepared statement and sends the lot as a single `DB.batch`, so this is
  * what stops one request from building an unbounded batch in Worker memory.
  *
- * 10,000 kana attempts is on the order of 1 MB of JSON and well past a plausible history.
- * It is a cap and not a page size: a client that legitimately outgrows it needs the sync
- * to send in chunks rather than a bigger number here, and the 400 names which collection
- * overflowed so that day is diagnosable.
+ * 10,000 kana attempts is on the order of 1 MB of JSON. It is a cap and not a page size: the
+ * app sends a longer kana history in several requests (`progress.remote.ts`), and the 400
+ * names the collection that overflowed.
  */
 const MAX_COLLECTION_SIZE = 10_000;
 
