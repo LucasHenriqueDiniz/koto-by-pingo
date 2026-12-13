@@ -23,8 +23,8 @@ export const kanji: KanjiItem[] = [
 
   // ---------- Family and people ----------
   { id: 'kj-015', character: '人', onyomi: ['ジン', 'ニン'], kunyomi: ['ひと'], meaningPt: 'pessoa', meaningEn: 'person', jlptLevel: 'N5', strokeCount: 2, examples: [{ japanese: '日本人', reading: 'にほんじん', meaningPt: 'japonês (pessoa)', meaningEn: 'Japanese (person)' }] },
-  { id: 'kj-016', character: '母', onyomi: ['ボ'], kunyomi: ['かあ'], meaningPt: 'mãe', meaningEn: 'mother', jlptLevel: 'N5', strokeCount: 5, exampleWordIds: ['v-011'] },
-  { id: 'kj-017', character: '父', onyomi: ['フ'], kunyomi: ['とう'], meaningPt: 'pai', meaningEn: 'father', jlptLevel: 'N5', strokeCount: 4, exampleWordIds: ['v-012'] },
+  { id: 'kj-016', character: '母', onyomi: ['ボ'], kunyomi: ['はは'], meaningPt: 'mãe', meaningEn: 'mother', jlptLevel: 'N5', strokeCount: 5, exampleWordIds: ['v-011'] },
+  { id: 'kj-017', character: '父', onyomi: ['フ'], kunyomi: ['ちち'], meaningPt: 'pai', meaningEn: 'father', jlptLevel: 'N5', strokeCount: 4, exampleWordIds: ['v-012'] },
   { id: 'kj-018', character: '兄', onyomi: ['ケイ'], kunyomi: ['あに'], meaningPt: 'irmão mais velho', meaningEn: 'older brother', jlptLevel: 'N5', strokeCount: 5, exampleWordIds: ['v-013'] },
   { id: 'kj-019', character: '妹', onyomi: ['マイ'], kunyomi: ['いもうと'], meaningPt: 'irmã mais nova', meaningEn: 'younger sister', jlptLevel: 'N5', strokeCount: 8, exampleWordIds: ['v-014'] },
   { id: 'kj-020', character: '女', onyomi: ['ジョ'], kunyomi: ['おんな'], meaningPt: 'mulher', meaningEn: 'woman', jlptLevel: 'N5', strokeCount: 3, examples: [{ japanese: '女の子', reading: 'おんなのこ', meaningPt: 'menina', meaningEn: 'girl' }] },
@@ -41,7 +41,7 @@ export const kanji: KanjiItem[] = [
   { id: 'kj-029', character: '昨', onyomi: ['サク'], kunyomi: [], meaningPt: 'ontem / passado', meaningEn: 'yesterday / previous', jlptLevel: 'N5', strokeCount: 9, exampleWordIds: ['v-027'] },
   { id: 'kj-030', character: '時', onyomi: ['ジ'], kunyomi: ['とき'], meaningPt: 'hora / tempo', meaningEn: 'hour / time', jlptLevel: 'N5', strokeCount: 10, exampleWordIds: ['v-028'] },
   { id: 'kj-031', character: '間', onyomi: ['カン'], kunyomi: ['あいだ'], meaningPt: 'intervalo / entre', meaningEn: 'interval / between', jlptLevel: 'N5', strokeCount: 12, exampleWordIds: ['v-028'] },
-  { id: 'kj-032', character: '年', onyomi: ['ネン'], kunyomi: ['とし'], meaningPt: 'ano', meaningEn: 'year', jlptLevel: 'N5', strokeCount: 6, examples: [{ japanese: '今年', reading: 'こんねん', meaningPt: 'este ano', meaningEn: 'this year' }] },
+  { id: 'kj-032', character: '年', onyomi: ['ネン'], kunyomi: ['とし'], meaningPt: 'ano', meaningEn: 'year', jlptLevel: 'N5', strokeCount: 6, examples: [{ japanese: '今年', reading: 'ことし', meaningPt: 'este ano', meaningEn: 'this year' }] },
   { id: 'kj-033', character: '月', onyomi: ['ゲツ'], kunyomi: ['つき'], meaningPt: 'mês / lua', meaningEn: 'month / moon', jlptLevel: 'N5', strokeCount: 4, examples: [{ japanese: '一月', reading: 'いちがつ', meaningPt: 'janeiro', meaningEn: 'January' }] },
   { id: 'kj-034', character: '午', onyomi: ['ゴ'], kunyomi: [], meaningPt: 'meio-dia', meaningEn: 'noon', jlptLevel: 'N5', strokeCount: 4, examples: [{ japanese: '午前', reading: 'ごぜん', meaningPt: 'manhã (antes do meio-dia)', meaningEn: 'morning (before noon)' }] },
   { id: 'kj-035', character: '前', onyomi: ['ゼン'], kunyomi: ['まえ'], meaningPt: 'antes / frente', meaningEn: 'before / front', jlptLevel: 'N5', strokeCount: 9, examples: [{ japanese: '午前', reading: 'ごぜん', meaningPt: 'manhã', meaningEn: 'morning' }] },
@@ -101,7 +101,7 @@ export const kanji: KanjiItem[] = [
   { id: 'kj-079', character: '読', onyomi: ['ドク'], kunyomi: ['よ'], meaningPt: 'ler', meaningEn: 'read', jlptLevel: 'N5', strokeCount: 14, exampleWordIds: ['v-038'] },
   { id: 'kj-080', character: '書', onyomi: ['ショ'], kunyomi: ['か'], meaningPt: 'escrever', meaningEn: 'write', jlptLevel: 'N5', strokeCount: 10, exampleWordIds: ['v-039'] },
   { id: 'kj-081', character: '分', onyomi: ['ブン'], kunyomi: ['わ'], meaningPt: 'dividir / entender', meaningEn: 'divide / understand', jlptLevel: 'N5', strokeCount: 4, exampleWordIds: ['v-040'] },
-  { id: 'kj-082', character: '出', onyomi: ['シュツ'], kunyomi: ['で'], meaningPt: 'sair', meaningEn: 'go out / exit', jlptLevel: 'N5', strokeCount: 5, examples: [{ japanese: '出る', reading: 'でる', meaningPt: 'saír', meaningEn: 'to go out' }] },
+  { id: 'kj-082', character: '出', onyomi: ['シュツ'], kunyomi: ['で'], meaningPt: 'sair', meaningEn: 'go out / exit', jlptLevel: 'N5', strokeCount: 5, examples: [{ japanese: '出る', reading: 'でる', meaningPt: 'sair', meaningEn: 'to go out' }] },
   { id: 'kj-083', character: '入', onyomi: ['ニュウ'], kunyomi: ['はい'], meaningPt: 'entrar', meaningEn: 'enter', jlptLevel: 'N5', strokeCount: 2, examples: [{ japanese: '入る', reading: 'はいる', meaningPt: 'entrar', meaningEn: 'to enter' }] },
   { id: 'kj-084', character: '立', onyomi: ['リツ'], kunyomi: ['た'], meaningPt: 'ficar de pé', meaningEn: 'stand', jlptLevel: 'N5', strokeCount: 5, examples: [{ japanese: '立つ', reading: 'たつ', meaningPt: 'levantar / ficar de pé', meaningEn: 'to stand up' }] },
   { id: 'kj-085', character: '休', onyomi: ['キュウ'], kunyomi: ['やす'], meaningPt: 'descansar', meaningEn: 'rest', jlptLevel: 'N5', strokeCount: 6, examples: [{ japanese: '休む', reading: 'やすむ', meaningPt: 'descansar', meaningEn: 'to rest' }] },
