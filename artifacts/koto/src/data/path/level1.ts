@@ -204,7 +204,7 @@ export const level1: PathLevel = {
           prompt: { 'pt-BR': 'Como dizer “Eu sou brasileiro”?', en: 'How do you say “I am Brazilian”?' },
           options: [ja('わたしは ブラジルじんです。'), ja('わたしは ブラジルです。'), ja('わたしを ブラジルじんです。'), ja('ブラジルじんは わたしです。')],
           answer: 0,
-          explanation: 'じん depois de um país forma a nacionalidade: ブラジルじん. わたしは ブラジルです diria “eu sou o Brasil”, e ブラジルじんは わたしです muda o tópico: “o brasileiro sou eu”.',
+          explanation: 'じん depois de um país forma a nacionalidade: ブラジルじん. わたしは ブラジルです fala do país, não da nacionalidade (ao pé da letra, “eu sou o Brasil”), e ブラジルじんは わたしです muda o tópico: “o brasileiro sou eu”.',
         },
         {
           id: 'desu-q5',
@@ -370,7 +370,7 @@ export const level1: PathLevel = {
       quiz: [
         {
           id: 'kosoado-q1',
-          prompt: { 'pt-BR': 'O livro está na sua mão. Complete.', en: 'The book is in your hand. Fill in the gap.' },
+          prompt: { 'pt-BR': 'Você está segurando o livro e fala dele. Complete.', en: 'You are holding the book and talking about it. Fill in the gap.' },
           japanese: '＿＿は ほんです。',
           options: [ja('これ'), ja('それ'), ja('あれ'), ja('どれ')],
           answer: 0,
@@ -431,7 +431,7 @@ export const level1: PathLevel = {
       title: { 'pt-BR': 'の: “de”, ligando substantivos', en: 'の: linking nouns' },
       summary: {
         'pt-BR': 'Meu livro, a bolsa do Tanaka, professor de japonês.',
-        en: 'My book, Tanaka’s bag, a Japanese teacher.',
+        en: 'My book, Tanaka’s bag, a teacher of Japanese.',
       },
       blocks: [
         {
@@ -443,7 +443,7 @@ export const level1: PathLevel = {
           items: [
             { japanese: 'わたしの ほん', romaji: 'watashi no hon', translation: { 'pt-BR': 'meu livro', en: 'my book' } },
             { japanese: 'たなかさんの かばん', romaji: 'Tanaka-san no kaban', translation: { 'pt-BR': 'a bolsa do Tanaka', en: 'Tanaka’s bag' } },
-            { japanese: 'にほんごの せんせい', romaji: 'nihongo no sensei', translation: { 'pt-BR': 'professor de japonês', en: 'Japanese teacher' } },
+            { japanese: 'にほんごの せんせい', romaji: 'nihongo no sensei', translation: { 'pt-BR': 'professor de japonês', en: 'teacher of Japanese' } },
             { japanese: 'ブラジルの コーヒー', romaji: 'Burajiru no koohii', translation: { 'pt-BR': 'café do Brasil', en: 'coffee from Brazil' } },
             { japanese: 'これは わたしの ほんです。', romaji: 'kore wa watashi no hon desu', translation: { 'pt-BR': 'Este é o meu livro.', en: 'This is my book.' } },
             { japanese: 'その かさは だれのですか。', romaji: 'sono kasa wa dare no desu ka', translation: { 'pt-BR': 'De quem é esse guarda-chuva?', en: 'Whose umbrella is that?' } },
@@ -451,7 +451,7 @@ export const level1: PathLevel = {
         },
         {
           kind: 'paragraph',
-          text: 'Não é só posse. にほんごの せんせい é o professor que ensina japonês, e ブラジルの コーヒー é o café que vem do Brasil. Sempre que um substantivo explica outro, の fica entre eles.',
+          text: 'Não é só posse. にほんごの せんせい é o professor que ensina japonês, e ブラジルの コーヒー é o café que vem do Brasil. Na maioria das vezes em que um substantivo explica outro, の fica entre eles; algumas palavras compostas já vêm coladas, como ばんごはん (jantar).',
         },
         {
           kind: 'tip',
@@ -490,7 +490,7 @@ export const level1: PathLevel = {
         },
         {
           id: 'no-q4',
-          prompt: { 'pt-BR': 'Como dizer “professor de japonês”?', en: 'How do you say “Japanese teacher”?' },
+          prompt: { 'pt-BR': 'Como dizer “professor de japonês”?', en: 'How do you say “teacher of Japanese”?' },
           options: [ja('にほんごの せんせい'), ja('せんせいの にほんご'), ja('にほんごは せんせい'), ja('にほんご せんせいの')],
           answer: 0,
           explanation: 'Primeiro o que explica, depois a coisa: にほんごの せんせい. せんせいの にほんご seria “o japonês do professor”.',
@@ -898,7 +898,7 @@ export const level1: PathLevel = {
           options: [
             { 'pt-BR': 'Como com hashi.', en: 'I eat with chopsticks.' },
             { 'pt-BR': 'Como hashi.', en: 'I eat chopsticks.' },
-            { 'pt-BR': 'Como perto da ponte.', en: 'I eat near the bridge.' },
+            { 'pt-BR': 'Não como com hashi.', en: 'I don’t eat with chopsticks.' },
             { 'pt-BR': 'Compro hashi.', en: 'I buy chopsticks.' },
           ],
           answer: 0,
@@ -954,7 +954,7 @@ export const level1: PathLevel = {
         },
         {
           kind: 'tip',
-          title: 'と só liga substantivos',
+          title: 'Como “e”, と só liga substantivos',
           text: 'Para ligar duas frases (“e então…”), o japonês usa outras formas, como começar a próxima frase com そして. E “sozinho” não usa と: é ひとりで いきます (vou sozinho).',
         },
       ],
@@ -978,7 +978,7 @@ export const level1: PathLevel = {
             { 'pt-BR': 'Vejo o filme do amigo.', en: 'I watch my friend’s film.' },
           ],
           answer: 0,
-          explanation: 'ともだちと é “com um amigo”; o que se vê é えいが, com を.',
+          explanation: 'Pela forma, poderia ser “vejo um amigo e um filme”, mas não faz sentido: ともだちと aqui é “com um amigo”, e o que se vê é えいが, com を.',
         },
         {
           id: 'to-q3',
@@ -1063,7 +1063,7 @@ export const level1: PathLevel = {
         {
           kind: 'tip',
           title: 'あります ou います?',
-          text: 'Pergunte se o que existe se mexe sozinho: pessoa e animal, います; coisa, planta e evento, あります. Por isso テストが あります: uma prova é um evento.',
+          text: 'Pergunte se o que existe se mexe sozinho: pessoa e animal, います; coisa, planta e evento, あります. Por isso テストが あります: uma prova é um evento. Atenção: o lugar de um evento leva で, como numa ação: がっこうで テストが あります.',
         },
       ],
       quiz: [
@@ -1112,7 +1112,7 @@ export const level1: PathLevel = {
           japanese: 'こうえん＿＿ いぬが います。',
           options: [ja('に'), ja('で'), ja('を'), ja('が')],
           answer: 0,
-          explanation: 'Com あります e います, o lugar leva に. で é para o lugar de uma ação.',
+          explanation: 'Para dizer onde uma pessoa, um animal ou uma coisa está, o lugar leva に. で é para o lugar de uma ação (ou de um evento).',
         },
       ],
       furtherReading: CURE_DOLLY,
