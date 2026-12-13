@@ -52,7 +52,7 @@ export const path: typeof source = {
       listening: 'Listening',
     },
     doneTitle: 'Step complete!',
-    doneText: 'Well done. Move on to the next step whenever you like; what you learned keeps coming back in reviews.',
+    doneText: 'Well done. Move on to the next step whenever you like, and come back to this one when you need a refresher.',
     nextStep: 'Next step',
     backToPath: 'See the path',
     furtherReading: 'Going further',

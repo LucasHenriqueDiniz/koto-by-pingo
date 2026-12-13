@@ -50,7 +50,7 @@ export const path = {
       listening: 'Ouvir',
     },
     doneTitle: 'Passo concluído!',
-    doneText: 'Muito bem. Siga para o próximo passo quando quiser; o que você aprendeu continua nas revisões.',
+    doneText: 'Muito bem. Siga para o próximo passo quando quiser, e volte a este quando precisar relembrar.',
     nextStep: 'Próximo passo',
     backToPath: 'Ver a trilha',
     furtherReading: 'Para ir além',
