@@ -27,6 +27,7 @@ export const jlpt = {
     clearSearch: 'Limpar busca',
     resultCount: (shown: number, total: number) => (shown === total ? `${total} itens` : `${shown} de ${total}`),
     empty: 'Nada encontrado com essa busca.',
+    prerenderMore: (count: number) => `E mais ${count.toLocaleString('pt-BR')} palavras, que aparecem quando a página termina de carregar.`,
     listen: (word: string) => `Ouvir ${word}`,
     onyomi: 'On',
     kunyomi: 'Kun',
