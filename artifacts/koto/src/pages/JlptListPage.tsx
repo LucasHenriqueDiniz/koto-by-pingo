@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'wouter';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
@@ -7,9 +7,10 @@ import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
 import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
-import { JLPT_LISTS, isJlptListLevel, loadJlptList, peekJlptList } from '../data/jlptLists';
+import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
+import { useJlptList } from '../hooks/useJlptList';
 import { meaningIn } from '../strings/locale';
-import type { JlptKanji, JlptListData, JlptListLevel, JlptWord } from '../types/jlpt';
+import type { JlptKanji, JlptListData, JlptWord } from '../types/jlpt';
 
 type Tab = 'words' | 'kanji';
 
@@ -184,33 +185,6 @@ function ListBody({ data }: { data: JlptListData }) {
   );
 }
 
-function useJlptList(level: JlptListLevel | undefined) {
-  const [data, setData] = useState<JlptListData | undefined>(() => (level ? peekJlptList(level) : undefined));
-  const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    if (!level) return;
-    if (data?.level === level) return;
-    let cancelled = false;
-    setFailed(false);
-    loadJlptList(level)
-      .then((loaded) => {
-        if (!cancelled) setData(loaded);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-    // `data` is left out on purpose: it changes only as a result of this effect.
-  }, [level, attempt]);
-
-  const current = data?.level === level ? data : undefined;
-  return { data: current, failed, retry: () => setAttempt((n) => n + 1) };
-}
-
 /** /vocabulario/jlpt/:level — every word and kanji on a JLPT level's list. */
 export function JlptListPage() {
   const params = useParams<{ level: string }>();
@@ -253,6 +227,10 @@ export function JlptListPage() {
           <p>{t.intro}</p>
           <p>{t.howToUse}</p>
           <p className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href={`/vocabulario/jlpt/${level}/estudar`} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline" data-testid="jlpt-study-link">
+              <MaterialIcon name="school" size={16} />
+              {t.studyLink}
+            </Link>
             <Link href="/vocabulario/treinar" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
               <MaterialIcon name="sports_esports" size={16} />
               {t.practiceVocabulary}
