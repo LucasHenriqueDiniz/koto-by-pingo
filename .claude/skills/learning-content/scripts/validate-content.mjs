@@ -17,6 +17,8 @@ const { kanji, KANJI_LEVELS, KANJI_LEVELS_AVAILABLE } = await load('data/kanji.t
 const { allKana } = await load('data/kana.ts');
 const { kanaWords } = await load('data/kanaWords.ts');
 const { mockExams } = await load('data/mockExams.ts');
+const { PATH_LEVELS } = await load('data/path/index.ts');
+const { KANA_MNEMONICS } = await load('data/path/mnemonics.ts');
 const labels = {
   'pt-BR': (await load('strings/pt-BR/vocabulary.ts')).vocabulary.categories,
   en: (await load('strings/en/vocabulary.ts')).vocabulary.categories,
@@ -104,7 +106,34 @@ for (const question of questions) {
   check(question.explanation !== undefined, `${at}: no explanation`);
 }
 
-console.log(`${vocabulary.length} words, ${kanji.length} kanji, ${allKana.length} kana, ${kanaWords.length} kana words, ${mockExams.length} exams with ${questions.length} questions`);
+// The learning path (/trilha): ids are URL segments, kana steps point at real kana, quizzes have one answer in range.
+const pathSteps = PATH_LEVELS.flatMap(level => level.steps.map(step => ({ level, step })));
+checkUnique('path level id', PATH_LEVELS.map(level => level.id));
+checkUnique('path step id', pathSteps.map(({ step }) => step.id));
+for (const id of Object.keys(KANA_MNEMONICS)) check(kanaById.has(id), `mnemonic ${id}: not a kana id in kana.ts`);
+for (const { level, step } of pathSteps) {
+  const at = `path step ${level.id}/${step.id}`;
+  check(/^[a-z0-9-]+$/.test(step.id), `${at}: id is not a lowercase URL segment`);
+  check(sitemap.includes(`/trilha/${level.id}/${step.id}</loc>`), `${at}: not in public/sitemap.xml, so it is not prerendered`);
+  if (step.kind === 'kana') {
+    check(step.kanaIds.length > 0, `${at}: no kana`);
+    checkUnique(`${at} kana id`, step.kanaIds);
+    for (const id of step.kanaIds) check(kanaById.has(id), `${at}: kana id ${id} is not in kana.ts`);
+  } else {
+    check(step.quiz.length >= 4, `${at}: ${step.quiz.length} quiz questions, expected at least 4`);
+    checkUnique(`${at} quiz id`, step.quiz.map(q => q.id));
+    for (const q of step.quiz) {
+      check(q.options.length >= 2 && q.options.length <= 4, `${at} ${q.id}: ${q.options.length} options`);
+      check(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, `${at} ${q.id}: answer ${q.answer} is out of range`);
+      for (const locale of ['pt-BR', 'en']) checkUnique(`${at} ${q.id} option (${locale})`, q.options.map(o => o[locale]));
+      check(q.explanation.trim().length > 0, `${at} ${q.id}: no explanation`);
+    }
+  }
+}
+// Every basic kana gets a mnemonic: the path teaches them one by one.
+for (const item of allKana.filter(k => k.group === 'basic')) check(Object.hasOwn(KANA_MNEMONICS, item.id), `kana ${item.id}: no mnemonic`);
+
+console.log(`${vocabulary.length} words, ${kanji.length} kanji, ${allKana.length} kana, ${kanaWords.length} kana words, ${mockExams.length} exams with ${questions.length} questions, ${pathSteps.length} path steps`);
 for (const message of warnings) console.log(`warning  ${message}`);
 for (const message of errors) console.log(`error    ${message}`);
 console.log(`${errors.length} errors, ${warnings.length} warnings`);

@@ -1,0 +1,1214 @@
+import type { PathLevel } from '../../types/path';
+// .ts extensions let the content check import this file under plain Node.
+import { sameInEveryLocale as ja } from '../../strings/locale.ts';
+
+/**
+ * N5: the grammar of the first JLPT level, after level 1's particles. Examples are in normal
+ * script; every example with kanji carries its kana reading.
+ */
+export const n5: PathLevel = {
+  id: 'n5',
+  badge: 'N5',
+  title: { 'pt-BR': 'JLPT N5', en: 'JLPT N5' },
+  summary: {
+    'pt-BR': 'A gramática do primeiro nível do JLPT: adjetivos, as formas dos verbos, pedidos, desejos, convites, motivos, contadores e comparações.',
+    en: 'The grammar of the first JLPT level: adjectives, verb forms, requests, wishes, invitations, reasons, counters and comparisons.',
+  },
+  tools: [
+    { href: '/kanji/aprender', label: { 'pt-BR': 'Kanji N5 e N4', en: 'N5 and N4 kanji' } },
+    { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
+    { href: '/simulados/jlpt-n5-mini', label: { 'pt-BR': 'Simulado N5', en: 'N5 mock exam' } },
+    { href: '/guias/jlpt-n5-como-funciona', label: { 'pt-BR': 'Como funciona o N5', en: 'How the N5 works' } },
+  ],
+  steps: [
+    // ---------------------------------------------------------------- adjectives
+    {
+      kind: 'lesson',
+      id: 'adjetivos-i',
+      title: { 'pt-BR': 'Adjetivos em い', en: 'い-adjectives' },
+      summary: {
+        'pt-BR': 'Caro, não é caro, foi caro: os adjetivos que mudam de forma sozinhos.',
+        en: 'Expensive, not expensive, was expensive: adjectives that change form on their own.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Os adjetivos em い terminam em い: 高い (caro, alto), 安い (barato), おいしい (gostoso), 大きい (grande). Eles vêm direto antes do substantivo (高い 本, um livro caro) ou no fim da frase, com です.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'O próprio adjetivo muda para negar e para ir ao passado; o です fica igual, só para deixar a frase educada.',
+        },
+        {
+          kind: 'table',
+          head: ['', 'presente', 'negativa', 'passado', 'passado negativo'],
+          rows: [
+            ['caro', '高いです', '高くないです', '高かったです', '高くなかったです'],
+            ['bom (irregular)', 'いいです', 'よくないです', 'よかったです', 'よくなかったです'],
+          ],
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'この 本は 高いです。', reading: 'この ほんは たかいです。', romaji: 'kono hon wa takai desu', translation: { 'pt-BR': 'Este livro é caro.', en: 'This book is expensive.' } },
+            { japanese: '大きい 車です。', reading: 'おおきい くるまです。', romaji: 'ookii kuruma desu', translation: { 'pt-BR': 'É um carro grande.', en: 'It is a big car.' } },
+            { japanese: 'この レストランは 高くないです。', reading: 'この レストランは たかくないです。', romaji: 'kono resutoran wa takaku nai desu', translation: { 'pt-BR': 'Este restaurante não é caro.', en: 'This restaurant is not expensive.' } },
+            { japanese: 'えいがは おもしろかったです。', romaji: 'eiga wa omoshirokatta desu', translation: { 'pt-BR': 'O filme foi interessante.', en: 'The film was interesting.' } },
+            { japanese: 'テストは よくなかったです。', romaji: 'tesuto wa yoku nakatta desu', translation: { 'pt-BR': 'A prova não foi boa.', en: 'The test did not go well.' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'Dois erros comuns',
+          text: 'O passado é 高かったです, nunca 高いでした. E いい é irregular: as outras formas vêm de よい (よくない, よかった). Cuidado também com きれい e きらい: terminam em い, mas são adjetivos em な, da próxima lição.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'adj-i-q1',
+          prompt: { 'pt-BR': 'Qual é a negativa de 高いです?', en: 'What is the negative of 高いです?' },
+          options: [ja('高くないです'), ja('高いじゃないです'), ja('高くです'), ja('高いないです')],
+          answer: 0,
+          explanation: 'Nos adjetivos em い, o い vira く e entra ない: 高い → 高くない. じゃない é para substantivos e adjetivos em な.',
+        },
+        {
+          id: 'adj-i-q2',
+          prompt: { 'pt-BR': 'Qual é o passado de おもしろいです?', en: 'What is the past of おもしろいです?' },
+          options: [ja('おもしろかったです'), ja('おもしろいでした'), ja('おもしろでした'), ja('おもしろくでした')],
+          answer: 0,
+          explanation: 'O い vira かった: おもしろかったです. おもしろいでした é um erro comum, e está errado.',
+        },
+        {
+          id: 'adj-i-q3',
+          prompt: { 'pt-BR': 'Qual é a negativa de いいです?', en: 'What is the negative of いいです?' },
+          options: [ja('よくないです'), ja('いくないです'), ja('いいじゃないです'), ja('よいないです')],
+          answer: 0,
+          explanation: 'いい é irregular: as outras formas vêm de よい, então a negativa é よくないです.',
+        },
+        {
+          id: 'adj-i-q4',
+          prompt: { 'pt-BR': 'Complete: “Ontem fez frio.”', en: 'Fill in: “It was cold yesterday.”' },
+          japanese: 'きのうは さむ＿＿です。',
+          options: [ja('かった'), ja('いでした'), ja('くて'), ja('くない')],
+          answer: 0,
+          explanation: 'さむい no passado é さむかった. さむくない seria “não está frio”.',
+        },
+        {
+          id: 'adj-i-q5',
+          prompt: { 'pt-BR': 'Qual destes não é um adjetivo em い?', en: 'Which of these is not an い-adjective?' },
+          options: [ja('きれい'), ja('たかい'), ja('おいしい'), ja('ちいさい')],
+          answer: 0,
+          explanation: 'きれい termina em い, mas é adjetivo em な: きれいな 花, きれいじゃないです.',
+        },
+        {
+          id: 'adj-i-q6',
+          prompt: { 'pt-BR': 'Como dizer “Este livro não é caro”?', en: 'How do you say “This book is not expensive”?' },
+          options: [ja('この 本は 高くないです。'), ja('この 本は 高いです。'), ja('この 本は 高かったです。'), ja('この 本は 高くなかったです。')],
+          answer: 0,
+          explanation: '高くないです é a negativa do presente. 高くなかったです seria “não era caro”.',
+        },
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'adjetivos-na',
+      title: { 'pt-BR': 'Adjetivos em な', en: 'な-adjectives' },
+      summary: {
+        'pt-BR': 'Silencioso, famoso, bonito: os adjetivos que se comportam como substantivos.',
+        en: 'Quiet, famous, pretty: adjectives that behave like nouns.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Os adjetivos em な, como しずか (silencioso), きれい (bonito, limpo), げんき (bem-disposto), ゆうめい (famoso), ひま (livre, desocupado) e すき (gostar), levam な antes de um substantivo: しずかな へや, um quarto silencioso. No fim da frase, vêm com です, sem な.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Eles não mudam de forma: quem muda é o です, exatamente como depois de um substantivo.',
+        },
+        {
+          kind: 'table',
+          head: ['', 'presente', 'negativa', 'passado', 'passado negativo'],
+          rows: [
+            ['comum', 'しずかです', 'しずかじゃないです', 'しずかでした', 'しずかじゃなかったです'],
+            ['mais formal', 'しずかです', 'しずかでは ありません', 'しずかでした', 'しずかでは ありませんでした'],
+          ],
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'この へやは しずかです。', romaji: 'kono heya wa shizuka desu', translation: { 'pt-BR': 'Este quarto é silencioso.', en: 'This room is quiet.' } },
+            { japanese: 'しずかな へやです。', romaji: 'shizuka na heya desu', translation: { 'pt-BR': 'É um quarto silencioso.', en: 'It is a quiet room.' } },
+            { japanese: 'この まちは ゆうめいじゃないです。', romaji: 'kono machi wa yuumei ja nai desu', translation: { 'pt-BR': 'Esta cidade não é famosa.', en: 'This town is not famous.' } },
+            { japanese: 'きのうは ひまじゃなかったです。', romaji: 'kinou wa hima ja nakatta desu', translation: { 'pt-BR': 'Ontem eu não estava livre.', en: 'I was not free yesterday.' } },
+            { japanese: 'げんきな 子どもです。', reading: 'げんきな こどもです。', romaji: 'genki na kodomo desu', translation: { 'pt-BR': 'É uma criança animada.', en: 'It is a lively child.' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'Como saber o tipo',
+          text: 'Quase todo adjetivo que termina em い é do tipo い. As exceções do N5 são poucas e vale decorar: きれい, きらい, ゆうめい e しつれい são do tipo な.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'adj-na-q1',
+          prompt: { 'pt-BR': 'Complete: “É um quarto silencioso.”', en: 'Fill in: “It is a quiet room.”' },
+          japanese: '＿＿ へやです。',
+          options: [ja('しずかな'), ja('しずか'), ja('しずかの'), ja('しずかい')],
+          answer: 0,
+          explanation: 'Antes de um substantivo, o adjetivo em な leva な: しずかな へや.',
+        },
+        {
+          id: 'adj-na-q2',
+          prompt: { 'pt-BR': 'Qual é a negativa de しずかです?', en: 'What is the negative of しずかです?' },
+          options: [ja('しずかじゃないです'), ja('しずかくないです'), ja('しずかいないです'), ja('しずかません')],
+          answer: 0,
+          explanation: 'Quem muda é o です: しずかじゃないです. く + ない é só para adjetivos em い.',
+        },
+        {
+          id: 'adj-na-q3',
+          prompt: { 'pt-BR': 'Qual é o passado de ひまです?', en: 'What is the past of ひまです?' },
+          options: [ja('ひまでした'), ja('ひまかったです'), ja('ひまだったでした'), ja('ひまいでした')],
+          answer: 0,
+          explanation: 'です vira でした: ひまでした. かった é o passado dos adjetivos em い.',
+        },
+        {
+          id: 'adj-na-q4',
+          prompt: { 'pt-BR': 'De que tipo é きれい?', en: 'What type is きれい?' },
+          options: [
+            { 'pt-BR': 'adjetivo em な', en: 'な-adjective' },
+            { 'pt-BR': 'adjetivo em い', en: 'い-adjective' },
+            { 'pt-BR': 'verbo', en: 'verb' },
+          ],
+          answer: 0,
+          explanation: 'きれい termina em い, mas é do tipo な: きれいな 花, きれいじゃないです.',
+        },
+        {
+          id: 'adj-na-q5',
+          prompt: { 'pt-BR': 'Como dizer “Esta cidade não é famosa”?', en: 'How do you say “This town is not famous”?' },
+          options: [ja('この まちは ゆうめいじゃないです。'), ja('この まちは ゆうめいくないです。'), ja('この まちは ゆうめいでした。'), ja('この まちは ゆうめいな まちです。')],
+          answer: 0,
+          explanation: 'ゆうめい é do tipo な, então a negativa é ゆうめいじゃないです.',
+        },
+        {
+          id: 'adj-na-q6',
+          prompt: { 'pt-BR': 'Complete: “É uma criança animada.”', en: 'Fill in: “It is a lively child.”' },
+          japanese: 'げんき＿＿ 子どもです。',
+          options: [ja('な'), ja('の'), ja('い'), ja('です')],
+          answer: 0,
+          explanation: 'げんき é adjetivo em な; antes do substantivo, leva な.',
+        },
+      ],
+    },
+    // ---------------------------------------------------------------- verb forms
+    {
+      kind: 'lesson',
+      id: 'grupos-de-verbos',
+      title: { 'pt-BR': 'Os três grupos de verbos', en: 'The three verb groups' },
+      summary: {
+        'pt-BR': 'A forma de dicionário, e como chegar ao ます a partir dela.',
+        en: 'The dictionary form, and how to get to ます from it.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Todo verbo tem uma forma de dicionário, a que aparece no dicionário e na fala informal: 食べる (comer), 飲む (beber), 行く (ir), する (fazer). Ela termina sempre em som de “u”. Para conjugar, primeiro é preciso saber o grupo do verbo.',
+        },
+        {
+          kind: 'table',
+          head: ['Grupo', 'Como forma o ます', 'Exemplos'],
+          rows: [
+            ['1 (verbos em u)', 'o “u” final vira “i”, e entra ます', 'のむ → のみます · かく → かきます · まつ → まちます · かう → かいます'],
+            ['2 (verbos em ru)', 'tira o る, e entra ます', 'たべる → たべます · みる → みます · おきる → おきます'],
+            ['irregulares', 'decore', 'する → します · くる → きます'],
+          ],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Os verbos do grupo 2 terminam em “-iru” ou “-eru”. Mas nem todo verbo em “-iru/-eru” é do grupo 2: alguns são do grupo 1 e precisam ser decorados. Os mais comuns no N5 são かえる (voltar), はいる (entrar), はしる (correr), しる (saber) e きる (cortar).',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'あした 学校に 行く。', reading: 'あした がっこうに いく。', romaji: 'ashita gakkou ni iku', translation: { 'pt-BR': 'Amanhã vou à escola. (informal)', en: 'I’m going to school tomorrow. (casual)' } },
+            { japanese: 'あした 学校に 行きます。', reading: 'あした がっこうに いきます。', romaji: 'ashita gakkou ni ikimasu', translation: { 'pt-BR': 'Amanhã vou à escola. (educado)', en: 'I am going to school tomorrow. (polite)' } },
+            { japanese: '七時に うちに かえる。', reading: 'しちじに うちに かえる。', romaji: 'shichiji ni uchi ni kaeru', translation: { 'pt-BR': 'Volto para casa às sete. (informal)', en: 'I go home at seven. (casual)' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'Mesmo som, grupos diferentes',
+          text: 'きる é “vestir” (grupo 2, きます) e também “cortar” (grupo 1, きります); かえる é “voltar” (grupo 1, かえります) e também “trocar” (grupo 2, かえます). O kanji e o contexto desfazem a dúvida.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'grupos-q1',
+          prompt: { 'pt-BR': 'Qual é a forma em ます de のむ?', en: 'What is the ます form of のむ?' },
+          options: [ja('のみます'), ja('のむます'), ja('のめます'), ja('のまます')],
+          answer: 0,
+          explanation: 'のむ é do grupo 1: o “mu” vira “mi” e entra ます.',
+        },
+        {
+          id: 'grupos-q2',
+          prompt: { 'pt-BR': 'Qual é a forma em ます de たべる?', en: 'What is the ます form of たべる?' },
+          options: [ja('たべます'), ja('たべります'), ja('たびます'), ja('たべるます')],
+          answer: 0,
+          explanation: 'たべる é do grupo 2: tira o る e entra ます.',
+        },
+        {
+          id: 'grupos-q3',
+          prompt: { 'pt-BR': 'Qual é a forma em ます de かえる (voltar)?', en: 'What is the ます form of かえる (to go back)?' },
+          options: [ja('かえります'), ja('かえます'), ja('かえるます'), ja('かいります')],
+          answer: 0,
+          explanation: 'かえる (voltar) parece do grupo 2, mas é do grupo 1: o “ru” vira “ri”, かえります.',
+        },
+        {
+          id: 'grupos-q4',
+          prompt: { 'pt-BR': 'Qual é a forma em ます de くる?', en: 'What is the ます form of くる?' },
+          options: [ja('きます'), ja('くります'), ja('くます'), ja('こます')],
+          answer: 0,
+          explanation: 'くる é irregular: きます.',
+        },
+        {
+          id: 'grupos-q5',
+          prompt: { 'pt-BR': 'De que grupo é みる (ver)?', en: 'Which group is みる (to see) in?' },
+          options: [
+            { 'pt-BR': 'grupo 2', en: 'group 2' },
+            { 'pt-BR': 'grupo 1', en: 'group 1' },
+            { 'pt-BR': 'irregular', en: 'irregular' },
+          ],
+          answer: 0,
+          explanation: 'みる termina em “-iru” e é do grupo 2: みます.',
+        },
+        {
+          id: 'grupos-q6',
+          prompt: { 'pt-BR': 'Qual é a forma de dicionário de かきます?', en: 'What is the dictionary form of かきます?' },
+          options: [ja('かく'), ja('かきる'), ja('かける'), ja('かきう')],
+          answer: 0,
+          explanation: 'O “ki” de かきます volta a ser “ku”: かく (escrever), grupo 1.',
+        },
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'forma-nai',
+      title: { 'pt-BR': 'A forma ない: “não” na fala informal', en: 'The ない form: “not” in casual speech' },
+      summary: {
+        'pt-BR': 'Não como, não vou, não tenho: a negativa sem ます.',
+        en: 'I don’t eat, I’m not going, I don’t have: the negative without ます.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Entre amigos e família, a negativa não usa ません: usa a forma ない. Ela também é a base de várias estruturas que vêm depois.',
+        },
+        {
+          kind: 'table',
+          head: ['Grupo', 'Como forma o ない', 'Exemplos'],
+          rows: [
+            ['1', 'o “u” final vira “a”, e entra ない', 'のむ → のまない · かく → かかない · まつ → またない'],
+            ['1, terminado em う', 'う vira わ, não あ', 'かう → かわない · あう → あわない'],
+            ['2', 'tira o る, e entra ない', 'たべる → たべない · みる → みない'],
+            ['irregulares', 'decore', 'する → しない · くる → こない'],
+            ['ある (grupo 1, exceção)', 'só a forma ない', 'ある → ない'],
+          ],
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: '肉を 食べない。', reading: 'にくを たべない。', romaji: 'niku o tabenai', translation: { 'pt-BR': 'Não como carne.', en: 'I don’t eat meat.' } },
+            { japanese: 'きょうは 行かない。', reading: 'きょうは いかない。', romaji: 'kyou wa ikanai', translation: { 'pt-BR': 'Hoje não vou.', en: 'I’m not going today.' } },
+            { japanese: 'お金が ない。', reading: 'おかねが ない。', romaji: 'okane ga nai', translation: { 'pt-BR': 'Não tenho dinheiro.', en: 'I have no money.' } },
+            { japanese: 'あの 人は 来ない。', reading: 'あの ひとは こない。', romaji: 'ano hito wa konai', translation: { 'pt-BR': 'Aquela pessoa não vem.', en: 'That person isn’t coming.' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'ある é especial',
+          text: 'A negativa de ある (haver, ter) é só ない, sem nada antes. あらない não existe.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'nai-q1',
+          prompt: { 'pt-BR': 'Qual é a forma ない de のむ?', en: 'What is the ない form of のむ?' },
+          options: [ja('のまない'), ja('のみない'), ja('のむない'), ja('のめない')],
+          answer: 0,
+          explanation: 'Grupo 1: o “mu” vira “ma” e entra ない.',
+        },
+        {
+          id: 'nai-q2',
+          prompt: { 'pt-BR': 'Qual é a forma ない de たべる?', en: 'What is the ない form of たべる?' },
+          options: [ja('たべない'), ja('たべらない'), ja('たばない'), ja('たべるない')],
+          answer: 0,
+          explanation: 'Grupo 2: tira o る e entra ない.',
+        },
+        {
+          id: 'nai-q3',
+          prompt: { 'pt-BR': 'Qual é a forma ない de かう (comprar)?', en: 'What is the ない form of かう (to buy)?' },
+          options: [ja('かわない'), ja('かあない'), ja('かいない'), ja('かうない')],
+          answer: 0,
+          explanation: 'Nos verbos terminados em う, o う vira わ: かわない.',
+        },
+        {
+          id: 'nai-q4',
+          prompt: { 'pt-BR': 'Qual é a forma ない de する?', en: 'What is the ない form of する?' },
+          options: [ja('しない'), ja('すない'), ja('さない'), ja('せない')],
+          answer: 0,
+          explanation: 'する é irregular: しない.',
+        },
+        {
+          id: 'nai-q5',
+          prompt: { 'pt-BR': 'Qual é a forma ない de ある?', en: 'What is the ない form of ある?' },
+          options: [ja('ない'), ja('あらない'), ja('あない'), ja('ありない')],
+          answer: 0,
+          explanation: 'A negativa de ある é simplesmente ない.',
+        },
+        {
+          id: 'nai-q6',
+          prompt: { 'pt-BR': 'Qual frase você diria a um amigo próximo?', en: 'Which sentence would you say to a close friend?' },
+          options: [ja('きょうは 行かない。'), ja('きょうは 行きません。')],
+          answer: 0,
+          explanation: 'A forma ない é a informal. 行きません é a mesma frase, educada.',
+        },
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'forma-te',
+      title: { 'pt-BR': 'A forma て e o pedido com てください', en: 'The て form and requests with てください' },
+      summary: {
+        'pt-BR': 'Espere, por favor; escreva aqui; fale devagar.',
+        en: 'Please wait; write here; speak slowly.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'A forma て é a mais útil do japonês: ela liga frases, faz pedidos e forma o ています da próxima lição. No grupo 2 é fácil: tira o る e entra て. No grupo 1, o final depende da última sílaba.',
+        },
+        {
+          kind: 'table',
+          head: ['Termina em', 'Vira', 'Exemplos'],
+          rows: [
+            ['う, つ, る (grupo 1)', 'って', 'かう → かって · まつ → まって · かえる → かえって'],
+            ['む, ぶ, ぬ', 'んで', 'のむ → のんで · あそぶ → あそんで · しぬ → しんで'],
+            ['く', 'いて', 'かく → かいて (exceção: いく → いって)'],
+            ['ぐ', 'いで', 'およぐ → およいで'],
+            ['す', 'して', 'はなす → はなして'],
+            ['grupo 2', 'tira る, entra て', 'たべる → たべて · みる → みて'],
+            ['irregulares', 'decore', 'する → して · くる → きて'],
+          ],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Com ください depois, a forma て vira um pedido educado: “faça, por favor”.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'ちょっと まってください。', romaji: 'chotto matte kudasai', translation: { 'pt-BR': 'Espere um pouco, por favor.', en: 'Please wait a moment.' } },
+            { japanese: 'ここに 名前を 書いてください。', reading: 'ここに なまえを かいてください。', romaji: 'koko ni namae o kaite kudasai', translation: { 'pt-BR': 'Escreva seu nome aqui, por favor.', en: 'Please write your name here.' } },
+            { japanese: 'もう一度 言ってください。', reading: 'もういちど いってください。', romaji: 'mou ichido itte kudasai', translation: { 'pt-BR': 'Repita, por favor.', en: 'Please say it again.' } },
+            { japanese: 'ゆっくり 話してください。', reading: 'ゆっくり はなしてください。', romaji: 'yukkuri hanashite kudasai', translation: { 'pt-BR': 'Fale devagar, por favor.', en: 'Please speak slowly.' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'Uma música ajuda',
+          text: 'Muita gente decora a tabela cantando os finais em ordem: う・つ・る → って, む・ぶ・ぬ → んで, く → いて, ぐ → いで, す → して. Vale repetir em voz alta até sair sem pensar.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'te-q1',
+          prompt: { 'pt-BR': 'Qual é a forma て de まつ?', en: 'What is the て form of まつ?' },
+          options: [ja('まって'), ja('まちて'), ja('まつて'), ja('まんで')],
+          answer: 0,
+          explanation: 'Verbos em つ viram って: まって.',
+        },
+        {
+          id: 'te-q2',
+          prompt: { 'pt-BR': 'Qual é a forma て de のむ?', en: 'What is the て form of のむ?' },
+          options: [ja('のんで'), ja('のみて'), ja('のって'), ja('のいで')],
+          answer: 0,
+          explanation: 'Verbos em む viram んで: のんで.',
+        },
+        {
+          id: 'te-q3',
+          prompt: { 'pt-BR': 'Qual é a forma て de かく?', en: 'What is the て form of かく?' },
+          options: [ja('かいて'), ja('かって'), ja('かきて'), ja('かんで')],
+          answer: 0,
+          explanation: 'Verbos em く viram いて: かいて.',
+        },
+        {
+          id: 'te-q4',
+          prompt: { 'pt-BR': 'Qual é a forma て de いく?', en: 'What is the て form of いく?' },
+          options: [ja('いって'), ja('いいて'), ja('いきて'), ja('いんで')],
+          answer: 0,
+          explanation: 'いく é a exceção dos verbos em く: いって, não いいて.',
+        },
+        {
+          id: 'te-q5',
+          prompt: { 'pt-BR': 'Como pedir “Fale devagar, por favor”?', en: 'How do you ask “Please speak slowly”?' },
+          options: [ja('ゆっくり はなしてください。'), ja('ゆっくり はなすください。'), ja('ゆっくり はなしください。'), ja('ゆっくり はなしたください。')],
+          answer: 0,
+          explanation: 'ください vem depois da forma て: はなす → はなして → はなしてください.',
+        },
+        {
+          id: 'te-q6',
+          prompt: { 'pt-BR': 'Qual é a forma て de たべる?', en: 'What is the て form of たべる?' },
+          options: [ja('たべて'), ja('たべって'), ja('たべんで'), ja('たべいて')],
+          answer: 0,
+          explanation: 'Grupo 2: tira o る e entra て.',
+        },
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'te-imasu',
+      title: { 'pt-BR': 'ています: o que está acontecendo, e estados', en: 'ています: what is happening, and states' },
+      summary: {
+        'pt-BR': 'Estou comendo, está chovendo, moro em Tóquio, sou casado.',
+        en: 'I am eating, it is raining, I live in Tokyo, I am married.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Forma て + います diz duas coisas. Com ações, é o que está acontecendo agora: たべています, estou comendo. Com verbos de mudança, é o estado que ficou depois da mudança: すんでいます (moro), しっています (sei, conheço), けっこんしています (sou casado).',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: '今 ごはんを 食べています。', reading: 'いま ごはんを たべています。', romaji: 'ima gohan o tabete imasu', translation: { 'pt-BR': 'Agora estou comendo.', en: 'I am eating now.' } },
+            { japanese: '雨が ふっています。', reading: 'あめが ふっています。', romaji: 'ame ga futte imasu', translation: { 'pt-BR': 'Está chovendo.', en: 'It is raining.' } },
+            { japanese: 'とうきょうに すんでいます。', romaji: 'Toukyou ni sunde imasu', translation: { 'pt-BR': 'Moro em Tóquio.', en: 'I live in Tokyo.' } },
+            { japanese: 'あの 人を 知っています。', reading: 'あの ひとを しっています。', romaji: 'ano hito o shitte imasu', translation: { 'pt-BR': 'Conheço aquela pessoa.', en: 'I know that person.' } },
+            { japanese: 'けっこんしています。', romaji: 'kekkon shite imasu', translation: { 'pt-BR': 'Sou casado(a).', en: 'I am married.' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'A negativa de しっています',
+          text: '“Sei / conheço” é しっています, mas “não sei” é しりません, sem ています. Essa assimetria cai muito em prova.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'teimasu-q1',
+          prompt: { 'pt-BR': 'Como dizer “Agora estou lendo um livro”?', en: 'How do you say “I am reading a book now”?' },
+          options: [ja('今 本を よんでいます。'), ja('今 本を よみます。'), ja('今 本を よんでください。'), ja('今 本を よみました。')],
+          answer: 0,
+          explanation: 'Ação em andamento é forma て + います: よんでいます.',
+        },
+        {
+          id: 'teimasu-q2',
+          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
+          japanese: 'とうきょうに すんでいます。',
+          options: [
+            { 'pt-BR': 'Moro em Tóquio.', en: 'I live in Tokyo.' },
+            { 'pt-BR': 'Vou morar em Tóquio.', en: 'I will live in Tokyo.' },
+            { 'pt-BR': 'Morei em Tóquio.', en: 'I lived in Tokyo.' },
+            { 'pt-BR': 'Estou indo para Tóquio.', en: 'I am going to Tokyo.' },
+          ],
+          answer: 0,
+          explanation: 'すむ é “passar a morar”; すんでいます é o estado: moro.',
+        },
+        {
+          id: 'teimasu-q3',
+          prompt: { 'pt-BR': 'Qual é a negativa usual de しっています?', en: 'What is the usual negative of しっています?' },
+          options: [ja('しりません'), ja('しっていません'), ja('しるません'), ja('しりていません')],
+          answer: 0,
+          explanation: '“Não sei / não conheço” é しりません.',
+        },
+        {
+          id: 'teimasu-q4',
+          prompt: { 'pt-BR': 'Complete: “Está chovendo.”', en: 'Fill in: “It is raining.”' },
+          japanese: 'あめが ＿＿。',
+          options: [ja('ふっています'), ja('ふります'), ja('ふってください'), ja('ふりました')],
+          answer: 0,
+          explanation: 'ふっています é o que está acontecendo agora. ふります é “chove” ou “vai chover”.',
+        },
+        {
+          id: 'teimasu-q5',
+          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
+          japanese: 'けっこんしています。',
+          options: [
+            { 'pt-BR': 'Sou casado.', en: 'I am married.' },
+            { 'pt-BR': 'Vou me casar.', en: 'I am going to get married.' },
+            { 'pt-BR': 'Casei ontem.', en: 'I got married yesterday.' },
+            { 'pt-BR': 'Não sou casado.', en: 'I am not married.' },
+          ],
+          answer: 0,
+          explanation: 'けっこんする é o ato de casar; けっこんしています é o estado que fica: sou casado.',
+        },
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'forma-ta',
+      title: { 'pt-BR': 'A forma た: o passado informal', en: 'The た form: the casual past' },
+      summary: {
+        'pt-BR': 'Vi, comi, fui: igual à forma て, trocando て por た.',
+        en: 'I saw, I ate, I went: like the て form, with た for て.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'O passado informal se forma exatamente como a forma て, trocando て por た e で por だ. Quem sabe a forma て já sabe a forma た.',
+        },
+        {
+          kind: 'table',
+          head: ['Dicionário', 'Forma て', 'Forma た'],
+          rows: [
+            ['たべる', 'たべて', 'たべた'],
+            ['のむ', 'のんで', 'のんだ'],
+            ['かく', 'かいて', 'かいた'],
+            ['いく', 'いって', 'いった'],
+            ['はなす', 'はなして', 'はなした'],
+            ['する / くる', 'して / きて', 'した / きた'],
+          ],
+        },
+        {
+          kind: 'paragraph',
+          text: 'O passado negativo informal vem da forma ない: o ない vira なかった, como um adjetivo em い. たべない → たべなかった (não comi).',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'きのう えいがを 見た。', reading: 'きのう えいがを みた。', romaji: 'kinou eiga o mita', translation: { 'pt-BR': 'Ontem vi um filme.', en: 'I watched a film yesterday.' } },
+            { japanese: '友だちと 話した。', reading: 'ともだちと はなした。', romaji: 'tomodachi to hanashita', translation: { 'pt-BR': 'Conversei com um amigo.', en: 'I talked with a friend.' } },
+            { japanese: '何も 食べなかった。', reading: 'なにも たべなかった。', romaji: 'nani mo tabenakatta', translation: { 'pt-BR': 'Não comi nada.', en: 'I didn’t eat anything.' } },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          id: 'ta-q1',
+          prompt: { 'pt-BR': 'Qual é a forma た de のむ?', en: 'What is the た form of のむ?' },
+          options: [ja('のんだ'), ja('のみた'), ja('のった'), ja('のむた')],
+          answer: 0,
+          explanation: 'のむ → のんで, então のんだ.',
+        },
+        {
+          id: 'ta-q2',
+          prompt: { 'pt-BR': 'Qual é a forma た de いく?', en: 'What is the た form of いく?' },
+          options: [ja('いった'), ja('いいた'), ja('いきた'), ja('いんだ')],
+          answer: 0,
+          explanation: 'いく → いって (a exceção), então いった.',
+        },
+        {
+          id: 'ta-q3',
+          prompt: { 'pt-BR': 'Qual é a forma た de くる?', en: 'What is the た form of くる?' },
+          options: [ja('きた'), ja('くった'), ja('こた'), ja('くた')],
+          answer: 0,
+          explanation: 'くる → きて, então きた.',
+        },
+        {
+          id: 'ta-q4',
+          prompt: { 'pt-BR': 'Qual é o passado negativo informal de たべる?', en: 'What is the casual negative past of たべる?' },
+          options: [ja('たべなかった'), ja('たべないた'), ja('たべなくた'), ja('たべませんだ')],
+          answer: 0,
+          explanation: 'たべない → o ない vira なかった: たべなかった.',
+        },
+        {
+          id: 'ta-q5',
+          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
+          japanese: 'きのう えいがを 見た。',
+          options: [
+            { 'pt-BR': 'Ontem vi um filme.', en: 'I watched a film yesterday.' },
+            { 'pt-BR': 'Amanhã vou ver um filme.', en: 'I will watch a film tomorrow.' },
+            { 'pt-BR': 'Ontem não vi um filme.', en: 'I didn’t watch a film yesterday.' },
+            { 'pt-BR': 'Estou vendo um filme.', en: 'I am watching a film.' },
+          ],
+          answer: 0,
+          explanation: '見た é o passado informal de 見る: vi.',
+        },
+      ],
+    },
+    // ---------------------------------------------------------------- wishes, invitations, reasons
+    {
+      kind: 'lesson',
+      id: 'querer-tai',
+      title: { 'pt-BR': 'たい: querer fazer', en: 'たい: wanting to do' },
+      summary: {
+        'pt-BR': 'Quero ir ao Japão; hoje não quero fazer nada.',
+        en: 'I want to go to Japan; today I don’t want to do anything.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Para dizer que quer fazer algo, tire o ます do verbo e ponha たい: 行きます → 行きたい (quero ir). たい se comporta como um adjetivo em い: 行きたくない (não quero ir), 行きたかった (queria ir).',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: '日本に 行きたいです。', reading: 'にほんに いきたいです。', romaji: 'Nihon ni ikitai desu', translation: { 'pt-BR': 'Quero ir ao Japão.', en: 'I want to go to Japan.' } },
+            { japanese: 'すしが 食べたいです。', reading: 'すしが たべたいです。', romaji: 'sushi ga tabetai desu', translation: { 'pt-BR': 'Quero comer sushi.', en: 'I want to eat sushi.' } },
+            { japanese: 'きょうは 何も したくないです。', reading: 'きょうは なにも したくないです。', romaji: 'kyou wa nani mo shitaku nai desu', translation: { 'pt-BR': 'Hoje não quero fazer nada.', en: 'I don’t want to do anything today.' } },
+            { japanese: '何を 飲みたいですか。', reading: 'なにを のみたいですか。', romaji: 'nani o nomitai desu ka', translation: { 'pt-BR': 'O que você quer beber?', en: 'What do you want to drink?' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'Só para você (ou para perguntar)',
+          text: 'たい fala do desejo de quem fala, ou pergunta o de quem ouve. Para dizer o que uma terceira pessoa quer, o japonês usa outra forma, que vem mais adiante. Com たい, o objeto pode levar を ou が: すしを たべたい e すしが たべたい estão certos.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'tai-q1',
+          prompt: { 'pt-BR': 'Como dizer “Quero ir ao Japão”?', en: 'How do you say “I want to go to Japan”?' },
+          options: [ja('日本に 行きたいです。'), ja('日本に 行くたいです。'), ja('日本に 行ったいです。'), ja('日本に 行きたです。')],
+          answer: 0,
+          explanation: 'たい se junta ao verbo sem o ます: 行きます → 行きたい.',
+        },
+        {
+          id: 'tai-q2',
+          prompt: { 'pt-BR': 'Qual é a negativa de たべたいです?', en: 'What is the negative of たべたいです?' },
+          options: [ja('たべたくないです'), ja('たべたいじゃないです'), ja('たべないたいです'), ja('たべたいません')],
+          answer: 0,
+          explanation: 'たい funciona como adjetivo em い: たい → たくない.',
+        },
+        {
+          id: 'tai-q3',
+          prompt: { 'pt-BR': 'Qual é o passado de みたいです (quero ver)?', en: 'What is the past of みたいです (want to see)?' },
+          options: [ja('みたかったです'), ja('みたいでした'), ja('みたでした'), ja('みたいかったです')],
+          answer: 0,
+          explanation: 'Como um adjetivo em い: たい → たかった.',
+        },
+        {
+          id: 'tai-q4',
+          prompt: { 'pt-BR': 'Forme “quero beber” a partir de のみます.', en: 'Make “want to drink” from のみます.' },
+          options: [ja('のみたい'), ja('のむたい'), ja('のんたい'), ja('のみますたい')],
+          answer: 0,
+          explanation: 'Tira o ます (のみ) e entra たい: のみたい.',
+        },
+        {
+          id: 'tai-q5',
+          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
+          japanese: '何を 飲みたいですか。',
+          options: [
+            { 'pt-BR': 'O que você quer beber?', en: 'What do you want to drink?' },
+            { 'pt-BR': 'O que você bebeu?', en: 'What did you drink?' },
+            { 'pt-BR': 'O que você está bebendo?', en: 'What are you drinking?' },
+            { 'pt-BR': 'Você quer beber?', en: 'Do you want a drink?' },
+          ],
+          answer: 0,
+          explanation: '何を é “o quê”, 飲みたい é “quero beber”, e か faz a pergunta.',
+        },
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'convites',
+      title: { 'pt-BR': 'Convites: ましょう e ませんか', en: 'Invitations: ましょう and ませんか' },
+      summary: {
+        'pt-BR': 'Vamos juntos; não quer ver um filme?; quer que eu abra a janela?',
+        en: 'Let’s go together; would you like to see a film?; shall I open the window?',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Troque o ます por ましょう e a frase vira uma proposta: 行きましょう, vamos! Com ませんか (“não quer…?”), vira um convite educado, que deixa a outra pessoa à vontade para recusar. E ましょうか pode oferecer ajuda (“quer que eu…?”) ou propor algo em forma de pergunta (“vamos…?”).',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'いっしょに 行きましょう。', reading: 'いっしょに いきましょう。', romaji: 'issho ni ikimashou', translation: { 'pt-BR': 'Vamos juntos.', en: 'Let’s go together.' } },
+            { japanese: 'ちょっと 休みましょう。', reading: 'ちょっと やすみましょう。', romaji: 'chotto yasumimashou', translation: { 'pt-BR': 'Vamos descansar um pouco.', en: 'Let’s take a short break.' } },
+            { japanese: 'いっしょに えいがを 見ませんか。', reading: 'いっしょに えいがを みませんか。', romaji: 'issho ni eiga o mimasen ka', translation: { 'pt-BR': 'Não quer ver um filme comigo?', en: 'Would you like to see a film with me?' } },
+            { japanese: 'ええ、見ましょう。', reading: 'ええ、みましょう。', romaji: 'ee, mimashou', translation: { 'pt-BR': 'Quero, vamos ver.', en: 'Yes, let’s.' } },
+            { japanese: 'まどを あけましょうか。', romaji: 'mado o akemashou ka', translation: { 'pt-BR': 'Quer que eu abra a janela?', en: 'Shall I open the window?' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'Recusar sem dizer “não”',
+          text: 'Para recusar um convite, o japonês raramente diz いいえ. O comum é すみません、ちょっと… (desculpe, é que…), e a frase fica no ar.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'convite-q1',
+          prompt: { 'pt-BR': 'Como convidar com educação: “Não quer ir comigo?”', en: 'How do you invite politely: “Would you like to go with me?”' },
+          options: [ja('いっしょに 行きませんか。'), ja('いっしょに 行きません。'), ja('いっしょに 行きましたか。'), ja('いっしょに 行きたいです。')],
+          answer: 0,
+          explanation: 'ませんか é o convite educado. Sem か, 行きません é só “não vou”.',
+        },
+        {
+          id: 'convite-q2',
+          prompt: { 'pt-BR': 'Te convidaram para ir junto. Como aceitar?', en: 'You were invited to go along. How do you accept?' },
+          options: [ja('ええ、行きましょう。'), ja('いいえ、行きましょう。'), ja('ええ、行きません。'), ja('ええ、行きませんか。')],
+          answer: 0,
+          explanation: 'ええ (sim) + ましょう (vamos): ええ、行きましょう.',
+        },
+        {
+          id: 'convite-q3',
+          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
+          japanese: 'まどを あけましょうか。',
+          options: [
+            { 'pt-BR': 'Quer que eu abra a janela?', en: 'Shall I open the window?' },
+            { 'pt-BR': 'Abra a janela.', en: 'Open the window.' },
+            { 'pt-BR': 'Eu abri a janela.', en: 'I opened the window.' },
+            { 'pt-BR': 'A janela está aberta?', en: 'Is the window open?' },
+          ],
+          answer: 0,
+          explanation: 'ましょうか oferece ajuda: “quer que eu (abra)?”.',
+        },
+        {
+          id: 'convite-q4',
+          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
+          japanese: 'ちょっと 休みましょう。',
+          options: [
+            { 'pt-BR': 'Vamos descansar um pouco.', en: 'Let’s take a short break.' },
+            { 'pt-BR': 'Descansei um pouco.', en: 'I rested a little.' },
+            { 'pt-BR': 'Não descanso.', en: 'I don’t rest.' },
+            { 'pt-BR': 'Quero descansar.', en: 'I want to rest.' },
+          ],
+          answer: 0,
+          explanation: 'ましょう é a proposta “vamos (fazer)”.',
+        },
+        {
+          id: 'convite-q5',
+          prompt: { 'pt-BR': 'Qual é a forma em ましょう de のむ?', en: 'What is the ましょう form of のむ?' },
+          options: [ja('のみましょう'), ja('のむましょう'), ja('のめましょう'), ja('のまましょう')],
+          answer: 0,
+          explanation: 'É a forma em ます trocando ます por ましょう: のみます → のみましょう.',
+        },
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'motivo-kara',
+      title: { 'pt-BR': 'から: o motivo (e o “desde”)', en: 'から: the reason (and “from”)' },
+      summary: {
+        'pt-BR': 'Como não tenho tempo, vou de táxi; trabalho das 9 às 5.',
+        en: 'I have no time, so I’ll take a taxi; I work from 9 to 5.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'から depois de uma frase dá o motivo: “porque”, “como”. Diferente do “porque” do português, aqui o motivo vem antes: primeiro o motivo com から, depois o que acontece por causa dele.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: '時間が ありませんから、タクシーで 行きます。', reading: 'じかんが ありませんから、タクシーで いきます。', romaji: 'jikan ga arimasen kara, takushii de ikimasu', translation: { 'pt-BR': 'Como não tenho tempo, vou de táxi.', en: 'I have no time, so I’ll go by taxi.' } },
+            { japanese: 'きょうは いそがしいですから、行きません。', reading: 'きょうは いそがしいですから、いきません。', romaji: 'kyou wa isogashii desu kara, ikimasen', translation: { 'pt-BR': 'Hoje estou ocupado, então não vou.', en: 'I’m busy today, so I won’t go.' } },
+            { japanese: 'どうして 休みましたか。', reading: 'どうして やすみましたか。', romaji: 'doushite yasumimashita ka', translation: { 'pt-BR': 'Por que você faltou?', en: 'Why were you absent?' } },
+            { japanese: 'あたまが いたかったからです。', romaji: 'atama ga itakatta kara desu', translation: { 'pt-BR': 'Porque estava com dor de cabeça.', en: 'Because I had a headache.' } },
+          ],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Depois de um substantivo de tempo ou de lugar, から é “desde, a partir de”, e costuma vir com まで (“até”).',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: '九時から 五時まで はたらきます。', reading: 'くじから ごじまで はたらきます。', romaji: 'kuji kara goji made hatarakimasu', translation: { 'pt-BR': 'Trabalho das 9 às 5.', en: 'I work from 9 to 5.' } },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          id: 'kara-q1',
+          prompt: { 'pt-BR': 'Como dizer “Como não tenho tempo, vou de táxi”?', en: 'How do you say “I have no time, so I’ll go by taxi”?' },
+          options: [
+            ja('じかんが ありませんから、タクシーで いきます。'),
+            ja('タクシーで いきますから、じかんが ありません。'),
+            ja('じかんから ありません、タクシーで いきます。'),
+            ja('タクシーから じかんが ありません。'),
+          ],
+          answer: 0,
+          explanation: 'O motivo (não ter tempo) vem primeiro, com から. A segunda opção diria “como vou de táxi, não tenho tempo”.',
+        },
+        {
+          id: 'kara-q2',
+          prompt: { 'pt-BR': 'Perguntaram どうして やすみましたか. Qual resposta dá o motivo?', en: 'You are asked どうして やすみましたか. Which answer gives the reason?' },
+          options: [ja('あたまが いたかったからです。'), ja('あたまが いたかったですか。'), ja('あたまに いたかったです。'), ja('あたまが いたかったまでです。')],
+          answer: 0,
+          explanation: 'Motivo + からです responde a どうして: “porque estava com dor de cabeça”.',
+        },
+        {
+          id: 'kara-q3',
+          prompt: { 'pt-BR': 'O que significa くじから ごじまで?', en: 'What does くじから ごじまで mean?' },
+          options: [
+            { 'pt-BR': 'das 9 às 5', en: 'from 9 to 5' },
+            { 'pt-BR': 'porque são 9 horas', en: 'because it is 9 o’clock' },
+            { 'pt-BR': 'antes das 9', en: 'before 9' },
+            { 'pt-BR': 'depois das 5', en: 'after 5' },
+          ],
+          answer: 0,
+          explanation: 'Depois de uma hora, から é “a partir de” e まで é “até”.',
+        },
+        {
+          id: 'kara-q4',
+          prompt: { 'pt-BR': 'Complete: “Estou ocupado, então não vou.”', en: 'Fill in: “I’m busy, so I won’t go.”' },
+          japanese: 'いそがしいです＿＿、いきません。',
+          options: [ja('から'), ja('まで'), ja('より'), ja('を')],
+          answer: 0,
+          explanation: 'から depois de uma frase dá o motivo.',
+        },
+        {
+          id: 'kara-q5',
+          prompt: { 'pt-BR': 'Em あめですから、いきません, o que から significa?', en: 'In あめですから、いきません, what does から mean?' },
+          options: [
+            { 'pt-BR': 'porque, como', en: 'because, so' },
+            { 'pt-BR': 'desde', en: 'since (time)' },
+            { 'pt-BR': 'até', en: 'until' },
+            { 'pt-BR': 'mas', en: 'but' },
+          ],
+          answer: 0,
+          explanation: 'Depois de uma frase (あめです), から é o motivo: “como está chovendo, não vou”.',
+        },
+      ],
+    },
+    // ---------------------------------------------------------------- counting and comparing
+    {
+      kind: 'lesson',
+      id: 'contadores',
+      title: { 'pt-BR': 'Contadores: つ, 人, 枚 e 本', en: 'Counters: つ, 人, 枚 and 本' },
+      summary: {
+        'pt-BR': 'Dois cafés, três pessoas, duas passagens, uma caneta.',
+        en: 'Two coffees, three people, two tickets, one pen.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Em japonês, para contar coisas se usa um contador, que depende do tipo da coisa. O número com o contador vem depois da partícula, logo antes do verbo: コーヒーを ふたつ ください.',
+        },
+        {
+          kind: 'table',
+          head: ['Contador', 'Para', '1, 2, 3'],
+          rows: [
+            ['つ', 'coisas em geral, até 10', 'ひとつ, ふたつ, みっつ'],
+            ['人 (にん)', 'pessoas', 'ひとり, ふたり, さんにん'],
+            ['枚 (まい)', 'coisas finas e planas: papel, camisa, passagem', 'いちまい, にまい, さんまい'],
+            ['本 (ほん)', 'coisas longas: caneta, garrafa, guarda-chuva', 'いっぽん, にほん, さんぼん'],
+          ],
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'コーヒーを ふたつ ください。', romaji: 'koohii o futatsu kudasai', translation: { 'pt-BR': 'Dois cafés, por favor.', en: 'Two coffees, please.' } },
+            { japanese: 'きょうだいが 三人 います。', reading: 'きょうだいが さんにん います。', romaji: 'kyoudai ga sannin imasu', translation: { 'pt-BR': 'Tenho três irmãos.', en: 'I have three siblings.' } },
+            { japanese: 'きっぷを 二まい ください。', reading: 'きっぷを にまい ください。', romaji: 'kippu o nimai kudasai', translation: { 'pt-BR': 'Duas passagens, por favor.', en: 'Two tickets, please.' } },
+            { japanese: 'ペンが 一本 あります。', reading: 'ペンが いっぽん あります。', romaji: 'pen ga ippon arimasu', translation: { 'pt-BR': 'Tem uma caneta.', en: 'There is one pen.' } },
+            { japanese: '何人 いますか。', reading: 'なんにん いますか。', romaji: 'nannin imasu ka', translation: { 'pt-BR': 'Quantas pessoas há?', en: 'How many people are there?' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'As leituras que mudam',
+          text: '1 e 2 pessoas são ひとり e ふたり, não いちにん. Com 本, o som muda: いっぽん (1), さんぼん (3), ろっぽん (6), はっぽん (8), じゅっぽん (10). Esses números caem muito no N5.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'contador-q1',
+          prompt: { 'pt-BR': 'Como pedir “Dois cafés, por favor”?', en: 'How do you order “Two coffees, please”?' },
+          options: [ja('コーヒーを ふたつ ください。'), ja('コーヒーを ふたり ください。'), ja('コーヒーを にまい ください。'), ja('コーヒーを ににん ください。')],
+          answer: 0,
+          explanation: 'つ conta coisas em geral: ふたつ. ふたり é para pessoas, e まい para coisas planas.',
+        },
+        {
+          id: 'contador-q2',
+          prompt: { 'pt-BR': 'Como se conta “três pessoas”?', en: 'How do you count “three people”?' },
+          options: [ja('さんにん'), ja('みっつ'), ja('さんまい'), ja('さんぼん')],
+          answer: 0,
+          explanation: 'Pessoas usam 人: さんにん. ひとり e ふたり são as exceções.',
+        },
+        {
+          id: 'contador-q3',
+          prompt: { 'pt-BR': 'Como se conta “uma pessoa”?', en: 'How do you count “one person”?' },
+          options: [ja('ひとり'), ja('いちにん'), ja('ひとつ'), ja('いちじん')],
+          answer: 0,
+          explanation: '1 pessoa é ひとり, e 2 é ふたり; daí em diante, さんにん, よにん…',
+        },
+        {
+          id: 'contador-q4',
+          prompt: { 'pt-BR': 'Qual contador se usa para passagens e folhas de papel?', en: 'Which counter is used for tickets and sheets of paper?' },
+          options: [ja('まい'), ja('ほん'), ja('にん'), ja('つ')],
+          answer: 0,
+          explanation: '枚 (まい) conta coisas finas e planas.',
+        },
+        {
+          id: 'contador-q5',
+          prompt: { 'pt-BR': 'Como se conta “uma caneta”?', en: 'How do you count “one pen”?' },
+          options: [ja('いっぽん'), ja('いちほん'), ja('ひとほん'), ja('いっぽ')],
+          answer: 0,
+          explanation: 'Coisas longas usam 本, e com 1 o som muda: いっぽん.',
+        },
+        {
+          id: 'contador-q6',
+          prompt: { 'pt-BR': 'Como se conta “três guarda-chuvas”?', en: 'How do you count “three umbrellas”?' },
+          options: [ja('さんぼん'), ja('さんほん'), ja('さんぽん'), ja('みっぽん')],
+          answer: 0,
+          explanation: 'Com 3, 本 vira ぼん: さんぼん.',
+        },
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'comparacao',
+      title: { 'pt-BR': 'Comparar: より, のほうが e いちばん', en: 'Comparing: より, のほうが and いちばん' },
+      summary: {
+        'pt-BR': 'Maior que, qual dos dois, o mais de todos.',
+        en: 'Bigger than, which of the two, the most of all.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Os adjetivos japoneses não mudam para comparar: quem compara são as partículas. A は B より ～です é “A é mais ～ do que B”.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Para perguntar qual de dois, diga A と B と どちらが ～ですか. A resposta usa のほうが: A のほうが ～です. E para o mais de todos, いちばん: ～の なかで ～が いちばん ～です.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'とうきょうは おおさかより 大きいです。', reading: 'とうきょうは おおさかより おおきいです。', romaji: 'Toukyou wa Oosaka yori ookii desu', translation: { 'pt-BR': 'Tóquio é maior que Osaka.', en: 'Tokyo is bigger than Osaka.' } },
+            { japanese: 'コーヒーと こうちゃと どちらが すきですか。', romaji: 'koohii to koucha to dochira ga suki desu ka', translation: { 'pt-BR': 'De qual você gosta mais, café ou chá preto?', en: 'Which do you like better, coffee or black tea?' } },
+            { japanese: 'コーヒーの ほうが すきです。', romaji: 'koohii no hou ga suki desu', translation: { 'pt-BR': 'Gosto mais de café.', en: 'I like coffee better.' } },
+            { japanese: 'スポーツの なかで サッカーが いちばん すきです。', romaji: 'supootsu no naka de sakkaa ga ichiban suki desu', translation: { 'pt-BR': 'De todos os esportes, gosto mais de futebol.', en: 'Of all sports, I like football best.' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'どちら ou なに?',
+          text: 'Entre dois, a pergunta é どちら (qual dos dois). Entre três ou mais, é なに (o quê), だれ (quem) ou どこ (onde), com いちばん.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'comparar-q1',
+          prompt: { 'pt-BR': 'Como dizer “Tóquio é maior que Osaka”?', en: 'How do you say “Tokyo is bigger than Osaka”?' },
+          options: [
+            ja('とうきょうは おおさかより おおきいです。'),
+            ja('とうきょうより おおさかは おおきいです。'),
+            ja('とうきょうは おおさかの ほう おおきいです。'),
+            ja('とうきょうが おおさかから おおきいです。'),
+          ],
+          answer: 0,
+          explanation: 'より vem depois do que perde a comparação: おおさかより, “do que Osaka”. A segunda opção diria que Osaka é maior.',
+        },
+        {
+          id: 'comparar-q2',
+          prompt: {
+            'pt-BR': 'Perguntaram コーヒーと こうちゃと どちらが すきですか. Você prefere café. O que responde?',
+            en: 'You are asked コーヒーと こうちゃと どちらが すきですか. You prefer coffee. What do you answer?',
+          },
+          options: [ja('コーヒーの ほうが すきです。'), ja('コーヒーより すきです。'), ja('こうちゃの ほうが すきです。'), ja('コーヒーと すきです。')],
+          answer: 0,
+          explanation: 'のほうが marca o escolhido. コーヒーより すきです diria “gosto mais (de outra coisa) do que de café”.',
+        },
+        {
+          id: 'comparar-q3',
+          prompt: { 'pt-BR': 'O que significa いちばん numa comparação?', en: 'What does いちばん mean in a comparison?' },
+          options: [
+            { 'pt-BR': 'o mais (de todos)', en: 'the most (of all)' },
+            { 'pt-BR': 'mais do que', en: 'more than' },
+            { 'pt-BR': 'menos', en: 'less' },
+            { 'pt-BR': 'igual', en: 'the same' },
+          ],
+          answer: 0,
+          explanation: 'いちばん é “número um”: o mais de todos.',
+        },
+        {
+          id: 'comparar-q4',
+          prompt: { 'pt-BR': 'Complete: “De todos os esportes, de qual você mais gosta?”', en: 'Fill in: “Of all sports, which do you like best?”' },
+          japanese: 'スポーツの なかで ＿＿が いちばん すきですか。',
+          options: [ja('なに'), ja('どちら'), ja('どこ'), ja('だれ')],
+          answer: 0,
+          explanation: 'Entre muitas coisas, a pergunta é なに. どちら é só para escolher entre duas.',
+        },
+        {
+          id: 'comparar-q5',
+          prompt: { 'pt-BR': 'O que significa より?', en: 'What does より mean?' },
+          options: [
+            { 'pt-BR': 'do que', en: 'than' },
+            { 'pt-BR': 'mais', en: 'more' },
+            { 'pt-BR': 'igual a', en: 'the same as' },
+            { 'pt-BR': 'também', en: 'also' },
+          ],
+          answer: 0,
+          explanation: 'より marca o termo de comparação: “do que”.',
+        },
+      ],
+    },
+    // ---------------------------------------------------------------- adverbs with negatives
+    {
+      kind: 'lesson',
+      id: 'amari-zenzen',
+      title: { 'pt-BR': 'あまり e ぜんぜん: “não muito” e “nada”', en: 'あまり and ぜんぜん: “not much” and “not at all”' },
+      summary: {
+        'pt-BR': 'Advérbios que pedem a frase negativa.',
+        en: 'Adverbs that call for a negative sentence.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'あまり e ぜんぜん pedem a forma negativa. あまり + negativa é “não muito”; ぜんぜん + negativa é “nem um pouco, nada”. Já よく, com a forma afirmativa, é “com frequência” ou “bem”.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'あまり 高くないです。', reading: 'あまり たかくないです。', romaji: 'amari takaku nai desu', translation: { 'pt-BR': 'Não é muito caro.', en: 'It isn’t very expensive.' } },
+            { japanese: 'テレビは あまり 見ません。', reading: 'テレビは あまり みません。', romaji: 'terebi wa amari mimasen', translation: { 'pt-BR': 'Não vejo muita televisão.', en: 'I don’t watch much television.' } },
+            { japanese: 'おさけは ぜんぜん 飲みません。', reading: 'おさけは ぜんぜん のみません。', romaji: 'osake wa zenzen nomimasen', translation: { 'pt-BR': 'Não bebo nada de álcool.', en: 'I don’t drink alcohol at all.' } },
+            { japanese: '日本語が ぜんぜん わかりません。', reading: 'にほんごが ぜんぜん わかりません。', romaji: 'nihongo ga zenzen wakarimasen', translation: { 'pt-BR': 'Não entendo nada de japonês.', en: 'I don’t understand Japanese at all.' } },
+            { japanese: 'よく 本を 読みます。', reading: 'よく ほんを よみます。', romaji: 'yoku hon o yomimasu', translation: { 'pt-BR': 'Leio livros com frequência.', en: 'I often read books.' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'E na rua?',
+          text: 'Na fala informal você vai ouvir ぜんぜん com frase afirmativa (ぜんぜん いい, “tranquilo, de boa”). Na prova e no japonês cuidado, use ぜんぜん com negativa.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'amari-q1',
+          prompt: { 'pt-BR': 'Complete: “Não vejo muita televisão.”', en: 'Fill in: “I don’t watch much television.”' },
+          japanese: 'テレビは あまり ＿＿。',
+          options: [ja('みません'), ja('みます'), ja('みました'), ja('みてください')],
+          answer: 0,
+          explanation: 'あまり pede a negativa: あまり みません.',
+        },
+        {
+          id: 'amari-q2',
+          prompt: { 'pt-BR': 'O que significa ぜんぜん わかりません?', en: 'What does ぜんぜん わかりません mean?' },
+          options: [
+            { 'pt-BR': 'Não entendo nada.', en: 'I don’t understand at all.' },
+            { 'pt-BR': 'Entendo tudo.', en: 'I understand everything.' },
+            { 'pt-BR': 'Entendo um pouco.', en: 'I understand a little.' },
+            { 'pt-BR': 'Não entendo muito.', en: 'I don’t understand much.' },
+          ],
+          answer: 0,
+          explanation: 'ぜんぜん + negativa é “nada, nem um pouco”. “Não muito” seria あまり わかりません.',
+        },
+        {
+          id: 'amari-q3',
+          prompt: { 'pt-BR': 'Como dizer “Não é muito caro”?', en: 'How do you say “It isn’t very expensive”?' },
+          options: [ja('あまり たかくないです。'), ja('あまり たかいです。'), ja('ぜんぜん たかいです。'), ja('よく たかくないです。')],
+          answer: 0,
+          explanation: 'あまり com a negativa: あまり たかくないです.',
+        },
+        {
+          id: 'amari-q4',
+          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
+          japanese: 'よく 本を 読みます。',
+          options: [
+            { 'pt-BR': 'Leio livros com frequência.', en: 'I often read books.' },
+            { 'pt-BR': 'Nunca leio livros.', en: 'I never read books.' },
+            { 'pt-BR': 'Não leio muitos livros.', en: 'I don’t read many books.' },
+            { 'pt-BR': 'Li um livro ontem.', en: 'I read a book yesterday.' },
+          ],
+          answer: 0,
+          explanation: 'よく com a forma afirmativa é “com frequência”.',
+        },
+        {
+          id: 'amari-q5',
+          prompt: { 'pt-BR': 'Com que forma do verbo あまり combina?', en: 'Which verb form goes with あまり?' },
+          options: [
+            { 'pt-BR': 'a negativa', en: 'the negative' },
+            { 'pt-BR': 'a afirmativa', en: 'the affirmative' },
+            { 'pt-BR': 'só o passado', en: 'only the past' },
+            { 'pt-BR': 'só a pergunta', en: 'only questions' },
+          ],
+          answer: 0,
+          explanation: 'あまり é “não muito” e sempre vem com a negativa: あまり みません, あまり たかくないです.',
+        },
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'mou-mada',
+      title: { 'pt-BR': 'もう e まだ: “já” e “ainda”', en: 'もう and まだ: “already” and “still / not yet”' },
+      summary: {
+        'pt-BR': 'Já almocei; ainda não; não sou mais estudante.',
+        en: 'I’ve already had lunch; not yet; I’m no longer a student.',
+      },
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'もう com a afirmativa é “já”: もう 食べました (já comi). Com a negativa, é “não … mais”: もう 学生じゃないです (não sou mais estudante).',
+        },
+        {
+          kind: 'paragraph',
+          text: 'まだ com a afirmativa é “ainda”: まだ 学生です (ainda sou estudante). “Ainda não fiz” usa まだ + ていません, e a resposta curta é いいえ、まだです.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'もう 昼ごはんを 食べましたか。', reading: 'もう ひるごはんを たべましたか。', romaji: 'mou hirugohan o tabemashita ka', translation: { 'pt-BR': 'Você já almoçou?', en: 'Have you had lunch yet?' } },
+            { japanese: 'はい、もう 食べました。', reading: 'はい、もう たべました。', romaji: 'hai, mou tabemashita', translation: { 'pt-BR': 'Sim, já almocei.', en: 'Yes, I already have.' } },
+            { japanese: 'いいえ、まだです。', romaji: 'iie, mada desu', translation: { 'pt-BR': 'Não, ainda não.', en: 'No, not yet.' } },
+            { japanese: 'まだ 食べていません。', reading: 'まだ たべていません。', romaji: 'mada tabete imasen', translation: { 'pt-BR': 'Ainda não comi.', en: 'I haven’t eaten yet.' } },
+            { japanese: 'まだ 学生です。', reading: 'まだ がくせいです。', romaji: 'mada gakusei desu', translation: { 'pt-BR': 'Ainda sou estudante.', en: 'I am still a student.' } },
+            { japanese: 'もう 学生じゃないです。', reading: 'もう がくせいじゃないです。', romaji: 'mou gakusei ja nai desu', translation: { 'pt-BR': 'Não sou mais estudante.', en: 'I am no longer a student.' } },
+          ],
+        },
+        {
+          kind: 'tip',
+          title: 'Por que não 食べませんでした?',
+          text: '食べませんでした é “não comi”, numa ocasião que já passou (ontem não comi). “Ainda não comi”, com a chance de comer depois, é まだ 食べていません.',
+        },
+      ],
+      quiz: [
+        {
+          id: 'mou-q1',
+          prompt: { 'pt-BR': 'Perguntaram もう たべましたか. Você ainda não comeu. O que responde?', en: 'You are asked もう たべましたか. You haven’t eaten yet. What do you answer?' },
+          options: [ja('いいえ、まだです。'), ja('いいえ、もうです。'), ja('はい、まだです。'), ja('いいえ、たべました。')],
+          answer: 0,
+          explanation: 'A resposta curta para “ainda não” é いいえ、まだです.',
+        },
+        {
+          id: 'mou-q2',
+          prompt: { 'pt-BR': 'Como dizer “Ainda não comi”?', en: 'How do you say “I haven’t eaten yet”?' },
+          options: [ja('まだ たべていません。'), ja('まだ たべませんでした。'), ja('もう たべていません。'), ja('まだ たべました。')],
+          answer: 0,
+          explanation: '“Ainda não” é まだ + ていません. まだ たべませんでした não é como se diz isso, e もう たべていません seria “não como mais”.',
+        },
+        {
+          id: 'mou-q3',
+          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
+          japanese: 'もう がくせいじゃないです。',
+          options: [
+            { 'pt-BR': 'Não sou mais estudante.', en: 'I am no longer a student.' },
+            { 'pt-BR': 'Ainda sou estudante.', en: 'I am still a student.' },
+            { 'pt-BR': 'Já sou estudante.', en: 'I am already a student.' },
+            { 'pt-BR': 'Ainda não sou estudante.', en: 'I am not a student yet.' },
+          ],
+          answer: 0,
+          explanation: 'もう com a negativa é “não … mais”.',
+        },
+        {
+          id: 'mou-q4',
+          prompt: { 'pt-BR': 'Complete: “Você já fez a lição de casa?”', en: 'Fill in: “Have you done your homework yet?”' },
+          japanese: '＿＿ しゅくだいを しましたか。',
+          options: [ja('もう'), ja('まだ'), ja('よく'), ja('あまり')],
+          answer: 0,
+          explanation: '“Já” numa pergunta com o verbo no passado é もう.',
+        },
+        {
+          id: 'mou-q5',
+          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
+          japanese: 'まだ がくせいです。',
+          options: [
+            { 'pt-BR': 'Ainda sou estudante.', en: 'I am still a student.' },
+            { 'pt-BR': 'Já fui estudante.', en: 'I used to be a student.' },
+            { 'pt-BR': 'Não sou mais estudante.', en: 'I am no longer a student.' },
+            { 'pt-BR': 'Logo serei estudante.', en: 'I will soon be a student.' },
+          ],
+          answer: 0,
+          explanation: 'まだ com a afirmativa é “ainda”.',
+        },
+      ],
+    },
+  ],
+};
