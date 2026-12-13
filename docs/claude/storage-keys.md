@@ -14,6 +14,7 @@
 | `sessions` | `StudySessionRecord[]` |
 | `tracing_practice` | `Record<kanaId, number>`: times "mark as practised" was hit |
 | `remote_sync` | `boolean`: local progress was already pushed to the account |
+| `review_cards` | `Record<cardId, ReviewCard>`: spaced review of the JLPT lists (`services/review/`). Ids are `w:<level>:<word id>` (a few JMdict entries are on two levels) and `k:<kanji>`; a card is `{ box, due, seen, lapses }`, `due` a local `YYYY-MM-DD`. Not synced to the account |
 
 **Settings** (`services/settings/settings.local.ts`)
 
