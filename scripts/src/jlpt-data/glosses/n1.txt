@@ -1319,7 +1319,7 @@
 1311820 | しぼう | gordura
 1309140 | しぼう | aspiração, desejo, opção (de escola, carreira)
 1427460 | しぼむ | murchar, encolher, esvaziar (balão)
-1594530 | しまい | fim, término; shimai (dança de nô sem figurino)
+1594530 | しまい | fim, término, encerramento | end, close, finish
 1307620 | しまつ | resolução, providência (para um problema); descarte; desfecho, situação (ruim)
 1005610 | しみじみ | profundamente, intensamente (sentir); com calma
 1391120 | しみる | penetrar, infiltrar-se; arder (ferida, olhos); tocar fundo (emoção)

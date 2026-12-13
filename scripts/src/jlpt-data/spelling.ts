@@ -58,6 +58,7 @@ export const LEFT_OUT: Record<string, string> = {
   'n1 1582390': 'あかがね 銅: 銅 is read どう, on the N2 list.',
   // Rows that repeat the row before them in a rarer spelling.
   'n3 1375610': 'なる 為る: the same word as 成る, the next row; 為る is read する.',
+  'n3 1538900-2': 'ただ 唯: the same word as 只, the row before; both are written ただ.',
   'n1 1593190-2': 'ここ 箇箇: the same word as 個々, the row before.',
 };
 
@@ -121,6 +122,8 @@ export const SPELLINGS: Record<string, string> = {
   '1562510': '賄う', // 費用を賄う
   '1598730 しょしょ': '所々', // read しょしょ it is written in kanji; ところどころ stays in kana
   'n2 2261500': '叔母さん', // the N2 meaning is "younger sister of a parent", like the 叔父さん beside it
+  'n2 2261490-2': 'おじさん', // 小父さん, "middle-aged man"; 伯父さん and 叔父さん beside it stay in kanji
+  'n2 1212670': '馴れる', // the N2 row is "to become tame", which is 馴れる; 慣れる is on the N4 list
   // JMdict lists these first without okurigana; newspapers write them with it.
   '1589110': '押し入れ', // 押入れ
   '1590240': '貸し出し', // 貸出

@@ -1007,8 +1007,7 @@
 1205780 | たしかめる | confirmar, verificar, certificar-se
 1407810 | たしょう | um pouco, um tanto, mais ou menos
 1344410 | たすける | ajudar, salvar, socorrer
-1538900 | ただ | de graça, grátis; só, apenas; comum, normal
-1538900-2 | ただ | só, apenas, simplesmente; comum, normal; mas, porém
+1538900 | ただ | só, apenas, simplesmente; de graça, grátis; comum, normal; mas, porém | only, merely; free of charge; ordinary, common; but, however
 1596950 | たたかい | batalha, luta, combate
 1596960 | たたかう | lutar, combater, batalhar
 1416170 | たたく | bater, golpear (com a mão etc.); criticar duramente
