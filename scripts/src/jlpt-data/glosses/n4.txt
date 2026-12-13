@@ -429,7 +429,7 @@
 1443660 | でんとう | luz elétrica, lâmpada
 1443760 | でんぽう | telegrama
 1440660 | てんらんかい | exposição
-1621470 | と | capital (Tóquio, como região administrativa) | metropolis (Tokyo)
+1621470 | と | metrópole (a divisão administrativa de Tóquio, 東京都) | metropolis (Tokyo as an administrative division, 東京都)
 1454180 | どうぐ | ferramenta
 1449890 | とうとう | finalmente, no fim
 1451490 | どうぶつえん | zoológico
