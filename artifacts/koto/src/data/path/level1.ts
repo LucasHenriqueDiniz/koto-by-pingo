@@ -8,11 +8,18 @@ import { sameInEveryLocale as ja } from '../../strings/locale.ts';
  * Romaji spells particles as they are read: は wa, を o, へ e.
  */
 
-/** Optional deeper study; a link only, nothing copied (the transcript has no licence). */
+/**
+ * Optional deeper study; links only, nothing copied (neither the videos nor the transcript have a licence).
+ * The transcript is a fan's; the channel is Cure Dolly's own.
+ */
 const CURE_DOLLY: ExternalLink[] = [
   {
     href: 'https://kellenok.github.io/cure-script/',
-    label: 'Cure Dolly: a gramática japonesa explicada do zero (transcrição das aulas, em inglês)',
+    label: 'Cure Dolly: a gramática japonesa explicada do zero (transcrição das aulas, feita por fãs, em inglês)',
+  },
+  {
+    href: 'https://www.youtube.com/channel/UCkdmU8hGK4Fg3LghTVtKltQ',
+    label: 'Organic Japanese with Cure Dolly: o canal oficial, com as aulas em vídeo (em inglês)',
   },
 ];
 

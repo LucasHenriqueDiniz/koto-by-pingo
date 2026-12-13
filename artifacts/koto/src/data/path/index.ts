@@ -8,8 +8,7 @@ import { n3 } from './n3.ts';
 import { n2 } from './n2.ts';
 import { n1 } from './n1.ts';
 
-/** A lesson step counts as done from this quiz score up (0–100). */
-export const PASS_SCORE = 80;
+export { PASS_SCORE } from './score.ts';
 
 /** The path, in order. A level appears here only when it has steps or tools: no empty "coming soon" levels. */
 export const PATH_LEVELS: PathLevel[] = [level0, level1, n5, n4, n3, n2, n1];

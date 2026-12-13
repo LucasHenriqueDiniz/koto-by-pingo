@@ -11,6 +11,7 @@ import { pageDescription, pageTitle } from './utils/seo';
 import type { Platform } from './ports/platform';
 import { DEFAULT_LOCALE, type Locale } from './strings/locale';
 import { preloadJlptLists } from './data/jlptLists';
+import { loadPathPages } from './pages/PathRoutes';
 
 /**
  * Build-time prerender entry (scripts/prerender.mjs). Renders one route the way a first-time,
@@ -31,7 +32,7 @@ const platform: Platform = {
  * Call once before rendering.
  */
 export async function prepare(): Promise<void> {
-  await preloadJlptLists();
+  await Promise.all([preloadJlptLists(), loadPathPages()]);
 }
 
 export interface RenderedPage {

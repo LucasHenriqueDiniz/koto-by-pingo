@@ -1,6 +1,11 @@
 import type { path as source } from '../pt-BR/path';
 
 export const path: typeof source = {
+  loading: {
+    text: 'Loading the path…',
+    error: 'The path could not be loaded. Check your connection and try again.',
+    retry: 'Try again',
+  },
   page: {
     seoTitle: 'Japanese learning path: from zero to the JLPT',
     seoDescription:

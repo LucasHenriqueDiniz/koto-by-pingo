@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { useRegisterActiveSession } from '../../contexts/ActiveSessionContext';
-import { PASS_SCORE } from '../../data/path';
+import { PASS_SCORE } from '../../data/path/score';
 import type { QuizQuestion } from '../../types/path';
 
 interface LessonQuizProps {
@@ -139,7 +139,7 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
       {question.japanese && <p className="font-japanese text-2xl text-foreground">{question.japanese}</p>}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {(orders[index] ?? question.options.map((_, i) => i)).map(i => {
+        {(orders[index] ?? question.options.map((_, i) => i)).map((i, position) => {
           const option = question.options[i];
           let cls = 'border-border bg-card hover:bg-muted';
           if (answered) {
@@ -154,7 +154,8 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
               onClick={() => choose(i)}
               disabled={answered}
               className={`border-2 rounded-xl px-4 py-3 text-left text-sm font-semibold transition-all font-japanese ${cls}`}
-              data-testid={`path-quiz-option-${i}`}
+              // The position on screen, not the option's index in the data: index 0 is always the answer.
+              data-testid={`path-quiz-option-${position}`}
             >
               {option[locale]}
             </button>

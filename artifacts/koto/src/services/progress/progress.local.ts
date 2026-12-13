@@ -19,7 +19,7 @@ import type { WordAttemptInput, WeakReason } from '../../types/vocabulary';
 import type { KanaGroup, KanaTrainingMode } from '../../types/kana';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../../types/kanji';
 import type { PathStep, PathStepRecord } from '../../types/path';
-import { PASS_SCORE } from '../../data/path';
+import { PASS_SCORE } from '../../data/path/score';
 
 const KEYS = {
   KANA: 'kana_progress',

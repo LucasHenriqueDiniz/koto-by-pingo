@@ -1067,7 +1067,7 @@ export const n5: PathLevel = {
         {
           kind: 'tip',
           title: 'E na rua?',
-          text: 'Na fala informal você vai ouvir ぜんぜん com frase afirmativa (ぜんぜん いい, “tranquilo, de boa”). Na prova e no japonês cuidado, use ぜんぜん com negativa.',
+          text: 'Na conversa do dia a dia, você vai ouvir ぜんぜん também em frases afirmativas: ぜんぜん いい, “tranquilo, de boa”. Na prova, e sempre que quiser falar com mais cuidado, use ぜんぜん com a negativa.',
         },
       ],
       quiz: [
