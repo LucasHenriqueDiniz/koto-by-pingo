@@ -69,6 +69,7 @@ export const kana: typeof source = {
     almostAfter: '.',
     next: 'Next',
     check: 'Check',
+    playSound: 'Play the sound',
   },
   flashcards: {
     tapToReveal: 'Tap to reveal',
@@ -78,7 +79,6 @@ export const kana: typeof source = {
   },
   listening: {
     prompt: 'Listen and pick the right kana',
-    play: 'Play the sound',
   },
   multipleChoice: {
     prompt: 'Pick the right romaji',
