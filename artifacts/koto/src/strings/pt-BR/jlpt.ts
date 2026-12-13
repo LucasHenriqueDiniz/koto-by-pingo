@@ -13,6 +13,9 @@ export const jlpt = {
     howToUse:
       'Use a lista para conferir o que falta, não para decorar de cima a baixo: as palavras ficam bem mais fáceis quando aparecem em frases.',
     creditsLink: 'Fontes e licenças',
+    dataCredit:
+      'Dados de dicionário: JMdict e KANJIDIC2, do Electronic Dictionary Research and Development Group (EDRDG), sob a licença CC BY-SA 4.0.',
+    dataCreditLink: 'Créditos e licenças',
     loading: 'Carregando a lista…',
     loadError: 'Não foi possível carregar a lista. Confira a conexão e tente de novo.',
     retry: 'Tentar de novo',
@@ -55,8 +58,15 @@ export const jlpt = {
       bluskyo: 'As listas de kanji do JLPT em formato de planilha.',
       kanjivg: 'A ordem dos traços mostrada nos exercícios de kana e kanji.',
     },
-    edrdgStatement:
-      'Este site usa os arquivos JMdict e KANJIDIC2. Eles são propriedade do Electronic Dictionary Research and Development Group e são usados de acordo com a licença do grupo.',
+    // The EDRDG's sample acknowledgement (edrdg.org/edrdg/sample.html), in pieces around its four links.
+    edrdg: {
+      before: 'Este site usa os arquivos de dicionário ',
+      between: ' e ',
+      afterFiles: '. Esses arquivos são propriedade do ',
+      afterGroup: ' e são usados de acordo com a ',
+      licence: 'licença do grupo',
+      end: '.',
+    },
     oursTitle: 'O que o Koto escreveu',
     oursBody:
       'Os significados em português das listas do JLPT foram escritos para o Koto e, como os dados que acompanham, estão sob a licença CC BY-SA 4.0: qualquer pessoa pode copiar e adaptar, desde que dê o crédito e compartilhe sob a mesma licença. As lições, mnemônicos, exercícios e guias do Koto são do Koto.',

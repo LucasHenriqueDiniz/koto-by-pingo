@@ -1,8 +1,17 @@
+import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useStrings } from '../contexts/LocaleContext';
-import { CREDITED_SOURCES, OPEN_DATA_LICENCE } from '../data/credits';
+import { CREDITED_SOURCES, EDRDG_LINKS, OPEN_DATA_LICENCE } from '../data/credits';
 import { JLPT_LISTS } from '../data/jlptLists';
+
+function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+      {children}
+    </a>
+  );
+}
 
 /** /creditos — the open data Koto uses, with authors and licences (JMdict and KANJIDIC2 require it). */
 export function CreditsPage() {
@@ -41,7 +50,17 @@ export function CreditsPage() {
               </li>
             ))}
           </ul>
-          <p className="text-sm text-[--color-text-secondary] leading-relaxed">{t.edrdgStatement}</p>
+          <p className="text-sm text-[--color-text-secondary] leading-relaxed" data-testid="credit-edrdg-statement">
+            {t.edrdg.before}
+            <ExternalLink href={EDRDG_LINKS.jmdict}>JMdict/EDICT</ExternalLink>
+            {t.edrdg.between}
+            <ExternalLink href={EDRDG_LINKS.kanjidic}>KANJIDIC</ExternalLink>
+            {t.edrdg.afterFiles}
+            <ExternalLink href={EDRDG_LINKS.group}>Electronic Dictionary Research and Development Group</ExternalLink>
+            {t.edrdg.afterGroup}
+            <ExternalLink href={EDRDG_LINKS.licence}>{t.edrdg.licence}</ExternalLink>
+            {t.edrdg.end}
+          </p>
         </section>
 
         <section className="space-y-3">

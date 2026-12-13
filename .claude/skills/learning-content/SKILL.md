@@ -42,6 +42,8 @@ that is Japanese uses `sameInEveryLocale('は')`.
 - A gloss line is `id | kana | pt-BR | English`; the English is optional and replaces Waller's when his is wrong.
 - Which spelling a word shows (kanji or kana) is decided in `spelling.ts`; `--spellings` lists every change from
   Waller's spelling.
+- The sources are refreshed once a month, as the EDRDG licence asks: the steps are in `scripts/sources/README.md`
+  ("Monthly update").
 
 The pt-BR text is the source, written for Brazilian beginners. The English is written for an English speaker
 learning Japanese, not translated word for word.

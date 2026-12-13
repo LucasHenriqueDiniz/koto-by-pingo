@@ -6,6 +6,7 @@ import { AdSlot } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
+import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
 import { JLPT_LISTS, isJlptListLevel, loadJlptList, peekJlptList } from '../data/jlptLists';
 import { meaningIn } from '../strings/locale';
 import type { JlptKanji, JlptListData, JlptListLevel, JlptWord } from '../types/jlpt';
@@ -299,6 +300,8 @@ export function JlptListPage() {
         )}
 
         <AdSlot slot="banner" />
+
+        <JlptDataCredit />
       </div>
     </div>
   );
