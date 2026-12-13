@@ -1,0 +1,643 @@
+# pt-BR meanings for the JLPT N4 word list, written for Koto. CC BY-SA 4.0, with the generated data (decision D10).
+# One line per word: id | kana | pt-BR meaning | optional English that replaces Waller's gloss when that one is wrong or unclear.
+# The id is the JMdict sequence number, with -2, -3 for a second or third row of the same entry. The kana must match the source.
+2394370 | あ | ah!, oh! | ah!, oh!
+2085080 | ああ | daquele jeito, assim
+1151120 | あいさつ | cumprimento, saudação | greeting
+1215230 | あいだ | entre; intervalo, durante | between; interval, while
+1284430 | あう | combinar, servir (tamanho)
+1383260 | あかちゃん | bebê
+1352290 | あがる | subir
+1383310 | あかんぼう | bebê
+1586270 | あく | ficar vago, esvaziar | to become vacant, to be free
+1015220 | アクセサリー | acessório, bijuteria
+1352320 | あげる | dar (a alguém)
+1390800 | あさい | raso
+1526960 | あじ | sabor, gosto
+1015840 | アジア | Ásia
+1584660 | あす | amanhã (formal)
+1542070 | あそび | brincadeira, diversão
+1333550 | あつまる | reunir-se, juntar-se
+1333560 | あつめる | juntar, colecionar
+1017330 | アナウンサー | apresentador, locutor
+1929050 | アフリカ | África
+1149830 | アメリカ | Estados Unidos; América
+1323010 | あやまる | pedir desculpas
+1019280 | アルコール | álcool
+1019420 | アルバイト | trabalho de meio período, bico
+1153890 | あんしん | alívio, tranquilidade
+1153930 | あんぜん | segurança; seguro
+1000590 | あんな | daquele tipo, assim
+1154860 | あんない | guiar, mostrar o caminho | guidance, showing around
+1155060 | いか | … ou menos, até | … or less, not more than
+1155090 | いがい | exceto, além de
+1159810 | いがく | medicina (ciência)
+1378520 | いきる | viver
+1156530 | いけん | opinião
+1382440 | いし | pedra
+1195140 | いじめる | maltratar, fazer bullying | to bully, to tease
+1155120 | いじょう | … ou mais, a partir de; é isso (fim) | … or more, not less than; that is all
+1228650 | いそぐ | apressar-se
+1421900 | いたす | fazer (humilde)
+1587290 | いただく | receber (humilde); comer, beber (humilde)
+1576250 | いちど | uma vez
+1164010 | いっしょうけんめい | com todo o esforço
+1165670 | いっぱい | cheio; um copo, uma tigela
+1311450 | いと | linha, fio
+1155180 | いない | dentro de (prazo, limite)
+1442750 | いなか | interior, campo; terra natal
+1222770 | いのる | rezar; desejar
+1000940 | いらっしゃる | estar, vir, ir (respeitoso)
+1357250 | うえる | plantar
+1305700 | うかがう | visitar; perguntar (humilde)
+1588060 | うけつけ | recepção, balcão de atendimento | reception desk
+1329590 | うける | fazer (prova, aula); receber
+1451210 | うごく | mover-se, funcionar
+1172400 | うそ | mentira
+1457730 | うち | dentro; entre; durante
+1408810 | うつ | bater, golpear; digitar
+1486360 | うつくしい | belo, lindo
+1588320 | うつす | copiar; fotografar
+1158210 | うつる | mudar-se, transferir-se
+1562850 | うで | braço
+1310460 | うまい | gostoso; habilidoso
+1550190 | うら | verso, lado de trás
+1588550 | うりば | seção de vendas, balcão
+1219510 | うれしい | feliz, contente
+1001090 | うん | é, sim (informal)
+1172830 | うんてん | dirigir (veículo) | driving
+1172870 | うんてんしゅ | motorista
+1172910 | うんどう | exercício físico | exercise
+1028580 | エスカレーター | escada rolante
+1310530 | えだ | galho
+1588730 | えらぶ | escolher
+1178450 | えんりょ | cerimônia, recusa educada; abster-se | reserve, holding back
+1001180 | おいでになる | estar, vir, ir (respeitoso) | to be, to come, to go (respectful)
+1612770 | おいわい | comemoração; presente de parabéns
+1032030 | オートバイ | moto
+1001640 | おかげ | graças a
+1190860 | おかしい | estranho; engraçado
+1182620 | おく | cem milhões
+1182710 | おくじょう | terraço (no alto do prédio)
+1589030 | おくりもの | presente
+1402730 | おくる | enviar; levar (alguém)
+1589040 | おくれる | atrasar-se
+1223660 | おこす | acordar (alguém); causar
+1589060 | おこなう | realizar, fazer
+1445690 | おこる | ficar bravo, zangar-se
+1589110 | おしいれ | armário embutido (estilo japonês)
+1002170 | おじょうさん | moça; filha (de alguém)
+1002400 | おたく | sua casa (educado)
+1548550 | おちる | cair
+1238840 | おっしゃる | dizer (respeitoso)
+1496480 | おっと | marido
+1270550 | おつり | troco
+1576900 | おと | som, barulho
+1589260 | おとす | deixar cair; perder
+1546880 | おどり | dança
+1538440 | おどる | dançar
+1238680 | おどろく | surpreender-se, assustar-se
+1604135 | おまつり | festival
+1001870 | おみまい | visita a um doente
+1002500 | おみやげ | lembrancinha, presente de viagem
+1309260 | おもいだす | lembrar-se, recordar
+1589350 | おもう | pensar, achar
+1217070 | おもちゃ | brinquedo
+1489340 | おもて | frente; superfície; lado de fora
+1365040 | おや | pai ou mãe; os pais
+1589500 | おりる | descer
+1385910 | おる | dobrar; quebrar (galho, osso)
+1270810 | おれい | agradecimento
+1385920 | おれる | quebrar-se; dobrar-se
+1589590 | おわり | fim
+1036290 | カーテン | cortina
+1201280 | かいがん | litoral, praia
+1198360 | かいぎ | reunião
+1198380 | かいぎしつ | sala de reunião
+1198660 | かいじょう | local do evento
+1198880 | かいわ | conversa
+1221250 | かえり | volta, retorno
+1510650 | かえる | mudar, trocar (algo)
+1192700 | かがく | ciência
+1238550 | かがみ | espelho
+1357210 | かざる | enfeitar, decorar
+1193950 | かじ | incêndio
+1040060 | ガス | gás | gas
+1040250 | ガソリン | gasolina
+1040260 | ガソリンスタンド | posto de gasolina
+1257110 | かたい | duro, firme
+1257110-2 | かたい | duro, rígido
+1257110-3 | かたい | duro; sólido, firme
+1250220 | かたち | forma, formato
+1511790 | かたづける | arrumar, guardar
+1195840 | かちょう | chefe de seção
+1346150 | かつ | vencer, ganhar
+1590480 | かっこう | aparência, jeito
+1192420 | かない | minha esposa (humilde) | (my) wife
+1483190 | かなしい | triste
+1487400 | かならず | sem falta, com certeza
+2429350 | おかねもち | pessoa rica
+1242970 | かねもち | pessoa rica
+1483150 | かのじょ | ela; namorada
+1509290 | かべ | parede
+1279680 | かまう | importar-se, ligar para
+1477950 | かみ | cabelo
+1209240 | かむ | morder, mastigar
+1432850 | かよう | ir com frequência (escola, trabalho)
+1040380 | ガラス | vidro
+1483070 | かれ | ele; namorado
+1483090 | かれら | eles
+1209650 | かわく | secar
+1590770 | かわり | substituto; em vez de
+1510790 | かわる | mudar
+1281020 | かんがえる | pensar, considerar
+1215810 | かんけい | relação
+1213870 | かんごふ | enfermeira
+1214330 | かんたん | simples, fácil
+1221520 | き | ânimo, espírito, disposição
+1220800 | きかい | oportunidade
+1218560 | きけん | perigo; perigoso
+1591150 | きこえる | dar para ouvir, ser ouvido
+1222700 | きしゃ | trem (a vapor)
+1225130 | ぎじゅつ | técnica, tecnologia
+1222840 | きせつ | estação do ano
+1223021 | きそく | regra, regulamento
+1003430 | きっと | com certeza
+1258710 | きぬ | seda
+1262530 | きびしい | rigoroso, severo
+1222590 | きぶん | humor, como a pessoa se sente
+1591420 | きまる | ser decidido
+1247250 | きみ | você (informal)
+1254180 | きめる | decidir
+1591430 | きもち | sentimento; sensação
+1423240 | きもの | quimono
+1226630 | きゃく | cliente; visita
+1228560 | きゅう | repentino; urgente; íngreme
+1228690 | きゅうこう | trem expresso
+1236950 | きょういく | educação
+1237030 | きょうかい | igreja
+1234140 | きょうそう | competição
+1238410 | きょうみ | interesse
+1242350 | きんじょ | vizinhança
+1592500 | ぐあい | estado, condição (de saúde)
+1245470 | くうき | ar; clima (de um lugar)
+1245570 | くうこう | aeroporto
+1401910 | くさ | grama, capim
+1184280 | くださる | dar (a mim; respeitoso)
+1592270 | くび | pescoço
+1173100 | くも | nuvem
+1483540 | くらべる | comparar
+1269130 | くれる | dar (a mim)
+1514960 | くれる | escurecer; terminar (dia, ano)
+1247260 | くん | sufixo para meninos e colegas
+1533820 | け | pelo, cabelo
+1252090 | けいかく | plano | plan
+1251270 | けいけん | experiência | experience
+1251320 | けいざい | economia
+1252390 | けいさつ | polícia
+1047860 | ケーキ | bolo
+1200220 | けが | ferimento, machucado | injury
+1250870 | けしき | paisagem, vista
+1350080 | けしゴム | borracha (de apagar)
+1185290 | げしゅく | pensão, quarto alugado
+1254130 | けっして | nunca, de jeito nenhum (com negativo)
+2853889 | けれど | mas, porém
+2853889-2 | けれども | mas, porém
+1261190 | げんいん | causa
+1257040 | けんか | briga | quarrel, fight
+1258520 | けんきゅう | pesquisa
+1258570 | けんきゅうしつ | laboratório; sala de pesquisa
+1260000 | けんぶつ | passeio turístico, visita
+1307770 | こ | criança, filho
+1004310 | こう | assim, deste jeito
+1282490 | こうがい | subúrbio, arredores
+1282260 | こうぎ | palestra, aula (na faculdade)
+1278040 | こうぎょう | indústria
+1283500 | こうこう | ensino médio (escola)
+1283510 | こうこうせい | aluno do ensino médio
+1578700 | こうじょう | fábrica
+1279590 | こうちょう | diretor (de escola)
+1272280 | こうつう | trânsito, transporte
+1282340 | こうどう | auditório
+1283860 | こうとうがっこう | escola de ensino médio
+1274820 | こうむいん | funcionário público
+1286400 | こくさい | internacional
+1360480 | こころ | coração, mente
+1270390 | ごしゅじん | marido (de alguém)
+1267180 | こしょう | defeito, pane | breakdown, being out of order
+1593570 | ごぞんじ | saber, conhecer (respeitoso) | knowing (respectful)
+1449530 | こたえ | resposta
+1593590 | ごちそう | banquete; comida farta
+2524270 | こと | coisa, assunto, fato
+1348530 | ことり | passarinho
+1004690 | このあいだ | outro dia, recentemente
+1004710 | このごろ | ultimamente, hoje em dia
+1295530 | こまかい | miúdo, detalhado
+1369900 | ごみ | lixo
+1593410 | こむ | estar lotado
+1508750 | こめ | arroz (cru)
+2217040 | ごらんになる | ver (respeitoso)
+1004790 | これから | de agora em diante
+1593480 | こわい | assustador; ter medo
+1199890 | こわす | quebrar (algo)
+1199900 | こわれる | quebrar-se, estragar
+1051970 | コンサート | show, concerto
+1289370 | こんど | desta vez; da próxima vez
+1053350 | コンピュータ | computador
+1053350-2 | コンピューター | computador
+1289520 | こんや | hoje à noite
+1293780 | さいきん | ultimamente, recentemente
+1293810 | さいご | último, final
+1293990 | さいしょ | primeiro, início
+1297110 | さか | ladeira
+1593670 | さがす | procurar
+1184160 | さがる | descer, baixar
+1379750 | さかん | próspero, popular, animado
+1184170 | さげる | baixar, abaixar
+1291270 | さしあげる | dar (humilde)
+1005180 | さっき | agora há pouco
+1579720 | さびしい | solitário, triste
+1293640 | さらいげつ | daqui a dois meses
+1293650 | さらいしゅう | daqui a duas semanas
+1057850 | サラダ | salada
+1403040 | さわぐ | fazer barulho, agitar-se
+1357980 | さわる | tocar (em algo)
+1303770 | さんぎょう | indústria (setor)
+1058480 | サンダル | sandália
+1058580 | サンドイッチ | sanduíche
+1304680 | ざんねん | que pena; lamentável
+1308090 | し | cidade (município)
+1315130 | じ | letra, caractere
+1312420 | しあい | partida, jogo
+1594110 | しかた | jeito, maneira
+1394730 | しかる | dar bronca, repreender | to scold
+1312350 | しけん | prova, exame
+1313850 | じこ | acidente
+1421210 | じしん | terremoto
+1316300 | じだい | época, era
+1185930 | したぎ | roupa íntima
+1310260 | したく | preparação, aprontar-se | preparation
+1594400 | しっかり | firme; com seriedade
+1320140 | しっぱい | fracasso, erro
+1595270 | じてん | dicionário
+1490670 | しなもの | mercadoria, produto
+1304420 | しばらく | por um tempo; há quanto tempo
+1446760 | しま | ilha
+1308690 | しみん | cidadão (do município)
+1314400 | じむしょ | escritório
+1322700 | しゃかい | sociedade
+1322920 | しゃちょう | presidente da empresa
+1323500 | じゃま | atrapalhar; incômodo
+1065680 | ジャム | geleia
+1318720 | じゆう | liberdade; livre
+1333090 | しゅうかん | costume, hábito
+1334080 | じゅうしょ | endereço
+1335440 | じゅうどう | judô
+1335080 | じゅうぶん | suficiente, bastante
+1339460 | しゅっせき | presença, comparecer | attendance
+1340000 | しゅっぱつ | partida, sair (de viagem) | departure
+1329000 | しゅみ | hobby, passatempo
+1341670 | じゅんび | preparação, preparar | preparation
+1351430 | しょうかい | apresentação (de alguém)
+1347870 | しょうがっこう | escola primária
+1348430 | しょうせつ | romance (livro)
+1349610 | しょうたい | convite, convidar | invitation
+1349480 | しょうち | estar ciente; concordar
+1347710 | しょうらい | futuro
+1358490 | しょくじ | refeição | meal
+1358680 | しょくりょうひん | alimentos, mantimentos
+1345250 | じょせい | mulher
+1420410 | しらせる | avisar, informar
+1429060 | しらべる | pesquisar, investigar
+1367300 | じんこう | população
+1364670 | じんじゃ | santuário xintoísta
+1365250 | しんせつ | gentil, prestativo
+1360930 | しんぱい | preocupação, preocupar-se | worry
+1362400 | しんぶんしゃ | empresa de jornal
+1371320 | すいえい | natação
+1371920 | すいどう | água encanada
+1372800 | ずいぶん | bastante, muito
+1372980 | すうがく | matemática
+1066680 | スーツ | terno
+1066690 | スーツケース | mala (de viagem)
+1195970 | すぎる | passar (de); exceder
+1586265 | すく | esvaziar, ficar vazio; ter fome (おなかがすく)
+1068550 | スクリーン | tela (de cinema)
+1374550 | すごい | incrível; muito
+1365980 | すすむ | avançar, progredir
+1006110 | すっかり | completamente
+1006140 | すっと | de repente; suavemente; aliviado | quickly, smoothly; refreshed
+1070280 | ステーキ | bife
+1322320 | すてる | jogar fora
+1070650 | ステレオ | aparelho de som
+1291500 | すな | areia
+1397300 | すばらしい | maravilhoso
+1208640 | すべる | escorregar, deslizar
+1246440 | すみ | canto (de um cômodo)
+1295070 | すむ | terminar, resolver-se
+1567450 | すり | batedor de carteira
+1006280 | すると | então, aí
+1378860 | せいかつ | vida, dia a dia | daily life, living
+1378990 | せいさん | produção | production
+1375970 | せいじ | política
+1381100 | せいよう | Ocidente
+1373860 | せかい | mundo
+1382250 | せき | assento, lugar
+1386460 | せつめい | explicação
+1472800 | せなか | costas
+1374530 | ぜひ | sem falta, de qualquer jeito
+1374300 | せわ | cuidado, ajuda (cuidar de alguém) | care, looking after
+1391780 | せん | linha
+1395620 | ぜんぜん | nem um pouco (com negativo) | not at all (with a negative)
+1390360 | せんそう | guerra
+1388410 | せんぱい | veterano (na escola, no trabalho)
+1006610 | そう | assim; é mesmo
+1401210 | そうだん | conversa para pedir conselho | consultation
+1160570 | そだてる | criar, educar (filhos, plantas)
+1405890 | そつぎょう | formatura
+1396840 | そふ | meu avô
+1075500 | ソフト | software; macio | software; soft
+1396860 | そぼ | minha avó
+1007000 | それで | por isso; e então
+1007040 | それに | além disso
+1007060 | それほど | tanto assim
+1345605 | そろそろ | daqui a pouco; já está na hora
+1007130 | そんな | desse tipo, assim
+2008740 | そんなに | tanto assim
+1411300 | たいいん | alta do hospital | leaving hospital
+1413260 | だいがくせい | universitário
+1413940 | だいじ | importante, precioso
+1414470 | だいたい | mais ou menos, em geral
+1414580 | たいてい | geralmente
+1075940 | タイプ | tipo
+1414920 | だいぶ | bastante, consideravelmente
+1596780 | たいふう | tufão
+1445790 | たおれる | cair, desabar; desmaiar | to fall over, to collapse
+1007310 | だから | por isso
+1596930 | たしか | certo; se não me engano
+1404700 | たす | somar, acrescentar
+1518070 | たずねる | visitar
+1369940 | たずねる | perguntar
+1376600 | ただしい | correto
+1356750 | たたみ | tatame
+1551530 | たてる | levantar, pôr de pé; fazer (plano)
+1257330 | たてる | construir
+1556370 | たとえば | por exemplo
+1416700 | たな | prateleira
+1207250 | たのしみ | expectativa boa, algo a aguardar com alegria
+1207270 | たのしむ | divertir-se, aproveitar
+1634500 | たまに | de vez em quando
+1157080 | ため | para (finalidade); por causa de
+1409110 | だめ | não pode; não presta
+1404740 | たりる | ser suficiente
+1420160 | だんせい | homem
+1419860 | だんぼう | aquecimento (de ambiente)
+1255060 | ち | sangue
+1077550 | チェック | verificação, checar | check
+1554820 | ちから | força
+1007560 | ちっとも | nem um pouco (com negativo)
+1007660 | ちゃん | sufixo carinhoso (crianças, amigos próximos) | suffix for children and close friends
+1426530 | ちゅうい | atenção, cuidado; aviso
+1423650 | ちゅうがっこう | escola de ensino fundamental II
+1426590 | ちゅうしゃ | injeção
+1426920 | ちゅうしゃじょう | estacionamento
+1421540 | ちり | geografia
+1597780 | つかまえる | pegar, capturar
+1255430 | つき | lua; mês
+1495740 | つく | grudar, ficar preso; acender (luz)
+1433680 | つける | deixar de molho; fazer conserva
+1444980 | つごう | conveniência, disponibilidade
+1441870 | つたえる | transmitir, passar (um recado)
+1405790 | つづく | continuar (sozinho)
+1405800 | つづける | continuar (algo)
+1584060 | つつむ | embrulhar
+1294330 | つま | minha esposa
+1382980 | つもり | intenção, plano
+1434120 | つる | pescar
+1559290 | つれる | levar junto (pessoa, animal)
+1427360 | ていねい | educado; cuidadoso
+1079290 | テキスト | livro didático; texto
+1437450 | てきとう | adequado; de qualquer jeito
+1340460 | できるだけ | o máximo possível
+1328190 | てつだう | ajudar
+1080000 | テニス | tênis (esporte)
+1328090 | てぶくろ | luva
+1315240 | てら | templo budista
+1441390 | てん | ponto; nota (de prova)
+1440670 | てんいん | atendente de loja
+1438770 | てんきよほう | previsão do tempo
+1443660 | でんとう | luz elétrica, lâmpada
+1443760 | でんぽう | telegrama
+1440660 | てんらんかい | exposição
+1621470 | と | metrópole (a divisão administrativa de Tóquio, 東京都) | metropolis (Tokyo as an administrative division, 東京都)
+1454180 | どうぐ | ferramenta
+1449890 | とうとう | finalmente, no fim
+1451490 | どうぶつえん | zoológico
+1177820 | とおく | longe, ao longe
+1433030 | とおる | passar (por)
+1454670 | とくに | especialmente
+1455280 | とくべつ | especial
+1349410 | とこや | barbearia
+1582200 | とちゅう | no meio do caminho
+1454750 | とっきゅう | trem expresso limitado
+1457210 | とどける | entregar; registrar (na polícia, prefeitura) | to deliver; to report
+1474850 | とまる | hospedar-se, pernoitar
+1310670 | とめる | parar (algo)
+1326830 | とりかえる | trocar
+1599340 | どろぼう | ladrão
+1009320 | どんどん | cada vez mais, rapidamente
+1599390 | なおす | consertar; corrigir
+2846390 | なおる | ser consertado
+1599400 | なおる | sarar, curar-se
+1599420 | なかなか | bastante; não … facilmente (com negativo)
+1229840 | なく | chorar
+1529550 | なくなる | sumir, acabar
+1518540 | なくなる | falecer
+1447000 | なげる | jogar, arremessar
+1157090 | なさる | fazer (respeitoso)
+1532910 | なる | tocar, soar
+1375620 | なるべく | o máximo possível
+1375820 | なるほど | entendi; faz sentido
+1212670 | なれる | acostumar-se
+1599760 | におい | cheiro
+1244310 | にがい | amargo
+1599800 | にかいだて | de dois andares
+1450330 | にげる | fugir
+1463930 | にっき | diário
+1465720 | にゅういん | internação (no hospital) | hospitalisation
+1465850 | にゅうがく | entrada na escola, matrícula | entering a school
+1314600 | にる | parecer-se com
+1367120 | にんぎょう | boneca, boneco
+1448440 | ぬすむ | roubar
+1444270 | ぬる | passar (pomada), pintar
+1467620 | ぬれる | molhar-se
+1600160 | ねだん | preço
+1467710 | ねつ | febre; calor
+1467910 | ねっしん | dedicado, empenhado | enthusiastic, eager
+1360320 | ねぼう | dormir demais, perder a hora
+1529330 | ねむい | com sono
+1529390 | ねむる | dormir
+1304510 | のこる | sobrar, ficar
+1600280 | のど | garganta
+1600470 | のりかえる | fazer baldeação, trocar de condução
+1600530 | のりもの | meio de transporte, veículo
+1546550 | は | folha
+1355810 | ばあい | caso, situação
+1100810 | パート | emprego de meio período | part-time job
+1473230 | ばい | dobro; vezes (três vezes mais)
+1472270 | はいけん | ver (humilde)
+1313080 | はいしゃ | dentista
+1172660 | はこぶ | carregar, transportar
+1307550 | はじめる | começar (algo)
+1355850 | ばしょ | lugar, local
+1476430 | はず | deve ser, era para (ser)
+1421630 | はずかしい | envergonhado; vergonhoso
+1101570 | パソコン | computador pessoal
+1477170 | はつおん | pronúncia
+1010150 | はっきり | claramente
+1194660 | はなみ | ver as flores de cerejeira, hanami
+1555440 | はやし | bosque | woods, grove
+1501620 | はらう | pagar
+1482340 | ばんぐみ | programa (de TV, de rádio)
+1480670 | はんたい | oposição, ser contra; o contrário
+1096770 | ハンドバッグ | bolsa (de mão) | handbag
+1463770 | ひ | dia; sol
+1193610 | ひ | fogo
+1106400 | ピアノ | piano
+1556630 | ひえる | esfriar, ficar gelado
+1272780 | ひかり | luz
+1272820 | ひかる | brilhar
+1601650 | ひきだし | gaveta | drawer
+1601660 | ひきだす | sacar (dinheiro); puxar para fora
+1601810 | ひげ | barba
+1485520 | ひこうじょう | aeroporto, campo de pouso
+1227370 | ひさしぶり | depois de muito tempo; quanto tempo!
+1486460 | びじゅつかん | museu de arte
+1484930 | ひじょうに | extremamente
+1226360 | びっくり | levar um susto, surpreender-se | to be surprised
+1169340 | ひっこす | mudar de casa
+1487660 | ひつよう | necessário
+1602060 | ひどい | terrível, cruel
+1202440 | ひらく | abrir; realizar (evento)
+1106010 | ビル | prédio (edifício) | building
+1581710 | ひるま | durante o dia
+1426290 | ひるやすみ | intervalo do almoço
+1332570 | ひろう | pegar (do chão), recolher
+1108180 | ファックス | fax
+1602440 | ふえる | aumentar
+1362640 | ふかい | fundo, profundo
+1501350 | ふくざつ | complicado
+1500800 | ふくしゅう | revisão (do que já estudou)
+1499460 | ぶちょう | gerente de departamento
+1497190 | ふつう | normal, comum; trem parador
+1499230 | ぶどう | uva
+1408220 | ふとる | engordar
+1496890 | ふとん | futon (colchão japonês)
+1602800 | ふね | barco, navio
+1494860 | ふべん | inconveniente
+1450270 | ふむ | pisar
+1282770 | ふりだす | começar a chover
+1116840 | プレゼント | presente
+1505120 | ぶんか | cultura
+1505190 | ぶんがく | literatura
+1505600 | ぶんぽう | gramática
+1509430 | べつ | outro, separado, diferente
+1120010 | ベル | campainha, sino
+1510640 | へん | estranho
+1512220 | へんじ | resposta
+1520120 | ぼうえき | comércio exterior
+1516750 | ほうそう | transmissão (rádio, TV) | broadcast
+1517480 | ほうりつ | lei
+1521400 | ぼく | eu (usado por homens e meninos)
+1376310 | ほし | estrela
+1436510 | ほど | cerca de; tanto quanto
+1522050 | ほとんど | quase tudo, quase
+1603550 | ほめる | elogiar
+1523400 | ほんやく | tradução
+1302070 | まいる | ir, vir (humilde)
+1497980 | まける | perder (jogo, disputa)
+1364360 | まじめ | sério, dedicado
+1387240 | まず | primeiro, antes de tudo
+1524990 | または | ou
+1215330 | まちがえる | errar, confundir
+1215260 | まにあう | chegar a tempo
+1604290 | まわり | arredores, em volta
+1604300 | まわる | girar; dar a volta
+1526920 | まんが | mangá, quadrinhos
+1604350 | まんなか | bem no meio
+1259140 | みえる | dar para ver, ser visível
+1267280 | みずうみ | lago
+1527040 | みそ | missô (pasta de soja)
+1604550 | みつかる | ser encontrado
+1604570 | みつける | encontrar, achar
+1202150 | みな | todos
+1279990 | みなと | porto
+1604800 | むかう | ir em direção a; ficar de frente para
+1253190 | むかえる | receber, ir buscar (alguém)
+1382370 | むかし | antigamente
+1426680 | むし | inseto
+1404390 | むすこ | filho
+1531190 | むすめ | filha
+1530970 | むり | impossível; forçado
+1346370 | めしあがる | comer, beber (respeitoso) | to eat, to drink (respectful)
+1431850 | めずらしい | raro, incomum
+1362950 | もうしあげる | dizer (humilde)
+1363090 | もうす | chamar-se, dizer (humilde)
+2015610 | もうすぐ | daqui a pouco
+2607730 | もし | se (hipótese)
+1535780 | もちろん | claro, com certeza
+1293700 | もっとも | o mais | most
+1535880 | もどる | voltar
+1534870 | もめん | algodão
+1535910 | もらう | receber
+1362490 | もり | floresta
+1350600 | やく | assar, grelhar
+1538130 | やくそく | promessa; compromisso marcado
+1537980 | やくにたつ | ser útil
+1350610 | やける | queimar; ficar assado
+1539040 | やさしい | gentil, carinhoso
+1605510 | やせる | emagrecer
+1012800 | やっと | finalmente
+2772770 | やはり | como eu pensava; afinal
+1012810 | やっぱり | como eu pensava; afinal (informal)
+1310640 | やむ | parar (chuva, vento)
+1310680 | やめる | parar, largar
+1605630 | やわらかい | macio, mole
+1448580 | ゆ | água quente
+1538820 | ゆしゅつ | exportação | export
+1538870 | ゆにゅう | importação | import
+1309650 | ゆび | dedo
+1310050 | ゆびわ | anel
+1529410 | ゆめ | sonho
+1545710 | ゆれる | balançar, tremer
+1546200 | よう | assunto, compromisso | something to do, errand
+1546220 | ようい | preparação
+1546300 | ようじ | compromisso, coisa a fazer
+1179005 | よごれる | sujar-se
+1543070 | よしゅう | estudar antes da aula
+1543240 | よてい | plano, programação
+1543750 | よやく | reserva
+1219680 | よる | passar em, dar uma passada
+1218760 | よろこぶ | alegrar-se
+1224880 | よろしい | está bem (formal)
+1550140 | りゆう | motivo
+1549660 | りよう | uso, utilização
+1554010 | りょうほう | os dois, ambos
+1553130 | りょかん | hospedaria japonesa, ryokan
+1552760 | るす | ausência (não estar em casa)
+1557290 | れいぼう | ar-condicionado (resfriamento)
+1558050 | れきし | história
+1145130 | レジ | caixa (registradora)
+1145990 | レポート | relatório; trabalho escrito
+1145990-2 | リポート | relatório; reportagem
+1559900 | れんらく | contato, avisar
+1148520 | ワープロ | processador de texto
+1501660 | わかす | ferver (água)
+1606590 | わかれる | separar-se, despedir-se
+1606680 | わく | ferver; empolgar-se
+1538330 | わけ | motivo, razão
+1519230 | わすれもの | objeto esquecido
+1351360 | わらう | rir, sorrir
+1606810 | わりあい | proporção; relativamente
+1208020 | われる | quebrar-se, rachar
+2005990 | およぎかた | jeito de nadar

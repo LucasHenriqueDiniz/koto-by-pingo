@@ -1,0 +1,687 @@
+# pt-BR meanings for the JLPT N5 word list, written for Koto. CC BY-SA 4.0, with the generated data (decision D10).
+# One line per word: id | kana | pt-BR meaning | optional English that replaces Waller's gloss when that one is wrong or unclear.
+# The id is the JMdict sequence number, with -2, -3 for a second or third row of the same entry. The kana must match the source.
+1198180 | あう | encontrar (alguém)
+1381380 | あお | azul
+1381390 | あおい | azul
+2013900 | あか | vermelho
+1383240 | あかい | vermelho
+1532350 | あかるい | claro, iluminado; alegre
+1332650 | あき | outono
+1586270 | あく | abrir (sozinho), estar aberto | to open, to be open
+1202450 | あける | abrir (algo)
+1352320 | あげる | dar (a alguém); levantar
+1428280 | あさ | manhã
+1586330 | あさごはん | café da manhã
+1584640 | あさって | depois de amanhã
+1404630 | あし | pé, perna
+1584660 | あした | amanhã
+1000320 | あそこ | lá (longe de nós dois)
+1542160 | あそぶ | brincar, se divertir; passear
+1586420 | あたたかい | quentinho, ameno (clima)
+1582310 | あたま | cabeça
+1361490 | あたらしい | novo
+1483185 | あちら | lá, aquele lado (formal)
+1343460 | あつい | quente (clima)
+1467720 | あつい | quente (ao toque)
+1275320 | あつい | grosso, espesso | thick
+1483185-2 | あっち | lá, aquele lado (informal)
+1269320 | あと | depois; atrás
+1223615 | あなた | você
+1249900 | あに | meu irmão mais velho
+1307630 | あね | minha irmã mais velha
+1000430 | あの | aquele, aquela (longe de nós dois) | that (over there)
+1017760 | アパート | apartamento
+1547450 | あびる | tomar (banho de chuveiro); banhar-se
+1218380 | あぶない | perigoso
+1213400 | あまい | doce
+1584930 | あまり | não muito (com verbo negativo)
+1171900 | あめ | chuva
+1153520 | あめ | bala, doce
+1390930 | あらう | lavar
+1296400 | ある | haver, existir (coisas) | to be, to exist (things)
+1514320 | あるく | andar, caminhar
+2847612 | あれ | aquilo (longe de nós dois)
+2820690 | いい | bom
+1605820 | よい | bom
+1583250 | いいえ | não
+1587040 | いう | dizer
+1191730 | いえ | casa
+2845606 | いかが | que tal? (formal) | how about? (polite)
+1578850 | いく | ir
+1219960 | いくつ | quantos?; quantos anos?
+1219980 | いくら | quanto custa?
+1421700 | いけ | lago, lagoa
+1159980 | いしゃ | médico
+1157070 | いす | cadeira
+1519290 | いそがしい | ocupado, atarefado | busy
+1432680 | いたい | dolorido; “ai!”
+1160790 | いち | um
+1576260 | いちにち | um dia; o dia todo | one day, all day
+1165970 | いちばん | o mais; primeiro lugar
+1188760 | いつ | quando?
+1268570 | いつか | dia cinco; cinco dias
+1163400 | いっしょ | junto
+1268070 | いつつ | cinco (coisas)
+1188890 | いつも | sempre
+1258330 | いぬ | cachorro
+1288850 | いま | agora
+1156800 | いみ | significado
+1524590 | いもうと | irmã mais nova
+1587610 | いや | desagradável; não querer | unpleasant, disliked
+1582820 | いりぐち | entrada
+1577980 | いる | estar, existir (pessoas e animais) | to be, to exist (people and animals)
+1546640 | いる | precisar
+1465610 | いれる | pôr dentro, colocar
+1357600 | いろ | cor
+1587850 | いろいろ | vários, diversos
+1352130 | うえ | em cima; acima
+1269410 | うしろ | atrás
+1475480 | うすい | fino; fraco, ralo
+1193180 | うた | canção
+1588120 | うたう | cantar
+1378690 | うまれる | nascer
+1201190 | うみ | mar
+1473950 | うる | vender
+1481920 | うるさい | barulhento; chato
+1580340 | うわぎ | casaco, jaqueta
+1202270 | え | desenho, pintura
+1173720 | えいが | filme
+1173750 | えいがかん | cinema
+1174420 | えいご | inglês (língua)
+1001140 | ええ | sim (informal)
+1175140 | えき | estação
+1030630 | エレベーター | elevador
+1178590 | えんぴつ | lápis
+1486650 | おいしい | gostoso, delicioso
+1407460 | おおい | muitos, numeroso
+1588880 | おおきい | grande
+1412890 | おおきな | grande (antes de substantivo)
+1414220 | おおぜい | muita gente
+1002650 | おかあさん | mãe (de alguém; ou ao chamar a sua)
+1001710 | おかし | doce, guloseima
+1001820 | おかね | dinheiro
+1223640 | おきる | acordar, levantar-se
+1421850 | おく | pôr, colocar
+1179330 | おくさん | esposa (de alguém)
+1329015 | おさけ | bebida alcoólica; saquê
+1299685 | おさら | prato
+1002320 | おじいさん | avô; senhor idoso
+1236900 | おしえる | ensinar; contar, informar
+2261490 | おじさん | tio; senhor de meia-idade
+1180470 | おす | empurrar; apertar (botão)
+1421970 | おそい | atrasado, tarde; lento
+1002430 | おちゃ | chá (verde)
+1002100 | おてあらい | banheiro
+1002590 | おとうさん | pai (de alguém; ou ao chamar o seu)
+1581930 | おとうと | irmão mais novo
+1419990 | おとこ | homem
+1420010 | おとこのこ | menino
+1576050 | おととい | anteontem
+1576060 | おととし | ano retrasado
+1414170 | おとな | adulto
+1002610 | おなか | barriga
+1451750 | おなじ | igual, o mesmo
+1001830 | おにいさん | irmão mais velho (de alguém; ou ao chamar o seu)
+1001990 | おねえさん | irmã mais velha (de alguém; ou ao chamar a sua)
+1002330 | おばあさん | avó; senhora idosa
+2261500 | おばさん | tia; senhora de meia-idade
+2220600 | おふろ | banho (de banheira); banheira
+1513065 | おべんとう | marmita, bentô
+1206050 | おぼえる | memorizar, lembrar
+1002120 | おまわりさん | policial (forma amigável)
+1335750 | おもい | pesado
+1533580 | おもしろい | interessante, divertido
+1174340 | およぐ | nadar
+1589500 | おりる | descer (de veículo, de escada)
+1589600 | おわる | terminar
+1183720 | おんがく | música
+1344930 | おんな | mulher
+1344970 | おんなのこ | menina
+1203620 | がいこく | país estrangeiro
+1203650 | がいこくじん | estrangeiro (pessoa)
+1198550 | かいしゃ | empresa
+1203090 | かいだん | escada
+1589730 | かいもの | compras
+1473740 | かう | comprar
+1512130 | かえす | devolver
+1221270 | かえる | voltar (para casa)
+1207590 | かかる | levar (tempo), custar (dinheiro)
+1260490 | かぎ | chave
+1343950 | かく | escrever
+1206900 | がくせい | estudante
+1207610 | かける | ligar (por telefone); pendurar
+1301940 | かさ | guarda-chuva
+1411160 | かす | emprestar (a alguém)
+1499720 | かぜ | vento
+1583720 | かぜ | resfriado
+1192150 | かぞく | família
+1516925 | かた | pessoa (educado); jeito de fazer
+1206730 | がっこう | escola
+1037670 | カップ | xícara, copo
+1192280 | かてい | lar, família
+1206110 | かど | esquina; canto
+1208910 | かばん | bolsa, mochila
+1194870 | かびん | vaso de flores
+1311530 | かみ | papel
+1038350 | カメラ | câmera
+1194290 | かようび | terça-feira
+1365850 | からい | apimentado; salgado
+1409140 | からだ | corpo
+1323560 | かりる | pegar emprestado
+1252560 | かるい | leve
+1039140 | カレー | curry
+1039220 | カレンダー | calendário
+1390020 | かわ | rio
+1390020-2 | かわ | rio (grande)
+1577200 | かわいい | fofo, bonitinho
+1213170 | かんじ | kanji
+1534520 | き | árvore; madeira
+1576760 | きいろ | amarelo (cor)
+1182030 | きいろい | amarelo
+1350040 | きえる | apagar-se, sumir
+1591110 | きく | ouvir, escutar; perguntar
+1520670 | きた | norte
+1042820 | ギター | violão, guitarra
+1178940 | きたない | sujo
+1226440 | きっさてん | cafeteria
+1385070 | きって | selo (postal)
+1385170 | きっぷ | bilhete, passagem
+1579260 | きのう | ontem
+1578150 | きゅう | nove
+1578150-2 | く | nove
+1231580 | ぎゅうにく | carne bovina
+1231590 | ぎゅうにゅう | leite
+1579110 | きょう | hoje
+1237150 | きょうしつ | sala de aula
+1249960 | きょうだい | irmãos
+1231690 | きょねん | ano passado
+1257240 | きらい | não gostar de; detestado | disliked
+1384830 | きる | cortar
+1423000 | きる | vestir (camisa, casaco, vestido) | to wear (from the shoulders down)
+1591900 | きれい | bonito; limpo
+1042610 | キロ | quilo; quilômetro
+1042620 | キログラム | quilograma
+1042650 | キロメートル | quilômetro
+1243490 | ぎんこう | banco (de dinheiro)
+1243320 | きんようび | sexta-feira
+1538160 | くすり | remédio
+1184270 | ください | por favor, me dê
+1193060 | くだもの | fruta
+1275640 | くち | boca
+1246700 | くつ | sapato
+1246740 | くつした | meia
+1592250 | くに | país
+1592340 | くもり | tempo nublado
+1457560 | くもる | ficar nublado
+1154330 | くらい | escuro | dark
+1044070 | クラス | turma, classe
+1046810 | グラム | grama (peso)
+1547720 | くる | vir
+1323080 | くるま | carro
+1287410 | くろ | preto (cor)
+1287420 | くろい | preto
+1252330 | けいかん | policial
+1579100 | けさ | hoje de manhã
+1350110 | けす | apagar; desligar
+1254760 | けっこう | ótimo; já basta (recusando)
+1254790 | けっこん | casamento
+1255890 | げつようび | segunda-feira
+1263400 | げんかん | entrada (da casa), hall
+1260720 | げんき | saudável, bem-disposto
+1268060 | ご | cinco
+1273270 | こうえん | parque
+1592970 | こうさてん | cruzamento
+1280770 | こうちゃ | chá preto
+1272500 | こうばん | posto policial
+1380440 | こえ | voz
+1049000 | コート | casaco; quadra (de tênis)
+1049180 | コーヒー | café
+1288810 | ここ | aqui
+1268990 | ごご | tarde (depois do meio-dia)
+1243850 | ここのか | dia nove; nove dias
+1243600 | ここのつ | nove (coisas)
+1269060 | ごぜん | manhã (antes do meio-dia)
+1449540 | こたえる | responder
+1004500 | こちら | aqui, este lado; esta pessoa (formal)
+1004500-2 | こっち | aqui, este lado (informal)
+2846389 | コップ | copo
+1579130 | ことし | este ano
+1264540 | ことば | palavra; língua
+1307850 | こども | criança
+1582920 | この | este, esta
+1270590 | ごはん | arroz cozido; refeição
+1050590 | コピー | cópia; xerox | copy, photocopy
+1289590 | こまる | ter um problema, ficar em apuros
+2216120 | これ | isto
+1289100 | こんげつ | este mês
+1289220 | こんしゅう | esta semana
+1004880 | こんな | assim, deste tipo
+1289470 | こんばん | hoje à noite
+1005110 | さあ | bem…; vamos!
+1296970 | さいふ | carteira
+1578010 | さかな | peixe
+1387210 | さき | antes; à frente; ponta
+1297210 | さく | florescer
+1297960 | さくぶん | redação
+1291330 | さす | abrir (guarda-chuva) | to put up (an umbrella)
+1299400 | ざっし | revista
+1291600 | さとう | açúcar
+1210360 | さむい | frio (clima)
+1293660 | さらいねん | daqui a dois anos
+1579350 | さん | três
+1303620 | さんぽ | passeio, caminhada | a walk, a stroll
+1579470 | し | quatro
+1579470-2 | よん | quatro
+1576630 | しお | sal
+1505990 | しかし | porém, no entanto
+1315920 | じかん | tempo; horas
+1304970 | しごと | trabalho
+1318970 | じしょ | dicionário
+1381820 | しずか | silencioso, tranquilo
+1184140 | した | embaixo; abaixo
+1319210 | しち | sete
+1319210-2 | なな | sete
+1320760 | しつもん | pergunta
+1318290 | じてんしゃ | bicicleta
+1318400 | じどうしゃ | automóvel
+1310730 | しぬ | morrer
+1315140 | じびき | dicionário
+1318610 | じぶん | si mesmo, a própria pessoa
+1436560 | しまる | fechar (sozinho), estar fechado
+1508590 | しめる | fechar (algo)
+1436570 | しめる | apertar, amarrar (gravata, cinto)
+1005900 | じゃ | bom, então…
+1005900-2 | じゃあ | bom, então…
+1321900 | しゃしん | foto
+1061520 | シャツ | camisa
+1061820 | シャワー | chuveiro, banho de chuveiro
+1579840 | じゅう | dez
+1579840-2 | とお | dez (coisas)
+1330290 | じゅぎょう | aula
+1337270 | しゅくだい | dever de casa
+1353320 | じょうず | habilidoso, bom em
+1580480 | じょうぶ | resistente; saudável
+1595020 | しょうゆ | molho de soja, shoyu
+1358550 | しょくどう | refeitório, restaurante simples
+1420470 | しる | saber, conhecer
+1474900 | しろ | branco (cor)
+1474910 | しろい | branco
+1362360 | しんぶん | jornal
+1372190 | すいようび | quarta-feira
+1228260 | すう | fumar; aspirar
+1067470 | スカート | saia
+1277450 | すき | gostar de; preferido | liked, favourite
+1348910 | すくない | pouco, poucos
+1430620 | すぐに | logo, imediatamente
+1348870 | すこし | um pouco
+1554370 | すずしい | fresco, agradável (clima)
+1070790 | ストーブ | aquecedor
+1072590 | スプーン | colher
+1073210 | スポーツ | esporte
+1074260 | ズボン | calça
+1334040 | すむ | morar
+1073900 | スリッパ | chinelo
+1157170 | する | fazer
+1291800 | すわる | sentar-se
+2147990 | せ | altura (de uma pessoa); costas
+1379380 | せいと | aluno
+1074270 | セーター | suéter, blusa de lã
+1382590 | せっけん | sabonete
+1472740 | せびろ | terno
+1237680 | せまい | apertado, estreito
+2839962 | ゼロ | zero
+1388740 | せん | mil
+1387500 | せんげつ | mês passado
+1387870 | せんしゅう | semana passada
+1387990 | せんせい | professor; doutor
+1390980 | せんたく | lavar roupa
+1396130 | ぜんぶ | tudo
+1399790 | そうじ | limpeza, faxina | cleaning
+1612860 | そうして | e então, e assim
+1006730 | そして | e, e então
+1006670 | そこ | aí (perto de você)
+1006780 | そちら | aí, esse lado (formal)
+1006780-2 | そっち | aí, esse lado (informal)
+1203250 | そと | fora, lado de fora
+1006830 | その | esse, essa
+1403830 | そば | ao lado, perto
+1245290 | そら | céu
+2216210 | それ | isso
+1006980 | それから | depois disso, e então
+1406050 | それでは | então, nesse caso
+1413240 | だいがく | universidade
+1413890 | たいしかん | embaixada
+1414150 | だいじょうぶ | tudo bem, sem problema
+1413660 | だいすき | adorar, gostar muito | love, really like
+1414340 | たいせつ | importante, precioso
+1412640 | だいどころ | cozinha
+1415000 | たいへん | difícil, puxado; muito
+1283190 | たかい | alto; caro
+1415870 | たくさん | muito, muitos
+1076190 | タクシー | táxi
+1338180 | だす | tirar, pôr para fora; enviar
+1597040 | たつ | ficar de pé, levantar-se
+1335640 | たて | comprimento; vertical
+1257540 | たてもの | prédio, construção
+1207240 | たのしい | divertido, agradável
+1548370 | たのむ | pedir
+1597150 | たばこ | cigarro, tabaco
+1407980 | たぶん | talvez, provavelmente
+1358340 | たべもの | comida
+1358280 | たべる | comer
+1549140 | たまご | ovo
+1416830 | だれ | quem?
+1416840 | だれか | alguém
+1419110 | たんじょうび | aniversário
+2546180 | だんだん | aos poucos, gradualmente
+1347750 | ちいさい | pequeno
+2136180 | ちいさな | pequeno (antes de substantivo)
+1242130 | ちかい | perto
+1158880 | ちがう | ser diferente; estar errado
+1242160 | ちかく | perto, vizinhança
+1420900 | ちかてつ | metrô
+1421290 | ちず | mapa
+1422720 | ちゃいろ | marrom
+1597530 | ちゃわん | tigela de arroz
+1427340 | ちょうど | exatamente, em ponto
+1163940 | ちょっと | um pouco; um momento
+2225040 | ついたち | dia primeiro (do mês)
+1305990 | つかう | usar
+1483740 | つかれる | cansar-se
+1316380 | つぎ | próximo, seguinte
+1422970 | つく | chegar
+1220210 | つくえ | mesa (de estudo), escrivaninha
+1597890 | つくる | fazer, criar
+1495770 | つける | ligar (luz, aparelho); prender
+1240825 | つとめる | trabalhar (em uma empresa)
+1008190 | つまらない | chato, sem graça
+1556730 | つめたい | gelado, frio (ao toque)
+1236070 | つよい | forte
+1327190 | て | mão
+1078750 | テープ | fita
+1078630 | テーブル | mesa
+1078810 | テープレコーダー | gravador de fita
+1598550 | でかける | sair (de casa)
+1327720 | てがみ | carta
+1340450 | できる | poder, conseguir; ficar pronto
+1338850 | でぐち | saída
+1079760 | テスト | prova, teste
+1008450 | では | então, bem
+1083590 | デパート | loja de departamentos
+1008460 | でも | mas, porém
+1338240 | でる | sair; aparecer
+1080510 | テレビ | televisão
+1438690 | てんき | tempo (clima)
+1443000 | でんき | eletricidade; luz
+1443530 | でんしゃ | trem
+1443840 | でんわ | telefone
+1266970 | と | porta (estilo japonês)
+1087820 | ドア | porta
+1084810 | トイレ | banheiro
+1008910 | どう | como?; que tal?
+1466940 | どうして | por quê?
+1189130 | どうぞ | por favor (oferecendo), fique à vontade
+1451470 | どうぶつ | animal
+1009000 | どうも | obrigado; muito
+1177800 | とおい | longe
+1335000 | とおか | dia dez; dez dias
+1598680 | ときどき | às vezes
+1316140 | とけい | relógio
+1577140 | どこ | onde?
+1343100 | ところ | lugar
+1468060 | とし | ano; idade
+1370420 | としょかん | biblioteca
+1189360 | どちら | qual (de dois)?; onde? (formal)
+1189360-2 | どっち | qual (de dois)? (informal)
+1008630 | とても | muito
+1189370 | どなた | quem? (formal)
+1555830 | となり | ao lado, vizinho
+1920240 | どの | qual?
+1429700 | とぶ | voar; pular
+1310620 | とまる | parar
+1540170 | ともだち | amigo
+1445590 | どようび | sábado
+1430250 | とり | pássaro
+1253020 | とりにく | carne de frango
+1326980 | とる | pegar, tirar
+1298790 | とる | tirar (foto), filmar
+1009290 | どれ | qual (de três ou mais)?
+1089890 | ナイフ | faca
+1423310 | なか | dentro; meio
+1429750 | ながい | comprido, longo
+1532870 | なく | cantar, latir (animais) | to make a sound (animals)
+1529530 | なくす | perder (algo)
+1577120 | なぜ | por quê?
+1191320 | なつ | verão
+1191420 | なつやすみ | férias de verão
+1582300 | など | etc., e outros
+1319220 | ななつ | sete (coisas)
+1579630 | なのか | dia sete; sete dias
+1531710 | なまえ | nome
+1333070 | ならう | aprender (com alguém)
+1508380 | ならぶ | enfileirar-se, fazer fila
+1508390 | ならべる | enfileirar, arrumar lado a lado
+1375610 | なる | tornar-se, virar
+2846738 | なん | o quê?
+1577100 | なに | o quê?
+1461140 | に | dois
+1463480 | にぎやか | animado, movimentado
+1463520 | にく | carne
+1380840 | にし | oeste
+1464900 | にちようび | domingo
+1195430 | にもつ | bagagem
+1091500 | ニュース | notícia, jornal (TV)
+1436130 | にわ | jardim, quintal
+1416400 | ぬぐ | tirar (roupa, sapato)
+1183300 | ぬるい | morno | lukewarm
+1092820 | ネクタイ | gravata
+1467640 | ねこ | gato
+1360010 | ねる | dormir; deitar-se
+1093450 | ノート | caderno
+1352570 | のぼる | subir, escalar
+1600430 | のみもの | bebida
+1169870 | のむ | beber; tomar (remédio)
+1355120 | のる | embarcar, andar de (veículo)
+1313000 | は | dente
+1100760 | パーティー | festa
+1010080 | はい | sim
+1201940 | はいざら | cinzeiro
+1465590 | はいる | entrar; caber
+1546590 | はがき | cartão-postal
+1607260 | はく | calçar, vestir (calça, saia, sapato) | to put on (trousers, skirts, shoes)
+1585650 | はこ | caixa
+1237410 | はし | ponte
+1476410 | はし | hashi, pauzinhos
+1307500 | はじまる | começar
+1342540 | はじめ | começo
+1342540-2 | はじめ | começo, início
+1342550 | はじめて | pela primeira vez
+1402540 | はしる | correr
+1098390 | バス | ônibus
+1098620 | バター | manteiga
+1600790 | はたち | vinte anos de idade
+1451150 | はたらく | trabalhar
+1583090 | はち | oito
+1600850 | はつか | dia vinte; vinte dias
+1194500 | はな | flor
+1486720 | はな | nariz
+1600900 | はなし | conversa; história
+1562350 | はなす | falar
+1404975 | はやい | cedo
+1404975-2 | はやい | rápido
+1341000 | はる | primavera
+1427900 | はる | colar, grudar
+1376460 | はれ | tempo bom, céu limpo
+1376470 | はれる | fazer sol, abrir o tempo
+1478750 | はん | meia, metade (… e meia)
+1482110 | ばん | noite
+1103090 | パン | pão
+1096420 | ハンカチ | lenço
+1482290 | ばんごう | número
+1601340 | ばんごはん | jantar
+1479890 | はんぶん | metade | half
+1447440 | ひがし | leste
+1169250 | ひく | puxar
+1419370 | ひく | tocar (piano, violão) | to play (a stringed instrument or piano)
+1434180 | ひくい | baixo
+1485470 | ひこうき | avião
+1290800 | ひだり | esquerda
+1580640 | ひと | pessoa
+1160820 | ひとつ | um (coisa)
+1162130 | ひとつき | um mês
+1576150 | ひとり | uma pessoa; sozinho
+1577280 | ひま | tempo livre; desocupado
+1488000 | ひゃく | cem
+1490220 | びょういん | hospital
+1490230 | びょうき | doença
+1426250 | ひる | meio-dia; durante o dia
+1602340 | ひるごはん | almoço
+1278410 | ひろい | amplo, espaçoso
+1109380 | フィルム | filme (fotográfico)
+1499690 | ふうとう | envelope
+1115150 | プール | piscina
+1110110 | フォーク | garfo
+1370760 | ふく | soprar; ventar
+1500940 | ふく | roupa
+1461160 | ふたつ | dois (coisas)
+1457440 | ぶたにく | carne de porco
+1582670 | ふたり | duas pessoas
+1462900 | ふつか | dia dois; dois dias
+1408180 | ふとい | grosso | thick
+1446070 | ふゆ | inverno
+1282790 | ふる | cair (chuva, neve)
+1265070 | ふるい | velho, antigo (não para pessoas)
+1500100 | ふろ | banho (de banheira); banheira
+1505470 | ぶんしょう | texto, frase
+1120410 | ページ | página
+1185200 | へた | ruim em, sem habilidade
+1119650 | ベッド | cama
+1120990 | ペット | animal de estimação
+1499320 | へや | quarto, cômodo
+1512070 | へん | região, arredores
+1121380 | ペン | caneta
+1512670 | べんきょう | estudo | study
+1512610 | べんり | prático, conveniente
+1519170 | ぼうし | chapéu, boné
+1123590 | ボールペン | caneta esferográfica
+1203260 | ほか | outro; o resto
+1124970 | ポケット | bolso
+1547330 | ほしい | querer (algo)
+1125150 | ポスト | caixa de correio
+1295510 | ほそい | fino, estreito
+1182880 | ボタン | botão
+1122650 | ホテル | hotel
+1522150 | ほん | livro
+1522980 | ほんだな | estante de livros
+1523060 | ほんとう | verdade; de verdade
+1524700 | まいあさ | toda manhã
+1584350 | まいげつ | todo mês
+1584350-2 | まいつき | todo mês
+1524690 | まいしゅう | toda semana
+1524720 | まいにち | todo dia
+1584360 | まいねん | todo ano
+1584360-2 | まいとし | todo ano
+1524730 | まいばん | toda noite
+1392580 | まえ | antes; frente
+1239730 | まがる | virar (numa rua); dobrar
+1495000 | まずい | ruim (de gosto) | bad-tasting
+1524930 | また | de novo; também
+1527110 | まだ | ainda; ainda não
+1603990 | まち | cidade, bairro
+1410590 | まつ | esperar
+1580600 | まっすぐ | reto, em frente
+2784220 | マッチ | fósforo
+1401400 | まど | janela
+1604230 | まるい | redondo
+1604230-2 | まるい | redondo, circular
+1584460 | まん | dez mil
+1526360 | まんねんひつ | caneta-tinteiro
+1523940 | みがく | escovar (dentes); polir
+1171010 | みぎ | direita
+1418620 | みじかい | curto
+1371260 | みず | água
+1582120 | みせ | loja
+1259210 | みせる | mostrar
+1454080 | みち | caminho, rua
+1301330 | みっか | dia três; três dias
+1299740 | みっつ | três (coisas)
+1555300 | みどり | verde
+1202170 | みなさん | todos, pessoal (educado)
+1459870 | みなみ | sul
+1317170 | みみ | orelha, ouvido
+1259290 | みる | ver, olhar
+1259290-2 | みる | assistir (filme, espetáculo)
+1202150 | みんな | todos, todo mundo
+1561470 | むいか | dia seis; seis dias
+1277140 | むこう | lá, do outro lado
+1460850 | むずかしい | difícil
+1585315 | むっつ | seis (coisas)
+1406820 | むら | vila, aldeia
+1604890 | め | olho
+1132570 | メートル | metro
+1577670 | めがね | óculos
+1012480 | もう | já; mais
+2005860 | もういちど | mais uma vez
+1534890 | もくようび | quinta-feira
+1315720 | もつ | segurar; ter, levar consigo
+1012620 | もっと | mais
+1502390 | もの | coisa
+1584800 | もん | portão
+1536010 | もんだい | problema; questão
+1476960 | やおや | quitanda, verdureiro
+1537370 | やさい | verdura, legume
+1157000 | やさしい | fácil
+1153670 | やすい | barato
+1227500 | やすみ | descanso; folga, férias
+1227560 | やすむ | descansar; faltar (à aula, ao trabalho)
+1583095 | やっつ | oito (coisas)
+1302680 | やま | montanha
+1012980 | やる | fazer (informal); dar
+1542790 | ゆうがた | fim de tarde
+1584910 | ゆうはん | jantar
+1542430 | ゆうびんきょく | correio (agência)
+1542640 | ゆうべ | ontem à noite
+1541620 | ゆうめい | famoso
+1386500 | ゆき | neve
+1578850-2 | ゆく | ir
+1013050 | ゆっくり | devagar, com calma
+1476920 | ようか | dia oito; oito dias
+1546020 | ようふく | roupa (ocidental)
+1605870 | よく | bem; com frequência
+1180570 | よこ | lado; largura; horizontal
+1307320 | よっか | dia quatro; quatro dias | four days, fourth day of the month
+1307040 | よっつ | quatro (coisas)
+1266440 | よぶ | chamar; convidar
+1456360 | よむ | ler
+1536350 | よる | noite
+1324520 | よわい | fraco
+1547900 | らいげつ | mês que vem
+1548010 | らいしゅう | semana que vem
+1548220 | らいねん | ano que vem
+1138860 | ラジオ | rádio
+1138960 | ラジカセ | rádio-gravador
+1138900 | ラジオカセット | rádio-gravador
+1551790 | りっぱ | esplêndido, magnífico
+1552750 | りゅうがくせい | estudante de intercâmbio
+1602710 | りょうしん | os pais (pai e mãe)
+1554310 | りょうり | culinária; comida, prato
+1553170 | りょこう | viagem
+1557630 | れい | zero
+1557110 | れいぞうこ | geladeira
+1144940 | レコード | disco (de vinil)
+1145310 | レストラン | restaurante
+1559160 | れんしゅう | treino, prática | practice
+1560670 | ろうか | corredor
+1585310 | ろく | seis
+1148640 | ワイシャツ | camisa social
+1324300 | わかい | jovem
+1606560 | わかる | entender; saber
+1519210 | わすれる | esquecer
+2842390 | わたくし | eu (formal)
+1311110 | わたし | eu
+1444610 | わたす | entregar
+1444680 | わたる | atravessar
+1151260 | わるい | ruim, mau
+1013190 | より | do que (comparação) | than (in comparisons)
+1516930 | ほう | lado; (em comparações) o que é mais… | side; (in comparisons) the one that is more…

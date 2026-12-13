@@ -102,7 +102,8 @@ const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
 if (urls.length === 0) throw new Error('prerender: sitemap.xml lists no <loc>');
 
-const { render } = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href);
+const { render, prepare } = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href);
+await prepare();
 
 const rows = [];
 for (const { pathname } of urls) {

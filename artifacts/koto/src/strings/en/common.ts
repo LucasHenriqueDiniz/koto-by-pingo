@@ -37,6 +37,7 @@ export const common: typeof source = {
     privacy: 'Privacy',
     terms: 'Terms',
     contact: 'Contact',
+    credits: 'Credits',
   },
   notFound: {
     seoTitle: 'Page not found',
