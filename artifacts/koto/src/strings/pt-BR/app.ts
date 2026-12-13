@@ -1,7 +1,7 @@
 /** The pages a learner keeps coming back to: home (/home), progress, settings and sign-in. */
 export const app = {
   home: {
-    seoTitle: 'Koto by Pingo — Seu painel de estudos de japonês',
+    seoTitle: 'Seu painel de estudos de japonês',
     seoDescription: 'Continue de onde parou: treine kana, vocabulário e simulados com progresso real, no seu ritmo.',
     greeting: 'Olá! Bom trabalho 🌸',
     practiceKana: 'Treinar kana',
@@ -155,7 +155,7 @@ export const app = {
     },
   },
   signIn: {
-    seoTitle: 'Entrar — Koto by Pingo',
+    seoTitle: 'Entrar',
     seoDescription: 'Entre na sua conta Koto para sincronizar seu progresso de japonês.',
     /** The hero headline, split by a line break. */
     heroLine1: 'Aprenda japonês',

@@ -4,7 +4,6 @@ const attempts = (count: number) => (count === 1 ? 'attempt' : 'attempts');
 
 export const app: typeof source = {
   home: {
-    // updatePageSEO appends " — Koto by Pingo" (pageTitle), so en does not repeat the brand as pt-BR does.
     seoTitle: 'Your Japanese study dashboard',
     seoDescription: 'Pick up where you left off: practice kana, vocabulary and mock exams with real progress, at your own pace.',
     greeting: 'Hi! Nice work 🌸',

@@ -77,7 +77,8 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
           </div>
           {!collapsed && (
             <div className="leading-none">
-              <h1 className="font-heading text-xl font-bold text-foreground leading-none">Koto</h1>
+              {/* Not an h1: every page has its own, and this logo repeats on all of them. */}
+              <span className="block font-heading text-xl font-bold text-foreground leading-none">Koto</span>
               <p className="text-xs text-[--color-text-secondary] opacity-70">by Pingo</p>
             </div>
           )}

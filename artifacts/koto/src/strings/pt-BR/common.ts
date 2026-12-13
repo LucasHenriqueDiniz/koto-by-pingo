@@ -37,7 +37,7 @@ export const common = {
     contact: 'Contato',
   },
   notFound: {
-    seoTitle: 'Página não encontrada — Koto',
+    seoTitle: 'Página não encontrada',
     seoDescription: 'A página que você procura não existe.',
     message: 'Esta página não existe ou foi movida.',
     backHome: 'Voltar ao início',
