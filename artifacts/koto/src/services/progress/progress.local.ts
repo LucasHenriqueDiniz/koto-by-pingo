@@ -643,6 +643,14 @@ export function recordPathQuiz(stepId: string, score: number): PathStepRecord {
   return record;
 }
 
+/** The placement test's result: these steps count as done without being taken. Other fields are kept. */
+export function markPathTestedOut(stepIds: string[]): void {
+  if (stepIds.length === 0) return;
+  const progress = getPathProgress();
+  for (const id of stepIds) progress[id] = { ...progress[id], testedOut: true };
+  storageSet(KEYS.PATH, progress);
+}
+
 export interface PathStepStatus {
   done: boolean;
   /** Kana steps: how many of the step's kana are mastered. Lesson steps: 0. */

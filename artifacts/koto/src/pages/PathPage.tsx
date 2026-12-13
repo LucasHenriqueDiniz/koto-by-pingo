@@ -28,6 +28,7 @@ export function PathPage() {
   const steps = useMemo(() => allPathSteps(), []);
   const statuses = useMemo(() => getPathStepStatuses(steps.map(s => s.step)), [steps]);
   const next = steps.find(({ step }) => !statuses[step.id]?.done);
+  const started = steps.some(({ step }) => statuses[step.id]?.done);
 
   const stepDetail = (step: PathStep): string => {
     const status = statuses[step.id];
@@ -66,6 +67,22 @@ export function PathPage() {
           </Link>
         ) : (
           <p className="bg-card border border-border rounded-2xl p-5 text-sm" data-testid="path-all-done">{t.page.allDone}</p>
+        )}
+
+        {/* For a visitor with no progress: someone who already knows some Japanese should not start at kana. */}
+        {!started && (
+          <Link
+            href="/trilha/nivelamento"
+            className="flex items-center gap-4 bg-card border border-border rounded-2xl p-5 hover:border-primary transition-colors"
+            data-testid="path-placement-banner"
+          >
+            <MaterialIcon name="quiz" size={28} className="text-primary flex-shrink-0" />
+            <div className="min-w-0 flex-1">
+              <p className="font-heading text-base font-bold text-foreground">{t.placement.banner.title}</p>
+              <p className="text-sm text-[--color-text-secondary]">{t.placement.banner.text}</p>
+            </div>
+            <span className="text-sm font-bold text-primary flex-shrink-0">{t.placement.banner.cta}</span>
+          </Link>
         )}
 
         {PATH_LEVELS.map(level => {
