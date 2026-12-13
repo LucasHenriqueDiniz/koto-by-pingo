@@ -9,6 +9,7 @@
 
 `jlpt-kanji.json` is a cut of that file, made by `scripts/src/jlpt-data/extract-kanjidic.ts`: only
 the kanji on the lists in `../jlpt-kanji-waller`, and only stroke count, on and kun readings and
-English meanings. To refresh it, download a newer `kanjidic2-all` file and run
+English meanings. It is refreshed monthly (`../README.md`, "Monthly update"): download a newer
+`kanjidic2-all` file and run
 
     node scripts/src/jlpt-data/extract-kanjidic.ts <path to kanjidic2-all-*.json>
