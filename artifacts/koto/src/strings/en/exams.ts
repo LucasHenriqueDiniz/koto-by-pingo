@@ -13,7 +13,7 @@ export const exams: typeof source = {
   hub: {
     seoTitle: 'Mini mock exams inspired by the JLPT',
     seoDescription:
-      'Unofficial mini mock exams inspired by JLPT N5 and N4, with vocabulary, reading and grammar, and an explanation for every answer.',
+      'Unofficial mini mock exams inspired by the JLPT, from N5 to N1, with vocabulary, reading and grammar, and an explanation for every answer.',
     title: 'JLPT mock exams',
     description: 'Test your level with mini mock exams inspired by the JLPT.',
     inspired: 'Inspired by the JLPT',

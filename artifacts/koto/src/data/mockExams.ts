@@ -3,7 +3,7 @@ import type { Exam } from '../types/exams';
 import { sameInEveryLocale } from '../strings/locale.ts';
 
 /**
- * Two short practice exams, written for the Koto and inspired by the JLPT's format. They are not
+ * Short practice exams, one per JLPT level, written for the Koto and inspired by the JLPT's format. They are not
  * official: the JLPT is run by the Japan Foundation and JEES, and it has a listening section these
  * do not. Question ids are stable; saved attempts refer to them.
  *
@@ -791,6 +791,939 @@ export const mockExams: Exam[] = [
             },
             tags: ['leitura', 'n4'],
             difficulty: 4,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'exam-n3-mini',
+    slug: 'jlpt-n3-mini',
+    title: { 'pt-BR': 'Mini simulado N3', en: 'N3 mini mock exam' },
+    level: 'N3',
+    description: {
+      'pt-BR':
+        'Doze questões de vocabulário, kanji, gramática e leitura no nível N3, inspiradas no formato do JLPT. Para quem terminou o N4 e quer ver onde está no N3.',
+      en: 'Twelve questions on vocabulary, kanji, grammar and reading at N3 level, inspired by the JLPT format. For learners who have finished N4 and want to see where they stand at N3.',
+    },
+    estimatedMinutes: 20,
+    sections: [
+      {
+        id: 'n3-vocab',
+        title: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' },
+        type: 'vocabulary',
+        timeLimitMinutes: 4,
+        questions: [
+          {
+            id: 'n3-q1',
+            type: 'vocabulary',
+            prompt: {
+              'pt-BR': 'Qual é o significado de 我慢 (がまん)?',
+              en: 'What does 我慢 (がまん) mean?',
+            },
+            japaneseText: '我慢',
+            reading: 'がまん',
+            options: [
+              { id: 'a', text: { 'pt-BR': 'inveja', en: 'envy' } },
+              { id: 'b', text: { 'pt-BR': 'paciência, aguentar algo', en: 'patience, putting up with something' } },
+              { id: 'c', text: { 'pt-BR': 'atraso', en: 'lateness' } },
+              { id: 'd', text: { 'pt-BR': 'poupança', en: 'savings' } },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': '我慢 (がまん, gaman) é aguentar algo difícil sem reclamar: 痛いのを我慢する, aguentar a dor.',
+              en: '我慢 (がまん, gaman) is putting up with something hard without complaining: 痛いのを我慢する, to bear the pain.',
+            },
+            tags: ['vocabulário', 'n3'],
+            difficulty: 2,
+          },
+          {
+            id: 'n3-q2',
+            type: 'vocabulary',
+            prompt: {
+              'pt-BR': 'Qual palavra completa a frase? (Juntei um pouco por mês e comprei um computador novo.)',
+              en: 'Which word completes the sentence? (I put a little aside every month and bought a new computer.)',
+            },
+            japaneseText: '毎月少しずつ＿＿して、新しいパソコンを買いました。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('遅刻') },
+              { id: 'b', text: sameInEveryLocale('感謝') },
+              { id: 'c', text: sameInEveryLocale('貯金') },
+              { id: 'd', text: sameInEveryLocale('緊張') },
+            ],
+            correctOptionId: 'c',
+            explanation: {
+              'pt-BR': '貯金 (ちょきん, chokin) é juntar dinheiro: 貯金する, poupar. Nenhuma das outras três palavras leva a comprar algo.',
+              en: '貯金 (ちょきん, chokin) is saving money: 貯金する, to save up. None of the other three words ends in buying something.',
+            },
+            tags: ['vocabulário', 'n3'],
+            difficulty: 3,
+          },
+          {
+            id: 'n3-q3',
+            type: 'vocabulary',
+            prompt: {
+              'pt-BR': 'Qual palavra completa a frase? (Saí de casa cedo para não chegar atrasado à reunião.)',
+              en: 'Which word completes the sentence? (I left home early so as not to be late for the meeting.)',
+            },
+            japaneseText: '会議に＿＿しないように、早めに家を出ました。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('遅刻') },
+              { id: 'b', text: sameInEveryLocale('我慢') },
+              { id: 'c', text: sameInEveryLocale('得意') },
+              { id: 'd', text: sameInEveryLocale('感謝') },
+            ],
+            correctOptionId: 'a',
+            explanation: {
+              'pt-BR': '遅刻 (ちこく, chikoku) é chegar atrasado: 会議に遅刻する, atrasar-se para a reunião. 得意 não vira verbo com する, e 我慢 e 感謝 não combinam com sair cedo.',
+              en: '遅刻 (ちこく, chikoku) is being late: 会議に遅刻する, to be late for a meeting. 得意 does not take する, and 我慢 and 感謝 make no sense with leaving early.',
+            },
+            tags: ['vocabulário', 'n3'],
+            difficulty: 3,
+          },
+        ],
+      },
+      {
+        id: 'n3-kanji',
+        title: { 'pt-BR': 'Leitura de kanji', en: 'Kanji readings' },
+        type: 'vocabulary',
+        timeLimitMinutes: 4,
+        questions: [
+          {
+            id: 'n3-q4',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Como se lê 苦手 (ser fraco em algo)?',
+              en: 'How do you read 苦手 (being bad at something)?',
+            },
+            japaneseText: '苦手',
+            options: [
+              { id: 'a', text: sameInEveryLocale('くて') },
+              { id: 'b', text: sameInEveryLocale('くしゅ') },
+              { id: 'c', text: sameInEveryLocale('にがしゅ') },
+              { id: 'd', text: sameInEveryLocale('にがて') },
+            ],
+            correctOptionId: 'd',
+            explanation: {
+              'pt-BR': '苦手 se lê にがて (nigate). As duas leituras são japonesas (kun\'yomi): 苦 como em 苦い (にがい, amargo) e 手 (て, mão).',
+              en: '苦手 is read にがて (nigate). Both readings are Japanese (kun\'yomi): 苦 as in 苦い (にがい, bitter) and 手 (て, hand).',
+            },
+            tags: ['kanji', 'leituras', 'n3'],
+            difficulty: 3,
+          },
+          {
+            id: 'n3-q5',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Como se lê 断る (recusar)?',
+              en: 'How do you read 断る (to refuse)?',
+            },
+            japaneseText: '断る',
+            options: [
+              { id: 'a', text: sameInEveryLocale('ことわる') },
+              { id: 'b', text: sameInEveryLocale('たつる') },
+              { id: 'c', text: sameInEveryLocale('だんる') },
+              { id: 'd', text: sameInEveryLocale('はかる') },
+            ],
+            correctOptionId: 'a',
+            explanation: {
+              'pt-BR': '断る se lê ことわる (kotowaru). A leitura chinesa だん aparece em palavras como 判断 (はんだん, julgamento).',
+              en: '断る is read ことわる (kotowaru). The Chinese reading だん shows up in words like 判断 (はんだん, judgement).',
+            },
+            tags: ['kanji', 'leituras', 'n3'],
+            difficulty: 3,
+          },
+          {
+            id: 'n3-q6',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Como se lê 支店 (filial)?',
+              en: 'How do you read 支店 (branch office)?',
+            },
+            japaneseText: '支店',
+            options: [
+              { id: 'a', text: sameInEveryLocale('しみせ') },
+              { id: 'b', text: sameInEveryLocale('してん') },
+              { id: 'c', text: sameInEveryLocale('ささてん') },
+              { id: 'd', text: sameInEveryLocale('しでん') },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': '支店 se lê してん (shiten): as duas leituras são chinesas (on\'yomi). 店 sozinho se lê みせ, mas em palavras compostas costuma ser てん, como em 店員 (てんいん).',
+              en: '支店 is read してん (shiten): both readings are Chinese (on\'yomi). On its own 店 is みせ, but in compounds it is usually てん, as in 店員 (てんいん).',
+            },
+            tags: ['kanji', 'leituras', 'n3'],
+            difficulty: 3,
+          },
+        ],
+      },
+      {
+        id: 'n3-grammar',
+        title: { 'pt-BR': 'Gramática', en: 'Grammar' },
+        type: 'grammar',
+        timeLimitMinutes: 6,
+        questions: [
+          {
+            id: 'n3-q7',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Pratico todo dia para conseguir entender o noticiário em japonês.)',
+              en: 'Which expression completes the sentence? (I practise every day so that I can follow the news in Japanese.)',
+            },
+            japaneseText: '日本語のニュースが聞き取れる＿＿、毎日練習しています。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('ために') },
+              { id: 'b', text: sameInEveryLocale('ように') },
+              { id: 'c', text: sameInEveryLocale('ところ') },
+              { id: 'd', text: sameInEveryLocale('ばかり') },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': '聞き取れる é a forma potencial, algo que não se faz por vontade. Antes de uma meta assim vem ように; ために pede um verbo de ação voluntária (聞き取るために).',
+              en: '聞き取れる is the potential form, not something you do at will. A goal like that takes ように; ために needs a verb of will (聞き取るために).',
+            },
+            tags: ['gramática', 'ように', 'n3'],
+            difficulty: 4,
+          },
+          {
+            id: 'n3-q8',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Graças à professora, que ensinou com cuidado, passei na prova.)',
+              en: 'Which expression completes the sentence? (Thanks to my teacher, who taught me carefully, I passed the exam.)',
+            },
+            japaneseText: '先生が丁寧に教えてくれた＿＿、試験に合格できました。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('せいで') },
+              { id: 'b', text: sameInEveryLocale('くせに') },
+              { id: 'c', text: sameInEveryLocale('おかげで') },
+              { id: 'd', text: sameInEveryLocale('うちに') },
+            ],
+            correctOptionId: 'c',
+            explanation: {
+              'pt-BR': 'おかげで liga uma causa a um resultado bom. せいで é para resultados ruins, くせに é "apesar de" com crítica, e うちに não vem depois do passado.',
+              en: 'おかげで links a cause to a good result. せいで is for bad results, くせに is a critical "even though", and うちに does not follow the past tense.',
+            },
+            tags: ['gramática', 'おかげで', 'n3'],
+            difficulty: 3,
+          },
+          {
+            id: 'n3-q9',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (A partir do mês que vem, vou trabalhar na filial de Osaka.) A decisão foi da empresa, não da pessoa.',
+              en: 'Which expression completes the sentence? (From next month I will be working at the Osaka branch.) The company made the decision, not the speaker.',
+            },
+            japaneseText: '来月から大阪の支店で働く＿＿。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('ことにしました') },
+              { id: 'b', text: sameInEveryLocale('ばかりでした') },
+              { id: 'c', text: sameInEveryLocale('ところでした') },
+              { id: 'd', text: sameInEveryLocale('ことになりました') },
+            ],
+            correctOptionId: 'd',
+            explanation: {
+              'pt-BR': 'ことになる diz que algo ficou decidido por outros ou pelas circunstâncias. ことにする seria uma decisão da própria pessoa.',
+              en: 'ことになる says something was decided by others or by circumstances. ことにする would be the speaker\'s own decision.',
+            },
+            tags: ['gramática', 'ことになる', 'n3'],
+            difficulty: 4,
+          },
+          {
+            id: 'n3-q10',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Por mais que eu pratique, não melhoro.)',
+              en: 'Which expression completes the sentence? (However much I practise, I do not get any better.)',
+            },
+            japaneseText: 'いくら練習し＿＿、なかなか上手になりません。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('ても') },
+              { id: 'b', text: sameInEveryLocale('たら') },
+              { id: 'c', text: sameInEveryLocale('ながら') },
+              { id: 'd', text: sameInEveryLocale('てから') },
+            ],
+            correctOptionId: 'a',
+            explanation: {
+              'pt-BR': 'いくら〜ても é "por mais que": いくら練習しても, por mais que eu pratique. たら, ながら e てから não combinam com いくら.',
+              en: 'いくら〜ても is "however much": いくら練習しても, however much I practise. たら, ながら and てから do not go with いくら.',
+            },
+            tags: ['gramática', 'ても', 'n3'],
+            difficulty: 3,
+          },
+        ],
+      },
+      {
+        id: 'n3-reading',
+        title: { 'pt-BR': 'Leitura', en: 'Reading' },
+        type: 'reading',
+        timeLimitMinutes: 6,
+        questions: [
+          {
+            id: 'n3-q11',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Leia o texto. Por que a pessoa foi se acostumando?',
+              en: 'Read the text. Why did the writer get used to it?',
+            },
+            japaneseText: '先月から、駅の近くの図書館で週に二回ボランティアをしています。子どもたちに絵本を読んであげる仕事です。はじめは緊張して、うまく読めませんでした。でも、子どもたちが楽しそうに聞いてくれるので、だんだん慣れてきました。来月からは、土曜日にも行くことにしました。',
+            options: [
+              { id: 'a', text: { 'pt-BR': 'Porque treinou a leitura em casa.', en: 'Because of reading practice at home.' } },
+              { id: 'b', text: { 'pt-BR': 'Porque a biblioteca deu um curso.', en: 'Because the library ran a course.' } },
+              { id: 'c', text: { 'pt-BR': 'Porque as crianças ouviam contentes.', en: 'Because the children enjoyed listening.' } },
+              { id: 'd', text: { 'pt-BR': 'Porque já lia para os irmãos.', en: 'Because of reading to siblings before.' } },
+            ],
+            correctOptionId: 'c',
+            explanation: {
+              'pt-BR': '"子どもたちが楽しそうに聞いてくれるので、だんだん慣れてきました": ので dá a causa. As crianças ouviam com cara de quem gostava (楽しそうに), e por isso a pessoa foi se acostumando.',
+              en: '"子どもたちが楽しそうに聞いてくれるので、だんだん慣れてきました": ので gives the reason. The children listened as if they enjoyed it (楽しそうに), so the writer slowly got used to it.',
+            },
+            tags: ['leitura', 'n3'],
+            difficulty: 3,
+          },
+          {
+            id: 'n3-q12',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Leia o texto. O que a pessoa decidiu fazer?',
+              en: 'Read the text. What has the writer decided to do?',
+            },
+            japaneseText: '先月から、駅の近くの図書館で週に二回ボランティアをしています。子どもたちに絵本を読んであげる仕事です。はじめは緊張して、うまく読めませんでした。でも、子どもたちが楽しそうに聞いてくれるので、だんだん慣れてきました。来月からは、土曜日にも行くことにしました。',
+            options: [
+              { id: 'a', text: { 'pt-BR': 'Parar no mês que vem.', en: 'Stop next month.' } },
+              { id: 'b', text: { 'pt-BR': 'Ir também aos sábados.', en: 'Go on Saturdays as well.' } },
+              { id: 'c', text: { 'pt-BR': 'Arrumar um emprego na biblioteca.', en: 'Get a job at the library.' } },
+              { id: 'd', text: { 'pt-BR': 'Ler para adultos.', en: 'Read to adults.' } },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': '"来月からは、土曜日にも行くことにしました": ことにする é uma decisão da própria pessoa, e も em 土曜日にも quer dizer "também".',
+              en: '"来月からは、土曜日にも行くことにしました": ことにする is the writer\'s own decision, and も in 土曜日にも means "as well".',
+            },
+            tags: ['leitura', 'n3'],
+            difficulty: 3,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'exam-n2-mini',
+    slug: 'jlpt-n2-mini',
+    title: { 'pt-BR': 'Mini simulado N2', en: 'N2 mini mock exam' },
+    level: 'N2',
+    description: {
+      'pt-BR':
+        'Doze questões de vocabulário, kanji, gramática e leitura no nível N2, inspiradas no formato do JLPT. Para quem já lê textos do dia a dia e quer testar o N2.',
+      en: 'Twelve questions on vocabulary, kanji, grammar and reading at N2 level, inspired by the JLPT format. For learners who already read everyday texts and want to try N2.',
+    },
+    estimatedMinutes: 25,
+    sections: [
+      {
+        id: 'n2-vocab',
+        title: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' },
+        type: 'vocabulary',
+        timeLimitMinutes: 5,
+        questions: [
+          {
+            id: 'n2-q1',
+            type: 'vocabulary',
+            prompt: {
+              'pt-BR': 'Qual é o significado de 矛盾 (むじゅん)?',
+              en: 'What does 矛盾 (むじゅん) mean?',
+            },
+            japaneseText: '矛盾',
+            reading: 'むじゅん',
+            options: [
+              { id: 'a', text: { 'pt-BR': 'contradição', en: 'contradiction' } },
+              { id: 'b', text: { 'pt-BR': 'compromisso', en: 'commitment' } },
+              { id: 'c', text: { 'pt-BR': 'exagero', en: 'exaggeration' } },
+              { id: 'd', text: { 'pt-BR': 'cobrança', en: 'reminder to pay' } },
+            ],
+            correctOptionId: 'a',
+            explanation: {
+              'pt-BR': '矛盾 (むじゅん, mujun) é contradição: 話に矛盾がある, a história se contradiz. Os kanji são "lança" e "escudo", de uma fábula chinesa.',
+              en: '矛盾 (むじゅん, mujun) is a contradiction: 話に矛盾がある, the story contradicts itself. The kanji are "spear" and "shield", from a Chinese fable.',
+            },
+            tags: ['vocabulário', 'n2'],
+            difficulty: 3,
+          },
+          {
+            id: 'n2-q2',
+            type: 'vocabulary',
+            prompt: {
+              'pt-BR': 'Qual palavra completa a frase? (O jogo seguia empatado e teve mais 30 minutos.)',
+              en: 'Which word completes the sentence? (The match was still tied, so it went on for 30 more minutes.)',
+            },
+            japaneseText: '試合は同点のまま決着がつかず、30分＿＿された。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('削除') },
+              { id: 'b', text: sameInEveryLocale('延長') },
+              { id: 'c', text: sameInEveryLocale('催促') },
+              { id: 'd', text: sameInEveryLocale('矛盾') },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': '延長 (えんちょう, enchou) é prorrogação: 延長される, ser prorrogado. 削除 é apagar um dado ou trecho, e as outras duas palavras também não falam de tempo.',
+              en: '延長 (えんちょう, enchou) is an extension, as in extra time: 延長される, to be extended. 削除 is deleting data or text, and the other two words have nothing to do with time either.',
+            },
+            tags: ['vocabulário', 'n2'],
+            difficulty: 3,
+          },
+          {
+            id: 'n2-q3',
+            type: 'vocabulary',
+            prompt: {
+              'pt-BR': 'Qual palavra completa a frase? (Como não houve resposta, cobrei de novo por e-mail.)',
+              en: 'Which word completes the sentence? (There was no reply, so I chased it up again by email.)',
+            },
+            japaneseText: '返事がないので、もう一度メールで＿＿した。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('延長') },
+              { id: 'b', text: sameInEveryLocale('勘違い') },
+              { id: 'c', text: sameInEveryLocale('削除') },
+              { id: 'd', text: sameInEveryLocale('催促') },
+            ],
+            correctOptionId: 'd',
+            explanation: {
+              'pt-BR': '催促 (さいそく, saisoku) é cobrar que alguém faça algo, como responder ou pagar. 勘違い é engano, e 延長 e 削除 não fazem sentido com "sem resposta".',
+              en: '催促 (さいそく, saisoku) is pressing someone to do something, such as reply or pay. 勘違い is a misunderstanding, and 延長 and 削除 make no sense after "no reply".',
+            },
+            tags: ['vocabulário', 'n2'],
+            difficulty: 3,
+          },
+        ],
+      },
+      {
+        id: 'n2-kanji',
+        title: { 'pt-BR': 'Leitura de kanji', en: 'Kanji readings' },
+        type: 'vocabulary',
+        timeLimitMinutes: 5,
+        questions: [
+          {
+            id: 'n2-q4',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Como se lê 険しい (íngreme)?',
+              en: 'How do you read 険しい (steep)?',
+            },
+            japaneseText: '険しい',
+            options: [
+              { id: 'a', text: sameInEveryLocale('けんしい') },
+              { id: 'b', text: sameInEveryLocale('けわしい') },
+              { id: 'c', text: sameInEveryLocale('きびしい') },
+              { id: 'd', text: sameInEveryLocale('あやしい') },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': '険しい se lê けわしい (kewashii). きびしい é 厳しい (severo) e あやしい é 怪しい (suspeito); a leitura chinesa けん aparece em 危険 (きけん, perigo).',
+              en: '険しい is read けわしい (kewashii). きびしい is 厳しい (strict) and あやしい is 怪しい (suspicious); the Chinese reading けん appears in 危険 (きけん, danger).',
+            },
+            tags: ['kanji', 'leituras', 'n2'],
+            difficulty: 4,
+          },
+          {
+            id: 'n2-q5',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Como se lê 補う (suprir, compensar)?',
+              en: 'How do you read 補う (to make up for, supplement)?',
+            },
+            japaneseText: '補う',
+            options: [
+              { id: 'a', text: sameInEveryLocale('ほう') },
+              { id: 'b', text: sameInEveryLocale('つくなう') },
+              { id: 'c', text: sameInEveryLocale('おこなう') },
+              { id: 'd', text: sameInEveryLocale('おぎなう') },
+            ],
+            correctOptionId: 'd',
+            explanation: {
+              'pt-BR': '補う se lê おぎなう (oginau). おこなう é 行う (realizar); a leitura chinesa ほ aparece em 補助 (ほじょ, auxílio).',
+              en: '補う is read おぎなう (oginau). おこなう is 行う (to carry out); the Chinese reading ほ appears in 補助 (ほじょ, assistance).',
+            },
+            tags: ['kanji', 'leituras', 'n2'],
+            difficulty: 4,
+          },
+          {
+            id: 'n2-q6',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Como se lê 縮む (encolher)?',
+              en: 'How do you read 縮む (to shrink)?',
+            },
+            japaneseText: '縮む',
+            options: [
+              { id: 'a', text: sameInEveryLocale('ちぢむ') },
+              { id: 'b', text: sameInEveryLocale('ちじむ') },
+              { id: 'c', text: sameInEveryLocale('しゅくむ') },
+              { id: 'd', text: sameInEveryLocale('からむ') },
+            ],
+            correctOptionId: 'a',
+            explanation: {
+              'pt-BR': '縮む se lê ちぢむ (chijimu) e se escreve com ぢ: quando um ち é seguido do mesmo som com tenten, escreve-se ぢ e não じ, como em つづく. ちじむ tem a mesma pronúncia, mas a grafia está errada. からむ é 絡む (enroscar-se).',
+              en: '縮む is read ちぢむ (chijimu) and spelled with ぢ: when a ち is followed by the same sound voiced, it is written ぢ, not じ, as in つづく. ちじむ sounds the same but is misspelled. からむ is 絡む (to get tangled).',
+            },
+            tags: ['kanji', 'leituras', 'n2'],
+            difficulty: 4,
+          },
+        ],
+      },
+      {
+        id: 'n2-grammar',
+        title: { 'pt-BR': 'Gramática', en: 'Grammar' },
+        type: 'grammar',
+        timeLimitMinutes: 7,
+        questions: [
+          {
+            id: 'n2-q7',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Ele treinou tanto que não tem como perder.)',
+              en: 'Which expression completes the sentence? (He trained so hard that there is no way he will lose.)',
+            },
+            japaneseText: 'あんなに練習したのだから、彼が負ける＿＿。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('にちがいない') },
+              { id: 'b', text: sameInEveryLocale('はずがない') },
+              { id: 'c', text: sameInEveryLocale('おそれがある') },
+              { id: 'd', text: sameInEveryLocale('ものだ') },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': 'はずがない é "não tem como": pelo que se sabe (ele treinou muito), perder está fora de questão. にちがいない diria que ele com certeza perde, おそれがある que há risco de perder, e ものだ (o que é natural ou costume) não cabe aqui.',
+              en: 'はずがない is "there is no way": from what we know (he trained hard), losing is out of the question. にちがいない would say he will certainly lose, おそれがある that he risks losing, and ものだ (what is natural or customary) does not fit here.',
+            },
+            tags: ['gramática', 'はずがない', 'n2'],
+            difficulty: 4,
+          },
+          {
+            id: 'n2-q8',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (À medida que me acostumei com a vida no Japão, passei a falar japonês com naturalidade.)',
+              en: 'Which expression completes the sentence? (As I got used to life in Japan, I began to speak Japanese naturally.)',
+            },
+            japaneseText: '日本での生活に慣れる＿＿、日本語も自然に話せるようになった。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('にとって') },
+              { id: 'b', text: sameInEveryLocale('として') },
+              { id: 'c', text: sameInEveryLocale('につれて') },
+              { id: 'd', text: sameInEveryLocale('にしては') },
+            ],
+            correctOptionId: 'c',
+            explanation: {
+              'pt-BR': 'につれて liga duas mudanças que andam juntas: uma avança e a outra acompanha. にとって e として vêm depois de substantivos, não de verbos.',
+              en: 'につれて links two changes that move together: as one goes on, the other follows. にとって and として follow nouns, not verbs.',
+            },
+            tags: ['gramática', 'につれて', 'n2'],
+            difficulty: 4,
+          },
+          {
+            id: 'n2-q9',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Ele não fala só inglês: fala chinês e espanhol também.)',
+              en: 'Which expression completes the sentence? (He speaks not only English but Chinese and Spanish too.)',
+            },
+            japaneseText: '彼は英語＿＿、中国語やスペイン語も話せる。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('のみならず') },
+              { id: 'b', text: sameInEveryLocale('をめぐって') },
+              { id: 'c', text: sameInEveryLocale('にかんして') },
+              { id: 'd', text: sameInEveryLocale('にもとづいて') },
+            ],
+            correctOptionId: 'a',
+            explanation: {
+              'pt-BR': '〜のみならず〜も é "não só… mas também", a versão escrita de だけでなく. をめぐって, にかんして e にもとづいて falam do assunto ou da base de algo e não combinam com o も de 中国語やスペイン語も.',
+              en: '〜のみならず〜も is "not only… but also", the written form of だけでなく. をめぐって, にかんして and にもとづいて speak of a topic or a basis and do not fit the も in 中国語やスペイン語も.',
+            },
+            tags: ['gramática', 'のみならず', 'n2'],
+            difficulty: 3,
+          },
+          {
+            id: 'n2-q10',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Dormindo tão pouco, você pode acabar causando um acidente.)',
+              en: 'Which expression completes the sentence? (Sleeping this little, you could end up causing an accident.)',
+            },
+            japaneseText: 'こんなに寝不足では、事故を起こし＿＿。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('かねる') },
+              { id: 'b', text: sameInEveryLocale('がたい') },
+              { id: 'c', text: sameInEveryLocale('ようがない') },
+              { id: 'd', text: sameInEveryLocale('かねない') },
+            ],
+            correctOptionId: 'd',
+            explanation: {
+              'pt-BR': 'かねない avisa que algo ruim pode acontecer. かねる é "não posso fazer", がたい é "difícil de" e ようがない é "não há como"; nenhum serve para um risco.',
+              en: 'かねない warns that something bad could happen. かねる is "I cannot do it", がたい is "hard to" and ようがない is "there is no way to"; none of them states a risk.',
+            },
+            tags: ['gramática', 'かねない', 'n2'],
+            difficulty: 4,
+          },
+        ],
+      },
+      {
+        id: 'n2-reading',
+        title: { 'pt-BR': 'Leitura', en: 'Reading' },
+        type: 'reading',
+        timeLimitMinutes: 8,
+        questions: [
+          {
+            id: 'n2-q11',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Leia o texto. Que problema o texto menciona?',
+              en: 'Read the text. What problem does the text mention?',
+            },
+            japaneseText: '駅前の商店街では、今年から毎月第一日曜日に「歩行者天国」を実施している。車が通らないため、子ども連れの家族が安心して買い物を楽しめるようになった。一方で、近くに住む人からは「車で家に帰れなくて不便だ」という声も上がっている。商店街の組合は、時間を短くするなど、住民の意見をもとに改善を検討するという。',
+            options: [
+              { id: 'a', text: { 'pt-BR': 'As lojas passaram a vender menos.', en: 'The shops sell less now.' } },
+              { id: 'b', text: { 'pt-BR': 'Há crianças demais na rua.', en: 'There are too many children in the street.' } },
+              { id: 'c', text: { 'pt-BR': 'Moradores não conseguem voltar para casa de carro.', en: 'Residents cannot drive home.' } },
+              { id: 'd', text: { 'pt-BR': 'O evento acontece todos os domingos.', en: 'The event is held every Sunday.' } },
+            ],
+            correctOptionId: 'c',
+            explanation: {
+              'pt-BR': '"近くに住む人からは「車で家に帰れなくて不便だ」という声も上がっている": quem mora perto reclama que não consegue chegar em casa de carro. O evento é só no primeiro domingo do mês (毎月第一日曜日).',
+              en: '"近くに住む人からは「車で家に帰れなくて不便だ」という声も上がっている": people living nearby complain that they cannot drive home. The event is only on the first Sunday of each month (毎月第一日曜日).',
+            },
+            tags: ['leitura', 'n2'],
+            difficulty: 4,
+          },
+          {
+            id: 'n2-q12',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Leia o texto. O que a associação dos comerciantes pretende fazer?',
+              en: 'Read the text. What does the shopkeepers\' association plan to do?',
+            },
+            japaneseText: '駅前の商店街では、今年から毎月第一日曜日に「歩行者天国」を実施している。車が通らないため、子ども連れの家族が安心して買い物を楽しめるようになった。一方で、近くに住む人からは「車で家に帰れなくて不便だ」という声も上がっている。商店街の組合は、時間を短くするなど、住民の意見をもとに改善を検討するという。',
+            options: [
+              { id: 'a', text: { 'pt-BR': 'Cancelar o evento a partir do mês que vem.', en: 'Cancel the event from next month.' } },
+              { id: 'b', text: { 'pt-BR': 'Estudar mudanças com base na opinião dos moradores.', en: 'Look into changes based on what residents say.' } },
+              { id: 'c', text: { 'pt-BR': 'Fazer o evento todos os fins de semana.', en: 'Hold the event every weekend.' } },
+              { id: 'd', text: { 'pt-BR': 'Construir um estacionamento perto das lojas.', en: 'Build a car park near the shops.' } },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': '"時間を短くするなど、住民の意見をもとに改善を検討する": をもとに é "com base em", e 検討する é estudar uma mudança, não decidir já.',
+              en: '"時間を短くするなど、住民の意見をもとに改善を検討する": をもとに is "based on", and 検討する is looking into a change, not deciding it yet.',
+            },
+            tags: ['leitura', 'n2'],
+            difficulty: 4,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'exam-n1-mini',
+    slug: 'jlpt-n1-mini',
+    title: { 'pt-BR': 'Mini simulado N1', en: 'N1 mini mock exam' },
+    level: 'N1',
+    description: {
+      'pt-BR':
+        'Doze questões de vocabulário, kanji, gramática e leitura no nível N1, inspiradas no formato do JLPT. Para quem lê jornal em japonês e quer testar o nível mais alto.',
+      en: 'Twelve questions on vocabulary, kanji, grammar and reading at N1 level, inspired by the JLPT format. For learners who read Japanese newspapers and want to try the top level.',
+    },
+    estimatedMinutes: 25,
+    sections: [
+      {
+        id: 'n1-vocab',
+        title: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' },
+        type: 'vocabulary',
+        timeLimitMinutes: 5,
+        questions: [
+          {
+            id: 'n1-q1',
+            type: 'vocabulary',
+            prompt: {
+              'pt-BR': 'Qual é o significado de 根拠 (こんきょ)?',
+              en: 'What does 根拠 (こんきょ) mean?',
+            },
+            japaneseText: '根拠',
+            reading: 'こんきょ',
+            options: [
+              { id: 'a', text: { 'pt-BR': 'fronteira', en: 'border' } },
+              { id: 'b', text: { 'pt-BR': 'desconto', en: 'discount' } },
+              { id: 'c', text: { 'pt-BR': 'fundamento, base', en: 'grounds, basis' } },
+              { id: 'd', text: { 'pt-BR': 'lembrança', en: 'keepsake' } },
+            ],
+            correctOptionId: 'c',
+            explanation: {
+              'pt-BR': '根拠 (こんきょ, konkyo) é o fundamento de uma afirmação: 根拠のない話, uma história sem base.',
+              en: '根拠 (こんきょ, konkyo) is what a claim rests on: 根拠のない話, a story with no basis.',
+            },
+            tags: ['vocabulário', 'n1'],
+            difficulty: 4,
+          },
+          {
+            id: 'n1-q2',
+            type: 'vocabulary',
+            prompt: {
+              'pt-BR': 'Qual palavra completa a frase? (A negociação se arrastou, e as duas empresas enfim concordaram em ceder uma à outra.)',
+              en: 'Which word completes the sentence? (The talks dragged on, and the two companies finally agreed to meet each other halfway.)',
+            },
+            japaneseText: '交渉が長引き、両社はついに互いに＿＿することで合意した。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('譲歩') },
+              { id: 'b', text: sameInEveryLocale('誇張') },
+              { id: 'c', text: sameInEveryLocale('腐敗') },
+              { id: 'd', text: sameInEveryLocale('秩序') },
+            ],
+            correctOptionId: 'a',
+            explanation: {
+              'pt-BR': '譲歩 (じょうほ, jouho) é ceder numa negociação. 誇張 é exagero, 腐敗 é apodrecimento ou corrupção, e 秩序 (ordem) não vira verbo com する.',
+              en: '譲歩 (じょうほ, jouho) is giving ground in a negotiation. 誇張 is exaggeration, 腐敗 is decay or corruption, and 秩序 (order) does not take する.',
+            },
+            tags: ['vocabulário', 'n1'],
+            difficulty: 4,
+          },
+          {
+            id: 'n1-q3',
+            type: 'vocabulary',
+            prompt: {
+              'pt-BR': 'Qual palavra completa a frase? (O pagamento está atrasado há três meses, e a empresa entrou em contato.)',
+              en: 'Which word completes the sentence? (Payment has been held up for three months, and the company got in touch.)',
+            },
+            japaneseText: '支払いが三か月も＿＿いるので、会社から連絡が来た。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('廃れて') },
+              { id: 'b', text: sameInEveryLocale('紛れて') },
+              { id: 'c', text: sameInEveryLocale('滞って') },
+              { id: 'd', text: sameInEveryLocale('携わって') },
+            ],
+            correctOptionId: 'c',
+            explanation: {
+              'pt-BR': '滞る (とどこおる, todokooru) é ficar parado ou atrasado, e 支払いが滞る é o pagamento atrasar. 携わる pediria に (仕事に携わる), e 廃れる (cair em desuso) e 紛れる não falam de atraso.',
+              en: '滞る (とどこおる, todokooru) is to stall or fall behind, and 支払いが滞る is payment falling into arrears. 携わる would need に (仕事に携わる), and 廃れる (to fall out of use) and 紛れる say nothing about delay.',
+            },
+            tags: ['vocabulário', 'n1'],
+            difficulty: 5,
+          },
+        ],
+      },
+      {
+        id: 'n1-kanji',
+        title: { 'pt-BR': 'Leitura de kanji', en: 'Kanji readings' },
+        type: 'vocabulary',
+        timeLimitMinutes: 5,
+        questions: [
+          {
+            id: 'n1-q4',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Como se lê 著しい (acentuado, marcante)?',
+              en: 'How do you read 著しい (marked, remarkable)?',
+            },
+            japaneseText: '著しい',
+            options: [
+              { id: 'a', text: sameInEveryLocale('ちょしい') },
+              { id: 'b', text: sameInEveryLocale('いちじるしい') },
+              { id: 'c', text: sameInEveryLocale('あらわしい') },
+              { id: 'd', text: sameInEveryLocale('いちじしい') },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': '著しい se lê いちじるしい (ichijirushii). A leitura chinesa ちょ aparece em 著者 (ちょしゃ, autor).',
+              en: '著しい is read いちじるしい (ichijirushii). The Chinese reading ちょ appears in 著者 (ちょしゃ, author).',
+            },
+            tags: ['kanji', 'leituras', 'n1'],
+            difficulty: 5,
+          },
+          {
+            id: 'n1-q5',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Como se lê 欺く (enganar)?',
+              en: 'How do you read 欺く (to deceive)?',
+            },
+            japaneseText: '欺く',
+            options: [
+              { id: 'a', text: sameInEveryLocale('ぎく') },
+              { id: 'b', text: sameInEveryLocale('あさむく') },
+              { id: 'c', text: sameInEveryLocale('おどむく') },
+              { id: 'd', text: sameInEveryLocale('あざむく') },
+            ],
+            correctOptionId: 'd',
+            explanation: {
+              'pt-BR': '欺く se lê あざむく (azamuku), com ざ. A leitura chinesa ぎ aparece em 詐欺 (さぎ, fraude).',
+              en: '欺く is read あざむく (azamuku), with ざ. The Chinese reading ぎ appears in 詐欺 (さぎ, fraud).',
+            },
+            tags: ['kanji', 'leituras', 'n1'],
+            difficulty: 5,
+          },
+          {
+            id: 'n1-q6',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Como se lê 賄う (custear)?',
+              en: 'How do you read 賄う (to cover costs)?',
+            },
+            japaneseText: '賄う',
+            options: [
+              { id: 'a', text: sameInEveryLocale('まかなう') },
+              { id: 'b', text: sameInEveryLocale('わいなう') },
+              { id: 'c', text: sameInEveryLocale('まかう') },
+              { id: 'd', text: sameInEveryLocale('うまなう') },
+            ],
+            correctOptionId: 'a',
+            explanation: {
+              'pt-BR': '賄う se lê まかなう (makanau): 費用を賄う, cobrir as despesas. A leitura chinesa わい aparece em 賄賂 (わいろ, propina).',
+              en: '賄う is read まかなう (makanau): 費用を賄う, to cover the costs. The Chinese reading わい appears in 賄賂 (わいろ, bribe).',
+            },
+            tags: ['kanji', 'leituras', 'n1'],
+            difficulty: 5,
+          },
+        ],
+      },
+      {
+        id: 'n1-grammar',
+        title: { 'pt-BR': 'Gramática', en: 'Grammar' },
+        type: 'grammar',
+        timeLimitMinutes: 7,
+        questions: [
+          {
+            id: 'n1-q7',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Assim que o sinal tocou, os alunos saíram correndo da sala.)',
+              en: 'Which expression completes the sentence? (The moment the bell rang, the students rushed out of the classroom.)',
+            },
+            japaneseText: 'ベルが鳴る＿＿、生徒たちは教室を飛び出した。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('をよそに') },
+              { id: 'b', text: sameInEveryLocale('とはいえ') },
+              { id: 'c', text: sameInEveryLocale('やいなや') },
+              { id: 'd', text: sameInEveryLocale('ばこそ') },
+            ],
+            correctOptionId: 'c',
+            explanation: {
+              'pt-BR': 'やいなや é "assim que": uma coisa acontece e a outra vem logo em seguida. をよそに vem depois de substantivo, ばこそ pede a forma em ば (鳴ればこそ), e とはいえ ("ainda assim") não faz sentido aqui.',
+              en: 'やいなや is "the moment": one thing happens and the next follows at once. をよそに follows a noun, ばこそ needs the ば form (鳴ればこそ), and とはいえ ("even so") makes no sense here.',
+            },
+            tags: ['gramática', 'やいなや', 'n1'],
+            difficulty: 4,
+          },
+          {
+            id: 'n1-q8',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Estava tão ocupado que não tive tempo nem de almoçar.)',
+              en: 'Which expression completes the sentence? (I was so busy I did not even have time for lunch.)',
+            },
+            japaneseText: '忙しすぎて、昼ご飯を食べる時間＿＿なかった。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('すら') },
+              { id: 'b', text: sameInEveryLocale('なり') },
+              { id: 'c', text: sameInEveryLocale('ゆえに') },
+              { id: 'd', text: sameInEveryLocale('めく') },
+            ],
+            correctOptionId: 'a',
+            explanation: {
+              'pt-BR': 'すら é "nem sequer", com algo tão básico que surpreende faltar. なり, ゆえに e めく não cabem antes de なかった.',
+              en: 'すら is "not even", for something so basic it is surprising to lack. なり, ゆえに and めく do not fit before なかった.',
+            },
+            tags: ['gramática', 'すら', 'n1'],
+            difficulty: 4,
+          },
+          {
+            id: 'n1-q9',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Por causa da neve forte, o jogo teve de ser cancelado.)',
+              en: 'Which expression completes the sentence? (Because of heavy snow, the match had to be called off.)',
+            },
+            japaneseText: '大雪のため、試合は中止＿＿。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('をきんじえなかった') },
+              { id: 'b', text: sameInEveryLocale('にたりなかった') },
+              { id: 'c', text: sameInEveryLocale('をよぎなくされた') },
+              { id: 'd', text: sameInEveryLocale('にたえなかった') },
+            ],
+            correctOptionId: 'c',
+            explanation: {
+              'pt-BR': 'をよぎなくされる é ser forçado pelas circunstâncias: 中止をよぎなくされた, não teve jeito senão cancelar. をきんじえない vem com sentimentos (涙を禁じ得ない), e にたりない e にたえない não combinam com 中止.',
+              en: 'をよぎなくされる is being forced by circumstances: 中止をよぎなくされた, there was no choice but to cancel. をきんじえない goes with feelings (涙を禁じ得ない), and にたりない and にたえない do not go with 中止.',
+            },
+            tags: ['gramática', 'をよぎなくされる', 'n1'],
+            difficulty: 5,
+          },
+          {
+            id: 'n1-q10',
+            type: 'grammar',
+            prompt: {
+              'pt-BR': 'Qual expressão completa a frase? (Quando se chega a presidente da empresa, dizem que a agenda é marcada minuto a minuto.)',
+              en: 'Which expression completes the sentence? (Once you are company president, they say your schedule is set to the minute.)',
+            },
+            japaneseText: '社長＿＿、毎日の予定は分単位で決まっているそうだ。',
+            options: [
+              { id: 'a', text: sameInEveryLocale('きわまりない') },
+              { id: 'b', text: sameInEveryLocale('ともなると') },
+              { id: 'c', text: sameInEveryLocale('をもって') },
+              { id: 'd', text: sameInEveryLocale('ずじまい') },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': 'ともなると é "quando se chega a": um cargo ou nível alto traz o que vem depois. きわまりない vem depois de adjetivos (失礼きわまりない), ずじまい depois de verbos (言わずじまい), e をもって ("por meio de") não faz sentido aqui.',
+              en: 'ともなると is "once you reach": a high position or stage brings what follows. きわまりない follows adjectives (失礼きわまりない), ずじまい follows verbs (言わずじまい), and をもって ("by means of") makes no sense here.',
+            },
+            tags: ['gramática', 'ともなると', 'n1'],
+            difficulty: 5,
+          },
+        ],
+      },
+      {
+        id: 'n1-reading',
+        title: { 'pt-BR': 'Leitura', en: 'Reading' },
+        type: 'reading',
+        timeLimitMinutes: 8,
+        questions: [
+          {
+            id: 'n1-q11',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Leia o texto. Para que as casas são alugadas barato?',
+              en: 'Read the text. Why are the houses let cheaply?',
+            },
+            japaneseText: '近年、地方の小さな町では、空き家を改装して若い世代に貸し出す取り組みが広がっている。家賃を低く抑えることで移住を促す狙いがあるが、課題も少なくない。古い建物は改修費がかさむうえ、仕事が見つからなければ、移り住んだ人もいずれ町を離れることを余儀なくされる。住まいを用意するだけでなく、働く場をどう確保するかが問われている。',
+            options: [
+              { id: 'a', text: { 'pt-BR': 'Para atrair mais turistas para a cidade.', en: 'To bring more tourists to the town.' } },
+              { id: 'b', text: { 'pt-BR': 'Para incentivar jovens a se mudarem para a cidade.', en: 'To encourage young people to move to the town.' } },
+              { id: 'c', text: { 'pt-BR': 'Para juntar dinheiro para reformar as casas.', en: 'To raise money to repair the houses.' } },
+              { id: 'd', text: { 'pt-BR': 'Para vender as casas mais tarde com lucro.', en: 'To sell the houses later at a profit.' } },
+            ],
+            correctOptionId: 'b',
+            explanation: {
+              'pt-BR': '"家賃を低く抑えることで移住を促す狙いがある": 狙い é o objetivo, e 移住を促す é incentivar que gente se mude. O texto fala de alugar para a geração mais jovem (若い世代).',
+              en: '"家賃を低く抑えることで移住を促す狙いがある": 狙い is the aim, and 移住を促す is encouraging people to move in. The text speaks of letting to the younger generation (若い世代).',
+            },
+            tags: ['leitura', 'n1'],
+            difficulty: 4,
+          },
+          {
+            id: 'n1-q12',
+            type: 'reading',
+            prompt: {
+              'pt-BR': 'Leia o texto. Segundo o texto, qual é o desafio agora?',
+              en: 'Read the text. According to the text, what is the challenge now?',
+            },
+            japaneseText: '近年、地方の小さな町では、空き家を改装して若い世代に貸し出す取り組みが広がっている。家賃を低く抑えることで移住を促す狙いがあるが、課題も少なくない。古い建物は改修費がかさむうえ、仕事が見つからなければ、移り住んだ人もいずれ町を離れることを余儀なくされる。住まいを用意するだけでなく、働く場をどう確保するかが問われている。',
+            options: [
+              { id: 'a', text: { 'pt-BR': 'Construir casas novas no centro.', en: 'Building new houses in the centre.' } },
+              { id: 'b', text: { 'pt-BR': 'Baixar ainda mais o aluguel.', en: 'Cutting rents even further.' } },
+              { id: 'c', text: { 'pt-BR': 'Proibir a venda de casas antigas.', en: 'Banning the sale of old houses.' } },
+              { id: 'd', text: { 'pt-BR': 'Garantir trabalho para quem se muda para lá.', en: 'Making sure newcomers have work.' } },
+            ],
+            correctOptionId: 'd',
+            explanation: {
+              'pt-BR': '"住まいを用意するだけでなく、働く場をどう確保するかが問われている": não basta oferecer moradia; a questão é como garantir lugares de trabalho (働く場). Sem trabalho, quem se mudou acaba forçado a ir embora (離れることを余儀なくされる).',
+              en: '"住まいを用意するだけでなく、働く場をどう確保するかが問われている": offering housing is not enough; the question is how to secure places to work (働く場). Without work, newcomers end up forced to leave (離れることを余儀なくされる).',
+            },
+            tags: ['leitura', 'n1'],
+            difficulty: 5,
           },
         ],
       },

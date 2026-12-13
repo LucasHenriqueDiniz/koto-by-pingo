@@ -18,6 +18,7 @@ export const n2: PathLevel = {
   tools: [
     { href: '/kanji/treinar', label: { 'pt-BR': 'Treino de kanji', en: 'Kanji practice' } },
     { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
+    { href: '/simulados/jlpt-n2-mini', label: { 'pt-BR': 'Simulado N2', en: 'N2 mock exam' } },
   ],
   steps: [
     // ---------------------------------------------------------------- certainty and impossibility

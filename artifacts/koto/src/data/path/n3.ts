@@ -17,6 +17,7 @@ export const n3: PathLevel = {
   tools: [
     { href: '/kanji/treinar', label: { 'pt-BR': 'Treino de kanji', en: 'Kanji practice' } },
     { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
+    { href: '/simulados/jlpt-n3-mini', label: { 'pt-BR': 'Simulado N3', en: 'N3 mock exam' } },
   ],
   steps: [
     // ---------------------------------------------------------------- change and purpose
