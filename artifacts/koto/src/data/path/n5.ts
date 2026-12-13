@@ -311,7 +311,8 @@ export const n5: PathLevel = {
             ['1', 'o “u” final vira “a”, e entra ない', 'のむ → のまない · かく → かかない · まつ → またない'],
             ['1, terminado em う', 'う vira わ, não あ', 'かう → かわない · あう → あわない'],
             ['2', 'tira o る, e entra ない', 'たべる → たべない · みる → みない'],
-            ['irregulares', 'decore', 'する → しない · くる → こない · ある → ない'],
+            ['irregulares', 'decore', 'する → しない · くる → こない'],
+            ['ある (grupo 1, exceção)', 'só a forma ない', 'ある → ない'],
           ],
         },
         {
@@ -710,7 +711,7 @@ export const n5: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Troque o ます por ましょう e a frase vira uma proposta: 行きましょう, vamos! Com ませんか (“não quer…?”), vira um convite educado, que deixa a outra pessoa à vontade para recusar. E ましょうか oferece ajuda: “quer que eu…?”.',
+          text: 'Troque o ます por ましょう e a frase vira uma proposta: 行きましょう, vamos! Com ませんか (“não quer…?”), vira um convite educado, que deixa a outra pessoa à vontade para recusar. E ましょうか pode oferecer ajuda (“quer que eu…?”) ou propor algo em forma de pergunta (“vamos…?”).',
         },
         {
           kind: 'examples',
@@ -789,7 +790,7 @@ export const n5: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'から depois de uma frase dá o motivo: “porque”, “como”. A ordem é a contrária do português: primeiro vem o motivo com から, depois o que acontece por causa dele.',
+          text: 'から depois de uma frase dá o motivo: “porque”, “como”. Diferente do “porque” do português, aqui o motivo vem sempre primeiro: primeiro o motivo com から, depois o que acontece por causa dele.',
         },
         {
           kind: 'examples',
