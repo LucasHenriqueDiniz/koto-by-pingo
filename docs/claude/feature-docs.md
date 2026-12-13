@@ -11,5 +11,6 @@ this table, the code wins.
 | `docs/TODO_TRACING.md` | Stroke tracing | partly built: animated stroke order on `/kana/aprender` and a drawing canvas in the tracing mode. The drawing is not checked against the strokes |
 | `docs/TODO_EXAMS.md` | JLPT mock exams | N5 and N4 minis are live, 16 questions each. N3 to N1 are not written |
 | `docs/TODO_AULAS_EXTRAS.md` | Video lessons | **not built**. `/aulas` redirects to `/guias` |
+| `docs/pitches/learning-path.md` | The path from zero to N1 (`/trilha`), open JLPT data, spaced review, placement test | **in progress**, asked for by the owner on 2026-12-13. Plan: `docs/plans/learning-path/` |
 
 Do not start an unbuilt part without being asked.
