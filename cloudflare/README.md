@@ -81,10 +81,6 @@ pnpm --filter @workspace/cloudflare-api run dev
 It answers at `http://127.0.0.1:8787`, with the local database. Without credentials every route
 answers 401; the development-only bypass below is the way in without a Clerk session.
 
-The script passes an older `--compatibility-date` than `wrangler.toml` has: the runtime inside the
-Wrangler version in the lockfile knows no later one and refuses to start. Drop the flag when Wrangler
-is updated.
-
 ## How the app uses it
 
 - `src/services/auth/auth.clerk.ts` — `useCurrentUser()` / `useSignOut()` (Clerk)

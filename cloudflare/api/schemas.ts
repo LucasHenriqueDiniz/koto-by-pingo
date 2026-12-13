@@ -171,7 +171,7 @@ export const syncPayloadSchema = z.object({
  * UTF-16 units and would let a payload of Japanese text through at twice the budget.
  */
 export const preferencesSchema = z
-  .record(z.unknown())
+  .record(z.string(), z.unknown())
   .refine(preferences => new TextEncoder().encode(JSON.stringify(preferences)).byteLength <= MAX_PREFERENCES_BYTES, {
     message: `preferences must serialise to at most ${MAX_PREFERENCES_BYTES} bytes`,
   });
