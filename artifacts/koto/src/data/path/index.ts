@@ -5,12 +5,13 @@ import { level1 } from './level1.ts';
 import { n5 } from './n5.ts';
 import { n4 } from './n4.ts';
 import { n3 } from './n3.ts';
+import { n2 } from './n2.ts';
 
 /** A lesson step counts as done from this quiz score up (0–100). */
 export const PASS_SCORE = 80;
 
 /** The path, in order. A level appears here only when it has steps or tools: no empty "coming soon" levels. */
-export const PATH_LEVELS: PathLevel[] = [level0, level1, n5, n4, n3];
+export const PATH_LEVELS: PathLevel[] = [level0, level1, n5, n4, n3, n2];
 
 export function getPathLevel(id: string): PathLevel | undefined {
   return PATH_LEVELS.find(level => level.id === id);
