@@ -8,7 +8,7 @@ export const jlpt: typeof source = {
     title: (level: string) => `JLPT ${level} list`,
     description: (words: number, kanji: number) => `${words} words and ${kanji} kanji`,
     notFoundTitle: 'List not found',
-    notFoundBody: 'There is no list for that level yet. For now there are lists for N5, N4, N3 and N2.',
+    notFoundBody: 'There is no list for that level. There are lists from N5 to N1.',
     intro:
       "The JLPT has published no official vocabulary list since 2010. The most used one is Jonathan Waller's, the same list jisho.org shows: a well-accepted estimate of what each level covers, not an official list. The Portuguese meanings were written for Koto.",
     howToUse:
