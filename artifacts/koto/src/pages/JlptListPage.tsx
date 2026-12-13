@@ -16,6 +16,12 @@ type Tab = 'words' | 'kanji';
 
 const MAX_WORDS_PER_KANJI = 3;
 
+/**
+ * How many words the prerendered page carries: the whole N1 list made a 3.5 MB page. The browser loads
+ * the list before its first render (main.tsx), so the visitor sees every word, never a loading line.
+ */
+const PRERENDERED_WORDS = 200;
+
 function normalise(text: string): string {
   return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
@@ -125,6 +131,8 @@ function ListBody({ data }: { data: JlptListData }) {
 
   const shown = tab === 'words' ? words.length : kanji.length;
   const total = tab === 'words' ? data.words.length : data.kanji.length;
+  const cut = import.meta.env.SSR && words.length > PRERENDERED_WORDS;
+  const listedWords = cut ? words.slice(0, PRERENDERED_WORDS) : words;
 
   return (
     <div className="space-y-4">
@@ -170,7 +178,7 @@ function ListBody({ data }: { data: JlptListData }) {
         <p className="py-12 text-center text-sm text-[--color-text-secondary]">{t.empty}</p>
       ) : tab === 'words' ? (
         <ul className="bg-card border border-card-border rounded-2xl divide-y divide-border">
-          {words.map((word) => (
+          {listedWords.map((word) => (
             <WordRow key={word.id} word={word} />
           ))}
         </ul>
@@ -180,6 +188,11 @@ function ListBody({ data }: { data: JlptListData }) {
             <KanjiCard key={item.character} kanji={item} words={wordsByKanji.get(item.character) ?? []} />
           ))}
         </ul>
+      )}
+      {cut && tab === 'words' && (
+        <p className="text-center text-sm text-[--color-text-secondary]" data-testid="jlpt-prerender-more">
+          {t.prerenderMore(words.length - PRERENDERED_WORDS)}
+        </p>
       )}
     </div>
   );

@@ -28,6 +28,7 @@ export const jlpt: typeof source = {
     clearSearch: 'Clear search',
     resultCount: (shown: number, total: number) => (shown === total ? `${total} items` : `${shown} of ${total}`),
     empty: 'Nothing matches that search.',
+    prerenderMore: (count: number) => `And ${count.toLocaleString('en')} more words, which appear once the page finishes loading.`,
     listen: (word: string) => `Listen to ${word}`,
     onyomi: 'On',
     kunyomi: 'Kun',
