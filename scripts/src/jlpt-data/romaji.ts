@@ -116,6 +116,6 @@ export function kanaToRomaji(kana: string): string {
     out += syllable;
   }
 
-  if (doubleNext) throw new Error(`Small っ at the end of "${kana}"`);
+  // A final っ is a glottal stop, as in the interjection あっ ("ah!"); Hepburn has no letter for it.
   return out;
 }

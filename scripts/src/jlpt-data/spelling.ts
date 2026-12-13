@@ -64,6 +64,20 @@ export const KANA_WORDS = new Set([
   '1499230', // ぶどう 葡萄
   '1601810', // ひげ 髭
   '1387240', // まず 先ず
+  // N3
+  '1219960', // いくつ 幾つ
+  '1219980', // いくら 幾ら
+  '1188790', // いつか 何時か
+  '1188890', // いつも 何時も
+  '1577985', // おる 居る
+  '1538900', // ただ 只
+  '1375610', // なる 為る
+  '1611020', // なんで 何で
+  '1604870', // むしろ 寧ろ
+  '1535780', // もちろん 勿論
+  '1535910', // もらう 貰う
+  '1224880', // よろしい 宜しい
+  '1224890', // よろしく 宜しく
 ]);
 
 /** Spellings chosen by hand, where the yomitan list keeps an older form than the one in use today. */
@@ -73,4 +87,5 @@ export const SPELLINGS: Record<string, string> = {
   '1601340': '晩ご飯', // 晩御飯
   '1602340': '昼ご飯', // 昼御飯
   '1593570': 'ご存じ', // the list has ご存知; newspapers and NHK write ご存じ
+  '1260670': '基', // the list picks 本 for もと; the meaning on the list is "basis", which is 基
 };
