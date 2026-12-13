@@ -13,6 +13,21 @@ interface LessonQuizProps {
 
 type Phase = 'intro' | 'asking' | 'result';
 
+/**
+ * A fresh order for each question's options, drawn on every attempt. The data is free to put the
+ * answer first; the learner should never be able to rely on its position.
+ */
+function shuffledOrders(questions: QuizQuestion[]): number[][] {
+  return questions.map(q => {
+    const order = q.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  });
+}
+
 /** A lesson's quiz: one question at a time, feedback after each, then the score and the questions missed. */
 export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
   const t = useStrings().path.quiz;
@@ -21,6 +36,8 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [answers, setAnswers] = useState<number[]>([]);
+  /** Display order of each question's options; answers stay indexes into `options`. */
+  const [orders, setOrders] = useState<number[][]>([]);
 
   useRegisterActiveSession(phase === 'asking');
 
@@ -32,6 +49,7 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
   }, [answers, questions]);
 
   const start = () => {
+    setOrders(shuffledOrders(questions));
     setPhase('asking');
     setIndex(0);
     setSelected(null);
@@ -121,7 +139,8 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
       {question.japanese && <p className="font-japanese text-2xl text-foreground">{question.japanese}</p>}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {question.options.map((option, i) => {
+        {(orders[index] ?? question.options.map((_, i) => i)).map(i => {
+          const option = question.options[i];
           let cls = 'border-border bg-card hover:bg-muted';
           if (answered) {
             if (i === question.answer) cls = 'border-[#2F9E44] bg-[#DCFCE7] text-[#166534]';
