@@ -15,6 +15,8 @@ export const n3: PathLevel = {
     en: 'The grammar of the third level: change and habits, purpose, decisions, わけ, cause and effect, the causative-passive, basic keigo, and how to say “even if”, “the more…” and “instead of”.',
   },
   tools: [
+    { href: '/vocabulario/jlpt/n3', label: { 'pt-BR': 'Estude o vocabulário do N3', en: 'Study the N3 vocabulary' } },
+    { href: '/vocabulario/jlpt/n3/estudar', label: { 'pt-BR': 'Revisão espaçada do N3', en: 'N3 spaced review' } },
     { href: '/kanji/treinar', label: { 'pt-BR': 'Treino de kanji', en: 'Kanji practice' } },
     { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
   ],

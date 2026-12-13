@@ -15,6 +15,8 @@ export const n4: PathLevel = {
     en: 'The grammar of the second level: the potential, volitional, passive and causative forms, conditions, giving and receiving, and how to say “seems”, “should” and “even though”.',
   },
   tools: [
+    { href: '/vocabulario/jlpt/n4', label: { 'pt-BR': 'Estude o vocabulário do N4', en: 'Study the N4 vocabulary' } },
+    { href: '/vocabulario/jlpt/n4/estudar', label: { 'pt-BR': 'Revisão espaçada do N4', en: 'N4 spaced review' } },
     { href: '/kanji/treinar', label: { 'pt-BR': 'Treino de kanji', en: 'Kanji practice' } },
     { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
     { href: '/simulados/jlpt-n4-mini', label: { 'pt-BR': 'Simulado N4', en: 'N4 mock exam' } },

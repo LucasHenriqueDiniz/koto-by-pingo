@@ -16,6 +16,8 @@ export const n2: PathLevel = {
     en: 'The grammar of the second level, common in writing and formal speech: certainty and impossibility, “not only… but also”, conditions and limits, concession, ものだ and ことだ, gradual change, polite refusals and the expressions of news and reports.',
   },
   tools: [
+    { href: '/vocabulario/jlpt/n2', label: { 'pt-BR': 'Estude o vocabulário do N2', en: 'Study the N2 vocabulary' } },
+    { href: '/vocabulario/jlpt/n2/estudar', label: { 'pt-BR': 'Revisão espaçada do N2', en: 'N2 spaced review' } },
     { href: '/kanji/treinar', label: { 'pt-BR': 'Treino de kanji', en: 'Kanji practice' } },
     { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
   ],

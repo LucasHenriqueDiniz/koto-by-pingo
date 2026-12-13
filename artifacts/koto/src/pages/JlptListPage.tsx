@@ -231,6 +231,10 @@ export function JlptListPage() {
               <MaterialIcon name="school" size={16} />
               {t.studyLink}
             </Link>
+            <Link href={`/trilha#path-level-${level}`} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline" data-testid="jlpt-grammar-link">
+              <MaterialIcon name="route" size={16} />
+              {t.grammarLink(label)}
+            </Link>
             <Link href="/vocabulario/treinar" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
               <MaterialIcon name="sports_esports" size={16} />
               {t.practiceVocabulary}
