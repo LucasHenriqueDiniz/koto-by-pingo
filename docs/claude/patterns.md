@@ -79,3 +79,7 @@ Vocabulary modes are the four in `VocabularyTrainingMode`, one component each in
 that decides whether a step is done. Lesson prose and mnemonics (`data/path/mnemonics.ts`) are pt-BR only (D11); titles,
 summaries, example translations and non-Japanese quiz options carry both locales. A new step needs a sitemap line, which
 the content check enforces.
+
+The path pages and everything they import load on demand (`pages/PathRoutes.tsx`), so `App.tsx` imports them from
+there, never from the page files, and code outside the path must not import `data/path` or `components/path`: that would
+pull the lessons back into the main bundle. The progress service reads `PASS_SCORE` from `data/path/score.ts` for that reason.

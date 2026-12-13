@@ -10,6 +10,7 @@ import { PageMetaCollector, type PageMeta } from './hooks/usePageSEO';
 import { pageDescription, pageTitle } from './utils/seo';
 import type { Platform } from './ports/platform';
 import { DEFAULT_LOCALE, type Locale } from './strings/locale';
+import { loadPathPages } from './pages/PathRoutes';
 
 /**
  * Build-time prerender entry (scripts/prerender.mjs). Renders one route the way a first-time,
@@ -24,6 +25,14 @@ const platform: Platform = {
   reminders: createWebReminders(),
   speech: createWebSpeech(undefined),
 };
+
+/**
+ * Loads what pages fetch lazily in the browser, so `render` can return it in one synchronous pass.
+ * Call once before rendering.
+ */
+export async function prepare(): Promise<void> {
+  await loadPathPages();
+}
 
 export interface RenderedPage {
   /** The markup that goes inside #root. */

@@ -44,16 +44,23 @@ function shuffled<T>(items: readonly T[], random: Random): T[] {
   return out;
 }
 
+/**
+ * The reading asked for a kana. を and ヲ are read "o", as level 0 teaches; the kana table spells them "wo",
+ * which is what a keyboard takes. Two kana that read the same never appear as options together.
+ */
+function reading(item: KanaItem): string {
+  return item.romaji === 'wo' ? 'o' : item.romaji;
+}
+
 function kanaQuestions(random: Random): PlacementQuestion[] {
   const questions: PlacementQuestion[] = [];
   for (const script of [hiragana, katakana]) {
     const basic = script.filter(item => item.group === 'basic');
     for (const item of shuffled(basic, random).slice(0, KANA_PER_SCRIPT)) {
-      const others = [...new Set(shuffled(basic, random).map((other: KanaItem) => other.romaji))]
-        .filter(romaji => romaji !== item.romaji)
-        .slice(0, 3);
-      const options = shuffled([item.romaji, ...others], random);
-      questions.push({ id: `kana-${item.id}`, japanese: item.character, options: options.map(ja), answer: options.indexOf(item.romaji) });
+      const answer = reading(item);
+      const others = [...new Set(shuffled(basic, random).map(reading))].filter(romaji => romaji !== answer).slice(0, 3);
+      const options = shuffled([answer, ...others], random);
+      questions.push({ id: `kana-${item.id}`, japanese: item.character, options: options.map(ja), answer: options.indexOf(answer) });
     }
   }
   return questions;

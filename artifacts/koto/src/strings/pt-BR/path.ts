@@ -1,5 +1,10 @@
 /** The learning path: /trilha and its step pages. Lesson text itself lives in data/path (pt-BR only, D11). */
 export const path = {
+  loading: {
+    text: 'Carregando a trilha…',
+    error: 'Não foi possível carregar a trilha. Confira a conexão e tente de novo.',
+    retry: 'Tentar de novo',
+  },
   page: {
     seoTitle: 'Trilha de japonês: do zero ao JLPT',
     seoDescription:
