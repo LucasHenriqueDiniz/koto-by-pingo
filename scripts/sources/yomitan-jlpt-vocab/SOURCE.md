@@ -11,8 +11,9 @@ Copied, unchanged:
 
 | here | in the repository |
 |---|---|
-| `n5.csv`, `n4.csv`, `n3.csv` | `original_data/n5.csv`, `original_data/n4.csv`, `original_data/n3.csv` |
+| `n5.csv` to `n2.csv` | `original_data/n5.csv` to `original_data/n2.csv` |
 | `term_meta_bank_n5.json` | `yomitan-jlpt-vocab/term_meta_bank_5.json` |
 | `term_meta_bank_n4.json` | `yomitan-jlpt-vocab/term_meta_bank_4.json` |
 | `term_meta_bank_n3.json` | `yomitan-jlpt-vocab/term_meta_bank_3.json` |
+| `term_meta_bank_n2.json` | `yomitan-jlpt-vocab/term_meta_bank_2.json` |
 | `LICENSE.txt`, `README.md` | the same |

@@ -26,6 +26,11 @@ export const CORRECTIONS: Record<string, { written: string; meaningEn: string; w
   },
 };
 
+/** Rows of the source that are mistakes, left out of the list. */
+export const LEFT_OUT: Record<string, string> = {
+  '1585390': 'いつ 佚: the English on the row is the dictionary meaning of the kanji 佚 alone, not of a word learners meet.',
+};
+
 /** Words Japanese writes in kana, even where a kanji spelling exists. */
 export const KANA_WORDS = new Set([
   // N5
@@ -78,6 +83,16 @@ export const KANA_WORDS = new Set([
   '1535910', // もらう 貰う
   '1224880', // よろしい 宜しい
   '1224890', // よろしく 宜しく
+  // N2
+  '2197150', // バツ (the source spells it with a full-width x)
+  '2657130', // とどまる 止まる: both kanji spellings read as とまる at first sight
+  '1605940', // よそ 余所
+  '1552390', // さすが 流石
+  '1596090', // せっかく 折角
+  '1524990', // または 又は
+  '1593590', // ごちそう 御馳走
+  '1270670', // ごめん 御免
+  '1189310', // なにぶん 何分: in kanji it reads as なんぷん, "how many minutes"
 ]);
 
 /** Spellings chosen by hand, where the yomitan list keeps an older form than the one in use today. */
@@ -88,4 +103,7 @@ export const SPELLINGS: Record<string, string> = {
   '1602340': '昼ご飯', // 昼御飯
   '1593570': 'ご存じ', // the list has ご存知; newspapers and NHK write ご存じ
   '1260670': '基', // the list picks 本 for もと; the meaning on the list is "basis", which is 基
+  '1512150': '返る', // the source has 反る, the rarer spelling; the yomitan list has 返る for this word
+  '1388170': '先ほど', // 先程; newspapers write 先ほど
+  '1270650': 'ご無沙汰', // 御無沙汰
 };
