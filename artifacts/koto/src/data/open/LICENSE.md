@@ -11,7 +11,8 @@ They are built from:
 - **JMdict** entry numbers and spellings, through stephenmk/yomitan-jlpt-vocab
   (https://github.com/stephenmk/yomitan-jlpt-vocab, CC BY-SA 4.0). JMdict is the property of the
   Electronic Dictionary Research and Development Group, https://www.edrdg.org/, used under its
-  licence, CC BY-SA 4.0.
+  licence, CC BY-SA 4.0. Which words JMdict marks "usually written in kana" is read from JMdict
+  itself (`scripts/sources/jmdict`).
 - **KANJIDIC2** stroke counts, readings and English meanings, Electronic Dictionary Research and
   Development Group, CC BY-SA 4.0.
 - **Portuguese meanings** written for Koto (`scripts/src/jlpt-data/glosses/`), released under the

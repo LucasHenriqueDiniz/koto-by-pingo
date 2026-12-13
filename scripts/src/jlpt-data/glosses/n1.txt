@@ -1,0 +1,3400 @@
+# pt-BR meanings for the JLPT N1 word list, written for Koto. CC BY-SA 4.0, with the generated data (decision D10).
+# One line per word: id | kana | pt-BR meaning | optional English that replaces Waller's gloss when that one is wrong or unclear.
+# The id is the JMdict sequence number, with -2, -3 for a second or third row of the same entry. The kana must match the source.
+1565440 | ああ | ah!, oh!, ai!
+1400800 | あい | juntos, mutuamente (prefixo)
+1401310 | あいかわらず | como sempre, como de costume
+1575660 | あいそ | simpatia, cordialidade, amabilidade
+1401100 | あいたい | face a face; entre as partes (sem terceiros)
+1215660 | あいだがら | relação, vínculo, parentesco
+1575670 | あいぞう | amor e ódio | love and hate
+1284670 | あいま | intervalo, tempo livre (entre uma coisa e outra)
+1212850 | あえて | ousadamente, deliberadamente; atrever-se a
+1238780 | あおぐ | olhar para cima; respeitar, venerar; pedir (orientação, ajuda)
+1277420 | あか | sujeira (do corpo), encardido
+1149680 | あか | subfamília (biologia) | subfamily (taxonomy)
+1351580 | あかし | prova, evidência
+1383440 | あかじ | déficit, prejuízo, ficar no vermelho
+1532220 | あかす | revelar (algo), divulgar; passar (a noite em claro)
+1383260 | あかちゃん | bebê
+1000225 | あからさま | evidente, descarado; franco, sem rodeios
+1383280 | あからむ | ficar vermelho, corar
+1532350 | あかるい | claro, iluminado; alegre; entendido (em algo)
+1352190 | あがり | subida, alta; renda, ganho; término, fim | rise, ascent; proceeds, income; finish, end
+1352290 | あがる | subir, aumentar; entrar (em casa); ficar nervoso
+1676080 | あきま | quarto vago, cômodo para alugar
+1436720 | あきらめ | resignação, conformismo
+1515580 | あきれる | ficar pasmo, ficar perplexo (com desaprovação)
+1151230 | あく | mal, maldade
+1201960 | あく | amargor (de vegetais), espuma do caldo; lixívia | harsh bitter taste (of vegetables), scum (on broth), lye
+1000260 | あくどい | carregado, espalhafatoso; inescrupuloso, maldoso
+1575770 | あくび | dia de azar
+1532250 | あくる | seguinte, próximo (dia, ano)
+1453800 | あこがれ | admiração, anseio, sonho
+1207560 | あご | queixo; mandíbula
+1524290 | あさ | cânhamo, linho (fibra)
+1584640 | あさって | depois de amanhã
+1428410 | あさねぼう | dormir até tarde, perder a hora; dorminhoco
+1390810 | あさましい | vergonhoso, vil, mesquinho; miserável
+1315120 | あざ | subdivisão de vilarejo (em endereços)
+1225420 | あざむく | enganar, iludir
+1392500 | あざやか | vívido, nítido; brilhante, magistral
+1565610 | あざわらう | zombar de, rir com desdém
+1527000 | あじわい | sabor, gosto; encanto, graça
+1447430 | あずま | leste; Japão oriental (região de Kanto)
+1350780 | あせる | afobar-se, ficar impaciente
+1000320 | あそこ | lá, ali, aquele lugar
+1581630 | あたい | valor, preço; mérito
+1609040 | あたいする | valer, merecer
+1311125 | あたし | eu (feminino, informal)
+1448780 | あたり | acerto, sucesso, prêmio; por … (cada) | hit, success, win; per …
+1448800 | あたりまえ | natural, óbvio, normal
+1612620 | あちこち | aqui e ali, por toda parte
+1483185 | あちら | lá, ali, aquele lado; aquela pessoa
+1612620-2 | あちらこちら | aqui e ali, por toda parte
+1151470 | あっか | piora, agravamento
+1515600 | あっけない | rápido demais, decepcionante, sem graça
+2862924 | あっこう | maledicência, insulto, falar mal
+1000360 | あっさり | leve, simples (sabor, estilo); facilmente, sem hesitar | lightly, plainly (taste); easily, readily
+1153310 | あっぱく | pressão, opressão
+1153430 | あつかい | tratamento, manejo, uso
+1333550 | あつまる | reunir-se, juntar-se, acumular-se
+1572680 | あつらえる | encomendar (sob medida), mandar fazer
+1153340 | あつりょく | pressão
+1448820 | あて | objetivo, alvo; expectativa, esperança; algo com que contar
+1448820-2 | あて | endereçado a …, para …
+1448890 | あてじ | ateji (kanji usado pelo som, não pelo sentido)
+1448930 | あてはまる | aplicar-se, enquadrar-se, corresponder
+1586530 | あてはめる | aplicar (algo a), adaptar, encaixar
+1153480 | あてる | endereçar (carta), destinar a
+1383690 | あとつぎ | herdeiro, sucessor
+1269500 | あとまわし | deixar para depois, adiamento
+1223615 | あなた | você (para mulher), senhora
+1000420 | あの | aquele (lá); hã…, é… (hesitação)
+1167610 | あふれる | transbordar, estar cheio de
+1538630 | あぶらえ | pintura a óleo
+1568910 | あぶる | tostar, grelhar levemente; aquecer (ao fogo)
+1000470 | あべこべ | ao contrário, invertido, trocado
+1213440 | あまえる | fazer manha, agir como criança mimada; aceitar (a gentileza de alguém)
+1213510 | あまくち | sabor suave, adocicado (pouco picante); bajulação
+1171940 | あまぐ | roupa de chuva, capa e guarda-chuva
+1438200 | あまつ | celestial; imperial (arcaico)
+1534380 | あみ | rede
+1582090 | あめつち | céu e terra, universo
+1400010 | あやつる | manipular, manejar, operar; dominar (idioma)
+1000510 | あやふや | vago, incerto, ambíguo
+1218410 | あやぶむ | temer, recear, ter dúvidas
+1196010 | あやまち | erro, falha, deslize
+1271300 | あやまる | errar, enganar-se
+1514330 | あゆみ | andar, passo; progresso, trajetória
+1514360 | あゆむ | caminhar, andar; seguir (um caminho na vida)
+1000520 | あら | oh!, ué!, nossa! (surpresa, fala feminina) | oh!, ah! (surprise, mostly feminine)
+1542860 | あらかじめ | de antemão, previamente
+1281480 | あらす | devastar (algo), estragar; invadir (para roubar)
+1396970 | あらすじ | resumo, sinopse, enredo
+1400560 | あらそい | disputa, briga, conflito; competição
+1200730 | あらたまる | renovar-se, mudar; ser corrigido; ficar formal
+1281470 | あらっぽい | bruto, rude, grosseiro
+1586780 | あらゆる | todo, todos os, qualquer
+1574100 | あられ | granizo miúdo, saraiva; arare (biscoitinho de arroz) | hail (small hailstones), graupel; arare (rice cracker bits)
+1610550 | あらわれ | manifestação, expressão, reflexo
+1263510 | あらわれる | aparecer, surgir; manifestar-se
+1586820 | ありがとう | obrigado
+1541060 | ありさま | estado, situação, condição
+1541000 | ありのまま | tal como é, a verdade nua e crua, francamente
+1586840 | ある | certo …, um …
+1586850 | あるいは | ou; talvez, possivelmente
+1612650 | あれこれ | isto e aquilo, várias coisas
+1284460 | あわす | juntar (algo), unir; ajustar (a), combinar
+1284470 | あわせ | junção, combinação; frente a frente
+1278810 | あわただしい | agitado, corrido, apressado
+1278830 | あわてる | atrapalhar-se, ficar afobado; apressar-se
+1154520 | あんさつ | assassinato (político)
+1154540 | あんざん | cálculo mental
+1154550 | あんじ | sugestão, insinuação, dica
+1154780 | あんじる | preocupar-se com; ponderar, refletir
+1153910 | あんせい | repouso
+1154790 | あんのじょう | como esperado, dito e feito | as expected, sure enough
+1584930 | あんまり | não muito (com negativa); demais, excessivamente; cruel, inaceitável | not very, not much (with neg.); too much, excessively; outrageous
+2252790 | い | Itália (abreviatura); (arcaico) aquele, ele
+1583250 | いいえ | não; imagina, de nada | no; not at all, don't mention it
+1277440 | いいかげん | irresponsável, descuidado, malfeito; moderado; bastante, já chega
+1587030 | いいわけ | desculpa, justificativa
+1192030 | いえで | fuga de casa, sair de casa
+1191990 | いえぬし | senhorio, dono da casa
+2845606 | いかが | como; que tal
+1587070 | いかす | aproveitar, fazer bom uso de; manter vivo, reviver
+1585060 | いかずち | trovão, raio
+1466970 | いかに | como, de que modo; quanto; por mais que
+1000660 | いかにも | de fato, realmente; tipicamente, bem ao estilo de; sem dúvida (concordando)
+1445670 | いかり | raiva, ira, fúria | anger, rage
+2859682 | いかる | zangar-se, enfurecer-se
+1585360 | いがむ | entortar-se, deformar-se, ficar torto
+1372410 | いき | elegante, chique, refinado | chic, stylish, refined
+1160500 | いきがい | fora da área, fora da região
+1156450 | いきごむ | entusiasmar-se, empenhar-se com afinco
+1251120 | いきさつ | circunstâncias, detalhes, como tudo aconteceu
+1578800 | いきちがい | desencontro; mal-entendido, desavença
+1282000 | いきなり | de repente, sem aviso
+1157580 | いぎ | objeção, protesto
+1587140 | いくさ | guerra, batalha; tropas, exército (arcaico)
+1587140-2 | いくさ | guerra, batalha, combate
+1587150 | いくせい | formação, treinamento, criação, cultivo
+1220040 | いくた | muitos, numerosos
+1587190 | いける | arranjar (flores), fazer ikebana
+1157640 | いけん | opinião divergente, objeção
+1587200 | いこう | intenção, inclinação, vontade
+1158240 | いこう | transição, passagem (para)
+1000750 | いざ | vamos!, então; na hora H, quando chega o momento
+1702990 | いしぶみ | monumento de pedra com inscrição
+1158760 | いしょう | roupa, traje, figurino
+1156720 | いじ | teimosia, birra; brio, orgulho; índole
+1195140 | いじめる | maltratar, atormentar, fazer bullying
+1158280 | いじゅう | migração, mudança (para outro país ou região)
+1560700 | いじる | mexer em, futucar, brincar com
+1566210 | いずれ | qual (deles); de qualquer forma; mais cedo ou mais tarde, algum dia
+1157860 | いせい | sexo oposto
+1159380 | いせき | ruínas, sítio arqueológico, vestígios históricos
+1155650 | いぜん | ainda, como antes
+1575870 | いそん | dependência
+1156160 | いたく | consignação, confiar (algo a alguém), delegação
+1430200 | いただき | cume, topo; alto da cabeça
+1410800 | いただきます | obrigado pela comida (dito antes de comer)
+1311850 | いたって | muito, extremamente
+1432710 | いたむ | doer, sentir dor; afligir-se
+1432720 | いためる | machucar (parte do corpo), ferir; afligir (o coração)
+1568920 | いためる | refogar, fritar mexendo
+1560240 | いたわる | cuidar com carinho, tratar com consideração; consolar
+1587310 | いち | posição, localização
+1587320 | いちいち | um a um, cada um, tudo (em detalhes)
+1161390 | いちがいに | de modo geral, indiscriminadamente (geralmente com negativa)
+1727890 | いちげん | freguês de primeira vez, desconhecido (sem apresentação)
+1575990 | いちげん | uma palavra, um único comentário
+1576260 | いちじつ | um dia; primeiro dia do mês
+1427070 | いちじるしい | notável, considerável, marcante
+1165340 | いちどう | todos (os presentes), todos nós
+1576150 | いちにん | uma pessoa
+1166180 | いちぶ | uma parte, parcialmente; um exemplar (cópia)
+1166200 | いちぶぶん | uma parte, uma porção
+1166400 | いちべつ | separação, despedida
+1166870 | いちめん | um lado, aspecto; primeira página; toda a superfície
+2810460 | いちもく | uma olhada, um relance
+1167130 | いちよう | uniforme, igual, homogêneo
+1167250 | いちりつ | uniforme, por igual, sem exceção
+1167450 | いちれん | série, sequência
+1161470 | いっかつ | em bloco, tudo de uma vez, em conjunto
+1161720 | いっき | de uma vez, de um só fôlego; vira! (incentivo para beber de uma vez) | in one go, without stopping; "chug!" (drinking chant)
+1609220 | いっきょに | de uma só vez, de um golpe
+1164170 | いっさい | tudo, totalidade; absolutamente nada (com negativa)
+1163580 | いっしん | de todo o coração, concentração total
+2613280 | いっそ | de preferência, melhor seria; de uma vez
+1164570 | いったい | toda a região, área toda
+1165660 | いっぱい | uma derrota
+1166420 | いっぺん | mudança completa, reviravolta
+1577130 | いつでも | a qualquer hora, sempre
+1188850 | いつのまにか | sem perceber, quando se vê
+1188880 | いつまでも | para sempre, indefinidamente
+1156690 | いと | intenção, propósito
+1173420 | いとなむ | administrar, gerir (negócio); realizar (cerimônia); levar (uma vida)
+2858986 | いとま | tempo livre, folga; licença; despedida
+1157970 | いどう | transferência (de cargo), remanejamento de pessoal | personnel change, transfer, reshuffle
+1428230 | いどむ | desafiar, enfrentar, tentar (algo difícil)
+1167850 | いなびかり | relâmpago
+1265040 | いにしえ | antiguidade, tempos antigos
+1222760 | いのり | oração, prece
+1575480 | いびき | ronco
+1289150 | いまさら | a esta altura, agora (tarde demais)
+1527110 | いまだ | ainda, até agora; ainda não (com negativa)
+1158440 | いみん | imigração, emigração; imigrante, emigrante
+1587620 | いやいや | a contragosto, de má vontade
+1482660 | いやしい | vil, mesquinho; ganancioso; humilde, de baixa posição
+1000910 | いやに | terrivelmente, estranhamente, demais
+1257270 | いやらしい | desagradável, detestável; indecente, safado
+1587670 | いよいよ | finalmente, enfim; cada vez mais
+1587690 | いよく | vontade, motivação, ambição
+1587700 | いらいら | irritação, impaciência
+1582820 | いりくち | entrada
+1158830 | いりょう | roupas, vestuário
+1587770 | いりょく | poder, força, potência
+1465580 | いる | entrar (em expressões fixas)
+1613280 | いるい | roupas, vestuário
+1587850 | いろいろ | vários, diversos
+1158150 | いろん | objeção, opinião contrária
+1343150 | いわゆる | o chamado, assim chamado
+1168050 | いん | carimbo, selo; marca
+1168610 | いん | membro, funcionário
+1168120 | いんかん | carimbo pessoal (hanko), selo
+1170280 | いんき | sombrio, melancólico, lúgubre
+1170690 | いんきょ | aposentadoria, vida retirada; aposentado
+1352700 | うえした | cima e baixo, parte de cima e de baixo; de cabeça para baixo | top and bottom, up and down; upside down
+1497430 | うかぶ | flutuar, boiar; vir à mente
+1329580 | うかる | passar (em exame), ser aprovado
+2797680 | うがい | gargarejo
+1329660 | うけいれ | aceitação, acolhimento, recebimento
+1329670 | うけいれる | aceitar, acolher, receber
+1329600 | うけつぐ | herdar, suceder, dar continuidade
+1329690 | うけつける | aceitar, receber (pedidos, inscrições) | to accept, to receive (applications, etc.)
+1329630 | うけとめる | aparar, pegar (bola); encarar, aceitar (um fato)
+1329770 | うけとり | recebimento; recibo
+1329860 | うけみ | passividade; voz passiva
+1451180 | うごき | movimento; atividade, tendência
+1428620 | うしお | maré; água do mar
+1311010 | うじ | clã, família; sobrenome
+1172310 | うず | redemoinho, turbilhão, espiral
+1584340 | うずまる | ficar enterrado, ficar soterrado; ficar lotado
+1172460 | うそつき | mentiroso
+1588140 | うちあわせ | reunião (de preparação), combinação prévia
+1588150 | うちあわせる | combinar (previamente), acertar detalhes; bater um no outro
+1408720 | うちきる | encerrar, interromper, suspender
+1588200 | うちけし | negação; forma negativa
+1581440 | うちこむ | cravar, martelar; dedicar-se de corpo e alma a; digitar
+1419250 | うちわ | leque (não dobrável), abano
+1459360 | うちわけ | detalhamento, discriminação (dos itens)
+1397710 | うったえ | ação judicial, processo; queixa, apelo
+1568430 | うっとうしい | deprimente, sombrio; irritante, incômodo
+1321790 | うつし | cópia
+1588340 | うつろ | oco, vazio; vago, distraído (olhar)
+1218880 | うつわ | recipiente, vasilha; capacidade, calibre (de uma pessoa)
+1172100 | うてん | tempo chuvoso
+1562890 | うでまえ | habilidade, competência
+1574470 | うどん | udon (macarrão grosso de trigo)
+1403760 | うながす | instar, incentivar; estimular, promover
+1565300 | うなる | gemer, grunhir, rosnar; zumbir; admirar-se
+1317730 | うぬぼれ | presunção, vaidade
+1310460 | うまい | gostoso, saboroso
+1378770 | うまれつき | de nascença, por natureza
+1201830 | うみじ | rota marítima, caminho pelo mar
+1588410 | うむ | dar à luz, parir; produzir, gerar
+1524520 | うめこむ | embutir, enterrar, incrustar
+1473500 | うめぼし | umeboshi, ameixa salgada em conserva
+1525230 | うら | ponta, extremidade (de galho, folha)
+1550620 | うらがえし | do avesso, ao contrário
+1588530 | うりだし | liquidação, promoção; lançamento à venda
+1473860 | うりだす | pôr à venda, lançar; ficar famoso
+1341790 | うるおう | umedecer-se; prosperar, ser beneficiado
+1481920 | うるさい | barulhento; chato, irritante; exigente
+1588590 | うれゆき | vendas, saída (de produtos)
+1497450 | うわき | infidelidade, traição; volúvel, infiel
+1580400 | うわて | superior (em habilidade), quem leva vantagem; parte de cima, rio acima
+1352770 | うわまわる | superar, exceder, ultrapassar
+1357260 | うわる | estar plantado, ser plantado
+1172690 | うんえい | administração, gestão, operação
+1001110 | うんざり | farto, de saco cheio, entediado
+1588620 | うんそう | transporte (de carga), frete | transport, shipping, freight
+1172820 | うんちん | tarifa (de transporte), frete, passagem
+1588630 | うんぬん | etc., e assim por diante; comentar, criticar
+1173010 | うんぱん | transporte, carregamento
+1173030 | うんめい | destino, sorte
+1173050 | うんゆ | transporte
+1173090 | うんよう | uso prático, aplicação; investimento, gestão (de fundos)
+1198160 | え | compreensão (em compostos)
+1335730 | え | … camadas, …-plo
+1001130 | えい | arraia (peixe)
+1173780 | えいしゃ | projeção (de filme, imagem)
+1174530 | えいじ | letra do alfabeto inglês
+1174790 | えいせい | higiene, saúde pública, saneamento
+1173800 | えいぞう | imagem (de vídeo, TV), vídeo; imagem refletida
+1174680 | えいゆう | herói
+1174970 | えき | líquido, fluido, suco
+1537960 | えき | guerra, campanha militar
+1175380 | えつらん | consulta, leitura (de documentos), navegação (web)
+1205760 | えもの | presa, caça; troféu, despojos
+1588750 | えり | gola, colarinho, lapela; nuca
+1177490 | えん | laço, vínculo, relação; destino (de se encontrar)
+2847901 | えん | sal (química) | salt (chemistry)
+1615260 | えん | charmoso, sedutor, sensual
+2854424 | えん | jardim, parque
+1576570 | えんかつ | harmonioso, sem problemas, fluido
+1177630 | えんがわ | varanda (corredor externo de casa japonesa)
+1176740 | えんがん | litoral, costa
+1566060 | えんきょく | eufemístico, indireto
+1176930 | えんしゅう | exercício prático, treinamento; manobras militares; seminário
+1176950 | えんしゅつ | direção (de peça, filme), encenação, produção
+1176780 | えんじる | representar, atuar (num papel); cometer (gafe)
+1176790 | えんずる | representar, atuar (num papel)
+1176750 | えんせん | ao longo da linha (de trem)
+1177650 | えんだん | proposta de casamento, arranjo de casamento
+1178340 | えんぽう | lugar distante, longe
+1176200 | えんまん | harmonioso, pacífico, amigável; completo
+1485770 | お | rabo, cauda; cume (de montanha)
+1179140 | おい | sobrinho
+1432330 | おいこむ | encurralar, acuar; levar (a uma situação difícil); dar o sprint final
+1486650 | おいしい | gostoso, delicioso
+1432350 | おいだす | expulsar, pôr para fora
+1178920 | おいて | em (lugar, tempo); no que diz respeito a
+1001180 | おいでになる | vir, ir, estar (honorífico) | to come, to go, to be (honorific)
+1560990 | おいる | envelhecer
+1497930 | おう | carregar nas costas; assumir (responsabilidade); sofrer (ferimento); dever (a alguém)
+1179880 | おうきゅう | emergência, provisório
+1181860 | おうごん | ouro; dourado
+1576760 | おうしょく | amarelo
+1180030 | おうぼ | inscrição, candidatura
+2853873 | おおい | ei!, ô! (para chamar alguém)
+1415020 | おおかた | a maior parte, maioria; provavelmente
+1414980 | おおがら | de porte grande, corpulento; estampa grande
+1588890 | おおげさ | exagerado
+2833293 | おおごと | assunto sério, problema grave | serious matter, big deal
+1412950 | おおざっぱ | por alto, aproximado; desleixado, descuidado
+1413490 | おおすじ | linhas gerais, esboço, resumo
+1413510 | おおぞら | céu, firmamento
+1414870 | おおはば | grande, drástico, substancial
+1414210 | おおみず | enchente, inundação
+1273170 | おおやけ | público, oficial; governo, autoridades
+1001640 | おかげ | graças a, ajuda, apoio
+1270220 | おかげさまで | graças a você, felizmente (resposta educada) | thanks to you, fortunately (polite set phrase)
+1190860 | おかしい | estranho; engraçado
+1481550 | おかす | cometer (crime, erro), violar (lei); estuprar
+1359800 | おかす | invadir, violar (direitos, território); atacar (doença)
+1588930 | おかず | acompanhamento (do arroz), mistura
+1182790 | おくびょう | covardia, timidez; medroso
+1422000 | おくらす | atrasar (algo), adiar
+1422020 | おくれ | atraso
+1223660 | おこす | acordar (alguém); levantar (algo); causar, provocar
+1589050 | おこない | ação, conduta, comportamento
+1262520 | おごそか | solene, imponente, majestoso
+2857913 | おごる | ser arrogante, envaidecer-se | to be arrogant, to be haughty
+2647190 | おさ | chefe, líder
+1589080 | おさえる | segurar (pressionando); conter, reprimir; garantir (reserva), captar (o essencial)
+1002280 | おさきに | com licença, vou indo (ao sair antes); antes de você | (going) ahead of you; excuse me for leaving first
+1330490 | おさまる | caber, ficar contido; acalmar-se, resolver-se
+1330490-2 | おさまる | ser entregue, ser pago (imposto); acomodar-se (num cargo, lugar); resolver-se
+1316820 | おさまる | acalmar-se, passar (dor, tempestade); ficar em paz (país) | to calm down, to subside; to be at peace
+1001960 | おさん | parto
+1236890 | おしえ | ensinamento, lição, doutrina
+1180260 | おしこむ | empurrar para dentro, enfiar; invadir (para roubar)
+1382300 | おしむ | lamentar, sentir pena de; poupar, economizar; valorizar
+1002450 | おしゃべり | tagarelice, bate-papo; tagarela
+1002770 | おしゃれ | elegante, estiloso; vaidade com a aparência
+1180190 | おしよせる | afluir, avançar em massa, chegar em multidão | to surge toward, to rush in, to advance on
+1002320 | おじいさん | avô; senhor idoso
+1002050 | おじゃまします | com licença (ao entrar em casa alheia)
+1589190 | おす | macho (animal)
+1002250 | おせじ | elogio (para agradar), bajulação
+1333330 | おそう | atacar, assaltar; atingir (desastre)
+1421990 | おそくとも | no mais tardar
+1236650 | おそらく | provavelmente, talvez
+1236660 | おそれ | medo, temor; risco (de algo ruim acontecer)
+1236680 | おそれいる | ficar muito agradecido, sentir-se constrangido; ficar pasmo
+1002390 | おだいじに | melhoras!, cuide-se
+1391600 | おだてる | bajular, lisonjear; instigar
+1548570 | おちこむ | ficar deprimido, desanimar; cair (em buraco), afundar
+1548590 | おちつき | calma, serenidade, compostura
+1585070 | おちば | folhas caídas
+1548550 | おちる | cair; ser reprovado (em exame); sair (mancha)
+1001330 | おっかない | assustador, medonho
+1238840 | おっしゃる | dizer (honorífico)
+1182940 | おつ | segundo (B, em classificação); chique, refinado; peculiar
+1001980 | おつかい | recado, tarefa de rua (a mando de alguém)
+1002080 | おてあげ | não ter mais jeito, desistir, render-se
+1002100 | おてあらい | banheiro, toalete
+2837087 | おと | irmão mais novo (arcaico)
+1589260 | おとす | deixar cair (algo), derrubar; perder; reprovar (alguém)
+1518080 | おとずれる | visitar; chegar (estação, momento)
+1414190 | おとなしい | quieto, comportado, dócil
+2855480 | おとめ | moça, donzela
+1001810 | おとも | acompanhante, séquito; acompanhar (alguém)
+1372430 | おとろえる | enfraquecer, decair, declinar
+1001400 | おどおど | timidamente, nervosamente, com medo
+1578070 | おどかす | assustar, dar susto; ameaçar
+1238070 | おどす | ameaçar, intimidar
+1238660 | おどろき | surpresa, espanto
+1451740 | おないどし | da mesma idade
+2858064 | おなご | mulher, moça
+1001720 | おねがいします | por favor
+2826190 | おのおの | cada um, respectivamente
+1317330 | おのずから | naturalmente, por si só
+1612820 | おはよう | bom dia
+1002330 | おばあさん | avó; senhora idosa
+1236630 | おびえる | ficar com medo, amedrontar-se
+1565840 | おびただしい | enorme quantidade de, imenso; extremo
+1410430 | おびる | ter um toque de, adquirir (tom, caráter); portar; ser incumbido de
+1206040 | おぼえ | memória, lembrança; capacidade de aprender; experiência
+1694410 | おまけ | brinde, bônus, algo extra; desconto
+1002120 | おまわりさん | policial, guarda (termo amigável)
+1001790 | おみや | santuário xintoísta
+1270830 | おむつ | fralda
+1584680 | おも | rosto; superfície
+1309380 | おもいつき | ideia repentina, palpite, sugestão
+1533580 | おもしろい | interessante, divertido
+1217070 | おもちゃ | brinquedo
+1589400 | おもなる | principal, mais importante
+1328960 | おもむき | encanto, charme, elegância; aspecto, ar; teor, sentido
+1498190 | おもむく | dirigir-se a, ir para; tender a, tornar-se
+1336770 | おもやく | posto importante, grande responsabilidade; diretor (de empresa)
+1335940 | おもんじる | valorizar, respeitar, dar importância a
+1335950 | おもんずる | valorizar, respeitar, dar importância a
+1612680 | おやすみ | folga, descanso, feriado; boa noite
+1589430 | おやつ | lanche (da tarde)
+1523450 | およそ | aproximadamente, cerca de; em geral; de modo algum (com negativa)
+1228140 | および | e, bem como
+1228170 | およぶ | alcançar, atingir, chegar a; igualar-se (geralmente com negativa)
+1929820 | おり | tecelagem, tecido
+1568410 | おり | jaula, cela
+1385900 | おりかえす | dobrar (para trás); voltar, dar meia-volta; retornar (ligação)
+1357450 | おりもの | tecido, têxtil
+1357420 | おる | tecer
+1576870 | おれ | eu (masculino, informal) | I, me (masculine, informal)
+1245100 | おろか | tolo, estúpido, insensato
+1396630 | おろそか | negligente, descuidado
+1589600 | おわる | terminar, acabar
+1576910 | ねいろ | timbre, tonalidade (do som)
+1589620 | おんわ | ameno (clima); gentil, afável (pessoa)
+1192680 | か | departamento, seção, curso; família (biologia)
+2220320 | か | contador genérico (usado com meses, lugares, países)
+1184480 | かい | posição inferior, subordinado
+1203020 | かい | andar, piso; contador de andares
+1200760 | かいあく | mudança para pior, piora (por alteração)
+1201230 | かいうん | transporte marítimo
+1200780 | かいかく | reforma
+1203130 | かいがら | concha
+1203040 | かいきゅう | classe (social); patente, posto
+1201320 | かいきょう | estreito, canal (marítimo)
+1198500 | かいけん | entrevista (coletiva), audiência
+1198060 | かいご | cuidado (de idosos, doentes), assistência
+1202710 | かいさい | realização (de evento), sediar
+1199470 | かいしゅう | coleta, recolhimento; recuperação; recall
+1200880 | かいしゅう | reforma, reparo
+1200280 | かいじゅう | monstro (kaiju)
+1199030 | かいじょ | cancelamento, suspensão, liberação (de restrição)
+1199610 | かいそう | encaminhamento, reenvio; viagem sem passageiros (fora de serviço)
+1203080 | かいそう | camada, classe social, hierarquia
+1202830 | かいたく | desbravamento, colonização (de terras); abertura (de mercado)
+1198760 | かいだん | conversação, reunião (oficial), conferência
+1201040 | かいてい | revisão, alteração (de regras, preços)
+1201060 | かいてい | revisão (de texto, livro)
+1204650 | かいどう | estrada principal, rodovia (antiga)
+1198110 | かいにゅう | intervenção
+1202880 | かいはつ | desenvolvimento; exploração (de recursos)
+1201700 | かいばつ | altitude acima do nível do mar
+1198130 | かいほう | cuidado, assistência (a doente, ferido)
+1199270 | かいぼう | dissecação, autópsia; análise detalhada
+1199800 | かいらん | circulação (de documento de mão em mão)
+1201820 | かいりゅう | corrente marítima
+1201140 | かいりょう | melhoria, aprimoramento
+1199830 | かいろ | circuito (elétrico)
+1267870 | かえりみる | olhar para trás, relembrar; levar em conta, dar atenção a
+2836356 | かえりみる | refletir sobre si mesmo, fazer autoexame
+1512150 | かえる | voltar, retornar (ao estado original)
+1217850 | かおつき | fisionomia, expressão, feições
+1250600 | かかげる | erguer, hastear; publicar, estampar; propor (objetivo, lema)
+1573310 | かかと | calcanhar; salto (do sapato) | heel (of the foot or shoe)
+1589840 | かかり | encarregado, responsável; função
+1195750 | かがい | extracurricular
+1589970 | かきとり | ditado (exercício escrito)
+1343780 | かきとる | anotar, tomar nota; escrever o que é ditado
+1399880 | かきまわす | mexer, misturar; revirar, remexer; tumultuar
+1253900 | かく | faltar, carecer de; lascar, quebrar (algo)
+1206100 | かく | ângulo; quadrado; bispo (shogi)
+1205510 | かく | núcleo; nuclear (armas)
+1205270 | かく | status, categoria, nível; caso (gramatical)
+1189710 | かく | belo trecho literário, verso bonito
+1197050 | かく | traço (de kanji)
+1205340 | かくさ | disparidade, desigualdade, diferença
+1205180 | かくさん | difusão, dispersão, propagação
+1205040 | かくしゅ | todo tipo, vários tipos
+1607110 | かくしゅう | semana sim, semana não; quinzenal
+1205870 | かくしん | convicção, certeza
+1206470 | かくしん | inovação, reforma
+1205880 | かくてい | confirmação, definição, decisão final
+1205750 | かくとく | obtenção, aquisição, conquista
+1205920 | かくほ | garantia, assegurar, reservar
+1206500 | かくめい | revolução
+1206030 | かくりつ | estabelecimento, consolidação
+1590040 | かけ | aposta
+1207600 | かけ | crédito, venda fiado
+1244800 | かけあし | corrida, passo acelerado; às pressas
+1191910 | かけい | orçamento doméstico, finanças da família
+1244710 | かけっこ | corrida (a pé, brincadeira)
+1570710 | かける | voar alto, planar | to soar, to fly high
+1244720 | かける | correr, galopar
+1444840 | かける | apostar, arriscar
+1194480 | かげつ | contador de meses (… meses) | counter for months
+1190120 | かこう | processamento, beneficiamento; edição (de imagem)
+1186980 | かごう | combinação química
+1372890 | かさばる | ser volumoso, ocupar muito espaço
+1372880 | かさむ | aumentar, acumular-se (despesas, volume)
+1583710 | かざぐるま | cata-vento (brinquedo); moinho de vento
+1002790 | かしこまりました | pois não, entendido (resposta formal)
+2764440 | かしゃ | luxo, pompa, ostentação | luxury, pomp, extravagance
+1590250 | かしょ | local, ponto, trecho, parte
+2859761 | かしょう | queimadura
+1590280 | かじょうがき | lista em tópicos, itemização
+1610640 | かじる | morder, roer, mordiscar; ter noções superficiais de
+1590290 | かすか | tênue, fraco, vago
+1196520 | かすむ | ficar enevoado; ficar turvo (vista)
+1186740 | かする | transformar-se em, converter-se em
+1636530 | かする | roçar, tocar de leve; tirar uma porcentagem
+1194060 | かせい | Marte
+1187210 | かせき | fóssil
+1193520 | かせん | rios
+1187250 | かせん | fibra sintética
+1196220 | かそ | despovoamento, baixa densidade populacional
+1196230 | かた | excesso
+1582640 | かたい | difícil
+1590350 | かたおもい | amor não correspondido
+1577915 | かたき | inimigo, rival
+1222250 | かたぎ | temperamento, índole (típica de um grupo)
+1511640 | かたこと | fala truncada, palavras soltas (de criança ou estrangeiro)
+1511780 | かたづけ | arrumação, organização
+1578210 | かたぶく | inclinar-se, pender; tender a; declinar
+1249420 | かたむける | inclinar (algo); dedicar (atenção, esforço); arruinar
+1266570 | かためる | endurecer (algo), solidificar; fortalecer, consolidar
+1590420 | かたよる | pender para um lado, desequilibrar-se, ser parcial
+1590440 | かたわら | ao lado, perto; paralelamente a, ao mesmo tempo que
+1195820 | かだい | tarefa, desafio, questão; tema (de estudo)
+1590460 | かだん | canteiro de flores
+1192240 | かちく | animais de criação, gado
+1197170 | かっき | marco histórico, que faz época
+1208410 | かっぱつ | ativo, animado, dinâmico
+1208840 | かつ | e, além disso, ao mesmo tempo
+1581210 | かつて | outrora, antigamente; nunca (com negativa)
+1584800 | かど | portão; casa, família
+1208870 | かなう | realizar-se (desejo)
+1208880 | かなえる | realizar (desejo), atender (pedido)
+1779760 | かなづち | martelo; quem não sabe nadar | hammer; person who cannot swim
+1682400 | かなぼう | barra de ferro, porrete de ferro | iron rod, iron club
+1590560 | かなり | bastante, consideravelmente
+1190430 | かにゅう | adesão, filiação, entrada (como membro)
+1578130 | かねぐら | cofre; tesouraria
+1542850 | かねて | de antemão, há tempos, previamente | previously, beforehand, for some time
+1186150 | かばん | fim de turno, sair de serviço
+1195610 | かび | luxo, ostentação, pompa
+1194890 | かふん | pólen
+1208970 | かぶしき | ações (de empresa)
+1222350 | かぶれる | ter irritação na pele (alergia); deixar-se influenciar por
+1195930 | かへい | moeda, dinheiro
+1279690 | かまえ | postura, guarda; estrutura (de construção); preparo, disposição
+1279700 | かまえる | montar, estabelecer (casa, loja); assumir (postura), preparar-se | to set up (house, shop), to assume (a posture), to get ready
+1190570 | かみ | tempero; acréscimo, levar em conta | seasoning; addition, taking into account
+1209200 | かみきる | arrancar com os dentes, roer até cortar
+1196460 | かみつ | superlotação, congestionamento, excesso de densidade
+1491110 | かめ | jarro, pote de barro
+1002970 | かもしれない | talvez, pode ser que
+1209350 | かゆ | mingau de arroz
+1569570 | かゆい | que coça, com coceira
+1567650 | からかう | zombar, provocar, tirar sarro de
+1409140 | からだ | corpo; saúde
+1409680 | からだつき | físico, porte, compleição
+1548520 | からむ | enroscar-se, emaranhar-se; estar envolvido (em); implicar (com alguém) | to get entangled, to entwine; to be involved (in); to pick a quarrel (with)
+1323540 | かり | dívida, empréstimo (recebido); dívida de gratidão
+1186520 | かり | funcionário subalterno
+1590710 | カルタ | karuta, cartas de jogo japonesas | karuta, (Japanese) playing cards
+1568740 | かれる | secar (poço, rio), esgotar-se
+1196490 | かろう | excesso de trabalho, esgotamento
+1365870 | かろうじて | por pouco, a duras penas
+1581310 | かわ | lado, parte; caixa (de relógio)
+1577200 | かわいい | fofo, bonitinho, gracinha; querido
+1190730 | かわいがる | tratar com carinho, mimar
+1590740 | かわいそう | coitado, digno de pena, de dar dó
+1190740 | かわいらしい | encantador, fofo, gracioso
+1590750 | かわす | trocar (palavras, cumprimentos, olhares) | to exchange (words, greetings, glances)
+1590820 | かわる | substituir, tomar o lugar de, revezar
+1590830 | かわるがわる | alternadamente, revezando-se
+1577650 | かん | tubo, cano
+1577620 | かん | coroa; o melhor, sem igual | crown; best, peerless
+1214770 | かん | aparência, impressão; visão (de mundo), concepção
+1929870 | かん | edifício, salão, casa (sufixo: 図書館, 映画館)
+1214270 | かんい | simplicidade, facilidade; simples, simplificado
+1212310 | かんがい | emoção profunda, comoção
+2866134 | かんき | frio, ar frio
+1214290 | かんけつ | concisão; conciso, sucinto
+1215130 | かんげん | devolução, retorno (à origem); redução (química) | return, giving back; reduction (chemistry)
+1210570 | かんこう | publicação, edição
+1212680 | かんこう | prática habitual, costume
+1210970 | かんこく | recomendação (oficial), advertência
+1213810 | かんご | enfermagem, cuidado (de doentes) | nursing, care (of the sick)
+1213150 | かんご | palavra de origem chinesa (no japonês)
+1212820 | かんさん | conversão (de unidades, moeda)
+1213680 | かんし | vigilância, monitoramento
+1212700 | かんしゅう | costume, convenção, prática tradicional
+1214930 | かんしゅう | espectadores, plateia, público
+1212050 | かんしょう | interferência, intervenção
+1212440 | かんしょく | tato, sensação ao toque; impressão
+1590870 | かんじん | essencial, crucial, fundamental
+1213000 | かんせい | gritos de alegria, aclamação
+1212470 | かんせん | infecção, contágio
+1212140 | かんせん | linha principal, linha tronco
+1215930 | かんぜい | tarifa alfandegária, imposto de importação
+1214300 | かんそ | simplicidade; simples, modesto
+1215000 | かんてん | ponto de vista, perspectiva
+1212550 | かんど | sensibilidade | sensitivity
+1212170 | かんぶ | diretoria, executivos, quadros dirigentes
+1210870 | かんべん | perdão, tolerância
+1590970 | かんぺき | perfeição; perfeito, impecável
+1212620 | かんむりょう | profundamente comovido, emoção indescritível
+1211120 | かんゆう | convite, aliciamento, angariação (de clientes, membros)
+1216050 | かんよ | participação, envolvimento
+1212720 | かんよう | uso comum, uso consagrado
+1211970 | かんよう | tolerância; tolerante, indulgente
+1215040 | かんらん | visitação, ato de assistir (exposição, espetáculo)
+1211860 | かんりょう | burocrata, alto funcionário público; burocracia
+1212750 | かんれい | costume, praxe, precedente
+1215160 | かんれき | aniversário de 60 anos
+1215110 | かんろく | presença, imponência, dignidade
+1214530 | かんわ | alívio, atenuação, flexibilização (de regras)
+1204570 | がい | rua de …, zona de …, bairro de … (ex.: 商店街)
+1203410 | がいか | moeda estrangeira, divisas; produtos importados
+1203460 | がいかん | aparência externa, fachada
+1203940 | がいしょう | ministro das Relações Exteriores
+1609490 | がいする | prejudicar, danificar (saúde etc.); ofender (sentimentos)
+1204470 | がいせつ | visão geral, resumo
+1204700 | がいとう | corresponder (a), enquadrar-se (em), ser aplicável
+1204640 | がいとう | rua, via pública
+1204480 | がいねん | conceito, noção
+1204240 | がいらい | importado, de fora; ambulatório (paciente externo)
+1204510 | がいりゃく | resumo, linhas gerais
+1206720 | がくげい | artes e ciências, cultura
+1206760 | がくし | bacharel (grau universitário)
+1206950 | がくせつ | teoria (acadêmica), doutrina
+1207490 | がくふ | partitura
+1207200 | がくれき | formação escolar, escolaridade
+1204380 | がけ | penhasco, precipício, barranco
+1197950 | がち | elegância, refinamento, bom gosto
+1003190 | がっくり | abatido, desanimado; (cair, enfraquecer) de repente
+1284870 | がっしょう | coro, canto coral
+1003200 | がっしり | robusto, sólido, firme
+1285100 | がっち | concordância, coincidência, conformidade
+1003210 | がっちり | robusto, sólido; firmemente; esperto com dinheiro
+1609580 | がっぴ | data (mês e dia)
+1578970 | がっぺい | fusão, incorporação, anexação
+1631750 | がる | (sufixo) mostrar que sente …, dar sinais de … (ex.: 寒がる) | to show signs of feeling …, to act as if … (suffix after adjective stems)
+1581310-2 | がわ | lado, parte; caixa (de relógio)
+1217110 | がん | câncer
+1217150 | がんか | oftalmologia
+1217180 | がんきゅう | globo ocular
+2862467 | がんきょう | óculos
+1217680 | がんこ | teimosia; teimoso, cabeça-dura
+1218050 | がんしょ | formulário de inscrição, requerimento
+1217690 | がんじょう | robusto, resistente, sólido
+1217360 | がんせき | rocha
+1261020 | がんねん | primeiro ano (de uma era)
+1577800 | がんぶつ | falsificação, imitação
+1261080 | がんらい | originalmente, por natureza, em essência
+1378440 | き | puro, sem mistura; cru, bruto (prefixo)
+1220540 | き | período, fase; mandato, turma
+1218150 | きかく | planejamento, projeto
+1222970 | きかく | padrão, norma (técnica)
+1423080 | きかざる | vestir-se bem, arrumar-se, enfeitar-se
+1218910 | きかん | órgão (do corpo)
+1222810 | きかん | publicação trimestral
+1218440 | きがい | dano, ferimento, agressão
+1222120 | きがね | constrangimento, receio de incomodar
+1222110 | きがる | descontraído, à vontade, sem cerimônia | casual, lighthearted, without hesitation
+1218450 | きき | crise
+1505790 | ききとり | compreensão auditiva; entrevista (para levantar informações)
+1591070 | ききめ | efeito, eficácia
+1221310 | ききょう | volta a Tóquio (ou à capital)
+1219020 | ききん | fundo, fundação
+1220670 | きけん | abstenção (de voto), desistência (de prova)
+1218810 | きげき | comédia
+1591140 | きげん | origem, princípio
+1220940 | きこう | mecanismo; organização, estrutura
+1220350 | きこん | casado (já casado) | married
+1223230 | きさい | registro, menção (em documento)
+1222310 | きざ | afetado, metido, esnobe; afetação
+1591160 | きざし | sinal, indício, presságio
+1573440 | きしむ | ranger, chiar
+1222270 | きしょう | condições meteorológicas, tempo
+1220610 | きじつ | data marcada, prazo
+1223280 | きじゅつ | descrição
+1219410 | きすう | número ímpar
+1422140 | きずく | construir, erguer; acumular (fortuna, relações)
+1591240 | きずつく | ferir-se, ficar magoado
+1223010 | きせい | regulamentação, restrição, controle
+1222730 | きせん | navio a vapor
+1577730 | きそう | doação
+1223550 | きぞく | nobre, aristocrata; nobreza
+1419120 | きたえる | treinar, fortalecer, disciplinar; forjar (metal)
+1591270 | きたる | próximo, vindouro (ex.: 来る10日); vir, chegar
+1222670 | きだて | índole, temperamento, gênio
+1003390 | きちっと | exatamente, direitinho, em ordem
+1564360 | きちょうめん | metódico, meticuloso, pontual
+1591290 | きっかけ | ocasião, ponto de partida, estopim, pretexto
+1003410 | きっかり | exatamente, em ponto
+1226430 | きっさ | ato de tomar chá; casa de chá, café
+1003420 | きっちり | exatamente, justo; bem apertado
+1003430 | きっと | com certeza, sem falta; severamente
+1003440 | きっぱり | claramente, categoricamente, terminantemente
+1223060 | きてい | regulamento, disposição, norma
+1223860 | きてん | ponto de partida
+1223980 | きどう | órbita; trilho, via férrea
+2397580 | きのえ | primeiro dos dez troncos celestes (madeira yang) | first of the ten heavenly stems (wood, elder brother)
+1222510 | きはい | sinal, indício; tendência do mercado | sign, indication; tone (of the market)
+1591390 | きはん | norma, padrão, modelo
+1222540 | きひん | elegância, refinamento, dignidade | elegance, refinement, grace, dignity
+1222580 | きふう | caráter, temperamento (de um grupo), espírito
+1223930 | きふく | ondulação; altos e baixos
+1223090 | きぼ | escala, porte, dimensão
+1591410 | きまぐれ | capricho; caprichoso, inconstante
+1379150 | きまじめ | sério demais, muito certinho
+1220620 | きまつ | fim de período (letivo, fiscal)
+1254160 | きまりわるい | sem graça, envergonhado, constrangido
+1591420 | きまる | ser decidido, ficar definido; cair bem (roupa)
+1223430 | きめい | assinatura, registro do nome
+1226830 | きゃくしょく | adaptação (para teatro, cinema), dramatização; floreio
+1226880 | きゃくほん | roteiro, script
+1226690 | きゃっかん | objetividade; objeto (filosofia)
+1223110 | きやく | estatuto, regulamento, termos (de acordo)
+1229070 | きゅうえん | socorro, resgate, ajuda (humanitária)
+1227660 | きゅうがく | trancamento de matrícula, afastamento temporário da escola | temporary absence from school, leave of absence
+1230040 | きゅうきょく | supremo, final, extremo
+1230080 | きゅうくつ | apertado; rígido, formal; desconfortável
+1229950 | きゅうこん | bulbo (de planta)
+1229150 | きゅうさい | socorro, ajuda; salvação
+1230250 | きゅうしょく | merenda escolar, refeição fornecida
+1230240 | きゅうじ | servir à mesa; garçom, mensageiro
+1227890 | きゅうせん | trégua, armistício
+1231060 | きゅうち | velho conhecido, amizade antiga
+1228470 | きゅうでん | palácio
+1230120 | きゅうぼう | pobreza, penúria
+1227320 | きゅうりょう | colina, morros
+1578040 | とも | junto com; ambos, todos (ex.: 二人とも); incluindo …
+1233550 | きょうする | oferecer, servir (refeição); disponibilizar
+1238700 | きょうい | maravilha, prodígio
+1236980 | きょういん | professor, corpo docente
+1237010 | きょうか | matéria (escolar), disciplina
+1235550 | きょうかい | associação, sociedade
+1234370 | きょうかん | empatia, identificação, simpatia
+1234350 | きょうがく | ensino misto (meninos e meninas)
+1235570 | きょうぎ | deliberação, consulta, negociação
+1237080 | きょうくん | lição, ensinamento, moral
+1236000 | きょうぐう | circunstâncias, situação (de vida)
+1236270 | きょうこう | levar adiante à força, executar apesar de oposição
+1236250 | きょうこう | firme, inflexível, linha-dura
+1235440 | きょうさく | má colheita, safra ruim
+1234430 | きょうさん | comunismo
+1237110 | きょうざい | material didático
+1237170 | きょうしゅう | treinamento, instrução (ex.: autoescola)
+1238500 | きょうしゅう | nostalgia, saudade da terra natal
+1237220 | きょうしょく | magistério, profissão docente
+1233280 | きょうじゅ | usufruto, desfrutar (de direitos, benefícios)
+1238180 | きょうじる | divertir-se, entreter-se (com)
+1236350 | きょうせい | coerção, obrigação forçada
+1578050 | きょうそん | coexistência
+1579490 | きょうだい | irmãs
+1235700 | きょうちょう | cooperação, harmonia, conciliação
+1235730 | きょうてい | acordo, pacto, convenção
+1238110 | きょうはく | ameaça, intimidação, coação
+1235190 | きょうめい | ressonância; simpatia, identificação (com ideias)
+1238540 | きょうり | terra natal, cidade natal
+1236620 | きょうれつ | intenso, forte, violento
+1630190 | きょうわ | republicanismo, regime republicano; cooperação
+1239700 | きょく | música, melodia, peça musical
+1239600 | きょくげん | limitação, restrição (a uma área)
+1240380 | きょくたん | extremo; extremidade
+1231810 | きょじゅう | residência, moradia
+1232390 | きょぜつ | recusa, rejeição
+1232410 | きょひ | recusa, rejeição, veto
+1232910 | きょよう | tolerância, admissão, permissão
+1232920 | きょり | distância
+1219810 | きよ | contribuição
+1378180 | きよらか | puro, límpido, limpo
+1222010 | きらく | despreocupado, tranquilo, à vontade
+1570480 | きらびやか | deslumbrante, esplêndido, suntuoso
+1383800 | きり | limite, fim, ponto de parada; só …, apenas …
+1240710 | きり | paulównia (árvore)
+1591780 | きりかえる | trocar, mudar, alternar (para); renovar
+1222680 | きりゅう | corrente de ar, corrente atmosférica
+1591900 | きれい | bonito, limpo, arrumado
+1591930 | きれめ | corte, fenda; intervalo, pausa, interrupção
+1296290 | きわ | beira, borda, limite
+1534870 | きわた | algodão
+1240200 | きわめて | extremamente, sumamente
+1592000 | きんきん | apenas, meros, somente
+1242220 | きんがん | miopia
+1241850 | きんきゅう | emergência, urgência; urgente
+1578110 | きんきん | em breve, proximamente
+1242290 | きんこう | subúrbio, arredores
+1241270 | きんこう | equilíbrio
+1242320 | きんし | miopia
+1241470 | きんじる | proibir
+1241480 | きんずる | proibir; conter, reprimir (sentimento)
+1241060 | きんべん | diligência; diligente, esforçado
+1241070 | きんむ | trabalho, serviço, expediente
+1241660 | きんもつ | tabu, coisa a ser evitada
+1241160 | きんろう | trabalho, labor
+1226010 | ぎあん | projeto de lei, proposta (em pauta)
+1225010 | ぎきょく | peça teatral, drama
+1226050 | ぎけつ | deliberação, decisão por votação
+1226090 | ぎじどう | edifício do Parlamento (da Dieta)
+1225450 | ぎせい | sacrifício; vítima
+1224580 | ぎぞう | falsificação
+1226130 | ぎだい | pauta, tema em discussão
+1225230 | ぎのう | habilidade técnica, competência
+1227170 | ぎゃくてん | reviravolta, inversão; virada (no placar)
+1281690 | ぎょう | linha (de texto), fileira
+1239440 | ぎょうしゃ | comerciante, empresa (do ramo), fornecedor
+1282010 | ぎょうせい | administração pública
+1239460 | ぎょうせき | resultados, desempenho; realizações
+1239540 | ぎょうむ | trabalho, tarefas, operações (de empresa)
+1921990 | ぎょく | pedra preciosa, jade; rei (peça do shogi) | precious stone (esp. jade); king (shogi)
+1233050 | ぎょせん | barco de pesca
+1233060 | ぎょそん | vila de pescadores
+1225920 | ぎり | dever moral, obrigação social; parentesco por afinidade (義理の母 = sogra)
+1225680 | ぎわく | suspeita, dúvida
+1243390 | ぎんみ | exame cuidadoso, seleção criteriosa
+1244080 | く | distrito, bairro (divisão administrativa); seção
+1358110 | くいちがう | divergir, não bater, contradizer-se
+1246000 | くうふく | fome, estômago vazio
+1592110 | くかく | divisão, lote, quarteirão, seção
+1244120 | くかん | trecho, seção (de percurso)
+1251950 | くき | caule, talo
+1244180 | くぎり | pausa, divisão, ponto de parada; pontuação
+1609710 | くぐる | passar por baixo de, atravessar (portão, túnel); burlar (a lei), escapar de; mergulhar | to pass under, to go through; to evade (the law), to slip through; to dive
+1594850 | くさぐさ | diversos, variados
+1003710 | くしゃみ | espirro
+1577950 | くじ | acontecimentos passados
+1570370 | くじびき | sorteio
+1003730 | くすぐったい | que faz cócegas; sem graça, envergonhado (com elogio)
+1003810 | くたびれる | cansar-se, ficar exausto; ficar gasto (roupa, objeto)
+1184360 | くだらない | bobo, inútil, sem valor
+1255930 | くだん | o referido, o mencionado; o de costume
+1275720 | くちずさむ | cantarolar, recitar baixinho
+1565560 | くちばし | bico (de ave)
+1229310 | くちる | apodrecer, deteriorar-se
+1003840 | くっきり | nitidamente, claramente
+1246620 | くっせつ | refração; curvatura, dobra; distorção (psicológica)
+1003860 | くっつく | grudar (sozinho), ficar colado; ficar junto (de alguém)
+1003870 | くっつける | grudar (algo), colar, juntar
+1501490 | くつがえす | derrubar, virar; anular (decisão), refutar
+1572760 | くどい | prolixo, repetitivo, insistente; carregado (sabor, cor)
+1286320 | くにざかい | fronteira (entre províncias ou países)
+1329280 | くびかざり | colar
+1329440 | くびわ | coleira; gargantilha | collar (for a pet), choker
+1592290 | くみあわせ | combinação
+1397480 | くみあわせる | combinar, juntar, montar
+1397510 | くみこむ | incorporar, incluir, inserir
+1592380 | くら | armazém, depósito, celeiro
+1244360 | くるしめる | atormentar, fazer sofrer, afligir
+2831360 | くるむ | embrulhar, enrolar, envolver (em pano, cobertor) | to wrap up, to tuck in
+1269140 | くれぐれも | encarecidamente, sem falta, de todo coração
+1263430 | くろうと | especialista, profissional
+1287710 | くろじ | superávit, lucro, saldo positivo
+1247290 | くんしゅ | monarca, soberano
+1245170 | ぐち | queixa, reclamação, lamúria
+1004080 | ぐっと | com força, firmemente; muito (mais), bem mais; (ficar) emocionado, sem palavras
+1154340 | ぐらい | cerca de …, uns …; pelo menos …
+1247490 | ぐん | grupo, bando, multidão; grupo (matemática) | group, crowd, herd; group (math)
+1247830 | ぐんかん | navio de guerra
+1592515 | ぐんしゅう | multidão, aglomeração
+1248080 | ぐんじ | assuntos militares; militar
+1248870 | ぐんび | armamento, preparativos militares
+1248970 | ぐんぷく | uniforme militar, farda
+1249610 | けい | pena, sentença, punição
+1251000 | けい | sistema; linhagem, grupo; (sufixo) do tipo …, de origem …
+1251250 | けいか | decurso, passagem (do tempo); evolução, andamento
+1252600 | けいかい | leve, ágil; ritmado; casual
+1252310 | けいかい | vigilância, cautela, alerta
+1252130 | けいき | medidor, instrumento de medição
+1250180 | けいき | oportunidade, ocasião, ponto de partida
+1250740 | けいぐ | atenciosamente (fecho de carta)
+1252680 | けいげん | redução, alívio, atenuação
+1250610 | けいさい | publicação (em jornal, revista, site)
+1249500 | けいしゃ | inclinação, declive
+1250360 | けいせい | formação
+1250350 | けいせい | situação, conjuntura, perspectivas
+1252910 | けいそつ | imprudente, precipitado, descuidado
+1250680 | けいたい | porte, levar consigo; celular
+1250390 | けいたい | forma, formato, configuração
+1249780 | けいばつ | pena, punição
+1251640 | けいひ | despesas, custos
+1252510 | けいぶ | inspetor de polícia
+1252860 | けいべつ | desprezo, desdém
+1251690 | けいれき | histórico pessoal, trajetória, carreira
+1251700 | けいろ | rota, trajeto, via
+1178960 | けがす | desonrar, manchar (a honra), profanar
+1178980 | けがらわしい | imundo, repugnante, asqueroso | filthy, disgusting, repulsive
+1178990 | けがれ | impureza, mácula, desonra
+1179000 | けがれる | ficar impuro, macular-se, ser desonrado | to be defiled, to become impure, to be disgraced
+1335590 | けだもの | fera, animal; bruto (pessoa)
+2234080 | けち | mesquinharia, avareza; pão-duro, sovina
+1254710 | けっかく | tuberculose
+1255180 | けっかん | vaso sanguíneo
+1254250 | けっこう | levar a cabo, realizar (como previsto, mesmo com obstáculos)
+1254290 | けっさん | balanço, fechamento de contas
+1254320 | けっしょう | final (de competição)
+1254870 | けっしょう | cristal, cristalização; fruto (de esforço)
+1254900 | けっせい | formação, fundação (de grupo, partido)
+1254930 | けっそく | união, coesão
+2836694 | けつ | os melhores, o topo (contador: 十傑 = os dez melhores) | the best, the top (counter, e.g. 十傑 = top ten)
+1254220 | けつい | determinação, resolução
+1254240 | けつぎ | resolução, decisão (de assembleia)
+1254770 | けつごう | combinação, união, ligação
+1254370 | けつだん | decisão, determinação
+1254100 | けつぼう | falta, escassez, carência
+1333440 | けとばす | chutar longe, dar um chute; rejeitar
+1573120 | けなす | falar mal de, depreciar
+1177200 | けむたい | enfumaçado; (pessoa) incômodo, intimidante
+1177220 | けむる | soltar fumaça, fumegar; ficar enevoado
+1192530 | けらい | vassalo, servo, criado
+1257080 | けん | esfera, zona, área (ex.: 首都圏)
+1258080 | けん | direito, autoridade, poder
+1258090 | けんい | autoridade, prestígio; especialista renomado
+1578300 | けんぎょう | atividade paralela, segundo negócio
+1258130 | けんげん | poder, autoridade, competência (legal)
+1256300 | けんざい | com boa saúde, em plena forma, ainda ativo
+1257690 | けんしょう | concurso com prêmios; recompensa
+1257930 | けんじ | promotor público
+1256360 | けんぜん | saudável, sadio, são
+1259870 | けんち | ponto de vista
+1260320 | けんめい | sensato, prudente, sábio
+1256010 | けんやく | economia, poupança, frugalidade
+1256720 | けんよう | uso duplo, uso combinado
+1258220 | けんりょく | poder, autoridade
+1253450 | げきだん | companhia de teatro, trupe
+1253760 | げきれい | encorajamento, incentivo
+1255690 | げっしゃ | mensalidade (de aulas)
+1004250 | げっそり | emagrecer muito, abatido; desanimado
+1255800 | げっぷ | prestação mensal, pagamento parcelado
+1186540 | げり | diarreia
+1261130 | げん | original, primitivo, primário (prefixo)
+1261310 | げんけい | forma original; forma básica (de palavra)
+1263630 | げんこう | atual, vigente, em vigor
+1261450 | げんさく | obra original
+1261570 | げんし | átomo
+1260870 | げんしゅ | chefe de Estado, soberano
+1261850 | げんしょ | original (livro na língua original)
+1263210 | げんしょう | diminuição, redução, queda
+1263760 | げんじょう | local (do ocorrido), cena (do crime)
+1592840 | げんそ | elemento químico
+1262070 | げんそく | princípio, regra geral
+1263800 | げんぞう | revelação (de filme)
+1263860 | げんち | local, no próprio lugar
+1264670 | げんてい | limitação, restrição; (edição) limitada
+1262160 | げんてん | ponto de partida, origem; origem (coordenadas)
+1262150 | げんてん | texto original, fonte original
+1263290 | げんてん | desconto de pontos, perda de pontos
+1262220 | げんばく | bomba atômica
+1262340 | げんぶん | texto original
+1262830 | げんみつ | rigoroso, estrito, preciso
+1262430 | げんゆ | petróleo bruto
+1264580 | げんろん | expressão (de opiniões), discurso | speech, expression of views
+1267110 | こ | o falecido …, o finado …
+1659920 | こ | contador de casas
+1307770 | こ | criança; filhote
+1609750 | こいする | apaixonar-se, amar
+2259610 | こう | escola (sufixo, contador); prova tipográfica, revisão
+1277530 | こうい | boa vontade, gentileza; afeição, simpatia
+1281830 | こうい | ato, ação, conduta
+1281840 | こういん | funcionário de banco, bancário
+1271710 | こうえき | comércio, troca
+1273280 | こうえん | apresentação pública, espetáculo
+1269510 | こうかい | arrependimento
+1273370 | こうかい | abertura ao público, divulgação; estreia (filme)
+1281250 | こうかい | navegação, viagem marítima
+1278010 | こうがく | engenharia
+1280380 | こうきょ | Palácio Imperial
+1277620 | こうきょう | prosperidade econômica, boom
+1278860 | こうぎ | protesto, objeção
+1282560 | こうぎょう | mineração, indústria de mineração
+1238240 | こうぎょう | fomento industrial, empreendimento industrial
+1283490 | こうげん | planalto
+1569020 | こうこう | intensamente (brilhar), brilhantemente
+1281120 | こうこがく | arqueologia
+1271940 | こうご | alternado, recíproco; alternadamente
+1278100 | こうさく | trabalhos manuais, artesanato; construção; manobra (política), articulação
+1280970 | こうさく | cultivo, lavoura
+1282570 | こうざん | mina
+1282290 | こうしゅう | curso (de curta duração), treinamento
+1272110 | こうしょう | negociação; relação, contato
+1283610 | こうしょう | elevado, nobre, refinado
+1281980 | こうしん | marcha, desfile
+1283050 | こうしんりょう | especiarias, condimentos
+1276310 | こうじゅつ | declaração oral, ditado
+1279080 | こうじょ | dedução, abatimento (ex.: de impostos) | deduction (e.g. from taxes), subtraction
+1277250 | こうじょう | melhoria, progresso, aprimoramento
+1282890 | こうすい | precipitação (chuva, neve)
+1279930 | こうずい | inundação, enchente
+1274190 | こうぜん | aberto, público, declarado
+1278950 | こうそう | conflito, disputa, luta
+1279780 | こうそう | concepção, plano, ideia
+1279000 | こうそく | restrição, confinamento, detenção
+1269880 | こうたい | recuo, retrocesso
+1273050 | こうたく | brilho, lustro
+1274280 | こうだん | empresa pública, corporação pública
+1277730 | こうちょう | em boa forma, favorável, indo bem
+1276710 | こうとう | oral, verbal
+1282350 | こうどく | leitura comentada (de texto)
+1282420 | こうどく | assinatura (de jornal, revista)
+1282440 | こうにゅう | compra, aquisição
+1274450 | こうにん | reconhecimento oficial, autorização; oficial
+1273110 | こうねつひ | contas de luz e gás (e combustível)
+1281620 | こうはい | devastação, ruína, decadência
+1282470 | こうばい | compra, aquisição
+1277780 | こうひょう | boa repercussão, popularidade, avaliação positiva
+1272520 | こうふ | emissão, entrega (de documentos)
+1282940 | こうふく | rendição, capitulação
+1238380 | こうふん | excitação, agitação, empolgação
+1274680 | こうぼ | recrutamento público, convocação aberta (de candidatos, obras) | public recruitment, open call (for applicants, entries)
+1278340 | こうみょう | engenhoso, hábil, astuto
+1274940 | こうよう | serviço oficial, assunto oficial; uso público
+1593050 | こうり | varejo
+1275210 | こうりつ | eficiência
+1275000 | こうりつ | público (escola, instituição)
+1348770 | こがら | de baixa estatura, miúdo
+1348410 | こぎって | cheque
+1286590 | こくさん | produção nacional, nacional
+1286860 | こくてい | estabelecido pelo Estado, oficial (ex.: livro didático, parque)
+1286890 | こくど | território nacional
+1286060 | こくはく | confissão; declaração (de amor)
+1287030 | こくぼう | defesa nacional
+1287170 | こくゆう | propriedade estatal, estatal
+1287210 | こくれん | ONU, Nações Unidas
+1400530 | こぐ | remar; pedalar; balançar (balanço)
+1350750 | こげちゃ | marrom-escuro | dark brown
+1593190 | ここ | individual, cada um, um por um
+1360820 | ここち | sensação, sentimento
+1360910 | こころえ | conhecimento, noções; regras, preceitos (a observar)
+1360500 | こころがけ | atitude, disposição, cuidado
+1360610 | こころがける | ter em mente, procurar (fazer), esforçar-se para
+1309050 | こころざし | aspiração, intenção, propósito; gentileza
+1309060 | こころざす | aspirar a, almejar, ter como objetivo
+1360640 | こころづよい | reconfortante, tranquilizador
+1360680 | こころぼそい | inseguro, desamparado, desanimador
+1312270 | こころみ | tentativa, experiência
+1312280 | こころみる | tentar, experimentar
+1199970 | こころよい | agradável, prazeroso
+1239000 | こごらす | congelar (algo), coagular (algo); concentrar (a atenção)
+1239060 | こごる | congelar-se, coagular, solidificar-se
+1567390 | こしらえる | fazer, preparar, fabricar
+1266810 | こじ | órfão
+1567270 | こじれる | complicar-se, piorar
+1267190 | こじん | falecido; velho amigo
+1349980 | こずえ | copa (de árvore), ponta dos galhos
+1264960 | こせい | personalidade, individualidade
+1267030 | こせき | registro familiar (registro civil japonês) | family register
+1348470 | こぜに | moedas, trocado
+1266640 | こたい | sólido (estado sólido)
+1449530 | こたえ | resposta
+2827352 | こたえる | suportar, aguentar, resistir | to bear, to endure, to withstand
+1194360 | こたつ | kotatsu (mesa baixa com aquecedor)
+1265760 | こだい | Antiguidade, tempos antigos
+1004480 | こだわる | ser exigente com, fazer questão de; apegar-se a
+1267820 | こちょう | exagero
+1208660 | こっけい | engraçado, cômico; ridículo
+1286380 | こっこう | relações diplomáticas
+1288710 | こっとうひん | antiguidade (objeto), peça de antiquário
+1288540 | こつ | jeito, macete, truque; ossos, cinzas (após cremação)
+1266650 | こてい | fixação; fixo
+1314240 | ことがら | assunto, questão, fato
+1004570 | ことごとく | inteiramente, todos, sem exceção
+1264510 | ことづて | recado; boato, ouvir dizer | message (passed on), hearsay
+1328650 | ことに | especialmente, sobretudo
+2773660 | ことによると | talvez, quem sabe, dependendo das circunstâncias | possibly, perhaps, depending on circumstances
+1266850 | こどく | solidão, isolamento; solitário
+1593360 | こなごな | em pedacinhos, em migalhas
+1004690 | このあいだ | outro dia, recentemente
+1004710 | このごろ | ultimamente, hoje em dia
+1277490 | このましい | desejável, agradável, simpático
+1265000 | こべつ | individual, caso a caso, separadamente
+1557640 | こぼす | derramar, deixar cair; reclamar, queixar-se
+1295550 | こまやか | afetuoso, atencioso; delicado, minucioso | tender, affectionate, attentive; detailed
+2849867 | こむ | estar lotado, ficar cheio (de gente)
+1288790 | こめる | pôr (sentimento, esforço) em, dedicar; carregar (arma); incluir
+1593430 | こもる | trancar-se, isolar-se; estar impregnado (de sentimento); ficar abafado
+1266730 | こゆう | próprio, característico, inerente
+1267860 | こよう | emprego, contratação
+1557950 | こよみ | calendário, almanaque
+2827352-2 | こらえる | suportar, aguentar; conter, segurar (lágrimas, riso) | to bear, to endure; to hold back (tears, laughter)
+1266860 | こりつ | isolamento
+1428190 | こりる | aprender a lição (por má experiência), não querer repetir
+1628530 | これ | isto, este
+1004830 | これら | estes, estas
+2177300 | こん | alma, espírito
+1290110 | こんき | paciência, perseverança
+1290120 | こんきょ | fundamento, base, razão
+1290330 | こんけつ | mestiçagem, sangue misto; mestiço
+1289980 | こんちゅう | inseto
+1290260 | こんてい | raiz, base, fundamento
+1290480 | こんどう | confusão (de uma coisa com outra), mistura
+1289400 | こんにちは | olá, boa tarde (cumprimento diurno)
+1289480 | こんばんは | boa noite (cumprimento)
+2848289 | こんぽん | raiz, base, fundamento, origem
+1270190 | ご | prefixo honorífico ou polido (ご…)
+1271260 | ごい | vocabulário
+1956270 | ごう | trincheira, abrigo (防空壕); fosso | trench, shelter (防空壕, air-raid shelter); moat
+1239320 | ごう | carma
+1284220 | ごう | número (de edição), edição; nº … (sufixo)
+1284550 | ごうい | acordo, consenso
+1284700 | ごうぎ | consulta, deliberação conjunta
+1799670 | ごうぎ | grandioso, magnífico
+1284940 | ごうせい | síntese, composição; sintético, composto
+1271510 | ごえい | escolta, guarda, segurança
+1271060 | ごく | palavras e expressões, termos
+1240250 | ごくらく | paraíso (budista)
+1005030 | ごくろうさま | obrigado pelo trabalho, valeu pelo esforço | thank you for your hard work
+1271090 | ごげん | etimologia, origem da palavra
+1271320 | ごさ | margem de erro, erro (de medição)
+1612690 | ございます | haver, existir; ser, estar (forma polida)
+1593590 | ごちそう | refeição especial, banquete; pagar a refeição de alguém
+1270520 | ごちそうさま | obrigado pela refeição (dito após comer) | thank you for the meal (said after eating)
+1524640 | ごと | cada …, a cada …, todo …
+1270890 | ごばん | tabuleiro de go
+1270650 | ごぶさた | muito tempo sem dar notícias, tempo sem contato
+1271480 | ごまかす | enganar, disfarçar, falsificar; desconversar
+1270690 | ごめんください | com licença (ao chegar à casa de alguém), tem alguém em casa?
+1270680 | ごめんなさい | desculpe, me desculpe
+1270770 | ごらんなさい | veja, olhe; experimente (fazer)
+1292290 | さい | re…, de novo, novamente
+1291340 | さい | diferença, disparidade
+1294940 | さい | contador de idade, … anos | counter for age, -years-old
+1292390 | さいかい | reencontro, rever (alguém)
+1295100 | さいがい | desastre, calamidade
+1295590 | さいきん | bactéria, germe
+1295610 | さいく | trabalho artesanal, artesanato; truque, artimanha
+1294750 | さいくつ | mineração, extração (de minério)
+1294760 | さいけつ | votação
+1292590 | さいけん | reconstrução, reestruturação
+1292640 | さいげん | reprodução, reconstituição, recriação
+1294780 | さいさん | rentabilidade, lucratividade
+1294810 | さいしゅう | coleta (de espécimes, plantas, insetos)
+1292960 | さいせい | reprodução (de áudio, vídeo); regeneração, renascimento; reciclagem
+1294160 | さいぜん | o melhor possível
+1294830 | さいたく | adoção, aprovação (de proposta), seleção
+1293410 | さいはつ | recaída, recorrência, reincidência
+1294910 | さいばい | cultivo
+1295740 | さいぼう | célula (biologia)
+1294890 | さいよう | contratação, admissão; adoção (de ideia, método) | hiring, employment, adoption (of a method, idea)
+1323290 | さえぎる | interromper, obstruir, bloquear (visão, luz)
+1565710 | さえずる | gorjear, chilrear, cantar (pássaros)
+1297050 | さえる | ser claro, nítido (som, luz, cor); estar lúcido, desperto; ser hábil
+1214060 | さお | vara, haste (de pesca, para secar roupa)
+1173860 | さかえる | prosperar, florescer
+1472630 | さかずき | taça de saquê
+1227250 | さかだち | bananeira (parada de mão), ficar de ponta-cabeça
+1397830 | さかのぼる | remontar (ao passado), retroagir; subir (rio) contra a corrente
+1379730 | さかる | prosperar, estar no auge, florescer; acasalar, estar no cio (animais)
+1291370 | さがく | diferença (de valor), saldo
+1184160 | さがる | baixar, cair (preço, temperatura); recuar, afastar-se; pender, estar pendurado
+1576030 | さきおととい | três dias atrás (antes de anteontem)
+1387280 | さきに | antes, primeiro, na frente; anteriormente
+1291690 | さぎ | fraude, golpe, estelionato
+1297240 | さく | obra (literária, artística); colheita, safra
+1298260 | さく | plano, estratégia, medida
+1298250 | さく | cerca, grade
+1298110 | さくげん | corte, redução
+1298420 | さくご | erro, engano, equívoco
+1297800 | さくせん | estratégia, tática; operação militar
+1297940 | さくぶつ | obra (literária, artística)
+1235890 | さけび | grito, berro, clamor
+1558610 | さける | rasgar-se, rachar-se, partir-se
+1516430 | ささげる | oferecer, dedicar, consagrar; erguer (com as mãos)
+1291140 | さしかかる | aproximar-se, chegar a (um lugar, uma fase)
+1309850 | さしず | instrução, ordem, orientação
+1291230 | さしだす | estender, oferecer; entregar, apresentar (documento); enviar (carta)
+1291180 | さしつかえる | atrapalhar, interferir, causar inconveniente
+1291100 | さしひく | descontar, deduzir, subtrair
+1593790 | さじ | trivialidade, ninharia
+1330280 | さずける | conceder, outorgar; ensinar, transmitir (conhecimento)
+1565620 | さぞ | certamente, sem dúvida (imaginando como deve ser)
+1435370 | さだまる | ser decidido, ficar definido, estabilizar-se
+1435380 | さだめる | determinar, estabelecer, decidir (algo)
+1298400 | さっかく | ilusão (de ótica), impressão errada, engano
+1581270 | さっきゅう | urgente, imediato
+1298740 | さっする | perceber, deduzir, imaginar; compreender (os sentimentos de alguém)
+1005200 | さっと | rapidamente, de repente, num instante
+1298520 | さつ | contador de livros e cadernos
+1299100 | さつじん | assassinato, homicídio
+1585460 | さて | bem, então, pois bem (ao mudar de assunto)
+1270850 | さとる | perceber, dar-se conta, compreender; atingir a iluminação
+1363780 | しんじつ | verdade, realidade
+1295940 | さばく | julgar (um caso, alguém)
+1593820 | さび | ferrugem | rust, tarnish
+1394760 | さほど | (não) tão, (não) muito (com negativa)
+1545790 | さま | Sr., Sra. (sufixo honorífico formal); aspecto, aparência
+1579450 | さみせん | shamisen (instrumento de três cordas)
+1314780 | さむらい | samurai, guerreiro
+1394700 | さも | realmente (com ar de), como se; com satisfação | really, truly (seeming), as if
+1298000 | さよう | ação, efeito, atuação
+1291050 | さようなら | adeus, tchau
+1593870 | さらう | raptar, sequestrar; arrastar, levar embora
+1399520 | さわやか | refrescante, fresco, agradável; claro, eloquente (fala)
+1352050 | さわる | fazer mal, prejudicar (a saúde); ofender, irritar
+1304260 | さん | ácido
+1005340 | さん | Sr., Sra. (sufixo de tratamento)
+1304290 | さんか | oxidação
+1302780 | さんがく | montanhas, região montanhosa
+1303760 | さんきゅう | licença-maternidade
+1303650 | さんきょう | cais, píer, atracadouro
+1302210 | さんぎいん | Câmara dos Conselheiros (câmara alta do Japão)
+1303790 | さんご | pós-parto
+1303810 | さんしゅつ | produção, extração (de minério, petróleo)
+1302410 | さんしょう | consulta, referência (a um texto)
+1302440 | さんじょう | visita (forma humilde), ir ver alguém (humilde)
+1304240 | さんび | louvor, exaltação, glorificação
+1303850 | さんふじんか | ginecologia e obstetrícia
+1303870 | さんぶつ | produto; resultado, fruto
+1303150 | さんぷく | encosta (de montanha)
+1303190 | さんみゃく | cordilheira, cadeia de montanhas
+1296770 | ざい | fortuna, riqueza, bens
+1296810 | ざいげん | fonte de recursos, recursos financeiros
+1296470 | ざいこ | estoque
+1296830 | ざいせい | finanças (públicas), situação financeira | public finance, financial affairs
+1291920 | ざだんかい | mesa-redonda, simpósio
+1299290 | ざっか | artigos variados, utilidades domésticas
+1299240 | ざつ | desleixado, malfeito, grosseiro
+1299480 | ざつだん | bate-papo, conversa fiada
+1299560 | ざつぼく | árvores variadas, arvoredo misto
+1638190 | ざひょう | coordenada(s)
+1304570 | ざんきん | dinheiro restante, saldo
+1304600 | ざんこく | cruel, brutal; crueldade
+1304590 | ざんだか | saldo (bancário)
+1310720 | し | morte
+1579580 | じ | próximo, seguinte (prefixo); ordem, …ª vez (sufixo)
+1305120 | しあがり | acabamento, resultado final
+1594040 | しあげ | acabamento, retoques finais, etapa final
+1305140 | しあげる | terminar, concluir, dar acabamento
+1594050 | しあさって | daqui a três dias
+1312980 | しいく | criação (de animais)
+1236080 | しいて | à força, forçosamente; se tiver de (escolher, dizer)
+1236100 | しいる | forçar, obrigar, coagir
+1305310 | しいれる | comprar (mercadoria para estoque), abastecer-se; adquirir (informação)
+1631970 | しーん | silêncio total (onomatopeia)
+1313110 | しか | odontologia
+1312690 | しかく | qualificação, habilitação, requisito
+1312010 | しかく | visão, sentido da visão
+1594100 | しかけ | mecanismo, dispositivo; truque, armadilha
+1304820 | しかける | armar (armadilha), instalar (bomba); começar, provocar (briga, guerra)
+1506000 | しかしながら | no entanto, todavia, contudo
+1506050 | しかも | além disso, ainda por cima; e ainda assim
+1308190 | しがい | área urbana, ruas da cidade
+1309700 | しき | comando, direção; regência (de orquestra)
+1357720 | しきさい | cor, colorido, tonalidade
+1319090 | しきじょう | salão de cerimônias (casamento etc.)
+1594160 | しきたり | costume, tradição, convenção
+1005480 | しきりに | frequentemente, repetidamente, insistentemente
+1305180 | しきる | dividir, separar (espaço); comandar, gerenciar (evento, situação)
+1312700 | しきん | fundos, capital, recursos
+1579510 | しぎょう | entrada em vigor, aplicação (de lei); execução, implementação
+1005500 | しくじる | falhar, fracassar, cometer um erro
+1594180 | しくみ | mecanismo, estrutura, funcionamento; plano, esquema
+1310810 | しけい | pena de morte
+1320420 | しける | ficar úmido, umedecer (perdendo a crocância)
+1309530 | しこう | pensamento, raciocínio
+1309110 | しこう | orientação, tendência, aspiração
+1565500 | しこう | gosto, preferência
+1312040 | しさつ | inspeção, visita de observação
+1312750 | しさん | patrimônio, bens, ativos
+1306540 | ししゅう | bordado
+1310150 | しじ | apoio, suporte
+1309800 | しじ | instrução, orientação, indicação
+1437210 | しずく | gota (de água), pingo
+1431680 | しずめる | afundar (algo), submergir (algo)
+1310410 | しせつ | instalação, estabelecimento; instituição (de assistência)
+1307980 | しそく | filho (de outra pessoa, respeitoso)
+1514910 | したう | sentir falta de, ansiar por; admirar, adorar (alguém)
+1185450 | したごころ | segundas intenções, intenção oculta
+1365070 | したしむ | tornar-se íntimo, ser próximo; familiarizar-se com, apreciar (leitura, natureza)
+1185970 | したしらべ | pesquisa preliminar, preparação (de aula)
+1185920 | したじ | base, alicerce; preparo, conhecimento prévio; aptidão
+1467520 | したためる | escrever (carta), redigir
+1305560 | したてる | confeccionar (roupa); preparar, formar (alguém); providenciar (transporte)
+1185180 | したどり | troca do usado como parte do pagamento
+1184580 | したび | declínio, perda de força (moda, epidemia); fogo enfraquecendo
+1319820 | しっかく | desclassificação, eliminação; incapacidade
+1594400 | しっかり | firmemente, bem; confiável, sensato
+1320710 | しっそ | simples, modesto, frugal
+1320080 | しっちょう | desequilíbrio, distúrbio (de funcionamento)
+1320280 | しっと | ciúme, inveja
+1358800 | しっぽ | rabo, cauda
+1320300 | しつ | sala, cômodo, quarto
+1320680 | しつぎ | perguntas, questionamento
+1573410 | しつけ | educação (doméstica), disciplina, boas maneiras
+1305350 | しつける | educar, disciplinar; alinhavar (costura); estar acostumado a (um trabalho) | to train, to discipline; to baste, to tack; to be used to (a job)
+1309940 | してき | apontamento, observação (de erro, problema)
+1312130 | してん | ponto de vista, perspectiva
+1158680 | しなびる | murchar, enrugar
+1566110 | しなやか | flexível, maleável; gracioso, elegante
+1566370 | しにょう | excrementos (fezes e urina), dejetos
+1554200 | しのぐ | superar, ultrapassar; suportar, aguentar; proteger-se de (chuva, frio)
+1307610 | しはつ | primeiro trem (do dia); ponto de partida (de linha)
+1321610 | しば | grama, gramado
+1005580 | しばしば | frequentemente, muitas vezes
+1304420 | しばらく | por um tempo, um momento; há muito tempo (sem se ver)
+1569620 | しびれる | ficar dormente, formigar; ficar extasiado, vibrar (de emoção)
+1335540 | しぶい | adstringente, travoso (sabor); sóbrio, elegante (estilo); carrancudo, sovina
+1311380 | しぶつ | objetos pessoais, propriedade particular
+1005590 | しぶとい | tenaz, persistente, teimoso
+1306680 | しほう | poder judiciário, justiça
+1311820 | しぼう | gordura
+1309140 | しぼう | aspiração, desejo, opção (de escola, carreira)
+1427460 | しぼむ | murchar, encolher, esvaziar (balão)
+1594530 | しまい | fim, término, encerramento | end, close, finish
+1307620 | しまつ | resolução, providência (para um problema); descarte; desfecho, situação (ruim)
+1005610 | しみじみ | profundamente, intensamente (sentir); com calma
+1391120 | しみる | penetrar, infiltrar-se; arder (ferida, olhos); tocar fundo (emoção)
+1306160 | しめい | missão, dever
+1594590 | しめきり | prazo final, data-limite, encerramento
+1521390 | しもべ | servo, criado
+1322860 | しゃこう | vida social, convívio social
+1323050 | しゃぜつ | recusa (formal)
+1322900 | しゃたく | moradia da empresa (para funcionários)
+1005650 | しゃっくり | soluço
+1427510 | しゃべる | falar, conversar, tagarelar
+1322470 | しゃめん | encosta, declive, rampa
+1568630 | しゃらく | franco, desprendido, despreocupado
+1568670 | しゃれる | ser elegante, ter estilo; fazer trocadilho, gracejar
+1312140 | しや | campo de visão; visão, perspectiva
+1328810 | しゅ | espécie, tipo, variedade
+1333240 | しゅう | multidão, massa, povo; grupo (sufixo)
+1331020 | しゅう | volta, circuito, circunferência; dinastia Zhou
+1330500 | しゅうえき | lucro, receita, rendimento
+1331950 | しゅうがく | estudo, aprendizado
+1331090 | しゅうき | ciclo, período
+1333260 | しゅうぎいん | Câmara dos Representantes (câmara baixa do Japão)
+1331590 | しゅうぎょう | trabalho, emprego, expediente
+2650010 | しゅぎょう | treinamento (rigoroso), aprendizado; prática ascética
+1333640 | しゅうけい | soma, totalização, apuração
+1333340 | しゅうげき | ataque, assalto, investida
+1330640 | しゅうし | receitas e despesas
+1332820 | しゅうし | do começo ao fim, o tempo todo
+1332020 | しゅうし | mestrado, título de mestre
+1594720 | しゅうしゅう | coleta, recolhimento; coleção
+1332070 | しゅうしょく | ornamentação, enfeite; modificação (gramática)
+1332980 | しゅうじつ | o dia todo
+1594740 | しゅうじゃく | apego, obsessão, fixação
+1330880 | しゅうよう | acolhimento, alojamento (de pessoas); internação, detenção; capacidade
+1332450 | しゅうりょう | conclusão (de curso)
+1327130 | しゅえい | vigia, segurança, porteiro
+1325050 | しゅえん | papel principal, estrelar (filme, peça)
+1325180 | しゅかん | subjetividade, visão subjetiva
+1337410 | しゅくが | celebração, comemoração, felicitações
+1337330 | しゅくめい | destino, fado, sina
+1325360 | しゅけん | soberania
+1327540 | しゅげい | artesanato, trabalhos manuais
+1325450 | しゅさい | organização, promoção (de evento)
+1327020 | しゅざい | cobertura (jornalística), entrevista, coleta de material | news gathering, coverage, interview (for an article)
+1328990 | しゅし | objetivo, propósito, sentido (de um texto)
+1325640 | しゅしょく | alimento básico, comida principal
+1325680 | しゅじんこう | protagonista, personagem principal
+1325840 | しゅたい | sujeito, agente; parte principal, núcleo
+1325870 | しゅだい | tema, assunto, motivo
+1338750 | しゅっけつ | sangramento, hemorragia
+1339010 | しゅっさん | parto, nascimento
+1339150 | しゅっしゃ | ir ao trabalho, chegar à empresa | going to work, arriving at the office
+1580050 | しゅっしょう | nascimento
+1339340 | しゅっせ | ascensão profissional, sucesso na carreira, promoção
+1340180 | しゅっぴ | despesa, gasto
+1340190 | しゅっぴん | exposição (de obra, produto), inscrição em mostra; anúncio para venda
+1338290 | しゅつえん | atuação, participação (em show, filme, TV)
+1339620 | しゅつだい | elaboração de questões (de prova), proposição de tema
+1339880 | しゅつどう | mobilização, ser acionado (polícia, bombeiros, tropas)
+1325980 | しゅどう | liderança, iniciativa, condução
+1326040 | しゅにん | encarregado, responsável, chefe (de setor)
+1329360 | しゅのう | líder, dirigente, cúpula
+1327180 | しゅび | defesa
+1328380 | しゅほう | técnica, método
+1311390 | しゆう | propriedade privada, posse particular
+1344210 | しょ | vários …, diversos …
+1472860 | しょう | carregar nas costas; arcar com (responsabilidade, dívida)
+1351820 | しょう | fenômeno, forma visível
+1351000 | しょう | doença, distúrbio, síndrome (como sufixo)
+1346570 | しょう | quociente (divisão); comércio, comerciante
+1350190 | しょうきょ | apagamento, eliminação, exclusão
+1351510 | しょうげき | impacto, choque, comoção
+1351640 | しょうげん | depoimento, testemunho
+1351600 | しょうこ | prova, evidência
+1580310 | しょうこう | desgaste, consumo, esgotamento
+1350920 | しょうごう | conferência, verificação, comparação (de dados)
+1351760 | しょうさい | detalhes, pormenores
+1349780 | しょうしん | promoção (de cargo)
+1349070 | しょうすう | minoria, pequeno número
+1351250 | しょうする | chamar-se, intitular-se; alegar, fingir (ser)
+1350250 | しょうそく | notícias, paradeiro (de alguém)
+1349470 | しょうだく | consentimento, aprovação, aceitação
+1351900 | しょうちょう | símbolo
+1348200 | しょうにか | pediatria
+1351660 | しょうにん | testemunha
+1350990 | しょうめい | iluminação
+1346240 | しょうり | vitória, triunfo
+1347550 | しょうれい | incentivo, estímulo, fomento | encouragement, promotion, incentive
+1357490 | しょくいん | funcionário, pessoal (de órgão público, escola)
+1357350 | しょくみんち | colônia
+1357580 | しょくむ | funções do cargo, dever profissional
+1344230 | しょくん | senhores, pessoal (ao dirigir-se a um grupo)
+1343210 | しょざい | localização, paradeiro
+1598730 | しょしょ | aqui e ali, em alguns lugares
+1343250 | しょじ | posse, porte (de algo consigo)
+1343310 | しょぞく | vínculo, pertencer a (grupo, empresa)
+1342470 | しょち | medida, providência; tratamento (médico)
+1005710 | しょっちゅう | sempre, constantemente, com frequência
+1343350 | しょてい | estipulado, determinado, prescrito
+1343360 | しょとく | renda, rendimentos
+1343030 | しょはん | primeira edição
+1342480 | しょばつ | punição, castigo
+1344140 | しょひょう | resenha (de livro), crítica literária
+1342490 | しょぶん | descarte, eliminação; punição, sanção
+1343560 | しょみん | povo, gente comum
+1343590 | しょむ | serviços gerais, assuntos gerais (administração)
+1311410 | しよう | uso pessoal; assunto particular
+1305500 | しよう | especificação (técnica); jeito, modo (de fazer)
+1306280 | しようにん | empregado, criado, funcionário
+1429050 | しらべ | investigação, pesquisa, exame; melodia
+1595070 | しりあい | conhecido (pessoa)
+1595084 | しりぞく | recuar, retirar-se; afastar-se, aposentar-se (de cargo)
+1411260 | しりぞける | repelir, afastar (alguém); rejeitar (pedido, proposta)
+1223140 | しるす | anotar, registrar, escrever
+1310060 | しれい | ordem, instrução, diretiva
+1411560 | しろ | substituto; preço, custo; margem, espaço reservado (para algo)
+1569740 | しわ | ruga, vinco, prega
+1361480 | しん | novo …, neo…
+1366000 | しんか | evolução
+1442480 | しんがり | retaguarda, último da fila
+1360360 | しんぎ | deliberação, discussão (de projeto)
+1366060 | しんこう | andamento, progresso, avanço
+1361750 | しんこう | emergente, em ascensão
+1361380 | しんこう | promoção, fomento, incentivo (de indústria, cultura)
+1363100 | しんこく | declaração (de imposto, alfândega), notificação
+1361820 | しんこん | recém-casado
+1360380 | しんさ | avaliação, exame, julgamento (de candidatos, obras)
+1364950 | しんし | cavalheiro
+1366080 | しんしゅつ | avanço, expansão, entrada (em mercado, fase)
+1359340 | しんじゃ | fiel, crente, adepto
+1363810 | しんじゅ | pérola
+1360840 | しんじゅう | suicídio duplo, suicídio de amantes
+1360720 | しんじょう | sentimentos, estado de espírito | feelings, sentiment, state of mind
+1361960 | しんじん | novato, recém-chegado, estreante
+1364730 | しんせい | sagrado, santo; santidade
+1365260 | しんぜん | amizade, boas relações (entre países, grupos)
+1364110 | しんそう | verdade (dos fatos), a verdadeira história
+1362160 | しんちく | construção nova, prédio novo
+1366150 | しんてい | oferta, presentear (formal)
+1366160 | しんてん | progresso, desenvolvimento, avanço
+1364770 | しんでん | templo, santuário
+1366170 | しんど | progresso, ritmo de avanço (de estudo, obra)
+1361420 | しんどう | vibração, oscilação
+1362270 | しんにゅうせい | calouro, aluno novo
+1359500 | しんにん | confiança, voto de confiança
+1360410 | しんばん | arbitragem, árbitro, juiz; julgamento
+1364830 | しんぴ | mistério
+1365930 | しんぼう | paciência, perseverança, aguentar
+1364400 | しんり | verdade
+1595200 | しんりゃく | invasão, agressão (militar)
+1365500 | しんりょう | atendimento médico, consulta e tratamento
+1366200 | しんろ | rumo, trajeto; caminho futuro (estudos, carreira)
+1317490 | じかく | consciência (de si, da situação), percepção | self-awareness, consciousness (of one's situation, faults etc.)
+1317460 | じが | ego, eu
+1316990 | じき | magnetismo
+1316980 | じき | porcelana
+1313670 | じぎょう | empreendimento, negócio, projeto
+1319180 | じく | eixo; haste, cabo; pergaminho pendurado
+1317580 | じこ | si mesmo, o próprio, auto…
+1313910 | じこう | item, assunto, questão
+1316230 | じこくひょう | tabela de horários (de trens, ônibus)
+1421090 | じごく | inferno
+1316240 | じさ | diferença de fuso horário
+1317750 | じざい | livre, à vontade, com total domínio
+1317860 | じしゅ | autonomia, independência, iniciativa própria
+1317890 | じしゅ | entregar-se (à polícia), rendição voluntária
+1318980 | じしょく | renúncia, pedido de demissão
+1317970 | じしん | autoconfiança
+1314050 | じぜん | prévio, antecipado, de antemão
+1318220 | じそんしん | amor-próprio, autoestima, orgulho
+1315810 | じぞく | continuidade, duração, persistência
+1315200 | じたい | forma da letra, tipo de caractere, fonte
+1318990 | じたい | recusa (educada), desistência
+1005860 | じっくり | com calma, cuidadosamente, sem pressa
+1321170 | じっしつ | essência, substância; na prática, efetivamente
+1321260 | じっせん | prática, pôr em prática
+1321360 | じったい | situação real, realidade
+1321410 | じっぴ | custo real, preço de custo
+1335070 | じっぷん | dez minutos
+1320800 | じつ | realidade, verdade; sinceridade; substância
+1320950 | じつぎょうか | empresário, homem de negócios
+1595260 | じつじょう | situação real, realidade
+1318270 | じてん | rotação (de astro sobre o próprio eixo)
+1318390 | じどうし | verbo intransitivo
+1421150 | じぬし | proprietário de terras, senhorio
+1317310 | じびか | otorrinolaringologia, otorrino
+1421060 | じもと | local, da região; terra natal
+1324510 | じゃく | pouco menos de … (sufixo); fraqueza, os fracos
+1324330 | じゃっかん | alguns, um pouco, certa quantidade
+1291660 | じゃり | cascalho, brita, pedregulho
+1005970 | じゃんけん | jokenpô (pedra, papel e tesoura)
+1333910 | じゅう | moradia, habitação
+1335250 | じゅうぎょういん | funcionário, empregado
+1335320 | じゅうじ | dedicar-se a, trabalhar em (atividade)
+1334340 | じゅうじつ | plenitude, riqueza (de conteúdo); aprimoramento, reforço
+1334750 | じゅうじろ | cruzamento, encruzilhada
+1335480 | じゅうなん | flexível, maleável
+1579980 | じゅうふく | duplicação, repetição, sobreposição | duplication, repetition, overlapping, redundancy
+1579990 | じゅうほう | tesouro precioso, relíquia | precious treasure, heirloom
+1335400 | じゅうらい | até agora, até então; convencional, tradicional
+1337780 | じゅく | cursinho, escola de reforço
+1330400 | じゅもく | árvores, arvoredo
+1330410 | じゅりつ | estabelecimento, fundação (de governo, relações); estabelecer (recorde)
+1341540 | じゅんきゅう | trem semiexpresso
+1341510 | じゅんじる | seguir (como base), conformar-se a; equiparar-se a
+1341520 | じゅんずる | corresponder a, equiparar-se a; seguir (como base), conformar-se a
+1344360 | じょ | ajuda, auxílio; assistente
+1356210 | じょう | sentimento, emoção; afeto, compaixão
+1356740 | じょう | contador de tatames (medida de cômodo) | counter for tatami mats
+1156390 | じょう | ancião (personagem do nô); oficial (posto antigo)
+1355930 | じょう | moça, senhorita (sufixo)
+1356690 | じょう | forma, estado; carta, documento (sufixo)
+1352590 | じょうい | posição superior, primeiros lugares, nível mais alto
+1352670 | じょうえん | encenação, apresentação (de peça teatral) | staging, performance (of a play)
+1355720 | じょうか | área ao redor do castelo, cidade-castelo
+1353020 | じょうくう | céu, espaço aéreo (acima de um local), grande altitude
+1353260 | じょうし | chefe, superior
+1580510 | じょうしょ | emoção, sentimento; atmosfera, charme (de um lugar)
+1353450 | じょうしょう | subida, alta, ascensão
+1356320 | じょうせい | situação, conjuntura
+1356330 | じょうねつ | paixão, entusiasmo, fervor
+1357050 | じょうほ | concessão, ceder
+1356580 | じょうやく | tratado, pacto
+1354480 | じょうりく | desembarque, chegada a terra firme
+1356970 | じょうりゅう | destilação
+1345650 | じょがい | exclusão, exceção
+1580230 | じょげん | conselho, sugestão
+1345590 | じょこう | andar devagar, reduzir a velocidade
+1345130 | じょし | senhora, dona (título para mulher notável)
+1344630 | じょし | partícula (gramatical)
+1344750 | じょどうし | verbo auxiliar
+1318880 | じりつ | independência, autonomia
+1366410 | じん | pessoa; sufixo de nacionalidade (…-ês, …-ano)
+1366730 | じんかく | personalidade, caráter
+1367760 | じんざい | talento, pessoal qualificado, recursos humanos
+1370160 | じんそく | rápido, ágil, pronto
+1368670 | じんたい | corpo humano
+1369280 | じんみん | povo, população
+1580760 | じんもく | olhar do público, atenção alheia | public gaze, notice of others
+1371390 | すいき | umidade; edema (inchaço)
+1371460 | すいげん | nascente, fonte (de rio)
+1371140 | すいしん | impulso, promoção (de projeto, política); propulsão
+1371760 | すいせん | lavagem com água, descarga (de vaso sanitário)
+1370790 | すいそう | execução de instrumentos de sopro
+1371200 | すいそく | suposição, conjectura, palpite
+1371890 | すいでん | arrozal (alagado)
+1371220 | すいり | raciocínio, dedução; mistério, policial (gênero)
+1373050 | すうし | numeral
+1372870 | すうはい | adoração, veneração, culto
+1373500 | すえつける | instalar, montar, fixar (equipamento)
+1373480 | すえる | pôr, assentar, fixar (em um lugar); nomear (para um posto)
+1595560 | すがすがしい | refrescante, revigorante, puro
+1195960 | すぎ | depois de … (hora, idade); excesso, … demais
+1229030 | すくい | salvação, socorro, alívio
+1226200 | すくう | pegar com concha ou com as mãos, recolher (líquido)
+1595610 | すくなくとも | pelo menos, no mínimo
+1430610 | すぐ | imediatamente, logo; facilmente; bem perto
+1256110 | すこやか | saudável, robusto, vigoroso
+1581550 | すすぐ | enxaguar
+1365960 | すすみ | progresso, avanço, andamento
+1210900 | すすめ | recomendação, sugestão, conselho
+1373610 | すそ | barra (de saia, calça), bainha; sopé (de montanha)
+1472020 | すたれる | cair em desuso, sair de moda, decair
+1304280 | すっぱい | azedo, ácido
+1397350 | すてき | lindo, maravilhoso, encantador
+1404100 | すなわち | ou seja, isto é, a saber
+1006180 | すばしこい | ágil, ligeiro, esperto
+1397310 | すばやい | rápido, ágil, ligeiro
+1295030 | すます | terminar, concluir; resolver, quitar (dívida); virar-se com, contentar-se com
+1373650 | すます | clarear, purificar (líquido); apurar (os ouvidos); fazer-se de indiferente, fazer pose
+1610020 | すまない | desculpe, sinto muito
+1295060 | すみません | desculpe, com licença; obrigado (por um favor)
+2837102 | すめらぎ | imperador do Japão (arcaico)
+1657910 | すり | impressão, tiragem
+1581900 | する | barbear, raspar
+1298930 | すれちがい | cruzar-se (passar um pelo outro); desencontro, falta de sintonia | passing each other, missing each other, mismatch
+1595920 | すれちがう | cruzar-se, passar um pelo outro; desencontrar-se; divergir
+1595930 | すれる | roçar, atritar; desgastar-se (pelo atrito); perder a inocência
+1006320 | すんなり | sem problemas, facilmente; esbelto, esguio
+1595940 | ずうずうしい | descarado, cara de pau, atrevido
+1006400 | ずばり | sem rodeios, direto ao ponto, em cheio
+1006410 | ずぶぬれ | encharcado, ensopado
+1006430 | ずらっと | em fila, enfileirado, lado a lado
+1006440 | ずるずる | arrastando (som ou movimento); arrastar-se (situação indefinida), prolongar-se
+1006450 | ずれ | discrepância, defasagem, desvio
+1374620 | せい | sistema, regime; controle
+1380580 | せい | feito em …, fabricado por …, feito de … (sufixo)
+1378800 | せいいく | crescimento, desenvolvimento (de plantas, animais)
+1375650 | せいか | resultado, fruto, êxito
+1376740 | せいかい | resposta correta, acerto
+1376850 | せいき | regular, oficial, formal
+1376910 | せいぎ | justiça, retidão
+1378920 | せいけい | sustento, meio de vida
+1375930 | せいけん | governo, poder político, administração
+1379900 | せいこう | elaborado, preciso, minucioso
+1374800 | せいさい | sanção, punição
+1375950 | せいさく | política (pública), medidas políticas
+1378210 | せいさん | acerto de contas, liquidação, quitação; pôr fim (a relação)
+1376360 | せいざ | constelação; signo (do zodíaco)
+1379060 | せいし | vida e morte
+1381870 | せいし | imobilidade, repouso, ficar parado
+1381550 | せいしゅん | juventude, mocidade
+1380340 | せいしょ | Bíblia, escrituras sagradas
+1381180 | せいじつ | sincero, honesto, fiel
+1375730 | せいじゅく | maturidade, amadurecimento
+1378230 | せいじゅん | puro, inocente; pureza, inocência
+1377390 | せいじょう | normal, normalidade
+1374630 | せいする | controlar, dominar; conter, refrear
+1376200 | せいぜん | ordenado, organizado, metódico
+1379810 | せいそう | traje de gala, vestir-se a rigor
+1379820 | せいだい | grandioso, magnífico, pomposo
+1378350 | せいだく | pureza e impureza, bem e mal
+1374870 | せいてい | promulgação, instituição (de lei)
+1381940 | せいてき | estático
+1380720 | せいてつ | siderurgia, produção de ferro
+1376550 | せいてん | tempo bom, céu limpo
+1377660 | せいとう | justo, legítimo, justificável
+1375830 | せいねん | maioridade, idade adulta
+1374940 | せいふく | uniforme
+1375230 | せいふく | conquista, dominação, subjugação
+1380810 | せいほう | método de fabricação, receita, fórmula
+1380190 | せいみつ | preciso, minucioso, detalhado
+1380540 | せいめい | declaração, comunicado (oficial)
+1375210 | せいめい | nome completo
+1374970 | せいやく | restrição, limitação
+1379580 | せいり | menstruação; fisiologia
+1375150 | せいりょく | influência, poder, força
+1376300 | せいれつ | formação em fila, alinhar-se
+1228580 | せかす | apressar (alguém), pressionar
+1585440 | せがれ | filho (o próprio, modo humilde)
+1383230 | せきむ | dever, obrigação, responsabilidade
+1374060 | せじ | elogio (falso), lisonja, bajulação
+1374170 | せたい | domicílio, lar (unidade familiar)
+1374190 | せだい | geração
+1384980 | せっかい | incisão (cirúrgica), corte | incision (surgery), cutting open
+1385450 | せっしょく | contato, toque
+1386050 | せっち | instalação, criação, estabelecimento
+1385960 | せっちゅう | combinação, mistura (de estilos), meio-termo
+1386060 | せってい | configuração, ajuste; definição, estabelecimento
+1386440 | せっとく | persuasão, convencer
+1386140 | せつ | ocasião, época; seção, parágrafo; nó
+1385050 | せつじつ | urgente, premente; sincero, profundo (desejo)
+1385510 | せつぞくし | conjunção (gramática)
+1383770 | せつない | angustiante, doloroso, de apertar o coração
+1386090 | せつりつ | fundação, criação (de empresa, instituição)
+1279120 | せめ | ataque, ofensiva
+1606150 | せろん | opinião pública
+1387100 | せん | ermitão imortal (taoísmo), mago; cent (centavo)
+1392570 | ぜん | ex-…, anterior; pré-…, antes de …
+1391890 | せんい | fibra, têxtil
+1392190 | せんきょ | eleição
+1389660 | せんきょう | missão religiosa, pregação
+1389680 | せんげん | declaração, proclamação
+1387640 | せんこう | precedência, ir à frente; antecipado
+1392240 | せんこう | seleção, triagem (de candidatos)
+1390230 | せんさい | danos de guerra
+1389790 | せんしゅう | especialização (em estudo)
+1390280 | せんじゅつ | tática
+1391330 | せんすい | mergulho, submersão
+1596200 | せんせんげつ | mês retrasado
+1888910 | せんせんしゅう | semana retrasada
+1388080 | せんだい | antecessor (na família, negócio); geração anterior
+1388100 | せんだって | outro dia, recentemente
+1388150 | せんちゃく | chegada primeiro, ordem de chegada
+1388200 | せんてんてき | inato, congênito, hereditário
+1390420 | せんとう | combate, batalha, luta
+1391360 | せんにゅう | infiltração, entrar às escondidas
+1392080 | せんぱく | navio, embarcação
+1596240 | せんよう | uso exclusivo, exclusivo para …
+1389610 | せんりょう | ocupação (militar), tomada; ocupar (espaço) sozinho
+1390660 | せんりょく | força de combate, poderio militar; força (de uma equipe)
+1382190 | ぜいむしょ | repartição de impostos (Receita local)
+1374510 | ぜせい | correção, retificação
+1386940 | ぜっぱん | fora de catálogo, edição esgotada
+1386960 | ぜつぼう | desespero, desesperança
+1610700 | ぜひとも | sem falta, a todo custo, de qualquer jeito
+1396490 | ぜん | mesinha ou bandeja individual de refeição, refeição; contador de tigelas de arroz e pares de hashi
+1396420 | ぜん | zen (budismo), meditação zen
+1394940 | ぜんかい | recuperação completa (de doença)
+1395560 | ぜんせい | auge, apogeu
+1393680 | ぜんてい | premissa, pressuposto, condição prévia
+1393750 | ぜんと | futuro, perspectivas; caminho pela frente
+1396240 | ぜんめつ | aniquilação, destruição total
+1394560 | ぜんりょう | bondoso, honesto, de bom caráter | good-natured, virtuous, honest
+1394190 | ぜんれい | precedente
+1398030 | そう | monge (budista), sacerdote budista
+1176700 | そう | seguir ao longo de, acompanhar (rio, estrada); seguir (plano), corresponder a (expectativas)
+1440810 | そう | acompanhar, ficar ao lado; casar-se; corresponder a (expectativas)
+1401470 | そう | geral, total, todo (prefixo: … geral)
+1400840 | そうおう | adequado, condizente, proporcional; adequação
+1401490 | そうかい | assembleia geral
+1398320 | そうかん | lançamento (de jornal ou revista), primeira edição
+1402750 | そうきん | remessa de dinheiro, envio de dinheiro
+1402550 | そうこう | rodagem, circulação (de veículo), percurso
+1596380 | そうごう | síntese, integração; geral, integrado
+1399660 | そうさ | investigação (criminal), busca policial
+1399690 | そうさく | busca (de desaparecidos), buscas; revista (policial)
+1612860 | そうして | e, e então; desse modo
+1402340 | そうしょく | decoração, ornamento, enfeite
+1400080 | そうじゅう | pilotagem, operação (de máquina); manipulação (de pessoas) | piloting, operating (a machine); manipulation (of people)
+1398560 | そうぞう | criação
+1399430 | そうだい | grandioso, magnífico, majestoso
+1403080 | そうどう | tumulto, confusão, distúrbio
+1402900 | そうなん | acidente (no mar ou na montanha), naufrágio, desastre
+1401070 | そうば | preço de mercado, cotação; especulação; o normal, o de praxe
+1402400 | そうび | equipamento, aparelhamento
+1398640 | そうりつ | fundação, criação (de instituição)
+1596490 | そえる | acrescentar, anexar, juntar; acompanhar (com algo), guarnecer (prato)
+1404190 | そくざに | imediatamente, na hora
+1403780 | そくしん | promoção, incentivo, aceleração
+1404090 | そくする | adequar-se a, estar de acordo com, basear-se em
+1404510 | そくばく | restrição, amarras, cerceamento (de liberdade)
+1404040 | そくめん | lado, flanco; aspecto, faceta
+1406090 | そこで | por isso, então, aí
+1596510 | そこなう | prejudicar, danificar, ferir; (após verbo) não conseguir …, errar ao …
+1006720 | そこら | por aí, por ali; mais ou menos, por volta de
+1397220 | そざい | material, matéria-prima; tema (de obra)
+1397820 | そし | impedimento, bloqueio, contenção
+1006730 | そして | e, e então
+1397740 | そしょう | processo judicial, ação judicial, litígio
+1160520 | そだち | criação, educação (como foi criado); crescimento; criado em … (sufixo)
+1396530 | そち | medida, providência
+1006780 | そちら | aí, esse lado (perto do ouvinte), essa direção; você, o senhor (polido) | that way, there (near the listener), that one; you (polite)
+1596550 | そっけない | frio, seco, ríspido
+1596570 | そっちょく | franco, direto, sincero; franqueza
+1204110 | そっぽ | direção contrária, outro lado (em そっぽを向く: virar a cara, ignorar)
+1485650 | そなえつける | equipar, instalar, guarnecer (algo)
+1596640 | そなわる | estar equipado com, ser dotado de (qualidade), ter (por natureza)
+1176240 | その | jardim, parque; lugar, ambiente (literário)
+1006880 | そのうえ | além disso, ainda por cima
+1006930 | そのうち | um dia desses, em breve, com o tempo; dentre esses
+1006850 | そのため | por isso, por esse motivo; para isso
+1006900 | そのほか | além disso, fora isso; os demais, o resto
+1406030 | そのまま | do jeito que está, sem alteração; logo em seguida, direto
+1570770 | そびえる | erguer-se (alto), elevar-se, despontar
+1397390 | そぼく | simples, singelo, rústico; ingênuo
+1391100 | そまる | tingir-se, ficar colorido; deixar-se influenciar (por algo ruim) | to be dyed, to be tinged; to be influenced (by)
+1472680 | そむく | desobedecer, contrariar, violar; trair
+1391160 | そめる | tingir (algo), colorir
+1167650 | そらす | desviar (olhar, assunto), virar (o rosto)
+1480110 | そり | curvatura, empeno, arqueamento
+1006970 | それ | isso, esse; aquilo (já mencionado)
+1006980 | それから | e depois, em seguida; desde então
+1007000 | それで | por isso, então; e aí
+1406050 | それでは | então, bem; nesse caso
+1406060 | それでも | mesmo assim, ainda assim, no entanto
+1007010 | それとも | ou, ou então
+1007040 | それに | além disso, ainda por cima
+1007060 | それほど | tanto, a esse ponto; (com negativa) não tão …
+1406080 | それゆえ | portanto, por isso
+1406100 | そろい | jogo, conjunto; iguais, combinando (roupas)
+1406750 | そんしつ | perda, prejuízo
+1406190 | そんぞく | continuidade, permanência, sobrevivência
+1610080 | ぞい | ao longo de …, à beira de …
+1403110 | ぞう | estátua, imagem, figura; retrato
+1403190 | ぞうきょう | reforço, aumento, fortalecimento
+1403520 | ぞうしょう | ministro da Fazenda
+1403270 | ぞうしん | aumento, melhora (de saúde, apetite), promoção
+1007170 | ぞんざい | descuidado, desleixado, grosseiro
+1406940 | たい | segundas intenções, má intenção, intenção oculta
+1409840 | たいおう | correspondência, equivalência; resposta, atendimento, lidar com
+1411320 | たいか | degeneração, regressão, atrofia
+1409310 | たいかく | físico, constituição física, compleição
+1413230 | たいがい | geralmente, na maioria das vezes; a maior parte; provavelmente
+1411340 | たいがく | abandono da escola, desligamento da escola
+1413500 | たいきん | grande quantia de dinheiro, fortuna | large sum of money, fortune
+1410610 | たいぐう | tratamento, acolhimento; condições de trabalho, remuneração
+1410000 | たいけつ | confronto, embate
+1409420 | たいけん | experiência (vivida), vivência
+1410020 | たいこう | oposição, rivalidade; fazer frente a
+1409820 | たいして | (… に対して) em relação a, para com; por cada …; em contraste com
+1414050 | たいしゅう | massas, grande público, povo
+1410070 | たいしょ | lidar com, enfrentar (situação), tomar providências
+1411420 | たいしょく | saída do emprego, demissão (voluntária), aposentadoria
+1411390 | たいじ | extermínio, erradicação; derrotar (monstro, praga)
+1410770 | たいせい | prontidão, preparo, esquema (de preparação)
+1410230 | たいだん | conversa, diálogo (entre duas pessoas), entrevista
+1410250 | たいとう | igual, de igual para igual, em pé de igualdade
+1410940 | たいのう | atraso no pagamento, inadimplência
+1410260 | たいひ | contraste, comparação
+1414830 | たいぶ | maior parte; volumoso (livro, obra) | greater part, most; voluminous (book)
+1655340 | たいへん | lado oposto (geometria)
+1410650 | たいぼう | expectativa, espera ansiosa; tão aguardado
+1410740 | たいまん | negligência, desleixo, descaso
+1410270 | たいめん | encontro cara a cara, frente a frente; presencial
+1409760 | たいりょく | força física, resistência física, vigor
+1410300 | たいわ | diálogo, conversa; interação
+1211310 | たえる | suportar, aguentar, resistir a
+1386710 | たえる | extinguir-se, cessar, acabar
+1211310-2 | たえる | suportar, aguentar, resistir a; ser digno de, valer (ser visto, lido) | to bear, to endure, to withstand; to be worthy of, to be fit for
+1633260 | たか | quantidade, montante, volume (de dinheiro, produção)
+1283220 | たかまる | elevar-se, aumentar, intensificar-se
+1504680 | たきび | fogueira (ao ar livre)
+1415870 | たくさん | muito, muitos, bastante; chega (já basta)
+1573650 | たくましい | robusto, forte, vigoroso
+1278290 | たくみ | hábil, engenhoso; habilidade, destreza
+1596870 | たぐい | tipo, espécie, gênero; igual, semelhante
+1354600 | たけ | altura, estatura; comprimento (de roupa); tudo o que se tem (de sentimento)
+1404680 | たしざん | adição, soma
+1407870 | たすうけつ | decisão por maioria
+1344390 | たすけ | ajuda, auxílio, socorro
+1250660 | たずさわる | participar de, envolver-se em, atuar em
+1489240 | ただよう | flutuar, ficar à deriva; pairar (no ar)
+1216210 | たち | mansão, pequeno castelo, residência senhorial
+1551810 | たちかた | dança, dançarino (nas artes tradicionais japonesas, em oposição aos músicos)
+1288480 | たちまち | num instante, imediatamente, de repente
+1551300 | たちよる | dar uma passada, parar rapidamente (em)
+1416240 | たっしゃ | hábil, habilidoso; saudável, em boa forma
+1416260 | たっせい | realização, conquista (de meta)
+1598620 | たっとい | venerável, sagrado, nobre (digno de respeito)
+1598620-2 | たっとい | precioso, valioso; nobre (de alta posição)
+1598640 | たっとぶ | respeitar, venerar, prezar, valorizar
+1597030 | たつ | cortar, romper (relações, contato); abster-se de; pôr fim a (vida)
+1341840 | たて | escudo; pretexto, respaldo
+1597110 | たてまえ | posição oficial, fachada (o que se diz em público, em oposição ao que se pensa)
+1584070 | たてまつる | oferecer (a deus ou superior), ofertar; reverenciar, pôr num pedestal
+1597125 | たとえ | mesmo que, ainda que, por mais que | even if, even though, supposing
+1407290 | たどうし | verbo transitivo
+1416680 | たどりつく | chegar enfim, conseguir chegar (após esforço)
+1416690 | たどる | seguir (caminho, pista), percorrer; reconstituir (memória); trilhar (rumo)
+1580300 | たなごころ | palma da mão
+1207270 | たのしむ | desfrutar, aproveitar, divertir-se
+1610270 | たのみ | pedido, favor; confiança, esperança (em quem se apoia)
+1597150 | たばこ | tabaco, cigarro | tobacco, cigarette
+1597160 | たびたび | frequentemente, muitas vezes, repetidamente
+1407370 | たほう | outro lado, outra direção; por outro lado
+1408040 | たぼう | muito ocupado, atarefado; correria (excesso de trabalho)
+1230220 | たまう | conceder, dar (honorífico); (após verbo) forma de respeito | to give, to grant (honorific); auxiliary showing respect
+1634500 | たまに | de vez em quando, às vezes
+1211340 | たまらない | insuportável, intolerável; irresistível; (após verbo ou adjetivo) extremamente, não se aguentar de …
+1552620 | たまり | acúmulo, poça; ponto de encontro
+1312860 | たまわる | receber (de superior, humilde); conceder, dar (honorífico)
+2713240 | ためし | precedente, caso anterior, exemplo
+1573390 | ためらう | hesitar, vacilar
+1513250 | たもつ | manter, conservar, preservar; durar | to keep, to preserve, to maintain; to last
+1545360 | たやすい | fácil, simples
+1408100 | たよう | diversidade; diverso, variado
+1421570 | たるみ | frouxidão, folga; flacidez; relaxamento, desleixo
+1421580 | たるむ | ficar frouxo, afrouxar-se, ceder; ficar flácido; relaxar (na disciplina)
+1370860 | たれ | molho (temperado, para grelhados); sufixo pejorativo para pessoa (ex.: bakatare, idiota) | sauce (for grilled food); derogatory suffix for a person (e.g. bakatare)
+1370870 | たれる | pender, pingar, escorrer; baixar (a cabeça), deixar pender; dar (lição, sermão) | to hang, to droop, to drip; to lower (one's head); to give (a lecture)
+1891990 | たん | lamento, suspiro, pesar
+1480050 | たん | rolo de tecido (para um quimono, cerca de 10 m); unidade de área (cerca de 992 m²)
+1417100 | たんいつ | único, simples, individual
+1418630 | たんか | tanka (poema japonês de 31 sílabas)
+1418150 | たんか | maca (para carregar feridos)
+1418670 | たんき | pavio curto, impaciência; esquentado
+1597250 | たんけん | exploração, expedição
+1418740 | たんしゅく | encurtamento, redução, abreviação
+1418990 | たんす | cômoda, móvel de gavetas
+1418570 | たんそ | carbono (C)
+1418780 | たんだい | faculdade de curta duração (cursos de 2 anos)
+1417760 | たんちょう | monotonia; monótono
+1417780 | たんどく | sozinho, individual, isolado; solo
+1418810 | たんぱ | ondas curtas
+1419070 | たんぱくしつ | proteína
+1415260 | だい | prefixo de número ordinal (…º, ex.: 第一 = 1º) | prefix for ordinal numbers (No. …, …th)
+1414500 | だいたん | ousado, audacioso, corajoso
+1412770 | だいなし | estragado, arruinado, perdido
+1415010 | だいべん | fezes, excremento, cocô
+1412300 | だいべん | falar em nome de outro (porta-voz); pagar por outro; agir por outro
+1412760 | だいほん | roteiro, script, libreto
+1412360 | だいよう | substituição, uso como substituto
+1408850 | だかい | superação (de impasse), solução, saída
+1408510 | だきょう | concessão, meio-termo, acordo (cedendo)
+1007340 | だけ | só, apenas, somente; tanto quanto, o máximo que
+1408530 | だけつ | acordo (fechado após negociação)
+1408870 | だげき | golpe, impacto, prejuízo; rebatida (beisebol)
+1409040 | ださく | obra ruim, trabalho medíocre, porcaria
+1416520 | だっしゅつ | fuga, escape
+1416420 | だっする | escapar de, sair de (crise, perigo), livrar-se de
+1416570 | だったい | saída (de organização), desfiliação, retirada
+1007430 | だぶだぶ | folgado, largo (roupa); flácido
+1574550 | だます | enganar, iludir, trapacear
+1007480 | だらけ | cheio de …, coberto de … (algo ruim)
+1007520 | だるい | mole, indisposto, com o corpo pesado
+1419320 | だん | plataforma, tribuna, palanque; altar
+1419230 | だんけつ | união, unidade, solidariedade
+1419590 | だんげん | afirmação categórica; afirmar com certeza
+1419690 | だんぜん | decididamente, com firmeza; de longe, disparado
+1597350 | だんだん | aos poucos, gradualmente, cada vez mais
+1418410 | だんな | marido; patrão, senhor (da casa); freguês (tratamento)
+1419810 | だんめん | corte transversal, seção; aspecto
+1419530 | だんりょく | elasticidade, flexibilidade
+1316840 | ちあん | segurança pública, ordem pública
+1242170 | ちかづく | aproximar-se, chegar perto; aproximar-se de (alguém, para fazer amizade)
+1158890 | ちがえる | mudar, diferenciar; errar, confundir; descumprir (promessa); torcer, distender (pescoço, músculo) | to change, to make different; to mistake; to break (a promise); to sprain
+1250160 | ちぎる | jurar, prometer solenemente, firmar um pacto
+1422180 | ちくさん | pecuária, criação de animais
+1422200 | ちくしょう | animal, besta, bruto; droga!, maldito! (xingamento)
+1422440 | ちくせき | acúmulo, acumulação
+1420630 | ちせい | intelecto, inteligência
+1464980 | ちち | leite (materno); seio, mama
+1497690 | ちちはは | pai e mãe, os pais
+1337540 | ちぢまる | encolher, encurtar-se, diminuir
+1422540 | ちっそく | asfixia, sufocação
+1007560 | ちっとも | (com negativa) nem um pouco, de modo algum
+1422520 | ちつじょ | ordem, disciplina, regularidade
+1420650 | ちてき | intelectual
+1956680 | ちょ | obra (escrita), livro; (após nome) escrito por … | (literary) work, book; written by …
+1597470 | ちゃく | contador de roupas (conjuntos, peças); chegada a … (lugar ou hora); colocação (1º lugar etc.)
+1423060 | ちゃくしゅ | início (de trabalho), pôr mãos à obra | start, commencement (of work), undertaking
+1423090 | ちゃくしょく | coloração, colorir (artificialmente)
+1423130 | ちゃくせき | sentar-se, tomar assento
+1423260 | ちゃくもく | atenção, foco; prestar atenção em
+1423280 | ちゃくりく | pouso, aterrissagem
+1423030 | ちゃっこう | início de obra (construção)
+1422600 | ちゃのま | sala de estar (japonesa, da família)
+1422610 | ちゃのゆ | cerimônia do chá
+1007620 | ちやほや | mimar, paparicar, bajular
+1581710 | ちゅうかん | dia, período diurno
+1426110 | ちゅうがえり | salto mortal, cambalhota (no ar); looping (de avião)
+1424040 | ちゅうけい | transmissão (ao vivo), retransmissão; revezamento, intermediação
+1426140 | ちゅうこく | conselho, advertência
+1581690 | ちゅうし | dedo médio
+1424500 | ちゅうしょう | calúnia, difamação
+1012210 | ちゅうじつ | fiel, leal; fidelidade
+1424660 | ちゅうすう | centro, núcleo, eixo central
+1426220 | ちゅうせん | sorteio, rifa
+1424900 | ちゅうだん | interrupção, suspensão, pausa
+1425430 | ちゅうっぱら | irritado, zangado, de mau humor
+1425160 | ちゅうどく | intoxicação, envenenamento; vício, dependência
+1425960 | ちゅうにん | casamenteiro, intermediário (de casamento); mediador
+1426410 | ちゅうはん | almoço
+1425540 | ちゅうりつ | neutralidade
+1425670 | ちゅうわ | neutralização
+1428960 | ちょう | intestino, tripas
+1429010 | ちょう | borboleta
+1429340 | ちょう | super…, ultra…, hiper…; mais de … (após número)
+1427590 | ちょう | repartição pública, órgão do governo; agência … (sufixo)
+1429080 | ちょういん | assinatura (de tratado ou acordo)
+1428880 | ちょうかく | audição (sentido)
+1429820 | ちょうかん | chefe (de órgão do governo), diretor-geral, secretário
+1428890 | ちょうこう | assistir a aulas ou palestras (como ouvinte)
+1428110 | ちょうしゅう | cobrança, arrecadação (de impostos, taxas)
+1428920 | ちょうしんき | estetoscópio
+1428240 | ちょうせん | desafio, tentativa; desafiar
+1610340 | ちょうだい | muito longo, extenso, de grandes dimensões
+1429260 | ちょうてい | mediação, conciliação, arbitragem
+1427340 | ちょうど | exatamente, justamente, bem na hora; como se
+1430110 | ちょうへん | obra longa (romance longo, longa-metragem)
+1427420 | ちょうめ | subdivisão de bairro (em endereços japoneses), quadra
+1429310 | ちょうり | preparo de alimentos, cozinhar
+1429330 | ちょうわ | harmonia
+1007790 | ちょくちょく | com frequência, de vez em quando
+1431540 | ちょくめん | deparar-se com, enfrentar (problema)
+1427140 | ちょしょ | livro (de autoria de alguém), obra escrita
+1597700 | ちょちく | poupança, economias
+1430850 | ちょっかん | intuição
+1163940 | ちょっと | um pouco, um instante; meio, um tanto; ei! (para chamar) | a little, a moment; somewhat; hey!
+1427150 | ちょめい | famoso, renomado, célebre
+1007920 | ちらっと | de relance, de passagem
+1369920 | ちりとり | pá de lixo
+1316890 | ちりょう | tratamento (médico), terapia
+1431990 | ちんぎん | salário, remuneração
+1431790 | ちんでん | sedimentação, decantação, depósito no fundo
+1431800 | ちんぼつ | naufrágio, afundamento
+1431810 | ちんもく | silêncio
+1432210 | ちんれつ | exposição, exibição (de mercadorias)
+1432480 | ついきゅう | apuração (de responsabilidade), questionamento rigoroso; alcançar (quem vai à frente) | investigation (of guilt or responsibility), pressing (for answers); catching up with
+1432560 | ついせき | perseguição, rastreamento
+1316390 | ついで | em seguida, depois, a seguir
+1432670 | ついほう | exílio, banimento, expulsão
+1484600 | ついやす | gastar, despender (tempo, dinheiro); desperdiçar
+1432240 | ついらく | queda (de avião ou de altura)
+1432840 | つう | conhecedor, entendido; contador de cartas e documentos
+1432760 | つうかん | sentir profundamente, perceber na pele
+1433280 | つうじょう | normalmente, geralmente; comum, normal
+1432790 | つうせつ | intenso, profundo, pungente (sentimento)
+1356620 | つえ | bengala, cajado
+1305720 | つかい | recado, incumbência; mensageiro; uso, modo de usar (em compostos) | errand, mission; messenger; (suffix) use, way of using
+1305900 | つかいみち | uso, utilidade, destino (do dinheiro)
+1304760 | つかえる | servir (a um senhor), estar a serviço de
+1306630 | つかさどる | administrar, governar; ser responsável por (função)
+1404490 | つかのま | breve momento, instante; passageiro
+1583630 | つき | com …, incluindo … (sufixo); aparência, jeito (de rosto ou corpo); adido a … (cargo) | with …, including … (suffix); look, appearance; attached to (a post)
+1597790 | つきあう | relacionar-se, conviver; namorar; acompanhar (alguém)
+1255810 | つきなみ | banal, comum, clichê; mensal, todo mês
+1370070 | つきる | esgotar-se, acabar, chegar ao fim
+1251860 | つぎめ | junta, emenda, ponto de junção
+1444150 | つく | soltar (suspiro, fôlego); contar (mentira); vomitar
+1370090 | つくす | esgotar, usar tudo; fazer todo o possível; dedicar-se a (alguém, causa) | to use up, to do one's utmost; to devote oneself to (serving someone)
+1297250 | つくり | feitura, confecção, construção; maquiagem, aparência; fingido (sorriso etc.) | making, make, construction; make-up, appearance; feigned (smile etc.)
+1297250-2 | つくり | estrutura, construção (de edifício); compleição física; sashimi (お造り)
+1396480 | つくろう | remendar, consertar, cerzir; ajeitar (aparência), salvar as aparências
+1385340 | つぐ | unir, emendar; enxertar (planta); colocar no lugar (osso)
+1251750 | つぐ | suceder, herdar (cargo, negócio), dar continuidade
+1495790 | つけくわえる | acrescentar, adicionar
+1285990 | つげる | comunicar, informar, anunciar
+1433730 | つじつま | coerência, lógica (de uma história)
+1610410 | つっぱる | escorar, firmar; ficar tenso, repuxar (músculo, pele); teimar, bater o pé; bancar o durão | to prop up, to brace; to become stiff or taut; to stick to (one's opinion); to act tough
+1449590 | つつ | tubo, cano, cilindro
+1456895 | つつく | cutucar, espetar levemente; bicar, beliscar (comida); implicar com | to poke, to nudge; to peck at, to pick at (food); to pick on
+1598000 | つつしむ | ser prudente, ser discreto; abster-se de, moderar
+1582180 | でんごん | recado, mensagem
+1240800 | つとまる | ser capaz de exercer (função), dar conta (do cargo)
+1240910 | つとめさき | local de trabalho, empresa onde trabalha
+1445110 | つとめて | na medida do possível, esforçando-se para, procurando sempre | as much as possible, making every effort, deliberately
+1432220 | つなみ | tsunami, maremoto
+1567230 | つねる | beliscar
+1514800 | つのる | recrutar, angariar (participantes, doações); intensificar-se (sentimento)
+1408410 | つば | saliva, cuspe
+1565120 | つぶやく | murmurar, resmungar, falar baixinho
+1585820 | つぶる | fechar (os olhos); fazer vista grossa
+1433870 | つぼ | pote, jarro, vaso; ponto de acupuntura; ponto certo (essencial)
+1571800 | つぼみ | botão (de flor)
+1573400 | つまずく | tropeçar; falhar, dar um passo em falso
+1598080 | つまむ | pegar com a ponta dos dedos, pinçar; beliscar (petiscos); tapar (o nariz)
+1008190 | つまらない | chato, sem graça; insignificante, sem valor
+1610430 | つまり | ou seja, em suma, quer dizer; afinal; entupimento
+1560070 | つゆ | orvalho; (com negativa) nem um pouco
+1236130 | つよまる | ficar mais forte, intensificar-se
+1236150 | つよめる | fortalecer (algo), reforçar, intensificar; enfatizar
+1559240 | つらなる | estender-se em fila, enfileirar-se; estar ligado a, fazer parte de
+1215070 | つらぬく | atravessar, trespassar; manter até o fim, persistir em (convicção)
+1559250 | つらねる | enfileirar, alinhar (algo); juntar; incluir (nome em lista)
+1434040 | つり | pesca (com linha e anzol); troco
+1773770 | つりかわ | alça (para se segurar em trem ou ônibus)
+1434090 | つりがね | sino suspenso (de templo)
+1433980 | つるす | pendurar, suspender (algo)
+1598240 | てあて | adicional, auxílio (no salário); tratamento (médico), curativo
+1409160 | てい | aparência, aspecto, ar
+1436360 | ていきょう | oferecimento, fornecimento; patrocínio (de programa)
+1435530 | ていぎ | definição
+1436380 | ていけい | parceria, cooperação, aliança (empresarial)
+1409480 | ていさい | aparência, apresentação; formato; decoro
+1435650 | ていしょく | refeição completa (menu fixo), prato feito
+1436400 | ていじ | apresentação (de documento), exibição; proposta
+1436710 | ていせい | correção, retificação
+1435010 | ていたい | estagnação, paralisação, acúmulo
+1436820 | ていたく | mansão, residência
+1435740 | ていねん | idade de aposentadoria (compulsória)
+1435350 | ていぼう | dique, barreira de contenção (de rio ou mar)
+1328120 | ておくれ | tarde demais (para remediar ou tratar)
+1327970 | てかず | trabalho, incômodo; número de jogadas (golpes)
+1598300 | てがかり | pista, indício; apoio (para segurar)
+1327390 | てがける | encarregar-se de, trabalhar em (projeto); criar, cuidar de
+1327530 | てがる | fácil, simples, prático; barato
+1437260 | てき | …ico, …al (sufixo que forma adjetivos, ex.: científico)
+1437350 | てきおう | adaptação, adequação
+1437380 | てきぎ | a critério de cada um, conforme achar adequado; apropriado | as one sees fit, at one's discretion; suitable
+1437410 | てきせい | aptidão, adequação (para uma função)
+1327690 | てぎわ | habilidade, destreza, jeito de fazer as coisas
+1327810 | てじゅん | procedimento, passos, sequência
+1327900 | てじょう | algemas
+1327490 | てぢか | próximo, à mão; familiar, comum
+1008290 | てっきり | com certeza (achar que …, mas estar enganado) | surely (used when an assumption turned out wrong)
+1437880 | てっこう | ferro e aço, siderurgia
+1598340 | てっする | dedicar-se inteiramente a, manter-se fiel a; varar (a noite)
+1779480 | てっぺん | pedaço de ferro, fragmento de ferro
+1328260 | てはい | providências, preparativos; busca policial (por suspeito)
+1328290 | てはず | plano, preparativos, esquema
+1598410 | てびき | guia, orientação, manual; ajuda (para entrar), introdução
+1328390 | てほん | modelo, exemplo
+1327380 | てまわし | preparativos, providências; acionado por manivela
+1327560 | てもと | à mão, perto de si; dinheiro disponível; manejo (das mãos) | at hand, nearby; money on hand; handling
+1350850 | てりかえす | refletir (luz, calor)
+1328340 | てわけ | divisão de tarefas
+1582125 | てん | loja, estabelecimento (em compostos: … 店)
+1441440 | てんか | ignição, acendimento
+1441070 | てんかい | giro, rotação; mudança de direção
+1441080 | てんかん | conversão, mudança (de rumo), virada
+1441100 | てんきょ | mudança (de residência)
+1441120 | てんきん | transferência (para outro local de trabalho) | transfer (to another office), relocation
+1441540 | てんけん | inspeção, verificação, revisão
+1441140 | てんこう | mudança de escola, transferência escolar
+1439080 | てんごく | paraíso, céu
+1439090 | てんさい | gênio, prodígio; talento natural
+1439110 | てんさい | desastre natural, calamidade natural
+1440610 | てんじ | exposição, exibição
+1438340 | てんじょう | teto (de cômodo); teto (preço máximo)
+1441040 | てんじる | mudar, virar, passar a (outra direção ou estado); desviar (algo)
+1441690 | てんせん | linha pontilhada
+1439740 | てんたい | corpo celeste, astro
+1704220 | てんてん | mudar de lugar em lugar, passar de mão em mão; rolar
+1008320 | てんで | (com negativa) nem um pouco, de jeito nenhum; completamente
+1441320 | てんにん | transferência (de cargo), mudança de posto
+1440640 | てんぼう | vista, panorama; perspectiva (futura)
+1441370 | てんらく | queda, tombo; decadência
+1598530 | であう | deparar-se com, encontrar por acaso; confluir (rios)
+1598540 | でいりぐち | entrada e saída, porta (acesso)
+1008370 | でかい | enorme, grandão
+1580150 | できもの | furúnculo, espinha, inchaço, tumor (na pele) | boil, pimple, swelling, growth
+1339500 | できる | sair tudo, esgotar-se; ficar sem (nada à mão)
+1337950 | でくわす | topar com, dar de cara com, encontrar por acaso
+1339630 | でたらめ | disparate, besteira, conversa fiada; aleatório, a esmo
+1339740 | でなおし | recomeço, novo começo; voltar outra hora | fresh start, starting over; coming back again
+1442740 | でんえん | campo, zona rural
+1443220 | でんげん | fonte de energia, alimentação elétrica; botão de ligar
+1442100 | でんせつ | lenda, tradição
+1443570 | でんせん | fio elétrico, cabo elétrico
+1442240 | でんたつ | transmissão, comunicação (de informação, ordens)
+1442450 | でんらい | introdução (vindo do exterior); herdado, transmitido de geração em geração
+1008490 | と | e (entre substantivos); com; quando, se (após verbo); (após citação) que | and; with; if, when; (quotation particle)
+1535960 | といあわせる | pedir informações, consultar
+1584790 | といや | atacadista, comércio atacadista
+1536000 | とう | perguntar, questionar; responsabilizar, acusar; (com negativa) independentemente de
+1448340 | とう | prédio, bloco (de edifícios); contador de edifícios | building, block (of buildings); counter for buildings
+1582305 | とう | etc., e outros; classe, grau (1º, 2º …)
+1450610 | とうき | cerâmica, louça
+1449410 | とうきゅう | grau, classe, categoria
+1449960 | とうぎ | debate, discussão
+1444760 | とうこう | ida à escola, frequência escolar
+1449760 | とうごう | integração, unificação, fusão
+1445890 | とうさん | falência (de empresa), quebra
+1447230 | とうし | investimento
+1449790 | とうじ | governo, domínio, administração (de território)
+1449820 | とうせい | controle, regulamentação
+1449180 | とうせん | ser eleito; ser sorteado, ganhar (prêmio)
+1450450 | とうそう | fuga, evasão
+1449840 | とうそつ | comando, liderança
+1449860 | とうたつ | chegada, alcance, atingir
+1449880 | とうてい | (com negativa) de jeito nenhum, de modo algum
+2857308 | とうとう | tinido (de espadas), som de machado cortando árvore (onomatopeia)
+1447300 | とうにゅう | investimento, injeção (de recursos, pessoal); inserção, lançamento (dentro de algo)
+1449120 | とうにん | a pessoa em questão, o próprio
+1450470 | とうぼう | fuga, evasão
+1446150 | とうみん | hibernação
+1444810 | とうろく | registro, cadastro, inscrição
+1449980 | とうろん | debate, discussão
+1177830 | とおざかる | afastar-se, distanciar-se
+1177930 | とおまわり | desvio, caminho mais longo; rodeio
+1432940 | とおりかかる | passar por acaso, estar passando
+1444050 | とかく | tender a, ser propenso a (algo ruim); de um jeito ou de outro; isto e aquilo
+1565100 | とがめる | repreender, censurar; pesar (na consciência); inflamar (ferida)
+1598670 | ときおり | às vezes, de vez em quando
+1598690 | とぎれる | interromper-se, ser cortado, cessar (temporariamente)
+1386420 | とく | explicar, expor; pregar, defender (ideia); persuadir
+1454740 | とくぎ | habilidade especial, especialidade
+1454920 | とくさん | especialidade (produto regional), produto típico
+1455060 | とくしゅう | matéria especial, edição especial
+1454590 | とくてん | pontos, pontuação, gol
+1455230 | とくは | envio especial (de correspondente ou enviado)
+1455370 | とくゆう | característico, peculiar, próprio de
+1598700 | とぐ | afiar, amolar; polir; lavar (arroz)
+1598710 | とげ | espinho, farpa; palavras ferinas
+1372620 | とげる | realizar, alcançar, concretizar
+1349370 | とこ | cama, leito; tokonoma (nicho decorativo); leito (de rio)
+1008570 | ところが | porém, no entanto, mas (contrariando a expectativa)
+1343110 | ところで | a propósito, por falar nisso; (após verbo no passado) mesmo que …
+1468660 | としごろ | idade (aproximada); idade de casar; adolescência
+1598750 | としより | idoso, pessoa de idade, velho
+1267060 | とじまり | trancar portas e janelas, fechar a casa
+1444870 | とじょう | a caminho, em curso; em vias de (desenvolvimento)
+1433770 | とじる | encadernar, grampear (folhas), arquivar
+1444900 | とだえる | cessar, interromper-se, ser cortado
+1454780 | とっきょ | patente; licença especial
+1320570 | とっくに | há muito tempo, faz tempo (já)
+1454870 | とっけん | privilégio, direito especial
+1565170 | とっさ | instante, momento (de reação); na hora, por reflexo
+1598780 | とって | alça, puxador, maçaneta, cabo
+1457100 | とっぱ | rompimento (de barreira), superação; ultrapassar (marca)
+1457090 | とつじょ | de repente, subitamente
+1008630 | とても | muito, extremamente; (com negativa) de jeito nenhum
+1376140 | ととのえる | arrumar, pôr em ordem (algo); preparar, aprontar
+1598810 | とどけ | notificação (oficial), comunicado, requerimento
+1410920 | とどこおる | estagnar, ficar parado; atrasar (pagamento)
+2657130 | とどまる | ficar, permanecer; limitar-se a, restringir-se a
+1598820 | とどめる | reter, conservar (na memória, forma original); deter, fazer ficar | to retain, to keep (in memory), to leave (traces); to detain
+1598820-2 | とどめる | deter, conter, parar (algo); limitar a | to stop, to hold back (something); to limit to
+1347490 | となえる | recitar, entoar; defender, propor (ideia, teoria)
+1443990 | とにかく | de qualquer forma, seja como for, enfim
+1442650 | とのさま | senhor feudal, nobre
+2546060 | とばり | cortina, cortinado; véu, manto (da noite)
+1483380 | とびら | porta, portinhola; folha de rosto (de livro)
+1444510 | とほ | a pé, caminhada
+1584130 | とぼしい | escasso, carente, pobre (em)
+1496730 | とみ | riqueza, fortuna; recursos
+1496740 | とむ | ser rico (em), ser abundante (em)
+1444010 | ともかく | de qualquer forma, seja como for; deixando de lado …
+1234340 | ともかせぎ | casal em que os dois trabalham, renda dupla
+2850328 | ともしび | luz, lume, lamparina
+1478370 | ともなう | acompanhar, vir acompanhado de; envolver, implicar (risco)
+1234760 | ともばたらき | casal em que os dois trabalham, renda dupla
+1598960 | とらえる | capturar, prender, agarrar
+1598980 | とりあえず | por enquanto, primeiro, de imediato
+1598990 | とりあつかい | manuseio, tratamento; atendimento, serviço
+1326540 | とりあつかう | lidar com, manusear, tratar; comercializar (produto)
+1430280 | とりい | torii (portal de santuário xintoísta)
+1599020 | とりかえ | troca, substituição
+1326820 | とりくむ | dedicar-se a, empenhar-se em, enfrentar (tarefa)
+1599070 | とりしまり | fiscalização, controle, repressão (policial)
+1326860 | とりしまる | fiscalizar, controlar, reprimir
+1326840 | とりしらべる | investigar, interrogar, examinar
+1326960 | とりたてる | cobrar (dívida), arrecadar; promover (alguém a cargo)
+1326760 | とりつぐ | transmitir (recado), passar (ligação), anunciar (visita); intermediar
+1326780 | とりのぞく | remover, retirar, eliminar
+1599120 | とりひき | transação, negócio, negociação
+1326610 | とりまく | cercar, rodear
+1326730 | とりまぜる | misturar, juntar (coisas variadas)
+1326940 | とりもどす | recuperar, reaver
+1326620 | とりよせる | encomendar, mandar vir
+1599150 | とりわけ | especialmente, sobretudo
+1599170 | とろける | derreter(-se), desmanchar(-se); ficar encantado, enlevar-se | to melt; to be enchanted (with)
+1008770 | とんだ | terrível, grave, absurdo (inesperado)
+1454010 | どう | tronco, torso; corpo (de objeto)
+1451730 | どう | o mesmo …, o referido …; idem
+1451850 | どうい | concordância, consentimento; mesmo sentido
+1451260 | どういん | mobilização
+1452020 | どうかん | mesma opinião, concordar plenamente
+1451310 | どうき | motivo, motivação
+1452110 | どうきゅう | mesma série, mesma turma
+1452130 | どうきょ | morar junto, coabitação
+1451330 | どうこう | tendência, movimento, rumo
+1452400 | どうし | companheiro, colega; entre … (sufixo: pessoas da mesma condição)
+1452410 | どうし | camarada, companheiro de ideal
+1466940 | どうして | por quê; como, de que jeito
+1466950 | どうしても | de qualquer jeito, a todo custo; (com negativa) de jeito nenhum
+1452720 | どうじょう | compaixão, pena, solidariedade
+1454220 | どうじょう | dojô (local de treino de artes marciais); local de prática religiosa
+1008960 | どうぞよろしく | muito prazer; conto com você (cortesia)
+1453120 | どうちょう | alinhar-se (a uma opinião), concordar; sintonia (rádio)
+1451440 | どうてき | dinâmico, cinético
+1453190 | どうとう | igual, equivalente; igualdade
+1599260 | どうどう | imponente, majestoso; com dignidade, abertamente
+1008990 | どうにか | de algum jeito, de um jeito ou de outro; mal e mal
+1453790 | どうにゅう | introdução, implantação, adoção
+1453340 | どうふう | envio junto (no mesmo envelope), anexar
+1599290 | どうめい | aliança, liga, união
+1009020 | どうやら | parece que, ao que tudo indica; de algum jeito
+1451630 | どうよう | abalo (emocional), perturbação, agitação; balanço, oscilação
+1451660 | どうりょく | força motriz, energia
+1455800 | どくさい | ditadura, despotismo
+1456400 | どくしゃ | leitor
+1455810 | どくじ | próprio, original, independente
+1455870 | どくせん | monopólio; monopolizar, ter só para si
+1455920 | どくそう | originalidade, criatividade
+1577140 | どこ | onde, que lugar
+1189000 | どこか | algum lugar; de certa forma, um tanto
+1702340 | どさん | produto local, produto da terra; lembrança (de viagem)
+1445450 | どだい | alicerce, base, fundação; (com negativa) de jeito nenhum
+1189360 | どちら | qual (dos dois); onde, quem (polido)
+1445370 | どて | barranco, dique, margem elevada (de rio)
+1189370 | どなた | quem (polido)
+1445740 | どなる | gritar, berrar (com raiva)
+1445550 | どひょう | ringue de sumô, arena
+1445570 | どぼく | engenharia civil, obras públicas
+1009290 | どれ | qual (entre vários); vejamos, bem (interjeição)
+1188630 | どれどれ | deixa eu ver, vejamos; quais (enfático) | let me see, well now; which ones (emphatic)
+1445240 | どわすれ | esquecimento momentâneo, dar um branco
+1457600 | どんかん | insensível, pouco perceptivo, lerdo (para perceber)
+1457910 | ないかく | gabinete (de governo), conselho de ministros
+1469810 | ないし | de … a …, entre … e …; ou
+1458740 | ないぞう | órgãos internos, vísceras
+1459030 | ないぶ | interior, parte interna
+1459460 | ないらん | guerra civil, rebelião interna
+1459500 | ないりく | interior (do continente), região interiorana
+1490470 | なえ | muda (de planta), muda de arroz
+1349300 | なお | ainda, ainda mais; além disso
+1349320 | なおさら | ainda mais, com mais razão; muito menos (com negativa)
+1424990 | なかほど | meio, metade (do caminho)
+1552100 | ながし | pia (da cozinha)
+1599440 | ながなが | longamente, demoradamente, extenso
+1181390 | なぐる | bater, socar, espancar
+1418090 | なげく | lamentar, lastimar, afligir-se
+1447040 | なげだす | atirar, jogar (para fora); largar, abandonar; sacrificar
+1561940 | なごやか | ameno, harmonioso, cordial (ambiente)
+1531530 | なごり | vestígio, resquício; tristeza da despedida
+1356220 | なさけ | compaixão, piedade, bondade
+1599490 | なさけぶかい | compassivo, bondoso
+1157090 | なさる | fazer (honorífico)
+1226560 | なじる | censurar, repreender, recriminar
+1577120 | なぜ | por quê, por que motivo
+1009410 | なぜなら | porque, pois
+1531490 | なだかい | famoso, célebre, renomado
+1386690 | なだれ | avalanche
+1200510 | なつく | afeiçoar-se, apegar-se (a alguém)
+1531790 | なづける | dar nome a, nomear, batizar
+1599570 | なにげない | casual, despreocupado, despretensioso
+1188330 | なにしろ | de qualquer forma, seja como for, afinal
+1189140 | なにとぞ | por favor (muito formal), encarecidamente
+1188490 | なにも | (com negativa) nada, de forma alguma; não necessariamente
+1188530 | なにより | mais que tudo, acima de tudo; o melhor
+1579630 | なぬか | sete dias; dia sete (do mês)
+1531510 | なふだ | crachá, etiqueta com nome
+1379110 | なまぐさい | com cheiro de peixe ou sangue; mundano, corrupto
+1378810 | なまぬるい | morno; brando, indulgente, sem empenho
+1379160 | なまみ | carne e osso, corpo vivo; carne viva
+1178500 | なまり | chumbo
+1582440 | なまる | perder o fio, embotar-se; enfraquecer, perder a forma (habilidade)
+1599620 | なみ | médio, comum, regular; ao nível de …
+1208560 | なめらか | liso, suave; fluente
+1571320 | なめる | lamber; provar (sabor); passar por (dificuldades); subestimar, menosprezar
+1469830 | なやましい | sedutor, provocante; angustiante, difícil
+1469840 | なやます | afligir, atormentar, incomodar
+1469850 | なやみ | preocupação, aflição, problema
+1642720 | ならし | média; nivelamento | average, mean, leveling
+1212650 | ならす | acostumar, habituar (alguém a algo)
+1212650-2 | ならす | domesticar, amansar; acostumar
+1508350 | ならびに | e, bem como
+1375600 | なりたつ | consistir em, compor-se de; concretizar-se (acordo); ser viável, ser válido | to consist of, to be concluded (agreement), to be viable, to hold true
+1375630 | なるたけ | na medida do possível, o máximo possível
+1375620 | なるべく | na medida do possível, se possível
+1212660 | なれ | costume, prática, familiaridade
+1459780 | なれなれしい | íntimo demais, excessivamente familiar, atrevido
+1460830 | なん | dificuldade, desgraça; defeito, ponto fraco
+1009500 | なんか | coisas como …, … ou algo assim (às vezes pejorativo); meio que
+1188350 | なんだか | de certa forma, meio que, não sei por quê
+1188360 | なんだかんだ | isso e aquilo, uma coisa e outra
+1188370 | なんて | que …!, como …! (exclamação); coisas como …
+1188410 | なんと | que …!, como …! (exclamação); o quê, como
+1599730 | なんとなく | sem saber por quê, de algum modo, vagamente
+1188690 | なんとも | (com negativa) nada, nem um pouco; realmente, extremamente
+1188460 | なんなり | qualquer coisa, o que quer que seja
+1195250 | に | carga, bagagem; fardo, encargo
+1314700 | にかよう | parecer-se muito, assemelhar-se
+1533600 | にきび | espinha, acne
+1463500 | にぎわう | estar movimentado, estar cheio de gente; prosperar
+1403390 | にくい | odioso, detestável
+1403400 | にくしみ | ódio
+1463640 | にくしん | parente consanguíneo, laço de sangue
+1463650 | にくたい | corpo (físico), carne
+1450390 | にげだす | fugir, escapar, sair correndo
+1381010 | にしび | sol da tarde, sol poente que bate do oeste
+1568800 | にじむ | borrar-se, espalhar-se (tinta); brotar, minar (suor, sangue, lágrimas)
+1464870 | にちや | dia e noite, constantemente
+1464310 | にっとう | diária (pagamento por dia)
+1195270 | にづくり | empacotamento, fazer as malas
+1599900 | になう | carregar no ombro; arcar com, assumir (responsabilidade)
+1582670 | ににん | duas pessoas, dupla
+1612900 | にもかかわらず | apesar de, mesmo assim, no entanto
+1466290 | にゅうしゅ | obtenção, aquisição
+1466330 | にゅうしょう | ganhar um prêmio, ficar entre os premiados (em concurso)
+1466820 | にゅうよく | banho (de imersão), tomar banho
+1467040 | にょう | urina
+1599920 | にわか | repentino, súbito; improvisado
+1467550 | にんしき | reconhecimento, percepção, compreensão
+1467350 | にんしん | gravidez, gestação
+1368180 | にんじょう | sentimentos humanos, compaixão, bondade; natureza humana
+1467260 | にんむ | missão, dever, tarefa
+1467280 | にんめい | nomeação, designação
+1478120 | ぬかす | omitir, pular, deixar de fora
+1478220 | ぬけだす | escapulir, sair às escondidas; livrar-se de; destacar-se
+1448400 | ぬすみ | roubo, furto
+1350010 | ぬま | pântano, brejo, lagoa
+2859162 | ね | som, tom (de instrumento); canto (de animal)
+1420340 | ねうち | valor, mérito, preço
+1359970 | ねかせる | pôr para dormir, deitar (alguém, algo); deixar descansar, deixar maturar
+1585010 | ねじ | parafuso; corda (de relógio)
+1009890 | ねじまわし | chave de fenda
+1600150 | ねじれる | torcer-se, ficar torcido; (caráter) ficar distorcido | to be twisted, to become twisted, to be warped
+2863070 | ねず | rato, camundongo; cinza-escuro
+1444380 | ねたむ | invejar, ter ciúmes de
+1236410 | ねだる | pedir com insistência, implorar (por algo), pedir com manha
+1467960 | ねっとう | água fervente
+1467760 | ねつい | entusiasmo, zelo, fervor
+1468010 | ねつりょう | quantidade de calor, calorias; energia, entusiasmo | amount of heat, calorific value, calories
+1469670 | ねばり | viscosidade, pegajosidade; persistência, tenacidade
+1469700 | ねばる | ser pegajoso, grudar; persistir, insistir, não desistir
+1600190 | ねびき | desconto, abatimento (no preço)
+1290090 | ねまわし | articulação prévia (nos bastidores), preparar o terreno
+1529360 | ねむたい | com sono, sonolento
+1559140 | ねる | amassar, sovar; aprimorar, elaborar (plano, texto)
+1469320 | ねん | sentimento, pensamento; desejo; cuidado, atenção
+1468370 | ねんかん | anuário
+1468650 | ねんごう | nome de era (japonesa)
+1469640 | ねんしょう | combustão, queima
+1468900 | ねんせい | aluno do …º ano, …º ano (escolar)
+1469030 | ねんちょう | mais velho, mais idade; senioridade
+1469660 | ねんりょう | combustível
+1469260 | ねんりん | anel de crescimento (de árvore); história, experiência acumulada
+1470380 | のう | cérebro; mente, inteligência
+1470680 | のうこう | agricultura, cultivo da terra
+1470720 | のうじょう | fazenda, granja
+1470740 | のうち | terra agrícola, terra cultivável
+1470090 | のうにゅう | pagamento (de taxa); fornecimento, entrega (de mercadorias)
+1450430 | のがす | deixar escapar, perder (oportunidade); soltar, libertar
+1450440 | のがれる | escapar, livrar-se de, fugir de
+1260380 | のきなみ | fileira de casas; todos, sem exceção
+1232930 | のこぎり | serrote, serra
+1519610 | のぞましい | desejável, preferível
+1555560 | のぞむ | dar para, estar de frente a (mar, vista); enfrentar (situação); comparecer, participar (de cerimônia)
+1354700 | のっとる | tomar o controle de, sequestrar (avião), usurpar
+1429840 | のどか | tranquilo, sereno, pacato
+1471520 | ののしる | xingar, insultar, ofender
+1176380 | のべ | total (somando repetições); compra a prazo
+1600400 | のみこむ | engolir; compreender, assimilar, captar
+1600460 | のりかえ | baldeação, troca (de trem, ônibus)
+1354910 | のりこむ | embarcar, entrar (num veículo); entrar com determinação, invadir (território)
+1369820 | は | lâmina, fio (de espada, faca)
+1471120 | は | facção, grupo, escola (de pensamento)
+1470910 | はあく | compreensão, domínio (da situação); agarrar firme
+1472870 | はい | pulmão
+1472030 | はいき | descarte, eliminação; revogação, anulação
+1473030 | はいきゅう | distribuição, racionamento; distribuição (de filmes)
+1473060 | はいぐうしゃ | cônjuge
+1472260 | はいけい | Prezado(a) … (abertura de carta formal)
+1472720 | はいけい | fundo, cenário; contexto, circunstâncias
+1472730 | はいご | atrás, retaguarda; por trás (dos bastidores)
+1472100 | はいし | abolição, revogação, extinção
+1472280 | はいしゃく | pegar emprestado (forma humilde)
+1472370 | はいじょ | exclusão, remoção, eliminação
+1472380 | はいすい | drenagem, escoamento (de água)
+1472560 | はいせん | derrota (em guerra ou partida)
+1473150 | はいち | disposição, arranjo, distribuição (de pessoas, recursos)
+1473190 | はいふ | distribuição (de folhetos, materiais)
+1473200 | はいぶん | distribuição, repartição, alocação
+1473210 | はいりょ | consideração, atenção, cuidado (com os outros)
+1473220 | はいれつ | disposição, ordenação; array, vetor (programação)
+1600620 | はえる | brilhar, reluzir; ficar bonito, destacar-se, realçar
+1471250 | はかい | destruição, demolição
+1584040 | はかち | cemitério
+1430570 | はかどる | avançar, progredir (trabalho)
+1600630 | はかない | efêmero, passageiro, fugaz; vão, inútil
+1312650 | はかる | consultar, submeter à apreciação (de conselho, comitê)
+1600660 | はかる | planejar, tentar, buscar (alcançar); tramar
+1600670 | はがす | descolar, arrancar, despregar (algo)
+1471300 | はき | anulação, revogação, rompimento (de tratado); destruição (de documentos)
+1919550 | はく | contador de noites (de hospedagem)
+1475730 | はくがい | perseguição
+1475590 | はくじゃく | fraco, débil, frágil (vontade, argumento)
+1475230 | はくじょう | confissão
+1582990 | はぐ | arrancar, descascar, despelar (algo); despir; privar de
+1471130 | はけん | envio, despacho (de pessoal), destacamento
+1557350 | はげます | encorajar, animar, incentivar
+1557390 | はげむ | esforçar-se, empenhar-se, dedicar-se
+1474390 | はげる | descascar, soltar-se (tinta, verniz); desbotar
+1426480 | はしら | pilar, coluna, poste
+1237440 | はしわたし | intermediação, mediação; construção de ponte
+1421590 | はじ | vergonha, humilhação
+1419360 | はじく | dar peteleco, piparote; repelir (água); calcular (no ábaco)
+1625780 | はじめまして | muito prazer (ao conhecer alguém)
+1421600 | はじらう | acanhar-se, ficar tímido, corar
+1421610 | はじる | envergonhar-se, ter vergonha
+1559200 | はす | lótus
+1419400 | はずむ | quicar, saltar; animar-se (conversa); ser generoso com (gorjeta)
+1471380 | はそん | dano, avaria, quebra
+1220760 | はた | tear
+1600780 | はたして | como esperado, de fato; será que … mesmo? (em pergunta)
+1192850 | はたす | cumprir, realizar, executar
+1547660 | はだし | pés descalços, descalço
+1517860 | はちみつ | mel
+1477290 | はっくつ | escavação; descoberta (de talentos)
+1477620 | はっせい | ocorrência, surgimento, irrupção
+1583130 | はっそく | início das atividades, fundação, inauguração (de organização)
+1342530 | はつ | primeiro, novo
+1477120 | はつ | partida (saindo de …); contador de tiros, disparos
+1477140 | はついく | crescimento, desenvolvimento (físico)
+1477190 | はつが | germinação, brotamento
+1477350 | はつげん | declaração, fala, pronunciamento
+1477870 | はつびょう | aparecimento de uma doença, adoecer | onset of an illness, falling ill
+1342770 | はつみみ | algo que se ouve pela primeira vez, novidade
+1192860 | はて | fim, extremo, limite; resultado
+1192910 | はてる | acabar, chegar ao fim; morrer; (após verbo) completamente
+1600910 | はなしあい | conversa, discussão, negociação
+1370000 | はなはだ | muito, extremamente
+1600960 | はなばなしい | brilhante, esplêndido, espetacular
+1194520 | はなびら | pétala
+1600990 | はなやか | vistoso, esplêndido, glamoroso
+1397800 | はばむ | impedir, obstruir, barrar
+1490710 | はま | praia, beira-mar
+1490720 | はまべ | praia, beira da praia
+1601030 | はまる | encaixar-se, caber; cair em (buraco, armadilha); viciar-se em
+1601040 | はみがき | creme dental; escovação dos dentes
+1566420 | はめる | encaixar, colocar (anel, luvas); enganar, armar para (alguém)
+1378760 | はやす | deixar crescer (barba, cabelo); fazer brotar
+1601080 | はやめる | antecipar, acelerar, apressar
+2834093 | はやり | moda, tendência; surto (de doença)
+1501290 | はらだち | raiva, irritação
+1261150 | はらっぱ | campo aberto, terreno baldio
+1427820 | はりがみ | cartaz, aviso colado (na parede); remendo de papel
+1546930 | はるか | longínquo, distante; muito (mais), de longe
+1471470 | はれつ | explosão, estouro, ruptura; rompimento (de negociações)
+1328910 | はれる | inchar (por inflamação)
+1481640 | はん | grupo, equipe, seção
+1478440 | はん | carimbo, selo pessoal (hanko); julgamento
+1481480 | はん | edição, impressão
+1481670 | はんえい | prosperidade, florescimento
+1480260 | はんかん | antipatia, aversão, animosidade
+1481510 | はんが | gravura, xilogravura
+1480310 | はんきょう | eco; repercussão, reação
+1478520 | はんけつ | sentença, veredito, decisão judicial
+1480340 | はんげき | contra-ataque
+1480420 | はんしゃ | reflexo, reflexão
+1481700 | はんしょく | reprodução, proliferação
+1481710 | はんじょう | prosperidade, sucesso (de negócio)
+1480080 | はんする | ser contrário a, contrariar; violar (regra); rebelar-se
+1478660 | はんてい | julgamento, decisão, veredito
+1480210 | はんのう | reação, resposta
+1479640 | はんぱ | incompleto, pela metade; sobra, resto
+1480890 | はんぱつ | repulsão, ricochete; oposição, resistência; recuperação (de preços)
+1481090 | はんらん | rebelião, revolta, motim
+1481420 | はんらん | inundação, transbordamento; excesso, enxurrada (de algo)
+1575400 | ばいきん | germe, bactéria, micróbio
+1474110 | ばいしょう | indenização, reparação
+1473340 | ばいりつ | ampliação (de lente); concorrência (candidatos por vaga) | magnification, competition ratio (applicants per place)
+1471740 | ばかばかしい | ridículo, absurdo, estúpido
+1612910 | ばからしい | absurdo, ridículo, tolo
+1475790 | ばくぜん | vago, impreciso
+1475870 | ばくだん | bomba
+1475900 | ばくは | explosão, detonação, explodir (algo)
+1601280 | ばくろ | revelação, exposição, divulgação (de segredo)
+1186710 | ばける | transformar-se em, disfarçar-se de (espíritos, raposas); mudar radicalmente
+1478050 | ばち | castigo divino, punição (dos céus)
+1010300 | ばてる | ficar exausto, esgotar-se
+1099490 | ばね | mola
+1601320 | ばらまく | espalhar, semear; distribuir (dinheiro) a rodo
+1478440-2 | ばん | tamanho, formato (de papel ou livro)
+1525750 | ばん | todos, tudo; muitos
+1584500 | ばんじん | todas as pessoas, todo mundo
+1584530 | ばんのう | multiuso, versátil; onipotente, todo-poderoso
+1482410 | ばんめ | …º (sufixo ordinal) | ordinal number suffix (1st, 2nd …)
+1484710 | ひ | erro, falta, injustiça; não-, in- (prefixo) | fault, error, wrong; non-, un-
+1484590 | ひ | custo, despesa; gastos com … (sufixo)
+1010470 | ひいては | e, por extensão, consequentemente | and by extension, and in turn, consequently
+1601430 | ひかえしつ | sala de espera
+1279060 | ひかえる | moderar, abster-se de; anotar; aguardar (sua vez); estar próximo (evento)
+1483240 | ひかん | pessimismo, desânimo
+1583370 | ひき | contador de animais (pequenos)
+1601480 | ひきあげる | puxar para cima, içar; aumentar (preço); retirar(-se), voltar | to pull up, to raise, to withdraw, to leave
+1551210 | ひきいる | liderar, comandar, conduzir
+1601520 | ひきうける | encarregar-se de, assumir, aceitar (tarefa); garantir
+1168880 | ひきおこす | causar, provocar; levantar (alguém caído)
+1601600 | ひきさげる | abaixar, reduzir (preço, nível); retirar (proposta)
+1169000 | ひきずる | arrastar; prolongar, arrastar (problema)
+1168960 | ひきとる | receber, encarregar-se de (pessoa, objeto); retirar-se
+1169120 | ひきわけ | empate
+1482980 | ひけつ | rejeição (em votação)
+1484870 | ひこう | delinquência, má conduta
+1464070 | ひごろ | normalmente, habitualmente, no dia a dia
+1227340 | ひさしい | longo (tempo), há muito tempo
+1227370 | ひさしぶり | depois de muito tempo, há quanto tempo
+1483290 | ひさん | desgraça; trágico, miserável
+1484060 | ひしょ | secretário (particular)
+1483640 | ひじゅう | densidade relativa, peso específico; peso relativo, importância
+1612520 | ひそか | secreto, às escondidas
+1362560 | ひたす | mergulhar, molhar, ensopar
+1010530 | ひたすら | exclusivamente, de corpo e alma, fervorosamente
+1601860 | ひだりきき | canhoto; (gíria) apreciador de saquê
+1169430 | ひっかく | arranhar, coçar (com as unhas)
+1169360 | ひっかける | pendurar (em algo); vestir às pressas; enganchar, prender; enganar
+1487510 | ひっしゅう | obrigatório (disciplina)
+1487250 | ひってき | equiparar-se, rivalizar, estar à altura de
+1527090 | ひつじ | carneiro (8º ramo do zodíaco chinês)
+1487570 | ひつぜん | inevitável, necessário; inevitabilidade
+1164390 | ひといき | um fôlego, uma pausa; de uma só vez; um último esforço | one breath, a pause, a breather, a little more effort, in one go
+1601920 | ひとえ | camada única, simples
+1369200 | ひとがら | personalidade, caráter, índole
+1162570 | ひところ | antigamente, certa época, há algum tempo
+1367960 | ひとじち | refém
+1575970 | ひとすじ | uma linha, um fio; dedicação exclusiva, de corpo e alma
+1601990 | ひとまず | por enquanto, por ora, primeiramente
+1455660 | ひとりでに | sozinho, por si só, automaticamente
+1602060 | ひどい | cruel, terrível, horrível; severo, intenso
+1464140 | ひどり | data marcada, data fixada
+2847628 | ひな | filhote de ave, pintinho; boneca (do Hinamatsuri)
+1464050 | ひなた | lugar ensolarado, ao sol
+1483410 | ひなん | crítica, censura, condenação
+1484660 | ひなん | refúgio, evacuação, buscar abrigo
+1463780 | ひのまる | bandeira do Japão; disco solar (vermelho)
+1193760 | ひばな | faísca, centelha
+1602120 | ひび | dia a dia, todos os dias, diariamente
+1483350 | ひめい | grito (de dor ou medo)
+1602190 | ひゃっかじてん | enciclopédia
+1602190-2 | ひゃっかじてん | enciclopédia
+1556760 | ひやかす | caçoar, zombar; olhar vitrine sem comprar; esfriar (algo)
+1602220 | ひやけ | bronzeado, queimadura de sol
+1489320 | ひょう | voto, cédula; etiqueta, bilhete
+1488680 | ひょうご | lema, slogan
+1010640 | ひょっと | talvez, por acaso; de repente
+1506900 | ひらたい | plano, chato; simples, fácil de entender
+1483680 | ひりつ | proporção, razão, porcentagem
+1484310 | ひりょう | adubo, fertilizante
+1483700 | ひれい | proporção, proporcionalidade
+1483780 | ひろう | fadiga, cansaço
+1278450 | ひろまる | espalhar-se, difundir-se
+1490830 | ひんこん | pobreza; carência, falta
+1490580 | ひんしつ | qualidade
+1490620 | ひんしゅ | variedade, raça (animal), cultivar; tipo | variety, breed, strain, kind
+1490850 | ひんじゃく | pobre, fraco, escasso, insignificante
+1491050 | ひんぱん | frequente, constante; frequência
+1486350 | び | beleza
+1485990 | びしょう | sorriso
+1486440 | びじゅつ | arte, belas-artes
+1226360 | びっくり | susto, surpresa; assustar-se, surpreender-se
+1010760 | びっしょり | encharcado, ensopado
+1490140 | びょうしゃ | descrição, retrato, representação
+1010790 | びり | último lugar, lanterna
+1486200 | びりょう | quantidade mínima, traço
+1491070 | びんかん | sensível, perceptivo; sensibilidade
+1490900 | びんぼう | pobreza; pobre
+1514290 | ふ | peão (no shogi)
+1491210 | ふい | repentino, inesperado, de surpresa
+1499580 | ふう | lacre, selo (de envelope); fechar (carta)
+1499650 | ふうさ | bloqueio; congelamento (de fundos)
+1499890 | ふうしゅう | costume, hábito (de um lugar)
+1499960 | ふうぞく | costumes, modos; indústria do sexo
+1500020 | ふうど | clima e meio natural (de uma região), ambiente; características culturais
+1491400 | ふかけつ | indispensável, essencial
+1362680 | ふかめる | aprofundar, intensificar
+1491910 | ふきつ | agourento, de mau agouro
+1491950 | ふきょう | recessão, crise econômica
+1496850 | ふきん | pano de prato, pano de cozinha
+1501020 | ふく | boa sorte, felicidade, fortuna
+1500740 | ふっきゅう | restauração, recuperação, restabelecimento
+1501320 | ふくごう | composto, complexo, combinação
+1501060 | ふくし | bem-estar social, assistência social
+1501520 | ふくめん | máscara, capuz; anônimo, disfarçado
+1602550 | ふくれる | inchar, dilatar-se; emburrar, ficar de cara amarrada
+1492120 | ふけいき | recessão, crise, tempos difíceis; desânimo
+1561010 | ふける | envelhecer
+1496860 | ふこく | proclamação, decreto
+1496780 | ふごう | milionário, magnata
+1498080 | ふさい | dívida, passivo
+1400850 | ふさわしい | adequado, apropriado, digno de
+1492460 | ふざい | ausência
+1498100 | ふしょう | ferimento, lesão
+1493120 | ふしん | suspeita, desconfiança; dúvida
+1493150 | ふしん | estagnação, baixa, mau desempenho
+1492810 | ふじゅん | irregularidade, instabilidade (do tempo)
+1602700 | ふぞく | anexo, filiado, vinculado; acessório
+1498130 | ふたん | fardo, encargo, ônus
+1493840 | ふちょう | mau estado, mau funcionamento; fora de forma; fracasso (de negociação)
+1500700 | ふっかつ | ressurreição, ressurgimento, restabelecimento
+1500750 | ふっこう | reconstrução, recuperação, renascimento
+1501720 | ふっとう | fervura, ebulição; agitação, alvoroço
+1501740 | ふつ | França, francês (abreviação)
+1494120 | ふとう | injusto, indevido, injustificado
+1494220 | ふどうさん | imóveis, bens imobiliários
+1498200 | ふにん | partir para novo posto (de trabalho), assumir cargo em outro local
+1497870 | ふはい | apodrecimento; corrupção
+1494640 | ふひょう | má reputação, impopularidade, críticas negativas
+1602810 | ふびん | pena, compaixão; coitado, digno de pena
+1494700 | ふふく | insatisfação, descontentamento, objeção
+1602820 | ふへん | universalidade
+1450110 | ふまえる | basear-se em, levar em conta; pisar firme
+1505080 | ふみ | carta; escritos, texto
+1495060 | ふめい | desconhecido, indefinido, incerto; ignorância
+1496990 | ふよう | sustento (de dependentes), manutenção
+1361130 | ふり | fingimento, aparência; movimento, balanço
+1602990 | ふりだし | ponto de partida, início; emissão (de cheque, letra)
+1495290 | ふりょう | mau, defeituoso, ruim; delinquente, marginal
+1497580 | ふりょく | empuxo, flutuabilidade
+1366330 | ふるわせる | fazer tremer, sacudir (algo) | to make (something) tremble, to shake
+1603100 | ふろく | apêndice, suplemento; brinde (de revista)
+1502840 | ふん | minuto
+1504650 | ふんがい | indignação, revolta
+1505050 | ふんしつ | perda, extravio
+1504600 | ふんしゅつ | jorro, erupção, esguicho
+1505060 | ふんそう | conflito, disputa
+1011100 | ふんだん | abundante, farto, à vontade
+1504750 | ふんとう | luta árdua, grande esforço
+1504880 | ふんまつ | pó (fino)
+1499290 | ぶ | departamento, seção, parte; clube (escolar); contador de exemplares
+1499350 | ぶか | subordinado
+1011130 | ぶかぶか | largo demais, folgado (roupa, sapato)
+1498260 | ぶじょく | insulto, ofensa, desprezo
+1498740 | ぶそう | armamento, armar-se; armado
+1583240 | ぶち | manchas, malhas (pelagem malhada)
+1502540 | ぶっし | bens, materiais, mantimentos
+1502680 | ぶったい | objeto, corpo (físico)
+1502450 | ぶつぎ | polêmica, controvérsia (pública)
+2742080 | ぶつける | bater (algo contra), atirar contra; descarregar (raiva)
+1502190 | ぶつぞう | imagem de Buda, estátua budista
+1530750 | ぶなん | seguro, sem riscos, razoável | safe, acceptable, passable
+1499540 | ぶもん | setor, divisão, categoria
+1011250 | ぶらさげる | pendurar, levar pendurado
+1011230 | ぶらぶら | balançar, pender; à toa, vagando, sem fazer nada
+1499000 | ぶりょく | força militar, poderio armado
+1531060 | ぶれい | grosseiro, descortês, falta de educação
+1505150 | ぶんかざい | patrimônio cultural, bem cultural
+1503390 | ぶんぎょう | divisão do trabalho, especialização
+1505370 | ぶんご | linguagem escrita (literária), japonês clássico escrito
+1503580 | ぶんさん | dispersão, descentralização; variância (estatística)
+1503630 | ぶんし | molécula; numerador
+1583840 | ぶんしょ | documento, escrito
+1503950 | ぶんたん | divisão (de tarefas, custos), repartição
+1504090 | ぶんぱい | distribuição, partilha
+1504310 | ぶんぼ | denominador
+1504370 | ぶんり | separação, isolamento
+1504510 | ぶんれつ | divisão, cisão, racha
+1506320 | へいき | armas, armamento
+1508660 | へいこう | ficar sem saída, não aguentar mais, ficar exasperado | being at a loss, being fed up, being exasperated
+2835826 | へいこう | paralelo; simultâneo; paralelismo
+1508670 | へいさ | fechamento, encerramento, bloqueio
+1506420 | へいし | soldado
+1507420 | へいじょう | normal, habitual; normalidade
+1507850 | へいほう | quadrado (ex.: metro quadrado); quadrado (de um número)
+1508530 | へいれつ | paralelo, lado a lado; disposição em fileira
+1573590 | へきえき | ficar farto, enjoar de; recuar (intimidado)
+1206340 | へだたる | estar distante, afastar-se; diferir
+1603220 | へりくだる | ser humilde, rebaixar-se (por modéstia)
+1251110 | へる | passar (tempo), decorrer; passar por (lugar, etapa, experiência)
+1511870 | へん | compilação, edição; volume, parte (de obra)
+1510310 | へん | radical esquerdo (de kanji); tendência, inclinação
+1510940 | へんかく | reforma, transformação, revolução
+1512170 | へんかん | devolução, restituição
+1510380 | へんけん | preconceito
+1512210 | へんさい | pagamento (de dívida), reembolso
+1511260 | へんせん | transição, mudanças (ao longo do tempo)
+1512290 | へんとう | resposta
+1511450 | へんどう | flutuação, variação, oscilação
+1512760 | べんかい | justificativa, desculpa, explicação
+1512480 | べんぎ | conveniência, facilidade, favor
+1512830 | べんご | defesa (jurídica), advocacia
+1512980 | べんしょう | indenização, ressarcimento, reembolso | compensation, reparation, reimbursement
+1513170 | べんろん | discussão, debate; sustentação oral (em tribunal)
+1011540 | ぺこぺこ | faminto; bajular, curvar-se servilmente
+1514780 | ほ | espiga
+1513290 | ほいく | cuidado infantil, criação (de crianças pequenas)
+1517160 | ほうあん | projeto de lei
+1516280 | ほうかい | colapso, desmoronamento; decaimento (física)
+1517230 | ほうがく | direito (ciência jurídica)
+1516580 | ほうき | abandono, renúncia
+1748510 | ほうき | objeto precioso, tesouro; pessoa notável
+1499620 | ほうけん | feudal, feudalismo
+1518150 | ほうさく | colheita farta
+1517020 | ほうさく | medida, plano, estratégia
+1515950 | ほうし | serviço (voluntário), dedicação
+1517030 | ほうしき | método, sistema, forma
+1516600 | ほうしゃ | radiação, emissão; irradiação
+1516690 | ほうしゃのう | radioatividade
+1515700 | ほうしゅう | remuneração, recompensa, honorários
+1516710 | ほうしゅつ | liberação, emissão, descarga
+1515650 | ほうじる | informar, noticiar; retribuir
+1515660 | ほうずる | informar, noticiar; retribuir
+1516780 | ほうち | deixar como está, abandonar, negligenciar
+1517400 | ほうてい | tribunal, corte (sala de audiências)
+1515730 | ほうどう | noticiário, reportagem, cobertura jornalística
+1518050 | ほうび | recompensa, prêmio
+1402130 | ほうむる | enterrar, sepultar; abafar (escândalo), engavetar
+1516500 | ほうりこむ | jogar dentro, atirar para dentro
+1516510 | ほうりだす | jogar fora, expulsar; largar, abandonar
+1518350 | ほうわ | saturação
+1513310 | ほおん | conservação do calor, manter aquecido
+1514160 | ほかく | captura
+1513320 | ほかん | guarda, custódia, armazenamento
+1514510 | ほきゅう | abastecimento, reabastecimento
+1514530 | ほきょう | reforço | reinforcement, strengthening
+1513440 | ほけん | seguro
+1514180 | ほげい | caça à baleia
+1267760 | ほこる | orgulhar-se de, gabar-se de
+1419000 | ほころびる | descosturar-se, abrir-se (costura); desabrochar; abrir um sorriso
+1513530 | ほご | proteção, amparo, tutela
+1209620 | ほし | seco, desidratado (alimento)
+1210150 | ほしもの | roupa posta para secar, coisas secando (no varal)
+1513750 | ほしゅ | conservador, conservadorismo; manutenção (de equipamento)
+1603500 | ほしょう | garantia, segurança (ex.: seguridade social)
+1514650 | ほしょう | compensação, indenização, reparação
+1514580 | ほじゅう | reposição, complemento, reabastecimento
+1514590 | ほじょ | auxílio, subsídio, ajuda; auxiliar
+1514070 | ほそう | pavimentação, asfaltamento
+1514700 | ほそく | complemento, suplemento, acréscimo
+1477470 | ほっさ | ataque, crise (de doença), acesso
+1011660 | ほっと | aliviado, suspirar de alívio
+1520630 | ほっぺた | bochecha
+2842190 | ほとり | margem, beira (de rio, lago); arredores | bank, shore, edge (of a river or pond), vicinity
+1522050 | ほとんど | quase, quase tudo, a maior parte
+1198900 | ほどく | desatar, desamarrar, desfazer (nó, costura)
+1310370 | ほどこす | dar, doar (esmola); aplicar, realizar (tratamento, medida)
+1603540 | ほぼ | educadora de creche, cuidadora infantil
+1514000 | ほよう | repouso (para recuperar a saúde), convalescença; recreação
+1690070 | ほり | oficial de polícia (antigo), meirinho
+1514260 | ほりょ | prisioneiro de guerra
+1603610 | ほろびる | ser destruído, perecer, extinguir-se
+1603620 | ほろぼす | destruir, arruinar, aniquilar
+1522310 | ほんかく | autêntico, genuíno; para valer, em grande escala | genuine, authentic, full-scale, in earnest
+1522350 | ほんかん | prédio principal
+1522370 | ほんき | seriedade, a sério, de verdade | seriousness, earnestness, (in) earnest
+1522620 | ほんしつ | essência, natureza verdadeira
+1522950 | ほんたい | corpo principal, unidade principal (de aparelho); essência, verdadeira forma
+1522250 | ほんね | verdadeira intenção, o que realmente se pensa
+1011740 | ほんの | apenas, só, mero
+1523130 | ほんのう | instinto
+1522690 | ほんば | terra de origem (de algo), lugar autêntico
+1584270 | ほんぶん | texto principal, corpo (do texto ou carta)
+1523240 | ほんみょう | nome verdadeiro
+1576460 | ぼう | coelho (4º ramo do zodíaco chinês)
+1520200 | ぼうえい | defesa, proteção
+1520260 | ぼうか | prevenção de incêndio; à prova de fogo
+1519130 | ぼうがい | obstrução, interferência, perturbação
+1519930 | ぼうせき | fiação (têxtil)
+1515610 | ぼうぜん | atônito, estupefato, perplexo
+1520010 | ぼうちょう | expansão, dilatação, crescimento
+1519860 | ぼうとう | começo, início, abertura
+1519520 | ぼうどう | motim, tumulto, revolta
+1519540 | ぼうふう | vendaval, tempestade de vento
+1519590 | ぼうりょく | violência
+1514810 | ぼきん | arrecadação de fundos, coleta (de doações)
+1521770 | ぼくし | pastor (protestante), ministro religioso
+1515040 | ぼこう | alma mater, escola onde se estudou
+1521990 | ぼっしゅう | confisco, apreensão
+1603720 | ぼっちゃん | filho (de outrem), menino; filhinho de papai
+1011840 | ぼつぼつ | aos poucos, pouco a pouco; aqui e ali; pintinhas, bolinhas
+1522040 | ぼつらく | decadência, ruína, queda
+1011850 | ぼやく | resmungar, reclamar
+1011860 | ぼやける | ficar embaçado, ficar borrado, ficar vago
+1524610 | まい | contador de objetos planos (folhas, pratos)
+1524560 | まいぞう | enterrado (tesouro); reservas (minerais) no subsolo
+1499100 | まう | dançar; esvoaçar, rodopiar (no ar)
+1363940 | まうえ | logo acima, bem em cima
+1603780 | まえうり | venda antecipada
+1393630 | まえおき | preâmbulo, introdução
+1603820 | まえもって | com antecedência, de antemão
+1467130 | まかす | confiar (a alguém), deixar a cargo de
+1497950 | まかす | derrotar, vencer (alguém)
+1562510 | まかなう | custear, cobrir (despesas); fornecer refeições
+1239730 | まがる | curvar-se, entortar, dobrar (sozinho); virar (numa esquina)
+1211140 | まき | rolo; volume, tomo
+1504990 | まぎらわしい | confuso, enganoso, ambíguo
+1505010 | まぎれる | misturar-se, sumir (na multidão, escuridão); distrair-se (de tristeza)
+1524850 | まく | membrana, película
+1257800 | まくる | arregaçar (mangas), levantar; (após verbo) fazer sem parar | to roll up (sleeves), to turn up; (after a verb) to do relentlessly
+1363970 | まこころ | sinceridade, devoção
+1580555 | まこと | sinceridade, verdade, lealdade
+1381160 | まことに | realmente, verdadeiramente
+1012100 | まごつく | ficar confuso, atrapalhar-se
+1376620 | まさしく | certamente, sem dúvida, exatamente
+1376640 | まさに | exatamente, justamente; certamente; prestes a
+1603910 | まさる | superar, ser superior a
+1611600 | まし | extra, aumento; melhor (do que), preferível
+1363460 | ました | bem embaixo, diretamente abaixo
+1237470 | まして | ainda mais, quanto mais; muito menos (com negação)
+1271660 | まじえる | misturar, incluir; trocar (palavras, golpes), cruzar (espadas)
+1271700 | まじわる | cruzar-se, intersectar-se; conviver, relacionar-se (com) | to cross, to intersect; to associate with, to mingle with
+1603940 | ますい | anestesia
+1603950 | ますます | cada vez mais
+1267460 | また | virilha, entreperna; bifurcação (de rio, galho)
+1603970 | またがる | montar (escarranchado), sentar com uma perna de cada lado; estender-se por, abranger
+1267830 | またぐ | passar por cima (com uma passada), transpor; estender-se sobre | to step over, to straddle; to span
+1580190 | またたき | piscar (de olhos), piscadela; cintilação (de estrelas, luzes)
+1410510 | まちあわせ | encontro marcado, combinar de se encontrar | arranging to meet, rendezvous
+1611610 | まちがう | errar, enganar-se; estar errado
+1410480 | まちどおしい | esperado com ansiedade, não ver a hora (de)
+1410580 | まちのぞむ | esperar ansiosamente, aguardar com expectativa
+1604010 | まちまち | variado, diverso, divergente, cada um de um jeito | various, diverse, divergent, conflicting
+1604040 | まっき | fase final, últimos anos (de uma era); estágio terminal (de doença)
+1363280 | まっぷたつ | bem ao meio, em duas partes iguais
+1437270 | まと | alvo; objeto (de atenção, crítica), foco
+1440910 | まとまり | coesão, unidade, coerência; conclusão, acordo
+1440920 | まとめ | resumo, síntese; conclusão, arremate | summary, wrap-up; settlement, conclusion
+1584670 | まぬかれる | escapar de, livrar-se de, evitar; ser isento de
+1349570 | まねき | convite
+1604160 | まひ | paralisia, dormência; paralisação (de trânsito, sistema)
+1569790 | まぶしい | ofuscante, deslumbrante, que brilha demais
+1569920 | まぶた | pálpebra
+1604170 | まま | às vezes, de vez em quando | occasionally, now and then, sometimes
+1215290 | まもなく | em breve, logo, daqui a pouco
+1486270 | まゆ | sobrancelha
+1226280 | まり | bola (de brincar); kemari (jogo de bola da corte antiga)
+1216410 | まるごと | inteiro, por inteiro, todo
+1216270 | まるっきり | completamente, totalmente; (com negação) nem um pouco
+1216280 | まるで | como se, igualzinho a; (com negação) nem um pouco, de jeito nenhum
+1604260 | まるまる | gordinho, rechonchudo; inteiro, completamente
+1216300 | まるめる | arredondar, fazer uma bola (de algo), enrolar; raspar (a cabeça); convencer, enrolar (alguém)
+1526770 | まんげつ | lua cheia
+1526820 | まんじょう | toda a plateia, todo o recinto (os presentes) | whole audience, whole house
+1363350 | まんまえ | bem na frente, logo em frente
+1363330 | まんまるい | perfeitamente redondo
+1579350 | み | três (na contagem tradicional: hi, fu, mi)
+1259550 | みあい | encontro arranjado visando casamento (miai)
+1259570 | みあわせる | trocar olhares, entreolhar-se; adiar, suspender (plano, operação)
+1260140 | みおとす | deixar passar, não perceber, não notar
+1527190 | みかい | primitivo, não civilizado; inexplorado (terra)
+1527020 | みかく | paladar, sentido do gosto
+1604430 | みかける | ver (por acaso), avistar, dar com
+1301340 | みかづき | lua crescente (fina, em forma de foice) | crescent moon
+1260070 | みかた | ponto de vista, maneira de ver; modo de ler (mapa, gráfico)
+1259500 | みぐるしい | feio de ver, desagradável; vergonhoso, indigno
+1604480 | みこみ | previsão, expectativa; perspectiva, chance (de sucesso), esperança
+1527480 | みこん | solteiro, não casado
+1303280 | みじめ | miserável, deplorável, lastimável
+1527560 | みじゅく | inexperiente, imaturo; verde (fruta não madura)
+1486050 | みじん | partícula, pedacinho; (微塵も + negação) nem um pouco
+1259180 | みすぼらしい | maltrapilho, surrado, de aparência pobre
+1259200 | みせびらかす | exibir, ostentar, mostrar para se gabar
+1259240 | みせもの | espetáculo, atração (de feira, circo); objeto de curiosidade alheia
+1526670 | みたす | encher; satisfazer, cumprir (condição, requisito) | to fill; to satisfy, to fulfill (conditions, demands)
+1548930 | みだす | desarrumar, desordenar (algo); perturbar (a ordem, a paz)
+1548940 | みだれる | ficar desarrumado, desordenar-se; ficar perturbado, alterar-se
+1527770 | みち | desconhecido, ainda não conhecido
+1453680 | みちびく | guiar, conduzir, orientar; levar a (resultado) | to guide, to lead, to show the way
+1365650 | みぢか | próximo, perto (de si); familiar, do cotidiano
+1528280 | みっしゅう | aglomeração, concentração densa; aglomerar-se
+1528290 | みっせつ | estreito, íntimo (relação), intimamente ligado
+1259250 | みっともない | vergonhoso, feio, deselegante
+1647880 | みつ | néctar, mel; calda, xarope
+1528320 | みつど | densidade
+1604590 | みつもり | orçamento, estimativa (de custo)
+1527830 | みてい | indefinido, ainda não decidido, a definir
+1604610 | みとおし | previsão, perspectiva; visibilidade, vista desimpedida
+1263360 | みなもと | fonte, origem; nascente (de rio)
+1365570 | みなり | aparência, modo de se vestir, traje
+1516250 | みね | pico, cume; crista (de serra)
+1604670 | みのがす | deixar passar, não perceber; fazer vista grossa; perder (chance, programa)
+1259770 | みはらし | vista, panorama
+1365720 | みぶり | gesto, gesticulação
+1604690 | みまい | visita (a doente); manifestação de solidariedade | visit to a sick person, expression of sympathy
+1528440 | みゃく | pulso; veia; esperança, chance (脈がある)
+1528130 | みれん | apego (que não passa), não conseguir esquecer; pesar, relutância
+1259920 | みわたす | olhar ao redor, contemplar (a paisagem), abarcar com a vista
+1528790 | みんしゅ | democracia, democrático; soberania popular | democracy, popular sovereignty
+1528950 | みんしゅく | pousada familiar, hospedagem em casa de família (minshuku)
+1604740 | みんぞく | povo, etnia, nação | people, ethnic group, race, nation
+1604745 | みんぞく | costumes populares, folclore | folk customs, folklore
+1585310 | む | seis (na contagem tradicional: hi, fu, mi, yo, itsu, mu)
+1529610 | むいみ | sem sentido, sem significado, inútil
+1277040 | むき | direção, orientação; adequado a, próprio para; tendência
+1529940 | むくち | calado, de poucas palavras, taciturno
+1277090 | むけ | destinado a …, voltado para … (ex.: 子供向け = para crianças)
+1531160 | むこ | genro; noivo, marido
+1529930 | むこう | inválido, nulo, sem efeito
+1529860 | むごん | silêncio, sem dizer nada
+1568540 | むしる | arrancar (mato, penas), depenar; desfiar (peixe)
+1530080 | むじゃき | inocente, ingênuo, sem malícia; inocência
+1254610 | むすび | conclusão, fim; união, ligação; nó; bolinho de arroz (onigiri)
+1254630 | むすびつき | ligação, vínculo, relação
+1254640 | むすびつく | estar ligado, relacionar-se; levar a, resultar em
+1254650 | むすびつける | amarrar, atar (algo a algo); ligar, associar (uma coisa a outra)
+1530380 | むせん | sem fio; rádio (comunicação por rádio)
+1530520 | むだづかい | desperdício (de dinheiro), esbanjamento; esbanjar | wasting money, squandering
+1530600 | むだん | sem permissão, sem aviso
+1530630 | むち | ignorância
+1530670 | むちゃ | absurdo, irracional; exagerado, imprudente
+1530680 | むちゃくちゃ | absurdo, sem pé nem cabeça; bagunçado, confuso; extremamente
+1245370 | むなしい | vazio, vão, fútil, inútil
+1530770 | むねん | pesar, frustração, lástima
+1530780 | むのう | incompetência; incompetente, incapaz
+1529590 | むやみに | sem pensar, imprudentemente; excessivamente, à toa
+1530940 | むよう | inútil, desnecessário; proibido (em avisos)
+1247500 | むらがる | aglomerar-se, juntar-se em bando, enxamear
+1531080 | むろん | naturalmente, é claro, sem dúvida
+1531520 | めいさん | produto típico (de uma região), especialidade local
+1531620 | めいしょう | nome, denominação
+1532090 | めいちゅう | acerto (no alvo); acertar em cheio
+1531830 | めいぼ | lista de nomes, cadastro
+1531870 | めいよ | honra, prestígio; honorário (título)
+1532620 | めいりょう | claro, nítido, evidente; clareza
+1532640 | めいろう | alegre, jovial; transparente, honesto (contas, sistema)
+1535680 | めかた | peso
+1250470 | めぐみ | bênção, graça, dádiva
+1250480 | めぐむ | dar por caridade, dar esmola; abençoar, agraciar
+1604930 | めざましい | notável, extraordinário, impressionante
+1535350 | めざめる | acordar, despertar; tomar consciência de, despertar para
+1346450 | めす | (honorífico) chamar; vestir; comer, beber; tomar (banho), pegar (resfriado)
+1312880 | めす | fêmea (de animal)
+1533000 | めちゃくちゃ | absurdo, sem pé nem cabeça; bagunçado, arruinado; extremamente
+1535670 | めつき | olhar, expressão dos olhos
+1533030 | めつぼう | queda, ruína, extinção (de povo, império)
+1608630 | めでたい | auspicioso, feliz, digno de comemoração; ingênuo, otimista demais (irônico)
+1569810 | めまい | tontura, vertigem
+1605030 | めもり | escala, graduação (marcas de medida)
+1533440 | めんかい | encontro (pessoal), visita (a paciente, preso) | meeting (in person), visit (e.g. to a patient)
+1533200 | めんじょ | isenção, dispensa
+1533400 | めんする | dar para, estar voltado para (rua, mar); enfrentar (crise)
+1533590 | めんぼく | honra, reputação, prestígio (salvar ou perder a cara)
+1386000 | もうける | estabelecer, criar, instituir; preparar, providenciar (local, ocasião)
+1363010 | もうしいれる | propor, apresentar (formalmente), solicitar
+1605140 | もうしこみ | inscrição, solicitação; proposta, pedido (de casamento)
+1362920 | もうしで | proposta, oferta; pedido, solicitação; comunicação (às autoridades)
+1362930 | もうしでる | propor, oferecer-se; solicitar; comunicar (às autoridades)
+1363030 | もうしぶん | objeção, defeito; (申し分ない) perfeito, impecável
+1534280 | もうてん | ponto cego
+1534100 | もうれつ | violento, intenso, feroz, tremendo
+1012490 | もがく | debater-se, contorcer-se; lutar desesperadamente
+1535710 | もくろく | catálogo, lista, inventário
+1535730 | もくろみ | plano, projeto, intenção
+1533650 | もけい | maquete, modelo (em escala), miniatura
+1533660 | もさく | busca às apalpadelas, tentativa; buscar (solução)
+1012500 | もし | se, caso
+1012510 | もしかしたら | talvez, quem sabe, por acaso
+1012520 | もしかして | por acaso, será que; talvez
+1012530 | もしかすると | talvez, quem sabe
+1324320 | もしくは | ou, ou então
+1612050 | もしも | se, caso, se por acaso
+1573190 | もたらす | trazer, causar, provocar
+1564380 | もたれる | encostar-se, apoiar-se (em); pesar (no estômago)
+1612060 | もち | (… 持ち) que tem …, dono de …; durabilidade, duração; (despesa) por conta de
+1315630 | もちきり | assunto do momento, só se falar de (algo)
+1605250 | もったいない | que desperdício, que pena (desperdiçar); bom demais (para mim), imerecido
+1155020 | もって | com, por meio de; por causa de; em, a partir de (data)
+1389740 | もっぱら | principalmente, quase só, exclusivamente
+1315740 | もてなす | receber bem, tratar com hospitalidade, servir (convidados)
+1315730 | もてる | ser popular, fazer sucesso (esp. com o sexo oposto); conseguir segurar, poder ter
+2219600 | もとい | base, fundamento, origem
+1502690 | ものおき | depósito, quartinho de guardar coisas, galpão
+1502500 | ものずき | gosto excêntrico, curiosidade por coisas estranhas; excêntrico | eccentric taste, idle curiosity; eccentric person
+1502650 | ものたりない | insatisfatório, que deixa a desejar; sentir falta de algo
+1294170 | もはや | já, a esta altura; (com negação) já não
+1533690 | もはん | modelo, exemplo (a ser seguido)
+1533700 | もほう | imitação, cópia; imitar
+1567630 | もめる | brigar, desentender-se, dar confusão
+1605310 | もも | coxa
+1292160 | もよおす | realizar, promover (evento, reunião); sentir (sono, náusea, vontade de)
+1605320 | もらす | deixar vazar (algo); revelar (segredo); deixar escapar (suspiro, queixa); omitir
+1379690 | もりあがる | animar-se, ficar animado (festa, clima); elevar-se, inchar | to get lively, to warm up (mood); to swell, to rise
+1560840 | もる | vazar, pingar (goteira, recipiente)
+1605330 | もれる | vazar, escapar (gás, luz, segredo); ficar de fora, ser omitido
+1382220 | もろい | frágil, quebradiço; sensível, que se emociona fácil
+1012710 | もろに | em cheio, diretamente, de frente
+1634040 | もん | contador de questões (de prova) | counter for questions
+1537760 | や | flecha
+1579220 | かな | (partícula arcaica) como …!, que …!, ah! | how ...!, what ...!, alas! (archaic exclamatory particle)
+1211380 | やかましい | barulhento; exigente, rigoroso, implicante
+1537270 | やがい | ao ar livre, campo aberto
+1012730 | やがて | logo, em pouco tempo; com o tempo, por fim
+1584820 | やぎょう | andar à noite, viagem noturna; desfile noturno de demônios (百鬼夜行) | walking around at night, night travel; nightly procession of demons
+1538040 | やくしょく | cargo de chefia, posto (administrativo)
+1538090 | やくだつ | ser útil, servir
+1538030 | やくば | prefeitura (de cidade pequena ou vila), repartição municipal
+1536660 | やぐ | roupa de cama (futon e cobertas)
+1539020 | やさ | gentil …, delicado … (prefixo, ex.: 優男)
+1605460 | やしき | mansão, casarão; terreno (de residência)
+1547090 | やしなう | sustentar (família), criar; cultivar, desenvolver (habilidade)
+1322660 | やしろ | santuário xintoísta
+1537430 | やしん | ambição; segundas intenções, desígnio traiçoeiro
+1156990 | やすい | fácil; (após verbo) fácil de …, tende a …
+1153680 | やすっぽい | com cara de barato, vulgar, de mau gosto; banal
+1227570 | やすめる | descansar (algo: corpo, olhos), dar descanso a; aliviar; interromper (trabalho)
+1537470 | やせい | selvagem, silvestre (não domesticado)
+1537780 | やたら | à toa, a torto e a direito; demais, excessivamente
+1584830 | やちゅう | à noite, durante a noite | during the night, at night
+1445630 | やっこ | servo (de samurai), lacaio; tofu em cubos (冷奴); (arcaico, pejorativo) ele, esse sujeito
+1612950 | やっつける | derrotar, dar uma surra em, acabar com; despachar (trabalho às pressas)
+1012810 | やっぱり | como eu pensava, afinal; ainda assim, mesmo assim; também
+1537580 | やとう | partido de oposição, oposição
+1490160 | やまい | doença, enfermidade; mania, vício
+1154910 | やみ | escuridão, trevas; clandestino, ilegal (mercado negro)
+1490210 | やむ | adoecer, estar doente; afligir-se
+1612100 | やむをえない | inevitável, não ter jeito, não ter outra opção
+1570120 | やや | um pouco, ligeiramente, um tanto
+1012870 | ややこしい | complicado, confuso, enrolado
+1260440 | やりとおす | levar até o fim, concluir
+1260430 | やりとげる | realizar, concluir com sucesso, dar conta de
+1561960 | やわらげる | suavizar, abrandar, amenizar, aliviar (algo)
+1539100 | ゆうい | vantagem, superioridade, predominância
+1605640 | ゆううつ | depressão, melancolia, desânimo; deprimido
+1541120 | ゆうえき | útil, proveitoso, benéfico
+1539120 | ゆうえつ | superioridade, supremacia
+1539730 | ゆうかん | corajoso, valente; bravura
+1541180 | ゆうき | orgânico
+1542770 | ゆうぐれ | entardecer, crepúsculo, fim de tarde
+1542600 | ゆうし | financiamento, empréstimo
+1540950 | ゆうする | possuir, ter (formal)
+1584900 | ゆうずう | empréstimo, financiamento; flexibilidade, jogo de cintura
+1539340 | ゆうせい | superioridade, vantagem, predominância
+1539390 | ゆうせん | prioridade, preferência; priorizar
+1542020 | ゆうどう | orientação, condução (de pessoas, veículos); indução
+1539560 | ゆうび | elegância, graça, requinte; elegante, gracioso
+1541600 | ゆうぼう | promissor, com boas perspectivas
+1542310 | ゆうぼく | nomadismo, pastoreio nômade
+1542720 | ゆうやけ | céu avermelhado do pôr do sol, arrebol
+1541710 | ゆうりょく | influente, de peso; forte (candidato, hipótese)
+1540590 | ゆうれい | fantasma, assombração
+1542040 | ゆうわく | tentação, sedução; tentar, seduzir
+1545600 | ゆさぶる | sacudir, chacoalhar; abalar, comover
+1571470 | ゆでる | cozinhar em água fervente, ferver
+1013070 | ゆとり | folga, margem (de tempo, dinheiro, espaço); tranquilidade
+1309790 | ゆびさす | apontar (com o dedo)
+1228490 | ゆみ | arco (arma); arco (de violino)
+1545630 | ゆらぐ | balançar, oscilar; vacilar, ficar abalado
+1214430 | ゆるむ | afrouxar (sozinho), ficar frouxo; relaxar, abrandar (frio, atenção)
+1214440 | ゆるめる | afrouxar (algo), soltar; reduzir (velocidade), relaxar (atenção, regra)
+1214450 | ゆるやか | suave, gradual (ladeira, curva); lento; brando, flexível (regra) | gentle, gradual (slope, curve); slow; loose, lenient
+1605810 | よ | mundo, sociedade; época, era; vida (esta vida)
+1605820 | よい | bom; suficiente; tudo bem, pode (permissão)
+1546670 | よういん | fator, causa (principal)
+1546100 | ようえき | solução (líquida)
+1546250 | ようけん | assunto (a tratar), recado, motivo (do contato)
+1605847 | ようご | cuidado, assistência (a crianças, pessoas com deficiência), proteção
+1546290 | ようし | formulário, folha (para preencher)
+1545830 | ようしき | estilo; formato, modelo (de documento); modo (de vida)
+1546610 | ようする | requerer, exigir, precisar de; levar (tempo)
+1546780 | ようせい | solicitação, pedido (formal), demanda
+1547190 | ようせい | formação, treinamento, capacitação (de pessoal)
+1545840 | ようそう | aspecto, feição, situação
+1546400 | ようひん | artigos, utensílios, suprimentos (ex.: artigos esportivos)
+1546010 | ようふう | estilo ocidental
+1546410 | ようほう | modo de usar, instruções de uso; uso (de palavra)
+1546830 | ようぼう | pedido, reivindicação, desejo
+1543980 | よか | tempo livre, lazer, horas vagas
+1542910 | よかん | pressentimento, premonição
+1544040 | よきょう | atração, número de entretenimento (em festa)
+1545020 | よきん | depósito bancário, poupança
+1547270 | よくあつ | opressão, repressão; reprimir
+1547460 | よくしつ | banheiro (cômodo do banho), sala de banho
+1547290 | よくせい | controle, contenção, supressão; conter, inibir
+1547380 | よくふかい | ganancioso, cobiçoso
+1547410 | よくぼう | desejo, cobiça, ambição
+1013140 | よこす | mandar, enviar (para cá), entregar (ao falante)
+1180740 | よこづな | yokozuna (grande campeão de sumô); o número um
+1152820 | よし | junco, caniço
+1581170 | よしあし | bom ou ruim, prós e contras; qualidade
+1543130 | よそう | previsão, expectativa, suposição; prever
+1544190 | よそみ | olhar para o lado, desviar o olhar, distração
+1544380 | よち | espaço, margem (para dúvida, melhora)
+1605970 | よって | portanto, por isso, consequentemente | therefore, consequently, accordingly
+1605980 | よほど | muito, bastante, consideravelmente; quase (estar a ponto de)
+2830551 | よっぽど | muito, bem, bastante (coloquial de よほど); quase (estar a ponto de)
+1544870 | よとう | partido do governo, situação
+1266330 | よびとめる | chamar (alguém) para que pare, mandar parar
+1606000 | よふかし | ficar acordado até tarde, dormir tarde; notívago
+1606010 | よふけ | tarde da noite, altas horas
+1456260 | よみあげる | ler em voz alta; terminar de ler
+1606110 | よりかかる | encostar-se, recostar-se; depender de, apoiar-se em
+1324580 | よわまる | enfraquecer (sozinho), perder força, diminuir | to weaken, to abate, to lose strength
+1324590 | よわめる | enfraquecer (algo), diminuir, reduzir (força, fogo)
+1324650 | よわる | enfraquecer, debilitar-se; ficar em apuros, não saber o que fazer
+1585050 | らいじょう | comparecimento, presença (no local do evento); comparecer
+1548890 | らくのう | pecuária leiteira, produção de laticínios
+1548650 | らっか | queda; cair
+1207310 | らっかん | otimismo; ver com otimismo
+1549120 | らんよう | abuso, uso indevido, uso excessivo
+1606240 | りくつ | lógica, razão; argumento, pretexto (理屈をこねる)
+1758380 | りこん | inteligência, perspicácia, aptidão inata
+1549560 | りし | juros
+1549580 | りじゅん | lucro
+1550010 | りせい | razão, racionalidade, bom senso
+1549600 | りそく | juros
+1551740 | りったい | sólido (geométrico), corpo tridimensional; 3D
+1551840 | りっぽう | legislação, poder legislativo
+1549620 | りてん | vantagem, ponto positivo
+1551990 | りゃくご | abreviação, sigla
+1606250 | りゃくだつ | saque, pilhagem, roubo
+1552090 | りゅう | estilo, maneira (… 流 = à moda de …); escola (de arte); classe (一流 = de primeira)
+1552440 | りゅうつう | circulação (de mercadorias, dinheiro), distribuição; circulação (de ar, água)
+1553290 | りょう | fim, término, conclusão | finish, completion, the end
+1554270 | りょう | taxa, tarifa (… 料); material
+1554720 | りょういき | área, campo (de estudo), domínio; território
+1553310 | りょうかい | entendimento, consentimento; entendido!, ok (câmbio)
+1612270 | りょうかい | águas territoriais, mar territorial
+1553520 | りょうきょく | os dois polos (norte e sul, positivo e negativo); os dois extremos
+1554550 | りょうこう | bom, satisfatório, favorável
+1554570 | りょうしき | bom senso, sensatez
+1554580 | りょうしつ | boa qualidade, de qualidade
+1606280 | りょうしょう | consentimento, aceitação; compreensão (ご了承ください)
+1554590 | りょうしん | consciência (moral)
+1554780 | りょうち | território, feudo, domínio
+1554790 | りょうど | território (de um país)
+1554110 | りょうりつ | conciliar (duas coisas), compatibilidade, coexistência
+1553140 | りょかく | passageiro, viajante
+1553160 | りょけん | passaporte
+1549810 | りれき | histórico (pessoal, de uso), currículo; registro (log)
+1550160 | りろん | teoria
+1555700 | りん | contador de rodas e flores
+1555470 | りんぎょう | silvicultura, indústria florestal
+1556100 | るいじ | semelhança, similaridade; ser semelhante
+1556120 | るいすい | analogia, inferência por analogia
+1556980 | れいこく | cruel, impiedoso, frio; crueldade
+1557100 | れいぞう | refrigeração, conservação a frio
+1557150 | れいたん | frio, indiferente; frieza, indiferença
+1558800 | れんあい | amor (romântico), namoro, paixão | romantic love, love affair, romance
+1559380 | れんきゅう | feriado prolongado, dias de folga seguidos
+1559720 | れんじつ | todos os dias (seguidos), dia após dia
+1559700 | れんじゅう | turma, pessoal, essa gente (às vezes pejorativo) | group, bunch, crowd, those people
+1559660 | れんたい | solidariedade; responsabilidade conjunta (solidária)
+1559790 | れんぽう | federação, união (de estados)
+1559870 | れんめい | liga, federação, aliança
+1561120 | ろうすい | debilidade da velhice, senilidade
+1560730 | ろうどく | leitura em voz alta, recitação
+1560800 | ろうひ | desperdício, esbanjamento
+1560650 | ろうりょく | esforço, trabalho; mão de obra
+1612330 | ろくな | decente, que preste (geralmente com negação: ろくな…ない)
+1570040 | ろくに | direito, como se deve (com negação: mal, quase não)
+1560120 | ろこつ | descarado, escancarado, explícito; franco, direto demais
+1561660 | ろんぎ | discussão, debate
+1561850 | ろんり | lógica
+1561920 | わ | soma (matemática); harmonia, paz; Japão, estilo japonês
+1197020 | わがまま | egoísmo, capricho, manha; egoísta, mimado
+1562610 | わく | moldura, armação; limite, âmbito, cota | frame; limit, framework, quota
+1562600 | わくせい | planeta
+1225090 | わざ | técnica, habilidade; golpe (judô, sumô)
+1410760 | わざと | de propósito, intencionalmente
+1606710 | わざわざ | especialmente, dar-se ao trabalho de; de propósito
+1481940 | わずらわしい | incômodo, chato, trabalhoso; complicado
+1444650 | わたりどり | ave migratória; pessoa que vive mudando (de emprego, lugar)
+1562670 | わび | desculpa, pedido de desculpas
+1562180 | わふう | estilo japonês
+1562200 | わぶん | texto em japonês
+1562710 | わら | palha
+1612360 | わりあいに | relativamente, comparativamente, até que
+1606820 | わりあて | atribuição, distribuição; cota, parte
+1606870 | わりこむ | furar (fila), enfiar-se (entre); interromper, intrometer-se (na conversa)
+1606880 | わりざん | divisão (matemática)
+1606950 | わりびき | desconto, abatimento
+1151840 | わるもの | malvado, vilão, patife
+1015290 | アクセル | acelerador (pedal)
+1016610 | アップ | aumento, alta; upload, postar; close (foto); cabelo preso para cima | increase, rise; upload; close-up; upswept hairstyle
+1018260 | アプローチ | abordagem, aproximação (de problema, pessoa); acesso (caminho); approach (golfe) | approach (to a problem, a person); access path; approach shot (golf)
+1018550 | アマチュア | amador
+1019060 | アラブ | árabe, mundo árabe; cavalo árabe
+1019210 | アルカリ | álcali, alcalino
+1019620 | アルミ | alumínio
+1019840 | アワー | hora (em compostos, ex.: ラッシュアワー = hora do rush)
+1019940 | アンケート | questionário, pesquisa (de opinião)
+1019950 | アンコール | bis (pedido do público), reprise
+1021010 | イエス | Jesus (Cristo) | Jesus (Christ)
+1022840 | インターチェンジ | trevo rodoviário, acesso (entrada e saída) de rodovia
+1022850 | インターナショナル | internacional
+1022990 | インターフォン | interfone
+1023410 | インテリ | intelectual, intelligentsia
+1024190 | インフォメーション | informação; balcão de informações
+1024430 | インフレ | inflação
+1025690 | ウェートレス | garçonete
+1027510 | エアメール | correio aéreo
+1030350 | エレガント | elegante
+1030910 | エンジニア | engenheiro
+1031600 | オーケー | ok, tudo bem
+1032100 | オートマチック | automático; (carro de) câmbio automático
+1032990 | オープン | inauguração, abertura (de loja); aberto, franco; aberto (carro, torneio)
+1035550 | オリエンテーション | orientação (para novatos), sessão de apresentação
+1035860 | オレンジ | laranja (fruta, cor)
+1036080 | オンライン | online, conectado
+1036580 | カーペット | carpete, tapete
+1037070 | カクテル | coquetel, drinque
+1037630 | カット | corte; corte de cabelo; redução, cortar; cena (de filme); ilustração
+1037790 | カテゴリー | categoria
+1038320 | カムバック | volta, retorno (comeback)
+1038390 | カメラマン | fotógrafo, cinegrafista
+1039000 | カルテ | prontuário médico, ficha clínica
+1039490 | カンニング | cola (em prova), colar | cheating (on an exam)
+1039900 | ガイド | guia (turístico)
+1039920 | ガイドブック | guia (livro), guia turístico
+1040530 | ガレージ | garagem
+1041530 | キャッチ | pegar, apanhar (bola); captar (informação, sinal)
+1041980 | キャリア | carreira, experiência profissional; servidor público de carreira (alto escalão); operadora (de celular); portador (de doença)
+1043470 | クイズ | quiz, jogo de perguntas, adivinhação
+1243910 | クラブ | clube, associação; sede do clube | club, fraternity, clubhouse
+1045280 | クレーン | guindaste
+1046610 | グラフ | gráfico
+1047480 | グレー | cinza
+1048550 | ゲスト | convidado (de programa), visitante
+1049110 | コーナー | canto, esquina; seção (de loja), quadro (de programa); curva (de pista)
+1050720 | コマーシャル | comercial (de TV, rádio), propaganda
+1050980 | コミュニケーション | comunicação
+1051230 | コメント | comentário
+1052410 | コンタクト | contato; lente de contato
+1052590 | コンテスト | concurso, competição
+1052780 | コントラスト | contraste
+1052830 | コントロール | controle; controlar
+1053130 | コンパス | compasso (de desenho); bússola
+1055520 | サイクル | ciclo; bicicleta
+1055780 | サイズ | tamanho
+1057580 | サボる | matar (aula, trabalho), cabular; fazer corpo mole
+1058250 | サンキュー | obrigado
+1058420 | サンタクロース | Papai Noel
+1059450 | シート | assento, banco; folha, lâmina (de plástico, adesivos), lona; planilha
+1060300 | システム | sistema
+1060610 | シック | chique
+1060830 | シナリオ | roteiro (de filme, TV); cenário, hipótese
+1062240 | ショー | show, espetáculo; exposição, feira
+1062660 | ショック | choque (emocional), susto, abalo
+1064050 | ジーパン | calça jeans
+1065290 | ジャズ | jazz
+1065840 | ジャンパー | jaqueta (curta), blusão, corta-vento; saltador (atleta)
+1065860 | ジャンプ | salto, pulo; pular
+1065880 | ジャンボ | gigante, tamanho gigante; jumbo (avião)
+1065920 | ジャンル | gênero
+1069590 | スタジオ | estúdio
+1070050 | スチーム | vapor; aquecimento a vapor
+1071180 | ストライキ | greve
+1071490 | ストレス | estresse
+1071540 | ストロー | canudo (de beber) | (drinking) straw
+1071600 | ストロボ | flash (de câmera), luz estroboscópica
+1072310 | スピード | velocidade
+1072690 | スプリング | mola; primavera; sobretudo leve (de meia-estação)
+1072810 | スペース | espaço (lugar, área livre); espaço em branco; espaço sideral
+1073250 | スポーツカー | carro esportivo
+1073780 | スラックス | calça (social)
+1074330 | セール | liquidação, promoção
+1074490 | セクション | seção
+1074570 | セックス | sexo (relação sexual)
+1074930 | セレモニー | cerimônia
+1075000 | センス | bom gosto, senso (estético, de humor), sensibilidade
+1075190 | ゼリー | gelatina (sobremesa); gel | jelly (dessert); gel
+1075270 | ソース | molho (esp. molho inglês) | sauce (esp. Worcestershire sauce)
+1075420 | ソックス | meias (curtas)
+1075630 | ソロ | solo (música); sozinho
+1075900 | タイトル | título
+1075920 | タイピスト | datilógrafo
+1075990 | タイマー | timer, temporizador
+1076000 | タイミング | timing, momento certo
+1076010 | タイム | tempo (marca de corrida); tempo, pausa (time-out); tomilho
+1076090 | タイムリー | oportuno, no momento certo; (beisebol) rebatida que impulsiona corrida
+1076120 | タイヤ | pneu
+1076130 | タイル | azulejo, ladrilho
+1076460 | タレント | personalidade da TV, celebridade; talento
+1076470 | タワー | torre
+1076650 | ダース | dúzia
+1076980 | ダウン | queda, diminuição; ficar derrubado (doença, cansaço, nocaute); pane (de sistema); plumas (de ganso) | decrease, drop; being knocked down, being laid up (illness); going down (system); down (feathers)
+1077100 | ダブる | duplicar-se, sobrepor-se, coincidir (datas); repetir de ano
+1077290 | ダンプ | caminhão basculante (caçamba); dump (de dados) | dump truck; dump
+1077370 | チームワーク | trabalho em equipe
+1077650 | チェンジ | troca, mudança
+1077890 | チャイム | campainha, sinal sonoro (de escola), carrilhão
+1077960 | チャンネル | canal (de TV, rádio)
+1079110 | ティッシュペーパー | lenço de papel
+1080460 | テレックス | telex
+1081190 | データ | dados
+1082810 | デコレーション | decoração (esp. de bolo)
+1082850 | デザート | sobremesa
+1082900 | デザイン | design, desenho, projeto
+1083290 | デッサン | esboço, desenho (a lápis), croqui
+1084080 | デモンストレーション | demonstração (de produto); manifestação (protesto)
+1084780 | トーン | tom
+1085920 | トラブル | problema, encrenca, confusão; pane, defeito
+1086180 | トランジスター | transistor
+1088450 | ドライ | seco; prático, sem sentimentalismo (pessoa)
+1088480 | ドライクリーニング | lavagem a seco
+1088560 | ドライバー | motorista; chave de fenda; driver (taco de golfe, software)
+1088590 | ドライブイン | restaurante de beira de estrada, parada; drive-in | roadside restaurant, rest stop; drive-in
+1089070 | ドリル | broca, furadeira; exercício (de repetição), caderno de exercícios
+1089740 | ナイター | jogo noturno (com iluminação artificial)
+1090630 | ナプキン | guardanapo; absorvente higiênico
+1090840 | ナンセンス | absurdo, bobagem
+1091340 | ニュー | novo (em compostos)
+1092110 | ニュアンス | nuance
+1092770 | ネガ | negativo (de foto)
+1093780 | ノイローゼ | neurose, esgotamento nervoso
+1096430 | ハンガー | cabide; hangar
+1096970 | バー | bar (estabelecimento); barra (salto em altura), travessão; barra (de balé)
+1099110 | バッジ | distintivo, broche, emblema
+1099230 | バット | taco (de beisebol, críquete), bastão | bat (baseball, cricket)
+1101430 | パジャマ | pijama
+1101660 | パチンコ | pachinko (jogo de bolinhas tipo fliperama); estilingue
+1101950 | パトカー | viatura policial
+1103110 | パンク | pneu furado, furo; estourar, ficar sobrecarregado (sistema, linha) | puncture, flat tire; bursting, overload, breakdown
+1104300 | ヒント | dica, pista
+2843940 | ビールス | vírus
+1104780 | ビジネス | negócios, comércio
+1107700 | ファイト | luta; garra, espírito de luta; força!, vamos! (incentivo)
+1107800 | ファイル | arquivo (de computador); pasta (de documentos), fichário
+1108540 | ファン | fã, admirador; ventilador, ventoinha | fan (enthusiast); (electric) fan
+1109330 | フィルター | filtro (de câmera, cigarro, café, água) | filter
+1109980 | フェリー | balsa, ferry
+1110340 | フォーム | formulário; postura, forma (no esporte); espuma
+1112990 | フロント | recepção (de hotel); frente; frente (meteorológica) | front desk, reception (hotel); front
+1113130 | ブーツ | botas
+1113160 | ブーム | febre, moda, onda (de popularidade); boom (econômico)
+1113300 | ブザー | campainha elétrica, cigarra (buzzer)
+1114310 | ブルー | azul; triste, deprimido
+1119210 | ベース | base, fundamento; base (militar, de beisebol) | base, basis; base (military, baseball)
+1119530 | ベスト | o melhor; o melhor de si (ベストを尽くす) | best
+1119560 | ベストセラー | best-seller, campeão de vendas
+1120690 | ペア | par, dupla | pair
+1121630 | ホース | mangueira
+1122130 | ホール | salão, auditório; salão (de restaurante) | hall (concert, dance); dining area (restaurant)
+1123670 | ボイコット | boicote
+1124390 | ボルト | volt; parafuso (de porca)
+1124650 | ポーズ | pose; pausa | pose; pause
+1124860 | ポイント | ponto principal, ponto-chave; ponto (placar, programa de fidelidade); local
+1125060 | ポジション | posição
+1125290 | ポット | garrafa térmica; bule (de chá, café) | thermos, vacuum flask; pot (teapot, coffee pot)
+1126040 | ポンプ | bomba (de água, ar)
+1126140 | マーク | marca, símbolo, logotipo; marcar (adversário), vigiar; registrar (recorde)
+1127900 | マスコミ | mídia, imprensa, meios de comunicação de massa | mass media, the press
+1128360 | マッサージ | massagem
+1130830 | ミスプリント | erro de impressão
+1130880 | ミセス | senhora (casada), Sra.
+1131680 | ミュージック | música
+1132190 | ムード | clima, atmosfera, ambiente | atmosphere, ambience
+1132420 | メーカー | fabricante
+1133570 | メッセージ | mensagem
+1133620 | メディア | mídia, meios de comunicação; mídia (de gravação)
+1134150 | メロディー | melodia
+1135150 | モーテル | motel (hotel de beira de estrada)
+1135430 | モニター | monitor (tela, aparelho); monitoramento; avaliador (de produtos, programas) | monitor (device, screen); monitoring; product tester
+1136400 | ヤング | jovem, juventude
+1137120 | ユニーク | original, singular, peculiar
+1137430 | ユニフォーム | uniforme
+1137820 | ライス | arroz (servido no prato)
+1139720 | ラベル | rótulo, etiqueta
+1140360 | ランプ | lampião, luminária; luz (de aviso, indicadora) | lamp, light
+1143590 | ルーズ | desleixado, relaxado (com horário, dinheiro); folgado, largo (roupa) | careless, lax, sloppy (with time, money); loose-fitting
+1143920 | ルール | regra
+1144380 | レース | corrida (competição) | race
+1144790 | レギュラー | titular (jogador), membro fixo; regular, padrão; gasolina comum
+1144860 | レクリエーション | recreação
+1145510 | レッスン | aula, lição
+1145590 | レディー | dama, senhora
+1145720 | レバー | fígado (como alimento); alavanca
+1146110 | レンジ | fogão; micro-ondas | stove, cooker; microwave oven
+1146160 | レンタカー | carro alugado, aluguel de carro
+1146230 | レントゲン | raio X, radiografia
+1146750 | ロープ | corda
+1146810 | ローマじ | romaji, romanização (escrita do japonês em letras latinas)
+1148010 | ロマンチック | romântico
+1149070 | ワット | watt

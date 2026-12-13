@@ -5,4 +5,4 @@
 - Licence: the lists are Jonathan Waller's (https://www.tanos.co.uk/jlpt/, Creative Commons BY);
   the repository that converted them to CSV is MIT (`LICENSE`).
 
-Copied, unchanged: `n5_kanji.csv`, `n4_kanji.csv`, `n3_kanji.csv`, `n2_kanji.csv`, `README.md`, `LICENSE`.
+Copied, unchanged: `n5_kanji.csv` to `n1_kanji.csv`, `README.md`, `LICENSE`.

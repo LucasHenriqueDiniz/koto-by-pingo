@@ -15,6 +15,7 @@ const LOADERS: Record<JlptListLevel, () => Promise<[JsonModule, JsonModule]>> = 
   n4: () => Promise.all([import('./open/jlpt/n4/words.json'), import('./open/jlpt/n4/kanji.json')]),
   n3: () => Promise.all([import('./open/jlpt/n3/words.json'), import('./open/jlpt/n3/kanji.json')]),
   n2: () => Promise.all([import('./open/jlpt/n2/words.json'), import('./open/jlpt/n2/kanji.json')]),
+  n1: () => Promise.all([import('./open/jlpt/n1/words.json'), import('./open/jlpt/n1/kanji.json')]),
 };
 
 const loaded = new Map<JlptListLevel, JlptListData>();

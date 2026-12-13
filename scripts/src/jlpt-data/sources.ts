@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const JLPT_LEVELS = ['n5', 'n4', 'n3', 'n2'] as const;
+export const JLPT_LEVELS = ['n5', 'n4', 'n3', 'n2', 'n1'] as const;
 export type JlptLevel = (typeof JLPT_LEVELS)[number];
 
 export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -62,7 +62,9 @@ export function readWordRows(level: JlptLevel): WordRow[] {
   const expected = ['jmdict_seq', 'kana', 'kanji', 'waller_definition'];
   if (header.join() !== expected.join()) throw new Error(`Unexpected header in ${level}.csv: ${header.join()}`);
   const seen = new Map<string, number>();
-  return rows.map(([seq, kana, kanji, definition]) => {
+  // A row with no JMdict number is one the yomitan list could not match to a word: in the N1 list these
+  // are single kanji with one reading (い 依, なん 南), not words, so they are left out.
+  return rows.filter(([seq]) => seq !== '').map(([seq, kana, kanji, definition]) => {
     const count = (seen.get(seq) ?? 0) + 1;
     seen.set(seq, count);
     return { id: count === 1 ? seq : `${seq}-${count}`, kana: kana.trim(), kanji: kanji.trim(), definition: definition.trim() };
@@ -97,4 +99,14 @@ export function readPipeFile(path: string): string[][] {
     .map((line) => line.trim())
     .filter((line) => line !== '' && !line.startsWith('#'))
     .map((line) => line.split('|').map((part) => part.trim()));
+}
+
+/** The kanji of a spelling, with 々 written out: 先々月 and 先先月 both give 先先月, 答え gives 答. */
+export function kanjiOf(spelling: string): string {
+  let out = '';
+  for (const char of spelling) {
+    if (char === '々') out += out.slice(-1);
+    else if (!/[ぁ-ゟ゠-ヿ]/.test(char)) out += char;
+  }
+  return out;
 }
