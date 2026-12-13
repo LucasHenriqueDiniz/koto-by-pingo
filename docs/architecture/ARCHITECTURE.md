@@ -57,7 +57,53 @@ The "no ads" entitlement is **not** a fourth port. It is a property of the Andro
 
 ## Decisions
 
-Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app.
+Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app. D10 and D11 came with the learning-path pitch, from [[2026-12-13-open-japanese-data]] (`docs/research/2026-12-13-open-japanese-data/research.md`).
+
+### D11 — Path lessons are written in pt-BR only, for now
+
+**Status.** Proposed on 2026-12-13 with the learning-path pitch.
+
+**Context.**
+- D9 keeps editorial content (the guides, the hub guides, About) in pt-BR, and hides the hub guides in the English interface.
+- The path's lessons are editorial too: explanations of kana, particles and grammar, written for Brazilians. Writing each in two
+  languages doubles the work and the review, and a wrong explanation is worse than none.
+- Hiding the lessons in English would hide the path itself, which is the main way into the app.
+
+**Decision.**
+- Lesson prose and mnemonics are pt-BR only. Mnemonics are language-bound anyway: they lean on Portuguese words.
+- Everything else on the path follows D9: interface strings in both catalogues, and every Japanese example carries `pt-BR` and
+  `en` translations, as do quiz options that are not Japanese.
+- In the English interface, the path shows a one-line note that lesson text is in Portuguese for now.
+
+**Rules out.** Machine-translated lesson text. An English version of a lesson is written and reviewed as content, lesson by
+lesson, or not at all.
+
+### D10 — Open data under its own licence, in its own folder, loaded per level
+
+**Status.** Proposed on 2026-12-13 with the learning-path pitch.
+
+**Context.**
+- Going from zero to N1 needs about 8,300 words and 2,200 kanji. The standard lists are Jonathan Waller's (CC BY); the version
+  linked to JMdict is CC BY-SA 4.0, and KANJIDIC2, the source for kanji readings, is CC BY-SA 4.0 with an app-specific
+  attribution rule (a screen of its own).
+- The repo is proprietary ("Property of Pingo Concursos"), and the app is web plus an Android shell, where the first load matters.
+
+**Decision.**
+- A script in `scripts/` generates one JSON per JLPT level and kind (`vocab`, `kanji`) from the source files, which are kept with
+  their licences in `scripts/sources/`. The output goes to `artifacts/koto/src/data/open/`, which holds nothing hand-written
+  except its `LICENSE.md`. Generated files are never edited by hand: the fix goes in the source, an override table or the gloss
+  file, and the script runs again.
+- The generated files, and the pt-BR glosses written for Koto that are stored with them, are CC BY-SA 4.0. The app's code and
+  its original lessons stay under the repo's licence.
+- Every source is credited on `/creditos`, linked from the footer and from every screen that shows the data. KanjiVG, already
+  used for stroke order, is credited there too.
+- The app imports a level's files with a dynamic `import()`, so each level is its own chunk and is fetched only when opened.
+  The Android shell bundles every chunk, so offline keeps working.
+
+**Rules out.**
+- Copying text from sources without a licence (the Cure Dolly transcript is a reference and an external link only).
+- Mixing generated and hand-written data in one file, which would blur what the ShareAlike covers.
+- Shipping all levels in the main bundle.
 
 ### D9 — Interface language: pt-BR first, English typed against it
 
