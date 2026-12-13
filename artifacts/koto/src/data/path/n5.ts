@@ -790,7 +790,7 @@ export const n5: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'から depois de uma frase dá o motivo: “porque”, “como”. Diferente do “porque” do português, aqui o motivo vem sempre primeiro: primeiro o motivo com から, depois o que acontece por causa dele.',
+          text: 'から depois de uma frase dá o motivo: “porque”, “como”. Diferente do “porque” do português, aqui o motivo vem antes: primeiro o motivo com から, depois o que acontece por causa dele.',
         },
         {
           kind: 'examples',
