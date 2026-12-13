@@ -13,7 +13,6 @@
 1238780 | あおぐ | olhar para cima; respeitar, venerar; pedir (orientação, ajuda)
 1277420 | あか | sujeira (do corpo), encardido
 1149680 | あか | subfamília (biologia) | subfamily (taxonomy)
-1582390 | あかがね | cobre
 1351580 | あかし | prova, evidência
 1383440 | あかじ | déficit, prejuízo, ficar no vermelho
 1532220 | あかす | revelar (algo), divulgar; passar (a noite em claro)
@@ -23,7 +22,6 @@
 1532350 | あかるい | claro, iluminado; alegre; entendido (em algo)
 1352190 | あがり | subida, alta; renda, ganho; término, fim | rise, ascent; proceeds, income; finish, end
 1352290 | あがる | subir, aumentar; entrar (em casa); ficar nervoso
-1580270 | あきうど | comerciante, mercador
 1676080 | あきま | quarto vago, cômodo para alugar
 1436720 | あきらめ | resignação, conformismo
 1515580 | あきれる | ficar pasmo, ficar perplexo (com desaprovação)
@@ -51,7 +49,6 @@
 1311125 | あたし | eu (feminino, informal)
 1448780 | あたり | acerto, sucesso, prêmio; por … (cada) | hit, success, win; per …
 1448800 | あたりまえ | natural, óbvio, normal
-1581400 | あだびと | outra pessoa, estranho
 1612620 | あちこち | aqui e ali, por toda parte
 1483185 | あちら | lá, ali, aquele lado; aquela pessoa
 1612620-2 | あちらこちら | aqui e ali, por toda parte
@@ -1116,7 +1113,7 @@
 2848289 | こんぽん | raiz, base, fundamento, origem
 1270190 | ご | prefixo honorífico ou polido (ご…)
 1271260 | ごい | vocabulário
-1956270 | ごう | fosso (de castelo)
+1956270 | ごう | trincheira, abrigo (防空壕); fosso | trench, shelter (防空壕, air-raid shelter); moat
 1239320 | ごう | carma
 1284220 | ごう | número (de edição), edição; nº … (sufixo)
 1284550 | ごうい | acordo, consenso
@@ -1539,7 +1536,6 @@
 1352590 | じょうい | posição superior, primeiros lugares, nível mais alto
 1352670 | じょうえん | encenação, apresentação (de peça teatral) | staging, performance (of a play)
 1355720 | じょうか | área ao redor do castelo, cidade-castelo
-1580490 | じょうかく | passageiro
 1353020 | じょうくう | céu, espaço aéreo (acima de um local), grande altitude
 1353260 | じょうし | chefe, superior
 1580510 | じょうしょ | emoção, sentimento; atmosfera, charme (de um lugar)
@@ -2051,7 +2047,6 @@
 1435530 | ていぎ | definição
 1436380 | ていけい | parceria, cooperação, aliança (empresarial)
 1409480 | ていさい | aparência, apresentação; formato; decoro
-1436480 | ていし | escada de mão, escada
 1435650 | ていしょく | refeição completa (menu fixo), prato feito
 1436400 | ていじ | apresentação (de documento), exibição; proposta
 1436710 | ていせい | correção, retificação

@@ -6,10 +6,14 @@
  *   node scripts/src/jlpt-data/build.ts --check      fail if the files on disk are not what this would write
  *   node scripts/src/jlpt-data/build.ts --spellings  list the words shown with a spelling other than Waller's
  *
+ * The two extracts in scripts/sources come from extract-kanjidic.ts and extract-jmdict.ts; scripts/sources/README.md
+ * says how to refresh them each month.
+ *
  * The output is CC BY-SA 4.0, like JMdict and KANJIDIC2 (decision D10 in docs/architecture/ARCHITECTURE.md).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { UsuallyKanaExtract } from './extract-jmdict.ts';
 import type { KanjiExtract } from './extract-kanjidic.ts';
 import { kanaToRomaji } from './romaji.ts';
 import { GLOSSES, JLPT_LEVELS, REPO, SOURCES, readKanjiList, readPipeFile, readSpellings, readWordRows } from './sources.ts';
@@ -38,11 +42,26 @@ interface Kanji {
 
 const HAS_KANJI = /[㐀-鿿豈-﫿々]/;
 
+/** One JMdict entry can be on two levels with different readings, so a row is its id, kana and spelling. */
+const usuallyKanaKey = (row: { id: string; kana: string; kanji: string }) => `${row.id} ${row.kana} ${row.kanji}`;
+
+/** The words JMdict marks "usually written in kana", by row id (scripts/sources/jmdict, made by extract-jmdict.ts). */
+function readUsuallyKana(): Set<string> {
+  const extract = JSON.parse(readFileSync(join(SOURCES, 'jmdict', 'jlpt-usually-kana.json'), 'utf8')) as UsuallyKanaExtract;
+  const rows = JLPT_LEVELS.flatMap((level) => readWordRows(level)).filter((row) => row.kanji);
+  if (rows.length !== extract.rowsChecked) {
+    throw new Error(`The word lists changed since scripts/sources/jmdict/jlpt-usually-kana.json was made; rerun extract-jmdict.ts`);
+  }
+  return new Set(extract.usuallyKana.map((entry) => usuallyKanaKey(entry)));
+}
+
+const USUALLY_KANA = readUsuallyKana();
+
 function chooseSpelling(row: WordRow, rows: WordRow[], spellings: Map<string, string[]>): string {
   const correction = CORRECTIONS[row.id];
   if (correction) return correction.written;
   if (SPELLINGS[row.id]) return SPELLINGS[row.id];
-  if (KANA_WORDS.has(row.id) || !row.kanji) return row.kana;
+  if (USUALLY_KANA.has(usuallyKanaKey(row)) || KANA_WORDS.has(row.id) || !row.kanji) return row.kana;
   const listed = spellings.get(row.kana) ?? [];
   if (listed.includes(row.kanji)) return row.kanji;
   const otherWords = new Set(rows.filter((other) => other.kana === row.kana && other.id !== row.id).map((other) => other.kanji));
@@ -68,7 +87,7 @@ function buildWords(level: JlptLevel, problems: string[]): Word[] {
   const glosses = readGlosses(level);
   const words: Word[] = [];
   for (const row of rows) {
-    if (LEFT_OUT[row.id]) continue;
+    if (LEFT_OUT[`${level} ${row.id}`]) continue;
     const gloss = glosses.get(row.id);
     if (!gloss) {
       problems.push(`${level}: no pt-BR meaning for ${row.id} ${row.kana} (${row.kanji || 'kana'})`);

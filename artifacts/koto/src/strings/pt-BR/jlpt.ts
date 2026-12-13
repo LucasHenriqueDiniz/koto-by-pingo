@@ -92,7 +92,7 @@ export const jlpt = {
     sources: {
       waller: 'Escolher quais palavras e kanji entram em cada nível do JLPT.',
       yomitan: 'Ligar cada palavra da lista ao dicionário JMdict e escolher a grafia mais usada hoje.',
-      jmdict: 'Número de cada palavra no dicionário e as grafias possíveis.',
+      jmdict: 'Número de cada palavra no dicionário, as grafias possíveis e quais palavras se escrevem só em kana.',
       kanjidic: 'Leituras on e kun, número de traços e significado em inglês de cada kanji.',
       bluskyo: 'As listas de kanji do JLPT em formato de planilha.',
       kanjivg: 'A ordem dos traços mostrada nos exercícios de kana e kanji.',

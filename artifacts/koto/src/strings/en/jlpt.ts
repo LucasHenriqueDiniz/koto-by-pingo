@@ -93,7 +93,7 @@ export const jlpt: typeof source = {
     sources: {
       waller: 'Which words and kanji belong to each JLPT level.',
       yomitan: 'Linking each word on the list to JMdict and picking the spelling in use today.',
-      jmdict: "Each word's dictionary entry number and its possible spellings.",
+      jmdict: "Each word's dictionary entry number, its possible spellings, and which words are usually written in kana alone.",
       kanjidic: 'On and kun readings, stroke counts and English meanings of each kanji.',
       bluskyo: 'The JLPT kanji lists as spreadsheets.',
       kanjivg: 'The stroke order shown in the kana and kanji exercises.',

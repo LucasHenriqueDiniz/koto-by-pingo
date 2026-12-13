@@ -40,8 +40,9 @@ that is Japanese uses `sameInEveryLocale('は')`.
 `scripts/src/jlpt-data/build.ts` builds them from the open lists in `scripts/sources` and the pt-BR meanings in
 `scripts/src/jlpt-data/glosses/`; edit those and run `node scripts/src/jlpt-data/build.ts`.
 - A gloss line is `id | kana | pt-BR | English`; the English is optional and replaces Waller's when his is wrong.
-- Which spelling a word shows (kanji or kana) is decided in `spelling.ts`; `--spellings` lists every change from
-  Waller's spelling.
+- Which spelling a word shows (kanji or kana) is decided in `spelling.ts`: a word JMdict marks "usually kana" is
+  shown in kana, at every level, and the lists there cover the rest. `--spellings` lists every change from Waller's
+  spelling.
 - The sources are refreshed once a month, as the EDRDG licence asks: the steps are in `scripts/sources/README.md`
   ("Monthly update").
 
