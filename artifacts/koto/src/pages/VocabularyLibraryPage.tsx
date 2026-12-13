@@ -12,6 +12,7 @@ import { HUB_GUIDES } from '../data/hubGuides';
 import { getWordProgressMap } from '../services/progress/progress.local';
 import type { WordProgressRecord } from '../services/progress/progress.types';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { usePlatform } from '../contexts/PlatformContext';
 import { meaningIn } from '../strings/locale';
 
 /** Keyed by the stored category value; the labels live in the vocabulary catalogue. */
@@ -56,6 +57,7 @@ export function VocabularyLibraryPage() {
   const t = useStrings().vocabulary;
   const lib = t.library;
   const { locale } = useLocale();
+  const { speech } = usePlatform();
   const labelOf = (category: string) => categoryLabel(t.categories, category);
   const [query, setQuery] = useState('');
   const [level, setLevel] = useState('N5');
@@ -270,7 +272,11 @@ export function VocabularyLibraryPage() {
                       <span className="text-[11px] font-semibold px-2 py-0.5 bg-background border border-border rounded-full text-[--color-text-secondary] whitespace-nowrap">
                         {emoji} {labelOf(word.category)}
                       </span>
-                      <button className="w-7 h-7 rounded-full border border-border flex items-center justify-center text-[--color-text-secondary] hover:border-primary hover:text-primary hover:bg-accent transition-colors">
+                      <button
+                        onClick={() => speech.speak(word.kana, 0.85)}
+                        aria-label={t.wordList.listen(word.kana)}
+                        className="w-7 h-7 rounded-full border border-border flex items-center justify-center text-[--color-text-secondary] hover:border-primary hover:text-primary hover:bg-accent transition-colors"
+                      >
                         <MaterialIcon name="volume_up" size={16} />
                       </button>
                     </div>

@@ -72,6 +72,8 @@ export const kana = {
     almostAfter: '.',
     next: 'Próximo',
     check: 'Verificar',
+    /** The name of the listening mode's play button; it must not say which kana it plays. */
+    playSound: 'Tocar o som',
   },
   flashcards: {
     tapToReveal: 'Clique para revelar',

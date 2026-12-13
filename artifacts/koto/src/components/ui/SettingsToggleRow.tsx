@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Switch } from '@/components/ui/switch';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 
@@ -18,6 +19,11 @@ export function SettingsToggleRow({
   onCheckedChange,
   'data-testid': testId,
 }: SettingsToggleRowProps) {
+  // The switch is a bare button, so it takes its name and description from the text beside it.
+  const id = useId();
+  const labelId = `${id}-label`;
+  const descriptionId = `${id}-description`;
+
   return (
     <div className="flex items-center justify-between gap-4 py-3">
       <div className="flex items-center gap-3 min-w-0">
@@ -27,11 +33,17 @@ export function SettingsToggleRow({
           </div>
         )}
         <div className="min-w-0">
-          <p className="text-sm font-medium text-foreground">{label}</p>
-          {description && <p className="text-xs text-[--color-text-secondary]">{description}</p>}
+          <p id={labelId} className="text-sm font-medium text-foreground">{label}</p>
+          {description && <p id={descriptionId} className="text-xs text-[--color-text-secondary]">{description}</p>}
         </div>
       </div>
-      <Switch checked={checked} onCheckedChange={onCheckedChange} data-testid={testId} />
+      <Switch
+        checked={checked}
+        onCheckedChange={onCheckedChange}
+        aria-labelledby={labelId}
+        aria-describedby={description ? descriptionId : undefined}
+        data-testid={testId}
+      />
     </div>
   );
 }
