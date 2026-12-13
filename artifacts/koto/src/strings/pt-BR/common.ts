@@ -4,6 +4,7 @@ export const common = {
     'Você tem um treino em andamento. Sair agora vai descartar o progresso desta sessão. Deseja continuar?',
   nav: {
     home: 'Início',
+    path: 'Trilha',
     kana: 'Kana',
     kanji: 'Kanji',
     vocabulary: 'Vocabulário',
@@ -21,6 +22,7 @@ export const common = {
   bottomNav: {
     label: 'Navegação mobile',
     home: 'Início',
+    path: 'Trilha',
     kana: 'Kana',
     vocabulary: 'Vocab',
     exams: 'Provas',

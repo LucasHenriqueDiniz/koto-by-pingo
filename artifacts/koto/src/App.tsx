@@ -4,6 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AppLayout } from './components/layout/AppLayout';
 import { HomePage } from './pages/HomePage';
+import { PathPage } from './pages/PathPage';
+import { PathStepPage } from './pages/PathStepPage';
 import LandingPage from './pages/LandingPage';
 import { KanaHubPage } from './pages/KanaHubPage';
 import { KanaLearnPage } from './pages/KanaLearnPage';
@@ -57,6 +59,8 @@ function AppShellRoutes() {
     <AppLayout>
       <Switch>
         <Route path="/home" component={HomePage} />
+        <Route path="/trilha" component={PathPage} />
+        <Route path="/trilha/:level/:step" component={PathStepPage} />
         <Route path="/kana" component={KanaHubPage} />
         <Route path="/kana/aprender" component={KanaLearnPage} />
         <Route path="/kana/treinar" component={KanaTrainPage} />
