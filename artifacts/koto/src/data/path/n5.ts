@@ -15,6 +15,8 @@ export const n5: PathLevel = {
     en: 'The grammar of the first JLPT level: adjectives, verb forms, requests, wishes, invitations, reasons, counters and comparisons.',
   },
   tools: [
+    { href: '/vocabulario/jlpt/n5', label: { 'pt-BR': 'Estude o vocabulário do N5', en: 'Study the N5 vocabulary' } },
+    { href: '/vocabulario/jlpt/n5/estudar', label: { 'pt-BR': 'Revisão espaçada do N5', en: 'N5 spaced review' } },
     { href: '/kanji/aprender', label: { 'pt-BR': 'Kanji N5 e N4', en: 'N5 and N4 kanji' } },
     { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
     { href: '/simulados/jlpt-n5-mini', label: { 'pt-BR': 'Simulado N5', en: 'N5 mock exam' } },

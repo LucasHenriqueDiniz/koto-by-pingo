@@ -37,6 +37,7 @@ export const jlpt: typeof source = {
     otherLevels: 'Other levels',
     levelLink: (level: string, words: number, kanji: number) => `JLPT ${level}: ${words} words, ${kanji} kanji`,
     practiceVocabulary: 'Practise vocabulary',
+    grammarLink: (level: string) => `${level} grammar on the path`,
     practiceKanji: 'Practise kanji',
     studyLink: 'Study with spaced review',
   },

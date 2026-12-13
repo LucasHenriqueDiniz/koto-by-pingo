@@ -36,6 +36,7 @@ export const jlpt = {
     otherLevels: 'Outros níveis',
     levelLink: (level: string, words: number, kanji: number) => `JLPT ${level}: ${words} palavras, ${kanji} kanji`,
     practiceVocabulary: 'Treinar vocabulário',
+    grammarLink: (level: string) => `Gramática do ${level} na trilha`,
     practiceKanji: 'Treinar kanji',
     studyLink: 'Estudar com revisão espaçada',
   },

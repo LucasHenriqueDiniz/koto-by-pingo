@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link } from 'wouter';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
@@ -24,6 +24,12 @@ export function PathPage() {
   const t = useStrings().path;
   const { locale } = useLocale();
   usePageSEO(t.page.seoTitle, t.page.seoDescription);
+
+  // /trilha#path-level-n5, linked from the JLPT list pages: a link inside the app does not scroll by itself.
+  useEffect(() => {
+    const target = window.location.hash.slice(1);
+    if (target) document.getElementById(target)?.scrollIntoView();
+  }, []);
 
   const steps = useMemo(() => allPathSteps(), []);
   const statuses = useMemo(() => getPathStepStatuses(steps.map(s => s.step)), [steps]);
@@ -99,7 +105,7 @@ export function PathPage() {
                   {level.badge}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 id={`path-level-${level.id}`} className="font-heading text-lg font-bold text-foreground leading-snug">
+                  <h2 id={`path-level-${level.id}`} className="scroll-mt-36 lg:scroll-mt-24 font-heading text-lg font-bold text-foreground leading-snug">
                     {level.title[locale]}
                   </h2>
                   <p className="text-sm text-[--color-text-secondary] leading-relaxed">{level.summary[locale]}</p>

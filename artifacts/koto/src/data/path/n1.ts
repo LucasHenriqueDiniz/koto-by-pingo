@@ -16,6 +16,8 @@ export const n1: PathLevel = {
     en: 'The grammar of the last level, nearly all of it written or very formal: “as soon as”, “once…”, formal concession, feelings that cannot be held back, extremes, purpose and prohibition, contrast, tendencies, cause, and the expressions of speeches, notices and news. You will read much of it more often than you say it.',
   },
   tools: [
+    { href: '/vocabulario/jlpt/n1', label: { 'pt-BR': 'Estude o vocabulário do N1', en: 'Study the N1 vocabulary' } },
+    { href: '/vocabulario/jlpt/n1/estudar', label: { 'pt-BR': 'Revisão espaçada do N1', en: 'N1 spaced review' } },
     { href: '/kanji/treinar', label: { 'pt-BR': 'Treino de kanji', en: 'Kanji practice' } },
     { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
   ],
