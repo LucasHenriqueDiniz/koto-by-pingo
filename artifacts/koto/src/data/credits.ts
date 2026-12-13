@@ -14,6 +14,14 @@ export interface CreditedSource {
 
 const CC_BY_SA_4 = { licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' };
 
+/** The pages the EDRDG's sample acknowledgement links (https://www.edrdg.org/edrdg/sample.html). */
+export const EDRDG_LINKS = {
+  group: 'https://www.edrdg.org/',
+  licence: 'https://www.edrdg.org/edrdg/licence.html',
+  jmdict: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project',
+  kanjidic: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project',
+};
+
 export const CREDITED_SOURCES: CreditedSource[] = [
   // Waller's page states "Creative Commons BY" without a version, so the link is to the page itself.
   {
@@ -35,15 +43,17 @@ export const CREDITED_SOURCES: CreditedSource[] = [
     id: 'jmdict',
     name: 'JMdict',
     author: 'Electronic Dictionary Research and Development Group',
-    url: 'https://www.edrdg.org/jmdict/j_jmdict.html',
-    ...CC_BY_SA_4,
+    url: EDRDG_LINKS.jmdict,
+    licence: CC_BY_SA_4.licence,
+    licenceUrl: EDRDG_LINKS.licence,
   },
   {
     id: 'kanjidic',
     name: 'KANJIDIC2',
     author: 'Electronic Dictionary Research and Development Group',
-    url: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project',
-    ...CC_BY_SA_4,
+    url: EDRDG_LINKS.kanjidic,
+    licence: CC_BY_SA_4.licence,
+    licenceUrl: EDRDG_LINKS.licence,
   },
   {
     id: 'bluskyo',

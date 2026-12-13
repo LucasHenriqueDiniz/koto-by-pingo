@@ -14,6 +14,9 @@ export const jlpt: typeof source = {
     howToUse:
       'Use the list to check what you are missing, not to memorise top to bottom: words are much easier once you meet them in sentences.',
     creditsLink: 'Sources and licences',
+    dataCredit:
+      'Dictionary data: JMdict and KANJIDIC2, from the Electronic Dictionary Research and Development Group (EDRDG), under the CC BY-SA 4.0 licence.',
+    dataCreditLink: 'Credits and licences',
     loading: 'Loading the list…',
     loadError: 'Could not load the list. Check your connection and try again.',
     retry: 'Try again',
@@ -95,8 +98,14 @@ export const jlpt: typeof source = {
       bluskyo: 'The JLPT kanji lists as spreadsheets.',
       kanjivg: 'The stroke order shown in the kana and kanji exercises.',
     },
-    edrdgStatement:
-      'This site uses the JMdict and KANJIDIC2 dictionary files. These files are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group’s licence.',
+    edrdg: {
+      before: 'This site uses the ',
+      between: ' and ',
+      afterFiles: ' dictionary files. These files are the property of the ',
+      afterGroup: ', and are used in conformance with the ',
+      licence: 'Group’s licence',
+      end: '.',
+    },
     oursTitle: 'What Koto wrote',
     oursBody:
       'The Portuguese meanings on the JLPT lists were written for Koto and, like the data they sit with, are under the CC BY-SA 4.0 licence: anyone may copy and adapt them, as long as they give credit and share under the same licence. Koto’s lessons, mnemonics, exercises and guides are Koto’s own.',
