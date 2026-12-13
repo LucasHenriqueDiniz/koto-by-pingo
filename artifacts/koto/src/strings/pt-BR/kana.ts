@@ -81,6 +81,8 @@ export const kana = {
   },
   listening: {
     prompt: 'Ouça e escolha o kana correto',
+    /** The play button's accessible name; it must not say which kana it is. */
+    play: 'Tocar o som',
   },
   multipleChoice: {
     prompt: 'Escolha o romaji correto',

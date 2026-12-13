@@ -70,6 +70,7 @@ export function ListeningMode({ items }: ListeningModeProps) {
         <button
           onClick={speak}
           disabled={speaking}
+          aria-label={t.listening.play}
           className="w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-lg active:scale-95 transition-transform disabled:opacity-70"
           data-testid="kana-listening-play-btn"
         >
