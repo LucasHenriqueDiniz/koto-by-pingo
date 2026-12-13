@@ -35,6 +35,7 @@ export const common = {
     privacy: 'Privacidade',
     terms: 'Termos',
     contact: 'Contato',
+    credits: 'Créditos',
   },
   notFound: {
     seoTitle: 'Página não encontrada',

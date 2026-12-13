@@ -53,7 +53,8 @@ function seededRandom(seed) {
   };
 }
 
-const { render } = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href);
+const { render, prepare } = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href);
+await prepare();
 
 for (const route of ROUTES) {
   Math.random = seededRandom(42);
