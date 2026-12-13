@@ -6,6 +6,7 @@ import { createWebReminders } from "./adapters/web/reminders";
 import { createWebSpeech } from "./adapters/web/speech";
 import { LocaleProvider } from "./contexts/LocaleContext";
 import { PlatformProvider } from "./contexts/PlatformContext";
+import { isJlptListLevel, loadJlptList } from "./data/jlptLists";
 import { getSettings } from "./services/settings/settings.local";
 import { pickLocale } from "./strings/locale";
 import type { Platform } from "./ports/platform";
@@ -30,12 +31,25 @@ if (!PUBLISHABLE_KEY) {
   throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY");
 }
 
-createRoot(document.getElementById("root")!).render(
-  <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/">
-    <PlatformProvider platform={platform}>
-      <LocaleProvider initialLocale={initialLocale} deviceLanguages={deviceLanguages}>
-        <App />
-      </LocaleProvider>
-    </PlatformProvider>
-  </ClerkProvider>,
-);
+/**
+ * Data a prerendered page shows that the bundle loads on demand. The static HTML of
+ * /vocabulario/jlpt/<level> carries the whole list, and createRoot replaces that markup: if the list
+ * were not loaded first, it would vanish behind "Carregando a lista…" and come back. A failed load
+ * is left to the page, which shows its own error and retry.
+ */
+async function loadPrerenderedData(pathname: string): Promise<void> {
+  const level = /^\/vocabulario\/jlpt\/([^/]+)/.exec(pathname)?.[1];
+  if (isJlptListLevel(level)) await loadJlptList(level).catch(() => undefined);
+}
+
+void loadPrerenderedData(window.location.pathname).then(() => {
+  createRoot(document.getElementById("root")!).render(
+    <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/">
+      <PlatformProvider platform={platform}>
+        <LocaleProvider initialLocale={initialLocale} deviceLanguages={deviceLanguages}>
+          <App />
+        </LocaleProvider>
+      </PlatformProvider>
+    </ClerkProvider>,
+  );
+});
