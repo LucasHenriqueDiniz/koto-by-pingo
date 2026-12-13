@@ -4,7 +4,8 @@ import { exams } from './exams';
 import { kana } from './kana';
 import { kanji } from './kanji';
 import { landing } from './landing';
+import { path } from './path';
 import { vocabulary } from './vocabulary';
 
 /** The source catalogue: its shape is the type every other locale must match. */
-export const ptBR = { app, common, exams, kana, kanji, landing, vocabulary };
+export const ptBR = { app, common, exams, kana, kanji, landing, path, vocabulary };

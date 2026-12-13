@@ -1,0 +1,77 @@
+import type { path as source } from '../pt-BR/path';
+
+export const path: typeof source = {
+  page: {
+    seoTitle: 'Japanese learning path: from zero to the JLPT',
+    seoDescription:
+      'Learn Japanese in order: hiragana and katakana with memory aids, then sentences, kanji and vocabulary towards JLPT N5 and N4.',
+    title: 'Path',
+    description: 'From zero to the JLPT, one step at a time.',
+    intro:
+      'Follow the steps in order. Each step explains a little and then asks you to practise; it only counts as done once you show you have learned it. If you already know something, skip ahead to where you are.',
+    nextUp: 'Next step',
+    continue: 'Continue',
+    start: 'Start',
+    allDone: 'You have finished every step available. Keep reviewing with each level’s tools.',
+    levelProgress: (done: number, total: number) => `${done} of ${total} steps`,
+    toolsHeading: 'Tools for this level',
+    lessonLanguageNote:
+      'Lesson texts and memory aids are written in Portuguese for now. The drills, examples and quizzes are in English.',
+  },
+  status: {
+    done: 'Done',
+    next: 'Next',
+    todo: 'To do',
+    testedOut: 'Already known',
+    kanaProgress: (mastered: number, total: number) => `${mastered}/${total} kana mastered`,
+    bestScore: (score: number) => `Best score: ${score}%`,
+  },
+  kinds: {
+    kana: 'Kana',
+    lesson: 'Lesson',
+  },
+  step: {
+    back: 'Back to the path',
+    notFoundTitle: 'Step not found',
+    notFoundText: 'This step does not exist or has moved.',
+    seoTitle: (title: string) => `${title} — Path`,
+    characters: 'The kana in this step',
+    strokes: 'Stroke order',
+    strokesOf: (character: string) => `Stroke order of ${character}`,
+    strokesHint: 'Watch the animation and write along on paper.',
+    example: 'Example',
+    listen: (text: string) => `Listen to ${text}`,
+    practiceHeading: 'Practise',
+    practiceIntro:
+      'Practise only this step’s kana. Every answer counts towards your progress; the step is complete once all of them are mastered.',
+    startPractice: 'Start practising',
+    stopPractice: 'Stop practising',
+    modes: {
+      multiple_choice: 'Multiple choice',
+      typing: 'Typing',
+      listening: 'Listening',
+    },
+    doneTitle: 'Step complete!',
+    doneText: 'Well done. Move on to the next step whenever you like; what you learned keeps coming back in reviews.',
+    nextStep: 'Next step',
+    backToPath: 'See the path',
+    furtherReading: 'Going further',
+  },
+  quiz: {
+    heading: 'Quick quiz',
+    intro: (count: number, pass: number) => `${count} questions. Score ${pass}% or more to complete the step.`,
+    start: 'Start the quiz',
+    question: (n: number, total: number) => `Question ${n} of ${total}`,
+    check: 'Check',
+    next: 'Next',
+    finish: 'See result',
+    correct: 'Correct!',
+    wrong: 'Not this time.',
+    answerWas: 'Right answer:',
+    resultTitle: (score: number) => `You scored ${score}%`,
+    passed: 'Step complete. You can move on to the next one.',
+    failed: 'Not yet. Reread the lesson and try again; the questions you missed are below.',
+    retry: 'Try again',
+    review: 'Review my mistakes',
+  },
+};

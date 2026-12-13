@@ -14,6 +14,7 @@
 | `sessions` | `StudySessionRecord[]` |
 | `tracing_practice` | `Record<kanaId, number>`: times "mark as practised" was hit |
 | `remote_sync` | `boolean`: local progress was already pushed to the account |
+| `path_progress` | `Record<stepId, PathStepRecord>`: best quiz score, first completion and tested-out flag per step of the path (`/trilha`). Kana steps store nothing here unless tested out; their state comes from `kana_progress`. Not synced to the account |
 
 **Settings** (`services/settings/settings.local.ts`)
 

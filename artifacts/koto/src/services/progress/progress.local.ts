@@ -18,6 +18,8 @@ import type {
 import type { WordAttemptInput, WeakReason } from '../../types/vocabulary';
 import type { KanaGroup, KanaTrainingMode } from '../../types/kana';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../../types/kanji';
+import type { PathStep, PathStepRecord } from '../../types/path';
+import { PASS_SCORE } from '../../data/path';
 
 const KEYS = {
   KANA: 'kana_progress',
@@ -28,6 +30,7 @@ const KEYS = {
   SESSIONS: 'sessions',
   TRACING: 'tracing_practice',
   REMOTE_SYNC: 'remote_sync',
+  PATH: 'path_progress',
 } as const;
 
 // ---------- KANA ----------
@@ -618,6 +621,64 @@ export function recordTracingPractice(kanaId: string): void {
   const map = getTracingPracticeMap();
   map[kanaId] = (map[kanaId] ?? 0) + 1;
   storageSet(KEYS.TRACING, map);
+}
+
+// ---------- LEARNING PATH ----------
+/** Per-step record of the path at /trilha: best quiz score, first completion, tested out. */
+export function getPathProgress(): Record<string, PathStepRecord> {
+  return storageGet<Record<string, PathStepRecord>>(KEYS.PATH) ?? {};
+}
+
+/** Saves a lesson quiz result (0–100): keeps the best score and dates the first pass. */
+export function recordPathQuiz(stepId: string, score: number): PathStepRecord {
+  const progress = getPathProgress();
+  const previous = progress[stepId] ?? {};
+  const record: PathStepRecord = {
+    ...previous,
+    bestScore: Math.max(previous.bestScore ?? 0, score),
+  };
+  if (!record.completedAt && score >= PASS_SCORE) record.completedAt = new Date().toISOString();
+  progress[stepId] = record;
+  storageSet(KEYS.PATH, progress);
+  return record;
+}
+
+export interface PathStepStatus {
+  done: boolean;
+  /** Kana steps: how many of the step's kana are mastered. Lesson steps: 0. */
+  mastered: number;
+  /** Kana steps: how many kana the step has. Lesson steps: 0. */
+  total: number;
+  bestScore?: number;
+  testedOut: boolean;
+}
+
+/**
+ * The state of each step, keyed by step id. A kana step is done when every kana is mastered (the module-wide
+ * criterion: ≥ 5 attempts, ≥ 85%); a lesson step when its best quiz score reaches PASS_SCORE. A step the placement
+ * test marked as tested out is done either way. Reads storage once for the whole list.
+ */
+export function getPathStepStatuses(steps: PathStep[]): Record<string, PathStepStatus> {
+  const records = getPathProgress();
+  const kanaStats = getKanaStatsMap();
+  const isMastered = (id: string) => {
+    const s = kanaStats[id];
+    return !!s && s.attempts >= 5 && s.correct / s.attempts >= 0.85;
+  };
+  const statuses: Record<string, PathStepStatus> = {};
+  for (const step of steps) {
+    const record = records[step.id] ?? {};
+    const testedOut = record.testedOut === true;
+    if (step.kind === 'kana') {
+      const mastered = step.kanaIds.filter(isMastered).length;
+      const total = step.kanaIds.length;
+      statuses[step.id] = { done: testedOut || mastered === total, mastered, total, testedOut };
+    } else {
+      const bestScore = record.bestScore;
+      statuses[step.id] = { done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut };
+    }
+  }
+  return statuses;
 }
 
 // ---------- RESET ----------

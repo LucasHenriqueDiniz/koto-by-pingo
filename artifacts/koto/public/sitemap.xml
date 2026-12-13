@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://koto-by-pingo.pages.dev/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/como-se-escreve</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/hiragana-1</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/hiragana-2</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/hiragana-3</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/hiragana-4</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/hiragana-5</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/hiragana-sinais</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/hiragana-combinacoes</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/pausa-e-vogais-longas</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/katakana-1</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/katakana-2</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/katakana-sinais</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/katakana-combinacoes</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://koto-by-pingo.pages.dev/trilha/nivel-0/katakana-palavras-de-fora</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://koto-by-pingo.pages.dev/kana</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://koto-by-pingo.pages.dev/kana/aprender</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://koto-by-pingo.pages.dev/kanji</loc><lastmod>2026-12-09</lastmod></url>
