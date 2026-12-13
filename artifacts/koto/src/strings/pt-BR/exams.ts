@@ -20,7 +20,7 @@ export const exams = {
   hub: {
     seoTitle: 'Mini simulados inspirados no JLPT',
     seoDescription:
-      'Mini simulados não oficiais inspirados no JLPT N5 e N4, com vocabulário, leitura e gramática e a explicação de cada resposta.',
+      'Mini simulados não oficiais inspirados no JLPT, do N5 ao N1, com vocabulário, leitura e gramática e a explicação de cada resposta.',
     title: 'Simulados JLPT',
     description: 'Teste seu nível com mini simulados inspirados no JLPT.',
     inspired: 'Inspirado no JLPT',

@@ -20,6 +20,7 @@ export const n1: PathLevel = {
     { href: '/vocabulario/jlpt/n1/estudar', label: { 'pt-BR': 'Revisão espaçada do N1', en: 'N1 spaced review' } },
     { href: '/kanji/treinar', label: { 'pt-BR': 'Treino de kanji', en: 'Kanji practice' } },
     { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
+    { href: '/simulados/jlpt-n1-mini', label: { 'pt-BR': 'Simulado N1', en: 'N1 mock exam' } },
   ],
   steps: [
     // ---------------------------------------------------------------- time: as soon as, once, from then on
