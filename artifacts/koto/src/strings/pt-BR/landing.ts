@@ -122,7 +122,7 @@ export const landing = {
         description: 'Typing, flashcards, listening, quiz, matching. Escolha como aprender.',
       },
       charts: {
-        title: 'Progresso visível',
+        title: 'Gráficos e meta diária',
         description: 'Gráficos reais, estatísticas por grupo/caractere, meta diária.',
       },
     },
@@ -149,7 +149,7 @@ export const landing = {
       },
       savedProgress: {
         question: 'Meu progresso fica salvo?',
-        answer: 'Sim, tudo fica salvo no seu dispositivo. Se fazer login, sincroniza com sua conta.',
+        answer: 'Sim, tudo fica salvo no seu dispositivo. Se você fizer login, ele sincroniza com sua conta.',
       },
       level: {
         question: 'Para qual nível de japonês?',

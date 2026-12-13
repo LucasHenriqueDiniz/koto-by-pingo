@@ -23,14 +23,16 @@ export const PageMetaCollector = createContext<PageMeta | null>(null);
  * effect never runs during the prerender.
  */
 export function usePageSEO(title?: string, description?: string, options: { notFound?: boolean } = {}): void {
+  const notFound = options.notFound ?? false;
   const collector = useContext(PageMetaCollector);
   if (collector) {
     collector.title = title;
     collector.description = description;
-    collector.notFound = options.notFound ?? false;
+    collector.notFound = notFound;
   }
 
+  // A "not found" state asks search engines not to index it (updatePageSEO).
   useEffect(() => {
-    updatePageSEO(title, description);
-  }, [title, description]);
+    updatePageSEO(title, description, { noindex: notFound });
+  }, [title, description, notFound]);
 }

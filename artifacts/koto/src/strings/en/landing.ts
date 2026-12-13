@@ -116,7 +116,7 @@ export const landing: typeof source = {
         description: 'Typing, flashcards, listening, quiz, matching. Choose how you learn.',
       },
       charts: {
-        title: 'Visible progress',
+        title: 'Charts and a daily goal',
         description: 'Real charts, stats by group and character, a daily goal.',
       },
     },
