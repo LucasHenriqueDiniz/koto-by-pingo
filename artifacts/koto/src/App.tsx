@@ -20,6 +20,8 @@ import { KanjiStatsPage } from './pages/KanjiStatsPage';
 import { KanjiSettingsPage } from './pages/KanjiSettingsPage';
 import { VocabularyPage } from './pages/VocabularyPage';
 import { VocabularyLibraryPage } from './pages/VocabularyLibraryPage';
+import { JlptListPage } from './pages/JlptListPage';
+import { JlptStudyPage } from './pages/JlptStudyPage';
 import { ExamsPage } from './pages/ExamsPage';
 import { ExamDetailPage } from './pages/ExamDetailPage';
 import { GuidesPage } from './pages/GuidesPage';
@@ -29,6 +31,7 @@ import { AboutPage } from './pages/AboutPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
 import { ContactPage } from './pages/ContactPage';
+import { CreditsPage } from './pages/CreditsPage';
 import { LoginPage } from './pages/LoginPage';
 import { SettingsPage } from './pages/SettingsPage';
 import NotFound from '@/pages/not-found';
@@ -79,6 +82,8 @@ function AppShellRoutes() {
         <Route path="/guias/:slug" component={GuidePage} />
         <Route path="/vocabulario" component={VocabularyLibraryPage} />
         <Route path="/vocabulario/treinar" component={VocabularyPage} />
+        <Route path="/vocabulario/jlpt/:level/estudar" component={JlptStudyPage} />
+        <Route path="/vocabulario/jlpt/:level" component={JlptListPage} />
         <Route path="/simulados" component={ExamsPage} />
         <Route path="/simulados/:slug" component={ExamDetailPage} />
         <Route path="/progresso" component={DashboardPage} />
@@ -87,6 +92,7 @@ function AppShellRoutes() {
         <Route path="/privacidade" component={PrivacyPage} />
         <Route path="/termos" component={TermsPage} />
         <Route path="/contato" component={ContactPage} />
+        <Route path="/creditos" component={CreditsPage} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>

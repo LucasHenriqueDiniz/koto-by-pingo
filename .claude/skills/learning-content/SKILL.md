@@ -36,6 +36,15 @@ that is Japanese uses `sameInEveryLocale('は')`.
 
 **`kanaWords.ts`**: hiragana words for the word-builder mode; `kanaIds` spell the word in order.
 
+**`open/jlpt/<level>/{words,kanji}.json`**: generated, never edited by hand, and CC BY-SA 4.0 (decision D10).
+`scripts/src/jlpt-data/build.ts` builds them from the open lists in `scripts/sources` and the pt-BR meanings in
+`scripts/src/jlpt-data/glosses/`; edit those and run `node scripts/src/jlpt-data/build.ts`.
+- A gloss line is `id | kana | pt-BR | English`; the English is optional and replaces Waller's when his is wrong.
+- Which spelling a word shows (kanji or kana) is decided in `spelling.ts`; `--spellings` lists every change from
+  Waller's spelling.
+- The sources are refreshed once a month, as the EDRDG licence asks: the steps are in `scripts/sources/README.md`
+  ("Monthly update").
+
 The pt-BR text is the source, written for Brazilian beginners. The English is written for an English speaker
 learning Japanese, not translated word for word.
 
@@ -46,10 +55,12 @@ Both run from the repo root, with no install:
 ```bash
 node .claude/skills/learning-content/scripts/validate-content.mjs
 node artifacts/koto/scripts/count-missing-translations.mjs
+node scripts/src/jlpt-data/build.ts --check
 ```
 
 The first checks ids, links between files, category labels and answer keys; a warning is a kanji link worth
-adding. The second finds empty English. Then run the app's `build`, which checks the types.
+adding. The second finds empty English. The third fails when a JLPT word has no pt-BR meaning or the generated
+files are not what the generator writes. Then run the app's `build`, which checks the types.
 
 No script can judge the Japanese. When a reading, a meaning or a JLPT level is not certain, say which item in
 the report instead of shipping it as settled.

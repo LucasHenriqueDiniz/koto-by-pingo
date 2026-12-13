@@ -26,6 +26,7 @@ export function Footer() {
             { href: '/privacidade', label: footer.privacy, testId: 'privacidade' },
             { href: '/termos', label: footer.terms, testId: 'termos' },
             { href: '/contato', label: footer.contact, testId: 'contato' },
+            { href: '/creditos', label: footer.credits, testId: 'creditos' },
           ].map(link => (
             <Link
               key={link.href}

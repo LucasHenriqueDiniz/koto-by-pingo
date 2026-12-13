@@ -14,6 +14,7 @@ import type { WordProgressRecord } from '../services/progress/progress.types';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
 import { meaningIn } from '../strings/locale';
+import { JLPT_LISTS } from '../data/jlptLists';
 
 /** Keyed by the stored category value; the labels live in the vocabulary catalogue. */
 const categoryEmoji: Record<string, string> = {
@@ -55,6 +56,7 @@ const STATUS_STYLES: Record<Status, { strip: string; badge: string }> = {
 
 export function VocabularyLibraryPage() {
   const t = useStrings().vocabulary;
+  const jlptStrings = useStrings().jlpt;
   const lib = t.library;
   const { locale } = useLocale();
   const { speech } = usePlatform();
@@ -153,6 +155,27 @@ export function VocabularyLibraryPage() {
               <div className="font-heading text-2xl font-extrabold text-background/40">{newCount}</div>
               <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">{lib.stats.new}</div>
             </div>
+          </div>
+        </section>
+
+        {/* The full generated JLPT lists, one page per level */}
+        <section className="bg-card border border-card-border rounded-2xl p-5 flex flex-col md:flex-row md:items-center gap-4" data-testid="vocab-jlpt-lists">
+          <div className="flex-1">
+            <h2 className="font-heading text-base font-bold text-foreground">{jlptStrings.library.title}</h2>
+            <p className="text-sm text-[--color-text-secondary]">{jlptStrings.library.body}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {JLPT_LISTS.map(list => (
+              <Link
+                key={list.level}
+                href={`/vocabulario/jlpt/${list.level}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border bg-background text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
+                data-testid={`vocab-jlpt-list-${list.level}`}
+              >
+                <MaterialIcon name="list_alt" size={16} />
+                {jlptStrings.list.levelLink(list.level.toUpperCase(), list.words, list.kanji)}
+              </Link>
+            ))}
           </div>
         </section>
 

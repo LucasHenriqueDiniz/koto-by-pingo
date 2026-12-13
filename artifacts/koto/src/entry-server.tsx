@@ -10,6 +10,7 @@ import { PageMetaCollector, type PageMeta } from './hooks/usePageSEO';
 import { pageDescription, pageTitle } from './utils/seo';
 import type { Platform } from './ports/platform';
 import { DEFAULT_LOCALE, type Locale } from './strings/locale';
+import { preloadJlptLists } from './data/jlptLists';
 import { loadPathPages } from './pages/PathRoutes';
 
 /**
@@ -31,7 +32,7 @@ const platform: Platform = {
  * Call once before rendering.
  */
 export async function prepare(): Promise<void> {
-  await loadPathPages();
+  await Promise.all([preloadJlptLists(), loadPathPages()]);
 }
 
 export interface RenderedPage {
