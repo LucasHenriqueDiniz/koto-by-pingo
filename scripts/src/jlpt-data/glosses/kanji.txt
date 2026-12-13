@@ -1,4 +1,4 @@
-# pt-BR meanings for the JLPT N5 and N4 kanji, written for Koto. CC BY-SA 4.0, with the generated data (decision D10).
+# pt-BR meanings for the JLPT N5, N4 and N3 kanji, written for Koto. CC BY-SA 4.0, with the generated data (decision D10).
 # One line per kanji: kanji | pt-BR meaning. Short: the senses a learner meets first, separated by commas.
 日 | dia, sol, Japão
 一 | um
@@ -245,3 +245,370 @@
 妹 | irmã mais nova
 姉 | irmã mais velha
 漢 | China, chinês
+政 | política, governo
+議 | debate, discussão, deliberação
+民 | povo, nação
+連 | levar junto, ligar, sequência
+対 | contra, oposto, em relação a
+部 | parte, departamento, clube
+合 | combinar, juntar, encaixar
+市 | cidade, mercado
+内 | dentro, interior
+相 | mútuo, um ao outro, ministro
+定 | decidir, fixar, determinar
+回 | vez, girar, rodada
+選 | escolher, eleger
+米 | arroz, América (EUA)
+実 | realidade, verdade, fruto
+関 | relação, envolver-se, barreira
+決 | decidir, determinar
+全 | todo, inteiro, completo
+表 | superfície, tabela, expressar
+戦 | guerra, batalha, lutar
+経 | passar por, administrar, sutra
+最 | o mais, máximo
+現 | atual, presente, aparecer
+調 | investigar, tom, ajustar
+化 | transformar-se, mudança, -ização
+当 | acertar, adequado, em questão
+約 | promessa, cerca de, resumir
+首 | pescoço, chefe, principal
+法 | lei, método, regra
+性 | natureza, sexo, gênero
+要 | precisar, essencial, ponto principal
+制 | sistema, controlar, regra
+治 | governar, curar, acalmar
+務 | tarefa, dever, função
+成 | tornar-se, realizar, formar
+期 | período, prazo, época
+取 | pegar, tirar, obter
+都 | capital, metrópole
+和 | harmonia, paz, japonês
+機 | máquina, oportunidade, avião
+平 | plano, paz, igual
+加 | adicionar, aumentar, juntar-se
+受 | receber, aceitar
+続 | continuar, sequência
+進 | avançar, progredir
+数 | número, contar, vários
+記 | registrar, anotar
+初 | primeira vez, início, primeiro
+指 | dedo, apontar, indicar
+権 | direito, poder, autoridade
+支 | apoiar, ramo, pagar
+産 | dar à luz, produzir, produto
+点 | ponto, pontuação, acender
+報 | notícia, informar, recompensa
+済 | terminar, resolver, quitar
+活 | vida, atividade, vivo
+原 | campo, origem, original
+共 | juntos, ambos, comum
+得 | obter, ganhar, vantagem
+解 | resolver, desfazer, entender
+交 | cruzar, trocar, misturar
+資 | recursos, capital, material
+予 | de antemão, prévio
+向 | voltar-se para, direção, outro lado
+際 | ocasião, beira
+勝 | vencer, vitória, superar
+面 | rosto, superfície, lado
+告 | anunciar, informar
+反 | contra, anti-, oposto
+判 | julgar, julgamento, carimbo
+認 | reconhecer, admitir, aprovar
+参 | participar, visitar, ir ou vir (humilde)
+利 | vantagem, lucro, utilidade
+組 | grupo, montar, turma
+信 | acreditar, confiança, mensagem
+在 | existir, estar (em um lugar)
+件 | caso, assunto, item
+側 | lado, ao lado
+任 | encarregar, responsabilidade, mandato
+引 | puxar, subtrair, citar
+求 | pedir, buscar, exigir
+所 | lugar, local
+次 | próximo, seguinte, ordem
+昨 | ontem, anterior
+論 | argumento, discussão, teoria
+官 | funcionário público, governo
+増 | aumentar, acrescentar
+係 | encarregado, relação
+感 | sentir, sentimento, sensação
+情 | sentimento, emoção, circunstâncias
+投 | arremessar, lançar, investir
+示 | mostrar, indicar
+変 | mudar, estranho, incomum
+打 | bater, golpear
+直 | consertar, direto, honesto
+両 | ambos, os dois
+式 | cerimônia, estilo, fórmula
+確 | certo, confirmar, exato
+果 | fruta, resultado, cumprir
+容 | conter, conteúdo, aparência
+必 | certamente, sem falta, necessário
+演 | encenar, atuar, apresentação
+歳 | anos (de idade), idade, ano
+争 | disputar, competir, brigar
+談 | conversar, conversa
+能 | capacidade, habilidade, teatro nô
+位 | posição, colocação, cerca de
+置 | colocar, pôr, deixar
+流 | fluir, corrente, estilo
+格 | nível, status, padrão
+疑 | duvidar, suspeitar, dúvida
+過 | passar, exceder, erro
+局 | repartição, departamento, emissora
+放 | soltar, liberar, emitir
+常 | normal, habitual, sempre
+状 | estado, situação, carta (documento)
+球 | bola, esfera, globo
+職 | emprego, cargo, ocupação
+与 | dar, conceder, participar
+供 | oferecer, fornecer, acompanhar
+役 | papel, função, cargo
+構 | estrutura, postura, importar-se
+割 | dividir, quebrar, proporção
+費 | despesa, custo, gastar
+付 | anexar, prender, acrescentar
+由 | motivo, razão, origem
+説 | explicar, teoria, opinião
+難 | difícil, dificuldade, desastre
+優 | gentil, excelente, ator
+夫 | marido, homem
+収 | receber, recolher, renda
+断 | recusar, cortar, decidir
+石 | pedra
+違 | diferir, diferença, errado
+消 | apagar, desligar, desaparecer
+神 | deus, divindade, espírito
+番 | vez, número (ordem), vigia
+規 | regra, norma, padrão
+術 | técnica, arte, meio
+備 | preparar, equipar, provisão
+宅 | casa, residência, lar
+害 | dano, prejuízo, mal
+配 | distribuir, entregar, repartir
+警 | advertir, alertar, vigiar
+育 | criar, crescer, educar
+席 | assento, lugar
+訪 | visitar
+乗 | embarcar, andar (de veículo)
+残 | sobrar, restar, ficar
+想 | pensamento, ideia, imaginar
+声 | voz
+念 | pensamento, sentimento, desejo
+助 | ajudar, socorrer
+労 | trabalho, esforço, fadiga
+例 | exemplo, costume, precedente
+然 | assim, desse jeito, sufixo de estado
+限 | limite, limitar, restringir
+追 | perseguir, seguir, acrescentar
+商 | comércio, negócio, comerciante
+葉 | folha
+伝 | transmitir, comunicar, tradição
+働 | trabalhar, funcionar
+形 | forma, formato, figura
+景 | paisagem, vista, cena
+落 | cair, deixar cair, perder
+好 | gostar, preferir, bom
+退 | recuar, retirar-se, aposentar-se
+頭 | cabeça, chefe, contador de animais grandes
+負 | perder (derrota), carregar, negativo
+渡 | atravessar, entregar, passar
+失 | perder, erro, falha
+差 | diferença, distinção
+末 | fim, final, ponta
+守 | proteger, defender, cumprir (regra)
+若 | jovem
+種 | tipo, espécie, semente
+美 | beleza, belo
+命 | vida, ordem, destino
+福 | sorte, felicidade, bênção
+望 | desejar, esperança
+非 | não-, negação, errado
+観 | ver, observar, ponto de vista
+察 | examinar, perceber, deduzir
+段 | degrau, nível, etapa
+横 | lado, horizontal, largura
+深 | profundo, aprofundar, intenso
+申 | dizer (humilde), requerer
+様 | senhor(a) (sufixo honorífico), jeito, situação
+財 | bens, riqueza, fortuna
+港 | porto
+識 | conhecimento, reconhecer, discernir
+呼 | chamar, convidar
+達 | alcançar, atingir, plural (pessoas)
+良 | bom
+候 | clima, tempo, candidato
+程 | grau, extensão, cerca de
+満 | cheio, satisfazer, completo
+敗 | derrota, fracasso, perder
+値 | preço, valor
+突 | espetar, colidir, de repente
+光 | luz, brilhar
+路 | caminho, estrada, rota
+科 | área (de estudo), departamento, disciplina
+積 | acumular, empilhar, carregar
+他 | outro, outros
+処 | tratar, lidar com, lugar
+太 | grosso, gordo, grande
+客 | cliente, visita, convidado
+否 | negar, não, recusar
+師 | mestre, professor, especialista
+登 | subir, escalar, registrar
+易 | fácil, comércio, adivinhação
+速 | rápido, velocidade
+存 | existir, saber (humilde), conservar
+飛 | voar, saltar
+殺 | matar
+号 | número, edição, sinal
+単 | simples, único, unidade
+座 | sentar, assento
+破 | rasgar, romper, quebrar
+除 | remover, excluir, exceto
+完 | completo, concluir, perfeito
+降 | descer, desembarcar, cair (chuva)
+責 | culpar, responsabilidade, censurar
+捕 | capturar, pegar, prender
+危 | perigoso, perigo, risco
+給 | salário, fornecer, dar
+苦 | sofrimento, amargo, difícil
+迎 | receber, dar as boas-vindas, ir buscar
+園 | parque, jardim
+具 | ferramenta, utensílio, ingrediente
+辞 | palavra, pedir demissão, renunciar
+因 | causa, motivo, fator
+馬 | cavalo
+愛 | amor, amar
+富 | riqueza, rico, abundante
+彼 | ele, aquele
+未 | ainda não, não-
+舞 | dançar, dança, esvoaçar
+亡 | falecido, morrer, perecer
+冷 | frio, esfriar, gelado
+適 | adequado, apropriado
+婦 | mulher, esposa, senhora
+寄 | aproximar-se, passar por, juntar
+込 | lotado, incluído, para dentro
+顔 | rosto, cara, expressão
+類 | tipo, espécie, categoria
+余 | sobrar, excesso, restante
+王 | rei
+返 | devolver, voltar, responder
+妻 | esposa
+背 | costas, altura (estatura), desobedecer
+熱 | calor, febre, paixão
+宿 | pousada, hospedagem, hospedar-se
+薬 | remédio, produto químico
+険 | íngreme, perigoso, severo
+頼 | pedir, confiar, contar com
+覚 | memorizar, lembrar, despertar
+船 | barco, navio
+途 | caminho, trajeto
+許 | permitir, perdoar, autorizar
+抜 | arrancar, extrair, omitir
+便 | conveniência, correio, voo
+留 | permanecer, fixar, deter
+罪 | crime, pecado, culpa
+努 | esforçar-se, esforço
+精 | espírito, energia, refinado
+散 | espalhar, dispersar
+静 | quieto, silencioso, calmo
+婚 | casamento
+喜 | alegrar-se, alegria
+浮 | flutuar, boiar, surgir (na mente)
+絶 | cortar, interromper, absolutamente
+幸 | felicidade, sorte
+押 | empurrar, apertar, segurar
+倒 | cair, derrubar, desabar
+等 | etc., igual, classe
+老 | velho, idoso, envelhecer
+曲 | música, curvar, virar (esquina)
+払 | pagar, afastar
+庭 | jardim, quintal, pátio
+徒 | aluno, seguidor, a pé
+勤 | trabalhar (em emprego), servir, diligência
+遅 | atrasado, lento, tarde
+居 | estar, morar, residir
+雑 | diversos, misturado, descuidado
+招 | convidar, chamar, causar
+困 | estar em apuros, dificuldade
+欠 | faltar, ausência, defeito
+更 | renovar, mudar, ainda mais
+刻 | gravar, picar, momento (hora)
+賛 | aprovar, concordar, elogiar
+抱 | abraçar, segurar nos braços, carregar
+犯 | crime, cometer, violar
+恐 | medo, temer, terrível
+息 | respiração, fôlego, filho
+遠 | longe, distante
+戻 | voltar, devolver, retornar
+願 | pedir, desejar, desejo
+絵 | desenho, pintura, figura
+越 | atravessar, ultrapassar, mudar-se
+欲 | desejo, querer, ganância
+痛 | dor, doer
+笑 | rir, sorrir
+互 | mútuo, recíproco
+束 | feixe, maço, amarrar
+似 | parecer-se, semelhante, imitar
+列 | fila, fileira
+探 | procurar, buscar, investigar
+逃 | fugir, escapar, deixar escapar
+遊 | brincar, divertir-se
+迷 | perder-se, hesitar, confusão
+夢 | sonho
+君 | você (informal), sufixo -kun
+閉 | fechar, fechado
+緒 | cordão, início, junto (em 一緒)
+折 | dobrar, quebrar, ocasião
+草 | grama, erva, mato
+暮 | viver (levar a vida), anoitecer, fim (do ano)
+酒 | saquê, bebida alcoólica
+悲 | triste, tristeza, lamentar
+晴 | céu limpo, clarear, tempo bom
+掛 | pendurar, levar (tempo), custar
+到 | chegar, alcançar, atingir
+寝 | dormir, deitar-se
+暗 | escuro, sombrio, oculto
+盗 | roubar, furtar
+吸 | sugar, inalar, absorver
+陽 | sol, luz do sol, positivo (yang)
+御 | prefixo honorífico, controlar
+歯 | dente
+忘 | esquecer
+雪 | neve
+吹 | soprar, ventar, tocar (instrumento de sopro)
+娘 | filha, moça
+誤 | erro, errar, engano
+洗 | lavar
+慣 | acostumar-se, costume, hábito
+礼 | agradecimento, cortesia, reverência
+窓 | janela
+昔 | antigamente, tempos antigos, passado
+貧 | pobre, pobreza
+怒 | raiva, ficar bravo, dar bronca
+泳 | nadar
+祖 | antepassado, avós, fundador
+杯 | contador de copos, taça, brinde
+疲 | cansar-se, cansaço, exausto
+皆 | todos
+鳴 | soar, tocar, cantar (animal)
+腹 | barriga, estômago, abdômen
+煙 | fumaça, fumar
+眠 | dormir, sono, sonolento
+怖 | medo, assustador, ter medo
+耳 | orelha, ouvido
+頂 | topo, cume, receber (humilde)
+箱 | caixa
+晩 | noite, anoitecer
+寒 | frio (do clima)
+髪 | cabelo
+忙 | ocupado, atarefado
+才 | talento, anos (de idade)
+靴 | sapato, calçado
+恥 | vergonha, envergonhar-se
+偶 | acaso, número par, casal
+偉 | admirável, grandioso, importante
+猫 | gato
+幾 | quantos, quanto, alguns
