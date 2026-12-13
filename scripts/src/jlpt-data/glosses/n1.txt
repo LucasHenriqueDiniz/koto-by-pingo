@@ -1043,7 +1043,6 @@
 1400530 | こぐ | remar; pedalar; balançar (balanço)
 1350750 | こげちゃ | marrom-escuro | dark brown
 1593190 | ここ | individual, cada um, um por um
-1593190-2 | ここ | individual, separado, cada um
 1360820 | ここち | sensação, sentimento
 1360910 | こころえ | conhecimento, noções; regras, preceitos (a observar)
 1360500 | こころがけ | atitude, disposição, cuidado

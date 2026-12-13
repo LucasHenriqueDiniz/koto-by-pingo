@@ -41,8 +41,9 @@ that is Japanese uses `sameInEveryLocale('は')`.
 `scripts/src/jlpt-data/glosses/`; edit those and run `node scripts/src/jlpt-data/build.ts`.
 - A gloss line is `id | kana | pt-BR | English`; the English is optional and replaces Waller's when his is wrong.
 - Which spelling a word shows (kanji or kana) is decided in `spelling.ts`: a word JMdict marks "usually kana" is
-  shown in kana, at every level, and the lists there cover the rest. `--spellings` lists every change from Waller's
-  spelling.
+  shown in kana, an old or irregular spelling becomes JMdict's, at every level, and the lists there cover the rest.
+  `--check` fails if two words of a level look the same or one word has different okurigana on two levels.
+  `--spellings` lists every change from Waller's spelling.
 - The sources are refreshed once a month, as the EDRDG licence asks: the steps are in `scripts/sources/README.md`
   ("Monthly update").
 

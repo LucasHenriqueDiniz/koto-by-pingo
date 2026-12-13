@@ -100,3 +100,13 @@ export function readPipeFile(path: string): string[][] {
     .filter((line) => line !== '' && !line.startsWith('#'))
     .map((line) => line.split('|').map((part) => part.trim()));
 }
+
+/** The kanji of a spelling, with 々 written out: 先々月 and 先先月 both give 先先月, 答え gives 答. */
+export function kanjiOf(spelling: string): string {
+  let out = '';
+  for (const char of spelling) {
+    if (char === '々') out += out.slice(-1);
+    else if (!/[ぁ-ゟ゠-ヿ]/.test(char)) out += char;
+  }
+  return out;
+}

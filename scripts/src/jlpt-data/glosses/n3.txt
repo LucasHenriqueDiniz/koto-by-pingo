@@ -1248,8 +1248,7 @@
 1470970 | なみ | onda
 1555930 | なみだ | lágrima
 1469870 | なやむ | afligir-se, preocupar-se; ficar em dúvida
-1375610 | なる | tornar-se, ficar, virar; chegar a (valor, tempo) | to become, to get, to turn into; to reach (an amount)
-1375610-2 | なる | tornar-se, ficar, virar; consistir em, ser composto de; realizar-se
+1375610-2 | なる | tornar-se, ficar, virar; chegar a (valor, tempo); consistir em, ser composto de | to become, to get, to turn into; to reach (an amount); to consist of
 1459830 | なわ | corda
 1611020 | なんで | por quê, por que motivo
 1611030 | なんでも | qualquer coisa, tudo; de qualquer maneira

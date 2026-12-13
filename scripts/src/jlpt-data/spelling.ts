@@ -9,10 +9,16 @@
  *   3. kana, when JMdict marks the word's main sense "uk", usually written in kana (嗚呼 is ああ,
  *      一寸 is ちょっと), or when the word is listed below as one written in kana;
  *   4. kana, when Waller wrote the word in kana;
- *   5. Waller's spelling, when the yomitan list has it;
- *   6. when the yomitan list does not have it: its only other spelling for that reading that is not
- *      another word on the same list (居る must not become 要る), else the kana if it lists the kana,
- *      else Waller's spelling.
+ *   5. JMdict's spelling, when Waller's is one JMdict tags as rare, outdated or irregular (位地 for 位置),
+ *      or differs from JMdict's only in okurigana or 々 (答 for 答え, 先先月 for 先々月);
+ *   6. Waller's spelling, when the yomitan list has it; else that list's only other spelling for that
+ *      reading that is not another word on the same list (居る must not become 要る), else the kana if
+ *      it lists the kana, else Waller's spelling;
+ *   7. when rule 3 or 5 makes two words of a level look the same, with one spelling and reading (つける
+ *      for 着ける and 点ける), both go back to rule 6.
+ *
+ * `build.ts --check` fails when two words of a level still look the same, or when one word is spelled
+ * with the same kanji but different okurigana on two levels.
  *
  * `pnpm --filter @workspace/scripts run jlpt-data -- --spellings` prints every word whose spelling
  * differs from Waller's, to review a change here.
@@ -50,6 +56,9 @@ export const LEFT_OUT: Record<string, string> = {
   'n1 1580490': 'じょうかく 乗客: 乗客 is read じょうきゃく, on the N3 list.',
   'n1 1436480': 'ていし 梯子: 梯子 is はしご, on the N2 list.',
   'n1 1582390': 'あかがね 銅: 銅 is read どう, on the N2 list.',
+  // Rows that repeat the row before them in a rarer spelling.
+  'n3 1375610': 'なる 為る: the same word as 成る, the next row; 為る is read する.',
+  'n1 1593190-2': 'ここ 箇箇: the same word as 個々, the row before.',
 };
 
 /**
@@ -61,6 +70,8 @@ export const KANA_WORDS = new Set([
   '1593590', // ごちそう 御馳走
   '1189310', // なにぶん 何分: in kanji it reads as なんぷん, "how many minutes"
   // N1: Waller's N1 list spells common kana words in old kanji (何時の間にか, 其れから).
+  '1576030', // さきおととい 一昨昨日, in kana on the N2 list
+  '1594050', // しあさって 明々後日, in kana on the N2 list
   '1565440', // ああ 嗚呼
   '1188850', // いつのまにか 何時の間にか
   '2797680', // うがい 含嗽
@@ -74,7 +85,11 @@ export const KANA_WORDS = new Set([
   '1188460', // なんなり 何なり
 ]);
 
-/** Spellings chosen by hand, where the yomitan list keeps an older form than the one in use today. */
+/**
+ * Spellings chosen by hand, where the yomitan list keeps an older form than the one in use today. Keyed by
+ * id; by id and kana when one dictionary word is on the lists with two readings; by level and id when
+ * one level needs its own.
+ */
 export const SPELLINGS: Record<string, string> = {
   '1270590': 'ご飯', // 御飯
   '1586330': '朝ご飯', // 朝御飯
@@ -99,4 +114,16 @@ export const SPELLINGS: Record<string, string> = {
   // JMdict marks these "usually kana", but the kanji is how they are written today.
   '1546640': '要る', // also tells it apart from いる 居る on the same list
   '1270760': 'ご覧', // ご覧ください; the uk is for the bare 御覧
+  '1319580': '叱る', // as on the N4 list
+  '1256520': '兼ねる', // the verb "to combine"; the uk is for the auxiliary 〜かねる
+  '1202150 みな': '皆', // 皆さん; みんな stays in kana
+  '1599680': '倣う', // 前例に倣う
+  '1562510': '賄う', // 費用を賄う
+  '1598730 しょしょ': '所々', // read しょしょ it is written in kanji; ところどころ stays in kana
+  'n2 2261500': '叔母さん', // the N2 meaning is "younger sister of a parent", like the 叔父さん beside it
+  // JMdict lists these first without okurigana; newspapers write them with it.
+  '1589110': '押し入れ', // 押入れ
+  '1590240': '貸し出し', // 貸出
+  '1598810': '届け', // 届
+  '1599620': '並み', // 並
 };
