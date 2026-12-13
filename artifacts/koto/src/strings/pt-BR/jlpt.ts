@@ -7,7 +7,7 @@ export const jlpt = {
     title: (level: string) => `Lista do JLPT ${level}`,
     description: (words: number, kanji: number) => `${words} palavras e ${kanji} kanji`,
     notFoundTitle: 'Lista não encontrada',
-    notFoundBody: 'Ainda não temos lista para esse nível. Por enquanto, há listas para o N5, o N4 e o N3.',
+    notFoundBody: 'Ainda não temos lista para esse nível. Por enquanto, há listas para o N5, o N4, o N3 e o N2.',
     intro:
       'Desde 2010, o JLPT não publica lista oficial de vocabulário. A lista mais usada é a de Jonathan Waller, a mesma que o jisho.org mostra: uma estimativa bem aceita do que cada nível cobra, não uma lista oficial. Os significados em português foram escritos para o Koto.',
     howToUse:

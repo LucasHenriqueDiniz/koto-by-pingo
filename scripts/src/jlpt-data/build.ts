@@ -14,7 +14,7 @@ import type { KanjiExtract } from './extract-kanjidic.ts';
 import { kanaToRomaji } from './romaji.ts';
 import { GLOSSES, JLPT_LEVELS, REPO, SOURCES, readKanjiList, readPipeFile, readSpellings, readWordRows } from './sources.ts';
 import type { JlptLevel, WordRow } from './sources.ts';
-import { CORRECTIONS, KANA_WORDS, SPELLINGS } from './spelling.ts';
+import { CORRECTIONS, KANA_WORDS, LEFT_OUT, SPELLINGS } from './spelling.ts';
 
 const OUT = join(REPO, 'artifacts', 'koto', 'src', 'data', 'open', 'jlpt');
 
@@ -68,6 +68,7 @@ function buildWords(level: JlptLevel, problems: string[]): Word[] {
   const glosses = readGlosses(level);
   const words: Word[] = [];
   for (const row of rows) {
+    if (LEFT_OUT[row.id]) continue;
     const gloss = glosses.get(row.id);
     if (!gloss) {
       problems.push(`${level}: no pt-BR meaning for ${row.id} ${row.kana} (${row.kanji || 'kana'})`);

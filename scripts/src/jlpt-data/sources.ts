@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const JLPT_LEVELS = ['n5', 'n4', 'n3'] as const;
+export const JLPT_LEVELS = ['n5', 'n4', 'n3', 'n2'] as const;
 export type JlptLevel = (typeof JLPT_LEVELS)[number];
 
 export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
