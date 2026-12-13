@@ -105,7 +105,7 @@ export function PathPage() {
                   {level.badge}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 id={`path-level-${level.id}`} className="scroll-mt-24 font-heading text-lg font-bold text-foreground leading-snug">
+                  <h2 id={`path-level-${level.id}`} className="scroll-mt-36 lg:scroll-mt-24 font-heading text-lg font-bold text-foreground leading-snug">
                     {level.title[locale]}
                   </h2>
                   <p className="text-sm text-[--color-text-secondary] leading-relaxed">{level.summary[locale]}</p>
