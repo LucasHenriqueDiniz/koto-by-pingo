@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'wouter';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
+import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useJlptList } from '../hooks/useJlptList';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
@@ -412,6 +413,7 @@ export function JlptStudyPage() {
           <MaterialIcon name="list_alt" size={16} />
           {t.backToList(label)}
         </Link>
+        <JlptDataCredit />
       </div>
     </div>
   );
