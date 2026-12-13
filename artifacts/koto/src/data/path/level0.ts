@@ -157,7 +157,7 @@ export const level0: PathLevel = {
       intro: [
         {
           kind: 'paragraph',
-          text: 'Comece pelas cinco vogais. Todo o resto do hiragana é uma consoante seguida de uma delas, sempre na ordem a, i, u, e, o. A fileira do K segue o mesmo padrão: ka, ki, ku, ke, ko.',
+          text: 'Comece pelas cinco vogais. Quase todo o resto do hiragana é uma consoante seguida de uma delas, sempre na ordem a, i, u, e, o (a exceção é o ん, uma consoante sozinha). A fileira do K segue o mesmo padrão: ka, ki, ku, ke, ko.',
         },
         HOW_TO_PRACTISE,
       ],
@@ -287,7 +287,7 @@ export const level0: PathLevel = {
         {
           kind: 'tip',
           title: 'O っ pequeno',
-          text: 'Um つ pequeno não tem som próprio. Ele segura a consoante seguinte por uma batida, como uma pausa antes dela. No rōmaji, essa consoante aparece dobrada.',
+          text: 'Um つ pequeno não tem som próprio. Ele segura a consoante seguinte por uma batida, como uma pausa antes dela. No rōmaji, essa consoante aparece dobrada (antes de “ch”, o Hepburn usa “t”: まっちゃ, matcha).',
         },
         {
           kind: 'examples',
@@ -417,7 +417,7 @@ export const level0: PathLevel = {
       intro: [
         {
           kind: 'paragraph',
-          text: 'Aqui estão os dois kana que mais confundem: ソ (so) e ン (n). Olhe a direção do traço longo: em ソ ele desce de cima, em ン ele sobe de baixo, como em シ.',
+          text: 'Aqui entra o ン (n), que se confunde muito com o ソ (so) do passo anterior. Olhe a direção do traço longo: em ソ ele desce de cima, em ン ele sobe de baixo, como em シ.',
         },
         HOW_TO_PRACTISE,
       ],
