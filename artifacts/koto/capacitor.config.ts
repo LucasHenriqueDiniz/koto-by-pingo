@@ -1,9 +1,10 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  // The Play package name, written only here: android/app/build.gradle reads it from the copy
-  // `cap sync` makes. It can change until the first upload to Play, and never after it (decision D13).
-  appId: 'com.pingo.koto',
+  // The Play package name (decision D13). android/app/build.gradle reads it from the copy `cap sync`
+  // makes. The Java package and namespace there are the same name, written out: change all three
+  // together, and never after the first upload to Play.
+  appId: 'com.pingo.japones',
   // The name under the icon is in android/app/src/main/res/values/strings.xml. Keep them the same.
   appName: 'Pingo Japonês',
   // The output of `build:android`, not the site's dist/public: the site carries AdSense and sign-in.

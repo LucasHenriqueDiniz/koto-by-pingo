@@ -5,8 +5,8 @@ apply plugin: 'com.android.application'
 def capacitorConfig = new groovy.json.JsonSlurper().parse(file('src/main/assets/capacitor.config.json'))
 
 android {
-    // The package of the Java code here. Users and Play never see it, so it does not follow appId.
-    namespace = "app.koto"
+    // The package of the Java code here: the same name as appId in capacitor.config.ts (decision D13).
+    namespace = "com.pingo.japones"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId capacitorConfig.appId

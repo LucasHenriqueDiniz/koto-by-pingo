@@ -122,7 +122,7 @@ ads was the top complaint in the 1★–2★ reviews of the leaders. Those revie
 | 4 | Does Android WebView expose a `ja` voice to `speechSynthesis` on a stock device? | the listening mode depends on it once the unofficial fallback is gone | probe on an emulator and on one real device |
 | 5 | Does localStorage in a Capacitor Android WebView survive storage pressure and app updates? | progress is the product | read Capacitor's storage guidance; test an update install |
 | 6 | Target audience: 13+ or 18+? | the mascot can make Play treat it as aimed at children, and that changes which ads are allowed | decide and declare; read the Families rules for mixed audiences |
-| 7 | Package name. **`com.pingo.koto` for now** (D13), shown on the phone as "Pingo Japonês"; the fallback is `com.pingoapps.koto` | permanent once published, and opened again by the rename (D12) | the owner settles it before the first upload, and the Play Console confirms it is free (slice 8) |
+| 7 | ~~Package name~~ **Decided 2026-12-13: `com.pingo.japones`** (D13), shown on the phone as "Pingo Japonês". The Play Console still has to confirm it is free (slice 8) | — | — |
 | 8 | ~~Where does the release AAB get built?~~ **Decided 2026-12-09: GitHub Actions** (D5) | this Mac has **no JDK and no Android SDK**, only `adb` (checked 2026-12-09). The QI app builds on EAS, which builds Expo projects, not Capacitor ones | either install the JDK and Android SDK (free), or build in GitHub Actions. The repo is public, so Actions minutes cost nothing. Whether the hosted Ubuntu image ships the SDK level API 36 needs is not verified |
 
 ## How it gets tested, and what success looks like

@@ -34,7 +34,7 @@ artifacts/koto/
 ├── public/sitemap.xml      the list of routes the build prerenders
 ├── scripts/                prerender, vite-android-shell (build steps); render-routes,
 │                           count-missing-translations, android-smoke (checks)
-├── capacitor.config.ts     the Android package name, only here
+├── capacitor.config.ts     the Android package name (also the namespace and Java package in android/)
 └── android/                Capacitor's native project: hand-edited, except what its .gitignore lists
 
 artifacts/mockup-sandbox/   design sandbox, not published

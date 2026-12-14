@@ -17,7 +17,6 @@ if (!apk || !outDir) throw new Error('usage: node scripts/android-smoke.mjs <apk
 mkdirSync(outDir, { recursive: true });
 
 const PACKAGE = `${config.appId}.debug`;
-const ACTIVITY = `${PACKAGE}/app.koto.MainActivity`;
 const DEVTOOLS_PORT = 9222;
 
 const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8' });
@@ -52,7 +51,7 @@ function check(what, ok, detail = '') {
  * had touched the screen: Chromium may skip a page opened without a touch when going back.
  */
 async function open() {
-  adb('shell', 'am', 'start', '-W', '-n', ACTIVITY);
+  adb('shell', 'am', 'start', '-W', '-n', activity);
   const pid = await until('the app process', () => adb('shell', 'pidof', PACKAGE).trim());
   adb('forward', `tcp:${DEVTOOLS_PORT}`, `localabstract:webview_devtools_remote_${pid}`);
   const target = await until('the WebView', async () => {
@@ -94,6 +93,9 @@ const attempts = page => page(`(JSON.parse(localStorage.getItem('koto:kana_progr
 const onTop = () => adb('shell', 'dumpsys', 'activity', 'activities').match(/topResumedActivity.*/)?.[0] ?? '';
 
 adb('install', '-r', apk);
+// The launcher's entry, as "<package>/<activity class>", so the class's own package is not repeated here.
+const activity = adb('shell', 'cmd', 'package', 'resolve-activity', '--brief', '-c', 'android.intent.category.LAUNCHER', PACKAGE).trim().split('\n').pop().trim();
+if (!activity.startsWith(`${PACKAGE}/`)) throw new Error(`no launcher activity for ${PACKAGE}: ${activity}`);
 adb('shell', 'pm', 'clear', PACKAGE);
 adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable');
 await until('the device to go offline', () => adb('shell', 'dumpsys', 'connectivity').includes('Active default network: none'));

@@ -13,7 +13,7 @@ kanban: edbf2887-87be-4e8f-ade2-b79eeb27ccdd
 
 **Needs**
 - Slices 3–7.
-- **The Play Console accepts the package name `com.pingo.koto`, and the owner confirms it, before the first upload** (decision D13). If it is taken, use `com.pingoapps.koto`. It is written only in `artifacts/koto/capacitor.config.ts`: until that upload it changes with one line; after it, never.
+- **The Play Console accepts the package name `com.pingo.japones` before the first upload** (decision D13). If it is taken, the owner picks another, and it changes in the three places D13 lists. After that upload it never changes.
 - **12 testers opted in for 14 continuous days.** Reuse the QI app's tester list. Testers can sit in several closed tests at once, so this runs alongside the questions app's test, not after it.
 
 **Tests**

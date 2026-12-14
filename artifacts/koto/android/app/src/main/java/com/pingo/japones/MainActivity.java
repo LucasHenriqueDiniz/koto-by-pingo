@@ -1,4 +1,4 @@
-package app.koto;
+package com.pingo.japones;
 
 import com.getcapacitor.BridgeActivity;
 

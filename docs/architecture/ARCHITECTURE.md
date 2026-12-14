@@ -64,21 +64,22 @@ Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]
 
 Earlier decisions say "Koto" because that was the product's name when they were made; D12 does not rewrite them.
 
-### D13 — The Android app is `com.pingo.koto` for now, "Pingo Japonês" on the phone
+### D13 — The Android app is `com.pingo.japones`, "Pingo Japonês" on the phone
 
 **Context.**
 - The package name is permanent once an app is on Play (pitch `play-app`, question 7).
 - Koto is one of several Pingo apps, and the owner wants their names to show it.
 - Play does not ask for the domain behind a package name to be owned.
 
-**Decision.** Made by the owner on 2026-12-12, then opened again by the rename the next day (D12): the owner settles the package name before the first upload to Play, and until then it stays `com.pingo.koto`.
-- Package name: `com.pingo.koto`. No app on the store had it that day, which does not prove it is free: only the Play Console can, so that is a condition of slice 8. If it is taken, `com.pingoapps.koto`.
-- Display name of the app: "Pingo Japonês", the product's name since D12. It was "Pingo Koto" for a day.
-- URL scheme, if the app ever needs one: `pingokoto`.
-- The Java code keeps the namespace `app.koto`. Nobody outside the project sees it, and so the package name stays in one place, `capacitor.config.ts`.
+**Decision.** Made by the owner on 2026-12-13, after the rename (D12) reopened the choice of the day before.
+- Package name: `com.pingo.japones`. Only the Play Console can say that it is free, so that is a condition of slice 8.
+- Display name of the app: "Pingo Japonês", the product's name since D12.
+- The Java package and the Gradle `namespace` are the same name. It is written in three places, `capacitor.config.ts` (`appId`), `android/app/build.gradle` (`namespace`) and the folder of `MainActivity.java`, which change together.
+- No URL scheme yet: the app opens no links. Its name is chosen with the first one.
 
 **Rules out.**
 - `com.lhdiniz.koto` and `com.lhdiniz.pingo.koto`: the owner does not want their own name in it.
+- `com.pingo.koto`, the choice of 2026-12-12: the product is no longer called Koto.
 
 ### D12 — Koto becomes "Pingo Japonês", at `japones.pingoestudos.com`
 
