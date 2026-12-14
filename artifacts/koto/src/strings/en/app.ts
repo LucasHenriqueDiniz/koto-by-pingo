@@ -100,9 +100,9 @@ export const app: typeof source = {
   },
   settings: {
     seoTitle: 'Settings',
-    seoDescription: 'Adjust the theme, sounds and preferences of Koto by Pingo.',
+    seoDescription: 'Adjust the theme, sounds and preferences of Pingo Japonês.',
     title: 'Settings',
-    description: 'Make Koto work the way you like.',
+    description: 'Make Pingo Japonês work the way you like.',
     profile: {
       guestName: 'Guest',
       localOnly: 'Your progress is saved on this device.',
@@ -149,7 +149,7 @@ export const app: typeof source = {
   },
   signIn: {
     seoTitle: 'Sign in',
-    seoDescription: 'Sign in to your Koto account to sync your Japanese progress.',
+    seoDescription: 'Sign in to your Pingo Japonês account to sync your Japanese progress.',
     heroLine1: 'Learn Japanese',
     heroLine2: 'the right way.',
     heroSubtitle: 'Kana, vocabulary and listening — all in one place.',
@@ -159,6 +159,6 @@ export const app: typeof source = {
       listening: 'Listening and pronunciation practice',
     },
     optionalNote:
-      'Signing in is optional — Koto works without an account. Sign in only to sync your progress across devices.',
+      'Signing in is optional — Pingo Japonês works without an account. Sign in only to sync your progress across devices.',
   },
 };

@@ -1,5 +1,6 @@
 import { Link } from 'wouter';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { APP_NAME, PINGO_FAMILY } from '@/constants/brand';
 import { useStrings } from '../../contexts/LocaleContext';
 
 export function Footer() {
@@ -13,8 +14,19 @@ export function Footer() {
             <div className="w-8 h-8 bg-primary flex items-center justify-center rounded-lg flex-shrink-0">
               <MaterialIcon name="translate" filled size={16} className="text-primary-foreground" />
             </div>
-            <span className="font-heading text-lg font-bold text-foreground">Koto</span>
+            <span className="font-heading text-lg font-bold text-foreground">{APP_NAME}</span>
           </div>
+          <p className="text-sm text-[--color-text-secondary]" data-testid="footer-family">
+            {footer.family}{' '}
+            {PINGO_FAMILY.map((app, index) => (
+              <span key={app.href}>
+                {index > 0 && ' · '}
+                <a href={app.href} target="_blank" rel="noopener" className="hover:text-primary hover:underline transition-colors">
+                  {app.name}
+                </a>
+              </span>
+            ))}
+          </p>
           <p className="text-xs text-[--color-text-secondary] opacity-60">
             &copy; {new Date().getFullYear()}{footer.rights}
           </p>

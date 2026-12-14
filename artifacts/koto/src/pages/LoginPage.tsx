@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
+import { APP_NAME } from '../constants/brand';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
@@ -36,7 +37,7 @@ export function LoginPage() {
         <div className="relative flex flex-col items-center gap-8 text-center">
           <div className="flex items-center gap-3 bg-white/10 border border-white/25 rounded-2xl px-6 py-3.5">
             <MaterialIcon name="translate" filled size={28} className="text-white" />
-            <span className="font-heading font-extrabold text-2xl text-white">Koto</span>
+            <span className="font-heading font-extrabold text-2xl text-white">{APP_NAME}</span>
           </div>
           <div className="w-12 h-0.5 bg-white/35 rounded-full" />
           <div>
@@ -56,14 +57,14 @@ export function LoginPage() {
             ))}
           </div>
         </div>
-        <p className="absolute bottom-6 text-xs text-white/40">© {new Date().getFullYear()} Pingo Concursos</p>
+        <p className="absolute bottom-6 text-xs text-white/40">© {new Date().getFullYear()} Pingo Estudos</p>
       </div>
 
       {/* Right panel — the sign-in form */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-background">
         <div className="w-full max-w-md flex flex-col items-center gap-6">
           <div className="text-center md:hidden">
-            <span className="font-heading font-extrabold text-2xl text-primary">Koto</span>
+            <span className="font-heading font-extrabold text-2xl text-primary">{APP_NAME}</span>
           </div>
           <accounts.SignInForm />
           <p className="text-xs text-[--color-text-secondary] text-center max-w-xs">

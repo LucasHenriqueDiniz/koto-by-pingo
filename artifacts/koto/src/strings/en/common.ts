@@ -30,7 +30,8 @@ export const common: typeof source = {
     progress: 'Progress',
   },
   footer: {
-    rights: ' Pingo Concursos. All rights reserved.',
+    rights: ' Pingo Estudos. All rights reserved.',
+    family: 'Also from Pingo:',
     linksLabel: 'Site links',
     guides: 'Guides',
     about: 'About',
@@ -47,7 +48,7 @@ export const common: typeof source = {
   },
   contact: {
     seoTitle: 'Contact',
-    seoDescription: 'Get in touch with the Koto by Pingo team.',
+    seoDescription: 'Get in touch with the Pingo Japonês team.',
     title: 'Contact',
     intro: 'For questions, suggestions, content errors or privacy requests, write to:',
     subjectHint: 'Saying what it is about in the subject line helps us answer faster:',

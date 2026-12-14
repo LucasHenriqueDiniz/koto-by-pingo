@@ -4,7 +4,7 @@ tags:
   - status/active
 ---
 
-# Architecture — Koto by Pingo, and the Pingo platform around it
+# Architecture — Pingo Japonês, and the Pingo platform around it
 
 ## The shape
 
@@ -12,7 +12,7 @@ Pingo is two products in two repos. Each product ships a **site** and an **Andro
 
 | product | repo | site | Android app | backend |
 |---|---|---|---|---|
-| Koto (Japanese) | `koto-by-pingo` (public) | Vite SPA on Pages, `koto-by-pingo.pages.dev` | Capacitor 8 shell around the same build | Worker `koto-by-pingo` + D1 `koto_by_pingo` |
+| Pingo Japonês (until 2026-12-13 "Koto", D12) | `koto-by-pingo` (public) | Vite SPA on Pages, `japones.pingoestudos.com` | Capacitor 8 shell around the same build | Worker `koto-by-pingo` + D1 `koto_by_pingo` |
 | Pingo questions apps (ENEM first, CNH second) | `concursos-app` (private) | Expo static web export on Pages | Expo native, built on Expo Build (EAS) | Worker `concursos-app-spike` + D1 of the same name |
 
 `concursos-scrapper` feeds the questions D1 and ships nothing to users.
@@ -60,23 +60,46 @@ The "no ads" entitlement is **not** a port. It is a property of the Android `ads
 
 ## Decisions
 
-Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app. D10 came with slice 3 of plan learning-path, and D11 with slice 3 of plan play-app.
+Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app. D10 came with slice 3 of plan learning-path. D12 is the rename; D11 is taken by the learning-path plan. D13 came with slice 3 of plan play-app.
 
-### D11 — Koto's Android app is `com.pingo.koto`, "Pingo Japonês" on the phone
+Earlier decisions say "Koto" because that was the product's name when they were made; D12 does not rewrite them.
+
+### D13 — The Android app is `com.pingo.koto` for now, "Pingo Japonês" on the phone
 
 **Context.**
 - The package name is permanent once an app is on Play (pitch `play-app`, question 7).
 - Koto is one of several Pingo apps, and the owner wants their names to show it.
 - Play does not ask for the domain behind a package name to be owned.
 
-**Decision.** Made by the owner on 2026-12-12, except the display name, which follows from it and can still change.
+**Decision.** Made by the owner on 2026-12-12, then opened again by the rename the next day (D12): the owner settles the package name before the first upload to Play, and until then it stays `com.pingo.koto`.
 - Package name: `com.pingo.koto`. No app on the store had it that day, which does not prove it is free: only the Play Console can, so that is a condition of slice 8. If it is taken, `com.pingoapps.koto`.
-- Display name of the app: "Pingo Japonês", the product's name since 2026-12-13, on the site as on the phone. It was "Pingo Koto" for a day.
+- Display name of the app: "Pingo Japonês", the product's name since D12. It was "Pingo Koto" for a day.
 - URL scheme, if the app ever needs one: `pingokoto`.
 - The Java code keeps the namespace `app.koto`. Nobody outside the project sees it, and so the package name stays in one place, `capacitor.config.ts`.
 
 **Rules out.**
 - `com.lhdiniz.koto` and `com.lhdiniz.pingo.koto`: the owner does not want their own name in it.
+
+### D12 — Koto becomes "Pingo Japonês", at `japones.pingoestudos.com`
+
+**Status.** Decided by the owner on 2026-12-13. It holds once the owner merges branch `chore/rename-pingo-japones`.
+
+**Context.**
+- "Koto" did not say what the app is. Pingo ENEM and Pingo CNH (`pingoestudos.com`) are one family, and a name in the same pattern says "Japanese, from Pingo".
+- The family bought `pingoestudos.com` on 2026-12-13, so the site no longer has to live on `pages.dev` (D8).
+- Nothing is on Google Play yet, so the name costs nothing to change now. After the first upload it would.
+
+**Decision.**
+- Everything a visitor sees says "Pingo Japonês": titles ("<topic> · Pingo Japonês"), meta and Open Graph tags, the wordmark, the footer, About, Terms, Privacy, Credits and in-app copy. The copyright names "Pingo Estudos", as the family site does, and the footer links Pingo ENEM and Pingo CNH.
+- The canonical site is `https://japones.pingoestudos.com`, a custom domain on the existing Pages project. The sitemap, `robots.txt`, the canonical links and `og:url` name it. `koto-by-pingo.pages.dev` answers with a 301 to it, set up by the owner outside the repo.
+- The contact address is the family's `suporte@pingoestudos.com`, replacing a placeholder on a domain that never existed.
+- These keep "koto", because nobody outside sees them or because changing them needs its own migration: the repo, the Pages project and the Worker `koto-by-pingo`, the D1 `koto_by_pingo`, the Clerk application, the `@workspace/koto` package and `artifacts/koto/` folder, and the `koto:` localStorage prefix, which holds every visitor's progress. The Privacy page names that prefix, because it is what a visitor finds in the browser's storage.
+- The Worker needed no change: it echoes any `Origin` (`cloudflare/api/cors.ts`).
+- The Android shell (branch `feat/koto-android-shell`) takes the new name and host on its own branch. Its package name, `com.pingo.koto` there, is left open here: it is permanent after the first Play upload, so the owner settles it before then.
+
+**Rules out.**
+- A path on the family site (`pingoestudos.com/japones`): the owner chose the subdomain. It also keeps this deploy apart from the Expo export that serves `pingoestudos.com`.
+- Renaming the storage prefix as part of the rename: without a migration step it would wipe the progress of every visitor who has no account.
 
 ### D10 — Generated dictionary data is CC BY-SA 4.0 and lives apart, in `data/open/`
 
@@ -124,6 +147,8 @@ Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]
 - Translating the guides and the legal pages as part of the interface. Each is content work with its own review.
 
 ### D8 — Sites stay on free hosts and go into AdSense as they are
+
+**Status.** Superseded for Koto's address by D12 on 2026-12-13: the site moved to `japones.pingoestudos.com`.
 
 **Context.**
 - Koto's site lives only at `koto-by-pingo.pages.dev`, and nothing is to be spent.

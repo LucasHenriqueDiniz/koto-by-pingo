@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'wouter';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
+import { APP_NAME } from '@/constants/brand';
 import { useActiveSession } from '../../contexts/ActiveSessionContext';
 import { usePlatform } from '../../contexts/PlatformContext';
 import { useStrings } from '../../contexts/LocaleContext';
@@ -80,8 +81,7 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
           {!collapsed && (
             <div className="leading-none">
               {/* Not an h1: every page has its own, and this logo repeats on all of them. */}
-              <span className="block font-heading text-xl font-bold text-foreground leading-none">Koto</span>
-              <p className="text-xs text-[--color-text-secondary] opacity-70">by Pingo</p>
+              <span className="block font-heading text-xl font-bold text-foreground leading-none whitespace-nowrap">{APP_NAME}</span>
             </div>
           )}
         </Link>

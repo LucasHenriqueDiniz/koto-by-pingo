@@ -31,8 +31,12 @@ export function androidShell(): Plugin {
         shell = replaceExactly(shell, /\/src\/main\.tsx/g, "/src/main.android.tsx", 1, "entry script");
         shell = replaceExactly(shell, /\s*<script async src="https:\/\/pagead2[^>]*><\/script>/g, "", 1, "AdSense loader");
         shell = replaceExactly(shell, /\s*<link [^>]*https:\/\/fonts\.[^>]*>/g, "", 3, "Google Fonts links");
-        const remote = shell.match(/(?:src|href)="https?:[^"]*"/);
-        if (remote) throw new Error(`android-shell: index.html still loads ${remote[0]} from the network`);
+        // A canonical or alternate link only names the site's address; every other remote src or href
+        // would be fetched when the app opens.
+        const remote = (shell.match(/<[^>]+(?:src|href)="https?:[^"]*"[^>]*>/g) ?? []).find(
+          tag => !/\brel="(?:canonical|alternate)"/.test(tag),
+        );
+        if (remote) throw new Error(`android-shell: index.html still loads ${remote} from the network`);
         return shell;
       },
     },

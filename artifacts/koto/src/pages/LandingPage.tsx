@@ -53,7 +53,7 @@ export default function LandingPage() {
         {/* 5. Gamification */}
         <GamificationSection />
 
-        {/* 7. Why Koto is different */}
+        {/* 7. Why Pingo Japonês is different */}
         <FeaturesGrid />
 
         {/* 8. FAQ */}

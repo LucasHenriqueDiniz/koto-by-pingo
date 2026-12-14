@@ -97,7 +97,7 @@ export const landing = {
     closing: 'Seu progresso te espera. Comece hoje mesmo.',
   },
   features: {
-    title: 'Por que escolher Koto',
+    title: 'Por que escolher o Pingo Japonês',
     items: {
       focus: {
         title: 'Sem distrações',
@@ -132,7 +132,7 @@ export const landing = {
     items: {
       cost: {
         question: 'Preciso pagar algo?',
-        answer: 'Não, Koto é 100% grátis e sempre será.',
+        answer: 'Não, o Pingo Japonês é 100% grátis e sempre será.',
       },
       internet: {
         question: 'Preciso de internet?',
@@ -153,7 +153,7 @@ export const landing = {
       },
       level: {
         question: 'Para qual nível de japonês?',
-        answer: 'Hoje o Koto cobre o N5 e parte do N4.',
+        answer: 'Hoje o Pingo Japonês cobre o N5 e parte do N4.',
       },
     },
   },

@@ -26,6 +26,7 @@ const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(appRoot, 'dist/public');
 const serverDir = path.join(appRoot, 'dist/server');
 const ROOT_DIV = '<div id="root"></div>';
+const CANONICAL_LINK = /(<link rel="canonical" href=")([^"]*)(" \/>)/;
 
 function escapeHtml(text) {
   return text
@@ -73,11 +74,14 @@ function clearIfServedForAnotherRoute(pathname) {
   );
 }
 
-function fillTemplate(template, { pathname, html, title, description }) {
+function fillTemplate(template, { url, pathname, html, title, description }) {
   const safeTitle = escapeHtml(title);
   const safeDescription = escapeHtml(description);
+  const safeUrl = escapeHtml(url);
   let page = template;
   page = replaceOnce(page, /<title>[^<]*<\/title>/, () => `<title>${safeTitle}</title>`, '<title>');
+  page = replaceOnce(page, CANONICAL_LINK, (_, open, _href, close) => `${open}${safeUrl}${close}`, '<link rel="canonical">');
+  page = setMeta(page, 'property', 'og:url', safeUrl);
   page = setMeta(page, 'name', 'description', safeDescription);
   page = setMeta(page, 'property', 'og:title', safeTitle);
   page = setMeta(page, 'property', 'og:description', safeDescription);
@@ -102,11 +106,21 @@ const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
 if (urls.length === 0) throw new Error('prerender: sitemap.xml lists no <loc>');
 
+// Each page's canonical URL is its sitemap <loc>. index.html carries the same origin for the routes
+// that are not prerendered (utils/seo.ts swaps in the path), so the two must name the same host.
+const templateCanonical = template.match(CANONICAL_LINK)?.[2];
+if (!templateCanonical) throw new Error('prerender: index.html has no <link rel="canonical" href="..." />');
+const templateOrigin = new URL(templateCanonical).origin;
+const strayUrl = urls.find(url => url.origin !== templateOrigin);
+if (strayUrl) {
+  throw new Error(`prerender: ${strayUrl.href} in sitemap.xml is not on ${templateOrigin}, the canonical origin in index.html`);
+}
+
 const { render, prepare } = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href);
 await prepare();
 
 const rows = [];
-for (const { pathname } of urls) {
+for (const { href, pathname } of urls) {
   const page = render(pathname);
   if (page.title === null) {
     throw new Error(
@@ -120,7 +134,7 @@ for (const { pathname } of urls) {
   const file = outputFile(pathname);
   const target = path.join(distDir, file);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, fillTemplate(template, { pathname, ...page }));
+  await writeFile(target, fillTemplate(template, { url: href, pathname, ...page }));
   rows.push(`${pathname.padEnd(48)} -> ${file}`);
 }
 

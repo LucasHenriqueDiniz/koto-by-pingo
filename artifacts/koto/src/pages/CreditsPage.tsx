@@ -13,7 +13,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
   );
 }
 
-/** /creditos — the open data Koto uses, with authors and licences (JMdict and KANJIDIC2 require it). */
+/** /creditos — the open data Pingo Japonês uses, with authors and licences (JMdict and KANJIDIC2 require it). */
 export function CreditsPage() {
   const t = useStrings().jlpt.credits;
   usePageSEO(t.seoTitle, t.seoDescription);

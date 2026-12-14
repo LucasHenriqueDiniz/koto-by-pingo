@@ -104,9 +104,9 @@ export const app = {
   },
   settings: {
     seoTitle: 'Configurações',
-    seoDescription: 'Ajuste tema, sons e preferências do Koto by Pingo.',
+    seoDescription: 'Ajuste tema, sons e preferências do Pingo Japonês.',
     title: 'Configurações',
-    description: 'Personalize sua experiência no Koto.',
+    description: 'Personalize sua experiência no Pingo Japonês.',
     profile: {
       /** Shown for a visitor who has not signed in. */
       guestName: 'Visitante',
@@ -156,7 +156,7 @@ export const app = {
   },
   signIn: {
     seoTitle: 'Entrar',
-    seoDescription: 'Entre na sua conta Koto para sincronizar seu progresso de japonês.',
+    seoDescription: 'Entre na sua conta do Pingo Japonês para sincronizar seu progresso de japonês.',
     /** The hero headline, split by a line break. */
     heroLine1: 'Aprenda japonês',
     heroLine2: 'do jeito certo.',
@@ -167,6 +167,6 @@ export const app = {
       listening: 'Treino de escuta e pronúncia',
     },
     optionalNote:
-      'Entrar é opcional — o Koto funciona sem conta. Faça login apenas para sincronizar seu progresso entre dispositivos.',
+      'Entrar é opcional — o Pingo Japonês funciona sem conta. Faça login apenas para sincronizar seu progresso entre dispositivos.',
   },
 };

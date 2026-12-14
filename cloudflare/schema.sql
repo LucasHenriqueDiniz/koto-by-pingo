@@ -1,4 +1,4 @@
--- Koto by Pingo — Cloudflare D1 Schema
+-- Pingo Japonês — Cloudflare D1 Schema
 --
 -- ⚠️ This file is NOT what is in the database. `migrations/` is: 0001 and 0002 are the two
 -- recorded in `d1_migrations`, and neither creates a single CHECK constraint. The

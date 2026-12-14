@@ -2,8 +2,8 @@
 
 | Repo | Role | Stack |
 |------|------|-------|
-| **koto-by-pingo** (this one, public) | Japanese-learning web app for Brazilians | React 19 + Vite + TS, Cloudflare D1/Workers, Clerk |
-| **concursos-app** (private) | Mobile/web app for practising Brazilian public-exam questions | Expo (React Native) + Expo Router |
+| **koto-by-pingo** (this one, public) | Pingo Japonês, the Japanese-learning web app for Brazilians, at `japones.pingoestudos.com` | React 19 + Vite + TS, Cloudflare D1/Workers, Clerk |
+| **concursos-app** (private) | The Pingo questions apps (Pingo ENEM, Pingo CNH) and their site, `pingoestudos.com` | Expo (React Native) + Expo Router |
 | **concursos-scrapper** | Local scraper that feeds exams and answer keys to the questions database; ships nothing to users | Python, plus a Vite/React ops interface |
 
 They share conventions, not code. The Clerk + Cloudflare pattern here (`cloudflare/api/auth.ts`, the wrangler

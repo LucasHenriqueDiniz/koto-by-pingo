@@ -9,9 +9,28 @@ differently. Both deploy on a push to `main`; neither needs a secret in CI.
 | API | Worker `koto-by-pingo` | root directory `cloudflare/`, `npx wrangler deploy` | the Worker itself |
 | Mockup sandbox | **none — deliberately** | `artifacts/mockup-sandbox` | not published |
 
-Same name, different products. The Pages project serves
-`koto-by-pingo.pages.dev`; the Worker answers on
-`koto-by-pingo.lucas-hdo.workers.dev`.
+Same name, different products. The Pages project serves the site; the Worker
+answers on `koto-by-pingo.lucas-hdo.workers.dev`. Both names predate the rename
+to Pingo Japonês (decision D12) and stay: a Cloudflare project cannot be renamed
+in place, and nobody outside sees them.
+
+## The site's address
+
+The canonical address is **`https://japones.pingoestudos.com`**, a custom domain
+on the Pages project (2026-12-13). `koto-by-pingo.pages.dev` still answers, and
+the owner points it at the new address with a 301, outside this repo.
+
+The origin is written in three files, and the build checks the first two agree:
+
+| file | what it holds |
+| --- | --- |
+| `artifacts/koto/public/sitemap.xml` | every `<loc>`; each prerendered page's canonical link and `og:url` come from it |
+| `artifacts/koto/index.html` | the canonical link and `og:url` of the routes that are not prerendered; `utils/seo.ts` swaps in the path and keeps this origin |
+| `artifacts/koto/public/robots.txt` | the `Sitemap:` line |
+
+`scripts/prerender.mjs` fails the build if a sitemap URL is on another origin than
+the canonical link in `index.html`. Moving the site again means changing all
+three, plus Search Console and AdSense.
 
 ## Why the wrangler config is not at the repo root
 
@@ -30,6 +49,12 @@ the confusion: a wrangler config holds bindings and ids. Secrets go through
 The app fetches `${VITE_API_BASE_URL}/api/...`. That variable is set on the
 **Pages project**, not in a file, because Vite inlines it at build time — so
 changing it requires a rebuild, not just a redeploy.
+
+The Worker keeps no list of allowed origins: `cloudflare/api/cors.ts` echoes the
+request's `Origin` back, and every route except the preflight needs a Clerk
+token anyway. So the site works the same from `japones.pingoestudos.com`,
+`koto-by-pingo.pages.dev` and a preview deployment, and moving the domain needed
+no Worker change.
 
 Leaving it empty is the failure worth knowing about. The request then goes to the
 app's own origin, where the SPA catch-all answers `200 text/html` for any path it

@@ -91,7 +91,7 @@ export const landing: typeof source = {
     closing: 'Your progress is waiting. Start today.',
   },
   features: {
-    title: 'Why choose Koto',
+    title: 'Why choose Pingo Japonês',
     items: {
       focus: {
         title: 'No distractions',
@@ -126,7 +126,7 @@ export const landing: typeof source = {
     items: {
       cost: {
         question: 'Do I have to pay anything?',
-        answer: 'No, Koto is 100% free and always will be.',
+        answer: 'No, Pingo Japonês is 100% free and always will be.',
       },
       internet: {
         question: 'Do I need an internet connection?',
@@ -147,7 +147,7 @@ export const landing: typeof source = {
       },
       level: {
         question: 'What level of Japanese is it for?',
-        answer: 'Koto currently covers N5 and part of N4.',
+        answer: 'Pingo Japonês currently covers N5 and part of N4.',
       },
     },
   },

@@ -1,19 +1,19 @@
 import { usePageSEO } from '../hooks/usePageSEO';
 
 export function TermsPage() {
-  usePageSEO('Termos de Uso', 'Termos de uso do Koto by Pingo — condições de utilização do aplicativo.');
+  usePageSEO('Termos de Uso', 'Termos de uso do Pingo Japonês — condições de utilização do aplicativo.');
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
       <div className="max-w-2xl">
         <h1 className="text-2xl font-bold text-foreground mb-2">Termos de Uso</h1>
-        <p className="text-muted-foreground text-sm mb-8">Última atualização: junho de 2026</p>
+        <p className="text-muted-foreground text-sm mb-8">Última atualização: dezembro de 2026</p>
 
         <div className="space-y-6 text-sm">
           <section>
             <h2 className="text-base font-semibold text-foreground mb-2">1. Aceitação dos termos</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Ao acessar e utilizar o Koto by Pingo, você concorda com estes Termos de Uso. Se não concordar
+              Ao acessar e utilizar o Pingo Japonês, você concorda com estes Termos de Uso. Se não concordar
               com qualquer parte dos termos, não utilize o aplicativo.
             </p>
           </section>
@@ -21,7 +21,7 @@ export function TermsPage() {
           <section>
             <h2 className="text-base font-semibold text-foreground mb-2">2. Descrição do serviço</h2>
             <p className="text-muted-foreground leading-relaxed">
-              O Koto by Pingo é uma plataforma educacional gratuita voltada para o treino de japonês. O conteúdo
+              O Pingo Japonês é uma plataforma educacional gratuita voltada para o treino de japonês. O conteúdo
               inclui exercícios de kana, vocabulário, escuta e simulados no estilo do exame JLPT. O serviço é
               disponibilizado gratuitamente para uso pessoal e não comercial.
             </p>
@@ -38,7 +38,7 @@ export function TermsPage() {
           <section>
             <h2 className="text-base font-semibold text-foreground mb-2">4. Limitação de responsabilidade</h2>
             <p className="text-muted-foreground leading-relaxed">
-              O Koto by Pingo é disponibilizado "como está", sem garantias de qualquer natureza. Não nos
+              O Pingo Japonês é disponibilizado "como está", sem garantias de qualquer natureza. Não nos
               responsabilizamos por perdas de progresso decorrentes de limpeza de dados do navegador,
               troca de dispositivo ou qualquer outro fator técnico. O conteúdo educacional é elaborado com
               cuidado, mas pode conter imprecisões que serão corrigidas conforme identificadas.
@@ -48,7 +48,7 @@ export function TermsPage() {
           <section>
             <h2 className="text-base font-semibold text-foreground mb-2">5. Propriedade intelectual</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Todo o conteúdo, design, marca e mascote do Koto by Pingo são propriedade da Pingo Concursos.
+              Todo o conteúdo, design, marca e mascote do Pingo Japonês são propriedade da Pingo Estudos.
               Os caracteres japoneses e o sistema de escrita japonês são patrimônio cultural e não sujeitos
               a direitos exclusivos. O conteúdo pedagógico, questões e explanações são de autoria própria.
             </p>

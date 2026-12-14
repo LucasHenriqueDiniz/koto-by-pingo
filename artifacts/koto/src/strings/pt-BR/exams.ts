@@ -26,7 +26,7 @@ export const exams = {
     inspired: 'Inspirado no JLPT',
     heroTitle: 'Teste seus conhecimentos',
     heroText:
-      'Mini simulados inspirados no JLPT, com questões de vocabulário, leitura e gramática. O JLPT é aplicado pela Japan Foundation e pelo JEES; o Koto não tem vínculo com essas instituições.',
+      'Mini simulados inspirados no JLPT, com questões de vocabulário, leitura e gramática. O JLPT é aplicado pela Japan Foundation e pelo JEES; o Pingo Japonês não tem vínculo com essas instituições.',
     examsTaken: 'Simulados feitos',
     averageScore: 'Média geral',
     currentLevel: 'Nível atual',
@@ -76,7 +76,7 @@ export const exams = {
       'O resultado fica salvo neste navegador e aparece no histórico da página de simulados.',
     ],
     disclaimer:
-      'Estas questões foram escritas para o Koto e não reproduzem provas reais. O JLPT é aplicado pela Japan Foundation e pelo JEES e tem uma seção de compreensão auditiva, que este mini simulado não tem; o Koto não tem vínculo com essas instituições.',
+      'Estas questões foram escritas para o Pingo Japonês e não reproduzem provas reais. O JLPT é aplicado pela Japan Foundation e pelo JEES e tem uma seção de compreensão auditiva, que este mini simulado não tem; o Pingo Japonês não tem vínculo com essas instituições.',
   },
   session: {
     title: (level: string) => `Simulado · ${level}`,

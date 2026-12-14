@@ -8,21 +8,21 @@ kanban: 8dbc30d5-2936-45c5-b366-d9a147999d0e
 AdSense review and Google indexing both take days to weeks and need no app code, so they start first.
 
 **Delivers**
-- `koto-by-pingo.pages.dev` verified in Search Console;
+- `japones.pingoestudos.com` verified in Search Console (it was `koto-by-pingo.pages.dev` until D12);
 - the site submitted in AdSense, with the AdSense script in `<head>` and an `ads.txt`;
 - a sitemap.
 
 **Needs**
 - The owner signs in to Search Console and AdSense; the agent never types credentials.
 - The AdSense publisher id `pub-2600827684802809` (from `site-stats`).
-- Decision D8: `pages.dev` is on the public suffix list, so AdSense can add it as a site.
+- Decision D8: `pages.dev` is on the public suffix list, so AdSense can add it as a site. Superseded for the address by D12: the site is on `pingoestudos.com`, which AdSense adds as a site like any domain.
 
 **Tests**
-- `curl -s https://koto-by-pingo.pages.dev/ads.txt` returns the `google.com, pub-2600827684802809, DIRECT, f08c47fec0942fa0` line.
-- `curl -s https://koto-by-pingo.pages.dev/ | grep -c adsbygoogle` is at least 1.
+- `curl -s https://japones.pingoestudos.com/ads.txt` returns the `google.com, pub-2600827684802809, DIRECT, f08c47fec0942fa0` line.
+- `curl -s https://japones.pingoestudos.com/ | grep -c adsbygoogle` is at least 1.
 - `sitestats sites discover` then `sitestats adsense-sites` lists the site.
 
-**Done when** `sitestats adsense-sites` shows `koto-by-pingo.pages.dev` as `GETTING_READY` or `READY`, and `sitestats inspect` reports the home page indexed.
+**Done when** `sitestats adsense-sites` shows `pingoestudos.com` (or `japones.pingoestudos.com`) as `GETTING_READY` or `READY`, and `sitestats inspect` reports the home page indexed.
 
 ## Where it stands, 2026-12-09
 
@@ -54,3 +54,12 @@ Search Console does not wait on any of these. AdSense should: a review requested
 1. Add it to Cloudflare, then Email Routing → enable → custom address `contato@` → forward to the owner's inbox. The destination address needs verifying once.
 2. Change `CONTACT_EMAIL` in `artifacts/koto/src/constants/contact.ts`, the only place the address is written.
 3. Revisit D8: the AdSense site, the Search Console property, `ads.txt`, the sitemap URLs and `robots.txt` then belong on the domain, not on `pages.dev`. Add the site to AdSense on whichever host stays canonical.
+
+## Where it stands, 2026-12-13
+
+**The domain exists (D12).** The site is renamed "Pingo Japonês" and moves to `https://japones.pingoestudos.com`, on the family domain bought that day. On the branch `chore/rename-pingo-japones`:
+- `CONTACT_EMAIL` is `suporte@pingoestudos.com`, the family inbox that Email Routing already forwards (step 1 and 2 above, done another way). That clears the bouncing address in ADS-AUTHOR-02.
+- `sitemap.xml`, the `Sitemap:` line of `robots.txt`, and a new canonical link and `og:url` on every page name the new host (step 3, the repo half).
+- About no longer names "Pingo Concursos"; it describes the Pingo family and links Pingo ENEM and Pingo CNH. ADS-AUTHOR-01 still wants a named person or company.
+
+Left for the owner: the 301 from `koto-by-pingo.pages.dev`, a Search Console property for the new host (plus the Change of Address tool, if the old host is verified there), and the AdSense site for `pingoestudos.com` if it is not there yet.

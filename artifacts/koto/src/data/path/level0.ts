@@ -316,7 +316,7 @@ export const level0: PathLevel = {
         },
         {
           kind: 'paragraph',
-          text: 'えい e おう se escrevem assim, mas na fala do dia a dia soam como “ee” e “oo”: せんせい soa “sensee” e がっこう soa “gakkoo”. O rōmaji do Koto segue a escrita em kana (sensei, gakkou).',
+          text: 'えい e おう se escrevem assim, mas na fala do dia a dia soam como “ee” e “oo”: せんせい soa “sensee” e がっこう soa “gakkoo”. O rōmaji do Pingo Japonês segue a escrita em kana (sensei, gakkou).',
         },
         {
           kind: 'examples',

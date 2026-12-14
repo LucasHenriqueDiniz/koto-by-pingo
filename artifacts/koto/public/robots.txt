@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://koto-by-pingo.pages.dev/sitemap.xml
+Sitemap: https://japones.pingoestudos.com/sitemap.xml

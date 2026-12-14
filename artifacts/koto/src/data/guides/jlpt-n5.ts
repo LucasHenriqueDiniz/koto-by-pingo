@@ -11,7 +11,7 @@ export const jlptN5Guide: Guide = {
   intro: [
     'O JLPT (Japanese-Language Proficiency Test, ou Exame de Proficiência em Língua Japonesa) certifica o japonês de quem estuda o idioma como língua estrangeira. Ele é elaborado pela Fundação Japão e pela JEES (Japan Educational Exchanges and Services) desde 1984 e, segundo a Fundação Japão em São Paulo, é o maior exame de proficiência em japonês do mundo. O N5 é o nível de entrada.',
     'Aqui você encontra o que o N5 cobra, como a prova é dividida e pontuada e como funciona a inscrição no Brasil. Os dados sobre o exame vêm das páginas oficiais listadas no fim. Confira essas páginas antes de cada edição, porque datas e regras mudam.',
-    'Um aviso: o Koto não tem vínculo com a Fundação Japão, com a JEES nem com a entidade que aplica a prova no Brasil. Os mini simulados do app são treinos não oficiais, inspirados no JLPT.',
+    'Um aviso: o Pingo Japonês não tem vínculo com a Fundação Japão, com a JEES nem com a entidade que aplica a prova no Brasil. Os mini simulados do app são treinos não oficiais, inspirados no JLPT.',
   ],
   sections: [
     {
@@ -195,7 +195,7 @@ export const jlptN5Guide: Guide = {
       ],
     },
     {
-      heading: 'Como usar o Koto nessa preparação',
+      heading: 'Como usar o Pingo Japonês nessa preparação',
       blocks: [
         {
           kind: 'list',
@@ -208,8 +208,8 @@ export const jlptN5Guide: Guide = {
         },
         {
           kind: 'callout',
-          title: 'O Koto não é o JLPT',
-          text: 'O Koto é um app independente, sem vínculo com a Fundação Japão, a JEES ou o CBLJ. Os mini simulados são treinos não oficiais, inspirados no JLPT. Inscrição, datas, regras e resultados valem como publicados nas páginas oficiais.',
+          title: 'O Pingo Japonês não é o JLPT',
+          text: 'O Pingo Japonês é um app independente, sem vínculo com a Fundação Japão, a JEES ou o CBLJ. Os mini simulados são treinos não oficiais, inspirados no JLPT. Inscrição, datas, regras e resultados valem como publicados nas páginas oficiais.',
         },
       ],
     },

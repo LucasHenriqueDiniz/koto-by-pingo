@@ -1,5 +1,5 @@
 /**
- * The open data Koto uses, for /creditos. Names, authors and licences are proper nouns and stay
+ * The open data Pingo Japonês uses, for /creditos. Names, authors and licences are proper nouns and stay
  * the same in every language; what each one is used for lives in the jlpt.credits strings.
  * Keep this in step with scripts/sources/README.md and data/open/LICENSE.md.
  */

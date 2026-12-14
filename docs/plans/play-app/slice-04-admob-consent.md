@@ -12,7 +12,7 @@ kanban: 86e8ab15-57db-4db1-88f7-c081c96f89f9
 
 **Needs**
 - Slice 3.
-- A Koto app entry and banner unit in the existing AdMob account. **The owner creates them**, as for the QI app (`QI-TEST-APP/store/ADMOB.md`).
+- A Pingo Japonês app entry (the app was "Koto" until D12) and banner unit in the existing AdMob account. **The owner creates them**, as for the QI app (`QI-TEST-APP/store/ADMOB.md`).
 - Google's test ad unit id for development.
 
 **Tests**

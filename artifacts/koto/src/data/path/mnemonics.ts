@@ -1,5 +1,5 @@
 /**
- * One memory aid per basic kana, written for Koto in pt-BR (decision D11: mnemonics lean on Portuguese words, so they are not
+ * One memory aid per basic kana, written for Pingo Japonês in pt-BR (decision D11: mnemonics lean on Portuguese words, so they are not
  * translated). Keys are ids in data/kana.ts. Marks (゛ ゜) and combinations have no mnemonic: the step's introduction teaches
  * the rule instead.
  */
