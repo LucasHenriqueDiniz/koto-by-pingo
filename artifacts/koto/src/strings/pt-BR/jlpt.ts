@@ -9,7 +9,7 @@ export const jlpt = {
     notFoundTitle: 'Lista não encontrada',
     notFoundBody: 'Não existe lista para esse nível. Há listas do N5 ao N1.',
     intro:
-      'Desde 2010, o JLPT não publica lista oficial de vocabulário. A lista mais usada é a de Jonathan Waller, a mesma que o jisho.org mostra: uma estimativa bem aceita do que cada nível cobra, não uma lista oficial. Os significados em português foram escritos para o Koto.',
+      'Desde 2010, o JLPT não publica lista oficial de vocabulário. A lista mais usada é a de Jonathan Waller, a mesma que o jisho.org mostra: uma estimativa bem aceita do que cada nível cobra, não uma lista oficial. Os significados em português foram escritos para o Pingo Japonês.',
     howToUse:
       'Use a lista para conferir o que falta, não para decorar de cima a baixo: as palavras ficam bem mais fáceis quando aparecem em frases.',
     creditsLink: 'Fontes e licenças',
@@ -84,11 +84,11 @@ export const jlpt = {
   },
   credits: {
     seoTitle: 'Créditos e licenças',
-    seoDescription: 'Os dicionários e listas abertas que o Koto usa, com autores e licenças.',
+    seoDescription: 'Os dicionários e listas abertas que o Pingo Japonês usa, com autores e licenças.',
     title: 'Créditos e licenças',
     intro:
-      'Parte do conteúdo do Koto vem de dicionários e listas abertas, feitos por pessoas que escolheram compartilhar o trabalho. Esta página diz o que veio de onde, e sob qual licença.',
-    sourcesTitle: 'Dados abertos que o Koto usa',
+      'Parte do conteúdo do Pingo Japonês vem de dicionários e listas abertas, feitos por pessoas que escolheram compartilhar o trabalho. Esta página diz o que veio de onde, e sob qual licença.',
+    sourcesTitle: 'Dados abertos que o Pingo Japonês usa',
     usedFor: 'Usado para',
     licence: 'Licença',
     sources: {
@@ -108,9 +108,9 @@ export const jlpt = {
       licence: 'licença do grupo',
       end: '.',
     },
-    oursTitle: 'O que o Koto escreveu',
+    oursTitle: 'O que o Pingo Japonês escreveu',
     oursBody:
-      'Os significados em português das listas do JLPT foram escritos para o Koto e, como os dados que acompanham, estão sob a licença CC BY-SA 4.0: qualquer pessoa pode copiar e adaptar, desde que dê o crédito e compartilhe sob a mesma licença. As lições, mnemônicos, exercícios e guias do Koto são do Koto.',
+      'Os significados em português das listas do JLPT foram escritos para o Pingo Japonês e, como os dados que acompanham, estão sob a licença CC BY-SA 4.0: qualquer pessoa pode copiar e adaptar, desde que dê o crédito e compartilhe sob a mesma licença. As lições, mnemônicos, exercícios e guias são do próprio Pingo Japonês.',
     listsLink: 'Ver as listas do JLPT',
   },
 };

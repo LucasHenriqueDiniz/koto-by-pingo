@@ -19,7 +19,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
 }
 
 export function PrivacyPage() {
-  usePageSEO('Política de Privacidade', 'Política de privacidade do Koto by Pingo — como seus dados são tratados.');
+  usePageSEO('Política de Privacidade', 'Política de privacidade do Pingo Japonês — como seus dados são tratados.');
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
@@ -30,7 +30,7 @@ export function PrivacyPage() {
         <div className="space-y-6 text-sm">
           <Section title="1. Resumo">
             <p>
-              Você usa o Koto by Pingo sem criar conta. Nesse caso, o seu progresso de estudo fica só no seu
+              Você usa o Pingo Japonês sem criar conta. Nesse caso, o seu progresso de estudo fica só no seu
               navegador. Se você decidir entrar com uma conta, o progresso pode ser sincronizado com os nossos
               servidores. O site é hospedado na Cloudflare, carrega fontes do Google e pode exibir anúncios do
               Google AdSense. Cada um desses serviços está descrito abaixo.
@@ -86,7 +86,7 @@ export function PrivacyPage() {
 
           <Section title="6. Publicidade (Google AdSense)">
             <p>
-              O Koto by Pingo pode exibir anúncios do Google AdSense. Fornecedores terceiros, incluindo o Google,
+              O Pingo Japonês pode exibir anúncios do Google AdSense. Fornecedores terceiros, incluindo o Google,
               usam cookies para veicular anúncios com base nas visitas anteriores do usuário a este site ou a outros
               sites.
             </p>

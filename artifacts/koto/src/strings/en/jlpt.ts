@@ -10,7 +10,7 @@ export const jlpt: typeof source = {
     notFoundTitle: 'List not found',
     notFoundBody: 'There is no list for that level. There are lists from N5 to N1.',
     intro:
-      "The JLPT has published no official vocabulary list since 2010. The most used one is Jonathan Waller's, the same list jisho.org shows: a well-accepted estimate of what each level covers, not an official list. The Portuguese meanings were written for Koto.",
+      "The JLPT has published no official vocabulary list since 2010. The most used one is Jonathan Waller's, the same list jisho.org shows: a well-accepted estimate of what each level covers, not an official list. The Portuguese meanings were written for Pingo Japonês.",
     howToUse:
       'Use the list to check what you are missing, not to memorise top to bottom: words are much easier once you meet them in sentences.',
     creditsLink: 'Sources and licences',
@@ -85,11 +85,11 @@ export const jlpt: typeof source = {
   },
   credits: {
     seoTitle: 'Credits and licences',
-    seoDescription: 'The open dictionaries and lists Koto uses, with their authors and licences.',
+    seoDescription: 'The open dictionaries and lists Pingo Japonês uses, with their authors and licences.',
     title: 'Credits and licences',
     intro:
-      'Part of what Koto teaches comes from open dictionaries and lists, made by people who chose to share their work. This page says what came from where, and under which licence.',
-    sourcesTitle: 'Open data Koto uses',
+      'Part of what Pingo Japonês teaches comes from open dictionaries and lists, made by people who chose to share their work. This page says what came from where, and under which licence.',
+    sourcesTitle: 'Open data Pingo Japonês uses',
     usedFor: 'Used for',
     licence: 'Licence',
     sources: {
@@ -108,9 +108,9 @@ export const jlpt: typeof source = {
       licence: 'Group’s licence',
       end: '.',
     },
-    oursTitle: 'What Koto wrote',
+    oursTitle: 'What Pingo Japonês wrote',
     oursBody:
-      'The Portuguese meanings on the JLPT lists were written for Koto and, like the data they sit with, are under the CC BY-SA 4.0 licence: anyone may copy and adapt them, as long as they give credit and share under the same licence. Koto’s lessons, mnemonics, exercises and guides are Koto’s own.',
+      'The Portuguese meanings on the JLPT lists were written for Pingo Japonês and, like the data they sit with, are under the CC BY-SA 4.0 licence: anyone may copy and adapt them, as long as they give credit and share under the same licence. The lessons, mnemonics, exercises and guides are original to Pingo Japonês.',
     listsLink: 'See the JLPT lists',
   },
 };
