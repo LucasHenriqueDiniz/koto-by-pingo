@@ -3,7 +3,7 @@ import type { Exam } from '../types/exams';
 import { sameInEveryLocale } from '../strings/locale.ts';
 
 /**
- * Short practice exams, one per JLPT level, written for the Koto and inspired by the JLPT's format. They are not
+ * Short practice exams, one per JLPT level, written for Pingo Japonês and inspired by the JLPT's format. They are not
  * official: the JLPT is run by the Japan Foundation and JEES, and it has a listening section these
  * do not. Question ids are stable; saved attempts refer to them.
  *

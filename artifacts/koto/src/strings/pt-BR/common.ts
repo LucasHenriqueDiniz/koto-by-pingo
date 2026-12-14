@@ -30,7 +30,9 @@ export const common = {
   },
   footer: {
     /** Follows "© <year>", so it starts with a space. */
-    rights: ' Pingo Concursos. Todos os direitos reservados.',
+    rights: ' Pingo Estudos. Todos os direitos reservados.',
+    /** Followed by links to the other Pingo apps (constants/brand.ts). */
+    family: 'Da família Pingo:',
     linksLabel: 'Links institucionais',
     guides: 'Guias',
     about: 'Sobre',
@@ -47,7 +49,7 @@ export const common = {
   },
   contact: {
     seoTitle: 'Contato',
-    seoDescription: 'Entre em contato com a equipe do Koto by Pingo.',
+    seoDescription: 'Entre em contato com a equipe do Pingo Japonês.',
     title: 'Contato',
     intro: 'Para dúvidas, sugestões, erros no conteúdo ou pedidos sobre privacidade, escreva para:',
     subjectHint: 'Dizer no assunto do que se trata ajuda a responder mais rápido:',

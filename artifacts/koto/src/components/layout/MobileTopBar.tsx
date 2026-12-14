@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
 import { Show, UserButton } from '@clerk/react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { APP_NAME } from '@/constants/brand';
 import { useActiveSession } from '../../contexts/ActiveSessionContext';
 import { useStrings } from '../../contexts/LocaleContext';
 
@@ -24,7 +25,7 @@ export function MobileTopBar() {
           <div className="w-8 h-8 bg-primary flex items-center justify-center rounded-lg flex-shrink-0">
             <MaterialIcon name="translate" filled size={16} className="text-primary-foreground" />
           </div>
-          <span className="font-heading text-lg font-bold text-foreground">Koto</span>
+          <span className="font-heading text-lg font-bold text-foreground">{APP_NAME}</span>
         </Link>
 
         <Show when="signed-out">

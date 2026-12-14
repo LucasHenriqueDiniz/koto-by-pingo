@@ -15,8 +15,8 @@ They are built from:
   itself (`scripts/sources/jmdict`).
 - **KANJIDIC2** stroke counts, readings and English meanings, Electronic Dictionary Research and
   Development Group, CC BY-SA 4.0.
-- **Portuguese meanings** written for Koto (`scripts/src/jlpt-data/glosses/`), released under the
-  same CC BY-SA 4.0 licence.
+- **Portuguese meanings** written for Pingo Japonês (`scripts/src/jlpt-data/glosses/`), released under
+  the same CC BY-SA 4.0 licence.
 
 The rest of the app is not covered by this licence: these files are data the app reads, kept apart
 so that their licence applies to them alone (decision D10 in `docs/architecture/ARCHITECTURE.md`).

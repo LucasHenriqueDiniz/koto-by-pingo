@@ -1,4 +1,4 @@
-# Cloudflare D1 + Workers API — Koto by Pingo
+# Cloudflare D1 + Workers API — Pingo Japonês
 
 An optional backend that syncs progress (kana, vocabulary, mock exams) to the user's Clerk account,
 on Cloudflare D1 (SQLite) + Workers.
@@ -80,6 +80,12 @@ pnpm --filter @workspace/cloudflare-api run dev
 
 It answers at `http://127.0.0.1:8787`, with the local database. Without credentials every route
 answers 401; the development-only bypass below is the way in without a Clerk session.
+
+## Origins
+
+There is no allowlist: `api/cors.ts` answers every request with the caller's own `Origin`, so the
+site works from `https://japones.pingoestudos.com`, from `koto-by-pingo.pages.dev` and from a Pages
+preview alike. What guards the data is the Clerk token every route needs, not the origin.
 
 ## How the app uses it
 

@@ -1,10 +1,10 @@
-# Koto by Pingo
+# Pingo Japonês
 
 **"Japonês em pequenos treinos diários."** — Japanese in small daily drills.
 
-Koto by Pingo is a web app for practising Japanese: kana, kanji, vocabulary, listening and
-JLPT-style mock exams. It is made for Brazilian beginners: the interface and the learning content
-are pt-BR first, with English second.
+Pingo Japonês is a web app for practising Japanese: kana, kanji, vocabulary, listening and
+JLPT-style mock exams, at **https://japones.pingoestudos.com**. It is made for Brazilian beginners:
+the interface and the learning content are pt-BR first, with English second.
 
 It works with no account: progress stays in the browser's `localStorage`. Signing in is optional and
 adds one thing, sending that progress to the account.
@@ -13,9 +13,12 @@ adds one thing, sending that progress to the account.
 
 ## About the brand
 
-Koto is a product of Pingo Concursos, a Brazilian brand for exam and certification prep.
+Pingo Japonês is part of **Pingo**, a Brazilian family of free study apps at
+[pingoestudos.com](https://pingoestudos.com), beside Pingo ENEM and Pingo CNH. Until 2026-12-13 it
+was called "Koto" (or "Koto by Pingo"), which is why the repository, the Cloudflare projects and
+the code still say `koto` (decision D12 in `docs/architecture/ARCHITECTURE.md`).
 
-The **Pingo** mascot is a black penguin. In Koto he shows up as **Pingo-sensei**, the guide for the
+The **Pingo** mascot is a black penguin. Here he shows up as **Pingo-sensei**, the guide for the
 Japanese studies.
 
 ---
@@ -69,4 +72,4 @@ API: see `docs/deploy.md`.
 
 ## License
 
-Property of Pingo Concursos. Personal and educational use permitted.
+Property of Pingo Estudos. Personal and educational use permitted.

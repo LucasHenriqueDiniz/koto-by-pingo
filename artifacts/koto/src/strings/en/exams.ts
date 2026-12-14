@@ -19,7 +19,7 @@ export const exams: typeof source = {
     inspired: 'Inspired by the JLPT',
     heroTitle: 'Test your knowledge',
     heroText:
-      'Mini mock exams inspired by the JLPT, with vocabulary, reading and grammar questions. The JLPT is run by the Japan Foundation and JEES; Koto is not affiliated with either organization.',
+      'Mini mock exams inspired by the JLPT, with vocabulary, reading and grammar questions. The JLPT is run by the Japan Foundation and JEES; Pingo Japonês is not affiliated with either organization.',
     examsTaken: 'Exams taken',
     averageScore: 'Average score',
     currentLevel: 'Current level',
@@ -64,7 +64,7 @@ export const exams: typeof source = {
       'Your result is saved in this browser and shows up in the history on the mock exams page.',
     ],
     disclaimer:
-      'These questions were written for Koto and do not reproduce real exams. The JLPT is run by the Japan Foundation and JEES and has a listening section, which this mini mock exam does not; Koto is not affiliated with either organization.',
+      'These questions were written for Pingo Japonês and do not reproduce real exams. The JLPT is run by the Japan Foundation and JEES and has a listening section, which this mini mock exam does not; Pingo Japonês is not affiliated with either organization.',
   },
   session: {
     title: (level: string) => `Mock exam · ${level}`,

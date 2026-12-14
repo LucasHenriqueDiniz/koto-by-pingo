@@ -113,7 +113,7 @@ export function GuidePage() {
       <AdSlot slot="banner" className="my-10" />
 
       <section className="bg-card border border-border rounded-2xl p-6 space-y-3">
-        <h2 className="font-heading text-lg font-bold text-foreground">Pratique no Koto</h2>
+        <h2 className="font-heading text-lg font-bold text-foreground">Pratique no Pingo Japonês</h2>
         <ul className="space-y-2">
           {guide.practice.map(link => (
             <li key={link.href}>

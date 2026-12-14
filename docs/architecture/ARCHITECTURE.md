@@ -4,7 +4,7 @@ tags:
   - status/active
 ---
 
-# Architecture — Koto by Pingo, and the Pingo platform around it
+# Architecture — Pingo Japonês, and the Pingo platform around it
 
 ## The shape
 
@@ -12,7 +12,7 @@ Pingo is two products in two repos. Each product ships a **site** and an **Andro
 
 | product | repo | site | Android app | backend |
 |---|---|---|---|---|
-| Koto (Japanese) | `koto-by-pingo` (public) | Vite SPA on Pages, `koto-by-pingo.pages.dev` | Capacitor 8 shell around the same build | Worker `koto-by-pingo` + D1 `koto_by_pingo` |
+| Pingo Japonês (until 2026-12-13 "Koto", D12) | `koto-by-pingo` (public) | Vite SPA on Pages, `japones.pingoestudos.com` | Capacitor 8 shell around the same build | Worker `koto-by-pingo` + D1 `koto_by_pingo` |
 | Pingo questions apps (ENEM first, CNH second) | `concursos-app` (private) | Expo static web export on Pages | Expo native, built on Expo Build (EAS) | Worker `concursos-app-spike` + D1 of the same name |
 
 `concursos-scrapper` feeds the questions D1 and ships nothing to users.
@@ -57,7 +57,30 @@ The "no ads" entitlement is **not** a fourth port. It is a property of the Andro
 
 ## Decisions
 
-Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app. D10 came with slice 3 of plan learning-path.
+Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app. D10 came with slice 3 of plan learning-path. D12 is the rename; D11 is taken by the learning-path plan.
+
+Earlier decisions say "Koto" because that was the product's name when they were made; D12 does not rewrite them.
+
+### D12 — Koto becomes "Pingo Japonês", at `japones.pingoestudos.com`
+
+**Status.** Decided by the owner on 2026-12-13. It holds once the owner merges branch `chore/rename-pingo-japones`.
+
+**Context.**
+- "Koto" did not say what the app is. Pingo ENEM and Pingo CNH (`pingoestudos.com`) are one family, and a name in the same pattern says "Japanese, from Pingo".
+- The family bought `pingoestudos.com` on 2026-12-13, so the site no longer has to live on `pages.dev` (D8).
+- Nothing is on Google Play yet, so the name costs nothing to change now. After the first upload it would.
+
+**Decision.**
+- Everything a visitor sees says "Pingo Japonês": titles ("<topic> · Pingo Japonês"), meta and Open Graph tags, the wordmark, the footer, About, Terms, Privacy, Credits and in-app copy. The copyright names "Pingo Estudos", as the family site does, and the footer links Pingo ENEM and Pingo CNH.
+- The canonical site is `https://japones.pingoestudos.com`, a custom domain on the existing Pages project. The sitemap, `robots.txt`, the canonical links and `og:url` name it. `koto-by-pingo.pages.dev` answers with a 301 to it, set up by the owner outside the repo.
+- The contact address is the family's `suporte@pingoestudos.com`, replacing a placeholder on a domain that never existed.
+- These keep "koto", because nobody outside sees them or because changing them needs its own migration: the repo, the Pages project and the Worker `koto-by-pingo`, the D1 `koto_by_pingo`, the Clerk application, the `@workspace/koto` package and `artifacts/koto/` folder, and the `koto:` localStorage prefix, which holds every visitor's progress. The Privacy page names that prefix, because it is what a visitor finds in the browser's storage.
+- The Worker needed no change: it echoes any `Origin` (`cloudflare/api/cors.ts`).
+- The Android shell (branch `feat/koto-android-shell`) takes the new name and host on its own branch. Its package name, `com.pingo.koto` there, is left open here: it is permanent after the first Play upload, so the owner settles it before then.
+
+**Rules out.**
+- A path on the family site (`pingoestudos.com/japones`): the owner chose the subdomain. It also keeps this deploy apart from the Expo export that serves `pingoestudos.com`.
+- Renaming the storage prefix as part of the rename: without a migration step it would wipe the progress of every visitor who has no account.
 
 ### D10 — Generated dictionary data is CC BY-SA 4.0 and lives apart, in `data/open/`
 
@@ -105,6 +128,8 @@ Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]
 - Translating the guides and the legal pages as part of the interface. Each is content work with its own review.
 
 ### D8 — Sites stay on free hosts and go into AdSense as they are
+
+**Status.** Superseded for Koto's address by D12 on 2026-12-13: the site moved to `japones.pingoestudos.com`.
 
 **Context.**
 - Koto's site lives only at `koto-by-pingo.pages.dev`, and nothing is to be spent.

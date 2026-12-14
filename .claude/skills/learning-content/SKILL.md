@@ -1,6 +1,6 @@
 ---
 name: learning-content
-description: Add, edit or check Koto's learning data - vocabulary words, kanji, kana words and JLPT mock-exam questions or whole exams (artifacts/koto/src/data). Use for any change to that data, a new JLPT level or batch, or a review of whether the content is consistent.
+description: Add, edit or check the learning data of Pingo Japonês (formerly Koto) - vocabulary words, kanji, kana words and JLPT mock-exam questions or whole exams (artifacts/koto/src/data). Use for any change to that data, a new JLPT level or batch, or a review of whether the content is consistent.
 ---
 
 # Learning content

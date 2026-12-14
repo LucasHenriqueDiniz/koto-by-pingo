@@ -12,12 +12,12 @@ export function GuidesPage() {
 
   return (
     <div>
-      <PageHeader title="Guias" description="Leituras curtas para entender o que você treina no Koto." />
+      <PageHeader title="Guias" description="Leituras curtas para entender o que você treina no Pingo Japonês." />
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
         <p className="text-sm text-[--color-text-secondary] leading-relaxed max-w-2xl">
           Os treinos ensinam pela repetição; os guias explicam o porquê. Cada um parte de uma dúvida comum de quem fala
-          português e aponta para o treino do Koto que pratica aquele ponto.
+          português e aponta para o treino do Pingo Japonês que pratica aquele ponto.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
