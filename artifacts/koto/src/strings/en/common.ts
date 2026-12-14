@@ -5,6 +5,7 @@ export const common: typeof source = {
     'You have a training session in progress. Leaving now discards this session\'s progress. Do you want to continue?',
   nav: {
     home: 'Home',
+    path: 'Path',
     kana: 'Kana',
     kanji: 'Kanji',
     vocabulary: 'Vocabulary',
@@ -22,6 +23,7 @@ export const common: typeof source = {
   bottomNav: {
     label: 'Mobile navigation',
     home: 'Home',
+    path: 'Path',
     kana: 'Kana',
     vocabulary: 'Vocab',
     exams: 'Exams',
@@ -35,9 +37,10 @@ export const common: typeof source = {
     privacy: 'Privacy',
     terms: 'Terms',
     contact: 'Contact',
+    credits: 'Credits',
   },
   notFound: {
-    seoTitle: 'Page not found — Koto',
+    seoTitle: 'Page not found',
     seoDescription: 'The page you are looking for does not exist.',
     message: 'This page does not exist or has moved.',
     backHome: 'Back to home',

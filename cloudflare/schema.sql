@@ -1,4 +1,11 @@
 -- Koto by Pingo — Cloudflare D1 Schema
+--
+-- ⚠️ This file is NOT what is in the database. `migrations/` is: 0001 and 0002 are the two
+-- recorded in `d1_migrations`, and neither creates a single CHECK constraint. The
+-- `CHECK (...)` clauses below — on `study_sessions.module` and on every `is_correct` —
+-- exist only here. Read the constraint you are about to rely on out of `migrations/`, or
+-- out of `sqlite_master`, and treat this file as a sketch of the intended shape.
+--
 -- SQLite / D1 compatible
 -- IDs: TEXT (UUID ou nanoid)
 -- Timestamps: TEXT (ISO 8601)

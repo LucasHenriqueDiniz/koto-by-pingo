@@ -4,15 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --config ../wrangler.toml",
+    "dev": "wrangler dev --config wrangler.toml",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@clerk/backend": "^2.18.0"
+    "@clerk/backend": "^2.18.0",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20251123.0",
     "typescript": "~5.9.3",
-    "wrangler": "^4.99.0"
+    "wrangler": "^4.173.1"
   }
 }

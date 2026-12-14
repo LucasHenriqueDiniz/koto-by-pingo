@@ -55,6 +55,11 @@ Thumbs.db
 # wrangler's local secret file. It carries TEST_BYPASS_SECRET during a `wrangler dev`
 # session, so it must never be committed — the bypass is only as safe as this line.
 .dev.vars
+# Android signing keys. Whoever holds the upload key can sign the app as its owner.
+*.jks
+*.keystore
+# The exception signs test builds only, with a public password.
+!artifacts/koto/android/app/debug.keystore
 
 # Cloudflare
 # The blanket ignore sits right under "Environment secrets", which is the mistake: a wrangler

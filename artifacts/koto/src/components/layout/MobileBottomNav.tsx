@@ -15,7 +15,8 @@ interface Tab {
 
 const tabs: Tab[] = [
   { href: '/', label: 'home', testId: 'início', icon: 'home', exact: true },
-  { href: '/kana', label: 'kana', testId: 'kana', icon: 'translate' },
+  // Level 0 of the path is kana, and the kana tools are one tap away from it.
+  { href: '/trilha', label: 'path', testId: 'trilha', icon: 'route' },
   { href: '/vocabulario', label: 'vocabulary', testId: 'vocab', icon: 'menu_book' },
   { href: '/simulados', label: 'exams', testId: 'provas', icon: 'assignment' },
   { href: '/progresso', label: 'progress', testId: 'progresso', icon: 'trending_up' },

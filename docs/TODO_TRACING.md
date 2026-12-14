@@ -1,8 +1,10 @@
 # TODO — Feature: kana stroke tracing
 
-**Status:** placeholder in place — `TracingMode.tsx` exists as a training mode (`Traçado`,
-"tracing") and records practice through `koto:tracing_practice`, but there is still no stroke-order
-animation and no real checking of the drawing.
+**Status:** partly implemented. `/kana/aprender` animates each kana's stroke order from KanjiVG
+(`KanaStrokeViewer.tsx`, with the paths fetched by `data/strokeData.ts`). The `Traçado` ("tracing")
+training mode, `TracingMode.tsx`, is a drawing canvas that shows those strokes as a guide once the
+learner asks for the hint, and records practice through `koto:tracing_practice`. What is missing is
+checking the drawing: the learner marks it as practised, and nothing compares it with the strokes.
 
 ---
 

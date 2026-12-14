@@ -70,3 +70,16 @@ under `kana.modes` in both catalogues, and an entry in the `KANA_MODES` array of
 catches all of them except the last, which just leaves the mode out of the selector.
 
 Vocabulary modes are the four in `VocabularyTrainingMode`, one component each in `components/vocabulary/`.
+
+## Learning path
+
+`/trilha` lists the levels in `data/path/index.ts` (`PATH_LEVELS`); `/trilha/:level/:step` renders one step. A step is
+`kind: 'kana'` (kana ids from `data/kana.ts`, practised with the kana modes, done when every kana is mastered) or
+`kind: 'lesson'` (blocks and a quiz, done at `PASS_SCORE`). `getPathStepStatuses` in `progress.local.ts` is the only place
+that decides whether a step is done. Lesson prose and mnemonics (`data/path/mnemonics.ts`) are pt-BR only (D11); titles,
+summaries, example translations and non-Japanese quiz options carry both locales. A new step needs a sitemap line, which
+the content check enforces.
+
+The path pages and everything they import load on demand (`pages/PathRoutes.tsx`), so `App.tsx` imports them from
+there, never from the page files, and code outside the path must not import `data/path` or `components/path`: that would
+pull the lessons back into the main bundle. The progress service reads `PASS_SCORE` from `data/path/score.ts` for that reason.

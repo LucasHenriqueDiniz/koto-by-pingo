@@ -6,10 +6,10 @@
 
 ## Current structure
 
-- 2 mock exams: JLPT N5 Mini (7 questions) and JLPT N4 Mini (5 questions)
-- Sections: vocabulary, reading, grammar
+- 2 mock exams, JLPT N5 Mini and JLPT N4 Mini, with 16 questions each
+- Four sections in each: vocabulary, kana/kanji, grammar and reading
 - A result screen with per-question review and explanations
-- Progress saved in localStorage
+- Attempts saved in localStorage, listed in the history on `/simulados` with date, score and time
 
 ---
 
@@ -36,8 +36,8 @@ type SectionType = 'vocabulary' | 'grammar' | 'reading' | 'listening';
 | Section | What it tests | Notes |
 |---------|---------------|-------|
 | Vocabulary | reading, meaning, contextual use | ✅ implemented |
-| Grammar | particles, conjugation, structure | ✅ implemented (N4) |
-| Reading | interpreting a Japanese text | 🔲 in progress |
+| Grammar | particles, conjugation, structure | ✅ implemented (N5 and N4) |
+| Reading | interpreting a Japanese text | ✅ implemented (N5 and N4) |
 | Listening | audio recognition | 🔲 blocked on audio |
 
 ---
@@ -51,7 +51,7 @@ type SectionType = 'vocabulary' | 'grammar' | 'reading' | 'listening';
 - [ ] Record the time spent per question
 
 ### Attempt history
-- [ ] List every mock exam taken, with date and score
+- [x] List every mock exam taken, with date and score
 - [ ] Compare performance across attempts
 - [ ] An evolution chart per exam
 
@@ -86,24 +86,25 @@ type SectionType = 'vocabulary' | 'grammar' | 'reading' | 'listening';
 
 ## How to add questions
 
-Edit `src/data/mockExams.ts`. The content fields and the topic tags are product data, authored in
-pt-BR like the rest of the learning content:
+Edit `src/data/mockExams.ts`. Every text a learner reads is a `LocalizedText`, written in pt-BR and
+in English (`types/exams.ts`); an option that is Japanese and reads the same in both uses
+`sameInEveryLocale('は')`. The topic tags are product data and stay pt-BR:
 
 ```ts
 {
-  id: 'n5-q-XX',
+  id: 'n5-qXX',
   type: 'vocabulary',
-  prompt: 'Pergunta aqui',
+  prompt: { 'pt-BR': 'Pergunta aqui', en: 'Question here' },
   japaneseText: '漢字',
   reading: 'かんじ',
   options: [
-    { id: 'a', text: 'opção A' },
-    { id: 'b', text: 'opção B' },
-    { id: 'c', text: 'opção C' },
-    { id: 'd', text: 'opção D' },
+    { id: 'a', text: { 'pt-BR': 'opção A', en: 'option A' } },
+    { id: 'b', text: { 'pt-BR': 'opção B', en: 'option B' } },
+    { id: 'c', text: { 'pt-BR': 'opção C', en: 'option C' } },
+    { id: 'd', text: { 'pt-BR': 'opção D', en: 'option D' } },
   ],
   correctOptionId: 'a',
-  explanation: 'Explicação detalhada aqui.',
+  explanation: { 'pt-BR': 'Explicação detalhada aqui.', en: 'A detailed explanation here.' },
   tags: ['vocabulário', 'n5'],
   difficulty: 2,
 }
@@ -118,7 +119,7 @@ pt-BR like the rest of the learning content:
 | N5 Mini exam | ✅ implemented |
 | N4 Mini exam | ✅ implemented |
 | Per-section timer | not implemented |
-| Full history | partial (localStorage) |
+| Full history | partial: a list with date, score and time on `/simulados`, in localStorage |
 | Review by mistake | ✅ implemented |
 | Question bank | minimal |
 | N3 / N2 / N1 | not implemented |

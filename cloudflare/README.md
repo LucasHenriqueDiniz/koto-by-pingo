@@ -5,30 +5,41 @@ on Cloudflare D1 (SQLite) + Workers.
 
 ## Setup
 
-1. Copy `wrangler.example.toml` (repo root) to `wrangler.toml` (not versioned)
-2. Create the database on Cloudflare:
+The production database and Worker already exist, and `wrangler.toml` in this folder, which is
+versioned, points at them. To run the API on your machine you only need a local database, from this
+folder:
+
+```bash
+npx wrangler d1 migrations apply koto_by_pingo --local
+```
+
+To set up another Cloudflare account:
+
+1. Create the database, and put its id in `wrangler.toml` as `database_id`:
    ```bash
    npx wrangler d1 create koto_by_pingo
    ```
-3. Replace `database_id` in `wrangler.toml` with the generated ID
-4. Apply the migrations:
+2. Apply the migrations:
    ```bash
-   npx wrangler d1 migrations apply koto_by_pingo
-   # or --local for development
+   npx wrangler d1 migrations apply koto_by_pingo --remote
    ```
-5. Set the Clerk secret (needed to validate the session tokens):
+3. Set the Clerk secret (needed to validate the session tokens):
    ```bash
    npx wrangler secret put CLERK_SECRET_KEY
    ```
 
 ## Structure
 
-- `schema.sql` — the complete database schema (reference)
+- `schema.sql` — a sketch of the intended schema, **not** what is in the database: it carries
+  CHECK constraints that no migration ever created. Read `migrations/` instead
 - `migrations/0001_initial.sql` — initial schema (users, sessions, attempts, exams)
 - `migrations/0002_word_progress_and_preferences.sql` — per-word progress, kana attempt
   metadata (mode/group/skipped) and user preferences
 - `api/index.ts` — the Worker entrypoint (router)
 - `api/auth.ts` — Clerk token validation (`@clerk/backend`) and the user upsert
+- `api/schemas.ts` — the request shapes, as Zod schemas; the TypeScript types are inferred
+  from them, so there is one definition rather than an interface and a separate check
+- `api/validation.ts` — runs a body through a schema and shapes the 400
 - `api/handlers/` — handlers for progress, kana, vocabulary, mock exams and preferences
 
 ## Endpoints
@@ -46,14 +57,29 @@ GET    /api/user/preferences      — reads the user's preferences
 PUT    /api/user/preferences      — saves the user's preferences
 ```
 
+`/api/progress/sync` is safe to repeat with the same history: the id of each row comes from the record
+itself, so one that is already stored is skipped, and the summary is counted from the stored rows. A
+word arrives as totals, and the longer history wins. The app sends the kana history 500 attempts at a
+time; the Worker refuses more than 10,000 in one request.
+
 Note that the error bodies these endpoints return are pt-BR strings, because they surface in the
 app's own interface.
+
+The five that carry a body parse it against a schema before any handler runs, so a rejected
+request creates no row — not even the user's. A 400 carries the pt-BR `error` plus an `issues`
+array naming each failing field by path (`sessions.3.module`), which is Zod's own English and is
+aimed at whoever is holding the failing request. The three that carry no body read no query
+parameters either, so there is nothing on them to check. Why hand-written schemas rather than a
+generated one: `docs/plans/api-sync/slice-04-runtime-validation.md`.
 
 ## Local development
 
 ```bash
-npx wrangler dev --config ../wrangler.toml --local
+pnpm --filter @workspace/cloudflare-api run dev
 ```
+
+It answers at `http://127.0.0.1:8787`, with the local database. Without credentials every route
+answers 401; the development-only bypass below is the way in without a Clerk session.
 
 ## How the app uses it
 
@@ -109,7 +135,10 @@ counts it. When real users arrive and it is in the way:
 
 ```bash
 npx wrangler d1 execute koto_by_pingo --remote --config cloudflare/wrangler.toml \
-  --command "DELETE FROM users WHERE id = 'test-bypass-user'"
+  --command "DELETE FROM user_preferences WHERE user_id = 'test-bypass-user';
+             DELETE FROM user_progress_summary WHERE user_id = 'test-bypass-user';
+             DELETE FROM users WHERE id = 'test-bypass-user'"
 ```
 
-The dependent rows go with it where the schema cascades; check before assuming they do.
+Nothing cascades in this schema: while another table still has a row of that user, D1 refuses the last
+statement. `DELETE /api/progress/reset` clears the other tables, so call it first.

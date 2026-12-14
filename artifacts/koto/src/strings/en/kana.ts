@@ -69,6 +69,7 @@ export const kana: typeof source = {
     almostAfter: '.',
     next: 'Next',
     check: 'Check',
+    playSound: 'Play the sound',
   },
   flashcards: {
     tapToReveal: 'Tap to reveal',

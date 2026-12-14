@@ -4,6 +4,7 @@ export const common = {
     'Você tem um treino em andamento. Sair agora vai descartar o progresso desta sessão. Deseja continuar?',
   nav: {
     home: 'Início',
+    path: 'Trilha',
     kana: 'Kana',
     kanji: 'Kanji',
     vocabulary: 'Vocabulário',
@@ -21,6 +22,7 @@ export const common = {
   bottomNav: {
     label: 'Navegação mobile',
     home: 'Início',
+    path: 'Trilha',
     kana: 'Kana',
     vocabulary: 'Vocab',
     exams: 'Provas',
@@ -35,9 +37,10 @@ export const common = {
     privacy: 'Privacidade',
     terms: 'Termos',
     contact: 'Contato',
+    credits: 'Créditos',
   },
   notFound: {
-    seoTitle: 'Página não encontrada — Koto',
+    seoTitle: 'Página não encontrada',
     seoDescription: 'A página que você procura não existe.',
     message: 'Esta página não existe ou foi movida.',
     backHome: 'Voltar ao início',

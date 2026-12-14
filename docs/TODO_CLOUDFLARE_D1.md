@@ -1,8 +1,9 @@
 # TODO — Backend: Cloudflare D1
 
-**Status:** implemented (Workers API + D1) — the only things left were creating the real remote
-database (`wrangler d1 create`) and setting `CLERK_SECRET_KEY` in production. The app keeps working
-entirely on localStorage while the user is not signed in.
+**Status:** implemented and deployed (Workers API + D1). The remote database exists with both
+migrations applied, `CLERK_SECRET_KEY` is set, and the Worker is live (Setup, below). What is left is
+phase 2: automatic sync and the offline queue. The app keeps working entirely on localStorage while
+the user is not signed in.
 
 ---
 
@@ -16,6 +17,7 @@ entirely on localStorage while the user is not signed in.
 | `koto:exam_attempts` | completed mock exams |
 | `koto:sessions` | study sessions |
 
+The full list of keys, kanji and settings included, is in `docs/claude/storage-keys.md`.
 All of this data is local to the device and to the browser.
 Clearing the browser's data wipes the progress.
 
@@ -34,7 +36,8 @@ Clearing the browser's data wipes the progress.
 | `study_sessions` | study sessions |
 | `user_preferences` | user preferences (JSON) |
 
-The full schema is in `cloudflare/schema.sql` (migrations: `cloudflare/migrations/`)
+The schema is what `cloudflare/migrations/` creates. `cloudflare/schema.sql` is an older sketch with
+CHECK constraints that no migration applied (`cloudflare/README.md`).
 
 ---
 
@@ -88,7 +91,8 @@ DELETE /api/progress/reset        — reset the progress
 3. ✅ `wrangler.toml` updated with the real `database_id`
 4. ✅ `CLERK_SECRET_KEY` set through `wrangler secret put CLERK_SECRET_KEY`
 5. ✅ Worker deployed: `https://koto-by-pingo.lucas-hdo.workers.dev`
-6. ✅ `VITE_API_BASE_URL` set in `artifacts/koto/.env.local`
+6. ✅ `VITE_API_BASE_URL` set on the Pages project for production (`docs/deploy.md`), and in
+   `artifacts/koto/.env.local` for a local run
 
 ---
 
@@ -96,7 +100,7 @@ DELETE /api/progress/reset        — reset the progress
 
 | Step | Status |
 |------|--------|
-| SQL schema | ✅ `cloudflare/schema.sql` |
+| SQL schema | ✅ `cloudflare/migrations/` |
 | Migrations | ✅ applied to the remote database (9 tables) |
 | Workers API | ✅ `cloudflare/api/` — every endpoint authenticated through `@clerk/backend` |
 | `progress.remote.ts` | ✅ `syncProgressToRemote()` / `fetchProgressFromRemote()` |

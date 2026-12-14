@@ -1,4 +1,5 @@
 import { getKanaProgress, getWordProgress, getExamAttempts, getSessions } from './progress.local';
+import type { KanaAttemptRecord } from './progress.types';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
 
@@ -45,17 +46,52 @@ async function authedFetch(path: string, getToken: GetToken, init: RequestInit =
   return response;
 }
 
-/** Pushes all local progress (kana, vocabulary, mock exams, sessions) to the user's Clerk account. */
+/**
+ * Kana attempts per request. The local history has one entry per answer and no limit, the Worker
+ * refuses more than 10,000 in one request, and the free Workers plan stops a request after 10 ms of
+ * CPU: 500 take about 3 ms, 2,000 about 10.
+ */
+const KANA_PER_REQUEST = 500;
+
+function splitKana(attempts: KanaAttemptRecord[]): KanaAttemptRecord[][] {
+  const parts: KanaAttemptRecord[][] = [];
+  let start = 0;
+  while (start < attempts.length) {
+    let end = Math.min(start + KANA_PER_REQUEST, attempts.length);
+    // Attempts of the same millisecond stay together: the Worker tells two answers to the same kana
+    // apart by their order within one request.
+    while (end < attempts.length && attempts[end].timestamp === attempts[end - 1].timestamp) end += 1;
+    parts.push(attempts.slice(start, end));
+    start = end;
+  }
+  return parts;
+}
+
+/**
+ * Pushes all local progress (kana, vocabulary, mock exams, sessions) to the user's Clerk account.
+ * If it fails halfway, calling it again is safe: the Worker skips what it already has.
+ */
 export async function syncProgressToRemote(getToken: GetToken, profile?: { displayName?: string; email?: string }): Promise<SyncResult> {
-  const payload = {
+  const [firstKana = [], ...moreKana] = splitKana(getKanaProgress().attempts);
+
+  const result = await postSync(getToken, {
     displayName: profile?.displayName,
     email: profile?.email,
-    kana: getKanaProgress().attempts,
+    kana: firstKana,
     wordProgress: getWordProgress(),
     exams: getExamAttempts(),
     sessions: getSessions(),
-  };
+  });
 
+  for (const kana of moreKana) {
+    const part = await postSync(getToken, { kana });
+    result.synced.kana += part.synced.kana;
+  }
+
+  return result;
+}
+
+async function postSync(getToken: GetToken, payload: Record<string, unknown>): Promise<SyncResult> {
   const res = await authedFetch('/api/progress/sync', getToken, {
     method: 'POST',
     body: JSON.stringify(payload),

@@ -11,6 +11,8 @@ import { PageMetaCollector, type PageMeta } from './hooks/usePageSEO';
 import { pageDescription, pageTitle } from './utils/seo';
 import type { Platform } from './ports/platform';
 import { DEFAULT_LOCALE, type Locale } from './strings/locale';
+import { preloadJlptLists } from './data/jlptLists';
+import { loadPathPages } from './pages/PathRoutes';
 
 /**
  * Build-time prerender entry (scripts/prerender.mjs). Renders one route the way a first-time,
@@ -27,6 +29,14 @@ const platform: Platform = {
   speech: createWebSpeech(undefined),
   hasLanding: true,
 };
+
+/**
+ * Loads what pages fetch lazily in the browser, so `render` can return it in one synchronous pass.
+ * Call once before rendering.
+ */
+export async function prepare(): Promise<void> {
+  await Promise.all([preloadJlptLists(), loadPathPages()]);
+}
 
 export interface RenderedPage {
   /** The markup that goes inside #root. */

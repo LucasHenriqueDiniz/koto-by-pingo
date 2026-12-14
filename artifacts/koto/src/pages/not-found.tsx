@@ -8,7 +8,7 @@ export default function NotFound() {
   const t = useStrings();
   const notFound = t.common.notFound;
   useEffect(() => {
-    updatePageSEO(notFound.seoTitle, notFound.seoDescription);
+    updatePageSEO(notFound.seoTitle, notFound.seoDescription, { noindex: true });
   }, [notFound]);
 
   return (
