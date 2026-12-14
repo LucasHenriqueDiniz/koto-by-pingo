@@ -1,9 +1,18 @@
-# CLAUDE.md — Koto by Pingo
+# CLAUDE.md — Pingo Japonês
 
-**Koto by Pingo** is a Japanese-learning web app for Brazilian beginners: kana, kanji, vocabulary and
+**Pingo Japonês** is a Japanese-learning web app for Brazilian beginners: kana, kanji, vocabulary and
 JLPT-style mock exams. Tagline: _"Japonês em pequenos treinos diários."_ (Japanese in small daily drills.)
+It is one of the Pingo apps (https://pingoestudos.com), and its site is **https://japones.pingoestudos.com**.
+
+It was called "Koto" (or "Koto by Pingo") until 2026-12-13 (decision D12 in
+`docs/architecture/ARCHITECTURE.md`). Everything a visitor sees says "Pingo Japonês"; the repo, the
+Cloudflare projects, the D1 database, the `@workspace/koto` package, the `artifacts/koto/` folder and
+the `koto:` storage prefix keep the old name on purpose. Never call the product "Koto" in UI copy (the
+Japanese word こと, _koto_, in learning content is another matter), and do not rename those
+identifiers without a migration.
 
 - `artifacts/koto/` is the app: React 19 + Vite + TypeScript, prerendered to static HTML at build.
+- The product name and the links to the other Pingo apps are in `src/constants/brand.ts`.
 - `cloudflare/` is an optional backend (Workers + D1) that syncs progress to a signed-in account.
 - Progress lives in `localStorage`. Every drill works with no account and no backend; signing in
   (Clerk) only adds the sync.
