@@ -32,6 +32,12 @@ kanban: 56608cb0-6c13-4279-ace2-1933f7e118cb
 
 **Done when** a tagged run uploads an AAB artifact, and the APK from the same commit passes the device checks above on a phone.
 
+**Results so far** (2026-12-13)
+- The workflow builds the test APK and passes every check above on the Android 16 emulator. Runs 4 to 6 of the Android workflow passed.
+- The emulator has no Japanese voice offline, so the listening mode showed its message instead of speaking.
+- On the first run the check that the device was offline failed: without the `ACCESS_NETWORK_STATE` permission a WebView always reports that it is online. The check now asks Android for its network, and has the page try a fetch.
+- Not done yet: the check on a real phone, and the signed AAB.
+
 **Known limits**
 - Kanji stroke order is fetched from jsDelivr, so it needs a network in the app too.
 - The app starts in pt-BR whatever the phone's language is, as the site does (D9).
