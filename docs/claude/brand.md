@@ -16,7 +16,9 @@
 - **Building blocks:** the family's, as classes in `src/index.css`: `pg-btn` (chunky, with `pg-btn-primary`,
   `-sky`, `-success`, `-danger`, `-ghost`, `-small`, `-xl`, `-block`), `pg-panel`, `pg-card`, `pg-card-link`, `pg-tile`, `pg-chip`,
   `pg-icon-box`, `pg-progress`, `pg-ring`, `pg-hero`, `pg-crumbs`, and the type `pg-h1`, `pg-h2`, `pg-lead`,
-  `pg-eyebrow`. A page's top is `<PageHeader>` (breadcrumbs, title, lead, sticker).
+  `pg-eyebrow`. A page's top is `<PageHeader>` (breadcrumbs, title, lead, sticker). The page bodies are
+  `pg-hub` (with its rail), `pg-page` and `pg-legal` (via `<EditorialPage>`); section tabs are `pg-dashnav`,
+  long text `pg-prose`, an empty page `pg-empty` (`docs/claude/patterns.md`, "Pages").
 - **Practice screens:** the family's question page, ported from pingoestudos.com: `pg-qlayout` (the question
   and, from 1024px, a 320px rail), `pg-statement`, `pg-option` (a key letter, the text and a mark: `data-mark`
   selected, correct, wrong or faded), `pg-answer-bar` (the bar at the bottom, green or red with `data-state`),
