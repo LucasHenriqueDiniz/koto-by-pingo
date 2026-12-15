@@ -168,6 +168,8 @@ export const app = {
     },
   },
   signIn: {
+    /** The X of the bar: back to the start without signing in. */
+    back: 'Voltar sem entrar',
     seoTitle: 'Entrar',
     seoDescription: 'Entre na sua conta do Pingo Japonês para sincronizar seu progresso de japonês.',
     /** The hero headline, split by a line break. */

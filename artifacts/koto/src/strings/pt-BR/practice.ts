@@ -39,5 +39,6 @@ export const practice = {
     lesson: 'Releia a lição antes do quiz se precisar: o quiz pode ser feito de novo quantas vezes quiser.',
     placement: 'Responda sem chutar: "Não sei" é a resposta honesta, e o teste só serve para achar o seu ponto de partida.',
     review: 'Revise um pouco todo dia: a carta que você acerta volta cada vez mais tarde, e a que você erra volta logo.',
+    exam: 'A resposta aparece assim que você escolhe, então leia tudo antes de tocar. Dá para pular uma questão e voltar a ela pela lista de seções.',
   },
 };

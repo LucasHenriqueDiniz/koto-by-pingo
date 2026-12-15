@@ -1,6 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link, useParams } from 'wouter';
-import { motion, AnimatePresence } from 'framer-motion';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { AdSlot } from '../components/ads/AdSlot';
@@ -9,6 +8,13 @@ import { countQuestions, getExamBySlug } from '../data/mockExams';
 import { saveExamAttempt } from '../services/progress/progress.local';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { SessionBar } from '../components/practice/SessionBar';
+import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
+import { ChoiceList } from '../components/practice/ChoiceList';
+import { AnswerBar, NextButton, type AnswerOutcome } from '../components/practice/AnswerBar';
+import { Sticker } from '../components/practice/Sticker';
+import { ProgressBar } from '../components/ui/ProgressBar';
+import { accuracyTone } from '../constants/tones';
 import type { Locale } from '../strings/locale';
 import type { Exam, Question, Section } from '../types/exams';
 
@@ -39,78 +45,89 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
 
   return (
     <div>
-      <PageHeader title={exam.title[locale]} description={intro.headerDescription(exam.level)} />
+      <PageHeader
+        title={exam.title[locale]}
+        description={intro.headerDescription(exam.level)}
+        crumbs={[
+          { label: t.common.nav.home, href: '/' },
+          { label: t.common.nav.exams, href: '/simulados' },
+          { label: exam.level },
+        ]}
+        art="/pingo-happy-360.webp"
+      >
+        <span className="pg-chip" data-tone="red">{t.exams.unofficial}</span>
+        <span className="pg-chip">{intro.inspiredByLevel}{exam.level}</span>
+      </PageHeader>
 
-      <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-        <section className="bg-card border border-border rounded-2xl p-6 sm:p-7 space-y-5">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="bg-primary text-primary-foreground text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide">{t.exams.unofficial}</span>
-            <span className="bg-accent text-primary text-[11px] font-semibold px-2.5 py-1 rounded-full">{intro.inspiredByLevel}{exam.level}</span>
-          </div>
-          <p className="text-sm text-foreground leading-relaxed">{exam.description[locale]}</p>
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+        <div className="pg-hub-main">
+          <section className="pg-panel" aria-labelledby="exam-intro-start">
+            <h2 id="exam-intro-start" className="sr-only">{exam.title[locale]}</h2>
+            <p className="text-[16px] font-medium text-foreground leading-relaxed">{exam.description[locale]}</p>
 
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="bg-background border border-border rounded-xl py-3">
-              <div className="font-heading text-2xl font-extrabold text-foreground">{totalQuestions}</div>
-              <div className="text-[11px] text-(--color-text-secondary) uppercase tracking-wider">{intro.stats.questions}</div>
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="pg-tile" data-tone="sky">
+                <strong>{totalQuestions}</strong>
+                <span>{intro.stats.questions}</span>
+              </div>
+              <div className="pg-tile" data-tone="grape">
+                <strong>{exam.sections.length}</strong>
+                <span>{intro.stats.sections}</span>
+              </div>
+              <div className="pg-tile" data-tone="beak">
+                <strong>{exam.estimatedMinutes}</strong>
+                <span>{intro.stats.minutes}</span>
+              </div>
             </div>
-            <div className="bg-background border border-border rounded-xl py-3">
-              <div className="font-heading text-2xl font-extrabold text-foreground">{exam.sections.length}</div>
-              <div className="text-[11px] text-(--color-text-secondary) uppercase tracking-wider">{intro.stats.sections}</div>
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              <button type="button" onClick={() => onStart('simulado')} className="pg-btn pg-btn-primary" data-testid="exam-start-timed">
+                <MaterialIcon name="timer" size={20} />
+                {intro.startTimed}
+              </button>
+              <button type="button" onClick={() => onStart('treino')} className="pg-btn pg-btn-sky" data-testid="exam-start-practice">
+                <MaterialIcon name="school" size={20} />
+                {intro.startPractice}
+              </button>
             </div>
-            <div className="bg-background border border-border rounded-xl py-3">
-              <div className="font-heading text-2xl font-extrabold text-foreground">{exam.estimatedMinutes}</div>
-              <div className="text-[11px] text-(--color-text-secondary) uppercase tracking-wider">{intro.stats.minutes}</div>
-            </div>
-          </div>
+          </section>
 
-          <div className="flex flex-col sm:flex-row gap-3">
-            <button
-              onClick={() => onStart('simulado')}
-              className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
-              data-testid="exam-start-timed"
-            >
-              <MaterialIcon name="timer" size={18} />
-              {intro.startTimed}
-            </button>
-            <button
-              onClick={() => onStart('treino')}
-              className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-border bg-background text-sm font-bold hover:border-primary hover:text-primary transition-colors"
-              data-testid="exam-start-practice"
-            >
-              <MaterialIcon name="school" size={18} />
-              {intro.startPractice}
-            </button>
-          </div>
-        </section>
+          <section className="pg-panel" aria-labelledby="exam-intro-how">
+            <h2 id="exam-intro-how" className="pg-panel-title">
+              <MaterialIcon name="info" size={26} className="text-pg-sky" />
+              {intro.howItWorksTitle}
+            </h2>
+            <ul className="list-disc pl-6 space-y-2 text-[15px] font-medium text-foreground leading-relaxed marker:text-pg-red">
+              {intro.howItWorks.map(item => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="text-[13px] font-semibold text-(--color-text-secondary) leading-relaxed">{intro.disclaimer}</p>
+          </section>
 
-        <section className="bg-card border border-border rounded-2xl p-6 sm:p-7">
-          <h2 className="font-heading text-lg font-bold text-foreground mb-3">{intro.coverageTitle}</h2>
-          <ul className="divide-y divide-border">
-            {exam.sections.map(section => (
-              <li key={section.id} className="flex items-center justify-between py-2.5 text-sm">
-                <span className="font-semibold text-foreground">{section.title[locale]}</span>
-                <span className="text-(--color-text-secondary)">
-                  {section.questions.length}
-                  {t.exams.questionsUnit(section.questions.length)}
-                  {section.timeLimitMinutes ? intro.aboutMinutes(section.timeLimitMinutes) : ''}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <AdSlot slot="banner" />
+        </div>
 
-        <section className="bg-card border border-border rounded-2xl p-6 sm:p-7 space-y-3">
-          <h2 className="font-heading text-lg font-bold text-foreground">{intro.howItWorksTitle}</h2>
-          <ul className="list-disc pl-5 space-y-1.5 text-sm text-foreground leading-relaxed marker:text-primary">
-            {intro.howItWorks.map(item => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p className="text-xs text-(--color-text-secondary) leading-relaxed">{intro.disclaimer}</p>
-        </section>
-
-        <AdSlot slot="banner" />
+        <aside className="pg-hub-rail">
+          <section className="pg-panel" aria-labelledby="exam-intro-coverage">
+            <h2 id="exam-intro-coverage" className="pg-panel-title text-[17px]">
+              <MaterialIcon name="assignment" filled size={24} className="text-pg-red" />
+              {intro.coverageTitle}
+            </h2>
+            <ul className="divide-y-2 divide-pg-line">
+              {exam.sections.map(section => (
+                <li key={section.id} className="py-2.5 first:pt-0 last:pb-0">
+                  <p className="text-[15px] font-black text-foreground">{section.title[locale]}</p>
+                  <p className="text-[13px] font-semibold text-(--color-text-secondary)">
+                    {section.questions.length}
+                    {t.exams.questionsUnit(section.questions.length)}
+                    {section.timeLimitMinutes ? intro.aboutMinutes(section.timeLimitMinutes) : ''}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
       </div>
     </div>
   );
@@ -121,7 +138,7 @@ export function ExamDetailPage() {
   const exam = slug ? getExamBySlug(slug) : undefined;
 
   const [view, setView] = useState<ViewState>('intro');
-  useRegisterActiveSession(view === 'exam');
+  useRegisterActiveSession(view === 'exam', { focus: true });
   const [examMode, setExamMode] = useState<ExamMode>('simulado');
   const [sectionIdx, setSectionIdx] = useState(0);
   const [questionIdx, setQuestionIdx] = useState(0);
@@ -131,6 +148,12 @@ export function ExamDetailPage() {
   const timerInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const t = useStrings();
   const { locale } = useLocale();
+  /** The feedback's title after an answer, varied by the question's number. */
+  const feedbackTitle = (outcome: AnswerOutcome | null, seed: number) => {
+    if (!outcome) return undefined;
+    const titles = outcome === 'correct' ? t.practice.correctTitles : t.practice.wrongTitles;
+    return titles[seed % titles.length];
+  };
 
   usePageSEO(
     exam ? t.exams.intro.seoTitle(exam.title[locale]) : t.exams.notFound.title,
@@ -159,14 +182,14 @@ export function ExamDetailPage() {
   if (!exam) {
     return (
       <div>
-        <PageHeader title={t.exams.notFound.title} description={t.exams.notFound.description} />
-        <div className="max-w-md mx-auto px-4 py-16 text-center space-y-5">
-          <MaterialIcon name="search_off" size={48} className="text-muted-foreground mx-auto" />
-          <p className="text-sm text-(--color-text-secondary)">{t.exams.notFound.hint}</p>
-          <Link
-            href="/simulados"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
-          >
+        <PageHeader
+          title={t.exams.notFound.title}
+          description={t.exams.notFound.description}
+          crumbs={[{ label: t.common.nav.home, href: '/' }, { label: t.common.nav.exams, href: '/simulados' }]}
+        />
+        <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page justify-items-start">
+          <p className="text-[16px] font-semibold text-(--color-text-secondary)">{t.exams.notFound.hint}</p>
+          <Link href="/simulados" className="pg-btn pg-btn-primary">
             <MaterialIcon name="arrow_back" size={18} />
             {t.exams.notFound.back}
           </Link>
@@ -264,217 +287,154 @@ export function ExamDetailPage() {
     const timerPct = Math.max(0, Math.min(100, ((estimatedTotal - timerSeconds) / estimatedTotal) * 100));
     const session = t.exams.session;
 
+    const outcome: AnswerOutcome | null = selectedAnswer
+      ? selectedAnswer === question.correctOptionId ? 'correct' : 'wrong'
+      : null;
+    const isLast = questionIdx === section.questions.length - 1 && sectionIdx === exam.sections.length - 1;
+    const isFirst = questionIdx === 0 && sectionIdx === 0;
+    const progress = { current: answeredQuestions, total: totalQuestions };
+    const position = session.position(questionIdx + 1, section.questions.length);
+    const timer =
+      examMode === 'simulado' ? (
+        <span className="pg-chip tabular-nums" data-tone="sky" data-testid="exam-timer">
+          <MaterialIcon name="schedule" size={16} />
+          {timeFormatted}
+        </span>
+      ) : undefined;
+
     return (
-      <div>
-        <PageHeader title={session.title(exam.level)} description={exam.title[locale]}>
-          {examMode === 'simulado' && (
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-primary border border-primary/30 text-sm font-bold">
-              <MaterialIcon name="schedule" size={16} />
-              {timeFormatted}
-            </div>
-          )}
-          <button
-            onClick={abandonExam}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:border-primary hover:text-primary transition-colors text-sm font-bold"
-          >
-            <MaterialIcon name="close" size={18} />
-            {session.quit}
-          </button>
-        </PageHeader>
-
-        <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
-          {/* Timer bar */}
-          {examMode === 'simulado' && (
-            <div className="h-1 bg-muted rounded-full overflow-hidden">
-              <motion.div
-                className="h-full bg-primary rounded-full"
-                initial={{ width: '100%' }}
-                animate={{ width: `${timerPct}%` }}
-                transition={{ type: 'tween', duration: 1 }}
-              />
-            </div>
-          )}
-
-          {examMode === 'treino' && (
-            <div className="flex items-center gap-3 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-700 text-sm font-bold">
-              <MaterialIcon name="school" filled size={18} />
-              {session.practiceBanner}
-            </div>
-          )}
-
-          {/* Section tabs */}
-          <div className="flex gap-2 flex-wrap">
-            {exam.sections.map((sec, idx) => {
-              const isDone = sec.questions.every(q => answers[answerKey(sec, q)]);
-
-              return (
-                <button
-                  key={sec.id}
-                  onClick={() => {
-                    setSectionIdx(idx);
-                    setQuestionIdx(0);
-                  }}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all ${
-                    sectionIdx === idx
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-card border border-border hover:border-primary'
-                  }`}
-                >
-                  <MaterialIcon name="assignment" size={16} />
-                  {sec.title[locale]}
-                  {isDone && <MaterialIcon name="check_circle" filled size={14} className="text-emerald-600" />}
+      <div data-testid="exam-session">
+        <SessionBar exit={{ onClick: abandonExam }} progress={progress} action={timer} />
+        <PracticeLayout
+          aside={
+            <>
+              <SessionCard heading={session.title(exam.level)} label={session.answered(answeredQuestions, totalQuestions)} progress={progress}>
+                <button type="button" onClick={abandonExam} className="pg-btn pg-btn-ghost" data-testid="exam-quit">
+                  <MaterialIcon name="close" size={18} />
+                  {session.quit}
                 </button>
-              );
-            })}
-          </div>
-
-          {/* Question card */}
-          <div className="bg-card border border-border rounded-2xl overflow-hidden">
-            {/* Section header */}
-            <div className="bg-foreground text-background px-7 py-5 flex items-center gap-4">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                <MaterialIcon name="help_outline" filled size={20} />
-              </div>
-              <div>
-                <div className="font-heading text-base font-bold">{section.title[locale]}</div>
-                <div className="text-xs opacity-60 mt-0.5">{session.sectionQuestions(section.questions.length)}</div>
-              </div>
-              <div className="ml-auto text-xs opacity-70 font-semibold">
-                {session.position(questionIdx + 1, section.questions.length)}
-              </div>
-            </div>
-
-            {/* Question content */}
-            <div className="px-7 py-8 space-y-6">
-              <div>
-                <div className="text-xs font-bold text-(--color-text-secondary) uppercase tracking-wider mb-2">{session.questionLabel}</div>
-                <p className="text-base font-semibold leading-relaxed">{question.prompt[locale]}</p>
-              </div>
-
-              {question.japaneseText && (
-                <div className={`p-4 bg-background border border-border rounded-lg ${isLongJapaneseText(question.japaneseText) ? '' : 'text-center'}`}>
-                  <div
-                    className={`font-japanese font-bold ${isLongJapaneseText(question.japaneseText) ? 'text-lg leading-loose' : 'text-5xl'}`}
-                    lang="ja"
-                  >
-                    {question.japaneseText}
+              </SessionCard>
+              {examMode === 'simulado' && (
+                <div className="pg-card px-4 py-3 grid gap-2 max-lg:hidden">
+                  <div className="flex items-center justify-between">
+                    <span className="pg-label">{session.timer}</span>
+                    <span className="text-[20px] font-black tabular-nums text-pg-sky-ink">{timeFormatted}</span>
+                  </div>
+                  <div className="pg-progress pg-progress-thin" data-tone="sky" aria-hidden="true">
+                    <span style={{ width: `${timerPct}%` }} />
                   </div>
                 </div>
               )}
-
-              {/* Options */}
-              <div className="space-y-3">
-                {question.options.map((opt, idx) => {
-                  const isSelected = selectedAnswer === opt.id;
-                  const isCorrect = opt.id === question.correctOptionId;
-                  const isWrong = isSelected && !isCorrect;
-
-                  return (
-                    <motion.button
-                      key={opt.id}
-                      onClick={() => handleAnswer(opt.id)}
-                      disabled={isAnswered}
-                      className={`w-full flex items-center gap-4 p-4 rounded-lg border-2 transition-all text-left disabled:cursor-default ${
-                        isSelected
-                          ? isCorrect
-                            ? 'border-emerald-500 bg-emerald-50'
-                            : 'border-red-500 bg-red-50'
-                          : isAnswered
-                            ? 'border-border bg-background'
-                            : 'border-border bg-background hover:border-primary'
+              <section className="pg-card p-4 grid gap-3" aria-labelledby="exam-sections">
+                <h2 id="exam-sections" className="pg-label">{session.sectionsTitle}</h2>
+                <ul className="grid gap-2">
+                  {exam.sections.map((sec, idx) => {
+                    const doneCount = sec.questions.filter(q => answers[answerKey(sec, q)]).length;
+                    const current = sectionIdx === idx;
+                    return (
+                      <li key={sec.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSectionIdx(idx);
+                            setQuestionIdx(0);
+                          }}
+                          aria-current={current ? 'step' : undefined}
+                          className={`w-full flex items-center gap-2 rounded-[14px] border-2 px-3 py-2 text-left text-[14px] font-extrabold transition-colors ${
+                            current ? 'border-pg-sky-line bg-pg-sky-wash text-pg-sky-ink' : 'border-pg-line bg-(--pg-surface) text-foreground hover:border-pg-sky-line'
+                          }`}
+                        >
+                          <span className="flex-1 min-w-0 truncate">{sec.title[locale]}</span>
+                          <span className="tabular-nums text-[13px] font-bold text-(--color-text-secondary)">
+                            {doneCount}/{sec.questions.length}
+                          </span>
+                          {doneCount === sec.questions.length && (
+                            <MaterialIcon name="check_circle" filled size={18} className="text-pg-green" />
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="flex gap-1.5 flex-wrap" aria-hidden="true">
+                  {section.questions.map((q, idx) => (
+                    <span
+                      key={q.id}
+                      className={`h-2.5 rounded-full transition-all ${
+                        idx === questionIdx ? 'w-7 bg-pg-sky' : answers[answerKey(section, q)] ? 'w-2.5 bg-pg-green' : 'w-2.5 bg-pg-line-2'
                       }`}
-                      layout
-                    >
-                      <div
-                        className={`w-7 h-7 rounded-full flex items-center justify-center font-bold flex-shrink-0 ${
-                          isSelected
-                            ? isCorrect
-                              ? 'bg-emerald-500 text-white'
-                              : 'bg-red-500 text-white'
-                            : 'bg-muted text-(--color-text-secondary)'
-                        }`}
-                      >
-                        {String.fromCharCode(65 + idx)}
-                      </div>
-                      <span className="font-japanese flex-1 font-semibold">{opt.text[locale]}</span>
-                      <AnimatePresence>
-                        {isAnswered && (
-                          <motion.div
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.8 }}
-                          >
-                            {isCorrect ? (
-                              <MaterialIcon name="check_circle" filled size={20} className="text-emerald-600" />
-                            ) : isWrong ? (
-                              <MaterialIcon name="cancel" filled size={20} className="text-red-600" />
-                            ) : null}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </motion.button>
-                  );
-                })}
-              </div>
+                    />
+                  ))}
+                </div>
+              </section>
+              <PingoTip>{t.practice.tips.exam}</PingoTip>
+            </>
+          }
+        >
+          <PracticeHead
+            crumbs={[
+              { label: t.common.nav.home, href: '/' },
+              { label: t.common.nav.exams, href: '/simulados' },
+              { label: session.title(exam.level) },
+            ]}
+            chips={[
+              { label: t.exams.unofficial, tone: 'red' },
+              { label: examMode === 'simulado' ? session.timedChip : session.practiceChip, tone: examMode === 'simulado' ? 'sky' : 'green' },
+            ]}
+            title={section.title[locale]}
+            topic={position}
+          />
 
-              {isAnswered && question.explanation && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="bg-accent/20 border border-primary/30 rounded-lg p-4"
-                >
-                  <div className="text-xs font-bold text-primary uppercase mb-2">{session.explanation}</div>
-                  <p className="text-sm text-foreground leading-relaxed">{question.explanation[locale]}</p>
-                </motion.div>
-              )}
-            </div>
-
-            {/* Navigation */}
-            <div className="border-t border-border px-7 py-4 flex items-center justify-between gap-4 bg-background">
-              <button
-                onClick={goPrevQuestion}
-                disabled={questionIdx === 0 && sectionIdx === 0}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-sm font-bold"
+          <div className="pg-statement grid gap-4">
+            <p className="text-lg font-extrabold leading-relaxed">{question.prompt[locale]}</p>
+            {question.japaneseText && (
+              <p
+                lang="ja"
+                className={`font-japanese font-bold ${isLongJapaneseText(question.japaneseText) ? 'text-lg leading-loose' : 'text-5xl text-center py-2'}`}
               >
-                <MaterialIcon name="arrow_back" size={16} />
-                {session.previous}
-              </button>
-
-              {/* Progress dots */}
-              <div className="flex gap-1 flex-wrap justify-center flex-1 max-w-sm">
-                {section.questions.map((q, idx) => (
-                  <button
-                    key={q.id}
-                    onClick={() => setQuestionIdx(idx)}
-                    className={`w-2.5 h-2.5 rounded-full transition-all ${
-                      idx === questionIdx
-                        ? 'bg-primary w-8 rounded-full'
-                        : answers[answerKey(section, q)]
-                          ? 'bg-emerald-500'
-                          : 'bg-border'
-                    }`}
-                    title={session.questionNumber(idx + 1)}
-                  />
-                ))}
-              </div>
-
-              <button
-                onClick={goNextQuestion}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity text-sm font-bold"
-              >
-                {questionIdx === section.questions.length - 1 && sectionIdx === exam.sections.length - 1
-                  ? session.finish
-                  : session.next}
-                <MaterialIcon name="arrow_forward" size={16} />
-              </button>
-            </div>
+                {question.japaneseText}
+              </p>
+            )}
           </div>
 
-          {/* Progress summary */}
-          <div className="text-xs text-(--color-text-secondary) text-center font-semibold">
-            {session.answered(answeredQuestions, totalQuestions)}
-          </div>
-        </div>
+          <ChoiceList
+            key={`${section.id}-${question.id}`}
+            legend={session.questionLabel}
+            choices={question.options.map((opt, idx) => ({
+              id: opt.id,
+              label: opt.text[locale],
+              'data-testid': `exam-option-${idx}`,
+            }))}
+            selectedId={selectedAnswer ?? null}
+            correctId={selectedAnswer ? question.correctOptionId : undefined}
+            onPick={handleAnswer}
+            bodyClassName="font-japanese"
+          />
+
+          {isAnswered && question.explanation && (
+            <div className="pg-explain">
+              <p className="pg-explain-title">{session.explanation}</p>
+              <p>{question.explanation[locale]}</p>
+            </div>
+          )}
+
+          <AnswerBar outcome={outcome} hint={t.practice.pickHint} title={feedbackTitle(outcome, questionIdx)}>
+            {isAnswered ? (
+              <NextButton outcome={outcome} onClick={goNextQuestion} label={isLast ? session.finish : session.next} data-testid="exam-next" />
+            ) : (
+              <>
+                <button type="button" onClick={goPrevQuestion} disabled={isFirst} className="pg-btn pg-btn-ghost" data-testid="exam-previous">
+                  <MaterialIcon name="arrow_back" size={18} />
+                  <span className="max-sm:sr-only">{session.previous}</span>
+                </button>
+                <button type="button" onClick={goNextQuestion} className="pg-btn pg-btn-ghost" data-testid="exam-skip">
+                  {isLast ? session.finish : session.next}
+                  <MaterialIcon name="arrow_forward" size={18} />
+                </button>
+              </>
+            )}
+          </AnswerBar>
+        </PracticeLayout>
       </div>
     );
   }
@@ -497,132 +457,132 @@ export function ExamDetailPage() {
   const correctTotal = sectionResults.reduce((sum, result) => sum + result.correct, 0);
   const accuracy = answeredTotal > 0 ? Math.round((correctTotal / answeredTotal) * 100) : 0;
 
+  const tone = accuracy >= 80 ? 'green' : accuracy >= 60 ? 'beak' : 'red';
+
   return (
     <div>
-      <PageHeader title={results.title} description={exam.title[locale]} />
-      <div className="max-w-2xl mx-auto px-4 py-8 space-y-7">
-        {/* Score hero */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="bg-foreground text-background rounded-2xl p-8 text-center space-y-6"
-        >
-          <div>
-            <div className="text-xs font-bold opacity-50 uppercase tracking-widest mb-2">{results.scoreLabel(exam.level)}</div>
-            <div className="font-heading text-6xl font-bold text-primary mb-2">{accuracy}%</div>
-            <div className="text-lg font-bold">
+      <PageHeader
+        title={results.title}
+        description={exam.title[locale]}
+        crumbs={[
+          { label: t.common.nav.home, href: '/' },
+          { label: t.common.nav.exams, href: '/simulados' },
+          { label: exam.level, href: `/simulados/${exam.slug}` },
+          { label: results.title },
+        ]}
+      />
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+        <div className="pg-hub-main">
+          {/* The score, with Pingo glad or sad. */}
+          <section className="pg-panel justify-items-center text-center" data-testid="exam-score">
+            <Sticker pose={accuracy >= 60 ? 'celebrate' : 'crying'} className="w-28 h-auto" />
+            <p className="pg-label">{results.scoreLabel(exam.level)}</p>
+            <p className="text-[64px] font-black leading-none text-(--tone-ink) tabular-nums" data-tone={tone}>{accuracy}%</p>
+            <p className="text-[20px] font-black text-foreground">
               {accuracy >= 80 ? results.excellent : accuracy >= 60 ? results.good : results.keepPracticing}
-            </div>
-          </div>
-          <div className="flex justify-center gap-8 pt-4 border-t border-border">
-            <div className="text-center">
-              <div className="font-heading text-2xl font-bold">{correctTotal}</div>
-              <div className="text-xs opacity-60 mt-1">{results.correct}</div>
-            </div>
-            <div className="w-px bg-border" />
-            <div className="text-center">
-              <div className="font-heading text-2xl font-bold text-red-500">{answeredTotal - correctTotal}</div>
-              <div className="text-xs opacity-60 mt-1">{results.incorrect}</div>
-            </div>
-            <div className="w-px bg-border" />
-            <div className="text-center">
-              <div className="font-heading text-2xl font-bold opacity-40">{totalQuestions - answeredTotal}</div>
-              <div className="text-xs opacity-60 mt-1">{results.skipped}</div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Section breakdown */}
-        <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
-          <h3 className="font-heading text-lg font-bold">{results.bySectionTitle}</h3>
-          {sectionResults.map((result, idx) => (
-            <div key={result.id} className="space-y-2">
-              <div className="flex justify-between items-center text-sm font-semibold">
-                <span>{result.name}</span>
-                <span className="text-primary">{result.score}%</span>
+            </p>
+            <div className="grid grid-cols-3 gap-2.5 w-full">
+              <div className="pg-tile" data-tone="green">
+                <strong>{correctTotal}</strong>
+                <span>{results.correct}</span>
               </div>
-              <div className="h-2 bg-background rounded-full overflow-hidden">
-                <motion.div
-                  className="h-full bg-primary rounded-full"
-                  initial={{ width: 0 }}
-                  animate={{ width: `${result.score}%` }}
-                  transition={{ delay: idx * 0.1, duration: 0.6 }}
-                />
+              <div className="pg-tile" data-tone="red">
+                <strong>{answeredTotal - correctTotal}</strong>
+                <span>{results.incorrect}</span>
+              </div>
+              <div className="pg-tile">
+                <strong>{totalQuestions - answeredTotal}</strong>
+                <span>{results.skipped}</span>
               </div>
             </div>
-          ))}
-        </div>
+            <div className="grid sm:grid-cols-2 gap-3 w-full">
+              <button type="button" onClick={() => startExam(examMode)} className="pg-btn pg-btn-primary" data-testid="exam-retake">
+                <MaterialIcon name="replay" size={20} />
+                {results.retake}
+              </button>
+              <Link href="/simulados" className="pg-btn">
+                <MaterialIcon name="assignment" size={20} />
+                {results.back}
+              </Link>
+            </div>
+          </section>
 
-        {/* Actions */}
-        <div className="flex gap-3 flex-wrap">
-          <button
-            onClick={() => startExam(examMode)}
-            className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-bold hover:opacity-90 transition-opacity"
-          >
-            <MaterialIcon name="replay" size={20} />
-            {results.retake}
-          </button>
-          <Link
-            href="/simulados"
-            className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-card border border-border rounded-lg font-bold hover:border-primary transition-colors"
-          >
-            <MaterialIcon name="home" size={20} />
-            {results.back}
-          </Link>
-        </div>
+          <AdSlot slot="banner" />
 
-        {/* Every question, with the answer given, the right one and why */}
-        <section className="bg-card border border-border rounded-2xl p-6 space-y-5" data-testid="exam-review">
-          <h3 className="font-heading text-lg font-bold">{results.reviewTitle}</h3>
-          {exam.sections.map(section => (
-            <div key={section.id} className="space-y-4">
-              <h4 className="text-xs font-bold text-(--color-text-secondary) uppercase tracking-wider">{section.title[locale]}</h4>
-              <ol className="space-y-4">
-                {section.questions.map(question => {
-                  const given = answers[answerKey(section, question)];
-                  const isCorrect = given === question.correctOptionId;
-                  const status = !given ? 'skipped' : isCorrect ? 'correct' : 'wrong';
-                  return (
-                    <li key={question.id} className="border border-border rounded-xl p-4 space-y-2">
-                      <div className="flex items-start gap-2">
-                        <MaterialIcon
-                          name={status === 'correct' ? 'check_circle' : status === 'wrong' ? 'cancel' : 'radio_button_unchecked'}
-                          filled={status !== 'skipped'}
-                          size={18}
-                          className={`flex-shrink-0 mt-0.5 ${status === 'correct' ? 'text-emerald-600' : status === 'wrong' ? 'text-red-600' : 'text-muted-foreground'}`}
-                        />
-                        <p className="text-sm font-semibold text-foreground">{question.prompt[locale]}</p>
-                      </div>
-                      {question.japaneseText && (
-                        <p className="font-japanese text-sm text-foreground bg-background rounded-lg px-3 py-2" lang="ja">{question.japaneseText}</p>
-                      )}
-                      <p className="text-sm text-(--color-text-secondary)">
-                        {results.yourAnswer}
-                        <span className="font-japanese font-semibold text-foreground">
-                          {optionText(question, given, locale) ?? results.notAnswered}
-                        </span>
-                        {!isCorrect && (
-                          <>
-                            {' · '}
-                            {results.correctAnswer}
-                            <span className="font-japanese font-semibold text-emerald-700">
-                              {optionText(question, question.correctOptionId, locale)}
-                            </span>
-                          </>
+          {/* Every question, with the answer given, the right one and why */}
+          <section className="grid gap-5" data-testid="exam-review">
+            <h2 className="pg-section-title">{results.reviewTitle}</h2>
+            {exam.sections.map(section => (
+              <div key={section.id} className="grid gap-3">
+                <h3 className="pg-label">{section.title[locale]}</h3>
+                <ol className="grid gap-3">
+                  {section.questions.map(question => {
+                    const given = answers[answerKey(section, question)];
+                    const isCorrect = given === question.correctOptionId;
+                    const status = !given ? 'skipped' : isCorrect ? 'correct' : 'wrong';
+                    return (
+                      <li
+                        key={question.id}
+                        className="pg-card p-4 grid gap-2 border-l-[6px]"
+                        data-tone={status === 'correct' ? 'green' : status === 'wrong' ? 'red' : undefined}
+                        style={{ borderLeftColor: status === 'skipped' ? 'var(--pg-line-2)' : 'var(--tone)' }}
+                      >
+                        <div className="flex items-start gap-2">
+                          <MaterialIcon
+                            name={status === 'correct' ? 'check_circle' : status === 'wrong' ? 'cancel' : 'radio_button_unchecked'}
+                            filled={status !== 'skipped'}
+                            size={20}
+                            className={`flex-shrink-0 mt-0.5 ${status === 'skipped' ? 'text-(--color-text-secondary)' : 'text-(--tone)'}`}
+                          />
+                          <p className="text-[15px] font-extrabold text-foreground">{question.prompt[locale]}</p>
+                        </div>
+                        {question.japaneseText && (
+                          <p className="font-japanese text-[15px] text-foreground rounded-[12px] bg-pg-ice px-3 py-2" lang="ja">{question.japaneseText}</p>
                         )}
-                      </p>
-                      {question.explanation && (
-                        <p className="text-sm text-foreground leading-relaxed">{question.explanation[locale]}</p>
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          ))}
-        </section>
+                        <p className="text-[14px] font-semibold text-(--color-text-secondary)">
+                          {results.yourAnswer}
+                          <span className="font-japanese font-extrabold text-foreground">
+                            {optionText(question, given, locale) ?? results.notAnswered}
+                          </span>
+                          {!isCorrect && (
+                            <>
+                              {' · '}
+                              {results.correctAnswer}
+                              <span className="font-japanese font-extrabold text-pg-green-ink">
+                                {optionText(question, question.correctOptionId, locale)}
+                              </span>
+                            </>
+                          )}
+                        </p>
+                        {question.explanation && (
+                          <p className="text-[14px] font-medium text-foreground leading-relaxed">{question.explanation[locale]}</p>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            ))}
+          </section>
+        </div>
 
-        <AdSlot slot="banner" />
+        <aside className="pg-hub-rail">
+          <section className="pg-panel" aria-labelledby="exam-by-section">
+            <h2 id="exam-by-section" className="pg-panel-title text-[17px]">
+              <MaterialIcon name="bar_chart" size={24} className="text-pg-red" />
+              {results.bySectionTitle}
+            </h2>
+            {sectionResults.map(result => (
+              <div key={result.id} className="grid gap-1.5">
+                <div className="flex justify-between items-center gap-3 text-[14px]">
+                  <span className="font-extrabold text-foreground">{result.name}</span>
+                  <span className="font-black tabular-nums text-foreground">{result.score}%</span>
+                </div>
+                <ProgressBar value={result.score} tone={accuracyTone(result.score)} label={result.name} />
+              </div>
+            ))}
+          </section>
+        </aside>
       </div>
     </div>
   );

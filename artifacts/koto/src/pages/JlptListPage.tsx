@@ -35,7 +35,7 @@ function WordRow({ word }: { word: JlptWord }) {
       <button
         type="button"
         onClick={() => speech.speak(word.kana, 0.85)}
-        className="flex-shrink-0 w-9 h-9 rounded-full border border-border flex items-center justify-center text-(--color-text-secondary) hover:border-primary hover:text-primary transition-colors"
+        className="flex-shrink-0 size-10 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:bg-pg-sky hover:text-white transition-colors"
         aria-label={t.listen(word.written)}
       >
         <MaterialIcon name="volume_up" size={18} />
@@ -44,11 +44,11 @@ function WordRow({ word }: { word: JlptWord }) {
         <div className="sm:w-56 flex-shrink-0">
           <span lang="ja" className="font-japanese text-xl font-bold text-foreground">{word.written}</span>
           {word.written !== word.kana && (
-            <span lang="ja" className="font-japanese text-sm text-(--color-text-secondary) ml-2">{word.kana}</span>
+            <span lang="ja" className="font-japanese text-sm font-bold text-pg-sky-ink ml-2">{word.kana}</span>
           )}
-          <span className="block text-xs font-mono text-(--color-text-secondary)">{word.romaji}</span>
+          <span className="block text-[12px] font-semibold text-(--color-text-secondary)">{word.romaji}</span>
         </div>
-        <p className="text-sm text-foreground">{meaningIn(word, locale)}</p>
+        <p className="text-[15px] font-semibold text-foreground">{meaningIn(word, locale)}</p>
       </div>
     </li>
   );
@@ -58,13 +58,13 @@ function KanjiCard({ kanji, words }: { kanji: JlptKanji; words: JlptWord[] }) {
   const { locale } = useLocale();
   const t = useStrings().jlpt.list;
   return (
-    <li className="bg-card border border-card-border rounded-2xl p-4 flex gap-4 [content-visibility:auto] [contain-intrinsic-size:auto_160px]">
-      <div className="flex flex-col items-center flex-shrink-0 w-16">
+    <li className="pg-card p-4 flex gap-4 [content-visibility:auto] [contain-intrinsic-size:auto_160px]">
+      <div className="flex flex-col items-center justify-center flex-shrink-0 w-20 h-24 rounded-[18px] border-2 border-pg-line bg-pg-ice">
         <span lang="ja" className="font-japanese text-5xl font-bold text-foreground leading-none">{kanji.character}</span>
-        <span className="mt-2 text-[11px] text-(--color-text-secondary)">{t.strokes(kanji.strokes)}</span>
+        <span className="mt-1.5 text-[11px] font-bold text-(--color-text-secondary)">{t.strokes(kanji.strokes)}</span>
       </div>
       <div className="min-w-0 flex-1 space-y-1.5">
-        <p className="text-sm font-semibold text-foreground">{meaningIn(kanji, locale)}</p>
+        <p className="text-[16px] font-black text-foreground">{meaningIn(kanji, locale)}</p>
         {kanji.onyomi.length > 0 && (
           <p className="text-xs text-(--color-text-secondary)">
             <span className="font-bold mr-1.5">{t.onyomi}</span>
@@ -79,7 +79,7 @@ function KanjiCard({ kanji, words }: { kanji: JlptKanji; words: JlptWord[] }) {
         )}
         {words.length > 0 && (
           <div className="pt-1">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-(--color-text-secondary)">{t.wordsWithKanji}</p>
+            <p className="pg-label text-[11px]">{t.wordsWithKanji}</p>
             <ul className="text-sm text-foreground">
               {words.map((word) => (
                 <li key={word.id}>
@@ -137,7 +137,7 @@ function ListBody({ data }: { data: JlptListData }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <div role="tablist" className="inline-flex bg-card border border-border rounded-full p-1 gap-0.5 self-start">
+        <div role="tablist" className="flex gap-2 self-start">
           {(['words', 'kanji'] as const).map((id) => (
             <button
               key={id}
@@ -145,39 +145,37 @@ function ListBody({ data }: { data: JlptListData }) {
               role="tab"
               aria-selected={tab === id}
               onClick={() => setTab(id)}
-              className={`px-4 py-2 rounded-full text-sm whitespace-nowrap transition-colors ${
-                tab === id ? 'bg-primary text-primary-foreground font-extrabold' : 'text-(--color-text-secondary) font-semibold hover:text-foreground'
-              }`}
+              className="pg-chip whitespace-nowrap"
               data-testid={`jlpt-tab-${id}`}
             >
               {id === 'words' ? t.tabs.words(data.words.length) : t.tabs.kanji(data.kanji.length)}
             </button>
           ))}
         </div>
-        <div className="flex items-center bg-card border border-border rounded-xl px-3 flex-1 sm:max-w-md focus-within:border-primary transition-colors">
-          <MaterialIcon name="search" size={20} className="text-(--color-text-secondary) flex-shrink-0" />
+        <label className="pg-field mb-1 flex-1 sm:max-w-md min-h-[52px]">
+          <MaterialIcon name="search" size={22} className="text-(--color-text-secondary) flex-shrink-0" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="flex-1 border-none py-2.5 px-2 text-sm bg-transparent text-foreground placeholder:text-(--color-text-secondary) outline-none"
+            className="flex-1 min-w-0 border-none py-2 text-[16px] font-semibold bg-transparent text-foreground placeholder:text-(--color-text-secondary) outline-none"
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
             type="search"
             data-testid="jlpt-search"
           />
           {query && (
-            <button type="button" onClick={() => setQuery('')} className="text-(--color-text-secondary) hover:text-foreground p-1" aria-label={t.clearSearch}>
+            <button type="button" onClick={() => setQuery('')} className="pg-btn pg-btn-small pg-btn-ghost px-3" aria-label={t.clearSearch}>
               <MaterialIcon name="close" size={18} />
             </button>
           )}
-        </div>
-        <span className="text-xs text-(--color-text-secondary) sm:ml-auto">{t.resultCount(shown, total)}</span>
+        </label>
+        <span className="text-[13px] font-bold text-(--color-text-secondary) sm:ml-auto">{t.resultCount(shown, total)}</span>
       </div>
 
       {shown === 0 ? (
-        <p className="py-12 text-center text-sm text-(--color-text-secondary)">{t.empty}</p>
+        <p className="py-12 text-center text-[15px] font-semibold text-(--color-text-secondary)">{t.empty}</p>
       ) : tab === 'words' ? (
-        <ul className="bg-card border border-card-border rounded-2xl divide-y divide-border">
+        <ul className="pg-card divide-y-2 divide-pg-line overflow-hidden">
           {listedWords.map((word) => (
             <WordRow key={word.id} word={word} />
           ))}
@@ -190,7 +188,7 @@ function ListBody({ data }: { data: JlptListData }) {
         </ul>
       )}
       {cut && tab === 'words' && (
-        <p className="text-center text-sm text-(--color-text-secondary)" data-testid="jlpt-prerender-more">
+        <p className="text-center text-[14px] font-semibold text-(--color-text-secondary)" data-testid="jlpt-prerender-more">
           {t.prerenderMore(words.length - PRERENDERED_WORDS)}
         </p>
       )}
@@ -201,7 +199,8 @@ function ListBody({ data }: { data: JlptListData }) {
 /** /vocabulario/jlpt/:level — every word and kanji on a JLPT level's list. */
 export function JlptListPage() {
   const params = useParams<{ level: string }>();
-  const t = useStrings().jlpt.list;
+  const strings = useStrings();
+  const t = strings.jlpt.list;
   const level = isJlptListLevel(params.level) ? params.level : undefined;
   const summary = JLPT_LISTS.find((item) => item.level === level);
   const label = level?.toUpperCase() ?? '';
@@ -215,12 +214,12 @@ export function JlptListPage() {
 
   if (!level || !summary) {
     return (
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center space-y-3">
-        <h1 className="font-heading text-2xl font-bold text-foreground">{t.notFoundTitle}</h1>
-        <p className="text-sm text-(--color-text-secondary)">{t.notFoundBody}</p>
-        <div className="flex justify-center gap-3 pt-2">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center grid gap-3 justify-items-center">
+        <h1 className="pg-h2">{t.notFoundTitle}</h1>
+        <p className="pg-lead">{t.notFoundBody}</p>
+        <div className="flex flex-wrap justify-center gap-2 pt-2">
           {JLPT_LISTS.map((item) => (
-            <Link key={item.level} href={`/vocabulario/jlpt/${item.level}`} className="text-sm font-semibold text-primary hover:underline">
+            <Link key={item.level} href={`/vocabulario/jlpt/${item.level}`} className="pg-chip hover:border-pg-sky-line">
               JLPT {item.level.toUpperCase()}
             </Link>
           ))}
@@ -233,30 +232,39 @@ export function JlptListPage() {
 
   return (
     <div>
-      <PageHeader title={t.title(label)} description={t.description(summary.words, summary.kanji)} />
+      <PageHeader
+        title={t.title(label)}
+        description={t.description(summary.words, summary.kanji)}
+        crumbs={[
+          { label: strings.common.nav.home, href: '/' },
+          { label: strings.common.nav.vocabulary, href: '/vocabulario' },
+          { label: `JLPT ${label}` },
+        ]}
+      >
+        <Link href={`/vocabulario/jlpt/${level}/estudar`} className="pg-btn pg-btn-primary" data-testid="jlpt-study-link">
+          <MaterialIcon name="school" size={20} />
+          {t.studyLink}
+        </Link>
+      </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
-        <section className="max-w-3xl space-y-3 text-sm text-(--color-text-secondary) leading-relaxed">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+        <section className="pg-card p-5 sm:p-6 grid gap-3 max-w-4xl text-[16px] font-medium text-(--color-text-secondary) leading-relaxed">
           <p>{t.intro}</p>
           <p>{t.howToUse}</p>
-          <p className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link href={`/vocabulario/jlpt/${level}/estudar`} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline" data-testid="jlpt-study-link">
-              <MaterialIcon name="school" size={16} />
-              {t.studyLink}
-            </Link>
-            <Link href={`/trilha#path-level-${level}`} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline" data-testid="jlpt-grammar-link">
+          <p className="flex flex-wrap gap-2 pt-1">
+            <Link href={`/trilha#path-level-${level}`} className="pg-chip hover:border-pg-sky-line" data-testid="jlpt-grammar-link">
               <MaterialIcon name="route" size={16} />
               {t.grammarLink(label)}
             </Link>
-            <Link href="/vocabulario/treinar" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+            <Link href="/vocabulario/treinar" className="pg-chip hover:border-pg-sky-line">
               <MaterialIcon name="sports_esports" size={16} />
               {t.practiceVocabulary}
             </Link>
-            <Link href="/kanji/treinar" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+            <Link href="/kanji/treinar" className="pg-chip hover:border-pg-sky-line">
               <MaterialIcon name="draw" size={16} />
               {t.practiceKanji}
             </Link>
-            <Link href="/creditos" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+            <Link href="/creditos" className="pg-chip hover:border-pg-sky-line">
               <MaterialIcon name="info" size={16} />
               {t.creditsLink}
             </Link>
@@ -266,25 +274,25 @@ export function JlptListPage() {
         {data ? (
           <ListBody data={data} />
         ) : failed ? (
-          <div className="py-12 text-center space-y-3">
-            <p className="text-sm text-(--color-text-secondary)">{t.loadError}</p>
-            <button type="button" onClick={retry} className="px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-bold">
+          <div className="py-12 text-center grid gap-3 justify-items-center">
+            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.loadError}</p>
+            <button type="button" onClick={retry} className="pg-btn pg-btn-sky pg-btn-small">
               {t.retry}
             </button>
           </div>
         ) : (
-          <p className="py-12 text-center text-sm text-(--color-text-secondary)" role="status">{t.loading}</p>
+          <p className="py-12 text-center text-[15px] font-semibold text-(--color-text-secondary)" role="status">{t.loading}</p>
         )}
 
         {otherLevels.length > 0 && (
-          <nav aria-label={t.otherLevels} className="space-y-2">
-            <h2 className="font-heading text-base font-bold text-foreground">{t.otherLevels}</h2>
-            <ul className="flex flex-wrap gap-3">
+          <nav aria-label={t.otherLevels} className="grid gap-3">
+            <h2 className="pg-section-title">{t.otherLevels}</h2>
+            <ul className="flex flex-wrap gap-2">
               {otherLevels.map((item) => (
                 <li key={item.level}>
                   <Link
                     href={`/vocabulario/jlpt/${item.level}`}
-                    className="inline-flex px-4 py-2 rounded-full border border-border bg-card text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
+                    className="pg-chip hover:border-pg-sky-line"
                   >
                     {t.levelLink(item.level.toUpperCase(), item.words, item.kanji)}
                   </Link>

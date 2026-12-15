@@ -79,6 +79,10 @@ export const exams: typeof source = {
     finish: 'Finish',
     next: 'Next',
     answered: (answered: number, total: number) => `${answered} of ${total} questions answered`,
+    sectionsTitle: 'Sections',
+    timer: 'Time',
+    timedChip: 'Timed',
+    practiceChip: 'Free practice',
   },
   results: {
     title: 'Results · Mock exam',

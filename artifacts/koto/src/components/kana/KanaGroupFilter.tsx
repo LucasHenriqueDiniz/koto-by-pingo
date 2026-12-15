@@ -31,18 +31,15 @@ export function KanaGroupFilter({
   return (
     <div className="space-y-4" data-testid="kana-group-filter">
       <div>
-        <p className="text-sm font-medium text-foreground mb-2">{t.filter.script}</p>
+        <p className="pg-label mb-2">{t.filter.script}</p>
         <div className="flex flex-wrap gap-2">
           {SCRIPT_OPTIONS.map(option => (
             <button
               key={option}
               type="button"
               onClick={() => onScriptChange(option)}
-              className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                script === option
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-muted-foreground hover:text-foreground'
-              }`}
+              aria-pressed={script === option}
+              className="pg-chip"
               data-testid={`kana-script-${option}`}
             >
               {t.scripts[option]}
@@ -52,18 +49,14 @@ export function KanaGroupFilter({
       </div>
 
       <div>
-        <p className="text-sm font-medium text-foreground mb-2">{t.filter.groups}</p>
+        <p className="pg-label mb-2">{t.filter.groups}</p>
         <div className="flex flex-wrap gap-2">
           {GROUP_ORDER.map(group => (
             <button
               key={group}
               type="button"
               onClick={() => toggleGroup(group)}
-              className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                groupPrefs[group]
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-muted-foreground hover:text-foreground'
-              }`}
+              className="pg-chip"
               data-testid={`kana-group-${group}`}
               aria-pressed={groupPrefs[group]}
             >
@@ -73,12 +66,12 @@ export function KanaGroupFilter({
         </div>
       </div>
 
-      <label className="flex items-center gap-2 text-sm font-medium text-foreground cursor-pointer w-fit">
+      <label className="flex items-center gap-2.5 text-[15px] font-extrabold text-foreground cursor-pointer w-fit">
         <input
           type="checkbox"
           checked={onlyWeak}
           onChange={e => onOnlyWeakChange(e.target.checked)}
-          className="h-4 w-4 rounded border-border accent-[#E5484D]"
+          className="size-5 rounded accent-(--pg-sky)"
           data-testid="kana-only-weak-checkbox"
         />
         {t.filter.onlyWeak}

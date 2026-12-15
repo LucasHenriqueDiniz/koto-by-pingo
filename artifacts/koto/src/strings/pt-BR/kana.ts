@@ -138,6 +138,11 @@ export const kana = {
     progressTitle: 'Seu progresso',
     kanjiTitle: 'Já sabe os kana? Comece o kanji',
     kanjiDescription: 'Treine os primeiros kanji do N5 com flashcards, pares e traçado.',
+    /** The hero's button, into the trainer in the last mode used. */
+    start: 'Treinar agora',
+    reviewTitle: 'Difíceis para revisar',
+    reviewEmpty: 'Nenhum por enquanto. Treine e os que você errar aparecem aqui.',
+    review: 'Revisar',
   },
   learn: {
     seoTitle: 'Aprender Kana',

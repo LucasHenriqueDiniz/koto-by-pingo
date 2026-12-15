@@ -35,7 +35,7 @@ function PathLoading({ failed, onRetry }: { failed: boolean; onRetry: () => void
   return (
     <div className="py-16 text-center space-y-3">
       <p className="text-sm text-(--color-text-secondary)">{t.error}</p>
-      <button type="button" onClick={onRetry} className="px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-bold">
+      <button type="button" onClick={onRetry} className="pg-btn pg-btn-primary">
         {t.retry}
       </button>
     </div>

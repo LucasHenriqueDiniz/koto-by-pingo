@@ -15,6 +15,8 @@ import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
 import { meaningIn } from '../strings/locale';
 import { JLPT_LISTS } from '../data/jlptLists';
+import { LANDING_ASSETS } from '../constants/landingAssets';
+import type { Tone } from '../constants/tones';
 
 /** Keyed by the stored category value; the labels live in the vocabulary catalogue. */
 const categoryEmoji: Record<string, string> = {
@@ -48,15 +50,17 @@ function masteryOf(word: VocabularyWord, map: Record<string, WordProgressRecord>
   return Math.max(1, Math.round((rec.correct / rec.attempts) * 5));
 }
 
-const STATUS_STYLES: Record<Status, { strip: string; badge: string }> = {
-  mastered: { strip: 'bg-[hsl(var(--tertiary))]', badge: 'bg-[hsl(var(--tertiary))]/15 text-[hsl(var(--tertiary))]' },
-  learning: { strip: 'bg-primary', badge: 'bg-accent text-primary' },
-  new: { strip: 'bg-border', badge: 'bg-muted text-(--color-text-secondary)' },
+/** A word's status in a tone: mastered green, learning sky, new plain. */
+const STATUS_STYLES: Record<Status, { tone?: Tone }> = {
+  mastered: { tone: 'green' },
+  learning: { tone: 'sky' },
+  new: {},
 };
 
 export function VocabularyLibraryPage() {
-  const t = useStrings().vocabulary;
-  const jlptStrings = useStrings().jlpt;
+  const strings = useStrings();
+  const t = strings.vocabulary;
+  const jlptStrings = strings.jlpt;
   const lib = t.library;
   const { locale } = useLocale();
   const { speech } = usePlatform();
@@ -103,73 +107,101 @@ export function VocabularyLibraryPage() {
 
   return (
     <div>
-      <PageHeader title={lib.title} description={lib.description}>
-        <Link
-          href="/vocabulario/treinar"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
-          data-testid="vocab-train-cta"
-        >
-          <MaterialIcon name="sports_esports" filled size={18} />
+      <PageHeader
+        title={lib.title}
+        description={lib.description}
+        crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: lib.title }]}
+        art={LANDING_ASSETS.showing}
+      >
+        <Link href="/vocabulario/treinar" className="pg-btn pg-btn-primary" data-testid="vocab-train-cta">
+          <MaterialIcon name="sports_esports" filled size={20} />
           {lib.practiceCta}
         </Link>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
-        {/* Hero search + stats */}
-        <section className="relative overflow-hidden bg-foreground rounded-2xl p-7 md:p-8 flex flex-col md:flex-row items-center gap-6">
-          <div className="absolute -right-5 -top-5 opacity-[0.06] pointer-events-none select-none text-background font-japanese">
-            <span className="text-[180px] font-bold leading-none">語</span>
-          </div>
-          <div className="flex-1 relative z-10 w-full">
-            <h2 className="font-heading text-xl font-bold text-background mb-1.5">{lib.wordBank}</h2>
-            <p className="text-sm text-background/60 mb-5">
-              {levelWords.length}{lib.wordCountSuffix(levelWords.length)}{masteredCount}{lib.masteredCountSuffix(masteredCount)}
-            </p>
-            <div className="flex items-center bg-background/10 border border-background/20 rounded-xl px-4 max-w-md focus-within:border-background/50 transition-colors">
-              <MaterialIcon name="search" size={20} className="text-background/50 flex-shrink-0" />
-              <input
-                value={query}
-                onChange={e => { setQuery(e.target.value); resetPage(); }}
-                className="flex-1 border-none py-3 px-2.5 text-sm bg-transparent text-background placeholder:text-background/50 outline-none"
-                placeholder={lib.searchPlaceholder}
-                type="text"
-                data-testid="vocab-search"
-              />
-              {query && (
-                <button onClick={() => { setQuery(''); resetPage(); }} className="text-background/50 hover:text-background p-1">
-                  <MaterialIcon name="close" size={18} />
-                </button>
-              )}
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+        {/* The word bank of the level: its numbers and the search. */}
+        <section className="pg-panel" aria-labelledby="vocab-bank">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <div className="min-w-0">
+              <h2 id="vocab-bank" className="pg-panel-title">
+                <MaterialIcon name="menu_book" filled size={26} className="text-pg-beak" />
+                {lib.wordBank}
+              </h2>
+              <p className="text-[14px] font-semibold text-(--color-text-secondary) mt-1">
+                {levelWords.length}{lib.wordCountSuffix(levelWords.length)}{masteredCount}{lib.masteredCountSuffix(masteredCount)}
+              </p>
+            </div>
+            <div className="flex gap-2" role="group" aria-label={lib.levelLabel}>
+              {levels.map(lv => {
+                const count = vocabulary.filter(w => w.level === lv).length;
+                return (
+                  <button
+                    key={lv}
+                    type="button"
+                    onClick={() => { setLevel(lv); resetPage(); }}
+                    aria-pressed={level === lv}
+                    className="pg-chip"
+                    data-testid={`vocab-level-${lv}`}
+                  >
+                    {lv} <span className="opacity-70 font-bold">({count})</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-          <div className="flex gap-3 relative z-10 flex-shrink-0">
-            <div className="bg-background/[0.08] border border-background/10 rounded-xl px-5 py-4 text-center min-w-[80px]">
-              <div className="font-heading text-2xl font-extrabold text-background">{masteredCount}</div>
-              <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">{lib.stats.mastered}</div>
+
+          <div className="grid grid-cols-3 gap-2.5">
+            <div className="pg-tile" data-tone="green">
+              <strong>{masteredCount}</strong>
+              <span>{lib.stats.mastered}</span>
             </div>
-            <div className="bg-background/[0.08] border border-background/10 rounded-xl px-5 py-4 text-center min-w-[80px]">
-              <div className="font-heading text-2xl font-extrabold text-primary">{learningCount}</div>
-              <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">{lib.stats.learning}</div>
+            <div className="pg-tile" data-tone="sky">
+              <strong>{learningCount}</strong>
+              <span>{lib.stats.learning}</span>
             </div>
-            <div className="bg-background/[0.08] border border-background/10 rounded-xl px-5 py-4 text-center min-w-[80px]">
-              <div className="font-heading text-2xl font-extrabold text-background/40">{newCount}</div>
-              <div className="text-[11px] font-semibold text-background/50 uppercase tracking-wider mt-0.5">{lib.stats.new}</div>
+            <div className="pg-tile">
+              <strong>{newCount}</strong>
+              <span>{lib.stats.new}</span>
             </div>
           </div>
+
+          <label className="pg-field mb-1">
+            <MaterialIcon name="search" size={22} className="text-(--color-text-secondary) flex-shrink-0" />
+            <input
+              value={query}
+              onChange={e => { setQuery(e.target.value); resetPage(); }}
+              className="flex-1 min-w-0 border-none py-2 text-[16px] font-semibold bg-transparent text-foreground placeholder:text-(--color-text-secondary) outline-none"
+              placeholder={lib.searchPlaceholder}
+              aria-label={lib.searchPlaceholder}
+              type="search"
+              data-testid="vocab-search"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => { setQuery(''); resetPage(); }}
+                className="pg-btn pg-btn-small pg-btn-ghost px-3"
+                aria-label={lib.clearFilter}
+              >
+                <MaterialIcon name="close" size={18} />
+              </button>
+            )}
+          </label>
         </section>
 
         {/* The full generated JLPT lists, one page per level */}
-        <section className="bg-card border border-card-border rounded-2xl p-5 flex flex-col md:flex-row md:items-center gap-4" data-testid="vocab-jlpt-lists">
-          <div className="flex-1">
-            <h2 className="font-heading text-base font-bold text-foreground">{jlptStrings.library.title}</h2>
-            <p className="text-sm text-(--color-text-secondary)">{jlptStrings.library.body}</p>
+        <section className="pg-card p-5 grid gap-3" data-testid="vocab-jlpt-lists">
+          <div>
+            <h2 className="text-[18px] font-black text-foreground">{jlptStrings.library.title}</h2>
+            <p className="text-[14px] font-semibold text-(--color-text-secondary)">{jlptStrings.library.body}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {JLPT_LISTS.map(list => (
               <Link
                 key={list.level}
                 href={`/vocabulario/jlpt/${list.level}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border bg-background text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
+                className="pg-chip hover:border-pg-sky-line"
                 data-testid={`vocab-jlpt-list-${list.level}`}
               >
                 <MaterialIcon name="list_alt" size={16} />
@@ -179,86 +211,66 @@ export function VocabularyLibraryPage() {
           </div>
         </section>
 
-        {/* JLPT tabs */}
-        <div className="inline-flex bg-card border border-border rounded-full p-1 gap-0.5">
-          {levels.map(lv => {
-            const count = vocabulary.filter(w => w.level === lv).length;
-            return (
-              <button
-                key={lv}
-                onClick={() => { setLevel(lv); resetPage(); }}
-                className={`px-4 py-2 rounded-full text-sm whitespace-nowrap transition-colors ${
-                  level === lv
-                    ? 'bg-primary text-primary-foreground font-extrabold'
-                    : 'text-(--color-text-secondary) font-semibold hover:text-foreground'
-                }`}
-                data-testid={`vocab-level-${lv}`}
-              >
-                {lv} <span className="text-xs opacity-70 ml-1">({count})</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Categories + controls */}
-        <div className="flex items-center justify-between flex-wrap gap-3.5">
-          <div className="flex items-center gap-2 flex-wrap">
+        {/* Categories and the view */}
+        <div className="flex items-start justify-between gap-3.5">
+          <div className="flex items-center gap-2 flex-wrap" role="group" aria-label={lib.categoryLabel}>
             <button
+              type="button"
               onClick={() => { setCategory('todas'); resetPage(); }}
-              className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors border ${
-                category === 'todas' ? 'bg-primary border-primary text-primary-foreground' : 'bg-card border-border text-(--color-text-secondary) hover:border-primary hover:text-primary'
-              }`}
+              aria-pressed={category === 'todas'}
+              className="pg-chip"
             >
               {lib.allCategories}
             </button>
             {categories.map(cat => {
               const emoji = categoryEmoji[cat] ?? '';
-              const active = category === cat;
               return (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => { setCategory(cat); resetPage(); }}
-                  className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors border ${
-                    active ? 'bg-primary border-primary text-primary-foreground' : 'bg-card border-border text-(--color-text-secondary) hover:border-primary hover:text-primary'
-                  }`}
+                  aria-pressed={category === cat}
+                  className="pg-chip"
                 >
-                  {emoji && <span>{emoji}</span>}
+                  {emoji && <span aria-hidden="true">{emoji}</span>}
                   {labelOf(cat)}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <div className="flex bg-card border border-border rounded-lg p-0.5 gap-0.5">
-              <button
-                onClick={() => { setView('grid'); resetPage(); }}
-                className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors ${view === 'grid' ? 'bg-primary text-primary-foreground' : 'text-(--color-text-secondary) hover:text-foreground'}`}
-                aria-label={lib.gridView}
-              >
-                <MaterialIcon name="grid_view" size={18} />
-              </button>
-              <button
-                onClick={() => { setView('list'); resetPage(); }}
-                className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors ${view === 'list' ? 'bg-primary text-primary-foreground' : 'text-(--color-text-secondary) hover:text-foreground'}`}
-                aria-label={lib.listView}
-              >
-                <MaterialIcon name="view_list" size={18} />
-              </button>
-            </div>
+          <div className="flex gap-1.5 flex-shrink-0" role="group" aria-label={lib.viewLabel}>
+            <button
+              type="button"
+              onClick={() => { setView('grid'); resetPage(); }}
+              aria-pressed={view === 'grid'}
+              className="pg-chip size-10 justify-center p-0"
+              aria-label={lib.gridView}
+            >
+              <MaterialIcon name="grid_view" size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={() => { setView('list'); resetPage(); }}
+              aria-pressed={view === 'list'}
+              className="pg-chip size-10 justify-center p-0"
+              aria-label={lib.listView}
+            >
+              <MaterialIcon name="view_list" size={20} />
+            </button>
           </div>
         </div>
 
         {/* Filter status strip */}
         {hasActiveFilter && (
-          <div className="flex items-center gap-2.5 px-4 py-2.5 bg-accent border border-primary/30 rounded-xl">
-            <MaterialIcon name="filter_list" filled size={18} className="text-primary" />
-            <span className="text-sm font-semibold text-primary flex-1">
+          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-[16px] border-2 border-pg-sky-line bg-pg-sky-wash" data-tone="sky">
+            <MaterialIcon name="filter_list" filled size={20} className="text-pg-sky-ink" />
+            <span className="text-[14px] font-extrabold text-pg-sky-ink flex-1">
               {lib.filteredCount(filtered.length)}
               {category !== 'todas' && ` · ${labelOf(category)}`}
               {query.trim() && ` · "${query.trim()}"`}
             </span>
-            <button onClick={clearFilters} className="flex items-center gap-1 text-xs font-bold text-primary hover:opacity-70">
+            <button type="button" onClick={clearFilters} className="flex items-center gap-1 text-[13px] font-black uppercase tracking-wide text-pg-sky-ink hover:underline">
               <MaterialIcon name="close" size={16} />
               {lib.clearFilter}
             </button>
@@ -267,40 +279,40 @@ export function VocabularyLibraryPage() {
 
         {/* Results */}
         {pageItems.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 py-20 text-center">
-            <MaterialIcon name="search_off" size={64} className="text-border" />
-            <h3 className="font-heading text-xl font-bold text-foreground">{lib.emptyTitle}</h3>
-            <p className="text-sm text-(--color-text-secondary)">{lib.emptyHint}</p>
-            <button onClick={clearFilters} className="mt-1 px-6 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-bold">
+          <div className="pg-panel justify-items-center py-12 text-center">
+            <MaterialIcon name="search_off" size={56} className="text-pg-line-2" />
+            <h3 className="text-[22px] font-black text-foreground">{lib.emptyTitle}</h3>
+            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{lib.emptyHint}</p>
+            <button type="button" onClick={clearFilters} className="pg-btn pg-btn-sky pg-btn-small mt-1">
               {lib.clearFilters}
             </button>
           </div>
         ) : view === 'grid' ? (
-          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
             {pageItems.map(word => {
               const status = statusOf(word, progressMap);
               const s = STATUS_STYLES[status];
               const emoji = categoryEmoji[word.category] ?? '';
               return (
-                <div key={word.id} className="bg-card border border-card-border rounded-2xl overflow-hidden hover:border-primary hover:shadow-sm hover:-translate-y-0.5 transition-all">
-                  <div className={`h-1 ${s.strip}`} />
+                <div key={word.id} className="pg-card overflow-hidden" data-tone={s.tone}>
+                  <div className={`h-1.5 ${s.tone ? 'bg-(--tone)' : 'bg-pg-line'}`} />
                   <div className="p-4">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <span className="font-japanese text-3xl font-bold text-foreground leading-none">{word.japanese}</span>
-                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0 ${s.badge}`}>{lib.status[status]}</span>
+                      <span className="pg-chip text-[11px] px-2 py-0.5 whitespace-nowrap flex-shrink-0">{lib.status[status]}</span>
                     </div>
-                    <p className="font-japanese text-xs text-(--color-text-secondary) mb-2">{word.kana}</p>
-                    <p className="text-sm font-semibold text-foreground leading-snug">{meaningIn(word, locale)}</p>
+                    <p className="font-japanese text-[13px] font-bold text-pg-sky-ink mb-1.5">{word.kana}</p>
+                    <p className="text-[15px] font-extrabold text-foreground leading-snug">{meaningIn(word, locale)}</p>
                     <div className="flex items-center justify-between mt-3">
-                      <span className="text-[11px] font-semibold px-2 py-0.5 bg-background border border-border rounded-full text-(--color-text-secondary) whitespace-nowrap">
+                      <span className="text-[12px] font-bold text-(--color-text-secondary) whitespace-nowrap truncate">
                         {emoji} {labelOf(word.category)}
                       </span>
                       <button
                         onClick={() => speech.speak(word.kana, 0.85)}
                         aria-label={t.wordList.listen(word.kana)}
-                        className="w-7 h-7 rounded-full border border-border flex items-center justify-center text-(--color-text-secondary) hover:border-primary hover:text-primary hover:bg-accent transition-colors"
+                        className="size-9 flex-shrink-0 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:bg-pg-sky hover:text-white transition-colors"
                       >
-                        <MaterialIcon name="volume_up" size={16} />
+                        <MaterialIcon name="volume_up" size={18} />
                       </button>
                     </div>
                   </div>
@@ -323,11 +335,11 @@ export function VocabularyLibraryPage() {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex justify-center items-center gap-1.5">
+          <nav className="flex justify-center items-center flex-wrap gap-1.5" aria-label={lib.pagesLabel}>
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={safePage === 1}
-              className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card text-(--color-text-secondary) hover:border-primary hover:text-primary transition-all disabled:opacity-40"
+              className="pg-btn pg-btn-small size-11 p-0"
               aria-label={lib.previousPage}
             >
               <MaterialIcon name="chevron_left" size={20} />
@@ -336,11 +348,8 @@ export function VocabularyLibraryPage() {
               <button
                 key={i}
                 onClick={() => setPage(i + 1)}
-                className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold transition-all ${
-                  safePage === i + 1
-                    ? 'bg-primary border border-primary text-primary-foreground'
-                    : 'border border-border bg-card text-(--color-text-secondary) hover:border-primary hover:text-primary'
-                }`}
+                aria-current={safePage === i + 1 ? 'page' : undefined}
+                className={`pg-btn pg-btn-small size-11 p-0 ${safePage === i + 1 ? 'pg-btn-sky' : ''}`}
               >
                 {i + 1}
               </button>
@@ -348,12 +357,12 @@ export function VocabularyLibraryPage() {
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={safePage === totalPages}
-              className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card text-(--color-text-secondary) hover:border-primary hover:text-primary transition-all disabled:opacity-40"
+              className="pg-btn pg-btn-small size-11 p-0"
               aria-label={lib.nextPage}
             >
               <MaterialIcon name="chevron_right" size={20} />
             </button>
-          </div>
+          </nav>
         )}
 
         <AdSlot slot="banner" />

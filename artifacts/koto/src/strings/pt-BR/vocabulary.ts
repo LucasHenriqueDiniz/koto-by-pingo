@@ -57,6 +57,11 @@ export const vocabulary = {
     clearFilters: 'Limpar filtros',
     previousPage: 'Página anterior',
     nextPage: 'Próxima página',
+    /** Names of the groups of chips, for a screen reader. */
+    levelLabel: 'Nível',
+    categoryLabel: 'Categoria',
+    viewLabel: 'Visualização',
+    pagesLabel: 'Páginas',
   },
   wordList: {
     mastery: 'Domínio',

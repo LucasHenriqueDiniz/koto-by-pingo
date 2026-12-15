@@ -1,13 +1,8 @@
-import { Link, useLocation } from 'wouter';
 import { useStrings } from '../../contexts/LocaleContext';
 import type { Strings } from '../../strings';
+import { SectionTabs } from '../ui/SectionTabs';
 
-interface SubNavTab {
-  href: string;
-  label: keyof Omit<Strings['kanji']['subNav'], 'label'>;
-}
-
-const TABS: SubNavTab[] = [
+const TABS: { href: string; label: keyof Omit<Strings['kanji']['subNav'], 'label'> }[] = [
   { href: '/kanji', label: 'hub' },
   { href: '/kanji/aprender', label: 'learn' },
   { href: '/kanji/treinar', label: 'train' },
@@ -16,31 +11,13 @@ const TABS: SubNavTab[] = [
   { href: '/kanji/configurar', label: 'settings' },
 ];
 
+/** The sections of Kanji, under the page's header. */
 export function KanjiSubNav() {
-  const [location] = useLocation();
   const subNav = useStrings().kanji.subNav;
-
-  return (
-    <nav
-      className="flex gap-1 overflow-x-auto pb-1 mb-5 -mx-1 px-1"
-      aria-label={subNav.label}
-      data-testid="kanji-sub-nav"
-    >
-      {TABS.map(tab => {
-        const active = location === tab.href;
-        return (
-          <Link
-            key={tab.href}
-            href={tab.href}
-            className={`flex-shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-              active ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'
-            }`}
-            data-testid={`kanji-subnav-${tab.href === '/kanji' ? 'hub' : tab.href.split('/').pop()}`}
-          >
-            {subNav[tab.label]}
-          </Link>
-        );
-      })}
-    </nav>
-  );
+  const tabs = TABS.map(tab => ({
+    href: tab.href,
+    label: subNav[tab.label],
+    testId: `kanji-subnav-${tab.href === '/kanji' ? 'hub' : tab.href.split('/').pop()}`,
+  }));
+  return <SectionTabs tabs={tabs} label={subNav.label} testId="kanji-sub-nav" />;
 }

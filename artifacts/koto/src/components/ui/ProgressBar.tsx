@@ -1,27 +1,28 @@
+import type { Tone } from '../../constants/tones';
+
 interface ProgressBarProps {
   value: number;
   max?: number;
-  color?: string;
+  tone?: Tone;
   className?: string;
-  showLabel?: boolean;
+  /** The accessible name of the bar ("Precisão em Básico"). */
+  label?: string;
 }
 
-export function ProgressBar({ value, max = 100, color = 'var(--pg-red)', className = '', showLabel = false }: ProgressBarProps) {
-  const pct = Math.min(100, Math.round((value / max) * 100));
+/** A thin bar of the family's progress, filled to value / max. */
+export function ProgressBar({ value, max = 100, tone = 'red', className = '', label }: ProgressBarProps) {
+  const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
   return (
-    <div className={`w-full ${className}`}>
-      {showLabel && (
-        <div className="flex justify-between mb-1">
-          <span className="text-xs text-muted-foreground">Progresso</span>
-          <span className="text-xs font-medium text-foreground">{pct}%</span>
-        </div>
-      )}
-      <div className="h-2 bg-muted rounded-full overflow-hidden">
-        <div
-          className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${pct}%`, backgroundColor: color }}
-        />
-      </div>
+    <div
+      className={`pg-progress pg-progress-thin ${className}`}
+      data-tone={tone}
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={pct}
+    >
+      <span style={{ width: `${pct}%` }} />
     </div>
   );
 }

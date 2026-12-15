@@ -8,9 +8,9 @@ import { useStrings } from '../../contexts/LocaleContext';
 export function JlptDataCredit() {
   const t = useStrings().jlpt.list;
   return (
-    <p className="text-xs text-(--color-text-secondary) leading-relaxed" data-testid="jlpt-data-credit">
+    <p className="text-[13px] font-semibold text-(--color-text-secondary) leading-relaxed" data-testid="jlpt-data-credit">
       {t.dataCredit}{' '}
-      <Link href="/creditos" className="font-semibold text-primary hover:underline">
+      <Link href="/creditos" className="font-extrabold text-pg-sky-ink underline underline-offset-2">
         {t.dataCreditLink}
       </Link>
     </p>

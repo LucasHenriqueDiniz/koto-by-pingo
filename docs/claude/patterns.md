@@ -3,8 +3,22 @@
 ## Pages
 
 A page opens with `<PageHeader title description crumbs art />` (the family's page top: breadcrumbs, a big
-title, a lead and a sticker) and its main container is `<div className="max-w-6xl mx-auto px-5 lg:px-10 py-8">`,
-the same gutter as the header. (`PageHeader`'s `color` prop is deprecated and ignored.)
+title, a lead and a sticker; buttons or chips go in as children). Below it, one of three bodies, each in
+`max-w-6xl mx-auto px-5 lg:px-10`, the same gutter as the header:
+
+- **A hub** (`/kana`, `/kanji`, `/simulados`, `/progresso`, a guide): `pg-hub`, with the page's work in
+  `pg-hub-main` and, from 1024px, a sticky 320px `pg-hub-rail` beside it (on a phone the rail comes after).
+- **One column** (a section page, the vocabulary library, settings): `pg-page`; add `pg-page-narrow` for a
+  form-like page (760px; a link inside needs `w-fit`).
+- **Editorial** (about, privacy, terms, contact, credits): `<EditorialPage>` with `<EditorialSection title>`
+  children. From three sections on it adds a table of contents at the left.
+
+A section with sub-pages (kana, kanji) puts `<SectionTabs>` (`components/ui/SectionTabs.tsx`, the family's
+`pg-dashnav`) right after the header, outside the container. Content goes in `pg-panel` (with a
+`pg-panel-title`) or `pg-card`; numbers in `pg-tile`s; a choice of filter in `pg-chip`s with `aria-pressed`.
+A thing's colour is a tone, `data-tone="red|sky|green|beak|grape"` (`Tone` in `constants/tones.ts`;
+`accuracyTone(pct)` gives green, beak or red for a score), not a colour class. (`PageHeader`'s `color` prop
+is deprecated and ignored.)
 
 The title and description for search engines come from `usePageSEO(title, description)`
 (`hooks/usePageSEO.ts`), called during render. A page listed in `public/sitemap.xml` must use it: the

@@ -22,24 +22,32 @@ export function KanjiSettingsPage() {
 
   return (
     <div>
-      <PageHeader title={settings.title} description={settings.description} color="#16A34A" />
+      <PageHeader
+        title={settings.title}
+        description={settings.description}
+        crumbs={[
+          { label: t.common.nav.home, href: '/' },
+          { label: t.common.nav.kanji, href: '/kanji' },
+          { label: t.kanji.subNav.settings },
+        ]}
+      />
 
-      <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
-        <KanjiSubNav />
+      <KanjiSubNav />
 
-        <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 className="font-heading text-lg font-bold text-foreground">{settings.levelAndFilters}</h2>
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page pg-page-narrow">
+
+        <section className="pg-panel">
+          <h2 className="pg-panel-title">{settings.levelAndFilters}</h2>
           <div>
-            <p className="text-sm font-medium text-foreground mb-2">{filters.jlptLevel}</p>
+            <p className="pg-label mb-2">{filters.jlptLevel}</p>
             <div className="flex flex-wrap gap-2">
               {KANJI_LEVELS_AVAILABLE.map(l => (
                 <button
                   key={l}
                   type="button"
                   onClick={() => setLevel(l)}
-                  className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                    level === l ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'
-                  }`}
+                  aria-pressed={level === l}
+                  className="pg-chip"
                   data-testid={`kanji-settings-level-${l}`}
                 >
                   {l}
@@ -47,20 +55,20 @@ export function KanjiSettingsPage() {
               ))}
             </div>
           </div>
-          <label className="flex items-center gap-2 text-sm font-medium text-foreground cursor-pointer w-fit">
+          <label className="flex items-center gap-2.5 text-[15px] font-extrabold text-foreground cursor-pointer w-fit">
             <input
               type="checkbox"
               checked={onlyWeak}
               onChange={e => setOnlyWeak(e.target.checked)}
-              className="h-4 w-4 rounded border-border accent-[#E5484D]"
+              className="size-5 rounded accent-(--pg-sky)"
               data-testid="kanji-settings-only-weak-checkbox"
             />
             {filters.onlyWeak}
           </label>
         </section>
 
-        <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 className="font-heading text-lg font-bold text-foreground">{settings.defaultMode}</h2>
+        <section className="pg-panel">
+          <h2 className="pg-panel-title">{settings.defaultMode}</h2>
           <KanjiModeSelector value={trainMode} onChange={setTrainMode} />
         </section>
       </div>

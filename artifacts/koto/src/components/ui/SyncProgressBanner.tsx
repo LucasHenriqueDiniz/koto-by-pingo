@@ -32,12 +32,12 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
   };
 
   return (
-    <div className="bg-card border border-card-border rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3" data-testid="sync-progress-banner">
+    <div className="pg-card p-4 flex items-center justify-between flex-wrap gap-3 border-pg-sky-line bg-pg-sky-wash" data-testid="sync-progress-banner">
       <div className="flex items-center gap-3">
-        <MaterialIcon name="cloud_upload" size={20} className="text-primary flex-shrink-0" />
+        <MaterialIcon name="cloud_upload" size={24} className="text-pg-sky-ink flex-shrink-0" />
         <div>
-          <p className="text-sm font-medium text-foreground">{t.title}</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[15px] font-black text-foreground">{t.title}</p>
+          <p className="text-[13px] font-semibold text-(--color-text-secondary)">
             {status === 'error' ? t.error : t.prompt}
           </p>
         </div>
@@ -45,7 +45,7 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
       <button
         onClick={handleSync}
         disabled={status === 'syncing'}
-        className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-primary text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-60"
+        className="pg-btn pg-btn-sky pg-btn-small"
         data-testid="sync-progress-btn"
       >
         {status === 'syncing' ? (

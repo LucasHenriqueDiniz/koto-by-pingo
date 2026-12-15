@@ -35,6 +35,12 @@ export const kanji = {
     vocabularyTitle: 'Kanji aparecem no vocabulário',
     vocabularyText: 'Várias palavras do treino de vocabulário usam os kanji listados em Aprender.',
     vocabularyLink: 'Ver vocabulário',
+    /** The hero's button, into the trainer in the last mode used. */
+    start: 'Treinar agora',
+    progressTitle: 'Seu progresso',
+    reviewTitle: 'Difíceis para revisar',
+    reviewEmpty: 'Nenhum por enquanto. Treine e os que você errar aparecem aqui.',
+    review: 'Revisar',
   },
   learn: {
     seoTitle: 'Aprender Kanji',

@@ -159,25 +159,30 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
       <div className="flex items-center gap-2">
         <button
           onClick={handleReset}
-          className="p-2 rounded-xl border border-border text-muted-foreground hover:bg-muted transition-colors"
+          type="button"
+          className="pg-btn pg-btn-small size-11 p-0"
           title={t.restart}
+          aria-label={t.restart}
         >
-          <MaterialIcon name="skip_previous" size={16} />
+          <MaterialIcon name="skip_previous" size={20} />
         </button>
         <button
           onClick={handlePlay}
-          className="px-5 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium flex items-center gap-1.5 hover:opacity-90 transition-opacity"
+          type="button"
+          className="pg-btn pg-btn-sky pg-btn-small"
         >
-          {playing ? <MaterialIcon name="pause" size={15} /> : <MaterialIcon name="play_arrow" size={15} />}
+          {playing ? <MaterialIcon name="pause" filled size={20} /> : <MaterialIcon name="play_arrow" filled size={20} />}
           {playing ? t.pause : allDone ? t.replay : revealed === 0 ? t.play : t.resume}
         </button>
         <button
           onClick={handleNext}
           disabled={allDone}
-          className="p-2 rounded-xl border border-border text-muted-foreground hover:bg-muted transition-colors disabled:opacity-40"
+          type="button"
+          className="pg-btn pg-btn-small size-11 p-0"
           title={t.nextStroke}
+          aria-label={t.nextStroke}
         >
-          <MaterialIcon name="chevron_right" size={16} />
+          <MaterialIcon name="chevron_right" size={20} />
         </button>
       </div>
     </div>
