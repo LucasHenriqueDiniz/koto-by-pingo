@@ -62,30 +62,30 @@ does not recognise. `response.ok` is true, every status check passes, and the
 only symptom is `Unexpected token '<'` out of `response.json()`. `authedFetch`
 checks the content type for exactly this reason and names the cause instead.
 
-## The site needs two build variables, and one of them is load-bearing
+## The site's two build variables
 
 Both live on the **Pages project**, not in a file, because Vite inlines
 `import.meta.env.VITE_*` at build time — so changing either requires a rebuild,
 not a redeploy of the same artefact.
 
-| variable | value | what breaks without it |
+| variable | value | what is missing without it |
 | --- | --- | --- |
-| `VITE_CLERK_PUBLISHABLE_KEY` | `pk_test_…` for the Clerk instance | **the whole site** |
+| `VITE_CLERK_PUBLISHABLE_KEY` | `pk_test_…` for the Clerk instance | accounts: no "Entrar", no sync |
 | `VITE_API_BASE_URL` | the Worker's URL | progress sync only |
 
-The first one is not a graceful degradation. `src/main.tsx` throws
-`Missing VITE_CLERK_PUBLISHABLE_KEY` at module load, *before*
-`createRoot().render()`, so the bundle evaluates, throws, and `#root` stays
-empty. The page returns HTTP 200 with a title and no content — nothing in the
-response says the app failed, and the only signal is in the browser console.
+A build without the Clerk key is the site with no accounts
+(`ACCOUNTS_ENABLED` in `src/services/auth/auth.clerk.ts`): Clerk is not mounted,
+no page offers sign-in, `/entrar` goes to the front page, and every drill works
+on localStorage. That is how a Pages preview builds, since the key is set for
+Production only. The pingoestudos.com site treats a build without its key the
+same way.
 
-That is not hypothetical. This variable was never set on the Pages project, and
-the check has been in `main.tsx` since 2026-06-12. Every deployment between then
-and 2026-09-02 published a blank page. It was found by opening the site, not by
-any check: 14 deployments across three bundle hashes all carried the throw, and
-none contained a `pk_` key — which is how we know the variable was absent rather
-than removed, since Vite would have inlined it into the bundle of any build that
-had it.
+It used to be load-bearing. Until 2026-12-15 `src/main.tsx` threw
+`Missing VITE_CLERK_PUBLISHABLE_KEY` before rendering, and every deployment
+between 2026-06-12 and 2026-09-02 published a blank page because the variable
+was never set; it was found by opening the site. The failure is now quieter:
+a production build that loses the key still works, but shows no "Entrar". If
+the button disappears from the live site, check this variable first.
 
 The Clerk key is *publishable*: it ships in client JavaScript by design and is
 not a secret. The secret half, `CLERK_SECRET_KEY`, is on the Worker and never in

@@ -14,7 +14,7 @@ export function GuidesPage() {
     <div>
       <PageHeader title="Guias" description="Leituras curtas para entender o que você treina no Pingo Japonês." />
 
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
         <p className="text-sm text-[--color-text-secondary] leading-relaxed max-w-2xl">
           Os treinos ensinam pela repetição; os guias explicam o porquê. Cada um parte de uma dúvida comum de quem fala
           português e aponta para o treino do Pingo Japonês que pratica aquele ponto.

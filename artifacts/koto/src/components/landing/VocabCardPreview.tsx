@@ -31,7 +31,7 @@ export function VocabCardPreview({ items }: VocabCardPreviewProps) {
             <div className="text-3xl font-bold text-primary font-japanese">
               {item.character}
             </div>
-            <p className="text-xs text-text-secondary">{item.romaji}</p>
+            <p className="text-xs text-[hsl(var(--text-secondary))] font-semibold">{item.romaji}</p>
             <p className="text-xs font-medium text-foreground">{item.meaning}</p>
           </CardContent>
         </Card>

@@ -1,6 +1,5 @@
 import { Link, useLocation } from 'wouter';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
-import { useActiveSession } from '../../contexts/ActiveSessionContext';
 import { useStrings } from '../../contexts/LocaleContext';
 import type { Strings } from '../../strings';
 
@@ -22,37 +21,42 @@ const tabs: Tab[] = [
   { href: '/progresso', label: 'progress', testId: 'progresso', icon: 'trending_up' },
 ];
 
-export function MobileBottomNav() {
+interface MobileBottomNavProps {
+  /** Asks before leaving a training session (ResponsiveAppShell). */
+  guardNav: (e: React.MouseEvent) => void;
+}
+
+/**
+ * The tab bar below 1024px, as in the family's app and site: an icon over a short label, the
+ * current tab in a sky pill.
+ */
+export function MobileBottomNav({ guardNav }: MobileBottomNavProps) {
   const [location] = useLocation();
-  const { isSessionActive } = useActiveSession();
   const t = useStrings();
   const labels = t.common.bottomNav;
 
-  const guardNav = (e: React.MouseEvent) => {
-    if (isSessionActive && !window.confirm(t.common.confirmLeaveSession)) {
-      e.preventDefault();
-    }
-  };
-
   return (
     <nav
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-card border-t border-border"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t-2 border-pg-line bg-background px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))]"
       aria-label={labels.label}
     >
-      <div className="flex items-stretch h-16">
+      <div className="flex justify-around gap-1">
         {tabs.map(tab => {
-          const isActive = tab.exact ? location === '/' : location.startsWith(tab.href);
+          const isActive = tab.exact ? location === '/' || location === '/home' : location.startsWith(tab.href);
           return (
             <Link
               key={tab.href}
               href={tab.href}
-              className={`flex-1 flex flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors ${
-                isActive ? 'text-primary' : 'text-[--color-text-secondary]'
+              aria-current={isActive ? 'page' : undefined}
+              className={`flex flex-1 basis-0 max-w-[120px] min-h-[54px] flex-col items-center justify-center gap-0.5 p-1 rounded-2xl border-2 text-xs font-black tracking-[0.02em] ${
+                isActive
+                  ? 'border-pg-sky-line bg-pg-sky-wash text-pg-sky-ink'
+                  : 'border-transparent text-muted-foreground'
               }`}
               data-testid={`bottom-nav-${tab.testId}`}
               onClick={guardNav}
             >
-              <MaterialIcon name={tab.icon} filled={isActive} size={22} />
+              <MaterialIcon name={tab.icon} filled={isActive} size={26} />
               <span className="leading-none">{labels[tab.label]}</span>
             </Link>
           );

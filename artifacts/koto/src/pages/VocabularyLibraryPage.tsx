@@ -114,7 +114,7 @@ export function VocabularyLibraryPage() {
         </Link>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
         {/* Hero search + stats */}
         <section className="relative overflow-hidden bg-foreground rounded-2xl p-7 md:p-8 flex flex-col md:flex-row items-center gap-6">
           <div className="absolute -right-5 -top-5 opacity-[0.06] pointer-events-none select-none text-background font-japanese">

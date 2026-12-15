@@ -35,7 +35,7 @@ export function KanjiStatsPage() {
     <div>
       <PageHeader title={copy.title} description={copy.description} color="#7C3AED" />
 
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-8">
         <KanjiSubNav />
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

@@ -3,12 +3,15 @@ export const app = {
   home: {
     seoTitle: 'Seu painel de estudos de japonês',
     seoDescription: 'Continue de onde parou: treine kana, vocabulário e simulados com progresso real, no seu ritmo.',
-    greeting: 'Olá! Bom trabalho 🌸',
+    greeting: 'Bora treinar japonês hoje?',
+    lead: 'Um passo da trilha e um treino rápido por dia já fazem diferença.',
+    continuePath: 'Continuar a trilha',
     practiceKana: 'Treinar kana',
     resumeEyebrow: 'Continue de onde parou',
-    resumeTitle: 'Treino de Kana',
     resume: 'Continuar',
-    quickAccess: 'Acesso rápido',
+    /** Over the progress bar of the next step's level: "Kana: ler do zero · 3 de 12 passos". */
+    levelOf: (level: string, progress: string) => `${level} · ${progress}`,
+    quickAccess: 'Treino rápido',
     /** Labels of the quick-start buttons, by kana training mode. */
     quickModes: {
       flashcards: 'Flashcards',
@@ -16,9 +19,19 @@ export const app = {
       listening: 'Escuta',
       tracing: 'Desenhar',
     },
-    masteredKana: 'Kana dominados',
-    accuracy: 'Precisão',
-    today: 'Hoje',
+    progressTitle: 'Seu progresso',
+    masteredKana: 'kana dominados',
+    accuracy: 'de acerto',
+    today: 'exercícios hoje',
+    weekTitle: 'Sua semana',
+    /** The big line of the week panel. */
+    streak: (days: number) => (days === 1 ? '1 dia seguido' : `${days} dias seguidos`),
+    streakToday: 'Hoje já conta. Bom trabalho!',
+    streakPending: 'Faça um treino hoje para manter a sequência.',
+    /** Initials of the weekdays, Sunday first (Date.getDay()). */
+    weekdays: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'],
+    dayStudied: (date: string) => `${date}: treinou`,
+    dayMissed: (date: string) => `${date}: sem treino`,
     wordOfDay: 'Palavra do dia',
   },
   progress: {

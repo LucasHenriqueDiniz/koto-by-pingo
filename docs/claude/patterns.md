@@ -2,8 +2,9 @@
 
 ## Pages
 
-A page opens with `<PageHeader title description />` and its main container is
-`<div className="max-w-6xl mx-auto px-4 py-6">`. (`PageHeader`'s `color` prop is deprecated and ignored.)
+A page opens with `<PageHeader title description crumbs art />` (the family's page top: breadcrumbs, a big
+title, a lead and a sticker) and its main container is `<div className="max-w-6xl mx-auto px-5 lg:px-10 py-8">`,
+the same gutter as the header. (`PageHeader`'s `color` prop is deprecated and ignored.)
 
 The title and description for search engines come from `usePageSEO(title, description)`
 (`hooks/usePageSEO.ts`), called during render. A page listed in `public/sitemap.xml` must use it: the
@@ -12,7 +13,7 @@ Some pages outside the sitemap still call `updatePageSEO` in a `useEffect`, whic
 invisible to the prerender.
 
 **A new page** touches `src/pages/`, the route in `App.tsx`, its strings in both catalogues, and the nav:
-`DesktopSidebar.tsx` for every section, `MobileBottomNav.tsx` only for the five main ones. If search engines
+`SideNav.tsx` for every section, `MobileBottomNav.tsx` only for the five main ones. If search engines
 should index it, add it to `public/sitemap.xml`, which also gets it prerendered.
 
 **A new guide** (`/guias/:slug`) is `src/data/guides/<slug>.ts` exporting a `Guide` (`src/types/guides.ts`), an entry in
@@ -23,8 +24,11 @@ Vocabulary, kanji and mock-exam questions: use the `learning-content` skill.
 
 ## Responsive layout
 
-`AppLayout` → `ResponsiveAppShell` handles all of it. From 1024px (`lg`) there is a fixed sidebar and a footer;
-below that, `MobileTopBar` and `MobileBottomNav`, on tablets too. `/` and `/entrar` render outside the shell.
+`AppLayout` → `ResponsiveAppShell` handles all of it, as on pingoestudos.com. `TopBar` is on top everywhere
+(64px, 76px from 1024px: `--app-header-h`, which a sticky bar below it uses as its `top`). From 1024px (`lg`)
+there is the fixed `SideNav` under it; below that, `MobileBottomNav`, the tab bar, on tablets too. The footer is
+on every size. `/` uses the shell without the side navigation (`<AppLayout sideNav={false}>`); `/entrar` renders
+outside it.
 
 While a session is active (`useRegisterActiveSession`), the sidebar collapses, the footer hides and the nav asks
 before leaving.

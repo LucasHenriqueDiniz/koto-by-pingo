@@ -18,6 +18,11 @@ export const common = {
     sidebarLabel: 'Navegação lateral',
     expandMenu: 'Expandir menu',
     collapseMenu: 'Recolher menu',
+    /** The logo's link: "Pingo Japonês: página inicial". */
+    logoLabel: (name: string) => `${name}: página inicial`,
+    /** The links to the other Pingo apps in the header. */
+    familyLabel: 'Outros apps Pingo',
+    breadcrumbLabel: 'Você está aqui',
   },
   bottomNav: {
     label: 'Navegação mobile',
@@ -31,9 +36,11 @@ export const common = {
   footer: {
     /** Follows "© <year>", so it starts with a space. */
     rights: ' Pingo Estudos. Todos os direitos reservados.',
-    /** Followed by links to the other Pingo apps (constants/brand.ts). */
-    family: 'Da família Pingo:',
     linksLabel: 'Links institucionais',
+    blurb: 'Japonês em pequenos treinos diários: kana, kanji, vocabulário e simulados no estilo JLPT, de graça.',
+    trainHeading: 'Treinar',
+    siteHeading: 'Sobre o site',
+    familyHeading: 'Família Pingo',
     guides: 'Guias',
     about: 'Sobre',
     privacy: 'Privacidade',

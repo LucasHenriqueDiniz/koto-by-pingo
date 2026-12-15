@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useUser } from '@clerk/react';
+import { useCurrentUser } from '@/services/auth/auth.clerk';
 import { useLocation } from 'wouter';
 import { usePageSEO } from '@/hooks/usePageSEO';
 import { useStrings } from '@/contexts/LocaleContext';
@@ -11,30 +11,30 @@ import { GamificationSection } from '@/components/landing/GamificationSection';
 import { FeaturesGrid } from '@/components/landing/FeaturesGrid';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { CTAFinalSection } from '@/components/landing/CTAFinalSection';
-import { Footer } from '@/components/layout/Footer';
 
 export default function LandingPage() {
-  const { user } = useUser();
+  const { isAuthenticated } = useCurrentUser();
   const [, setLocation] = useLocation();
   const seo = useStrings().landing.seo;
 
   useEffect(() => {
-    if (user) {
+    if (isAuthenticated) {
       setLocation('/home');
     }
-  }, [user, setLocation]);
+  }, [isAuthenticated, setLocation]);
 
   usePageSEO(seo.title, seo.description);
 
-  if (user) {
+  if (isAuthenticated) {
     return null;
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-20">
-        {/* 1. Hero */}
-        <LandingHero />
+    <div>
+      {/* 1. Hero and the strip of what the app trains */}
+      <LandingHero />
+
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pt-8 space-y-16 lg:space-y-20">
 
         {/* 2. How it works (NEW) */}
         <section id="how-works">
@@ -61,7 +61,6 @@ export default function LandingPage() {
         {/* 9. Final CTA */}
         <CTAFinalSection />
       </div>
-      <Footer />
     </div>
   );
 }

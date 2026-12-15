@@ -1,5 +1,4 @@
 import { renderToString } from 'react-dom/server';
-import { ClerkProvider } from '@clerk/react';
 import App from './App';
 import { createWebAds } from './adapters/web/ads';
 import { createWebReminders } from './adapters/web/reminders';
@@ -7,6 +6,7 @@ import { createWebSpeech } from './adapters/web/speech';
 import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { PageMetaCollector, type PageMeta } from './hooks/usePageSEO';
+import { AuthProvider } from './services/auth/auth.components';
 import { pageDescription, pageTitle } from './utils/seo';
 import type { Platform } from './ports/platform';
 import { DEFAULT_LOCALE, type Locale } from './strings/locale';
@@ -45,13 +45,6 @@ export interface RenderedPage {
   notFound: boolean;
 }
 
-/**
- * The Clerk provider renders signed-out on the server whatever the key, and loads nothing there;
- * it is present only because components call Clerk's hooks. An empty key keeps the prerender
- * working in CI, which builds without VITE_CLERK_PUBLISHABLE_KEY.
- */
-const CLERK_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? '';
-
 const NO_DEVICE_LANGUAGES: readonly string[] = [];
 
 /**
@@ -61,7 +54,7 @@ const NO_DEVICE_LANGUAGES: readonly string[] = [];
 export function render(path: string, locale: Locale = DEFAULT_LOCALE): RenderedPage {
   const meta: PageMeta = {};
   const html = renderToString(
-    <ClerkProvider publishableKey={CLERK_KEY}>
+    <AuthProvider>
       <PlatformProvider platform={platform}>
         <LocaleProvider initialLocale={locale} deviceLanguages={NO_DEVICE_LANGUAGES}>
           <PageMetaCollector.Provider value={meta}>
@@ -69,7 +62,7 @@ export function render(path: string, locale: Locale = DEFAULT_LOCALE): RenderedP
           </PageMetaCollector.Provider>
         </LocaleProvider>
       </PlatformProvider>
-    </ClerkProvider>,
+    </AuthProvider>,
   );
   return {
     html,

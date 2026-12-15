@@ -1,146 +1,124 @@
-import { motion } from 'framer-motion';
 import { Link } from 'wouter';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
+import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { LANDING_ASSETS } from '@/constants/landingAssets';
 import { useStrings } from '@/contexts/LocaleContext';
+import type { Strings } from '@/strings';
 
+type StripId = keyof Strings['landing']['hero']['strip'];
+type Tone = 'sky' | 'grape' | 'green' | 'beak' | 'red';
+
+/** What the app trains, under the hero: a glyph in its tone and a link to the area. */
+const STRIP: { id: StripId; glyph: string; tone: Tone; href: string }[] = [
+  { id: 'hiragana', glyph: 'あ', tone: 'sky', href: '/kana' },
+  { id: 'katakana', glyph: 'ア', tone: 'grape', href: '/kana' },
+  { id: 'kanji', glyph: '字', tone: 'green', href: '/kanji' },
+  { id: 'vocabulary', glyph: '語', tone: 'beak', href: '/vocabulario' },
+  { id: 'exams', glyph: 'N5', tone: 'red', href: '/simulados' },
+];
+
+/** A kana on a chunky tile, floating around Pingo. Decoration only. */
+function FloatingTile({ glyph, tone, className }: { glyph: string; tone: Tone; className: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-tone={tone}
+      className={`absolute grid place-items-center rounded-[22px] border-2 border-[var(--tone-edge)] bg-[var(--tone)] font-japanese font-bold text-white shadow-[0_6px_0_var(--tone-edge)] ${className}`}
+    >
+      {glyph}
+    </span>
+  );
+}
+
+/**
+ * The front door, as the family's home (pingoestudos.com): Pingo in a circle of ice with kana
+ * around him, the promise and two chunky buttons; then the strip of what the app trains.
+ */
 export function LandingHero() {
   const hero = useStrings().landing.hero;
+
   return (
-    <section className="relative py-16 md:py-28 overflow-hidden">
-      {/* Radial gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
+    <>
+      <section className="max-w-6xl mx-auto px-5 lg:px-10 pt-8 pb-12 lg:pt-14 lg:pb-20 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        {/* Art */}
+        <div className="relative mx-auto aspect-square w-full max-w-[260px] sm:max-w-[400px] lg:max-w-[480px]">
+          <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-pg-ice" />
+          <img
+            src={LANDING_ASSETS.celebrate}
+            alt={hero.imageAlt}
+            width={640}
+            height={640}
+            className="relative w-full h-auto select-none"
+            fetchPriority="high"
+          />
+          <FloatingTile glyph="あ" tone="sky" className="left-[2%] top-[6%] size-16 sm:size-20 text-3xl sm:text-4xl -rotate-12" />
+          <FloatingTile glyph="カ" tone="grape" className="right-[4%] top-[2%] size-14 sm:size-[72px] text-2xl sm:text-3xl rotate-6" />
+          <FloatingTile glyph="日" tone="green" className="left-[0%] bottom-[16%] size-14 sm:size-[72px] text-2xl sm:text-3xl rotate-6" />
+          <span
+            aria-hidden="true"
+            className="absolute right-[2%] bottom-[14%] grid place-items-center size-14 sm:size-[72px] rounded-full border-2 border-pg-green-edge bg-pg-green text-white shadow-[0_6px_0_var(--pg-green-edge)]"
+          >
+            <MaterialIcon name="check" size={40} weight={700} />
+          </span>
+        </div>
 
-      <div className="relative grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-16 items-center">
-        {/* Left: Copy */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="space-y-6 z-10"
-        >
-          <div className="flex gap-2 flex-wrap">
-            <Badge className="bg-primary/20 text-primary border border-primary/40">
-              {hero.badges.noSignUp}
-            </Badge>
-            <Badge className="bg-tertiary/20 text-tertiary border border-tertiary/40">
+        {/* Copy */}
+        <div className="grid justify-items-center gap-5 text-center">
+          <ul className="flex flex-wrap justify-center gap-2">
+            <li className="pg-chip" data-tone="green">
+              <MaterialIcon name="check" size={16} weight={700} />
               {hero.badges.free}
-            </Badge>
-            <Badge className="bg-blue-500/20 text-blue-700 border border-blue-500/40">
+            </li>
+            <li className="pg-chip" data-tone="sky">
+              <MaterialIcon name="check" size={16} weight={700} />
+              {hero.badges.noSignUp}
+            </li>
+            <li className="pg-chip" data-tone="beak">
+              <MaterialIcon name="public" size={16} />
               {hero.badges.webApp}
-            </Badge>
-          </div>
-
-          <div>
-            <h1 className="font-heading text-5xl md:text-6xl font-bold text-foreground mb-4 leading-tight">
-              {hero.title}
-            </h1>
-            <p className="text-xl text-text-secondary leading-relaxed">
-              {hero.subtitle}
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 pt-4">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white font-medium text-base h-12">
-              <Link href="/kana">{hero.start}</Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="font-medium text-base h-12"
-              onClick={() => {
+            </li>
+          </ul>
+          <h1 className="pg-h1 max-w-[14ch] text-foreground">{hero.title}</h1>
+          <p className="pg-lead max-w-[46ch]">{hero.subtitle}</p>
+          <div className="grid w-full max-w-[340px] gap-3 pt-2">
+            <Link href="/trilha" className="pg-btn pg-btn-primary pg-btn-block pg-btn-xl" data-testid="landing-start">
+              {hero.start}
+            </Link>
+            <a
+              href="#how-works"
+              className="pg-btn pg-btn-block pg-btn-xl"
+              onClick={e => {
+                e.preventDefault();
                 document.getElementById('how-works')?.scrollIntoView({ behavior: 'smooth' });
               }}
             >
               {hero.seeHowItWorks}
-            </Button>
+            </a>
           </div>
-        </motion.div>
+        </div>
+      </section>
 
-        {/* Right: Visual with floating cards */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative h-96 md:h-96 lg:h-full min-h-96"
-        >
-          {/* Main Pingo Image */}
-          <motion.img
-            src={LANDING_ASSETS.hero}
-            alt={hero.imageAlt}
-            className="w-full max-w-xs object-contain mx-auto"
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          />
-
-          {/* Card 1: Accuracy (top-right) */}
-          <motion.div
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="absolute top-0 right-0 md:right-4 -translate-y-4"
-          >
-            <Card className="w-32 border-2 border-primary bg-gradient-to-br from-primary/10 to-accent/20 shadow-xl">
-              <CardContent className="p-4 text-center space-y-2">
-                <div className="text-2xl font-bold text-primary">92%</div>
-                <div className="text-xs font-medium text-text-secondary">{hero.accuracyLabel}</div>
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          {/* Card 2: Progress (middle-right) */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="absolute top-1/3 right-0 md:right-8 -translate-y-1/2"
-          >
-            <Card className="w-36 border-2 border-primary bg-gradient-to-br from-primary/10 to-accent/20 shadow-xl">
-              <CardContent className="p-4 space-y-3">
-                <div className="text-sm font-bold text-primary">Hiragana</div>
-                <div className="flex items-center gap-2">
-                  <div className="flex-1 bg-secondary rounded-full h-2">
-                    <div className="bg-primary w-[32%] h-full rounded-full" />
-                  </div>
-                  <span className="text-xs font-medium text-foreground">32%</span>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          {/* Card 3: Quiz (bottom) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-full max-w-xs px-4"
-          >
-            <Card className="border-2 border-primary bg-gradient-to-br from-primary/10 to-accent/20 shadow-xl">
-              <CardContent className="p-4 text-center space-y-3">
-                <div className="text-xs font-medium text-text-secondary">{hero.quizPrompt}</div>
-                <div className="text-3xl font-bold text-primary font-japanese">「あ」</div>
-                <div className="flex gap-2 justify-center flex-wrap">
-                  {['a', 'i', 'u', 'e'].map((opt, i) => (
-                    <button
-                      key={opt}
-                      className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
-                        i === 0
-                          ? 'bg-tertiary text-white'
-                          : 'bg-secondary text-foreground hover:bg-secondary/70'
-                      }`}
-                      disabled
-                    >
-                      {opt}
-                    </button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
+      {/* The strip of what the app trains, between two lines, like the family's product strip. */}
+      <nav aria-label={hero.stripLabel} className="border-y-2 border-pg-line">
+        <ul className="max-w-6xl mx-auto px-3 lg:px-10 py-3 flex gap-1 overflow-x-auto lg:justify-center lg:gap-6 [scrollbar-width:none]">
+          {STRIP.map(item => (
+            <li key={item.id} className="flex-shrink-0">
+              <Link
+                href={item.href}
+                className="flex items-center gap-3 rounded-2xl px-3 py-2 text-[15px] font-black uppercase tracking-[0.06em] text-[hsl(var(--text-secondary))] hover:bg-pg-ice hover:text-foreground transition-colors"
+              >
+                <span
+                  data-tone={item.tone}
+                  aria-hidden="true"
+                  className="grid place-items-center size-11 rounded-[14px] border-2 border-[var(--tone-line)] bg-[var(--tone-wash)] font-japanese text-xl font-bold text-[var(--tone-ink)]"
+                >
+                  {item.glyph}
+                </span>
+                {hero.strip[item.id]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
   );
 }

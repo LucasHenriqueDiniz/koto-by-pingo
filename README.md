@@ -33,14 +33,12 @@ pnpm install
 pnpm --filter @workspace/koto run dev
 ```
 
-The app needs a Clerk publishable key to open, even for someone who never signs in. Put it in
-`artifacts/koto/.env.local`, which git ignores:
+The app runs without any key: it is then the site with no accounts, which is all a drill needs. To
+work on sign-in, put the Clerk publishable key in `artifacts/koto/.env.local`, which git ignores:
 
 ```
 VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
 ```
-
-Without it the page is blank, and the reason is only in the browser console.
 
 The API is optional; `cloudflare/README.md` says how to run it.
 

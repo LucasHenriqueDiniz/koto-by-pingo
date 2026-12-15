@@ -563,6 +563,33 @@ export function getWeeklyActivity(): DailyActivity[] {
   return days;
 }
 
+/**
+ * Days in a row with at least one attempt (kana, kanji or vocabulary), counting back from today;
+ * a day not studied yet today does not break it, so it counts from yesterday then. Real data, like
+ * the weekly activity: it does not depend on gamification.
+ */
+export function getStudyStreak(): number {
+  const days = new Set<string>();
+  const keyOf = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const tally = (timestamp: string) => {
+    const d = new Date(timestamp);
+    if (!Number.isNaN(d.getTime())) days.add(keyOf(d));
+  };
+  getKanaProgress().attempts.forEach(a => tally(a.timestamp));
+  getKanjiProgress().attempts.forEach(a => tally(a.timestamp));
+  getVocabProgress().attempts.forEach(a => tally(a.timestamp));
+
+  const day = new Date();
+  if (!days.has(keyOf(day))) day.setDate(day.getDate() - 1);
+  let streak = 0;
+  while (days.has(keyOf(day))) {
+    streak += 1;
+    day.setDate(day.getDate() - 1);
+  }
+  return streak;
+}
+
 export interface HeatmapDay {
   date: string;
   count: number;

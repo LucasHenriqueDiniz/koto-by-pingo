@@ -10,7 +10,7 @@ interface StatCardProps {
   className?: string;
 }
 
-export function StatCard({ label, value, icon, iconFilled, color = '#ac2b2f', subtitle, className = '' }: StatCardProps) {
+export function StatCard({ label, value, icon, iconFilled, color = '#E11D2A', subtitle, className = '' }: StatCardProps) {
   return (
     <div className={`bg-card border border-card-border rounded-xl p-4 flex items-start gap-3 ${className}`}>
       {icon && (

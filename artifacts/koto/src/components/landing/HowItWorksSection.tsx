@@ -15,12 +15,12 @@ const steps: { id: StepId; number: string; icon: string }[] = [
 export function HowItWorksSection() {
   const copy = useStrings().landing.howItWorks;
   return (
-    <section className="py-16 md:py-24 space-y-12 bg-gradient-to-b from-transparent via-accent/20 to-transparent">
+    <section className="py-16 md:py-24 space-y-12">
       <div className="text-center space-y-3">
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
+        <h2 className="pg-h2 text-foreground">
           {copy.title}
         </h2>
-        <p className="text-text-secondary max-w-xl mx-auto">
+        <p className="text-[hsl(var(--text-secondary))] font-semibold max-w-xl mx-auto">
           {copy.subtitle}
         </p>
       </div>
@@ -35,14 +35,9 @@ export function HowItWorksSection() {
             viewport={{ once: true }}
             className="relative"
           >
-            {/* Connection line (desktop only) */}
-            {index < steps.length - 1 && (
-              <div className="hidden md:block absolute top-12 -right-8 w-16 h-1 bg-gradient-to-r from-primary/60 to-transparent" />
-            )}
-
-            <Card className="border-2 hover:border-primary transition-colors h-full relative">
+            <Card className="h-full relative">
               {/* Step number badge */}
-              <div className="absolute -top-4 left-6 bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">
+              <div className="absolute -top-5 left-6 grid place-items-center size-10 rounded-full border-2 border-pg-red-edge bg-pg-red text-white text-base font-black shadow-[0_3px_0_var(--pg-red-edge)]">
                 {step.number}
               </div>
 
@@ -55,7 +50,7 @@ export function HowItWorksSection() {
                   <h3 className="font-heading text-lg font-bold text-foreground">
                     {copy.steps[step.id].title}
                   </h3>
-                  <p className="text-sm text-text-secondary leading-relaxed">
+                  <p className="text-sm text-[hsl(var(--text-secondary))] font-semibold leading-relaxed">
                     {copy.steps[step.id].description}
                   </p>
                 </div>

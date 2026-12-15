@@ -215,7 +215,7 @@ export function JlptListPage() {
 
   if (!level || !summary) {
     return (
-      <div className="max-w-6xl mx-auto px-4 py-16 text-center space-y-3">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center space-y-3">
         <h1 className="font-heading text-2xl font-bold text-foreground">{t.notFoundTitle}</h1>
         <p className="text-sm text-[--color-text-secondary]">{t.notFoundBody}</p>
         <div className="flex justify-center gap-3 pt-2">
@@ -235,7 +235,7 @@ export function JlptListPage() {
     <div>
       <PageHeader title={t.title(label)} description={t.description(summary.words, summary.kanji)} />
 
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
         <section className="max-w-3xl space-y-3 text-sm text-[--color-text-secondary] leading-relaxed">
           <p>{t.intro}</p>
           <p>{t.howToUse}</p>

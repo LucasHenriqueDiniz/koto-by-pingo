@@ -7,7 +7,7 @@ export function ContactPage() {
   usePageSEO(contact.seoTitle, contact.seoDescription);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
+    <div className="max-w-6xl mx-auto px-5 lg:px-10 py-10">
       <div className="max-w-2xl space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-foreground mb-2">{contact.title}</h1>
