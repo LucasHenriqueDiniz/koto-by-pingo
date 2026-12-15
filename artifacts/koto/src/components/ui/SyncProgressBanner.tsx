@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { useAuth } from '@clerk/react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import { useCurrentUser } from '../../services/auth/auth.clerk';
+import { useCurrentUser, useGetToken } from '../../services/auth/auth.clerk';
 import { syncProgressToRemote } from '../../services/progress/progress.remote';
 import { hasSyncedToRemote, markSyncedToRemote } from '../../services/progress/progress.local';
 import { useStrings } from '../../contexts/LocaleContext';
@@ -13,7 +12,7 @@ interface SyncProgressBannerProps {
 /** Post-login banner offering to sync local progress with the cloud account (D1). */
 export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps) {
   const { isAuthenticated, user } = useCurrentUser();
-  const { getToken } = useAuth();
+  const getToken = useGetToken();
   const [status, setStatus] = useState<'idle' | 'syncing' | 'done' | 'error'>('idle');
   const t = useStrings().app.syncBanner;
 

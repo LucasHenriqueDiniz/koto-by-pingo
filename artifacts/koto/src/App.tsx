@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AppLayout } from './components/layout/AppLayout';
+import { ACCOUNTS_ENABLED } from './services/auth/auth.clerk';
 import { HomePage } from './pages/HomePage';
 import { PathPage, PathStepPage, PlacementPage } from './pages/PathRoutes';
 import LandingPage from './pages/LandingPage';
@@ -51,7 +52,8 @@ function Router() {
         </AppLayout>
       </Route>
       {/* Full screen, outside the app shell */}
-      <Route path="/entrar" component={LoginPage} />
+      {/* Without accounts (auth.clerk.ts) there is nothing to sign in to. */}
+      <Route path="/entrar">{ACCOUNTS_ENABLED ? <LoginPage /> : <Redirect to="/" replace />}</Route>
 
       {/* Every other route inside the default layout */}
       <Route>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useUser } from '@clerk/react';
+import { useCurrentUser } from '@/services/auth/auth.clerk';
 import { useLocation } from 'wouter';
 import { usePageSEO } from '@/hooks/usePageSEO';
 import { useStrings } from '@/contexts/LocaleContext';
@@ -13,19 +13,19 @@ import { FAQSection } from '@/components/landing/FAQSection';
 import { CTAFinalSection } from '@/components/landing/CTAFinalSection';
 
 export default function LandingPage() {
-  const { user } = useUser();
+  const { isAuthenticated } = useCurrentUser();
   const [, setLocation] = useLocation();
   const seo = useStrings().landing.seo;
 
   useEffect(() => {
-    if (user) {
+    if (isAuthenticated) {
       setLocation('/home');
     }
-  }, [user, setLocation]);
+  }, [isAuthenticated, setLocation]);
 
   usePageSEO(seo.title, seo.description);
 
-  if (user) {
+  if (isAuthenticated) {
     return null;
   }
 

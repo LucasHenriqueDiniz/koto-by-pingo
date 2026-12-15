@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { Show, UserButton } from '@clerk/react';
+import { AccountButton, SignedIn, SignInOffer } from '@/services/auth/auth.components';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { APP_NAME, PINGO_FAMILY } from '@/constants/brand';
 import { BrandLogo } from './BrandLogo';
@@ -51,7 +51,7 @@ export function TopBar({ guardNav }: TopBarProps) {
         </nav>
 
         <div className="ml-auto lg:ml-2 flex items-center">
-          <Show when="signed-out">
+          <SignInOffer>
             <Link
               href="/entrar"
               className="pg-btn pg-btn-small hidden lg:inline-flex"
@@ -70,12 +70,12 @@ export function TopBar({ guardNav }: TopBarProps) {
             >
               <MaterialIcon name="person" size={24} />
             </Link>
-          </Show>
-          <Show when="signed-in">
+          </SignInOffer>
+          <SignedIn>
             <div className="flex items-center" data-testid="top-bar-user-button">
-              <UserButton />
+              <AccountButton />
             </div>
-          </Show>
+          </SignedIn>
         </div>
       </div>
     </header>

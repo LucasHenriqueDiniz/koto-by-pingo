@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
-import { Show, UserButton } from '@clerk/react';
+import { AccountButton, SignedIn, SignedOut, SignInOffer } from '../services/auth/auth.components';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
@@ -63,16 +63,16 @@ export function SettingsPage() {
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
         {/* Profile */}
         <section className="bg-card border border-card-border rounded-2xl p-6 md:p-7 flex flex-col sm:flex-row items-center gap-6">
-          <Show when="signed-in">
+          <SignedIn>
             <div className="flex-shrink-0">
-              <UserButton />
+              <AccountButton />
             </div>
-          </Show>
-          <Show when="signed-out">
+          </SignedIn>
+          <SignedOut>
             <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-[#ce4445] flex items-center justify-center text-primary-foreground font-heading text-3xl font-extrabold flex-shrink-0">
               {initial}
             </div>
-          </Show>
+          </SignedOut>
 
           <div className="flex-1 text-center sm:text-left min-w-0">
             <h2 className="font-heading text-xl font-bold text-foreground truncate">{displayName}</h2>
@@ -87,7 +87,7 @@ export function SettingsPage() {
             </div>
           </div>
 
-          {!isAuthenticated && (
+          <SignInOffer>
             <Link
               href="/entrar"
               className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors"
@@ -95,7 +95,7 @@ export function SettingsPage() {
               <MaterialIcon name="login" size={18} />
               {t.profile.signIn}
             </Link>
-          )}
+          </SignInOffer>
         </section>
 
         {/* Sections */}
@@ -216,13 +216,13 @@ export function SettingsPage() {
               <MaterialIcon name="trending_up" size={20} className="text-[--color-text-secondary]" />
               {t.account.progressLink}
             </Link>
-            <Show when="signed-in">
+            <SignedIn>
               <div className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl">
-                <UserButton />
+                <AccountButton />
                 <span className="text-sm font-semibold text-foreground">{t.account.manage}</span>
               </div>
-            </Show>
-            <Show when="signed-out">
+            </SignedIn>
+            <SignInOffer>
               <Link
                 href="/entrar"
                 className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary hover:bg-accent transition-colors"
@@ -230,7 +230,7 @@ export function SettingsPage() {
                 <MaterialIcon name="login" size={20} className="text-[--color-text-secondary]" />
                 {t.account.signInToSync}
               </Link>
-            </Show>
+            </SignInOffer>
           </section>
         </div>
       </div>
