@@ -7,6 +7,7 @@ import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
 import { useCurrentUser } from '../services/auth/auth.clerk';
 import { getSettings, updateSettings, type AppSettings } from '../services/settings/settings.local';
 import { updatePageSEO } from '../utils/seo';
+import type { Tone } from '../constants/tones';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { LOCALES, type LanguagePreference, type Locale } from '../strings/locale';
 
@@ -26,21 +27,22 @@ const LANGUAGE_NAMES: Record<Locale, string> = {
 
 const LANGUAGE_OPTIONS: LanguagePreference[] = ['auto', ...LOCALES];
 
-function SectionHeader({ icon, title }: { icon: MaterialIconName; title: string }) {
+function SectionHeader({ icon, title, tone }: { icon: MaterialIconName; title: string; tone: Tone }) {
   return (
-    <div className="flex items-center gap-2.5 mb-1">
-      <div className="w-9 h-9 bg-accent rounded-lg flex items-center justify-center text-primary flex-shrink-0">
-        <MaterialIcon name={icon} filled size={20} />
-      </div>
-      <h3 className="font-heading text-base font-bold text-foreground">{title}</h3>
-    </div>
+    <h2 className="pg-panel-title" data-tone={tone}>
+      <span className="pg-icon-box size-10 rounded-xl">
+        <MaterialIcon name={icon} filled size={22} />
+      </span>
+      {title}
+    </h2>
   );
 }
 
 export function SettingsPage() {
   const { user, isAuthenticated } = useCurrentUser();
   const [settings, setSettings] = useState<AppSettings>(() => getSettings());
-  const t = useStrings().app.settings;
+  const strings = useStrings();
+  const t = strings.app.settings;
   const { setPreference } = useLocale();
 
   useEffect(() => {
@@ -58,39 +60,43 @@ export function SettingsPage() {
 
   return (
     <div>
-      <PageHeader title={t.title} description={t.description} />
+      <PageHeader
+        title={t.title}
+        description={t.description}
+        crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: t.title }]}
+      />
 
-      <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
         {/* Profile */}
-        <section className="bg-card border border-card-border rounded-2xl p-6 md:p-7 flex flex-col sm:flex-row items-center gap-6">
+        <section className="pg-panel flex flex-col sm:flex-row items-center gap-6">
           <SignedIn>
             <div className="flex-shrink-0">
               <AccountButton />
             </div>
           </SignedIn>
           <SignedOut>
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-[#ce4445] flex items-center justify-center text-primary-foreground font-heading text-3xl font-extrabold flex-shrink-0">
+            <div className="size-20 rounded-full border-[3px] border-pg-red-edge bg-pg-red flex items-center justify-center text-white text-3xl font-black flex-shrink-0">
               {initial}
             </div>
           </SignedOut>
 
           <div className="flex-1 text-center sm:text-left min-w-0">
-            <h2 className="font-heading text-xl font-bold text-foreground truncate">{displayName}</h2>
+            <p className="text-[22px] font-black text-foreground truncate">{displayName}</p>
             {isAuthenticated && user?.email ? (
-              <p className="text-sm text-(--color-text-secondary) truncate mb-3">{user.email}</p>
+              <p className="text-[14px] font-semibold text-(--color-text-secondary) truncate mb-3">{user.email}</p>
             ) : (
-              <p className="text-sm text-(--color-text-secondary) mb-3">{t.profile.localOnly}</p>
+              <p className="text-[14px] font-semibold text-(--color-text-secondary) mb-3">{t.profile.localOnly}</p>
             )}
             <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-              <span className="bg-accent text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/30">{t.profile.levelBadge}</span>
-              <span className="bg-muted text-(--color-text-secondary) text-xs font-bold px-3 py-1 rounded-full">{t.profile.localBadge}</span>
+              <span className="pg-chip" data-tone="red">{t.profile.levelBadge}</span>
+              <span className="pg-chip">{t.profile.localBadge}</span>
             </div>
           </div>
 
           <SignInOffer>
             <Link
               href="/entrar"
-              className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors"
+              className="pg-btn pg-btn-primary flex-shrink-0"
             >
               <MaterialIcon name="login" size={18} />
               {t.profile.signIn}
@@ -101,21 +107,21 @@ export function SettingsPage() {
         {/* Sections */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Study */}
-          <section className="bg-card border border-card-border rounded-2xl p-6 flex flex-col gap-5">
-            <SectionHeader icon="school" title={t.study.title} />
+          <section className="pg-panel content-start">
+            <SectionHeader icon="school" title={t.study.title} tone="red" />
             <div>
               <div className="flex justify-between items-center mb-2.5">
-                <span className="text-sm font-semibold text-foreground">{t.study.dailyGoal}</span>
-                <span className="text-sm font-bold text-primary">{settings.dailyGoalMinutes} min</span>
+                <span className="text-[15px] font-extrabold text-foreground">{t.study.dailyGoal}</span>
+                <span className="text-[15px] font-black text-pg-red-ink">{settings.dailyGoalMinutes} min</span>
               </div>
-              <div className="flex bg-background border border-border rounded-lg p-0.5 gap-0.5">
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t.study.dailyGoal}>
                 {GOAL_OPTIONS.map(min => (
                   <button
                     key={min}
                     onClick={() => patch({ dailyGoalMinutes: min })}
-                    className={`flex-1 py-1.5 rounded-md text-xs font-bold transition-colors ${
-                      settings.dailyGoalMinutes === min ? 'bg-primary text-primary-foreground' : 'text-(--color-text-secondary) hover:text-foreground'
-                    }`}
+                    type="button"
+                    aria-pressed={settings.dailyGoalMinutes === min}
+                    className="pg-chip flex-1 justify-center"
                     data-testid={`goal-${min}`}
                   >
                     {min}
@@ -123,7 +129,7 @@ export function SettingsPage() {
                 ))}
               </div>
             </div>
-            <div className="border-t border-border divide-y divide-border">
+            <div className="border-t-2 border-pg-line divide-y-2 divide-pg-line">
               <SettingsToggleRow
                 icon="chevron_left"
                 label={t.study.collapseSidebar.label}
@@ -136,20 +142,20 @@ export function SettingsPage() {
           </section>
 
           {/* Appearance */}
-          <section className="bg-card border border-card-border rounded-2xl p-6 flex flex-col gap-5">
-            <SectionHeader icon="palette" title={t.appearance.title} />
+          <section className="pg-panel content-start">
+            <SectionHeader icon="palette" title={t.appearance.title} tone="grape" />
             <div>
-              <span className="block text-sm font-semibold text-foreground mb-2.5">{t.appearance.theme}</span>
-              <div className="flex bg-background border border-border rounded-lg p-0.5 gap-0.5">
+              <span className="block text-[15px] font-extrabold text-foreground mb-2.5">{t.appearance.theme}</span>
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t.appearance.theme}>
                 {THEME_OPTIONS.map(opt => {
                   const active = settings.theme === opt.value;
                   return (
                     <button
                       key={opt.value}
                       onClick={() => patch({ theme: opt.value })}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-md text-xs font-bold transition-colors ${
-                        active ? 'bg-card shadow-sm text-foreground' : 'text-(--color-text-secondary) hover:text-foreground'
-                      }`}
+                      type="button"
+                      aria-pressed={active}
+                      className="pg-chip flex-1 justify-center"
                       data-testid={`theme-${opt.value}`}
                     >
                       <MaterialIcon name={opt.icon} filled={active} size={16} />
@@ -159,7 +165,7 @@ export function SettingsPage() {
                 })}
               </div>
             </div>
-            <div className="border-t border-border divide-y divide-border">
+            <div className="border-t-2 border-pg-line divide-y-2 divide-pg-line">
               <SettingsToggleRow
                 icon="translate"
                 label={t.appearance.romaji.label}
@@ -180,19 +186,18 @@ export function SettingsPage() {
           </section>
 
           {/* Language: 'auto' follows the device; choosing one switches the interface at once */}
-          <section className="bg-card border border-card-border rounded-2xl p-6 flex flex-col gap-4">
-            <SectionHeader icon="language" title={t.language.title} />
+          <section className="pg-panel content-start">
+            <SectionHeader icon="language" title={t.language.title} tone="sky" />
             <div>
-              <div className="flex bg-background border border-border rounded-lg p-0.5 gap-0.5">
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t.language.title}>
                 {LANGUAGE_OPTIONS.map(option => {
                   const active = settings.language === option;
                   return (
                     <button
                       key={option}
                       onClick={() => chooseLanguage(option)}
-                      className={`flex-1 flex items-center justify-center px-1.5 py-2 rounded-md text-xs font-bold text-center leading-tight transition-colors ${
-                        active ? 'bg-card shadow-sm text-foreground' : 'text-(--color-text-secondary) hover:text-foreground'
-                      }`}
+                      type="button"
+                      className="pg-chip flex-1 justify-center text-center leading-tight"
                       lang={option === 'auto' ? undefined : option}
                       aria-pressed={active}
                       data-testid={`language-${option}`}
@@ -202,32 +207,32 @@ export function SettingsPage() {
                   );
                 })}
               </div>
-              <p className="text-xs text-(--color-text-secondary) mt-2">{t.language.autoHint}</p>
+              <p className="text-[13px] font-semibold text-(--color-text-secondary) mt-2.5">{t.language.autoHint}</p>
             </div>
           </section>
 
           {/* Account / Data */}
-          <section className="bg-card border border-card-border rounded-2xl p-6 flex flex-col gap-3">
-            <SectionHeader icon="manage_accounts" title={t.account.title} />
+          <section className="pg-panel content-start">
+            <SectionHeader icon="manage_accounts" title={t.account.title} tone="green" />
             <Link
               href="/progresso"
-              className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary hover:bg-accent transition-colors"
+              className="pg-card-link flex items-center gap-3 px-4 py-3.5 mb-1 text-[15px] font-extrabold text-foreground"
             >
-              <MaterialIcon name="trending_up" size={20} className="text-(--color-text-secondary)" />
+              <MaterialIcon name="trending_up" size={22} className="text-pg-sky-ink" />
               {t.account.progressLink}
             </Link>
             <SignedIn>
-              <div className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl">
+              <div className="pg-card flex items-center gap-3 px-4 py-3">
                 <AccountButton />
-                <span className="text-sm font-semibold text-foreground">{t.account.manage}</span>
+                <span className="text-[15px] font-extrabold text-foreground">{t.account.manage}</span>
               </div>
             </SignedIn>
             <SignInOffer>
               <Link
                 href="/entrar"
-                className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary hover:bg-accent transition-colors"
+                className="pg-card-link flex items-center gap-3 px-4 py-3.5 mb-1 text-[15px] font-extrabold text-foreground"
               >
-                <MaterialIcon name="login" size={20} className="text-(--color-text-secondary)" />
+                <MaterialIcon name="login" size={22} className="text-pg-sky-ink" />
                 {t.account.signInToSync}
               </Link>
             </SignInOffer>
