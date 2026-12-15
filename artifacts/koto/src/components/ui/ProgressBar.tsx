@@ -6,7 +6,7 @@ interface ProgressBarProps {
   showLabel?: boolean;
 }
 
-export function ProgressBar({ value, max = 100, color = '#E5484D', className = '', showLabel = false }: ProgressBarProps) {
+export function ProgressBar({ value, max = 100, color = 'var(--pg-red)', className = '', showLabel = false }: ProgressBarProps) {
   const pct = Math.min(100, Math.round((value / max) * 100));
   return (
     <div className={`w-full ${className}`}>
