@@ -33,6 +33,11 @@ export const kanji: typeof source = {
     vocabularyTitle: 'Kanji show up in vocabulary',
     vocabularyText: 'Many words in vocab practice use the kanji listed in Learn.',
     vocabularyLink: 'See vocabulary',
+    start: 'Practice now',
+    progressTitle: 'Your progress',
+    reviewTitle: 'Tricky ones to review',
+    reviewEmpty: 'None yet. Practice, and the ones you miss show up here.',
+    review: 'Review',
   },
   learn: {
     seoTitle: 'Learn kanji',

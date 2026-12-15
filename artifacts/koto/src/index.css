@@ -1446,6 +1446,99 @@
     .pg-dashnav a[aria-current='page'] { border-bottom-color: var(--pg-sky); background: transparent; }
   }
 
+  /*
+   * A hub's page under its tabs: the content and, from 1024px, a rail of 320px on the right that
+   * follows the scroll (the family's `.pg-dash-layout`). On a phone the rail comes after.
+   */
+  .pg-hub {
+    display: grid;
+    gap: 28px;
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  .pg-hub-main { display: grid; gap: 32px; align-content: start; min-width: 0; }
+  .pg-hub-rail { display: grid; gap: 16px; align-content: start; min-width: 0; }
+
+  @media (min-width: 1024px) {
+    .pg-hub {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 32px 40px;
+      align-items: start;
+      padding-top: 36px;
+      padding-bottom: 64px;
+    }
+    .pg-hub-main { gap: 40px; }
+    .pg-hub-rail { position: sticky; top: calc(var(--app-header-h) + 24px); }
+  }
+
+  /* A page of one column under its header: settings, a list, a text. */
+  .pg-page {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  @media (min-width: 1024px) {
+    .pg-page { gap: 32px; padding-top: 36px; padding-bottom: 64px; }
+  }
+
+  /* A page of settings or of text: its blocks no wider than a comfortable line. */
+  .pg-page-narrow { justify-items: start; }
+  .pg-page-narrow > * { width: 100%; max-width: 760px; }
+
+  /* The title of a section of a page, smaller than .pg-h2 (the family's .pg-dash-h2). */
+  .pg-section-title {
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* A label over a group of fields or chips. */
+  .pg-label {
+    color: hsl(var(--text-secondary));
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* A selectable chip: a button with aria-pressed, sky when on. */
+  .pg-chip[aria-pressed] { cursor: pointer; min-height: 36px; }
+  .pg-chip[aria-pressed]:hover { border-color: var(--pg-sky-line); }
+  .pg-chip[aria-pressed='true'] {
+    border-color: var(--pg-sky-line);
+    background: var(--pg-sky-wash);
+    color: var(--pg-sky-ink);
+  }
+
+  /* A thinner progress bar, for a row of a table or a stat. */
+  .pg-progress-thin { height: 10px; }
+  .pg-progress-thin > span { min-width: 0; }
+  .pg-progress-thin > span::after { display: none; }
+
+  /* A text written to be read: a guide, the about page, the terms. */
+  .pg-prose {
+    color: hsl(var(--foreground));
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.75;
+  }
+
+  .pg-prose > * + * { margin-top: 1em; }
+  .pg-prose h2 { margin-top: 1.8em; font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; letter-spacing: -0.015em; line-height: 1.2; }
+  .pg-prose h3 { margin-top: 1.5em; font-size: 19px; font-weight: 900; line-height: 1.3; }
+  .pg-prose a { color: var(--pg-sky-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .pg-prose ul { padding-left: 1.25em; list-style: disc; }
+  .pg-prose ol { padding-left: 1.25em; list-style: decimal; }
+  .pg-prose li + li { margin-top: 0.35em; }
+  .pg-prose li::marker { color: var(--pg-red); font-weight: 900; }
+  .pg-prose strong { font-weight: 800; }
+
   /* The rail card's buttons, side by side in equal columns, however many there are. */
   .pg-prevnext {
     display: grid;

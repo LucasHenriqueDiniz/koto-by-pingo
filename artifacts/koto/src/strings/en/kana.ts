@@ -126,6 +126,10 @@ export const kana: typeof source = {
     progressTitle: 'Your progress',
     kanjiTitle: 'Know your kana? Start on kanji',
     kanjiDescription: 'Practice your first N5 kanji with flashcards, matching pairs and tracing.',
+    start: 'Practice now',
+    reviewTitle: 'Tricky ones to review',
+    reviewEmpty: 'None yet. Practice, and the ones you miss show up here.',
+    review: 'Review',
   },
   learn: {
     seoTitle: 'Learn kana',
