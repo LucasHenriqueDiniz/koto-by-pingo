@@ -89,7 +89,8 @@ preview alike. What guards the data is the Clerk token every route needs, not th
 
 ## How the app uses it
 
-- `src/services/auth/auth.clerk.ts` — `useCurrentUser()` / `useSignOut()` (Clerk)
+- `src/services/auth/auth.clerk.ts` — `ACCOUNTS_ENABLED`, `useCurrentUser()`, `useGetToken()`, `useSignOut()` (Clerk)
+- `src/services/auth/auth.components.tsx` — `AuthProvider`, `SignedIn`, `SignedOut`, `SignInOffer`, `AccountButton`
 - `src/services/progress/progress.remote.ts` — `syncProgressToRemote()` / `fetchProgressFromRemote()`
 - `src/components/ui/SyncProgressBanner.tsx` — the post-login banner on the dashboard that offers
   to sync local progress to the account
