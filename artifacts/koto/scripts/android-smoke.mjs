@@ -21,6 +21,9 @@ const DEVTOOLS_PORT = 9222;
 
 const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8' });
 
+/** Every console.error the page logged, across every opening of the app. */
+const consoleErrors = [];
+
 function screenshot(name) {
   writeFileSync(path.join(outDir, `${name}.png`), execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 2 ** 26 }));
 }
@@ -67,9 +70,14 @@ async function open() {
   const pending = new Map();
   socket.onmessage = event => {
     const message = JSON.parse(event.data);
+    if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
+      consoleErrors.push(message.params.args.map(arg => arg.value ?? arg.description).join(' '));
+    }
     pending.get(message.id)?.(message);
     pending.delete(message.id);
   };
+  // Also replays what the page logged before the socket opened.
+  socket.send(JSON.stringify({ id: 0, method: 'Runtime.enable' }));
   let id = 0;
   const page = expression =>
     new Promise((resolve, reject) => {
@@ -126,6 +134,12 @@ await until('the back button to leave the app', () => !onTop().includes(PACKAGE)
 check('on the first screen, the back button leaves the app', true);
 
 await sleep(3000);
+page = await open();
+await sleep(2000);
+const safeAreaErrors = consoleErrors.filter(text => text.includes('safe area'));
+check('the app comes back to the front with no safe-area error', safeAreaErrors.length === 0, safeAreaErrors.join(' | '));
+
+await sleep(1000);
 adb('shell', 'am', 'force-stop', PACKAGE);
 page = await open();
 check('the attempt is there after the app is killed', (await attempts(page)) === 1);
@@ -147,5 +161,23 @@ const noVoice = await page(`${byTestId('kana-listening-no-voice')}?.textContent 
 check('the listening mode speaks, or says why not', true, noVoice === null ? '(it spoke)' : `(it said: ${noVoice})`);
 await sleep(500);
 screenshot('4-listening');
+
+// A lesson with a table wider than the phone, and an example to listen to.
+await page(`history.pushState(null, '', '/trilha/nivel-1/kore-sore-are')`);
+await until('the lesson', () => page(`${byTestId('lesson-example-listen')} !== null`));
+await sleep(1500);
+check('the lesson does not scroll sideways', await page('document.documentElement.scrollWidth <= document.documentElement.clientWidth'));
+await page(`${byTestId('lesson-example-listen')}.scrollIntoView({ block: 'center' })`);
+await click(page, 'lesson-example-listen');
+// The open toast (components/ui/toast.tsx).
+const hint = () => page(`document.querySelector('li[data-state="open"]')?.textContent ?? null`);
+if (noVoice === null) {
+  await sleep(3000);
+  check('a lesson example speaks, or says why not', (await hint()) === null, '(it spoke)');
+} else {
+  const said = await until('the no-voice hint', hint, 15);
+  check('a lesson example speaks, or says why not', true, `(it said: ${said})`);
+}
+screenshot('5-lesson');
 
 process.exit(0);
