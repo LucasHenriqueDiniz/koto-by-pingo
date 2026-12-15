@@ -3,7 +3,7 @@ import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import type { KanaItem } from '../../../types/kana';
 import { allKana } from '../../../data/kana';
 import { shuffle } from '../../../utils/scoring';
-import { usePlatform } from '../../../contexts/PlatformContext';
+import { useSpeak } from '../../../hooks/useSpeak';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
 import { SessionStats } from '../../practice/SessionStats';
@@ -19,11 +19,13 @@ const WAVE_BARS = 7;
 
 export function ListeningMode({ items }: ListeningModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
-  const { speech } = usePlatform();
+  const say = useSpeak();
   const [speaking, setSpeaking] = useState(false);
+  const [noVoice, setNoVoice] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const strings = useStrings();
   const t = strings.kana;
+  const noVoiceHint = strings.common.speech.noVoice;
   const p = strings.practice;
 
   useEffect(() => () => endSession(), [endSession]);
@@ -37,11 +39,15 @@ export function ListeningMode({ items }: ListeningModeProps) {
 
   const speak = useCallback(() => {
     if (!current || speaking) return;
-    speech.speak(current.character, 0.8, {
-      onStart: () => setSpeaking(true),
+    say(current.character, 0.8, {
+      onStart: () => {
+        setSpeaking(true);
+        setNoVoice(false);
+      },
       onEnd: () => setSpeaking(false),
+      onUnavailable: () => setNoVoice(true),
     });
-  }, [current, speaking, speech]);
+  }, [current, speaking, say]);
 
   const handleSelect = useCallback((romaji: string) => {
     if (!current || selected) return;
@@ -85,6 +91,12 @@ export function ListeningMode({ items }: ListeningModeProps) {
             />
           ))}
         </div>
+
+        {noVoice && (
+          <p role="status" className="text-[14px] font-bold text-(--color-text-secondary) text-center" data-testid="kana-listening-no-voice">
+            {noVoiceHint}
+          </p>
+        )}
       </div>
 
       <ChoiceList

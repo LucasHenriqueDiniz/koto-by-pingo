@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The brand red: the "primary" colour of src/index.css. -->
+    <color name="brand">#AC2B2F</color>
+</resources>

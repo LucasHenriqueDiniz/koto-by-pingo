@@ -1,9 +1,9 @@
 import { Link } from 'wouter';
-import { AccountButton, SignedIn, SignInOffer } from '@/services/auth/auth.components';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { APP_NAME, PINGO_FAMILY } from '@/constants/brand';
 import { BrandLogo } from './BrandLogo';
 import { useStrings } from '../../contexts/LocaleContext';
+import { usePlatform } from '../../contexts/PlatformContext';
 
 /** The icon beside each family link, as the family header draws them. */
 const FAMILY_ICONS: Record<(typeof PINGO_FAMILY)[number]['short'], MaterialIconName> = {
@@ -25,6 +25,7 @@ interface TopBarProps {
  */
 export function TopBar({ guardNav, hideOnPhone = false }: TopBarProps) {
   const t = useStrings();
+  const { accounts } = usePlatform();
   const nav = t.common.nav;
 
   return (
@@ -53,31 +54,33 @@ export function TopBar({ guardNav, hideOnPhone = false }: TopBarProps) {
         </nav>
 
         <div className="ml-auto lg:ml-2 flex items-center">
-          <SignInOffer>
-            <Link
-              href="/entrar"
-              className="pg-btn pg-btn-small hidden lg:inline-flex"
-              data-testid="top-bar-sign-in"
-              onClick={guardNav}
-            >
-              <MaterialIcon name="person" size={20} />
-              {nav.signIn}
-            </Link>
-            <Link
-              href="/entrar"
-              aria-label={nav.signIn}
-              className="lg:hidden grid place-items-center size-11 rounded-[14px] border-2 border-pg-line-2 text-pg-sky-ink shadow-[0_3px_0_var(--pg-line-2)]"
-              data-testid="mobile-sign-in"
-              onClick={guardNav}
-            >
-              <MaterialIcon name="person" size={24} />
-            </Link>
-          </SignInOffer>
-          <SignedIn>
+          {accounts.available && (
+            <accounts.SignedOut>
+              <Link
+                href="/entrar"
+                className="pg-btn pg-btn-small hidden lg:inline-flex"
+                data-testid="top-bar-sign-in"
+                onClick={guardNav}
+              >
+                <MaterialIcon name="person" size={20} />
+                {nav.signIn}
+              </Link>
+              <Link
+                href="/entrar"
+                aria-label={nav.signIn}
+                className="lg:hidden grid place-items-center size-11 rounded-[14px] border-2 border-pg-line-2 text-pg-sky-ink shadow-[0_3px_0_var(--pg-line-2)]"
+                data-testid="mobile-sign-in"
+                onClick={guardNav}
+              >
+                <MaterialIcon name="person" size={24} />
+              </Link>
+            </accounts.SignedOut>
+          )}
+          <accounts.SignedIn>
             <div className="flex items-center" data-testid="top-bar-user-button">
-              <AccountButton />
+              <accounts.UserButton />
             </div>
-          </SignedIn>
+          </accounts.SignedIn>
         </div>
       </div>
     </header>

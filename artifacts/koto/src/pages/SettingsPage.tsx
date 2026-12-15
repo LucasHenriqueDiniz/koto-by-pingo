@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
-import { AccountButton, SignedIn, SignedOut, SignInOffer } from '../services/auth/auth.components';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
-import { useCurrentUser } from '../services/auth/auth.clerk';
 import { getSettings, updateSettings, type AppSettings } from '../services/settings/settings.local';
 import { updatePageSEO } from '../utils/seo';
 import type { Tone } from '../constants/tones';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { usePlatform } from '../contexts/PlatformContext';
 import { LOCALES, type LanguagePreference, type Locale } from '../strings/locale';
 
 const THEME_OPTIONS: { value: AppSettings['theme']; icon: MaterialIconName }[] = [
@@ -39,7 +38,8 @@ function SectionHeader({ icon, title, tone }: { icon: MaterialIconName; title: s
 }
 
 export function SettingsPage() {
-  const { user, isAuthenticated } = useCurrentUser();
+  const { accounts } = usePlatform();
+  const { user, isAuthenticated } = accounts.useCurrentUser();
   const [settings, setSettings] = useState<AppSettings>(() => getSettings());
   const strings = useStrings();
   const t = strings.app.settings;
@@ -69,16 +69,16 @@ export function SettingsPage() {
       <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
         {/* Profile */}
         <section className="pg-panel flex flex-col sm:flex-row items-center gap-6">
-          <SignedIn>
+          <accounts.SignedIn>
             <div className="flex-shrink-0">
-              <AccountButton />
+              <accounts.UserButton />
             </div>
-          </SignedIn>
-          <SignedOut>
+          </accounts.SignedIn>
+          <accounts.SignedOut>
             <div className="size-20 rounded-full border-[3px] border-pg-red-edge bg-pg-red flex items-center justify-center text-white text-3xl font-black flex-shrink-0">
               {initial}
             </div>
-          </SignedOut>
+          </accounts.SignedOut>
 
           <div className="flex-1 text-center sm:text-left min-w-0">
             <p className="text-[22px] font-black text-foreground truncate">{displayName}</p>
@@ -93,7 +93,7 @@ export function SettingsPage() {
             </div>
           </div>
 
-          <SignInOffer>
+          {accounts.available && !isAuthenticated && (
             <Link
               href="/entrar"
               className="pg-btn pg-btn-primary flex-shrink-0"
@@ -101,7 +101,7 @@ export function SettingsPage() {
               <MaterialIcon name="login" size={18} />
               {t.profile.signIn}
             </Link>
-          </SignInOffer>
+          )}
         </section>
 
         {/* Sections */}
@@ -221,21 +221,23 @@ export function SettingsPage() {
               <MaterialIcon name="trending_up" size={22} className="text-pg-sky-ink" />
               {t.account.progressLink}
             </Link>
-            <SignedIn>
+            <accounts.SignedIn>
               <div className="pg-card flex items-center gap-3 px-4 py-3">
-                <AccountButton />
+                <accounts.UserButton />
                 <span className="text-[15px] font-extrabold text-foreground">{t.account.manage}</span>
               </div>
-            </SignedIn>
-            <SignInOffer>
-              <Link
-                href="/entrar"
-                className="pg-card-link flex items-center gap-3 px-4 py-3.5 mb-1 text-[15px] font-extrabold text-foreground"
-              >
-                <MaterialIcon name="login" size={22} className="text-pg-sky-ink" />
-                {t.account.signInToSync}
-              </Link>
-            </SignInOffer>
+            </accounts.SignedIn>
+            {accounts.available && (
+              <accounts.SignedOut>
+                <Link
+                  href="/entrar"
+                  className="pg-card-link flex items-center gap-3 px-4 py-3.5 mb-1 text-[15px] font-extrabold text-foreground"
+                >
+                  <MaterialIcon name="login" size={22} className="text-pg-sky-ink" />
+                  {t.account.signInToSync}
+                </Link>
+              </accounts.SignedOut>
+            )}
           </section>
         </div>
       </div>

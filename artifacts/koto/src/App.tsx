@@ -3,7 +3,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AppLayout } from './components/layout/AppLayout';
-import { ACCOUNTS_ENABLED } from './services/auth/auth.clerk';
 import { HomePage } from './pages/HomePage';
 import { PathPage, PathStepPage, PlacementPage } from './pages/PathRoutes';
 import LandingPage from './pages/LandingPage';
@@ -39,21 +38,26 @@ import NotFound from '@/pages/not-found';
 import { useEffect } from 'react';
 import { applyTheme } from './services/settings/settings.local';
 import { ActiveSessionProvider } from './contexts/ActiveSessionContext';
+import { usePlatform } from './contexts/PlatformContext';
 
 const queryClient = new QueryClient();
 
 function Router() {
+  const { accounts, hasLanding } = usePlatform();
+
   return (
     <Switch>
-      {/* The front door: the top bar, the tab bar and the footer, without the side navigation. */}
-      <Route path="/">
-        <AppLayout sideNav={false}>
-          <LandingPage />
-        </AppLayout>
-      </Route>
-      {/* Full screen, outside the app shell */}
-      {/* Without accounts (auth.clerk.ts) there is nothing to sign in to. */}
-      <Route path="/entrar">{ACCOUNTS_ENABLED ? <LoginPage /> : <Redirect to="/" replace />}</Route>
+      {/* The front door: the top bar, the tab bar and the footer, without the side navigation.
+          The Android app has no landing page; its "/" is the study home (AppShellRoutes). */}
+      {hasLanding && (
+        <Route path="/">
+          <AppLayout sideNav={false}>
+            <LandingPage />
+          </AppLayout>
+        </Route>
+      )}
+      {/* Full screen, outside the app shell. Without accounts there is nothing to sign in to. */}
+      <Route path="/entrar">{accounts.available ? <LoginPage /> : <Redirect to="/" replace />}</Route>
 
       {/* Every other route inside the default layout */}
       <Route>
@@ -67,6 +71,8 @@ function AppShellRoutes() {
   return (
     <AppLayout>
       <Switch>
+        {/* Reached only on a platform without the landing page, which otherwise takes "/" above. */}
+        <Route path="/" component={HomePage} />
         <Route path="/home" component={HomePage} />
         <Route path="/trilha" component={PathPage} />
         <Route path="/trilha/nivelamento" component={PlacementPage} />

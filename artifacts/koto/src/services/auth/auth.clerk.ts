@@ -1,15 +1,13 @@
-import { useAuth, useClerk, useUser } from '@clerk/react';
-import type { GetToken } from '../progress/progress.remote';
+import { useUser, useClerk } from '@clerk/react';
+import { ANONYMOUS_SESSION } from './auth.anonymous';
 import type { AuthUser, AuthSession } from './auth.types';
 
 /**
- * Accounts are optional. A build made with a Clerk publishable key mounts Clerk and offers "Entrar";
- * a build without one (a local checkout, a Pages preview, CI) is the site with no account at all:
- * no Clerk script, no sign-in offer, every drill working on localStorage. pingoestudos.com builds
- * the same way.
- *
- * Every piece of account UI reads ACCOUNTS_ENABLED, through this service or the components in
- * auth.components.tsx, so nothing else needs to know which kind of build it is.
+ * Accounts on the site are optional. A build made with a Clerk publishable key mounts Clerk and
+ * offers "Entrar"; a build without one (a local checkout, a Pages preview, CI) is the site with no
+ * account at all: no Clerk script, no sign-in offer, every drill working on localStorage.
+ * pingoestudos.com builds the same way. adapters/web/accounts.tsx reads the switch; the Android app
+ * never has accounts (adapters/android/accounts.tsx).
  */
 export const CLERK_PUBLISHABLE_KEY: string = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? '';
 
@@ -28,22 +26,11 @@ export function isClerkPublishableKey(key: string): boolean {
   }
 }
 
-/** The one switch for accounts: on when the build carries a valid key. */
+/** The site's switch for accounts: on when the build carries a valid key. */
 export const ACCOUNTS_ENABLED: boolean = isClerkPublishableKey(CLERK_PUBLISHABLE_KEY);
 
-const ANONYMOUS_USER: AuthUser = {
-  id: 'anonymous',
-  displayName: 'Visitante',
-  isAnonymous: true,
-};
-
-const ANONYMOUS_SESSION: AuthSession = { user: ANONYMOUS_USER, isAuthenticated: false };
-
-// Each hook below has a Clerk version and a no-account version, picked once when the module loads.
-// A build never switches between them, so every render calls the same hooks in the same order.
-
 /** Current user session, backed by Clerk. While the session loads, returns the anonymous visitor. */
-function useClerkCurrentUser(): AuthSession {
+export function useCurrentUser(): AuthSession {
   const { user, isSignedIn, isLoaded } = useUser();
 
   if (!isLoaded || !isSignedIn || !user) {
@@ -60,13 +47,7 @@ function useClerkCurrentUser(): AuthSession {
   return { user: authUser, isAuthenticated: true };
 }
 
-export const useCurrentUser: () => AuthSession = ACCOUNTS_ENABLED ? useClerkCurrentUser : () => ANONYMOUS_SESSION;
-
-const NO_TOKEN: GetToken = () => Promise.resolve(null);
-
-/** The session token for the Workers API (services/progress/progress.remote.ts). */
-export const useGetToken: () => GetToken = ACCOUNTS_ENABLED ? () => useAuth().getToken : () => NO_TOKEN;
-
-const NO_SIGN_OUT = (): Promise<void> => Promise.resolve();
-
-export const useSignOut: () => () => Promise<void> = ACCOUNTS_ENABLED ? () => useClerk().signOut : () => NO_SIGN_OUT;
+export function useSignOut() {
+  const { signOut } = useClerk();
+  return signOut;
+}

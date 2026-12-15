@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
+import { androidShell } from "./scripts/vite-android-shell";
 
 // PORT is read only by `server` and `preview` below — a production build writes
 // files and never binds a port. Demanding it at module load made `vite build`
@@ -24,11 +25,14 @@ const basePath = process.env.BASE_PATH ?? "/";
 // `vite build --ssr src/entry-server.tsx` is the second step of `build`: it bundles the app for
 // Node so scripts/prerender.mjs can render each sitemap route to static HTML. That bundle goes to
 // dist/server, outside the published dist/public, and gets no copy of public/.
-export default defineConfig(({ isSsrBuild }) => ({
+//
+// `vite build --mode android` is the app's own build, into dist/android. It is never prerendered.
+export default defineConfig(({ isSsrBuild, mode }) => ({
   base: basePath,
   plugins: [
     react(),
     tailwindcss(),
+    mode === "android" && androidShell(),
   ],
   resolve: {
     alias: {
@@ -38,7 +42,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   root: path.resolve(import.meta.dirname),
   build: {
-    outDir: path.resolve(import.meta.dirname, isSsrBuild ? "dist/server" : "dist/public"),
+    outDir: path.resolve(import.meta.dirname, isSsrBuild ? "dist/server" : mode === "android" ? "dist/android" : "dist/public"),
     emptyOutDir: true,
     copyPublicDir: !isSsrBuild,
   },

@@ -1,0 +1,96 @@
+name: Android
+
+# Builds the test APK of Koto and checks it on an emulator. Runs only when a pull request changes
+# something that goes into the app, or by hand from the Actions tab. It uses no secret: the APK is a
+# debug build, signed with the public test key in artifacts/koto/android/app/debug.keystore.
+#
+# To install it, open the run, download "koto-teste-<number>.apk" under Artifacts and open the file
+# on the phone.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'artifacts/koto/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: Test APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APK: koto-teste-${{ github.run_number }}.apk
+      ANDROID_AVD_HOME: /home/runner/.android/avd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+      # Capacitor 8 compiles with Java 21; the image's default is 17.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the app
+        run: pnpm --filter @workspace/koto run build:android
+
+      - name: Build the APK
+        working-directory: artifacts/koto/android
+        run: |
+          ./gradlew assembleDebug --no-daemon
+          mv app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/$APK"
+
+      # Unzipped, so a phone can open the download directly.
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.APK }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Let the runner use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Start an Android 16 emulator
+        timeout-minutes: 10
+        run: |
+          image='system-images;android-36;google_apis;x86_64'
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          mkdir -p "$ANDROID_AVD_HOME"
+          "$sdk/sdkmanager" --install emulator "$image" > /dev/null
+          echo no | "$sdk/avdmanager" create avd --name koto --package "$image" --device pixel_6
+          nohup "$ANDROID_HOME/emulator/emulator" -avd koto -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+
+      - name: Check the APK on it, with no network
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          node artifacts/koto/scripts/android-smoke.mjs "$APK" "$RUNNER_TEMP/screens"
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: emulator-screens
+          path: ${{ runner.temp }}/screens
+          if-no-files-found: ignore
+          retention-days: 30

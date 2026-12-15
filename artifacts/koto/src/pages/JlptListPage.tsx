@@ -5,7 +5,7 @@ import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { AdSlot } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
-import { usePlatform } from '../contexts/PlatformContext';
+import { useSpeak } from '../hooks/useSpeak';
 import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
 import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
 import { useJlptList } from '../hooks/useJlptList';
@@ -27,14 +27,14 @@ function normalise(text: string): string {
 }
 
 function WordRow({ word }: { word: JlptWord }) {
-  const { speech } = usePlatform();
+  const speak = useSpeak();
   const { locale } = useLocale();
   const t = useStrings().jlpt.list;
   return (
     <li className="flex items-center gap-3 px-4 py-3 [content-visibility:auto] [contain-intrinsic-size:auto_64px]">
       <button
         type="button"
-        onClick={() => speech.speak(word.kana, 0.85)}
+        onClick={() => speak(word.kana, 0.85)}
         className="flex-shrink-0 size-10 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:bg-pg-sky hover:text-white transition-colors"
         aria-label={t.listen(word.written)}
       >

@@ -76,20 +76,25 @@ const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
 ### 4. The auth service
 
-`src/services/auth/auth.clerk.ts` exposes `useCurrentUser()` (built on `useUser()`),
-`useGetToken()` (built on `useAuth()`) and `useSignOut()` (built on `useClerk()`), mapping onto the
-`AuthUser`/`AuthSession` types in `auth.types.ts`. It replaces the old `auth.placeholder.ts`.
+`src/services/auth/auth.clerk.ts` exposes `useCurrentUser()` (built on `useUser()`) and
+`useSignOut()` (built on `useClerk()`), mapping onto the `AuthUser`/`AuthSession` types in
+`auth.types.ts`. It replaces the old `auth.placeholder.ts`.
 
-Since 2026-12-15 accounts are optional: `ACCOUNTS_ENABLED` is true only in a build with a valid
-publishable key, and without one each hook has a no-account version (the anonymous visitor, no
-token). `docs/deploy.md` says why.
+Accounts are optional. `ACCOUNTS_ENABLED`, in the same file, is true only in a site build with a
+valid publishable key; `docs/deploy.md` says why. The Android app has none at all (decision D7).
 
 ### 5. Sign-in buttons (UI)
 
-Pages use `src/services/auth/auth.components.tsx`, never Clerk's components: `<SignedIn>`,
-`<SignedOut>`, `<SignInOffer>` (an "Entrar" link, shown only when accounts exist) and
-`<AccountButton>` (Clerk's `<UserButton>`). Each is a no-op without accounts. `main.tsx` and
-`entry-server.tsx` wrap the app in its `<AuthProvider>`, which mounts `<ClerkProvider>` only then.
+Pages never import Clerk. They ask the accounts port (`src/ports/accounts.ts`, through
+`usePlatform().accounts`): `available`, `useCurrentUser()`, `useGetToken()`, `<SignedIn>`,
+`<SignedOut>`, `<UserButton>` and `<SignInForm>`. Anything that links to `/entrar` checks
+`available` first. The adapters:
+
+- `adapters/web/accounts.tsx`: Clerk when `ACCOUNTS_ENABLED`, otherwise none. Its
+  `<WebAccountsProvider>` wraps the app in `main.tsx` and `entry-server.tsx` and mounts
+  `<ClerkProvider>` only then.
+- `adapters/none/accounts.ts`: the anonymous visitor and no sign-in, for a site without a key and
+  for the Android app (`adapters/android/accounts.ts`).
 
 ---
 

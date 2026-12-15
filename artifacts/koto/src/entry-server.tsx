@@ -1,12 +1,12 @@
 import { renderToString } from 'react-dom/server';
 import App from './App';
+import { createWebAccounts, WebAccountsProvider } from './adapters/web/accounts';
 import { createWebAds } from './adapters/web/ads';
 import { createWebReminders } from './adapters/web/reminders';
 import { createWebSpeech } from './adapters/web/speech';
 import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { PageMetaCollector, type PageMeta } from './hooks/usePageSEO';
-import { AuthProvider } from './services/auth/auth.components';
 import { pageDescription, pageTitle } from './utils/seo';
 import type { Platform } from './ports/platform';
 import { DEFAULT_LOCALE, type Locale } from './strings/locale';
@@ -22,9 +22,11 @@ import { loadPathPages } from './pages/PathRoutes';
  * client's first render would not match anyway.
  */
 const platform: Platform = {
+  accounts: createWebAccounts(),
   ads: createWebAds({ showPlaceholders: false }),
   reminders: createWebReminders(),
   speech: createWebSpeech(undefined),
+  hasLanding: true,
 };
 
 /**
@@ -54,7 +56,7 @@ const NO_DEVICE_LANGUAGES: readonly string[] = [];
 export function render(path: string, locale: Locale = DEFAULT_LOCALE): RenderedPage {
   const meta: PageMeta = {};
   const html = renderToString(
-    <AuthProvider>
+    <WebAccountsProvider>
       <PlatformProvider platform={platform}>
         <LocaleProvider initialLocale={locale} deviceLanguages={NO_DEVICE_LANGUAGES}>
           <PageMetaCollector.Provider value={meta}>
@@ -62,7 +64,7 @@ export function render(path: string, locale: Locale = DEFAULT_LOCALE): RenderedP
           </PageMetaCollector.Provider>
         </LocaleProvider>
       </PlatformProvider>
-    </AuthProvider>,
+    </WebAccountsProvider>,
   );
   return {
     html,

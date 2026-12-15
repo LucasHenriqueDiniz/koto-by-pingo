@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import { SignIn } from '@clerk/react';
-import { useCurrentUser } from '../services/auth/auth.clerk';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { APP_NAME } from '../constants/brand';
 import { BrandLogo } from '../components/layout/BrandLogo';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
+import { usePlatform } from '../contexts/PlatformContext';
 import type { Strings } from '../strings';
 import { LANDING_ASSETS } from '../constants/landingAssets';
 import type { Tone } from '../constants/tones';
@@ -21,7 +20,8 @@ const FEATURE_TONES: Tone[] = ['beak', 'green', 'sky'];
 
 export function LoginPage() {
   const [, setLocation] = useLocation();
-  const { isAuthenticated } = useCurrentUser();
+  const { accounts } = usePlatform();
+  const { isAuthenticated } = accounts.useCurrentUser();
   const strings = useStrings();
   const t = strings.app.signIn;
 
@@ -71,25 +71,9 @@ export function LoginPage() {
           </ul>
         </div>
 
-        {/* Clerk's form, in the family's card. */}
+        {/* The account's form (Clerk on the web), in the family's card. */}
         <div className="w-full max-w-md mx-auto grid gap-4 justify-items-center">
-          <SignIn
-            routing="hash"
-            appearance={{
-              variables: {
-                colorPrimary: '#e11d2a',
-                fontFamily: 'Nunito, system-ui, sans-serif',
-                borderRadius: '1rem',
-              },
-              elements: {
-                rootBox: 'w-full',
-                cardBox: 'w-full shadow-none',
-                card: 'shadow-none border-2 border-pg-line-2 rounded-[24px] bg-card',
-                headerTitle: 'font-black',
-                formButtonPrimary: 'font-black uppercase tracking-wide',
-              },
-            }}
-          />
+          <accounts.SignInForm />
           <p className="text-[13px] font-semibold text-(--color-text-secondary) text-center max-w-xs">{t.optionalNote}</p>
         </div>
       </div>

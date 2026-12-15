@@ -19,8 +19,8 @@ Pingo is two products in two repos. Each product ships a **site** and an **Andro
 
 ```
 koto-by-pingo/
-├── artifacts/koto/        the web app (React 19, Vite, Wouter) — also the app's webDir
-│   ├── src/ports/         ads · reminders · speech — the only platform seams (pitch: play-app)
+├── artifacts/koto/        the web app (React 19, Vite, Wouter); `build:android` bundles it for the app
+│   ├── src/ports/         ads · reminders · speech · accounts — the only platform seams (pitch: play-app)
 │   └── src/strings/       pt-BR and English interface catalogues (D9)
 ├── artifacts/koto/android Capacitor's generated project, committed
 ├── cloudflare/            Worker + D1 for optional sync
@@ -37,29 +37,49 @@ What the two products share is **convention, not code**:
 
 ## Ports
 
-Koto's web build talks to the device through three ports, chosen at startup by `Capacitor.isNativePlatform()`:
+Koto talks to its platform through four ports. Each build has its own composition root, so the choice is made at build time, and the app's bundle has no Clerk and no AdSense in it:
 
 | port | web adapter | Android adapter |
 |---|---|---|
 | `ads` | AdSense slot | AdMob banner behind UMP consent |
 | `reminders` | none (no-op) | local notification |
-| `speech` | Web Speech API | device TTS through the WebView |
+| `speech` | Web Speech API | device TTS, through a Capacitor plugin |
+| `accounts` | Clerk | none (D7) |
+
+Until slices 4 and 6 are done, the app uses the web `ads` and `reminders` adapters, which do nothing.
 
 Where they live (slice 2 of plan play-app, 2026-12-09):
 
-- `src/ports/{ads,reminders,speech}.ts` are the contracts; `src/ports/platform.ts` bundles them.
+- `src/ports/{ads,reminders,speech,accounts}.ts` are the contracts; `src/ports/platform.ts` bundles them.
 - `src/adapters/web/` holds the web set. The web `ads` adapter renders nothing until AdSense approves the site; the real ad unit goes there then. An empty placeholder box on every page read as a site under construction (AdSense audit, 2026-12-09).
-- `main.tsx` is the composition root and the only file that constructs an adapter. Components read the set through `usePlatform()` (`contexts/PlatformContext.tsx`), and pages show ads only through `<AdSlot>`.
+- `main.tsx` is the site's composition root and `main.android.tsx` the app's (slice 3). Only they, and `entry-server.tsx` for the prerender, construct adapters. Components read the set through `usePlatform()` (`contexts/PlatformContext.tsx`), and pages show ads only through `<AdSlot>`.
 - The `ads` port is a **component**, `Slot`, not the pitch's `showBanner(slot)` / `hideBanner()`. A web ad is an element inside the page, so the page has to say where it goes. The Android adapter's `Slot` can call AdMob's show and hide on mount and unmount.
-- This diverges from the house layout (`ports/driven/`, `adapters/driven/<resource>/`) on purpose. These three are the app's only driven ports, and the plan's checks name `adapters/web`.
+- This diverges from the house layout (`ports/driven/`, `adapters/driven/<resource>/`) on purpose. These are the app's only driven ports, and the plan's checks name `adapters/web`.
 
-The "no ads" entitlement is **not** a fourth port. It is a property of the Android `ads` adapter: the adapter asks Play Billing whether `remove_ads` is owned, and if so it renders nothing. The web adapter never sells it.
+The "no ads" entitlement is **not** a port. It is a property of the Android `ads` adapter: the adapter asks Play Billing whether `remove_ads` is owned, and if so it renders nothing. The web adapter never sells it.
 
 ## Decisions
 
-Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app. D10 came with slice 3 of plan learning-path. D12 is the rename; D11 is taken by the learning-path plan.
+Decisions D1–D8 were all made on 2026-12-09, from [[2026-12-09-pingo-platform]] (`docs/research/2026-12-09-pingo-platform/research.md`). D9 came with slice 7 of plan play-app. D10 came with slice 3 of plan learning-path. D12 is the rename; D11 is taken by the learning-path plan. D13 came with slice 3 of plan play-app.
 
 Earlier decisions say "Koto" because that was the product's name when they were made; D12 does not rewrite them.
+
+### D13 — The Android app is `com.pingo.japones`, "Pingo Japonês" on the phone
+
+**Context.**
+- The package name is permanent once an app is on Play (pitch `play-app`, question 7).
+- Koto is one of several Pingo apps, and the owner wants their names to show it.
+- Play does not ask for the domain behind a package name to be owned.
+
+**Decision.** Made by the owner on 2026-12-13, after the rename (D12) reopened the choice of the day before.
+- Package name: `com.pingo.japones`. Only the Play Console can say that it is free, so that is a condition of slice 8.
+- Display name of the app: "Pingo Japonês", the product's name since D12.
+- The Java package and the Gradle `namespace` are the same name. It is written in three places, `capacitor.config.ts` (`appId`), `android/app/build.gradle` (`namespace`) and the folder of `MainActivity.java`, which change together.
+- No URL scheme yet: the app opens no links. Its name is chosen with the first one.
+
+**Rules out.**
+- `com.lhdiniz.koto` and `com.lhdiniz.pingo.koto`: the owner does not want their own name in it.
+- `com.pingo.koto`, the choice of 2026-12-12: the product is no longer called Koto.
 
 ### D12 — Koto becomes "Pingo Japonês", at `japones.pingoestudos.com`
 

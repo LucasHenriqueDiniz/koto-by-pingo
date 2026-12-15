@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { useCurrentUser } from '@/services/auth/auth.clerk';
 import { useLocation } from 'wouter';
 import { usePageSEO } from '@/hooks/usePageSEO';
 import { useStrings } from '@/contexts/LocaleContext';
+import { usePlatform } from '@/contexts/PlatformContext';
 import { LandingHero } from '@/components/landing/LandingHero';
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection';
 import { ProductMockSection } from '@/components/landing/ProductMockSection';
@@ -13,7 +13,8 @@ import { FAQSection } from '@/components/landing/FAQSection';
 import { CTAFinalSection } from '@/components/landing/CTAFinalSection';
 
 export default function LandingPage() {
-  const { isAuthenticated } = useCurrentUser();
+  const { accounts } = usePlatform();
+  const { isAuthenticated } = accounts.useCurrentUser();
   const [, setLocation] = useLocation();
   const seo = useStrings().landing.seo;
 

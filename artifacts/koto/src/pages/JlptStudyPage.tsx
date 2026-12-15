@@ -12,7 +12,7 @@ import { usePageSEO } from '../hooks/usePageSEO';
 import { useJlptList } from '../hooks/useJlptList';
 import type { Tone } from '../constants/tones';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
-import { usePlatform } from '../contexts/PlatformContext';
+import { useSpeak } from '../hooks/useSpeak';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
 import { meaningIn, type Locale } from '../strings/locale';
@@ -74,11 +74,11 @@ function optionsFor(item: StudyItem, pool: StudyItem[]): string[] {
 }
 
 function SpeakButton({ text, label }: { text: string; label: string }) {
-  const { speech } = usePlatform();
+  const speak = useSpeak();
   return (
     <button
       type="button"
-      onClick={() => speech.speak(text, 0.85)}
+      onClick={() => speak(text, 0.85)}
       className="w-11 h-11 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:brightness-95 transition"
       aria-label={label}
     >

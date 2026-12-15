@@ -1,5 +1,5 @@
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import { usePlatform } from '../../contexts/PlatformContext';
+import { useSpeak } from '../../hooks/useSpeak';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import type { LessonBlock, PathExample } from '../../types/path';
 
@@ -9,16 +9,17 @@ function speakable(text: string): string {
 }
 
 function ExampleRow({ example }: { example: PathExample }) {
-  const { speech } = usePlatform();
+  const speak = useSpeak();
   const { locale } = useLocale();
   const t = useStrings().path.step;
   return (
     <li className="flex items-start gap-3 py-3">
       <button
         type="button"
-        onClick={() => speech.speak(speakable(example.reading ?? example.japanese), 0.85)}
+        onClick={() => speak(speakable(example.reading ?? example.japanese), 0.85)}
         className="mt-0.5 flex-shrink-0 w-10 h-10 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:brightness-95 transition"
         aria-label={t.listen(example.japanese)}
+        data-testid="lesson-example-listen"
       >
         <MaterialIcon name="volume_up" size={20} />
       </button>

@@ -3,10 +3,17 @@ import { EditorialPage, EditorialSection } from '../components/ui/EditorialPage'
 import { LANDING_ASSETS } from '../constants/landingAssets';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { PINGO_FAMILY } from '@/constants/brand';
+import { usePlatform } from '../contexts/PlatformContext';
 
 const [ENEM, CNH] = PINGO_FAMILY;
 
+const TECHNOLOGY =
+  'O Pingo Japonês é um aplicativo web desenvolvido com tecnologias modernas e funciona diretamente no ' +
+  'navegador. O progresso fica salvo no dispositivo, sem necessidade de criar conta.';
+const OPTIONAL_ACCOUNT = ' Entrar é opcional: com uma conta, o progresso sincroniza entre dispositivos.';
+
 export function AboutPage() {
+  const { accounts } = usePlatform();
   usePageSEO('Sobre', 'Saiba mais sobre o Pingo Japonês, app grátis de treino de japonês para brasileiros, da família Pingo.');
 
   return (
@@ -36,11 +43,7 @@ export function AboutPage() {
         </p>
       </EditorialSection>
       <EditorialSection title="Tecnologia">
-        <p>
-          O Pingo Japonês é um aplicativo web desenvolvido com tecnologias modernas e funciona diretamente no
-          navegador. O progresso fica salvo no dispositivo, sem necessidade de criar conta. Entrar é opcional: com
-          uma conta, o progresso sincroniza entre dispositivos.
-        </p>
+        <p>{accounts.available ? TECHNOLOGY + OPTIONAL_ACCOUNT : TECHNOLOGY}</p>
       </EditorialSection>
       <EditorialSection title="Contato">
         <p>

@@ -8,11 +8,12 @@ kanban: edbf2887-87be-4e8f-ade2-b79eeb27ccdd
 **Delivers**
 - the Play listing in pt-BR and en, built around `hiragana`, `katakana`, `kana`, `jlpt n5` and `kanji n5`;
 - screenshots, the Data safety form, and target audience 13+ (pitch question 6);
-- `/privacidade` naming AdMob and Play Billing;
+- `/privacidade` naming AdMob and Play Billing, and `/privacidade`, `/termos` and `/sobre` no longer describing sign-in and AdSense to someone reading them inside the app, which has neither;
 - a closed test, then production access.
 
 **Needs**
 - Slices 3–7.
+- **The Play Console accepts the package name `com.pingo.japones` before the first upload** (decision D13). If it is taken, the owner picks another, and it changes in the three places D13 lists. After that upload it never changes.
 - **12 testers opted in for 14 continuous days.** Reuse the QI app's tester list. Testers can sit in several closed tests at once, so this runs alongside the questions app's test, not after it.
 
 **Tests**
