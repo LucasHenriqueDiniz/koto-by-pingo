@@ -15,6 +15,10 @@ migrations_dir = "migrations"
 
 [vars]
 ENVIRONMENT = "production"
-
-# CLERK_SECRET_KEY is a secret, not a var: `wrangler secret put CLERK_SECRET_KEY`, or the
-# dashboard. It must never appear in this file.
+# Session tokens come from the family's production Clerk instance ("Pingo", shared with
+# pingoestudos.com) and are verified against its public JWKS, so production needs no Clerk secret.
+# Both are public. `api/auth.ts` falls back to CLERK_SECRET_KEY only where CLERK_ISSUER is empty,
+# which is a local `.dev.vars` on the Koto development instance (cloudflare/README.md). That key is
+# a secret and never appears in this file.
+CLERK_ISSUER = "https://clerk.pingoestudos.com"
+CLERK_JWKS_URL = "https://clerk.pingoestudos.com/.well-known/jwks.json"

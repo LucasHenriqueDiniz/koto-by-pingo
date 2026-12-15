@@ -116,4 +116,4 @@ Pages never import Clerk. They ask the accounts port (`src/ports/accounts.ts`, t
 | `auth.clerk.ts` | ✅ implemented |
 | Sign-in UI (sidebar + mobile) | ✅ implemented |
 | Post-login sync flow | ✅ implemented — see `docs/TODO_CLOUDFLARE_D1.md` |
-| `CLERK_SECRET_KEY` on the Worker (backend) | pending — `wrangler secret put CLERK_SECRET_KEY` |
+| Token verification on the Worker (backend) | ✅ against the public JWKS of the "Pingo" production instance, no secret (`docs/deploy.md`) |
