@@ -20,6 +20,11 @@ export const path: typeof source = {
     allDone: 'You have finished every step available. Keep reviewing with each level’s tools.',
     levelProgress: (done: number, total: number) => `${done} of ${total} steps`,
     toolsHeading: 'Tools for this level',
+    startHere: 'Start here',
+    progressTitle: 'Your path',
+    stepsDone: 'steps done',
+    levelsDone: 'levels complete',
+    levelLabel: (badge: string) => `Level ${badge}`,
     lessonLanguageNote:
       'Lesson texts and memory aids are written in Portuguese for now. The drills, examples and quizzes are in English.',
   },

@@ -1,27 +1,49 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type CSSProperties } from 'react';
 import { Link } from 'wouter';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
-import { ProgressBar } from '../components/ui/ProgressBar';
 import { AdSlot } from '../components/ads/AdSlot';
+import { LANDING_ASSETS } from '../constants/landingAssets';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { PATH_LEVELS, allPathSteps, stepHref } from '../data/path';
 import { getPathStepStatuses, type PathStepStatus } from '../services/progress/progress.local';
 import type { PathLevel, PathStep } from '../types/path';
 
-function StepStatusIcon({ status, isNext }: { status: PathStepStatus | undefined; isNext: boolean }) {
+/** Each level keeps a colour of the family palette, in the order of the path. */
+const LEVEL_TONES = ['green', 'sky', 'grape', 'beak', 'red', 'sky', 'grape'] as const;
+
+/** How far each step's circle swings from the middle, in px: the winding path of a lesson map. */
+const ZIGZAG = [0, 44, 68, 44, 0, -44, -68, -44];
+
+function StepNode({ status, isNext, number }: { status: PathStepStatus | undefined; isNext: boolean; number: string }) {
+  const base = 'grid place-items-center flex-shrink-0 rounded-full border-2 transition-transform group-hover:-translate-y-0.5';
   if (status?.done) {
-    return <MaterialIcon name="check_circle" filled size={24} className="text-[#2F9E44] flex-shrink-0" />;
+    return (
+      <span className={`${base} size-16 border-[var(--tone-edge)] bg-[var(--tone)] text-white shadow-[0_5px_0_var(--tone-edge)]`}>
+        <MaterialIcon name="check" size={34} weight={700} />
+      </span>
+    );
   }
   if (isNext) {
-    return <MaterialIcon name="play_circle" filled size={24} className="text-primary flex-shrink-0" />;
+    return (
+      <span
+        className={`${base} size-[76px] border-[var(--tone-edge)] bg-[var(--tone)] text-white shadow-[0_6px_0_var(--tone-edge)] outline-4 outline-offset-4 outline-[var(--tone-line)]`}
+      >
+        <MaterialIcon name="play_arrow" filled size={40} />
+      </span>
+    );
   }
-  return <MaterialIcon name="radio_button_unchecked" size={24} className="text-[--color-text-secondary] flex-shrink-0" />;
+  return (
+    <span className={`${base} size-16 border-pg-line-2 bg-pg-surface text-[hsl(var(--text-secondary))] shadow-[0_5px_0_var(--pg-line-2)] text-lg font-black`}>
+      {number}
+    </span>
+  );
 }
 
 export function PathPage() {
   const t = useStrings().path;
+  const nav = useStrings().common.nav;
   const { locale } = useLocale();
   usePageSEO(t.page.seoTitle, t.page.seoDescription);
 
@@ -46,131 +68,189 @@ export function PathPage() {
 
   const levelDone = (level: PathLevel) => level.steps.filter(step => statuses[step.id]?.done).length;
 
+  const totalDone = steps.filter(({ step }) => statuses[step.id]?.done).length;
+  const levelsComplete = PATH_LEVELS.filter(level => level.steps.length > 0 && levelDone(level) === level.steps.length).length;
+  const levelsWithSteps = PATH_LEVELS.filter(level => level.steps.length > 0).length;
+
   return (
     <div>
-      <PageHeader title={t.page.title} description={t.page.description} />
+      <PageHeader
+        title={t.page.title}
+        description={t.page.description}
+        crumbs={[{ label: nav.home, href: '/' }, { label: t.page.title }]}
+        art={LANDING_ASSETS.learningPreview}
+      />
 
-      <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-        <p className="text-sm text-[--color-text-secondary] leading-relaxed">{t.page.intro}</p>
-        {t.page.lessonLanguageNote && (
-          <p className="text-xs text-[--color-text-secondary] bg-muted rounded-xl px-4 py-3">{t.page.lessonLanguageNote}</p>
-        )}
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pb-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10 items-start">
+        {/* The rail: first on a phone, so the next step sits right under the title; on the right from 1024px. */}
+        <aside className="grid gap-6 min-w-0 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-[calc(var(--app-header-h)+24px)]">
+          {next ? (
+            <section className="pg-panel" data-tone={LEVEL_TONES[PATH_LEVELS.indexOf(next.level) % LEVEL_TONES.length]} aria-labelledby="path-next">
+              <h2 id="path-next" className="pg-panel-title">
+                <MaterialIcon name="flag" filled size={26} className="text-[var(--tone)]" />
+                {t.page.nextUp}
+              </h2>
+              <div>
+                <p className="text-[13px] font-black text-[hsl(var(--text-secondary))]">
+                  {t.page.levelLabel(next.level.badge)} · {next.level.title[locale]}
+                </p>
+                <p className="text-lg font-black leading-snug text-foreground">{next.step.title[locale]}</p>
+                <p className="text-sm font-semibold text-[hsl(var(--text-secondary))]">{next.step.summary[locale]}</p>
+              </div>
+              <Link
+                href={stepHref(next.level.id, next.step.id)}
+                className="pg-btn pg-btn-success pg-btn-block pg-btn-xl"
+                data-testid="path-next-step"
+              >
+                {started ? t.page.continue : t.page.start}
+                <MaterialIcon name="arrow_forward" size={22} />
+              </Link>
+            </section>
+          ) : (
+            <p className="pg-panel text-[15px] font-semibold" data-testid="path-all-done">{t.page.allDone}</p>
+          )}
 
-        {/* Next step */}
-        {next ? (
-          <Link
-            href={stepHref(next.level.id, next.step.id)}
-            className="flex items-center gap-4 bg-primary text-primary-foreground rounded-2xl p-5 hover:opacity-95 transition-opacity"
-            data-testid="path-next-step"
-          >
-            <MaterialIcon name="play_arrow" filled size={32} className="flex-shrink-0" />
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] opacity-80">{t.page.nextUp}</p>
-              <p className="font-heading text-lg font-bold leading-snug">{next.step.title[locale]}</p>
-              <p className="text-sm opacity-90 truncate">{next.step.summary[locale]}</p>
-            </div>
-            <MaterialIcon name="arrow_forward" size={24} className="flex-shrink-0" />
-          </Link>
-        ) : (
-          <p className="bg-card border border-border rounded-2xl p-5 text-sm" data-testid="path-all-done">{t.page.allDone}</p>
-        )}
-
-        {/* For a visitor with no progress: someone who already knows some Japanese should not start at kana. */}
-        {!started && (
-          <Link
-            href="/trilha/nivelamento"
-            className="flex items-center gap-4 bg-card border border-border rounded-2xl p-5 hover:border-primary transition-colors"
-            data-testid="path-placement-banner"
-          >
-            <MaterialIcon name="quiz" size={28} className="text-primary flex-shrink-0" />
-            <div className="min-w-0 flex-1">
-              <p className="font-heading text-base font-bold text-foreground">{t.placement.banner.title}</p>
-              <p className="text-sm text-[--color-text-secondary]">{t.placement.banner.text}</p>
-            </div>
-            <span className="text-sm font-bold text-primary flex-shrink-0">{t.placement.banner.cta}</span>
-          </Link>
-        )}
-
-        {PATH_LEVELS.map(level => {
-          const done = levelDone(level);
-          return (
-            <section
-              key={level.id}
-              className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4"
-              aria-labelledby={`path-level-${level.id}`}
-              data-testid={`path-level-${level.id}`}
+          {/* For a visitor with no progress: someone who already knows some Japanese should not start at kana. */}
+          {!started && (
+            <Link
+              href="/trilha/nivelamento"
+              className="pg-card-link flex items-center gap-4 p-4 mb-1"
+              data-testid="path-placement-banner"
             >
-              <div className="flex items-start gap-4">
-                <span className="flex-shrink-0 min-w-12 h-12 px-2 rounded-xl bg-accent text-primary font-heading font-bold text-lg flex items-center justify-center">
-                  {level.badge}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h2 id={`path-level-${level.id}`} className="scroll-mt-36 lg:scroll-mt-24 font-heading text-lg font-bold text-foreground leading-snug">
+              <span data-tone="sky" className="pg-icon-box">
+                <MaterialIcon name="quiz" filled size={26} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-base font-black text-foreground">{t.placement.banner.title}</p>
+                <p className="text-sm font-semibold text-[hsl(var(--text-secondary))]">{t.placement.banner.text}</p>
+                <p className="mt-1 text-[13px] font-black uppercase tracking-[0.06em] text-pg-sky-ink">{t.placement.banner.cta}</p>
+              </div>
+            </Link>
+          )}
+
+          <section className="pg-panel hidden lg:grid" aria-labelledby="path-progress">
+            <h2 id="path-progress" className="pg-panel-title">
+              <MaterialIcon name="bar_chart" size={26} className="text-pg-red" />
+              {t.page.progressTitle}
+            </h2>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="pg-tile" data-tone="green">
+                <strong>
+                  {totalDone}
+                  <span className="text-[15px] opacity-60">/{steps.length}</span>
+                </strong>
+                <span>{t.page.stepsDone}</span>
+              </div>
+              <div className="pg-tile" data-tone="sky">
+                <strong>
+                  {levelsComplete}
+                  <span className="text-[15px] opacity-60">/{levelsWithSteps}</span>
+                </strong>
+                <span>{t.page.levelsDone}</span>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <div className="min-w-0 space-y-8 lg:col-start-1 lg:row-start-1">
+          <p className="text-[15px] font-semibold text-[hsl(var(--text-secondary))] leading-relaxed">{t.page.intro}</p>
+          {t.page.lessonLanguageNote && (
+            <p className="pg-card px-4 py-3 text-sm font-semibold text-[hsl(var(--text-secondary))]">{t.page.lessonLanguageNote}</p>
+          )}
+
+          {PATH_LEVELS.map((level, levelIndex) => {
+            const done = levelDone(level);
+            const tone = LEVEL_TONES[levelIndex % LEVEL_TONES.length];
+            const pct = level.steps.length > 0 ? Math.round((done / level.steps.length) * 100) : 0;
+            return (
+              <section
+                key={level.id}
+                data-tone={tone}
+                className="space-y-8"
+                aria-labelledby={`path-level-${level.id}`}
+                data-testid={`path-level-${level.id}`}
+              >
+                {/* The level's banner, in its colour. */}
+                <div className="rounded-3xl border-2 border-[var(--tone-edge)] bg-[var(--tone)] px-5 py-5 sm:px-6 text-white shadow-[0_5px_0_var(--tone-edge)]">
+                  <p className="text-[13px] font-black uppercase tracking-[0.12em] text-white/85">{t.page.levelLabel(level.badge)}</p>
+                  <h2
+                    id={`path-level-${level.id}`}
+                    className="scroll-mt-[calc(var(--app-header-h)+16px)] mt-1 text-2xl font-black leading-tight"
+                  >
                     {level.title[locale]}
                   </h2>
-                  <p className="text-sm text-[--color-text-secondary] leading-relaxed">{level.summary[locale]}</p>
+                  <p className="mt-1 text-[15px] font-semibold leading-relaxed text-white/90">{level.summary[locale]}</p>
+                  {level.steps.length > 0 && (
+                    <div className="mt-4 flex items-center gap-3">
+                      <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-black/20" role="presentation">
+                        <span className="block h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
+                      </div>
+                      <span className="text-[13px] font-black tabular-nums">{t.page.levelProgress(done, level.steps.length)}</span>
+                    </div>
+                  )}
                 </div>
-              </div>
 
-              {level.steps.length > 0 && (
-                <>
-                  <div className="space-y-1.5">
-                    <ProgressBar value={done} max={level.steps.length} />
-                    <p className="text-xs text-[--color-text-secondary]">{t.page.levelProgress(done, level.steps.length)}</p>
-                  </div>
-                  <ol className="space-y-1">
+                {level.steps.length > 0 && (
+                  <ol className="mx-auto grid max-w-md gap-7">
                     {level.steps.map((step, i) => {
                       const status = statuses[step.id];
                       const isNext = next?.step.id === step.id;
+                      const zig = ZIGZAG[i % ZIGZAG.length];
                       return (
-                        <li key={step.id}>
+                        <li
+                          key={step.id}
+                          className="translate-x-[calc(var(--zig)*0.55px)] sm:translate-x-[calc(var(--zig)*1px)]"
+                          style={{ '--zig': zig } as CSSProperties}
+                        >
+                          {isNext && (
+                            <span className="mb-2 ml-1 inline-block rounded-xl border-2 border-[var(--tone-line)] bg-pg-surface px-3 py-1 text-xs font-black uppercase tracking-[0.1em] text-[var(--tone-ink)] shadow-[0_3px_0_var(--tone-line)]">
+                              {t.page.startHere}
+                            </span>
+                          )}
                           <Link
                             href={stepHref(level.id, step.id)}
-                            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-muted ${isNext ? 'bg-accent' : ''}`}
+                            className="group flex items-center gap-4 rounded-3xl pr-2"
                             data-testid={`path-step-${step.id}`}
                           >
-                            <StepStatusIcon status={status} isNext={isNext} />
+                            <StepNode status={status} isNext={isNext} number={String(i + 1)} />
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-semibold text-foreground leading-snug">
-                                <span className="text-[--color-text-secondary] font-normal mr-1.5">{level.badge}.{i + 1}</span>
+                              <p className="text-[13px] font-black text-[hsl(var(--text-secondary))]">
+                                {level.badge}.{i + 1}
+                              </p>
+                              <p className="text-base font-black leading-snug text-foreground group-hover:text-[var(--tone-ink)]">
                                 {step.title[locale]}
                               </p>
-                              <p className="text-xs text-[--color-text-secondary] truncate">{stepDetail(step)}</p>
+                              <p className="truncate text-[13px] font-semibold text-[hsl(var(--text-secondary))]">{stepDetail(step)}</p>
                             </div>
                             <span className="sr-only">
                               {status?.done ? t.status.done : isNext ? t.status.next : t.status.todo}
                             </span>
-                            <MaterialIcon name="chevron_right" size={20} className="text-[--color-text-secondary] flex-shrink-0" />
                           </Link>
                         </li>
                       );
                     })}
                   </ol>
-                </>
-              )}
+                )}
 
-              {level.tools.length > 0 && (
-                <div className="space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[--color-text-secondary]">{t.page.toolsHeading}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {level.tools.map(tool => (
-                      <Link
-                        key={tool.href}
-                        href={tool.href}
-                        className="text-sm font-semibold px-3.5 py-2 rounded-full border border-border bg-background hover:border-primary hover:text-primary transition-colors"
-                      >
-                        {tool.label[locale]}
-                      </Link>
-                    ))}
+                {level.tools.length > 0 && (
+                  <div className="pg-card space-y-3 px-5 py-4">
+                    <p className="text-[13px] font-black uppercase tracking-[0.12em] text-[hsl(var(--text-secondary))]">{t.page.toolsHeading}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {level.tools.map(tool => (
+                        <Link key={tool.href} href={tool.href} className="pg-chip hover:brightness-95">
+                          {tool.label[locale]}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
-            </section>
-          );
-        })}
+                )}
+              </section>
+            );
+          })}
 
-        {/* After the editorial content, away from the next-step button (CLAUDE.md §4). */}
-        <AdSlot slot="banner" />
+          {/* After the editorial content, away from the next-step button (CLAUDE.md §4). */}
+          <AdSlot slot="banner" />
+        </div>
       </div>
     </div>
   );
