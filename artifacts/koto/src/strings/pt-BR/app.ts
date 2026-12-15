@@ -1,4 +1,7 @@
 /** The pages a learner keeps coming back to: home (/home), progress, settings and sign-in. */
+
+const attempts = (count: number): string => (count === 1 ? 'tentativa' : 'tentativas');
+
 export const app = {
   home: {
     seoTitle: 'Seu painel de estudos de japonês',
@@ -53,8 +56,8 @@ export const app = {
       outOfWords: (total: number) => `/${total} palavras`,
       masteredVocabulary: 'Vocabulário dominado',
       wordsSeen: (count: number) => `${count} já vistas`,
-      /** Unit next to this week's attempt count. pt-BR keeps the plural for every count, as before. */
-      attemptsUnit: (_count: number) => 'tentativas',
+      /** Unit next to this week's attempt count. */
+      attemptsUnit: attempts,
       thisWeek: 'Esta semana',
       weekScope: 'Kana + kanji + vocabulário',
     },
@@ -75,7 +78,7 @@ export const app = {
     },
     weekly: {
       title: 'Atividade semanal',
-      summary: (count: number) => `${count} tentativas esta semana`,
+      summary: (count: number) => `${count} ${attempts(count)} esta semana`,
     },
     reviews: {
       title: 'Próximas revisões',
@@ -89,7 +92,7 @@ export const app = {
       more: 'mais',
       /** Row labels of the calendar, Monday first. */
       weekdays: ['Sg', 'Te', 'Qa', 'Qi', 'Sx', 'Sb', 'Do'],
-      dayTitle: (date: string, count: number) => `${date}: ${count} tentativas`,
+      dayTitle: (date: string, count: number) => `${date}: ${count} ${attempts(count)}`,
     },
     reset: {
       title: 'Resetar progresso',
