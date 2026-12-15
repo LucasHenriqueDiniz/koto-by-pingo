@@ -1368,6 +1368,84 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /*
+   * A hub's sections (Kana: overview, learn, train...): tabs under the page's header from 1024px;
+   * on a phone a row of chips that stays under the top bar and scrolls sideways. From the family's
+   * `.pg-dashnav`. Mark the current one with `aria-current="page"`.
+   */
+  .pg-dashnav {
+    position: sticky;
+    top: var(--app-header-h, 64px);
+    z-index: 30;
+    border-bottom: 2px solid var(--pg-line);
+    background: color-mix(in srgb, var(--pg-surface) 96%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .pg-dashnav ul {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 0;
+    scrollbar-width: none;
+  }
+
+  .pg-dashnav ul::-webkit-scrollbar { display: none; }
+  .pg-dashnav li { flex: none; }
+
+  .pg-dashnav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 16px;
+    border: 2px solid var(--pg-line-2);
+    border-radius: 999px;
+    background: var(--pg-surface);
+    color: hsl(var(--text-secondary));
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .pg-dashnav a:hover { background: var(--pg-ice); color: hsl(var(--foreground)); }
+
+  .pg-dashnav a[aria-current='page'] {
+    border-color: var(--pg-sky-line);
+    background: var(--pg-sky-wash);
+    color: var(--pg-sky-ink);
+  }
+
+  @media (min-width: 1024px) {
+    .pg-dashnav {
+      position: static;
+      background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .pg-dashnav ul { gap: 4px; padding: 0; }
+
+    .pg-dashnav a {
+      min-height: 56px;
+      margin-bottom: -2px;
+      padding: 0 18px;
+      border: 0;
+      border-bottom: 4px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pg-dashnav a:hover { background: transparent; border-bottom-color: var(--pg-line-2); }
+    .pg-dashnav a[aria-current='page'] { border-bottom-color: var(--pg-sky); background: transparent; }
+  }
+
   /* The rail card's buttons, side by side in equal columns, however many there are. */
   .pg-prevnext {
     display: grid;
