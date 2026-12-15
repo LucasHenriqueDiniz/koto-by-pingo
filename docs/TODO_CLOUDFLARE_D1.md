@@ -1,7 +1,8 @@
 # TODO — Backend: Cloudflare D1
 
 **Status:** implemented and deployed (Workers API + D1). The remote database exists with both
-migrations applied, `CLERK_SECRET_KEY` is set, and the Worker is live (Setup, below). What is left is
+migrations applied, and the Worker is live (Setup, below), verifying Clerk sessions against the
+public JWKS of the "Pingo" instance with no secret (`docs/deploy.md`). What is left is
 phase 2: automatic sync and the offline queue. The app keeps working entirely on localStorage while
 the user is not signed in.
 
@@ -89,7 +90,8 @@ DELETE /api/progress/reset        — reset the progress
 1. ✅ Database created: `npx wrangler d1 create koto_by_pingo` → ID `5a9c4ef0-dc81-4720-96aa-ec883cb34461`
 2. ✅ Migrations applied: `npx wrangler d1 migrations apply koto_by_pingo --remote`
 3. ✅ `wrangler.toml` updated with the real `database_id`
-4. ✅ `CLERK_SECRET_KEY` set through `wrangler secret put CLERK_SECRET_KEY`
+4. ✅ `CLERK_SECRET_KEY` set through `wrangler secret put CLERK_SECRET_KEY`; since December 2026
+   no longer read in production, where `CLERK_ISSUER` in `[vars]` switches to the public JWKS
 5. ✅ Worker deployed: `https://koto-by-pingo.lucas-hdo.workers.dev`
 6. ✅ `VITE_API_BASE_URL` set on the Pages project for production (`docs/deploy.md`), and in
    `artifacts/koto/.env.local` for a local run
@@ -106,7 +108,7 @@ DELETE /api/progress/reset        — reset the progress
 | `progress.remote.ts` | ✅ `syncProgressToRemote()` / `fetchProgressFromRemote()` |
 | Post-login sync banner | ✅ `SyncProgressBanner` on the dashboard |
 | Real remote D1 database | ✅ `koto_by_pingo` — ID `5a9c4ef0-dc81-4720-96aa-ec883cb34461` |
-| `CLERK_SECRET_KEY` in production | ✅ set through `wrangler secret put` |
+| Clerk verification in production | ✅ public JWKS of `https://clerk.pingoestudos.com`, no secret |
 | Worker deployed | ✅ `https://koto-by-pingo.lucas-hdo.workers.dev` |
 | Automatic sync (phase 2) | not implemented — today's sync is on demand (phase 1) |
 | Offline queue (phase 2) | not implemented |

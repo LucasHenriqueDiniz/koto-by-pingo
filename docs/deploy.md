@@ -30,7 +30,9 @@ The origin is written in three files, and the build checks the first two agree:
 
 `scripts/prerender.mjs` fails the build if a sitemap URL is on another origin than
 the canonical link in `index.html`. Moving the site again means changing all
-three, plus Search Console and AdSense.
+three, plus Search Console and AdSense, plus `SITE_ORIGINS` in
+`cloudflare/api/auth.ts`: the Worker takes session tokens only from the origins
+listed there (below).
 
 ## Why the wrangler config is not at the repo root
 
@@ -50,11 +52,15 @@ The app fetches `${VITE_API_BASE_URL}/api/...`. That variable is set on the
 **Pages project**, not in a file, because Vite inlines it at build time — so
 changing it requires a rebuild, not just a redeploy.
 
-The Worker keeps no list of allowed origins: `cloudflare/api/cors.ts` echoes the
+CORS keeps no list of allowed origins: `cloudflare/api/cors.ts` echoes the
 request's `Origin` back, and every route except the preflight needs a Clerk
-token anyway. So the site works the same from `japones.pingoestudos.com`,
-`koto-by-pingo.pages.dev` and a preview deployment, and moving the domain needed
-no Worker change.
+token anyway. The token is where the origin is checked. A session token minted
+in a browser names the page's origin in its `azp` claim, and `auth.ts` takes
+only `https://japones.pingoestudos.com`, `https://koto-by-pingo.pages.dev` and
+whatever the optional `EXTRA_AUTHORIZED_PARTIES` var adds (comma-separated). That
+list matters because the Clerk instance is shared: without it, a token minted on
+pingoestudos.com would be taken here too. A token with no `azp` passes, because a
+native app's may come without one.
 
 Leaving it empty is the failure worth knowing about. The request then goes to the
 app's own origin, where the SPA catch-all answers `200 text/html` for any path it
@@ -70,7 +76,7 @@ not a redeploy of the same artefact.
 
 | variable | value | what is missing without it |
 | --- | --- | --- |
-| `VITE_CLERK_PUBLISHABLE_KEY` | `pk_test_…` for the Clerk instance | accounts: no "Entrar", no sync |
+| `VITE_CLERK_PUBLISHABLE_KEY` | the `pk_live_…` of the family's production Clerk app "Pingo" | accounts: no "Entrar", no sync |
 | `VITE_API_BASE_URL` | the Worker's URL | progress sync only |
 
 A build without the Clerk key is the site with no accounts
@@ -88,18 +94,48 @@ a production build that loses the key still works, but shows no "Entrar". If
 the button disappears from the live site, check this variable first.
 
 The Clerk key is *publishable*: it ships in client JavaScript by design and is
-not a secret. The secret half, `CLERK_SECRET_KEY`, is on the Worker and never in
-a file.
+not a secret. Since December 2026 it is the key of the family's production Clerk
+app "Pingo" (Frontend API `https://clerk.pingoestudos.com`), the same key
+pingoestudos.com uses, so Pingo Japonês and pingoestudos.com share accounts: one
+sign-up works on both. Before that the site ran on "Koto", a Clerk development
+instance (`pk_test_…`). Its accounts do not carry over: progress synced under one
+stays in D1 under that old user id. The progress is still in the browser's
+localStorage, but a browser that already used the sync banner will not offer it
+again, because the "synced" flag (`koto:remote_sync`) is per browser, not per
+account.
+
+The key is set on the Pages project, never in a file. The Worker needs nothing
+from Clerk but public values (below).
 
 ## Bindings and secrets
 
 `DB` binds the `koto_by_pingo` D1 database, declared in the config with its id.
 Both migrations are already recorded in `d1_migrations`; the nine tables exist.
 
-`CLERK_SECRET_KEY` is a secret on the Worker, set through the dashboard or
-`wrangler secret put`. Without it `verifyToken` throws, `requireUserId` returns
-null, and every authenticated route answers 401 — indistinguishable from a
-missing Authorization header, so check the secret before debugging the client.
+No Clerk secret is needed in production. `cloudflare/api/auth.ts` verifies each
+session token against the public JWKS of the Pingo instance, picking the key by
+the token's `kid`, and checks RS256, `iss`, `exp` and `nbf` (5 seconds of clock
+skew) and `azp`. Two vars in `[vars]` in `cloudflare/wrangler.toml` drive it, both
+public and in git:
+
+| var | value |
+| --- | --- |
+| `CLERK_ISSUER` | `https://clerk.pingoestudos.com` |
+| `CLERK_JWKS_URL` | `https://clerk.pingoestudos.com/.well-known/jwks.json` |
+
+The Worker fetches the JWKS once per isolate and keeps it for ten minutes; a
+token with a `kid` it does not hold makes it fetch again, which is how a rotated
+key is picked up. A `CLERK_SECRET_KEY` left on the Worker from the Koto days is
+never read while `CLERK_ISSUER` is set, and can be deleted. Only when
+`CLERK_ISSUER` is empty does `auth.ts` fall back to `CLERK_SECRET_KEY`, which is
+how a local `wrangler dev` checks tokens of the Koto development instance
+(`cloudflare/README.md`).
+
+Every failure answers 401, indistinguishable from a missing Authorization
+header: a token from another instance, an expired one, one minted on an origin
+not in the list above, or a JWKS the Worker cannot reach. When the client sends a
+token and still gets 401, decode the token (its payload is plain base64) and
+compare `iss` and `azp` with the lists above before debugging the client.
 
 ## The mockup sandbox is not published, and that is a decision
 

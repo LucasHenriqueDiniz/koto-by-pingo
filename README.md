@@ -34,7 +34,8 @@ pnpm --filter @workspace/koto run dev
 ```
 
 The app runs without any key: it is then the site with no accounts, which is all a drill needs. To
-work on sign-in, put the Clerk publishable key in `artifacts/koto/.env.local`, which git ignores:
+work on sign-in, put the publishable key of the Koto development instance in
+`artifacts/koto/.env.local`, which git ignores (the production instance, "Pingo", refuses `localhost`):
 
 ```
 VITE_CLERK_PUBLISHABLE_KEY=pk_test_...

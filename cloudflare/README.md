@@ -23,10 +23,9 @@ To set up another Cloudflare account:
    ```bash
    npx wrangler d1 migrations apply koto_by_pingo --remote
    ```
-3. Set the Clerk secret (needed to validate the session tokens):
-   ```bash
-   npx wrangler secret put CLERK_SECRET_KEY
-   ```
+3. Point `CLERK_ISSUER` and `CLERK_JWKS_URL` in `[vars]` at the Clerk instance whose sessions the
+   Worker takes. No Clerk secret is needed: the tokens are verified against the instance's public
+   JWKS (`api/auth.ts`, and `docs/deploy.md` for the production values).
 
 ## Structure
 
@@ -36,7 +35,10 @@ To set up another Cloudflare account:
 - `migrations/0002_word_progress_and_preferences.sql` — per-word progress, kana attempt
   metadata (mode/group/skipped) and user preferences
 - `api/index.ts` — the Worker entrypoint (router)
-- `api/auth.ts` — Clerk token validation (`@clerk/backend`) and the user upsert
+- `api/auth.ts` — Clerk session-token verification against the instance's public JWKS (`jose`),
+  with a `CLERK_SECRET_KEY` fallback for local development, and the user upsert
+- `api/auth.test.ts` — signs real RS256 tokens with a key made for the run and checks what
+  `auth.ts` takes and refuses, with no network: `pnpm --filter @workspace/cloudflare-api run test`
 - `api/schemas.ts` — the request shapes, as Zod schemas; the TypeScript types are inferred
   from them, so there is one definition rather than an interface and a separate check
 - `api/validation.ts` — runs a body through a schema and shapes the 400
@@ -81,11 +83,31 @@ pnpm --filter @workspace/cloudflare-api run dev
 It answers at `http://127.0.0.1:8787`, with the local database. Without credentials every route
 answers 401; the development-only bypass below is the way in without a Clerk session.
 
+### Clerk sessions in local development
+
+`[vars]` carries the production issuer, so a local `wrangler dev` verifies tokens of the Pingo
+instance exactly as production does. A local site signed in on the Koto development instance
+needs `cloudflare/.dev.vars` (gitignored) to say so instead:
+
+```bash
+CLERK_ISSUER = ""                                  # empty: fall back to the secret key below
+CLERK_SECRET_KEY = "sk_test_..."                   # the Koto development instance's secret key
+EXTRA_AUTHORIZED_PARTIES = "http://localhost:5173" # the dev server's origin, as the token's azp
+```
+
+`.dev.vars` overrides `[vars]`, and an empty `CLERK_ISSUER` counts as none, so `auth.ts` verifies
+with the secret key. The `azp` rule still applies, which is what the third line is for. To skip the
+secret altogether, set `CLERK_ISSUER` to the development instance's Frontend API
+(`https://<name>.clerk.accounts.dev`) and `CLERK_JWKS_URL` to its `/.well-known/jwks.json`.
+
 ## Origins
 
-There is no allowlist: `api/cors.ts` answers every request with the caller's own `Origin`, so the
-site works from `https://japones.pingoestudos.com`, from `koto-by-pingo.pages.dev` and from a Pages
-preview alike. What guards the data is the Clerk token every route needs, not the origin.
+CORS has no allowlist: `api/cors.ts` answers every request with the caller's own `Origin`. What
+guards the data is the Clerk token every route needs, and the token names the origin it was
+minted on in `azp`. `api/auth.ts` takes `https://japones.pingoestudos.com`,
+`https://koto-by-pingo.pages.dev` and the origins in the optional `EXTRA_AUTHORIZED_PARTIES` var
+(comma-separated), plus tokens with no `azp`, as a native app may send. The Clerk instance is
+shared with pingoestudos.com, so without this list its tokens would be taken here too.
 
 ## How the app uses it
 
