@@ -10,6 +10,7 @@ import { AnswerBar, NextButton, useFeedbackTitle } from '../components/practice/
 import { Sticker } from '../components/practice/Sticker';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useJlptList } from '../hooks/useJlptList';
+import type { Tone } from '../constants/tones';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
@@ -278,7 +279,8 @@ function QuizRound({
 /** /vocabulario/jlpt/:level/estudar — learn a level's words and kanji ten at a time, then review them on a Leitner schedule. */
 export function JlptStudyPage() {
   const params = useParams<{ level: string }>();
-  const strings = useStrings().jlpt;
+  const allStrings = useStrings();
+  const strings = allStrings.jlpt;
   const t = strings.study;
   const { locale } = useLocale();
   const level = isJlptListLevel(params.level) ? params.level : undefined;
@@ -303,9 +305,9 @@ export function JlptStudyPage() {
 
   if (!level || !summary) {
     return (
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center space-y-3">
-        <h1 className="font-heading text-2xl font-bold text-foreground">{strings.list.notFoundTitle}</h1>
-        <p className="text-sm text-(--color-text-secondary)">{strings.list.notFoundBody}</p>
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center grid gap-3 justify-items-center">
+        <h1 className="pg-h2">{strings.list.notFoundTitle}</h1>
+        <p className="pg-lead">{strings.list.notFoundBody}</p>
       </div>
     );
   }
@@ -333,14 +335,14 @@ export function JlptStudyPage() {
   let body: ReactNode;
   if (!data) {
     body = failed ? (
-      <div className="py-12 text-center space-y-3">
-        <p className="text-sm text-(--color-text-secondary)">{strings.list.loadError}</p>
-        <button type="button" onClick={retry} className="px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-bold">
+      <div className="py-12 text-center grid gap-3 justify-items-center">
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{strings.list.loadError}</p>
+        <button type="button" onClick={retry} className="pg-btn pg-btn-sky pg-btn-small">
           {strings.list.retry}
         </button>
       </div>
     ) : (
-      <p className="py-12 text-center text-sm text-(--color-text-secondary)" role="status">{strings.list.loading}</p>
+      <p className="py-12 text-center text-[15px] font-semibold text-(--color-text-secondary)" role="status">{strings.list.loading}</p>
     );
   } else if (phase.kind === 'show') {
     return (
@@ -381,15 +383,20 @@ export function JlptStudyPage() {
       </section>
     );
   } else {
-    const statItems: [string, number][] = [
-      [t.stats.learned, stats.learned],
-      [t.stats.started, stats.started],
-      [t.stats.due, stats.due],
-      [t.stats.unseen, stats.total - stats.started],
+    const statItems: [string, number, Tone | undefined][] = [
+      [t.stats.learned, stats.learned, 'green'],
+      [t.stats.started, stats.started, 'sky'],
+      [t.stats.due, stats.due, 'beak'],
+      [t.stats.unseen, stats.total - stats.started, undefined],
     ];
     body = (
-      <div className="space-y-6">
-        <div role="tablist" className="inline-flex bg-card border border-border rounded-full p-1 gap-0.5">
+      <section className="pg-panel" aria-labelledby="study-deck-title">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="study-deck-title" className="pg-panel-title">
+            <MaterialIcon name="style" filled size={26} className="text-pg-grape" />
+            {t.decks[deck]}
+          </h2>
+        <div role="tablist" className="flex gap-2">
           {(['words', 'kanji'] as const).map(id => (
             <button
               key={id}
@@ -397,21 +404,20 @@ export function JlptStudyPage() {
               role="tab"
               aria-selected={deck === id}
               onClick={() => setDeck(id)}
-              className={`px-4 py-2 rounded-full text-sm whitespace-nowrap transition-colors ${
-                deck === id ? 'bg-primary text-primary-foreground font-extrabold' : 'text-(--color-text-secondary) font-semibold hover:text-foreground'
-              }`}
+              className="pg-chip whitespace-nowrap"
               data-testid={`study-deck-${id}`}
             >
               {t.decks[id]}
             </button>
           ))}
         </div>
+        </div>
 
-        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {statItems.map(([name, value]) => (
-            <div key={name} className="bg-card border border-card-border rounded-2xl px-4 py-3">
-              <dt className="text-xs font-semibold text-(--color-text-secondary)">{name}</dt>
-              <dd className="font-heading text-2xl font-bold text-foreground">{value}</dd>
+        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {statItems.map(([name, value, tone]) => (
+            <div key={name} className="pg-tile" data-tone={tone}>
+              <dd className="order-1 text-[24px] font-black leading-tight tabular-nums text-(--tone-ink,inherit)">{value}</dd>
+              <dt className="order-2 text-[12px] font-extrabold text-(--color-text-secondary)">{name}</dt>
             </div>
           ))}
         </dl>
@@ -421,7 +427,7 @@ export function JlptStudyPage() {
             type="button"
             disabled={due.length === 0}
             onClick={() => setPhase({ kind: 'quiz', items: pick(due), startedAt: new Date().toISOString(), learning: false })}
-            className="px-6 py-3 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+            className="pg-btn pg-btn-primary"
             data-testid="study-review"
           >
             {t.review(due.length)}
@@ -430,30 +436,39 @@ export function JlptStudyPage() {
             <button
               type="button"
               onClick={() => setPhase({ kind: 'show', items: pick(fresh) })}
-              className="px-6 py-3 rounded-full border border-border bg-background font-bold text-sm text-foreground hover:border-primary hover:text-primary transition-colors"
+              className="pg-btn pg-btn-sky"
               data-testid="study-learn"
             >
               {t.learnNew(fresh.length)}
             </button>
           ) : (
-            <p className="text-sm text-(--color-text-secondary) self-center">{t.allStarted}</p>
+            <p className="text-[15px] font-semibold text-(--color-text-secondary) self-center">{t.allStarted}</p>
           )}
         </div>
 
-        <div className="max-w-3xl space-y-2 text-sm text-(--color-text-secondary) leading-relaxed">
+        <div className="grid gap-2 rounded-[18px] border-2 border-pg-line bg-pg-ice p-4 text-[15px] font-medium text-(--color-text-secondary) leading-relaxed">
           <p>{t.howItWorks}</p>
           <p>{t.localOnly}</p>
         </div>
-      </div>
+      </section>
     );
   }
 
   return (
     <div>
-      <PageHeader title={t.title(label)} description={t.description} />
-      <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+      <PageHeader
+        title={t.title(label)}
+        description={t.description}
+        crumbs={[
+          { label: allStrings.common.nav.home, href: '/' },
+          { label: allStrings.common.nav.vocabulary, href: '/vocabulario' },
+          { label: `JLPT ${label}`, href: `/vocabulario/jlpt/${level}` },
+          { label: strings.list.studyLink },
+        ]}
+      />
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page pg-page-narrow">
         {body}
-        <Link href={`/vocabulario/jlpt/${level}`} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+        <Link href={`/vocabulario/jlpt/${level}`} className="pg-chip hover:border-pg-sky-line w-fit">
           <MaterialIcon name="list_alt" size={16} />
           {t.backToList(label)}
         </Link>

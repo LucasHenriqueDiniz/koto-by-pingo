@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
+import type { Tone } from '../constants/tones';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { vocabulary, categories, categoryLabel } from '../data/vocabulary';
 import type { VocabularyTrainingMode, VocabularyWord } from '../types/vocabulary';
@@ -30,6 +31,9 @@ interface ModeMeta {
   value: VocabularyTrainingMode;
   icon: MaterialIconName;
 }
+
+/** A tone per mode, as on the Kana and Kanji hubs. */
+const MODE_TONES: Tone[] = ['sky', 'grape', 'beak', 'green'];
 
 const MODE_CARDS: ModeMeta[] = [
   { value: 'flashcards', icon: 'style' },
@@ -255,77 +259,73 @@ export function VocabularyPage() {
 
   return (
     <div>
-      <PageHeader title={train.title} description={train.description}>
+      <PageHeader
+        title={train.title}
+        description={train.description}
+        crumbs={[
+          { label: strings.common.nav.home, href: '/' },
+          { label: strings.common.nav.vocabulary, href: '/vocabulario' },
+          { label: strings.common.nav.vocabularyTraining },
+        ]}
+      >
         <button
+          type="button"
           onClick={() => setShowConfig(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-card text-foreground text-sm font-medium hover:bg-muted transition-colors"
+          className="pg-btn"
           data-testid="vocab-configure-header"
         >
-          <MaterialIcon name="tune" size={18} />
+          <MaterialIcon name="tune" size={20} />
           {train.settings}
         </button>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-7">
-        <AdSlot slot="banner" />
-
-        {/* Training modes — Kana-style cards */}
-        <section>
-          <h2 className="font-heading text-xl font-bold text-foreground mb-4">{train.modesTitle}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {MODE_CARDS.map(mc => (
-              <button
-                key={mc.value}
-                onClick={() => startMode(mc.value)}
-                className="text-left bg-card border border-border rounded-2xl p-5 flex flex-col gap-3.5 hover:border-primary hover:shadow-sm hover:-translate-y-0.5 transition-all"
-                data-testid={`vocab-mode-${mc.value}`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-xl bg-accent flex items-center justify-center text-primary flex-shrink-0">
-                    <MaterialIcon name={mc.icon} filled size={22} />
-                  </div>
-                  <span className="text-[11px] font-bold text-(--color-text-secondary) bg-background border border-border px-2 py-0.5 rounded-full">{train.modes[mc.value].tag}</span>
-                </div>
-                <div>
-                  <h3 className="font-heading text-base font-bold text-foreground mb-0.5">{train.modes[mc.value].title}</h3>
-                  <p className="text-xs text-(--color-text-secondary) leading-relaxed">{train.modes[mc.value].desc}</p>
-                </div>
-                <div className="flex items-center gap-1 text-primary text-sm font-bold">
-                  {train.practice}<MaterialIcon name="arrow_forward" size={16} />
-                </div>
-              </button>
-            ))}
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+        {/* The words in play, in the family's tone tiles. */}
+        <section className="grid grid-cols-3 gap-2.5">
+          <div className="pg-tile" data-tone="sky">
+            <strong>{words.length}</strong>
+            <span>{train.stats.available}</span>
+          </div>
+          <div className="pg-tile" data-tone="beak">
+            <strong>{stats.weak}</strong>
+            <span>{train.stats.weak}</span>
+          </div>
+          <div className="pg-tile" data-tone="green">
+            <strong>{stats.mastered}</strong>
+            <span>{train.stats.mastered}</span>
           </div>
         </section>
 
-        {/* Stats row (real) */}
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div className="bg-card border border-border rounded-2xl p-5 flex items-center gap-4">
-            <div className="w-10 h-10 bg-accent rounded-xl flex items-center justify-center text-primary flex-shrink-0">
-              <MaterialIcon name="menu_book" filled size={22} />
-            </div>
-            <div>
-              <div className="font-heading text-2xl font-extrabold text-foreground">{words.length}</div>
-              <div className="text-xs text-(--color-text-secondary) font-semibold mt-0.5">{train.stats.available}</div>
-            </div>
-          </div>
-          <div className="bg-card border border-border rounded-2xl p-5 flex items-center gap-4">
-            <div className="w-10 h-10 bg-accent rounded-xl flex items-center justify-center text-primary flex-shrink-0">
-              <MaterialIcon name="bolt" filled size={22} />
-            </div>
-            <div>
-              <div className="font-heading text-2xl font-extrabold text-foreground">{stats.weak}</div>
-              <div className="text-xs text-(--color-text-secondary) font-semibold mt-0.5">{train.stats.weak}</div>
-            </div>
-          </div>
-          <div className="bg-card border border-border rounded-2xl p-5 flex items-center gap-4">
-            <div className="w-10 h-10 bg-[hsl(var(--tertiary))]/15 rounded-xl flex items-center justify-center text-[hsl(var(--tertiary))] flex-shrink-0">
-              <MaterialIcon name="check_circle" filled size={22} />
-            </div>
-            <div>
-              <div className="font-heading text-2xl font-extrabold text-[hsl(var(--tertiary))]">{stats.mastered}</div>
-              <div className="text-xs text-(--color-text-secondary) font-semibold mt-0.5">{train.stats.mastered}</div>
-            </div>
+        <AdSlot slot="banner" />
+
+        <section aria-labelledby="vocab-modes">
+          <h2 id="vocab-modes" className="pg-section-title mb-4">{train.modesTitle}</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {MODE_CARDS.map((mc, i) => (
+              <button
+                key={mc.value}
+                type="button"
+                onClick={() => startMode(mc.value)}
+                className="pg-card-link text-left p-4 sm:p-5 mb-1 grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-1 items-center sm:items-stretch gap-3"
+                data-tone={MODE_TONES[i % MODE_TONES.length]}
+                data-testid={`vocab-mode-${mc.value}`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="pg-icon-box">
+                    <MaterialIcon name={mc.icon} filled size={24} />
+                  </span>
+                  <span className="pg-chip text-[11px] px-2.5 py-0.5 max-sm:hidden">{train.modes[mc.value].tag}</span>
+                </div>
+                <div>
+                  <h3 className="text-[17px] sm:text-[18px] font-black text-foreground leading-tight">{train.modes[mc.value].title}</h3>
+                  <p className="text-[14px] font-semibold text-(--color-text-secondary) leading-snug mt-0.5">{train.modes[mc.value].desc}</p>
+                </div>
+                <span className="sm:mt-auto flex items-center gap-1 text-[14px] font-black uppercase tracking-wide text-pg-sky-ink">
+                  <span className="max-sm:hidden">{train.practice}</span>
+                  <MaterialIcon name="arrow_forward" size={20} />
+                </span>
+              </button>
+            ))}
           </div>
         </section>
       </div>

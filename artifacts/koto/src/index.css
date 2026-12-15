@@ -607,14 +607,14 @@
     line-height: 1.1;
   }
 
+  /* The label wraps rather than being cut: the Portuguese ones run long on a phone. */
   .pg-tile > span {
-    overflow: hidden;
     color: hsl(var(--text-secondary));
     font-size: 12px;
     font-weight: 800;
     line-height: 1.3;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 
   .pg-chip {
@@ -1508,9 +1508,12 @@
   }
 
   /* A selectable chip: a button with aria-pressed, sky when on. */
-  .pg-chip[aria-pressed] { cursor: pointer; min-height: 36px; }
-  .pg-chip[aria-pressed]:hover { border-color: var(--pg-sky-line); }
-  .pg-chip[aria-pressed='true'] {
+  .pg-chip[aria-pressed],
+  .pg-chip[role='tab'] { cursor: pointer; min-height: 36px; }
+  .pg-chip[aria-pressed]:hover,
+  .pg-chip[role='tab']:hover { border-color: var(--pg-sky-line); }
+  .pg-chip[aria-pressed='true'],
+  .pg-chip[aria-selected='true'] {
     border-color: var(--pg-sky-line);
     background: var(--pg-sky-wash);
     color: var(--pg-sky-ink);

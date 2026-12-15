@@ -45,6 +45,10 @@ export const vocabulary: typeof source = {
     clearFilters: 'Clear filters',
     previousPage: 'Previous page',
     nextPage: 'Next page',
+    levelLabel: 'Level',
+    categoryLabel: 'Category',
+    viewLabel: 'View',
+    pagesLabel: 'Pages',
   },
   wordList: {
     mastery: 'Mastery',
