@@ -191,7 +191,9 @@ export function PathPage() {
                 </div>
 
                 {level.steps.length > 0 && (
-                  <ol className="mx-auto grid max-w-md gap-7">
+                  // The side padding is the widest swing of the zigzag (68px, 0.55 of it on a phone), so a
+                  // shifted row stays inside the column instead of pushing the page sideways.
+                  <ol className="mx-auto grid max-w-lg gap-7 px-[38px] sm:px-[68px]">
                     {level.steps.map((step, i) => {
                       const status = statuses[step.id];
                       const isNext = next?.step.id === step.id;
