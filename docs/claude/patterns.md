@@ -31,7 +31,10 @@ on every size. `/` uses the shell without the side navigation (`<AppLayout sideN
 outside it.
 
 While a session is active (`useRegisterActiveSession`), the sidebar collapses, the footer hides and the nav asks
-before leaving.
+before leaving. A session that takes the whole page registers with `{ focus: true }`: on a phone the shell then
+hides the top bar and the tab bar (`data-focus` on its root), the page renders a `<SessionBar>` in their place,
+and the answer bar is fixed to the bottom of the screen. The trainers, the vocabulary modes, the JLPT study
+rounds and the placement test do; a practice inside a page (a lesson's quiz, a kana step) does not.
 
 ## Progress criteria
 
@@ -74,6 +77,24 @@ under `kana.modes` in both catalogues, and an entry in the `KANA_MODES` array of
 catches all of them except the last, which just leaves the mode out of the selector.
 
 Vocabulary modes are the four in `VocabularyTrainingMode`, one component each in `components/vocabulary/`.
+
+### Practice screens
+
+Every screen that asks something is built from `components/practice/`, so they all look like a question of
+pingoestudos.com:
+
+- `PracticeLayout` (the column and the rail), `PracticeHead` (crumbs, chips, title), `SessionCard` and
+  `PingoTip` for the rail, `SessionBar` for a focused session on a phone.
+- `ChoiceList` for the options: one tap answers (drills stay fast; the family's "select, then Verificar" is
+  not used here), A–F or 1–6 pick from the keyboard, and the marks come from `selectedId` and `correctId`.
+  `PairBoard` is the two columns of a matching mode.
+- `AnswerBar` under them, with `NextButton` (focused, so Enter moves on) and `useFeedbackTitle` for the
+  family's "Mandou bem!" or "Quase lá!". Its container must leave the bar room at the sides: use
+  `px-[var(--pg-gutter)]`, which the bar's negative margins match.
+- `SessionStats` under a trainer: attempts, right answers and accuracy.
+
+The copy they share is the `practice` catalogue (`strings/pt-BR/practice.ts`): the feedback titles, the
+hints and one Pingo tip per kind of screen.
 
 ## Learning path
 

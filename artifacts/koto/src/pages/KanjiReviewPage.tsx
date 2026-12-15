@@ -61,9 +61,9 @@ export function KanjiReviewPage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <h2 className="font-heading text-lg font-bold text-foreground">
-                {`${review.weakTitle} `}<span className="text-[--color-text-secondary] font-normal text-base">({weakItems.length})</span>
+                {`${review.weakTitle} `}<span className="text-(--color-text-secondary) font-normal text-base">({weakItems.length})</span>
               </h2>
-              <p className="text-xs text-[--color-text-secondary] mt-0.5">
+              <p className="text-xs text-(--color-text-secondary) mt-0.5">
                 {review.weakRule}
               </p>
             </div>
@@ -103,9 +103,9 @@ export function KanjiReviewPage() {
         <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground">
-              {`${review.neverSeenTitle} `}<span className="text-[--color-text-secondary] font-normal text-base">({neverSeenItems.length})</span>
+              {`${review.neverSeenTitle} `}<span className="text-(--color-text-secondary) font-normal text-base">({neverSeenItems.length})</span>
             </h2>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">{review.neverSeenRule}</p>
+            <p className="text-xs text-(--color-text-secondary) mt-0.5">{review.neverSeenRule}</p>
           </div>
           {neverSeenItems.length === 0 ? (
             <p className="text-sm text-muted-foreground">{review.neverSeenEmpty}</p>
@@ -126,9 +126,9 @@ export function KanjiReviewPage() {
         <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground">
-              {`${review.masteredTitle} `}<span className="text-[--color-text-secondary] font-normal text-base">({masteredItems.length})</span>
+              {`${review.masteredTitle} `}<span className="text-(--color-text-secondary) font-normal text-base">({masteredItems.length})</span>
             </h2>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">{review.masteredRule}</p>
+            <p className="text-xs text-(--color-text-secondary) mt-0.5">{review.masteredRule}</p>
           </div>
           {masteredItems.length === 0 ? (
             <p className="text-sm text-muted-foreground">{review.masteredEmpty}</p>

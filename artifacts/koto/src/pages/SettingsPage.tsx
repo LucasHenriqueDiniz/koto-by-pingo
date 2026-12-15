@@ -77,13 +77,13 @@ export function SettingsPage() {
           <div className="flex-1 text-center sm:text-left min-w-0">
             <h2 className="font-heading text-xl font-bold text-foreground truncate">{displayName}</h2>
             {isAuthenticated && user?.email ? (
-              <p className="text-sm text-[--color-text-secondary] truncate mb-3">{user.email}</p>
+              <p className="text-sm text-(--color-text-secondary) truncate mb-3">{user.email}</p>
             ) : (
-              <p className="text-sm text-[--color-text-secondary] mb-3">{t.profile.localOnly}</p>
+              <p className="text-sm text-(--color-text-secondary) mb-3">{t.profile.localOnly}</p>
             )}
             <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
               <span className="bg-accent text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/30">{t.profile.levelBadge}</span>
-              <span className="bg-muted text-[--color-text-secondary] text-xs font-bold px-3 py-1 rounded-full">{t.profile.localBadge}</span>
+              <span className="bg-muted text-(--color-text-secondary) text-xs font-bold px-3 py-1 rounded-full">{t.profile.localBadge}</span>
             </div>
           </div>
 
@@ -114,7 +114,7 @@ export function SettingsPage() {
                     key={min}
                     onClick={() => patch({ dailyGoalMinutes: min })}
                     className={`flex-1 py-1.5 rounded-md text-xs font-bold transition-colors ${
-                      settings.dailyGoalMinutes === min ? 'bg-primary text-primary-foreground' : 'text-[--color-text-secondary] hover:text-foreground'
+                      settings.dailyGoalMinutes === min ? 'bg-primary text-primary-foreground' : 'text-(--color-text-secondary) hover:text-foreground'
                     }`}
                     data-testid={`goal-${min}`}
                   >
@@ -148,7 +148,7 @@ export function SettingsPage() {
                       key={opt.value}
                       onClick={() => patch({ theme: opt.value })}
                       className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-md text-xs font-bold transition-colors ${
-                        active ? 'bg-card shadow-sm text-foreground' : 'text-[--color-text-secondary] hover:text-foreground'
+                        active ? 'bg-card shadow-sm text-foreground' : 'text-(--color-text-secondary) hover:text-foreground'
                       }`}
                       data-testid={`theme-${opt.value}`}
                     >
@@ -191,7 +191,7 @@ export function SettingsPage() {
                       key={option}
                       onClick={() => chooseLanguage(option)}
                       className={`flex-1 flex items-center justify-center px-1.5 py-2 rounded-md text-xs font-bold text-center leading-tight transition-colors ${
-                        active ? 'bg-card shadow-sm text-foreground' : 'text-[--color-text-secondary] hover:text-foreground'
+                        active ? 'bg-card shadow-sm text-foreground' : 'text-(--color-text-secondary) hover:text-foreground'
                       }`}
                       lang={option === 'auto' ? undefined : option}
                       aria-pressed={active}
@@ -202,7 +202,7 @@ export function SettingsPage() {
                   );
                 })}
               </div>
-              <p className="text-xs text-[--color-text-secondary] mt-2">{t.language.autoHint}</p>
+              <p className="text-xs text-(--color-text-secondary) mt-2">{t.language.autoHint}</p>
             </div>
           </section>
 
@@ -213,7 +213,7 @@ export function SettingsPage() {
               href="/progresso"
               className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary hover:bg-accent transition-colors"
             >
-              <MaterialIcon name="trending_up" size={20} className="text-[--color-text-secondary]" />
+              <MaterialIcon name="trending_up" size={20} className="text-(--color-text-secondary)" />
               {t.account.progressLink}
             </Link>
             <SignedIn>
@@ -227,7 +227,7 @@ export function SettingsPage() {
                 href="/entrar"
                 className="flex items-center gap-3 px-4 py-3.5 bg-background border border-border rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary hover:bg-accent transition-colors"
               >
-                <MaterialIcon name="login" size={20} className="text-[--color-text-secondary]" />
+                <MaterialIcon name="login" size={20} className="text-(--color-text-secondary)" />
                 {t.account.signInToSync}
               </Link>
             </SignInOffer>

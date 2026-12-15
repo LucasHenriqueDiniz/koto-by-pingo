@@ -35,11 +35,6 @@ export const kana: typeof source = {
     groups: 'Groups',
     onlyWeak: 'Tricky ones only',
   },
-  sessionStats: {
-    attempts: 'attempts',
-    correct: 'correct',
-    accuracy: 'accuracy',
-  },
   grid: {
     neverSeen: 'never seen',
   },
@@ -64,10 +59,6 @@ export const kana: typeof source = {
   },
   trainer: {
     noItems: 'No characters available for this filter.',
-    correctContinue: 'Correct! Keep going.',
-    almostBefore: 'Almost. The answer was ',
-    almostAfter: '.',
-    next: 'Next',
     check: 'Check',
     playSound: 'Play the sound',
   },
@@ -76,6 +67,8 @@ export const kana: typeof source = {
     reveal: 'Show answer',
     gotIt: 'Got it',
     missedIt: 'Missed it',
+    frontHint: 'Think of the reading, then flip the card.',
+    backHint: 'So, did you get it?',
   },
   listening: {
     prompt: 'Listen and pick the right kana',
@@ -100,21 +93,22 @@ export const kana: typeof source = {
     showHint: 'Show hint',
     countsAsWrong: 'counts as wrong',
     practiced: 'practiced ',
+    draw: 'Draw the kana for',
     drawFromMemory: 'Draw this kana from memory.',
     skip: 'Skip',
-    markPracticed: 'Mark as practiced',
+    markPracticed: 'Done',
   },
   typing: {
     prompt: 'Type the romaji for this kana',
     reading: 'Reading: ',
     dontKnow: "I don't know",
+    hint: 'Type the reading and check.',
   },
   wordBuilder: {
     noWords: 'No words available for this filter.',
     buildPrompt: 'Build the word: ',
     showHint: 'Show hint (romaji)',
-    correct: 'Correct!',
-    wrong: (word: string, romaji: string) => `Almost. The answer was ${word} (${romaji}).`,
+    hint: 'Tap the kana in the right order and check.',
     nextWord: 'Next word',
   },
   hub: {

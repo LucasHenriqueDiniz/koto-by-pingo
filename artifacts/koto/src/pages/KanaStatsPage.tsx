@@ -69,7 +69,7 @@ export function KanaStatsPage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <p className="text-sm font-bold text-foreground">{page.resetTitle}</p>
-              <p className="text-xs text-[--color-text-secondary] mt-0.5">{page.resetDescription}</p>
+              <p className="text-xs text-(--color-text-secondary) mt-0.5">{page.resetDescription}</p>
             </div>
             <div className="flex items-center gap-2">
               {confirmReset && (

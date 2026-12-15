@@ -29,15 +29,15 @@ function KanaCard({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaI
   const mnemonic = KANA_MNEMONICS[item.id];
   const example = item.examples?.[0];
   return (
-    <li className="bg-background border border-border rounded-xl p-4 flex gap-4" data-testid={`path-kana-${item.id}`}>
+    <li className="pg-card p-4 flex gap-4" data-testid={`path-kana-${item.id}`}>
       <div className="flex flex-col items-center gap-1 flex-shrink-0 w-16">
-        <span className="font-japanese text-5xl leading-none text-foreground">{item.character}</span>
-        <span className="font-mono text-sm font-semibold text-[--color-text-secondary]">{item.romaji}</span>
+        <span lang="ja" className="font-japanese text-5xl leading-none text-foreground">{item.character}</span>
+        <span className="font-mono text-sm font-bold text-(--color-text-secondary)">{item.romaji}</span>
       </div>
       <div className="min-w-0 flex-1 space-y-1.5">
-        {mnemonic && <p className="text-sm text-foreground leading-relaxed">{mnemonic}</p>}
+        {mnemonic && <p className="text-[15px] font-semibold text-foreground leading-relaxed">{mnemonic}</p>}
         {example && (
-          <p className="text-xs text-[--color-text-secondary]">
+          <p className="text-[13px] font-semibold text-(--color-text-secondary)">
             {t.example}: <span className="font-japanese text-sm text-foreground">{example.word}</span> ({example.reading},{' '}
             {locale === 'en' ? example.meaningEn : example.meaningPt})
           </p>
@@ -45,7 +45,7 @@ function KanaCard({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaI
         <button
           type="button"
           onClick={() => onStrokes(item)}
-          className="text-xs font-semibold text-primary inline-flex items-center gap-1 hover:underline"
+          className="text-sm font-extrabold text-pg-sky-ink inline-flex items-center gap-1 hover:underline"
         >
           <MaterialIcon name="stylus" size={16} />
           {t.strokes}
@@ -61,9 +61,9 @@ function KanaTile({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaI
   // Stroke data is per character; a combination such as きゃ is two of them, so it gets no animation.
   if ([...item.character].length > 1) {
     return (
-      <li className="bg-background border border-border rounded-xl py-3 flex flex-col items-center gap-1" data-testid={`path-kana-${item.id}`}>
-        <span className="font-japanese text-3xl leading-none">{item.character}</span>
-        <span className="font-mono text-xs font-semibold text-[--color-text-secondary]">{item.romaji}</span>
+      <li className="pg-card py-3 flex flex-col items-center gap-1" data-testid={`path-kana-${item.id}`}>
+        <span lang="ja" className="font-japanese text-3xl leading-none">{item.character}</span>
+        <span className="font-mono text-xs font-bold text-(--color-text-secondary)">{item.romaji}</span>
       </li>
     );
   }
@@ -72,12 +72,12 @@ function KanaTile({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaI
       <button
         type="button"
         onClick={() => onStrokes(item)}
-        className="w-full bg-background border border-border rounded-xl py-3 flex flex-col items-center gap-1 hover:border-primary transition-colors"
+        className="pg-card w-full py-3 flex flex-col items-center gap-1 hover:border-pg-sky-line transition-colors"
         aria-label={t.strokesOf(item.character)}
         data-testid={`path-kana-${item.id}`}
       >
-        <span className="font-japanese text-3xl leading-none">{item.character}</span>
-        <span className="font-mono text-xs font-semibold text-[--color-text-secondary]">{item.romaji}</span>
+        <span lang="ja" className="font-japanese text-3xl leading-none">{item.character}</span>
+        <span className="font-mono text-xs font-bold text-(--color-text-secondary)">{item.romaji}</span>
       </button>
     </li>
   );
@@ -115,7 +115,7 @@ export function KanaStepContent({ step, onProgress }: KanaStepContentProps) {
       <LessonBlocks blocks={step.intro} />
 
       <section className="space-y-3" aria-labelledby="path-kana-heading">
-        <h2 id="path-kana-heading" className="font-heading text-lg font-bold">
+        <h2 id="path-kana-heading" className="pg-panel-title">
           {t.characters}
         </h2>
         {withMnemonic.length > 0 && (
@@ -135,10 +135,10 @@ export function KanaStepContent({ step, onProgress }: KanaStepContentProps) {
       </section>
 
       <section className="space-y-4" aria-labelledby="path-practice-heading">
-        <h2 id="path-practice-heading" className="font-heading text-lg font-bold">
+        <h2 id="path-practice-heading" className="pg-panel-title">
           {t.practiceHeading}
         </h2>
-        <p className="text-sm text-[--color-text-secondary] leading-relaxed">{t.practiceIntro}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary) leading-relaxed">{t.practiceIntro}</p>
 
         <div className="flex flex-wrap gap-2" role="tablist">
           {PRACTICE_MODES.map(m => (
@@ -148,9 +148,8 @@ export function KanaStepContent({ step, onProgress }: KanaStepContentProps) {
               role="tab"
               aria-selected={mode === m}
               onClick={() => setMode(m)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
-                mode === m ? 'bg-primary text-primary-foreground border-primary' : 'bg-background border-border hover:border-primary'
-              }`}
+              className="pg-chip cursor-pointer"
+              data-tone={mode === m ? 'sky' : undefined}
               data-testid={`path-mode-${m}`}
             >
               {t.modes[m]}
@@ -159,14 +158,12 @@ export function KanaStepContent({ step, onProgress }: KanaStepContentProps) {
         </div>
 
         {practising ? (
-          <div className="space-y-4">
-            <div className="bg-card border border-border rounded-3xl shadow-sm p-6 sm:p-8">
-              <ModeComponent key={mode} items={items} />
-            </div>
+          <div className="grid gap-4">
+            <ModeComponent key={mode} items={items} />
             <button
               type="button"
               onClick={() => setPractising(false)}
-              className="px-6 py-3 rounded-full border border-border bg-background font-bold text-sm hover:border-primary hover:text-primary transition-colors"
+              className="pg-btn pg-btn-ghost justify-self-start"
               data-testid="path-practice-stop"
             >
               {t.stopPractice}
@@ -176,7 +173,7 @@ export function KanaStepContent({ step, onProgress }: KanaStepContentProps) {
           <button
             type="button"
             onClick={() => setPractising(true)}
-            className="px-6 py-3 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
+            className="pg-btn pg-btn-primary"
             data-testid="path-practice-start"
           >
             {t.startPractice}

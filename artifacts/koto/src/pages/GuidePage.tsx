@@ -23,7 +23,7 @@ function Block({ block }: { block: GuideBlock }) {
       return (
         <div className="overflow-x-auto border border-border rounded-xl">
           <table className="w-full text-sm text-left">
-            {block.caption && <caption className="caption-top text-xs text-[--color-text-secondary] px-4 pt-3 text-left">{block.caption}</caption>}
+            {block.caption && <caption className="caption-top text-xs text-(--color-text-secondary) px-4 pt-3 text-left">{block.caption}</caption>}
             <thead className="bg-muted/50">
               <tr>
                 {block.head.map(cell => (
@@ -64,7 +64,7 @@ export function GuidePage() {
       <div className="max-w-md mx-auto px-4 py-16 text-center space-y-5">
         <MaterialIcon name="search_off" size={48} className="text-muted-foreground mx-auto" />
         <h1 className="font-heading text-xl font-bold text-foreground">Guia não encontrado</h1>
-        <p className="text-sm text-[--color-text-secondary]">Verifique o link ou escolha um dos guias disponíveis.</p>
+        <p className="text-sm text-(--color-text-secondary)">Verifique o link ou escolha um dos guias disponíveis.</p>
         <Link
           href="/guias"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
@@ -78,7 +78,7 @@ export function GuidePage() {
 
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
-      <nav aria-label="Trilha" className="text-xs text-[--color-text-secondary] mb-4">
+      <nav aria-label="Trilha" className="text-xs text-(--color-text-secondary) mb-4">
         <Link href="/guias" className="hover:text-primary hover:underline">Guias</Link>
         <span className="mx-1.5">/</span>
         <span>{guide.title}</span>
@@ -88,7 +88,7 @@ export function GuidePage() {
         <h1 className="font-heading text-3xl font-bold text-foreground leading-tight mb-3">{guide.title}</h1>
         {/* TODO(audit B1): author byline. The owner has not decided which identity to publish
             (a person or a registered company), so no name goes here until that is settled. */}
-        <p className="text-xs text-[--color-text-secondary]">
+        <p className="text-xs text-(--color-text-secondary)">
           Atualizado em <time dateTime={guide.updatedAt}>{formatGuideDate(guide.updatedAt)}</time>
         </p>
       </header>
@@ -129,7 +129,7 @@ export function GuidePage() {
       {guide.sources.length > 0 && (
         <section className="mt-8 space-y-2">
           <h2 className="font-heading text-base font-bold text-foreground">Fontes</h2>
-          <ul className="list-disc pl-5 space-y-1 text-xs text-[--color-text-secondary]">
+          <ul className="list-disc pl-5 space-y-1 text-xs text-(--color-text-secondary)">
             {guide.sources.map(source => (
               <li key={source.href}>
                 <a href={source.href} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">

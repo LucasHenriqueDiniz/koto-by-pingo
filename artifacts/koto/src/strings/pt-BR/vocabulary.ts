@@ -92,7 +92,8 @@ export const vocabulary = {
       weak: 'Difíceis para revisar',
       mastered: 'Palavras dominadas',
     },
-    backToModes: 'Voltar aos modos',
+    /** Back to the mode cards, beside "Configurar". */
+    exit: 'Modos',
     sessionScore: (correct: number, total: number) => `${correct}/${total} acertos nesta sessão`,
     wordCount: (count: number) => `${count} palavras`,
     translationHint: 'Mostrar tradução como dica',
@@ -111,10 +112,10 @@ export const vocabulary = {
   },
   /** Copy shared by the practice modes while a session runs. */
   session: {
-    /** Precede a bold score, so they end with a space. */
-    correctLabel: 'Acertos: ',
-    accuracyLabel: 'Precisão: ',
     revealHint: 'Clique para revelar',
+    /** The answer bar before the card is turned, and after. */
+    frontHint: 'Pense no significado e vire o cartão.',
+    backHint: 'E aí, acertou?',
     showAnswer: 'Ver resposta',
     missedIt: 'Errei',
     gotIt: 'Acertei',

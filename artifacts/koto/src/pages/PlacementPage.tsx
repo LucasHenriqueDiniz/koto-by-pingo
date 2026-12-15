@@ -9,6 +9,11 @@ import { PATH_LEVELS, stepHref } from '../data/path';
 import { blockPassed, buildPlacementBlocks, stepsBefore, type PlacementBlock } from '../data/path/placement';
 import { markPathTestedOut } from '../services/progress/progress.local';
 import type { PathLevel } from '../types/path';
+import { SessionBar } from '../components/practice/SessionBar';
+import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
+import { ChoiceList } from '../components/practice/ChoiceList';
+import { AnswerBar } from '../components/practice/AnswerBar';
+import { Sticker } from '../components/practice/Sticker';
 
 interface BlockScore {
   right: number;
@@ -27,7 +32,7 @@ function blockSizes(): { blocks: number; questions: number } {
   return { blocks: blocks.length, questions: blocks.reduce((sum, block) => sum + block.questions.length, 0) };
 }
 
-/** One block: a question at a time, no feedback, with "I don't know" next to the options. */
+/** One block: a question at a time, no feedback, with "I don't know" in the bar under the options. */
 function BlockRun({
   block,
   number,
@@ -39,13 +44,16 @@ function BlockRun({
   total: number;
   onDone: (right: number) => void;
 }) {
-  const t = useStrings().path.placement;
+  const strings = useStrings();
+  const t = strings.path.placement;
+  const practice = strings.practice;
   const { locale } = useLocale();
   const [index, setIndex] = useState(0);
   const [right, setRight] = useState(0);
   const question = block.questions[index];
+  const blockLabel = t.block(number, total, block.level.title[locale]);
 
-  useRegisterActiveSession(true);
+  useRegisterActiveSession(true, { focus: true });
 
   const answer = (choice: number | null) => {
     const nextRight = right + (choice === question.answer ? 1 : 0);
@@ -57,40 +65,65 @@ function BlockRun({
     }
   };
 
+  const progress = { current: index, total: block.questions.length };
+
   return (
-    <section className="bg-card border border-card-border rounded-2xl p-6 space-y-4" data-testid="placement-block">
-      <div className="space-y-1">
-        <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t.block(number, total, block.level.title[locale])}</p>
-        <p className="text-xs font-semibold text-[--color-text-secondary]">{t.question(index + 1, block.questions.length)}</p>
-      </div>
-      <p className="text-base font-semibold text-foreground">{question.prompt ? question.prompt[locale] : t.kanaPrompt}</p>
-      {question.japanese && (
-        <p lang="ja" className={`font-japanese text-foreground ${question.prompt ? 'text-2xl' : 'text-6xl text-center py-2'}`}>
-          {question.japanese}
-        </p>
-      )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {question.options.map((option, i) => (
-          <button
-            key={`${question.id}-${i}`}
-            type="button"
-            onClick={() => answer(i)}
-            className="border-2 border-border bg-background hover:bg-muted rounded-xl px-4 py-3 text-left text-sm font-semibold transition-all font-japanese"
-            data-testid={`placement-option-${i}`}
-          >
-            {option[locale]}
-          </button>
-        ))}
-      </div>
-      <button
-        type="button"
-        onClick={() => answer(null)}
-        className="text-sm font-semibold text-[--color-text-secondary] hover:text-foreground underline"
-        data-testid="placement-dont-know"
+    <div data-testid="placement-block">
+      <SessionBar exit={{ href: '/trilha' }} progress={progress} />
+      <PracticeLayout
+        aside={
+          <>
+            <SessionCard heading={t.title} label={t.question(index + 1, block.questions.length)} progress={progress}>
+              <Link href="/trilha" className="pg-btn pg-btn-ghost">
+                <MaterialIcon name="arrow_back" size={18} />
+                {strings.path.step.backToPath}
+              </Link>
+            </SessionCard>
+            <PingoTip>{practice.tips.placement}</PingoTip>
+          </>
+        }
       >
-        {t.dontKnow}
-      </button>
-    </section>
+        <PracticeHead
+          crumbs={[
+            { label: practice.home, href: '/' },
+            { label: strings.path.page.title, href: '/trilha' },
+            { label: t.title },
+          ]}
+          chips={[{ label: blockLabel, tone: 'red' }]}
+          title={t.title}
+          topic={t.question(index + 1, block.questions.length)}
+        />
+
+        <div className={`pg-statement grid gap-2 ${question.prompt ? '' : 'justify-items-center text-center'}`}>
+          <p className="text-lg font-extrabold">{question.prompt ? question.prompt[locale] : t.kanaPrompt}</p>
+          {question.japanese && (
+            <p key={question.id} lang="ja" className={`font-japanese ${question.prompt ? 'text-3xl' : 'text-7xl py-2'}`}>
+              {question.japanese}
+            </p>
+          )}
+        </div>
+
+        <ChoiceList
+          key={question.id}
+          legend={blockLabel}
+          choices={question.options.map((option, i) => ({
+            id: String(i),
+            label: option[locale],
+            'data-testid': `placement-option-${i}`,
+          }))}
+          selectedId={null}
+          onPick={id => answer(Number(id))}
+          bodyClassName="font-japanese"
+        />
+
+        {/* No verdict here: the test only looks for where to start. */}
+        <AnswerBar outcome={null} hint={practice.pickHint}>
+          <button type="button" onClick={() => answer(null)} className="pg-btn pg-btn-ghost" data-testid="placement-dont-know">
+            {t.dontKnow}
+          </button>
+        </AnswerBar>
+      </PracticeLayout>
+    </div>
   );
 }
 
@@ -141,15 +174,15 @@ export function PlacementPage() {
     const last = phase.scores[phase.scores.length - 1];
     const next = phase.blocks[phase.scores.length];
     body = (
-      <section className="bg-card border border-card-border rounded-2xl p-6 space-y-4 text-center" data-testid="placement-between">
-        <MaterialIcon name="check_circle" filled size={36} className="text-[#00846d]" />
-        <p className="text-base font-semibold text-foreground">{t.blockDone(last.right, last.total)}</p>
-        <p className="text-sm text-[--color-text-secondary]">{t.nextBlock(next.level.title[locale])}</p>
+      <section className="pg-panel justify-items-center text-center" data-testid="placement-between">
+        <Sticker pose="celebrate" className="w-24 h-auto" />
+        <p className="text-xl font-black">{t.blockDone(last.right, last.total)}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.nextBlock(next.level.title[locale])}</p>
         <div className="flex flex-col items-center gap-3">
           <button
             type="button"
             onClick={() => setPhase({ kind: 'block', blocks: phase.blocks, scores: phase.scores, index: phase.scores.length })}
-            className="px-8 py-3 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
+            className="pg-btn pg-btn-primary"
             data-testid="placement-continue"
             autoFocus
           >
@@ -158,7 +191,7 @@ export function PlacementPage() {
           <button
             type="button"
             onClick={() => setPhase({ kind: 'result', blocks: phase.blocks, scores: phase.scores, start: next.level })}
-            className="text-sm font-semibold text-[--color-text-secondary] hover:text-foreground underline"
+            className="pg-btn pg-btn-ghost pg-btn-small"
             data-testid="placement-stop"
           >
             {t.stopHere(next.level.title[locale])}
@@ -170,34 +203,34 @@ export function PlacementPage() {
     const startLevel = phase.start;
     const atZero = startLevel?.id === PATH_LEVELS[0].id;
     body = (
-      <section className="bg-card border border-card-border rounded-2xl p-6 space-y-5" data-testid="placement-result">
-        <div className="space-y-2">
-          <h2 className="font-heading text-xl font-bold text-foreground">
+      <section className="pg-panel" data-testid="placement-result">
+        <div className="grid gap-2">
+          <h2 className="pg-panel-title">
             {startLevel ? t.resultTitle(startLevel.title[locale]) : t.resultAllTitle}
           </h2>
-          <p className="text-sm text-[--color-text-secondary] leading-relaxed">
+          <p className="text-[15px] font-semibold text-(--color-text-secondary) leading-relaxed">
             {!startLevel ? t.resultAllText : atZero ? t.resultZeroText : t.resultText}
           </p>
         </div>
 
-        <div className="space-y-2">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[--color-text-secondary]">{t.scoresHeading}</p>
-          <ul className="space-y-1">
+        <div className="grid gap-2">
+          <p className="pg-explain-title text-(--color-text-secondary)">{t.scoresHeading}</p>
+          <ul className="pg-card divide-y-2 divide-[var(--pg-line)] px-4">
             {phase.blocks.map((block, i) => {
               const score = phase.scores[i];
               const passed = score && blockPassed(score.right, score.total);
               return (
-                <li key={block.level.id} className="flex items-center justify-between gap-3 text-sm">
+                <li key={block.level.id} className="flex items-center justify-between gap-3 py-3 text-[15px] font-bold">
                   <span className="flex items-center gap-2 text-foreground">
                     <MaterialIcon
                       name={!score ? 'radio_button_unchecked' : passed ? 'check_circle' : 'cancel'}
                       filled={!!score}
                       size={18}
-                      className={!score ? 'text-[--color-text-secondary]' : passed ? 'text-[#2F9E44]' : 'text-[#E5484D]'}
+                      className={!score ? 'text-(--color-text-secondary)' : passed ? 'text-[var(--pg-green)]' : 'text-[var(--pg-red)]'}
                     />
                     {block.level.title[locale]}
                   </span>
-                  <span className="text-[--color-text-secondary]">{score ? t.score(score.right, score.total) : t.notTaken}</span>
+                  <span className="text-(--color-text-secondary) whitespace-nowrap">{score ? t.score(score.right, score.total) : t.notTaken}</span>
                 </li>
               );
             })}
@@ -208,7 +241,7 @@ export function PlacementPage() {
           <button
             type="button"
             onClick={() => confirm(startLevel)}
-            className="px-6 py-3 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
+            className="pg-btn pg-btn-primary"
             data-testid="placement-confirm"
           >
             {!startLevel ? t.confirmAll : atZero ? t.startZero : t.confirm}
@@ -216,7 +249,7 @@ export function PlacementPage() {
           {!atZero && (
             <Link
               href="/trilha"
-              className="px-6 py-3 rounded-full border border-border bg-background font-bold text-sm text-foreground text-center hover:border-primary hover:text-primary transition-colors"
+              className="pg-btn pg-btn-ghost"
               data-testid="placement-back"
             >
               {t.backWithout}
@@ -226,7 +259,7 @@ export function PlacementPage() {
         <button
           type="button"
           onClick={start}
-          className="text-sm font-semibold text-[--color-text-secondary] hover:text-foreground underline"
+          className="pg-btn pg-btn-ghost pg-btn-small justify-self-start"
           data-testid="placement-retake"
         >
           {t.retake}
@@ -235,19 +268,19 @@ export function PlacementPage() {
     );
   } else {
     body = (
-      <section className="bg-card border border-card-border rounded-2xl p-6 space-y-4" data-testid="placement-intro">
-        <p className="text-sm text-foreground leading-relaxed">{t.intro}</p>
-        <ol className="space-y-1 text-sm text-foreground list-decimal list-inside">
+      <section className="pg-panel" data-testid="placement-intro">
+        <p className="text-[15px] font-semibold leading-relaxed">{t.intro}</p>
+        <ol className="grid gap-1 text-[15px] font-bold list-decimal list-inside">
           {PATH_LEVELS.filter(level => level.steps.length > 0).map(level => (
             <li key={level.id}>{level.title[locale]}</li>
           ))}
         </ol>
-        <p className="text-sm text-[--color-text-secondary]">{t.length(sizes.blocks, sizes.questions)}</p>
-        <p className="text-sm text-[--color-text-secondary]">{t.honest}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.length(sizes.blocks, sizes.questions)}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.honest}</p>
         <button
           type="button"
           onClick={start}
-          className="px-8 py-3 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
+          className="pg-btn pg-btn-primary justify-self-start"
           data-testid="placement-start"
         >
           {t.start}
@@ -256,12 +289,15 @@ export function PlacementPage() {
     );
   }
 
+  // A block is a question page of its own; the other phases sit under the page's header.
+  if (phase.kind === 'block') return body;
+
   return (
     <div>
       <PageHeader title={t.title} description={t.description} />
-      <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+      <div className="max-w-3xl mx-auto px-[var(--pg-gutter)] py-8 grid gap-6">
         {body}
-        <Link href="/trilha" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+        <Link href="/trilha" className="inline-flex items-center gap-1 text-sm font-extrabold text-pg-sky-ink hover:underline w-fit">
           <MaterialIcon name="arrow_back" size={16} />
           {strings.step.backToPath}
         </Link>

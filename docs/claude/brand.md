@@ -14,9 +14,15 @@
   beak and grape, each with an edge, a wash, a line and an ink (`bg-pg-sky-wash`, `text-pg-green-ink`...; inside
   `data-tone="…"` they are `var(--tone)`, `var(--tone-wash)`...). Use the tokens, not the hex.
 - **Building blocks:** the family's, as classes in `src/index.css`: `pg-btn` (chunky, with `pg-btn-primary`,
-  `-sky`, `-success`, `-small`, `-xl`, `-block`), `pg-panel`, `pg-card`, `pg-card-link`, `pg-tile`, `pg-chip`,
+  `-sky`, `-success`, `-danger`, `-ghost`, `-small`, `-xl`, `-block`), `pg-panel`, `pg-card`, `pg-card-link`, `pg-tile`, `pg-chip`,
   `pg-icon-box`, `pg-progress`, `pg-ring`, `pg-hero`, `pg-crumbs`, and the type `pg-h1`, `pg-h2`, `pg-lead`,
   `pg-eyebrow`. A page's top is `<PageHeader>` (breadcrumbs, title, lead, sticker).
+- **Practice screens:** the family's question page, ported from pingoestudos.com: `pg-qlayout` (the question
+  and, from 1024px, a 320px rail), `pg-statement`, `pg-option` (a key letter, the text and a mark: `data-mark`
+  selected, correct, wrong or faded), `pg-answer-bar` (the bar at the bottom, green or red with `data-state`),
+  `pg-feedback`, `pg-explain`, `pg-tip` ("Dica do Pingo"), `pg-lessonbar` (a phone session's bar) and
+  `pg-progress-card`. Build a screen from `components/practice/`, not from the classes by hand
+  (`docs/claude/patterns.md`, "Practice screens").
 - **Fonts:** `Nunito` for everything, served from `public/fonts/` like the family serves it (variable, 200 to
   1000; body 500, titles 900), and `Noto Sans JP` for Japanese text (`font-japanese`).
 - **Mascot:** Pingo, the sticker penguin that every Pingo app uses since 2026-12-15. The canonical drawings are
@@ -29,6 +35,7 @@
 | File | What it is |
 |---|---|
 | `public/pingo-{laptop,hiragana,celebrate,showing,writing}.webp` | The poses (`constants/landingAssets.ts`): `celebrate` on the landing's hero, `laptop` on the home, `hiragana` on the path, `writing` on the footer's hill |
+| `public/pingo-{celebrate,crying,happy}-360.webp` | The family's small stickers (`constants/stickers.ts`, `<Sticker>`): `celebrate` after a right answer and a finished round, `crying` after a wrong one, `happy` beside "Dica do Pingo". Copied from `concursos-app`, `public/site/` |
 | `public/pingo-logo-96.webp` | The head in the logo of the top bar and the footer: the family header's own file (`concursos-app`, `public/site/pingo-icon-96.webp`), so the logo is the same as on pingoestudos.com |
 | `public/pingo-icon-128.webp` | The mark alone (`<BrandMark>`) on the About and sign-in pages, drawn for the favicon in PR #46 on the old red |
 | `public/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | The browser and home-screen icons |

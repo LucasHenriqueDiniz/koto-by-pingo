@@ -23,7 +23,7 @@ export function CreditsPage() {
       <div className="max-w-2xl space-y-8">
         <header className="space-y-3">
           <h1 className="font-heading text-2xl font-bold text-foreground">{t.title}</h1>
-          <p className="text-sm text-[--color-text-secondary] leading-relaxed">{t.intro}</p>
+          <p className="text-sm text-(--color-text-secondary) leading-relaxed">{t.intro}</p>
         </header>
 
         <section className="space-y-4">
@@ -35,13 +35,13 @@ export function CreditsPage() {
                   <a href={source.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
                     {source.name}
                   </a>
-                  <span className="font-normal text-[--color-text-secondary]"> · {source.author}</span>
+                  <span className="font-normal text-(--color-text-secondary)"> · {source.author}</span>
                 </p>
-                <p className="text-sm text-[--color-text-secondary]">
+                <p className="text-sm text-(--color-text-secondary)">
                   <span className="font-semibold text-foreground">{t.usedFor}: </span>
                   {t.sources[source.id]}
                 </p>
-                <p className="text-sm text-[--color-text-secondary]">
+                <p className="text-sm text-(--color-text-secondary)">
                   <span className="font-semibold text-foreground">{t.licence}: </span>
                   <a href={source.licenceUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                     {source.licence}
@@ -50,7 +50,7 @@ export function CreditsPage() {
               </li>
             ))}
           </ul>
-          <p className="text-sm text-[--color-text-secondary] leading-relaxed" data-testid="credit-edrdg-statement">
+          <p className="text-sm text-(--color-text-secondary) leading-relaxed" data-testid="credit-edrdg-statement">
             {t.edrdg.before}
             <ExternalLink href={EDRDG_LINKS.jmdict}>JMdict/EDICT</ExternalLink>
             {t.edrdg.between}
@@ -65,7 +65,7 @@ export function CreditsPage() {
 
         <section className="space-y-3">
           <h2 className="font-heading text-lg font-bold text-foreground">{t.oursTitle}</h2>
-          <p className="text-sm text-[--color-text-secondary] leading-relaxed">
+          <p className="text-sm text-(--color-text-secondary) leading-relaxed">
             {t.oursBody}{' '}
             <a href={OPEN_DATA_LICENCE.licenceUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
               {OPEN_DATA_LICENCE.licence}

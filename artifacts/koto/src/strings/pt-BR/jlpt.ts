@@ -66,8 +66,8 @@ export const jlpt = {
     showStart: 'Começar o teste',
     questionWord: 'O que significa esta palavra?',
     questionKanji: 'O que significa este kanji?',
-    correct: 'Certo!',
-    wrong: 'Ainda não. Esta volta no fim da rodada.',
+    /** After a miss, behind the right answer. */
+    comesBack: 'Este cartão volta no fim da rodada.',
     next: 'Próxima',
     finish: 'Ver resultado',
     quit: 'Encerrar a rodada',

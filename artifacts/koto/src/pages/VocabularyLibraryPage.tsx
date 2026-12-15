@@ -51,7 +51,7 @@ function masteryOf(word: VocabularyWord, map: Record<string, WordProgressRecord>
 const STATUS_STYLES: Record<Status, { strip: string; badge: string }> = {
   mastered: { strip: 'bg-[hsl(var(--tertiary))]', badge: 'bg-[hsl(var(--tertiary))]/15 text-[hsl(var(--tertiary))]' },
   learning: { strip: 'bg-primary', badge: 'bg-accent text-primary' },
-  new: { strip: 'bg-border', badge: 'bg-muted text-[--color-text-secondary]' },
+  new: { strip: 'bg-border', badge: 'bg-muted text-(--color-text-secondary)' },
 };
 
 export function VocabularyLibraryPage() {
@@ -162,7 +162,7 @@ export function VocabularyLibraryPage() {
         <section className="bg-card border border-card-border rounded-2xl p-5 flex flex-col md:flex-row md:items-center gap-4" data-testid="vocab-jlpt-lists">
           <div className="flex-1">
             <h2 className="font-heading text-base font-bold text-foreground">{jlptStrings.library.title}</h2>
-            <p className="text-sm text-[--color-text-secondary]">{jlptStrings.library.body}</p>
+            <p className="text-sm text-(--color-text-secondary)">{jlptStrings.library.body}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {JLPT_LISTS.map(list => (
@@ -190,7 +190,7 @@ export function VocabularyLibraryPage() {
                 className={`px-4 py-2 rounded-full text-sm whitespace-nowrap transition-colors ${
                   level === lv
                     ? 'bg-primary text-primary-foreground font-extrabold'
-                    : 'text-[--color-text-secondary] font-semibold hover:text-foreground'
+                    : 'text-(--color-text-secondary) font-semibold hover:text-foreground'
                 }`}
                 data-testid={`vocab-level-${lv}`}
               >
@@ -206,7 +206,7 @@ export function VocabularyLibraryPage() {
             <button
               onClick={() => { setCategory('todas'); resetPage(); }}
               className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors border ${
-                category === 'todas' ? 'bg-primary border-primary text-primary-foreground' : 'bg-card border-border text-[--color-text-secondary] hover:border-primary hover:text-primary'
+                category === 'todas' ? 'bg-primary border-primary text-primary-foreground' : 'bg-card border-border text-(--color-text-secondary) hover:border-primary hover:text-primary'
               }`}
             >
               {lib.allCategories}
@@ -219,7 +219,7 @@ export function VocabularyLibraryPage() {
                   key={cat}
                   onClick={() => { setCategory(cat); resetPage(); }}
                   className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors border ${
-                    active ? 'bg-primary border-primary text-primary-foreground' : 'bg-card border-border text-[--color-text-secondary] hover:border-primary hover:text-primary'
+                    active ? 'bg-primary border-primary text-primary-foreground' : 'bg-card border-border text-(--color-text-secondary) hover:border-primary hover:text-primary'
                   }`}
                 >
                   {emoji && <span>{emoji}</span>}
@@ -233,14 +233,14 @@ export function VocabularyLibraryPage() {
             <div className="flex bg-card border border-border rounded-lg p-0.5 gap-0.5">
               <button
                 onClick={() => { setView('grid'); resetPage(); }}
-                className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors ${view === 'grid' ? 'bg-primary text-primary-foreground' : 'text-[--color-text-secondary] hover:text-foreground'}`}
+                className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors ${view === 'grid' ? 'bg-primary text-primary-foreground' : 'text-(--color-text-secondary) hover:text-foreground'}`}
                 aria-label={lib.gridView}
               >
                 <MaterialIcon name="grid_view" size={18} />
               </button>
               <button
                 onClick={() => { setView('list'); resetPage(); }}
-                className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors ${view === 'list' ? 'bg-primary text-primary-foreground' : 'text-[--color-text-secondary] hover:text-foreground'}`}
+                className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors ${view === 'list' ? 'bg-primary text-primary-foreground' : 'text-(--color-text-secondary) hover:text-foreground'}`}
                 aria-label={lib.listView}
               >
                 <MaterialIcon name="view_list" size={18} />
@@ -270,7 +270,7 @@ export function VocabularyLibraryPage() {
           <div className="flex flex-col items-center gap-3 py-20 text-center">
             <MaterialIcon name="search_off" size={64} className="text-border" />
             <h3 className="font-heading text-xl font-bold text-foreground">{lib.emptyTitle}</h3>
-            <p className="text-sm text-[--color-text-secondary]">{lib.emptyHint}</p>
+            <p className="text-sm text-(--color-text-secondary)">{lib.emptyHint}</p>
             <button onClick={clearFilters} className="mt-1 px-6 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-bold">
               {lib.clearFilters}
             </button>
@@ -289,16 +289,16 @@ export function VocabularyLibraryPage() {
                       <span className="font-japanese text-3xl font-bold text-foreground leading-none">{word.japanese}</span>
                       <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0 ${s.badge}`}>{lib.status[status]}</span>
                     </div>
-                    <p className="font-japanese text-xs text-[--color-text-secondary] mb-2">{word.kana}</p>
+                    <p className="font-japanese text-xs text-(--color-text-secondary) mb-2">{word.kana}</p>
                     <p className="text-sm font-semibold text-foreground leading-snug">{meaningIn(word, locale)}</p>
                     <div className="flex items-center justify-between mt-3">
-                      <span className="text-[11px] font-semibold px-2 py-0.5 bg-background border border-border rounded-full text-[--color-text-secondary] whitespace-nowrap">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 bg-background border border-border rounded-full text-(--color-text-secondary) whitespace-nowrap">
                         {emoji} {labelOf(word.category)}
                       </span>
                       <button
                         onClick={() => speech.speak(word.kana, 0.85)}
                         aria-label={t.wordList.listen(word.kana)}
-                        className="w-7 h-7 rounded-full border border-border flex items-center justify-center text-[--color-text-secondary] hover:border-primary hover:text-primary hover:bg-accent transition-colors"
+                        className="w-7 h-7 rounded-full border border-border flex items-center justify-center text-(--color-text-secondary) hover:border-primary hover:text-primary hover:bg-accent transition-colors"
                       >
                         <MaterialIcon name="volume_up" size={16} />
                       </button>
@@ -327,7 +327,7 @@ export function VocabularyLibraryPage() {
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={safePage === 1}
-              className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card text-[--color-text-secondary] hover:border-primary hover:text-primary transition-all disabled:opacity-40"
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card text-(--color-text-secondary) hover:border-primary hover:text-primary transition-all disabled:opacity-40"
               aria-label={lib.previousPage}
             >
               <MaterialIcon name="chevron_left" size={20} />
@@ -339,7 +339,7 @@ export function VocabularyLibraryPage() {
                 className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold transition-all ${
                   safePage === i + 1
                     ? 'bg-primary border border-primary text-primary-foreground'
-                    : 'border border-border bg-card text-[--color-text-secondary] hover:border-primary hover:text-primary'
+                    : 'border border-border bg-card text-(--color-text-secondary) hover:border-primary hover:text-primary'
                 }`}
               >
                 {i + 1}
@@ -348,7 +348,7 @@ export function VocabularyLibraryPage() {
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={safePage === totalPages}
-              className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card text-[--color-text-secondary] hover:border-primary hover:text-primary transition-all disabled:opacity-40"
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-card text-(--color-text-secondary) hover:border-primary hover:text-primary transition-all disabled:opacity-40"
               aria-label={lib.nextPage}
             >
               <MaterialIcon name="chevron_right" size={20} />

@@ -1,13 +1,11 @@
 import { useState, useCallback, useMemo } from 'react';
-import { motion } from 'framer-motion';
 import type { KanjiItem } from '../../../types/kanji';
 import { shuffle } from '../../../utils/scoring';
 import { recordKanjiAttempt } from '../../../services/progress/progress.local';
-import { MaterialIcon } from '../../ui/MaterialIcon';
+import { PAIR_COLORS, PairBoard, PairRoundDone, type PairTile } from '../../practice/PairBoard';
 import { useLocale, useStrings } from '../../../contexts/LocaleContext';
 import { meaningIn } from '../../../strings/locale';
 
-const PAIR_COLORS = ['#0284C7', '#AC2B2F', '#7C3AED', '#0D9488', '#C2410C', '#65A30D'];
 
 interface MatchingPairsModeProps {
   items: KanjiItem[];
@@ -98,116 +96,52 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
     setMatchColor({});
   }, [items, size]);
 
-  const getItemStyle = (item: PairItem, isLeft: boolean): string => {
-    const isSelected = isLeft && item.kanjiId === selectedLeft;
-    if (item.state === 'correct') return 'border-transparent bg-card/60 text-muted-foreground opacity-70 cursor-default';
-    if (item.state === 'wrong') return 'border-[#E5484D] bg-[#FFE5E7] text-[#B4232A]';
-    if (isSelected) return 'border-primary bg-accent text-foreground shadow-sm';
-    return 'border-border bg-card text-foreground hover:border-primary/40 hover:bg-muted cursor-pointer';
+  const markOf = (item: PairItem, isLeft: boolean): PairTile['mark'] => {
+    if (item.state === 'correct') return 'correct';
+    if (item.state === 'wrong') return 'wrong';
+    if (isLeft && item.kanjiId === selectedLeft) return 'selected';
+    return undefined;
   };
 
   if (size < 2) {
-    return (
-      <div className="text-center py-8 text-muted-foreground text-sm">
-        {copy.tooFew}
-      </div>
-    );
+    return <p className="pg-statement text-center text-(--color-text-secondary)">{copy.tooFew}</p>;
   }
 
   if (batchDone) {
     return (
-      <div className="flex flex-col items-center gap-6 py-8 text-center">
-        <div>
-          <p className="text-2xl font-bold text-foreground">
-            {batch.left.length}/{batch.left.length}
-          </p>
-          <p className="text-sm text-muted-foreground mt-1">{copy.roundDone}</p>
-        </div>
-        <div className="text-sm text-muted-foreground">
-          {copy.sessionScore(correct, total)}
-        </div>
-        <button
-          onClick={handleNewBatch}
-          className="px-8 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm"
-          data-testid="kanji-matching-next-batch-btn"
-        >
-          {copy.newRound}
-        </button>
-      </div>
+      <PairRoundDone
+        pairs={batch.left.length}
+        label={copy.roundDone}
+        summary={copy.sessionScore(correct, total)}
+        newRound={copy.newRound}
+        onNewRound={handleNewBatch}
+        data-testid="kanji-matching-next-batch-btn"
+      />
     );
   }
 
+  const tileOf = (item: PairItem, isLeft: boolean): PairTile => ({
+    id: item.kanjiId,
+    label: isLeft ? item.kanji.character : meaningIn(item.kanji, locale),
+    mark: markOf(item, isLeft),
+    dot: item.state === 'correct' ? matchColor[item.kanjiId] : undefined,
+    'data-testid': `kanji-matching-${isLeft ? 'left' : 'right'}-${item.kanjiId}`,
+  });
+
   return (
-    <div className="flex flex-col gap-4 w-full">
-      <div className="flex items-center justify-between">
-        <p className="text-xs text-muted-foreground">
-          {copy.instructions}
-        </p>
-        {total > 0 && (
-          <p className="text-xs text-muted-foreground">
-            {matched}/{batch.left.length}{copy.pairsSuffix}<strong className="text-foreground">{correct}/{total}</strong>{copy.correctSuffix}
-          </p>
-        )}
-      </div>
-
-      <div className="w-full h-1.5 rounded-full bg-muted overflow-hidden">
-        <motion.div
-          className="h-full bg-primary rounded-full"
-          animate={{ width: `${(matched / batch.left.length) * 100}%` }}
-          transition={{ duration: 0.3 }}
-        />
-      </div>
-
-      <div className="grid grid-cols-2 gap-3" data-testid="kanji-matching-grid">
-        <div className="flex flex-col gap-2">
-          {batch.left.map(item => (
-            <motion.button
-              key={item.kanjiId}
-              onClick={() => handleLeftClick(item.kanjiId)}
-              disabled={item.state === 'correct'}
-              whileTap={item.state !== 'correct' ? { scale: 0.97 } : {}}
-              animate={item.state === 'wrong' ? { x: [0, -6, 6, -4, 4, 0] } : {}}
-              className={`relative border-2 rounded-xl px-3 py-3 text-center transition-all text-2xl font-medium shadow-sm ${getItemStyle(item, true)}`}
-              style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
-              data-testid={`kanji-matching-left-${item.kanjiId}`}
-            >
-              {item.state === 'correct' && matchColor[item.kanjiId] && (
-                <span
-                  className="absolute -left-1.5 -top-1.5 w-4 h-4 rounded-full border-2 border-background flex items-center justify-center"
-                  style={{ backgroundColor: matchColor[item.kanjiId] }}
-                >
-                  <MaterialIcon name="check" size={10} className="text-white" />
-                </span>
-              )}
-              {item.kanji.character}
-            </motion.button>
-          ))}
-        </div>
-
-        <div className="flex flex-col gap-2">
-          {batch.right.map(item => (
-            <motion.button
-              key={item.kanjiId + '-right'}
-              onClick={() => handleRightClick(item.kanjiId)}
-              disabled={item.state === 'correct'}
-              whileTap={item.state !== 'correct' ? { scale: 0.97 } : {}}
-              animate={item.state === 'wrong' ? { x: [0, 6, -6, 4, -4, 0] } : {}}
-              className={`relative border-2 rounded-xl px-3 py-3 text-center transition-all text-sm font-medium shadow-sm ${getItemStyle(item, false)}`}
-              data-testid={`kanji-matching-right-${item.kanjiId}`}
-            >
-              {item.state === 'correct' && matchColor[item.kanjiId] && (
-                <span
-                  className="absolute -left-1.5 -top-1.5 w-4 h-4 rounded-full border-2 border-background flex items-center justify-center"
-                  style={{ backgroundColor: matchColor[item.kanjiId] }}
-                >
-                  <MaterialIcon name="check" size={10} className="text-white" />
-                </span>
-              )}
-              {meaningIn(item.kanji, locale)}
-            </motion.button>
-          ))}
-        </div>
-      </div>
-    </div>
+    <PairBoard
+      instructions={copy.instructions}
+      matched={matched}
+      pairs={batch.left.length}
+      score={total > 0 && <>{matched}/{batch.left.length}{copy.pairsSuffix}<strong className="text-foreground">{correct}/{total}</strong>{copy.correctSuffix}</>}
+      left={batch.left.map(item => tileOf(item, true))}
+      right={batch.right.map(item => tileOf(item, false))}
+      onLeft={handleLeftClick}
+      onRight={handleRightClick}
+      leftLang="ja"
+      leftClassName="text-3xl"
+      rightClassName="text-[15px]"
+      data-testid="kanji-matching-grid"
+    />
   );
 }

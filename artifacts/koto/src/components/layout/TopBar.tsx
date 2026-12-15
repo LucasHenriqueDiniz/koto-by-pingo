@@ -14,6 +14,8 @@ const FAMILY_ICONS: Record<(typeof PINGO_FAMILY)[number]['short'], MaterialIconN
 interface TopBarProps {
   /** Asks before leaving a training session (ResponsiveAppShell). */
   guardNav: (e: React.MouseEvent) => void;
+  /** Below 1024px a focused session shows its own bar instead (ResponsiveAppShell). */
+  hideOnPhone?: boolean;
 }
 
 /**
@@ -21,13 +23,13 @@ interface TopBarProps {
  * left; from 1024px the other Pingo apps and the account on the right. Below 1024px it is the
  * app's brand bar, and the tab bar at the bottom does the navigating.
  */
-export function TopBar({ guardNav }: TopBarProps) {
+export function TopBar({ guardNav, hideOnPhone = false }: TopBarProps) {
   const t = useStrings();
   const nav = t.common.nav;
 
   return (
     <header
-      className="sticky top-0 z-40 border-b-2 border-pg-line bg-[var(--pg-bar)] backdrop-blur-md backdrop-saturate-150"
+      className={`sticky top-0 z-40 border-b-2 border-pg-line bg-[var(--pg-bar)] backdrop-blur-md backdrop-saturate-150 ${hideOnPhone ? 'max-lg:hidden' : ''}`}
       data-testid="top-bar"
     >
       <div className="h-[var(--app-header-h)] px-5 lg:px-8 flex items-center gap-6">

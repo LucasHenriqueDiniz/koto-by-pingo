@@ -52,7 +52,7 @@ export function BentoCharacterGrid({ items }: BentoCharacterGridProps) {
                 </div>
               )}
             </div>
-            <span className="block text-center text-[9px] text-[--color-text-secondary] mt-0.5 uppercase font-bold tracking-tight">
+            <span className="block text-center text-[9px] text-(--color-text-secondary) mt-0.5 uppercase font-bold tracking-tight">
               {kana.romaji}
             </span>
           </div>

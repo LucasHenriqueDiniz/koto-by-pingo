@@ -138,7 +138,7 @@ export function DrawingCanvas({ strokes }: DrawingCanvasProps) {
   return (
     <div className="flex flex-col items-center gap-3 w-full">
       <div
-        className="rounded-2xl overflow-hidden border border-border bg-white"
+        className="rounded-[20px] overflow-hidden border-2 border-pg-line-2 bg-white"
         style={{ touchAction: 'none', lineHeight: 0 }}
       >
         <canvas
@@ -150,11 +150,8 @@ export function DrawingCanvas({ strokes }: DrawingCanvasProps) {
           onPointerLeave={handlePointerUp}
         />
       </div>
-      <button
-        onClick={handleClear}
-        className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border text-sm text-muted-foreground hover:bg-muted transition-colors"
-      >
-        <MaterialIcon name="ink_eraser" size={14} />
+      <button type="button" onClick={handleClear} className="pg-btn pg-btn-ghost pg-btn-small">
+        <MaterialIcon name="ink_eraser" size={18} />
         {clearLabel}
       </button>
     </div>

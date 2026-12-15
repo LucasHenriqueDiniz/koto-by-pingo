@@ -36,11 +36,11 @@ export function AchievementBadge({
           name={locked ? 'lock' : icon}
           filled={!locked}
           size={36}
-          className={locked ? 'text-[--color-text-secondary]' : iconClass}
+          className={locked ? 'text-(--color-text-secondary)' : iconClass}
         />
       </div>
       <span className="mt-3 text-sm font-medium text-foreground">{label}</span>
-      {description && <span className="text-xs text-[--color-text-secondary]">{description}</span>}
+      {description && <span className="text-xs text-(--color-text-secondary)">{description}</span>}
     </div>
   );
 }

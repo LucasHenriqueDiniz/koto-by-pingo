@@ -7,6 +7,8 @@ import { KANA_MODE_COMPONENTS } from '../components/kana/modes';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { AdSlot } from '../components/ads/AdSlot';
+import { SessionBar } from '../components/practice/SessionBar';
+import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
 import {
   Sheet,
   SheetContent,
@@ -19,11 +21,14 @@ import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { useStrings } from '../contexts/LocaleContext';
 import type { KanaGroup, KanaTrainingMode } from '../types/kana';
 
-const HINT_MODES: KanaTrainingMode[] = ['typing', 'flashcards', 'tracing'];
+/** The modes that read the romaji-hint setting. */
+const HINT_MODES: KanaTrainingMode[] = ['typing'];
 
 export function KanaTrainPage() {
-  useRegisterActiveSession(true);
-  const t = useStrings().kana;
+  useRegisterActiveSession(true, { focus: true });
+  const strings = useStrings();
+  const t = strings.kana;
+  const practice = strings.practice;
   const train = t.train;
 
   const {
@@ -63,42 +68,53 @@ export function KanaTrainPage() {
     return active.map(g => t.groups[g]).join(', ') || train.noGroups;
   }, [groupPrefs, t, train]);
 
+  const modeLabel = t.modes[trainMode].label;
+  const openSettings = () => setShowFilters(true);
+
   return (
     <div>
-      {/* Top bar — back (ends the session), mode title, settings */}
-      <div className="border-b border-border bg-card/85 backdrop-blur-sm sticky top-[var(--app-header-h)] z-10">
-        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Link
-            href="/kana"
-            className="flex items-center gap-1.5 flex-shrink-0 bg-background border border-border text-[--color-text-secondary] px-3.5 py-2 rounded-full text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
-            data-testid="kana-train-exit"
-          >
-            <MaterialIcon name="arrow_back" size={18} />
-            {train.back}
-          </Link>
-          <div className="flex-1 text-center min-w-0">
-            <h1 className="font-heading text-base font-bold text-foreground truncate">{t.modes[trainMode].label}</h1>
-            <p className="text-xs text-[--color-text-secondary] truncate">{t.scripts[script]} · {groupsLabel}</p>
-          </div>
-          <button
-            onClick={() => setShowFilters(true)}
-            className="flex items-center gap-1.5 flex-shrink-0 px-3.5 py-2 rounded-full text-sm font-semibold bg-background border border-border text-[--color-text-secondary] hover:border-primary hover:text-primary transition-colors"
-            data-testid="kana-train-configure"
-          >
-            <MaterialIcon name="tune" size={18} />
-            {train.configure}
+      <SessionBar
+        exit={{ href: '/kana' }}
+        title={`${t.scripts[script]} · ${groupsLabel}`}
+        action={
+          <button type="button" onClick={openSettings} aria-label={train.configure} className="pg-lesson-close" data-testid="kana-train-configure-phone">
+            <MaterialIcon name="tune" size={24} />
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+      <PracticeLayout
+        aside={
+          <>
+            <SessionCard heading={modeLabel} label={t.scripts[script]}>
+              <Link href="/kana" className="pg-btn pg-btn-ghost" data-testid="kana-train-exit">
+                <MaterialIcon name="arrow_back" size={18} />
+                {train.back}
+              </Link>
+              <button type="button" onClick={openSettings} className="pg-btn pg-btn-sky" data-testid="kana-train-configure">
+                <MaterialIcon name="tune" size={18} />
+                {train.configure}
+              </button>
+            </SessionCard>
+            <PingoTip>{practice.tips.kana}</PingoTip>
+          </>
+        }
+      >
+        <PracticeHead
+          crumbs={[
+            { label: practice.home, href: '/' },
+            { label: t.hub.title, href: '/kana' },
+            { label: modeLabel },
+          ]}
+          chips={[{ label: t.scripts[script], tone: 'red' }, { label: groupsLabel }]}
+          title={modeLabel}
+        />
+
+        {/* Above the trainer, never beside its buttons (CLAUDE.md §4). */}
         <AdSlot slot="banner" />
 
-        {/* Training — elevated card */}
-        <div className="bg-card border border-border rounded-3xl shadow-sm p-8 sm:p-10">
-          <ModeComponent key={trainerKey} items={filteredItems} showRomajiHint={showRomajiHint} />
-        </div>
-      </div>
+        <ModeComponent key={trainerKey} items={filteredItems} showRomajiHint={showRomajiHint} />
+      </PracticeLayout>
 
       {/* Settings drawer */}
       <Sheet open={showFilters} onOpenChange={setShowFilters}>

@@ -41,7 +41,6 @@ export const path = {
     lesson: 'Lição',
   },
   step: {
-    back: 'Voltar para a trilha',
     notFoundTitle: 'Passo não encontrado',
     notFoundText: 'Este passo não existe ou mudou de lugar.',
     seoTitle: (title: string) => `${title} — Trilha`,
@@ -72,11 +71,12 @@ export const path = {
     intro: (count: number, pass: number) => `${count} perguntas. Acerte ${pass}% ou mais para concluir o passo.`,
     start: 'Começar o teste',
     question: (n: number, total: number) => `Pergunta ${n} de ${total}`,
-    check: 'Verificar',
+    /** Over the options. */
+    pick: 'Escolha a resposta',
+    /** Over the explanation shown once the question is answered. */
+    explanation: 'Explicação',
     next: 'Próxima',
     finish: 'Ver resultado',
-    correct: 'Certo!',
-    wrong: 'Não foi dessa vez.',
     answerWas: 'Resposta certa:',
     resultTitle: (score: number) => `Você acertou ${score}%`,
     passed: 'Passo concluído. Pode seguir para o próximo.',

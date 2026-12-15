@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { ChoiceList } from '../practice/ChoiceList';
+import { AnswerBar, NextButton, useFeedbackTitle } from '../practice/AnswerBar';
+import { Sticker } from '../practice/Sticker';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { useRegisterActiveSession } from '../../contexts/ActiveSessionContext';
 import { PASS_SCORE } from '../../data/path/score';
@@ -30,7 +33,9 @@ function shuffledOrders(questions: QuizQuestion[]): number[][] {
 
 /** A lesson's quiz: one question at a time, feedback after each, then the score and the questions missed. */
 export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
-  const t = useStrings().path.quiz;
+  const strings = useStrings();
+  const t = strings.path.quiz;
+  const p = strings.practice;
   const { locale } = useLocale();
   const [phase, setPhase] = useState<Phase>('intro');
   const [index, setIndex] = useState(0);
@@ -74,17 +79,17 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
     onFinish(finalScore);
   };
 
+  const answered = selected !== null;
+  const outcome = !answered ? null : selected === question.answer ? 'correct' : 'wrong';
+  const title = useFeedbackTitle(outcome, index);
+
   if (phase === 'intro') {
     return (
-      <div className="space-y-3">
-        <p className="text-sm text-[--color-text-secondary]">{t.intro(questions.length, PASS_SCORE)}</p>
-        <button
-          type="button"
-          onClick={start}
-          className="px-6 py-3 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
-          data-testid="path-quiz-start"
-        >
+      <div className="pg-panel justify-items-start">
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.intro(questions.length, PASS_SCORE)}</p>
+        <button type="button" onClick={start} className="pg-btn pg-btn-primary" data-testid="path-quiz-start">
           {t.start}
+          <MaterialIcon name="arrow_forward" size={20} />
         </button>
       </div>
     );
@@ -94,93 +99,95 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
     const passed = score >= PASS_SCORE;
     const missed = questions.filter((q, i) => answers[i] !== q.answer);
     return (
-      <div className="space-y-4" data-testid="path-quiz-result">
-        <div className={`rounded-xl px-4 py-3 ${passed ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-muted text-foreground'}`}>
-          <p className="font-heading text-lg font-bold">{t.resultTitle(score)}</p>
-          <p className="text-sm">{passed ? t.passed : t.failed}</p>
+      <div className="grid gap-4" data-testid="path-quiz-result">
+        <div
+          className={`pg-panel grid-cols-[72px_minmax(0,1fr)] items-center ${passed ? 'border-pg-green-line bg-pg-green-wash shadow-[0_5px_0_var(--pg-green-line)]' : ''}`}
+        >
+          <Sticker pose={passed ? 'celebrate' : 'crying'} className="w-full h-auto" />
+          <div className="grid gap-1">
+            <p className={`text-2xl font-black ${passed ? 'text-pg-green-ink' : 'text-foreground'}`}>{t.resultTitle(score)}</p>
+            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{passed ? t.passed : t.failed}</p>
+          </div>
         </div>
         {missed.length > 0 && (
-          <div className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[--color-text-secondary]">{t.review}</p>
+          <div className="grid gap-3">
+            <p className="pg-explain-title text-(--color-text-secondary)">{t.review}</p>
             {missed.map(q => (
-              <div key={q.id} className="border border-border rounded-xl px-4 py-3 space-y-1">
-                <p className="text-sm font-semibold">{q.prompt[locale]}</p>
-                {q.japanese && <p className="font-japanese text-base">{q.japanese}</p>}
-                <p className="text-sm">
-                  <span className="text-[--color-text-secondary]">{t.answerWas} </span>
-                  <span className="font-semibold">{q.options[q.answer][locale]}</span>
+              <div key={q.id} className="pg-card grid gap-1.5 px-5 py-4">
+                <p className="text-[15px] font-extrabold">{q.prompt[locale]}</p>
+                {q.japanese && <p lang="ja" className="font-japanese text-lg">{q.japanese}</p>}
+                <p className="text-[15px] font-semibold">
+                  <span className="text-(--color-text-secondary)">{t.answerWas} </span>
+                  <span className="font-extrabold text-pg-green-ink">{q.options[q.answer][locale]}</span>
                 </p>
-                <p className="text-sm text-[--color-text-secondary] leading-relaxed">{q.explanation}</p>
+                <p className="text-[15px] text-(--color-text-secondary) leading-relaxed">{q.explanation}</p>
               </div>
             ))}
           </div>
         )}
-        <button
-          type="button"
-          onClick={start}
-          className="px-6 py-3 rounded-full border border-border bg-background font-bold text-sm hover:border-primary hover:text-primary transition-colors"
-          data-testid="path-quiz-retry"
-        >
+        <button type="button" onClick={start} className="pg-btn pg-btn-ghost justify-self-start" data-testid="path-quiz-retry">
+          <MaterialIcon name="replay" size={20} />
           {t.retry}
         </button>
       </div>
     );
   }
 
-  const answered = selected !== null;
-  const isRight = answered && selected === question.answer;
+  const order = orders[index] ?? question.options.map((_, i) => i);
 
   return (
-    <div className="space-y-4" data-testid="path-quiz">
-      <p className="text-xs font-bold uppercase tracking-[0.12em] text-[--color-text-secondary]">
-        {t.question(index + 1, questions.length)}
-      </p>
-      <p className="text-base font-semibold text-foreground">{question.prompt[locale]}</p>
-      {question.japanese && <p className="font-japanese text-2xl text-foreground">{question.japanese}</p>}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {(orders[index] ?? question.options.map((_, i) => i)).map((i, position) => {
-          const option = question.options[i];
-          let cls = 'border-border bg-card hover:bg-muted';
-          if (answered) {
-            if (i === question.answer) cls = 'border-[#2F9E44] bg-[#DCFCE7] text-[#166534]';
-            else if (i === selected) cls = 'border-[#E5484D] bg-[#FFE5E7] text-[#B4232A]';
-            else cls = 'border-border bg-card opacity-50';
-          }
-          return (
-            <button
-              key={i}
-              type="button"
-              onClick={() => choose(i)}
-              disabled={answered}
-              className={`border-2 rounded-xl px-4 py-3 text-left text-sm font-semibold transition-all font-japanese ${cls}`}
-              // The position on screen, not the option's index in the data: index 0 is always the answer.
-              data-testid={`path-quiz-option-${position}`}
-            >
-              {option[locale]}
-            </button>
-          );
-        })}
+    <div className="grid gap-[18px]" data-testid="path-quiz">
+      <div className="flex items-center gap-3">
+        <div className="pg-progress flex-1" aria-hidden="true">
+          <span style={{ width: `${Math.round(((index + (answered ? 1 : 0)) / questions.length) * 100)}%` }} />
+        </div>
+        <span className="text-sm font-black text-(--color-text-secondary) whitespace-nowrap">{t.question(index + 1, questions.length)}</span>
       </div>
 
+      <div className="pg-statement grid gap-2">
+        <p className="text-lg font-extrabold">{question.prompt[locale]}</p>
+        {question.japanese && <p lang="ja" className="font-japanese text-3xl">{question.japanese}</p>}
+      </div>
+
+      <ChoiceList
+        legend={t.pick}
+        choices={order.map((i, position) => ({
+          id: String(i),
+          label: question.options[i][locale],
+          // The position on screen, not the option's index in the data: index 0 is always the answer.
+          'data-testid': `path-quiz-option-${position}`,
+        }))}
+        selectedId={answered ? String(selected) : null}
+        correctId={String(question.answer)}
+        onPick={id => choose(Number(id))}
+        bodyClassName="font-japanese"
+      />
+
       {answered && (
-        <div className="space-y-3">
-          <p className={`text-sm font-bold flex items-center gap-1.5 ${isRight ? 'text-[#00846d]' : 'text-[#ba1a1a]'}`}>
-            <MaterialIcon name={isRight ? 'check_circle' : 'error'} filled size={18} />
-            {isRight ? t.correct : t.wrong}
+        <div className="pg-explain">
+          <p className="pg-explain-title">
+            <MaterialIcon name="menu_book" size={18} />
+            {t.explanation}
           </p>
-          <p className="text-sm text-[--color-text-secondary] leading-relaxed">{question.explanation}</p>
-          <button
-            type="button"
-            onClick={advance}
-            autoFocus
-            className="px-8 py-3 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
-            data-testid="path-quiz-next"
-          >
-            {index + 1 < questions.length ? t.next : t.finish}
-          </button>
+          <p>{question.explanation}</p>
         </div>
       )}
+
+      <AnswerBar
+        outcome={outcome}
+        hint={p.pickHint}
+        title={title}
+        message={outcome === 'wrong' ? p.answerWas(question.options[question.answer][locale]) : p.correctMessage}
+      >
+        {outcome && (
+          <NextButton
+            outcome={outcome}
+            onClick={advance}
+            label={index + 1 < questions.length ? t.next : t.finish}
+            data-testid="path-quiz-next"
+          />
+        )}
+      </AnswerBar>
     </div>
   );
 }

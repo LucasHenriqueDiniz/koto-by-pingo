@@ -52,15 +52,15 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="bg-background border border-border rounded-xl py-3">
               <div className="font-heading text-2xl font-extrabold text-foreground">{totalQuestions}</div>
-              <div className="text-[11px] text-[--color-text-secondary] uppercase tracking-wider">{intro.stats.questions}</div>
+              <div className="text-[11px] text-(--color-text-secondary) uppercase tracking-wider">{intro.stats.questions}</div>
             </div>
             <div className="bg-background border border-border rounded-xl py-3">
               <div className="font-heading text-2xl font-extrabold text-foreground">{exam.sections.length}</div>
-              <div className="text-[11px] text-[--color-text-secondary] uppercase tracking-wider">{intro.stats.sections}</div>
+              <div className="text-[11px] text-(--color-text-secondary) uppercase tracking-wider">{intro.stats.sections}</div>
             </div>
             <div className="bg-background border border-border rounded-xl py-3">
               <div className="font-heading text-2xl font-extrabold text-foreground">{exam.estimatedMinutes}</div>
-              <div className="text-[11px] text-[--color-text-secondary] uppercase tracking-wider">{intro.stats.minutes}</div>
+              <div className="text-[11px] text-(--color-text-secondary) uppercase tracking-wider">{intro.stats.minutes}</div>
             </div>
           </div>
 
@@ -90,7 +90,7 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
             {exam.sections.map(section => (
               <li key={section.id} className="flex items-center justify-between py-2.5 text-sm">
                 <span className="font-semibold text-foreground">{section.title[locale]}</span>
-                <span className="text-[--color-text-secondary]">
+                <span className="text-(--color-text-secondary)">
                   {section.questions.length}
                   {t.exams.questionsUnit(section.questions.length)}
                   {section.timeLimitMinutes ? intro.aboutMinutes(section.timeLimitMinutes) : ''}
@@ -107,7 +107,7 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p className="text-xs text-[--color-text-secondary] leading-relaxed">{intro.disclaimer}</p>
+          <p className="text-xs text-(--color-text-secondary) leading-relaxed">{intro.disclaimer}</p>
         </section>
 
         <AdSlot slot="banner" />
@@ -162,7 +162,7 @@ export function ExamDetailPage() {
         <PageHeader title={t.exams.notFound.title} description={t.exams.notFound.description} />
         <div className="max-w-md mx-auto px-4 py-16 text-center space-y-5">
           <MaterialIcon name="search_off" size={48} className="text-muted-foreground mx-auto" />
-          <p className="text-sm text-[--color-text-secondary]">{t.exams.notFound.hint}</p>
+          <p className="text-sm text-(--color-text-secondary)">{t.exams.notFound.hint}</p>
           <Link
             href="/simulados"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
@@ -347,7 +347,7 @@ export function ExamDetailPage() {
             {/* Question content */}
             <div className="px-7 py-8 space-y-6">
               <div>
-                <div className="text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{session.questionLabel}</div>
+                <div className="text-xs font-bold text-(--color-text-secondary) uppercase tracking-wider mb-2">{session.questionLabel}</div>
                 <p className="text-base font-semibold leading-relaxed">{question.prompt[locale]}</p>
               </div>
 
@@ -391,7 +391,7 @@ export function ExamDetailPage() {
                             ? isCorrect
                               ? 'bg-emerald-500 text-white'
                               : 'bg-red-500 text-white'
-                            : 'bg-muted text-[--color-text-secondary]'
+                            : 'bg-muted text-(--color-text-secondary)'
                         }`}
                       >
                         {String.fromCharCode(65 + idx)}
@@ -471,7 +471,7 @@ export function ExamDetailPage() {
           </div>
 
           {/* Progress summary */}
-          <div className="text-xs text-[--color-text-secondary] text-center font-semibold">
+          <div className="text-xs text-(--color-text-secondary) text-center font-semibold">
             {session.answered(answeredQuestions, totalQuestions)}
           </div>
         </div>
@@ -576,7 +576,7 @@ export function ExamDetailPage() {
           <h3 className="font-heading text-lg font-bold">{results.reviewTitle}</h3>
           {exam.sections.map(section => (
             <div key={section.id} className="space-y-4">
-              <h4 className="text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider">{section.title[locale]}</h4>
+              <h4 className="text-xs font-bold text-(--color-text-secondary) uppercase tracking-wider">{section.title[locale]}</h4>
               <ol className="space-y-4">
                 {section.questions.map(question => {
                   const given = answers[answerKey(section, question)];
@@ -596,7 +596,7 @@ export function ExamDetailPage() {
                       {question.japaneseText && (
                         <p className="font-japanese text-sm text-foreground bg-background rounded-lg px-3 py-2" lang="ja">{question.japaneseText}</p>
                       )}
-                      <p className="text-sm text-[--color-text-secondary]">
+                      <p className="text-sm text-(--color-text-secondary)">
                         {results.yourAnswer}
                         <span className="font-japanese font-semibold text-foreground">
                           {optionText(question, given, locale) ?? results.notAnswered}
