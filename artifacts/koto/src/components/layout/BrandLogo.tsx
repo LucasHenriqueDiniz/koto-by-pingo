@@ -21,7 +21,7 @@ export function BrandLogo({ compact = false, onDark = false }: { compact?: boole
             {BRAND_WORD}
           </span>
           <span
-            className={`rounded-lg px-2 pt-1 pb-[3px] text-xs font-black uppercase tracking-[0.1em] leading-[1.2] ${
+            className={`rounded-[8px] px-2 pt-1 pb-[3px] text-xs font-black uppercase tracking-[0.1em] leading-[1.2] ${
               onDark ? 'bg-pg-red text-white' : 'bg-[#0f1115] text-white dark:bg-white dark:text-[#0f1115]'
             }`}
           >
