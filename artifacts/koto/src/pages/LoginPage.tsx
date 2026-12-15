@@ -4,7 +4,7 @@ import { SignIn } from '@clerk/react';
 import { useCurrentUser } from '../services/auth/auth.clerk';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { APP_NAME } from '../constants/brand';
-import { BrandMark } from '../components/layout/BrandMark';
+import { BrandLogo } from '../components/layout/BrandLogo';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
 import type { Strings } from '../strings';
@@ -36,11 +36,10 @@ export function LoginPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* No app shell here: a bar with the way back and the brand, as on the family's sign-in. */}
-      <div className="border-b-2 border-pg-line">
+      <div className="border-b-2 border-pg-line bg-[var(--pg-bar)]">
         <div className="max-w-6xl mx-auto h-16 px-5 lg:px-10 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2.5" aria-label={strings.common.nav.logoLabel(APP_NAME)}>
-            <BrandMark size={36} />
-            <span className="text-[20px] font-black text-pg-red">{APP_NAME}</span>
+          <Link href="/" className="rounded-[14px]" aria-label={strings.common.nav.logoLabel(APP_NAME)}>
+            <BrandLogo />
           </Link>
           <Link href="/" className="pg-lesson-close" aria-label={t.back}>
             <MaterialIcon name="close" size={26} />
