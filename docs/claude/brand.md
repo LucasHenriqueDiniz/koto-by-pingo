@@ -29,9 +29,9 @@
   `showing` and `writing` are the family's stickers of the same name. `laptop` has no sticker in the family, so it
   was drawn with ChatGPT's image tool, given two family stickers as the style and the old laptop pose as the idea;
   its navy came out lighter and was pulled to the stickers' colour, and specks under 8 % alpha were removed.
-  Each pose is fitted into 600 × 600 px, centred on a transparent 640 × 640 canvas (the old PNGs were square
-  too, so no box on the landing moved), and saved as WebP at quality 85: 25 to 48 KB each, where the PNGs
-  were 0.6 to 0.9 MB.
+  Each pose takes the size and place that the old pose had on its square canvas, now a transparent
+  640 × 640, so no box and no figure on the landing moved; saved as WebP at quality 85, they are 22 to 39 KB
+  each, where the PNGs were 0.6 to 0.9 MB.
 - **Icon.** Not a new drawing: the head of the family's `happy` sticker, cut below the cheeks, on the brand red.
   On Android's 108 dp canvas the head is 70 dp wide and the cut sits at 90 dp, below the 72 dp that a launcher
   shows, so no mask shape reveals it. The web mark and the favicons are that same 72 dp square.
