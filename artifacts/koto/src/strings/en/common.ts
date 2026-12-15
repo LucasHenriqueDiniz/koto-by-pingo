@@ -46,6 +46,9 @@ export const common: typeof source = {
     contact: 'Contact',
     credits: 'Credits',
   },
+  speech: {
+    noVoice: 'This device could not speak Japanese. Install the Japanese voice in its text-to-speech settings and try again.',
+  },
   editorial: {
     tocLabel: 'On this page',
   },

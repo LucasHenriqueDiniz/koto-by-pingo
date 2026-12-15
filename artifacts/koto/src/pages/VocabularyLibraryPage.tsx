@@ -12,7 +12,7 @@ import { HUB_GUIDES } from '../data/hubGuides';
 import { getWordProgressMap } from '../services/progress/progress.local';
 import type { WordProgressRecord } from '../services/progress/progress.types';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
-import { usePlatform } from '../contexts/PlatformContext';
+import { useSpeak } from '../hooks/useSpeak';
 import { meaningIn } from '../strings/locale';
 import { JLPT_LISTS } from '../data/jlptLists';
 import { LANDING_ASSETS } from '../constants/landingAssets';
@@ -63,7 +63,7 @@ export function VocabularyLibraryPage() {
   const jlptStrings = strings.jlpt;
   const lib = t.library;
   const { locale } = useLocale();
-  const { speech } = usePlatform();
+  const speak = useSpeak();
   const labelOf = (category: string) => categoryLabel(t.categories, category);
   const [query, setQuery] = useState('');
   const [level, setLevel] = useState('N5');
@@ -308,7 +308,7 @@ export function VocabularyLibraryPage() {
                         {emoji} {labelOf(word.category)}
                       </span>
                       <button
-                        onClick={() => speech.speak(word.kana, 0.85)}
+                        onClick={() => speak(word.kana, 0.85)}
                         aria-label={t.wordList.listen(word.kana)}
                         className="size-9 flex-shrink-0 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:bg-pg-sky hover:text-white transition-colors"
                       >

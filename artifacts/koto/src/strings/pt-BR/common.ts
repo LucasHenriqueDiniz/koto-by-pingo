@@ -48,6 +48,10 @@ export const common = {
     contact: 'Contato',
     credits: 'Créditos',
   },
+  /** Japanese read aloud (hooks/useSpeak.ts). */
+  speech: {
+    noVoice: 'Este aparelho não conseguiu falar em japonês. Instale a voz japonesa nas configurações de conversão de texto em voz e tente de novo.',
+  },
   /** About, privacy, terms, contact and credits (components/ui/EditorialPage.tsx). */
   editorial: {
     tocLabel: 'Nesta página',

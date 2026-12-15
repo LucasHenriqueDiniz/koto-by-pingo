@@ -1,6 +1,6 @@
 import type { VocabularyWord } from '../../types/vocabulary';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import { usePlatform } from '../../contexts/PlatformContext';
+import { useSpeak } from '../../hooks/useSpeak';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { meaningIn } from '../../strings/locale';
 
@@ -12,10 +12,10 @@ interface WordListCardProps {
 }
 
 export function WordListCard({ word, mastery, categoryLabel }: WordListCardProps) {
-  const { speech } = usePlatform();
+  const speak = useSpeak();
   const t = useStrings().vocabulary.wordList;
   const { locale } = useLocale();
-  const handleSpeak = () => speech.speak(word.kana, 0.85);
+  const handleSpeak = () => speak(word.kana, 0.85);
 
   return (
     <div className="pg-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
