@@ -92,6 +92,10 @@ export const exams = {
     finish: 'Finalizar',
     next: 'Próximo',
     answered: (answered: number, total: number) => `${answered} de ${total} questões respondidas`,
+    sectionsTitle: 'Seções',
+    timer: 'Tempo',
+    timedChip: 'Cronometrado',
+    practiceChip: 'Treino livre',
   },
   results: {
     title: 'Resultado · Simulado',

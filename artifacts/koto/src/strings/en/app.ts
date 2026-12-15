@@ -158,6 +158,7 @@ export const app: typeof source = {
     },
   },
   signIn: {
+    back: 'Go back without signing in',
     seoTitle: 'Sign in',
     seoDescription: 'Sign in to your Pingo Japonês account to sync your Japanese progress.',
     heroLine1: 'Learn Japanese',

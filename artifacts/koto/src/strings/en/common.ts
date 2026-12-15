@@ -46,6 +46,9 @@ export const common: typeof source = {
     contact: 'Contact',
     credits: 'Credits',
   },
+  editorial: {
+    tocLabel: 'On this page',
+  },
   notFound: {
     seoTitle: 'Page not found',
     seoDescription: 'The page you are looking for does not exist.',

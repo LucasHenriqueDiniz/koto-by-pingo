@@ -1,8 +1,8 @@
 import { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
 import { recordWordAttempt } from '../../services/progress/progress.local';
+import { PairBoard, PairRoundDone, type PairTile } from '../practice/PairBoard';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { meaningIn, type Locale } from '../../strings/locale';
 
@@ -103,87 +103,50 @@ export function MatchingPairsMode({ words, pairMode = 'reading_and_meaning', onA
     setSelectedLeft(null);
   }, [words]);
 
-  const getItemStyle = (item: PairItem, isLeft: boolean): string => {
-    const isSelected = isLeft && item.wordId === selectedLeft;
-    if (item.state === 'correct') return 'border-[#2F9E44] bg-[#DCFCE7] text-[#166534] opacity-60 cursor-default';
-    if (item.state === 'wrong') return 'border-[#E5484D] bg-[#FFE5E7] text-[#B4232A]';
-    if (isSelected) return 'border-primary bg-accent text-foreground';
-    return 'border-border bg-card text-foreground hover:bg-muted cursor-pointer';
+  const markOf = (item: PairItem, isLeft: boolean): PairTile['mark'] => {
+    if (item.state === 'correct') return 'correct';
+    if (item.state === 'wrong') return 'wrong';
+    if (isLeft && item.wordId === selectedLeft) return 'selected';
+    return undefined;
   };
 
   if (batchDone) {
     return (
-      <div className="flex flex-col items-center gap-6 py-8 text-center">
-        <div>
-          <p className="text-2xl font-bold text-foreground">
-            {BATCH_SIZE}/{BATCH_SIZE}
-          </p>
-          <p className="text-sm text-muted-foreground mt-1">{t.pairs.roundDone}</p>
-        </div>
-        <div className="text-sm text-muted-foreground">
-          {t.pairs.sessionScore(correct, total)}
-        </div>
-        <button
-          onClick={handleNewBatch}
-          className="px-8 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm"
-          data-testid="matching-pairs-next-batch-btn"
-        >
-          {t.pairs.newRound}
-        </button>
-      </div>
+      <PairRoundDone
+        pairs={batch.left.length}
+        label={t.pairs.roundDone}
+        summary={t.pairs.sessionScore(correct, total)}
+        newRound={t.pairs.newRound}
+        onNewRound={handleNewBatch}
+        data-testid="matching-pairs-next-batch-btn"
+      />
     );
   }
 
   return (
-    <div className="flex flex-col gap-4 w-full">
-      {/* Stats */}
-      {total > 0 && (
-        <div className="text-sm text-center text-muted-foreground">
-          {t.pairs.found(matched, batch.left.length)}
-          {' — '}
-          {t.session.correctLabel}<strong className="text-foreground">{correct}/{total}</strong>
-        </div>
-      )}
-
-      <p className="text-xs text-muted-foreground text-center">
-        {t.pairs.instructions}
-      </p>
-
-      {/* Two-column grid */}
-      <div className="grid grid-cols-2 gap-3" data-testid="matching-pairs-grid">
-        {/* Left column */}
-        <div className="flex flex-col gap-2">
-          {batch.left.map(item => (
-            <motion.button
-              key={item.wordId}
-              onClick={() => handleLeftClick(item.wordId)}
-              disabled={item.state === 'correct'}
-              whileTap={item.state !== 'correct' ? { scale: 0.97 } : {}}
-              className={`border-2 rounded-xl px-3 py-3 text-center transition-all text-sm font-medium ${getItemStyle(item, true)}`}
-              style={{ fontFamily: "'Noto Sans JP', sans-serif", fontSize: '1.1rem' }}
-              data-testid={`matching-left-${item.wordId}`}
-            >
-              {item.word.japanese}
-            </motion.button>
-          ))}
-        </div>
-
-        {/* Right column */}
-        <div className="flex flex-col gap-2">
-          {batch.right.map(item => (
-            <motion.button
-              key={item.wordId + '-right'}
-              onClick={() => handleRightClick(item.wordId)}
-              disabled={item.state === 'correct'}
-              whileTap={item.state !== 'correct' ? { scale: 0.97 } : {}}
-              className={`border-2 rounded-xl px-3 py-3 text-center transition-all text-xs font-medium leading-tight ${getItemStyle(item, false)}`}
-              data-testid={`matching-right-${item.wordId}`}
-            >
-              {rightText(item.word, pairMode, locale)}
-            </motion.button>
-          ))}
-        </div>
-      </div>
-    </div>
+    <PairBoard
+      instructions={t.pairs.instructions}
+      matched={matched}
+      pairs={batch.left.length}
+      score={total > 0 && <>{t.pairs.found(matched, batch.left.length)} · <strong className="text-foreground">{correct}/{total}</strong></>}
+      left={batch.left.map(item => ({
+        id: item.wordId,
+        label: item.word.japanese,
+        mark: markOf(item, true),
+        'data-testid': `matching-left-${item.wordId}`,
+      }))}
+      right={batch.right.map(item => ({
+        id: item.wordId,
+        label: rightText(item.word, pairMode, locale),
+        mark: markOf(item, false),
+        'data-testid': `matching-right-${item.wordId}`,
+      }))}
+      onLeft={handleLeftClick}
+      onRight={handleRightClick}
+      leftLang="ja"
+      leftClassName="text-2xl"
+      rightClassName="text-[15px]"
+      data-testid="matching-pairs-grid"
+    />
   );
 }

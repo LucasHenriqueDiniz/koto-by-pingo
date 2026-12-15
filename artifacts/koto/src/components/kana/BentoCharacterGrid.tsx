@@ -29,30 +29,33 @@ export function BentoCharacterGrid({ items }: BentoCharacterGridProps) {
         const state = classify(attempts, correct);
         const ratio = attempts > 0 ? correct / attempts : 0;
 
-        const cellClass =
-          state === 'mastered'
-            ? 'bg-[hsl(var(--tertiary))]/10 border-[hsl(var(--tertiary))]/40'
-            : state === 'learning'
-            ? 'bg-card border-border'
-            : 'bg-card border-border opacity-40';
+        // Mastered in green, learning on white with its bar, never seen faded.
+        const tone = state === 'mastered' ? 'green' : state === 'learning' ? 'sky' : undefined;
 
         return (
           <div key={kana.id} className="group">
             <div
-              className={`aspect-square rounded-md border flex flex-col items-center justify-center relative transition-all group-hover:border-primary group-hover:shadow-sm ${cellClass}`}
+              data-tone={tone}
+              className={`aspect-square rounded-xl border-2 flex flex-col items-center justify-center relative ${
+                state === 'mastered'
+                  ? 'border-(--tone-line) bg-(--tone-wash)'
+                  : state === 'learning'
+                    ? 'border-pg-line-2 bg-(--pg-surface)'
+                    : 'border-pg-line bg-(--pg-surface) opacity-50'
+              }`}
               title={`${kana.romaji.toUpperCase()} — ${attempts > 0 ? `${Math.round(ratio * 100)}% (${attempts}x)` : neverSeen}`}
             >
-              <span className="text-base font-bold text-foreground font-japanese">{kana.character}</span>
+              <span className="text-lg font-bold text-foreground font-japanese">{kana.character}</span>
               {attempts > 0 && (
-                <div className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-2/3 h-0.5 bg-muted rounded-full overflow-hidden">
+                <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-2/3 h-1 bg-pg-line rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${state === 'mastered' ? 'bg-[hsl(var(--tertiary))]' : 'bg-primary'}`}
+                    className="h-full rounded-full bg-(--tone)"
                     style={{ width: `${Math.max(10, Math.round(ratio * 100))}%` }}
                   />
                 </div>
               )}
             </div>
-            <span className="block text-center text-[9px] text-[--color-text-secondary] mt-0.5 uppercase font-bold tracking-tight">
+            <span className="block text-center text-[10px] text-(--color-text-secondary) mt-1 uppercase font-black tracking-wide">
               {kana.romaji}
             </span>
           </div>

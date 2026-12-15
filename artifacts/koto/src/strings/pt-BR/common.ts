@@ -48,6 +48,10 @@ export const common = {
     contact: 'Contato',
     credits: 'Créditos',
   },
+  /** About, privacy, terms, contact and credits (components/ui/EditorialPage.tsx). */
+  editorial: {
+    tocLabel: 'Nesta página',
+  },
   notFound: {
     seoTitle: 'Página não encontrada',
     seoDescription: 'A página que você procura não existe.',

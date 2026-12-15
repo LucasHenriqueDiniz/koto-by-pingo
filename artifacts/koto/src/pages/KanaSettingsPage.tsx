@@ -14,7 +14,8 @@ export function KanaSettingsPage() {
   const { script, setScript, groupPrefs, setGroupPrefs, onlyWeak, setOnlyWeak } = useKanaFilters();
   const [trainMode, setTrainMode] = useLocalStorage<KanaTrainingMode>('kana_train_mode', 'typing');
   const [showRomajiHint, setShowRomajiHint] = useLocalStorage('kana_romaji_hint', false);
-  const settings = useStrings().kana.settings;
+  const strings = useStrings();
+  const settings = strings.kana.settings;
 
   useEffect(() => {
     updatePageSEO(settings.seoTitle, settings.seoDescription);
@@ -22,13 +23,22 @@ export function KanaSettingsPage() {
 
   return (
     <div>
-      <PageHeader title={settings.title} description={settings.description} color="#16A34A" />
+      <PageHeader
+        title={settings.title}
+        description={settings.description}
+        crumbs={[
+          { label: strings.common.nav.home, href: '/' },
+          { label: strings.common.nav.kana, href: '/kana' },
+          { label: strings.kana.subNav.settings },
+        ]}
+      />
 
-      <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
-        <KanaSubNav />
+      <KanaSubNav />
 
-        <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 className="font-heading text-lg font-bold text-foreground">{settings.groupsTitle}</h2>
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page pg-page-narrow">
+
+        <section className="pg-panel">
+          <h2 className="pg-panel-title">{settings.groupsTitle}</h2>
           <KanaGroupFilter
             script={script}
             onScriptChange={setScript}
@@ -39,13 +49,13 @@ export function KanaSettingsPage() {
           />
         </section>
 
-        <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 className="font-heading text-lg font-bold text-foreground">{settings.defaultModeTitle}</h2>
+        <section className="pg-panel">
+          <h2 className="pg-panel-title">{settings.defaultModeTitle}</h2>
           <KanaModeSelector value={trainMode} onChange={setTrainMode} />
         </section>
 
-        <section className="bg-card border border-border rounded-2xl p-5 sm:p-6">
-          <h2 className="font-heading text-lg font-bold text-foreground mb-2">{settings.hintsTitle}</h2>
+        <section className="pg-panel gap-2">
+          <h2 className="pg-panel-title">{settings.hintsTitle}</h2>
           <SettingsToggleRow
             icon="stylus"
             label={settings.romajiHint}

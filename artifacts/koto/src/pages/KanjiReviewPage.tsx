@@ -22,9 +22,9 @@ function resolveItems(ids: string[]): KanjiItem[] {
 function MiniCard({ item }: { item: KanjiItem }) {
   const { locale } = useLocale();
   return (
-    <div className="flex flex-col items-center justify-center w-20 h-20 rounded-2xl border-2 border-border bg-card shadow-sm" data-testid="kanji-character-card">
-      <span className="text-3xl font-medium" style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{item.character}</span>
-      <span className="text-[10px] text-muted-foreground mt-1 text-center px-1 truncate w-full">{meaningIn(item, locale)}</span>
+    <div className="flex flex-col items-center justify-center w-20 h-20 rounded-[18px] border-2 border-pg-line-2 bg-(--pg-surface) shadow-[0_3px_0_var(--pg-line-2)]" data-testid="kanji-character-card">
+      <span className="text-3xl font-medium font-japanese">{item.character}</span>
+      <span className="text-[11px] font-bold text-(--color-text-secondary) mt-0.5 text-center px-1 truncate w-full">{meaningIn(item, locale)}</span>
     </div>
   );
 }
@@ -32,7 +32,8 @@ function MiniCard({ item }: { item: KanjiItem }) {
 export function KanjiReviewPage() {
   const [, setLocation] = useLocation();
   const [, setOnlyWeak] = useLocalStorage('kanji_only_weak', false);
-  const review = useStrings().kanji.review;
+  const strings = useStrings();
+  const review = strings.kanji.review;
 
   useEffect(() => {
     updatePageSEO(review.seoTitle, review.seoDescription);
@@ -50,27 +51,36 @@ export function KanjiReviewPage() {
 
   return (
     <div>
-      <PageHeader title={review.title} description={review.description} color="#F59F00" />
+      <PageHeader
+        title={review.title}
+        description={review.description}
+        crumbs={[
+          { label: strings.common.nav.home, href: '/' },
+          { label: strings.common.nav.kanji, href: '/kanji' },
+          { label: strings.kanji.subNav.review },
+        ]}
+      />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-8">
-        <KanjiSubNav />
+      <KanjiSubNav />
+
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
 
         <AdSlot slot="banner" />
 
-        <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
+        <section className="pg-panel">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
-              <h2 className="font-heading text-lg font-bold text-foreground">
-                {`${review.weakTitle} `}<span className="text-[--color-text-secondary] font-normal text-base">({weakItems.length})</span>
+              <h2 className="pg-panel-title">
+                {`${review.weakTitle} `}<span className="text-(--color-text-secondary) font-bold text-base"> ({weakItems.length})</span>
               </h2>
-              <p className="text-xs text-[--color-text-secondary] mt-0.5">
+              <p className="text-[14px] font-semibold text-(--color-text-secondary) mt-1">
                 {review.weakRule}
               </p>
             </div>
             {weakItems.length > 0 && (
               <button
                 onClick={handlePracticeWeak}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium flex-shrink-0"
+                className="pg-btn pg-btn-primary pg-btn-small flex-shrink-0"
                 data-testid="kanji-review-practice-weak-btn"
               >
                 <MaterialIcon name="bolt" filled size={16} />
@@ -79,7 +89,7 @@ export function KanjiReviewPage() {
             )}
           </div>
           {weakItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{review.weakEmpty}</p>
+            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{review.weakEmpty}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {weakItems.slice(0, DISPLAY_LIMIT).map(item => {
@@ -87,12 +97,12 @@ export function KanjiReviewPage() {
                 return (
                   <div key={item.id} className="flex flex-col items-center gap-1">
                     <MiniCard item={item} />
-                    <p className="text-xs font-medium" style={{ color: '#E5484D' }}>{charStats.accuracy}%</p>
+                    <p className="text-xs font-medium" >{charStats.accuracy}%</p>
                   </div>
                 );
               })}
               {weakItems.length > DISPLAY_LIMIT && (
-                <div className="flex items-center justify-center text-sm text-muted-foreground px-3">
+                <div className="flex items-center justify-center text-[14px] font-extrabold text-(--color-text-secondary) px-3">
                   +{weakItems.length - DISPLAY_LIMIT}{review.more}
                 </div>
               )}
@@ -100,22 +110,22 @@ export function KanjiReviewPage() {
           )}
         </section>
 
-        <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
+        <section className="pg-panel">
           <div>
-            <h2 className="font-heading text-lg font-bold text-foreground">
-              {`${review.neverSeenTitle} `}<span className="text-[--color-text-secondary] font-normal text-base">({neverSeenItems.length})</span>
+            <h2 className="pg-panel-title">
+              {`${review.neverSeenTitle} `}<span className="text-(--color-text-secondary) font-bold text-base"> ({neverSeenItems.length})</span>
             </h2>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">{review.neverSeenRule}</p>
+            <p className="text-[14px] font-semibold text-(--color-text-secondary) mt-1">{review.neverSeenRule}</p>
           </div>
           {neverSeenItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{review.neverSeenEmpty}</p>
+            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{review.neverSeenEmpty}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {neverSeenItems.slice(0, DISPLAY_LIMIT).map(item => (
                 <MiniCard key={item.id} item={item} />
               ))}
               {neverSeenItems.length > DISPLAY_LIMIT && (
-                <div className="flex items-center justify-center text-sm text-muted-foreground px-3">
+                <div className="flex items-center justify-center text-[14px] font-extrabold text-(--color-text-secondary) px-3">
                   +{neverSeenItems.length - DISPLAY_LIMIT}{review.more}
                 </div>
               )}
@@ -123,22 +133,22 @@ export function KanjiReviewPage() {
           )}
         </section>
 
-        <section className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3">
+        <section className="pg-panel">
           <div>
-            <h2 className="font-heading text-lg font-bold text-foreground">
-              {`${review.masteredTitle} `}<span className="text-[--color-text-secondary] font-normal text-base">({masteredItems.length})</span>
+            <h2 className="pg-panel-title">
+              {`${review.masteredTitle} `}<span className="text-(--color-text-secondary) font-bold text-base"> ({masteredItems.length})</span>
             </h2>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">{review.masteredRule}</p>
+            <p className="text-[14px] font-semibold text-(--color-text-secondary) mt-1">{review.masteredRule}</p>
           </div>
           {masteredItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{review.masteredEmpty}</p>
+            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{review.masteredEmpty}</p>
           ) : (
             <div className="flex flex-wrap gap-3">
               {masteredItems.slice(0, DISPLAY_LIMIT).map(item => (
                 <MiniCard key={item.id} item={item} />
               ))}
               {masteredItems.length > DISPLAY_LIMIT && (
-                <div className="flex items-center justify-center text-sm text-muted-foreground px-3">
+                <div className="flex items-center justify-center text-[14px] font-extrabold text-(--color-text-secondary) px-3">
                   +{masteredItems.length - DISPLAY_LIMIT}{review.more}
                 </div>
               )}

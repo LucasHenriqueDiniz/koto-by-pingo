@@ -3,8 +3,22 @@
 ## Pages
 
 A page opens with `<PageHeader title description crumbs art />` (the family's page top: breadcrumbs, a big
-title, a lead and a sticker) and its main container is `<div className="max-w-6xl mx-auto px-5 lg:px-10 py-8">`,
-the same gutter as the header. (`PageHeader`'s `color` prop is deprecated and ignored.)
+title, a lead and a sticker; buttons or chips go in as children). Below it, one of three bodies, each in
+`max-w-6xl mx-auto px-5 lg:px-10`, the same gutter as the header:
+
+- **A hub** (`/kana`, `/kanji`, `/simulados`, `/progresso`, a guide): `pg-hub`, with the page's work in
+  `pg-hub-main` and, from 1024px, a sticky 320px `pg-hub-rail` beside it (on a phone the rail comes after).
+- **One column** (a section page, the vocabulary library, settings): `pg-page`; add `pg-page-narrow` for a
+  form-like page (760px; a link inside needs `w-fit`).
+- **Editorial** (about, privacy, terms, contact, credits): `<EditorialPage>` with `<EditorialSection title>`
+  children. From three sections on it adds a table of contents at the left.
+
+A section with sub-pages (kana, kanji) puts `<SectionTabs>` (`components/ui/SectionTabs.tsx`, the family's
+`pg-dashnav`) right after the header, outside the container. Content goes in `pg-panel` (with a
+`pg-panel-title`) or `pg-card`; numbers in `pg-tile`s; a choice of filter in `pg-chip`s with `aria-pressed`.
+A thing's colour is a tone, `data-tone="red|sky|green|beak|grape"` (`Tone` in `constants/tones.ts`;
+`accuracyTone(pct)` gives green, beak or red for a score), not a colour class. (`PageHeader`'s `color` prop
+is deprecated and ignored.)
 
 The title and description for search engines come from `usePageSEO(title, description)`
 (`hooks/usePageSEO.ts`), called during render. A page listed in `public/sitemap.xml` must use it: the
@@ -31,7 +45,10 @@ on every size. `/` uses the shell without the side navigation (`<AppLayout sideN
 outside it.
 
 While a session is active (`useRegisterActiveSession`), the sidebar collapses, the footer hides and the nav asks
-before leaving.
+before leaving. A session that takes the whole page registers with `{ focus: true }`: on a phone the shell then
+hides the top bar and the tab bar (`data-focus` on its root), the page renders a `<SessionBar>` in their place,
+and the answer bar is fixed to the bottom of the screen. The trainers, the vocabulary modes, the JLPT study
+rounds and the placement test do; a practice inside a page (a lesson's quiz, a kana step) does not.
 
 ## Progress criteria
 
@@ -74,6 +91,24 @@ under `kana.modes` in both catalogues, and an entry in the `KANA_MODES` array of
 catches all of them except the last, which just leaves the mode out of the selector.
 
 Vocabulary modes are the four in `VocabularyTrainingMode`, one component each in `components/vocabulary/`.
+
+### Practice screens
+
+Every screen that asks something is built from `components/practice/`, so they all look like a question of
+pingoestudos.com:
+
+- `PracticeLayout` (the column and the rail), `PracticeHead` (crumbs, chips, title), `SessionCard` and
+  `PingoTip` for the rail, `SessionBar` for a focused session on a phone.
+- `ChoiceList` for the options: one tap answers (drills stay fast; the family's "select, then Verificar" is
+  not used here), A–F or 1–6 pick from the keyboard, and the marks come from `selectedId` and `correctId`.
+  `PairBoard` is the two columns of a matching mode.
+- `AnswerBar` under them, with `NextButton` (focused, so Enter moves on) and `useFeedbackTitle` for the
+  family's "Mandou bem!" or "Quase lá!". Its container must leave the bar room at the sides: use
+  `px-[var(--pg-gutter)]`, which the bar's negative margins match.
+- `SessionStats` under a trainer: attempts, right answers and accuracy.
+
+The copy they share is the `practice` catalogue (`strings/pt-BR/practice.ts`): the feedback titles, the
+hints and one Pingo tip per kind of screen.
 
 ## Learning path
 

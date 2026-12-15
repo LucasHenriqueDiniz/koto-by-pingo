@@ -46,13 +46,14 @@ export function KanjiModeSelector({ value, onChange }: KanjiModeSelectorProps) {
             key={mode}
             type="button"
             onClick={() => onChange(mode)}
-            className={`rounded-xl border-2 px-3 py-2.5 text-left transition-colors ${
-              active ? 'border-primary bg-accent' : 'border-border bg-card hover:bg-muted'
+            aria-pressed={active}
+            className={`rounded-[18px] border-2 px-3.5 py-3 text-left transition-colors ${
+              active ? 'border-pg-sky-line bg-pg-sky-wash' : 'border-pg-line-2 bg-(--pg-surface) hover:border-pg-sky-line'
             }`}
             data-testid={`kanji-mode-${mode}`}
           >
-            <p className={`text-sm font-semibold ${active ? 'text-primary' : 'text-foreground'}`}>{copy.label}</p>
-            <p className="hidden sm:block text-xs text-muted-foreground mt-0.5">{copy.description}</p>
+            <p className={`text-[15px] font-black ${active ? 'text-pg-sky-ink' : 'text-foreground'}`}>{copy.label}</p>
+            <p className="hidden sm:block text-[13px] font-semibold leading-snug text-(--color-text-secondary) mt-0.5">{copy.description}</p>
           </button>
         );
       })}

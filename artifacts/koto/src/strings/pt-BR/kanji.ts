@@ -35,6 +35,12 @@ export const kanji = {
     vocabularyTitle: 'Kanji aparecem no vocabulário',
     vocabularyText: 'Várias palavras do treino de vocabulário usam os kanji listados em Aprender.',
     vocabularyLink: 'Ver vocabulário',
+    /** The hero's button, into the trainer in the last mode used. */
+    start: 'Treinar agora',
+    progressTitle: 'Seu progresso',
+    reviewTitle: 'Difíceis para revisar',
+    reviewEmpty: 'Nenhum por enquanto. Treine e os que você errar aparecem aqui.',
+    review: 'Revisar',
   },
   learn: {
     seoTitle: 'Aprender Kanji',
@@ -107,13 +113,12 @@ export const kanji = {
     showAnswer: 'Ver resposta',
     missed: 'Errei',
     gotIt: 'Acertei',
+    /** The answer bar before the card is turned, and after. */
+    frontHint: 'Pense no significado e vire o cartão.',
+    backHint: 'E aí, acertou?',
   },
   multipleChoice: {
     prompt: 'Escolha o significado correto',
-    correct: 'Correto! Continue.',
-    /** Wraps the right answer: "<before><answer><after>". */
-    almostBefore: 'Quase. A resposta era ',
-    almostAfter: '.',
   },
   matchingPairs: {
     tooFew: 'Selecione pelo menos 2 kanji para jogar este modo.',
@@ -133,8 +138,10 @@ export const kanji = {
     countsAsWrong: 'conta como errado',
     /** Precedes "<count>×", so it ends with a space. */
     practicedPrefix: 'praticado ',
+    /** Over the meaning of the kanji to draw. */
+    draw: 'Desenhe o kanji de',
     drawFromMemory: 'Desenhe este kanji de memória.',
     skip: 'Pular',
-    markPracticed: 'Marcar como praticado',
+    markPracticed: 'Pratiquei',
   },
 };

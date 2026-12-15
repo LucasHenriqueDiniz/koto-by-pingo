@@ -33,6 +33,11 @@ export const kanji: typeof source = {
     vocabularyTitle: 'Kanji show up in vocabulary',
     vocabularyText: 'Many words in vocab practice use the kanji listed in Learn.',
     vocabularyLink: 'See vocabulary',
+    start: 'Practice now',
+    progressTitle: 'Your progress',
+    reviewTitle: 'Tricky ones to review',
+    reviewEmpty: 'None yet. Practice, and the ones you miss show up here.',
+    review: 'Review',
   },
   learn: {
     seoTitle: 'Learn kanji',
@@ -103,12 +108,11 @@ export const kanji: typeof source = {
     showAnswer: 'Show answer',
     missed: 'Missed it',
     gotIt: 'Got it',
+    frontHint: 'Think of the meaning, then flip the card.',
+    backHint: 'So, did you get it?',
   },
   multipleChoice: {
     prompt: 'Pick the correct meaning',
-    correct: 'Correct! Keep going.',
-    almostBefore: 'Almost. The answer was ',
-    almostAfter: '.',
   },
   matchingPairs: {
     tooFew: 'Select at least 2 kanji to play this mode.',
@@ -124,8 +128,9 @@ export const kanji: typeof source = {
     showHint: 'Show hint',
     countsAsWrong: 'counts as wrong',
     practicedPrefix: 'practiced ',
+    draw: 'Draw the kanji for',
     drawFromMemory: 'Draw this kanji from memory.',
     skip: 'Skip',
-    markPracticed: 'Mark as practiced',
+    markPracticed: 'Done',
   },
 };

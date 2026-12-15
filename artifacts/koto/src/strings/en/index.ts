@@ -7,6 +7,7 @@ import { kana } from './kana';
 import { kanji } from './kanji';
 import { landing } from './landing';
 import { path } from './path';
+import { practice } from './practice';
 import { vocabulary } from './vocabulary';
 
-export const en: Strings = { app, common, exams, jlpt, kana, kanji, landing, path, vocabulary };
+export const en: Strings = { app, common, exams, jlpt, kana, kanji, landing, path, practice, vocabulary };

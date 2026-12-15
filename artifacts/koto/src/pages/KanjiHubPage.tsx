@@ -9,13 +9,20 @@ import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
 import { getKanjiStats, getKanjiAccuracy } from '../services/progress/progress.local';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { LANDING_ASSETS } from '../constants/landingAssets';
+import type { Tone } from '../constants/tones';
 import type { KanjiTrainingMode } from '../types/kanji';
 import { useStrings } from '../contexts/LocaleContext';
 
+/** A tone per mode, so the cards read as a set, as the family's module cards do. */
+const MODE_TONES: Tone[] = ['sky', 'grape', 'beak', 'green'];
+
+/** Kanji's home, laid out like Kana's: header, sections as tabs, the page and its rail. */
 export function KanjiHubPage() {
   const [, navigate] = useLocation();
   const [, setKanjiMode] = useLocalStorage<KanjiTrainingMode>('kanji_train_mode', 'flashcards');
-  const hub = useStrings().kanji.hub;
+  const strings = useStrings();
+  const hub = strings.kanji.hub;
   const modeCopy = useKanjiModeCopy();
 
   usePageSEO(hub.title, hub.description);
@@ -31,96 +38,125 @@ export function KanjiHubPage() {
 
   return (
     <div>
-      <PageHeader title={hub.title} description={hub.description}>
-        <Link
-          href="/kanji/configurar"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-card text-foreground text-sm font-medium hover:bg-muted transition-colors"
-          data-testid="kanji-configure-header"
-        >
-          <MaterialIcon name="tune" size={18} />
+      <PageHeader
+        title={hub.title}
+        description={hub.description}
+        crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: hub.title }]}
+        art={LANDING_ASSETS.writing}
+      >
+        <Link href="/kanji/treinar" className="pg-btn pg-btn-primary" data-testid="kanji-hub-start">
+          {hub.start}
+          <MaterialIcon name="arrow_forward" size={20} />
+        </Link>
+        <Link href="/kanji/configurar" className="pg-btn" data-testid="kanji-configure-header">
+          <MaterialIcon name="tune" size={20} />
           {hub.settings}
         </Link>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-7">
-        <KanjiSubNav />
+      <KanjiSubNav />
 
-        {/* Stats */}
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div className="bg-card border border-border rounded-xl p-[18px]">
-            <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{hub.mastered}</p>
-            <p className="font-heading text-2xl font-extrabold text-foreground">
-              {stats.mastered}<span className="text-base text-muted-foreground/50">/{stats.total}</span>
-            </p>
-            <div className="w-full h-1 bg-accent rounded-full overflow-hidden mt-2.5">
-              <div className="h-full bg-primary rounded-full" style={{ width: `${masteryPct}%` }} />
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+        <div className="pg-hub-main">
+          <section className="pg-panel" aria-labelledby="kanji-hub-progress">
+            <h2 id="kanji-hub-progress" className="pg-panel-title">
+              <MaterialIcon name="bar_chart" size={26} className="text-pg-red" />
+              {hub.progressTitle}
+            </h2>
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="pg-tile" data-tone="sky">
+                <strong>
+                  {stats.mastered}
+                  <span className="text-[15px] opacity-60">/{stats.total}</span>
+                </strong>
+                <span>{hub.mastered}</span>
+              </div>
+              <div className="pg-tile" data-tone="green">
+                <strong>{accuracy}%</strong>
+                <span>{hub.accuracy}</span>
+              </div>
+              <div className="pg-tile" data-tone="beak">
+                <strong>
+                  {stats.seen}
+                  <span className="text-[15px] opacity-60">/{stats.total}</span>
+                </strong>
+                <span>{hub.seen}</span>
+              </div>
             </div>
-          </div>
-          <div className="bg-card border border-border rounded-xl p-[18px]">
-            <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{hub.accuracy}</p>
-            <p className="font-heading text-2xl font-extrabold text-[hsl(var(--tertiary))]">{accuracy}%</p>
-            <div className="w-full h-1 bg-[hsl(var(--tertiary))]/15 rounded-full overflow-hidden mt-2.5">
-              <div className="h-full bg-[hsl(var(--tertiary))] rounded-full" style={{ width: `${accuracy}%` }} />
+            <div className="pg-progress" data-tone="sky" role="progressbar" aria-label={hub.mastered} aria-valuemin={0} aria-valuemax={100} aria-valuenow={masteryPct}>
+              <span style={{ width: `${masteryPct}%` }} />
             </div>
-          </div>
-          <div className="bg-card border border-border rounded-xl p-[18px]">
-            <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{hub.seen}</p>
-            <p className="font-heading text-2xl font-extrabold text-foreground">{stats.seen}<span className="text-base text-muted-foreground/50">/{stats.total}</span></p>
-            <p className="text-xs text-[--color-text-secondary] mt-1.5">{stats.weak}{hub.weakToReview}</p>
-          </div>
-        </section>
+          </section>
 
-        <AdSlot slot="banner" />
+          <AdSlot slot="banner" />
 
-        {/* Training modes */}
-        <section>
-          <h2 className="font-heading text-xl font-bold text-foreground mb-4">{hub.modesTitle}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {KANJI_MODES.map(mode => {
-              const copy = modeCopy(mode);
-              return (
-                <button
-                  key={mode}
-                  onClick={() => startMode(mode)}
-                  className="text-left bg-card border border-border rounded-2xl p-5 flex flex-col gap-3.5 hover:border-primary hover:shadow-sm hover:-translate-y-0.5 transition-all"
-                  data-testid={`kanji-hub-mode-${mode}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-xl bg-accent flex items-center justify-center text-primary flex-shrink-0">
-                      <MaterialIcon name={KANJI_MODE_ICONS[mode]} filled size={22} />
+          <section aria-labelledby="kanji-hub-modes">
+            <h2 id="kanji-hub-modes" className="pg-section-title mb-4">{hub.modesTitle}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {KANJI_MODES.map((mode, i) => {
+                const copy = modeCopy(mode);
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => startMode(mode)}
+                    className="pg-card-link text-left p-4 sm:p-5 mb-1 grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-1 items-center sm:items-stretch gap-3"
+                    data-tone={MODE_TONES[i % MODE_TONES.length]}
+                    data-testid={`kanji-hub-mode-${mode}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="pg-icon-box">
+                        <MaterialIcon name={KANJI_MODE_ICONS[mode]} filled size={24} />
+                      </span>
+                      <span className="pg-chip text-[11px] px-2.5 py-0.5 max-sm:hidden">{copy.tag}</span>
                     </div>
-                    <span className="text-[11px] font-bold text-[--color-text-secondary] bg-background border border-border px-2 py-0.5 rounded-full">
-                      {copy.tag}
+                    <div>
+                      <h3 className="text-[17px] sm:text-[18px] font-black text-foreground leading-tight">{copy.label}</h3>
+                      <p className="text-[14px] font-semibold text-(--color-text-secondary) leading-snug mt-0.5">{copy.description}</p>
+                    </div>
+                    <span className="sm:mt-auto flex items-center gap-1 text-[14px] font-black uppercase tracking-wide text-pg-sky-ink">
+                      <span className="max-sm:hidden">{hub.practice}</span>
+                      <MaterialIcon name="arrow_forward" size={20} />
                     </span>
-                  </div>
-                  <div>
-                    <h3 className="font-heading text-base font-bold text-foreground mb-0.5">{copy.label}</h3>
-                    <p className="text-xs text-[--color-text-secondary] leading-relaxed">{copy.description}</p>
-                  </div>
-                  <div className="flex items-center gap-1 text-primary text-sm font-bold">
-                    {`${hub.practice} `}<MaterialIcon name="arrow_forward" size={16} />
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </section>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
 
-        {/* Cross-link to vocabulary */}
-        <section className="bg-card border border-border rounded-2xl p-6 flex items-center justify-between flex-wrap gap-3">
-          <div>
-            <h3 className="font-heading text-lg font-bold text-foreground">{hub.vocabularyTitle}</h3>
-            <p className="text-sm text-[--color-text-secondary] mt-1">{hub.vocabularyText}</p>
-          </div>
-          <Link
-            href="/vocabulario"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium flex-shrink-0"
-          >
-            {`${hub.vocabularyLink} `}<MaterialIcon name="arrow_forward" size={16} />
+          <HubGuide guide={HUB_GUIDES.kanji} />
+        </div>
+
+        <aside className="pg-hub-rail">
+          <section className="pg-panel" aria-labelledby="kanji-hub-review">
+            <h2 id="kanji-hub-review" className="pg-panel-title text-[17px]">
+              <MaterialIcon name="replay" size={24} className="text-pg-beak-ink" />
+              {hub.reviewTitle}
+            </h2>
+            {stats.weak > 0 ? (
+              <p className="text-[15px] font-bold text-foreground">
+                <strong className="text-[28px] font-black text-pg-beak-ink tabular-nums">{stats.weak}</strong>
+                {hub.weakToReview}
+              </p>
+            ) : (
+              <p className="text-[14px] font-semibold text-(--color-text-secondary)">{hub.reviewEmpty}</p>
+            )}
+            <Link href="/kanji/revisar" className="pg-btn pg-btn-small pg-btn-block" data-testid="kanji-hub-review">
+              {hub.review}
+            </Link>
+          </section>
+
+          <Link href="/vocabulario" className="pg-card-link flex items-center gap-3 p-4 mb-1" data-testid="kanji-hub-vocabulary">
+            <span className="pg-icon-box" data-tone="beak">
+              <MaterialIcon name="menu_book" filled size={24} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[16px] font-black text-foreground leading-tight">{hub.vocabularyTitle}</span>
+              <span className="block text-[13px] font-semibold text-(--color-text-secondary) mt-0.5">{hub.vocabularyText}</span>
+            </span>
+            <MaterialIcon name="arrow_forward" size={20} className="text-pg-sky-ink flex-shrink-0" />
           </Link>
-        </section>
-
-        <HubGuide guide={HUB_GUIDES.kanji} />
+        </aside>
       </div>
     </div>
   );

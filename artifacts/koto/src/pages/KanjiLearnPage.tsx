@@ -24,7 +24,8 @@ function resolveExample(item: KanjiItem): KanjiExampleWord | undefined {
 
 export function KanjiLearnPage() {
   const [strokeItem, setStrokeItem] = useState<KanjiItem | null>(null);
-  const learn = useStrings().kanji.learn;
+  const strings = useStrings();
+  const learn = strings.kanji.learn;
   const { locale } = useLocale();
 
   usePageSEO(learn.seoTitle, learn.seoDescription);
@@ -33,16 +34,25 @@ export function KanjiLearnPage() {
 
   return (
     <div>
-      <PageHeader title={learn.title} description={learn.description} color="#0284C7" />
+      <PageHeader
+        title={learn.title}
+        description={learn.description}
+        crumbs={[
+          { label: strings.common.nav.home, href: '/' },
+          { label: strings.common.nav.kanji, href: '/kanji' },
+          { label: strings.kanji.subNav.learn },
+        ]}
+      />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
-        <KanjiSubNav />
+      <KanjiSubNav />
+
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
 
         <AdSlot slot="banner" />
 
         {levels.map(level => (
-          <section key={level} className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-            <h2 className="font-heading text-base font-bold text-foreground">{level}</h2>
+          <section key={level} className="pg-panel">
+            <h2 className="pg-panel-title">{level}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {kanji.filter(item => item.jlptLevel === level).map(item => {
                 const example = resolveExample(item);
@@ -51,20 +61,20 @@ export function KanjiLearnPage() {
                     key={item.id}
                     type="button"
                     onClick={() => setStrokeItem(item)}
-                    className="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-border bg-background p-3 hover:border-primary/40 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    className="pg-card-link flex flex-col items-center gap-1 p-3 mb-1"
                     data-testid={`kanji-learn-card-${item.id}`}
                     title={learn.cardTitle}
                   >
-                    <span className="text-4xl font-medium" style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>
+                    <span className="text-4xl font-medium font-japanese">
                       {item.character}
                     </span>
-                    <span className="text-xs font-semibold text-foreground text-center">{meaningIn(item, locale)}</span>
-                    <span className="text-[11px] text-muted-foreground font-mono text-center">
+                    <span className="text-[14px] font-black text-foreground text-center">{meaningIn(item, locale)}</span>
+                    <span className="text-[12px] font-bold text-pg-sky-ink font-japanese text-center">
                       {item.onyomi[0] ?? item.kunyomi[0] ?? ''}
                     </span>
                     {example && (
-                      <p className="text-[11px] text-muted-foreground text-center leading-tight">
-                        <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{example.japanese}</span>
+                      <p className="text-[12px] font-semibold text-(--color-text-secondary) text-center leading-tight">
+                        <span className="font-japanese">{example.japanese}</span>
                         {' · '}{meaningIn(example, locale)}
                       </p>
                     )}
@@ -97,7 +107,7 @@ export function KanjiLearnPage() {
           {strokeItem && (
             <Link
               href="/kanji/treinar"
-              className="text-sm text-primary font-medium hover:underline text-center block mt-1"
+              className="pg-btn pg-btn-sky pg-btn-small pg-btn-block mt-1"
             >
               {learn.practiceThis}
             </Link>

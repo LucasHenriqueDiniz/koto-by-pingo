@@ -28,8 +28,10 @@ export function createWebAccounts(): Accounts {
           },
           elements: {
             rootBox: 'w-full',
-            card: 'shadow-none border-2 border-pg-line-2 bg-card',
-            headerTitle: 'font-heading',
+            cardBox: 'w-full shadow-none',
+            card: 'shadow-none border-2 border-pg-line-2 rounded-[24px] bg-card',
+            headerTitle: 'font-black',
+            formButtonPrimary: 'font-black uppercase tracking-wide',
           },
         }}
       />

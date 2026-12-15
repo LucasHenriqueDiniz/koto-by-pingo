@@ -35,12 +35,6 @@ export const kana = {
     groups: 'Grupos',
     onlyWeak: 'Apenas problemáticos',
   },
-  /** The attempts / correct / accuracy strip under a trainer (kanji's trainers show it too). */
-  sessionStats: {
-    attempts: 'tentativas',
-    correct: 'acertos',
-    accuracy: 'precisão',
-  },
   grid: {
     neverSeen: 'nunca visto',
   },
@@ -66,11 +60,6 @@ export const kana = {
   /** Copy the practice modes share. */
   trainer: {
     noItems: 'Nenhum caractere disponível para este filtro.',
-    correctContinue: 'Correto! Continue.',
-    /** Wraps the right answer: "<before><answer><after>". */
-    almostBefore: 'Quase. A resposta era ',
-    almostAfter: '.',
-    next: 'Próximo',
     check: 'Verificar',
     /** The name of the listening mode's play button; it must not say which kana it plays. */
     playSound: 'Tocar o som',
@@ -80,6 +69,9 @@ export const kana = {
     reveal: 'Ver resposta',
     gotIt: 'Acertei',
     missedIt: 'Errei',
+    /** The answer bar before the card is turned, and after. */
+    frontHint: 'Pense na leitura e vire o cartão.',
+    backHint: 'E aí, acertou?',
   },
   listening: {
     prompt: 'Ouça e escolha o kana correto',
@@ -109,23 +101,25 @@ export const kana = {
     countsAsWrong: 'conta como errado',
     /** Precedes "<count>×". */
     practiced: 'praticado ',
+    /** Over the reading of the kana to draw. */
+    draw: 'Desenhe o kana de',
     drawFromMemory: 'Desenhe este kana de memória.',
     skip: 'Pular',
-    markPracticed: 'Marcar como praticado',
+    markPracticed: 'Pratiquei',
   },
   typing: {
     prompt: 'Escreva o romaji deste kana',
     /** Precedes the romaji shown as a hint. */
     reading: 'Leitura: ',
     dontKnow: 'Não sei',
+    hint: 'Digite a leitura e confira.',
   },
   wordBuilder: {
     noWords: 'Nenhuma palavra disponível para este filtro.',
     /** Precedes the word's meaning. */
     buildPrompt: 'Monte a palavra: ',
     showHint: 'Mostrar dica (romaji)',
-    correct: 'Correto!',
-    wrong: (word: string, romaji: string) => `Quase. A resposta era ${word} (${romaji}).`,
+    hint: 'Toque nos kana na ordem certa e confira.',
     nextWord: 'Próxima palavra',
   },
   hub: {
@@ -145,6 +139,11 @@ export const kana = {
     progressTitle: 'Seu progresso',
     kanjiTitle: 'Já sabe os kana? Comece o kanji',
     kanjiDescription: 'Treine os primeiros kanji do N5 com flashcards, pares e traçado.',
+    /** The hero's button, into the trainer in the last mode used. */
+    start: 'Treinar agora',
+    reviewTitle: 'Difíceis para revisar',
+    reviewEmpty: 'Nenhum por enquanto. Treine e os que você errar aparecem aqui.',
+    review: 'Revisar',
   },
   learn: {
     seoTitle: 'Aprender Kana',

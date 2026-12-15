@@ -28,13 +28,13 @@ export function SettingsToggleRow({
     <div className="flex items-center justify-between gap-4 py-3">
       <div className="flex items-center gap-3 min-w-0">
         {icon && (
-          <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-accent flex items-center justify-center">
-            <MaterialIcon name={icon} size={20} className="text-primary" />
-          </div>
+          <span className="pg-icon-box size-10 rounded-xl">
+            <MaterialIcon name={icon} size={20} />
+          </span>
         )}
         <div className="min-w-0">
-          <p id={labelId} className="text-sm font-medium text-foreground">{label}</p>
-          {description && <p id={descriptionId} className="text-xs text-[--color-text-secondary]">{description}</p>}
+          <p id={labelId} className="text-[15px] font-extrabold text-foreground">{label}</p>
+          {description && <p id={descriptionId} className="text-[13px] font-semibold text-(--color-text-secondary)">{description}</p>}
         </div>
       </div>
       <Switch

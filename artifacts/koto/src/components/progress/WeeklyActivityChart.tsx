@@ -11,21 +11,21 @@ export function WeeklyActivityChart({ data }: WeeklyActivityChartProps) {
   const max = Math.max(1, ...data.map(d => d.count));
 
   return (
-    <div className="h-56 flex items-end justify-between gap-3">
+    <div className="h-44 flex items-end justify-between gap-2">
       {data.map(day => {
         const heightPct = Math.round((day.count / max) * 100);
         return (
           <div key={day.date} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-            <span className="text-xs font-medium text-[--color-text-secondary]">{day.count}</span>
-            <div className="w-full bg-muted rounded-t-lg relative flex-1 flex items-end overflow-hidden">
+            <span className="text-[12px] font-black text-(--color-text-secondary) tabular-nums">{day.count}</span>
+            <div className="w-full bg-pg-ice rounded-[10px] relative flex-1 flex items-end overflow-hidden">
               <div
-                className={`w-full rounded-t-lg transition-all duration-700 ${
-                  day.isToday ? 'bg-primary' : day.count > 0 ? 'bg-foreground' : 'bg-border'
+                className={`w-full rounded-[10px] transition-all duration-700 ${
+                  day.isToday ? 'bg-pg-red' : day.count > 0 ? 'bg-pg-sky' : 'bg-pg-line'
                 }`}
                 style={{ height: `${day.count === 0 ? 2 : heightPct}%` }}
               />
             </div>
-            <span className={`text-xs ${day.isToday ? 'font-bold text-primary' : 'text-[--color-text-secondary]'}`}>
+            <span className={`text-[12px] font-black ${day.isToday ? 'text-pg-red' : 'text-(--color-text-secondary)'}`}>
               {day.isToday ? chart.today : chart.weekdays[day.weekday]}
             </span>
           </div>

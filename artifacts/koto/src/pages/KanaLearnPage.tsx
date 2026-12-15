@@ -35,7 +35,8 @@ export function KanaLearnPage() {
 
   const [strokeItem, setStrokeItem] = useState<KanaItem | null>(null);
 
-  const t = useStrings().kana;
+  const strings = useStrings();
+  const t = strings.kana;
   const learn = t.learn;
   const { locale } = useLocale();
   usePageSEO(learn.seoTitle, learn.seoDescription);
@@ -55,12 +56,21 @@ export function KanaLearnPage() {
 
   return (
     <div>
-      <PageHeader title={learn.title} description={learn.description} color="#0284C7" />
+      <PageHeader
+        title={learn.title}
+        description={learn.description}
+        crumbs={[
+          { label: strings.common.nav.home, href: '/' },
+          { label: strings.common.nav.kana, href: '/kana' },
+          { label: strings.kana.subNav.learn },
+        ]}
+      />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
-        <KanaSubNav />
+      <KanaSubNav />
 
-        <div className="bg-card border border-border rounded-2xl p-5 sm:p-6">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+
+        <div className="pg-panel">
           <KanaGroupFilter
             script={script}
             onScriptChange={setScript}
@@ -74,31 +84,31 @@ export function KanaLearnPage() {
         <AdSlot slot="banner" />
 
         {sections.length === 0 && (
-          <p className="text-center text-muted-foreground text-sm py-8">{learn.noItems}</p>
+          <p className="text-center text-[15px] font-semibold text-(--color-text-secondary) py-8">{learn.noItems}</p>
         )}
 
         {sections.map(({ group, rows }) => (
-          <section key={group} className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-foreground">{t.groups[group]}</h2>
+          <section key={group} className="pg-panel">
+            <h2 className="pg-panel-title">{t.groups[group]}</h2>
             <div className="space-y-4">
               {rows.map(({ row, items }) => (
                 <div key={row}>
-                  <p className="text-xs font-medium text-muted-foreground mb-2 font-mono">{getRowLabel(row)}</p>
+                  <p className="pg-label mb-2">{getRowLabel(row)}</p>
                   <div className="flex flex-wrap gap-2">
                     {items.map(item => (
                       <div key={item.id} className="flex flex-col items-center gap-1">
                         <button
                           type="button"
                           onClick={() => setStrokeItem(item)}
-                          className="rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/40"
+                          className="rounded-[20px] mb-1 hover:[&>div]:border-pg-sky-line"
                           title={learn.viewStrokeOrder}
                           data-testid={`kana-learn-card-${item.id}`}
                         >
                           <KanaCharacterCard character={item.character} romaji={item.romaji} showRomaji size="sm" />
                         </button>
                         {item.examples?.[0] && (
-                          <p className="text-[11px] text-muted-foreground text-center max-w-28 leading-tight">
-                            <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{item.examples[0].word}</span>
+                          <p className="text-[12px] font-semibold text-(--color-text-secondary) text-center max-w-24 sm:max-w-28 leading-tight">
+                            <span className="font-japanese">{item.examples[0].word}</span>
                             {' · '}
                             {meaningIn(item.examples[0], locale)}
                           </p>

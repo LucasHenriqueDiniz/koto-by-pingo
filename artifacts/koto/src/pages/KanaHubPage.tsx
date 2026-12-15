@@ -12,21 +12,31 @@ import { HUB_GUIDES } from '../data/hubGuides';
 import { getKanaStats, getKanaAccuracy } from '../services/progress/progress.local';
 import { getKanaByScript, getKanaByGroup } from '../data/kana';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { LANDING_ASSETS } from '../constants/landingAssets';
+import type { Tone } from '../constants/tones';
 import type { KanaScript, KanaTrainingMode } from '../types/kana';
 import { useStrings } from '../contexts/LocaleContext';
 
+/** A tone per mode, so the cards read as a set, as the family's module cards do. */
+const MODE_TONES: Tone[] = ['sky', 'grape', 'beak', 'green', 'red', 'sky', 'grape'];
+
+/**
+ * Kana's home, laid out like a hub of pingoestudos.com: the header with Pingo, the sections as
+ * tabs, the progress and the modes on the left, and a rail with what to review and where to go
+ * next.
+ */
 export function KanaHubPage() {
   const [, navigate] = useLocation();
   const [, setKanaMode] = useLocalStorage<KanaTrainingMode>('kana_train_mode', 'typing');
   const [gridScript, setGridScript] = useState<KanaScript>('hiragana');
 
-  const t = useStrings().kana;
+  const strings = useStrings();
+  const t = strings.kana;
   const hub = t.hub;
   usePageSEO(hub.seoTitle, hub.seoDescription);
 
   const stats = getKanaStats();
   const accuracy = getKanaAccuracy();
-  const masteryPct = stats.total > 0 ? Math.round((stats.mastered / stats.total) * 100) : 0;
   const basicKana = useMemo(() => getKanaByGroup(getKanaByScript(gridScript), 'basic'), [gridScript]);
 
   const startMode = (mode: KanaTrainingMode) => {
@@ -36,114 +46,132 @@ export function KanaHubPage() {
 
   return (
     <div>
-      <PageHeader title={hub.title} description={hub.description}>
-        <Link
-          href="/kana/configurar"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-card text-foreground text-sm font-medium hover:bg-muted transition-colors"
-          data-testid="kana-configure-header"
-        >
-          <MaterialIcon name="tune" size={18} />
+      <PageHeader
+        title={hub.title}
+        description={hub.description}
+        crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: hub.title }]}
+        art={LANDING_ASSETS.hiragana}
+      >
+        <Link href="/kana/treinar" className="pg-btn pg-btn-primary" data-testid="kana-hub-start">
+          {hub.start}
+          <MaterialIcon name="arrow_forward" size={20} />
+        </Link>
+        <Link href="/kana/configurar" className="pg-btn" data-testid="kana-configure-header">
+          <MaterialIcon name="tune" size={20} />
           {hub.configure}
         </Link>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-7">
-        <KanaSubNav />
+      <KanaSubNav />
 
-        {/* Stats */}
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div className="bg-card border border-border rounded-xl p-[18px]">
-            <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{hub.mastered}</p>
-            <p className="font-heading text-2xl font-extrabold text-foreground">
-              {stats.mastered}<span className="text-base text-muted-foreground/50">/{stats.total}</span>
-            </p>
-            <div className="w-full h-1 bg-accent rounded-full overflow-hidden mt-2.5">
-              <div className="h-full bg-primary rounded-full" style={{ width: `${masteryPct}%` }} />
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+        <div className="pg-hub-main">
+          {/* The numbers and every basic kana, coloured by how well you know it. */}
+          <section className="pg-panel" aria-labelledby="kana-hub-progress">
+            <div className="flex items-center justify-between flex-wrap gap-3">
+              <h2 id="kana-hub-progress" className="pg-panel-title">
+                <MaterialIcon name="bar_chart" size={26} className="text-pg-red" />
+                {hub.progressTitle}
+              </h2>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setGridScript('hiragana')} aria-pressed={gridScript === 'hiragana'} className="pg-chip">
+                  あ Hiragana
+                </button>
+                <button type="button" onClick={() => setGridScript('katakana')} aria-pressed={gridScript === 'katakana'} className="pg-chip">
+                  ア Katakana
+                </button>
+              </div>
             </div>
-          </div>
-          <div className="bg-card border border-border rounded-xl p-[18px]">
-            <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{hub.accuracy}</p>
-            <p className="font-heading text-2xl font-extrabold text-[hsl(var(--tertiary))]">{accuracy}%</p>
-            <div className="w-full h-1 bg-[hsl(var(--tertiary))]/15 rounded-full overflow-hidden mt-2.5">
-              <div className="h-full bg-[hsl(var(--tertiary))] rounded-full" style={{ width: `${accuracy}%` }} />
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="pg-tile" data-tone="sky">
+                <strong>
+                  {stats.mastered}
+                  <span className="text-[15px] opacity-60">/{stats.total}</span>
+                </strong>
+                <span>{hub.mastered}</span>
+              </div>
+              <div className="pg-tile" data-tone="green">
+                <strong>{accuracy}%</strong>
+                <span>{hub.accuracy}</span>
+              </div>
+              <div className="pg-tile" data-tone="beak">
+                <strong>
+                  {stats.seen}
+                  <span className="text-[15px] opacity-60">/{stats.total}</span>
+                </strong>
+                <span>{hub.seen}</span>
+              </div>
             </div>
-          </div>
-          <div className="bg-card border border-border rounded-xl p-[18px]">
-            <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{hub.seen}</p>
-            <p className="font-heading text-2xl font-extrabold text-foreground">{stats.seen}<span className="text-base text-muted-foreground/50">/{stats.total}</span></p>
-            <p className="text-xs text-[--color-text-secondary] mt-1.5">{stats.weak}{hub.weakSuffix(stats.weak)}</p>
-          </div>
-        </section>
+            <BentoCharacterGrid items={basicKana} />
+          </section>
 
-        <AdSlot slot="banner" />
+          <AdSlot slot="banner" />
 
-        {/* Training modes */}
-        <section>
-          <h2 className="font-heading text-xl font-bold text-foreground mb-4">{hub.modesTitle}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {KANA_MODES.map(mode => (
-              <button
-                key={mode}
-                onClick={() => startMode(mode)}
-                className="text-left bg-card border border-border rounded-2xl p-5 flex flex-col gap-3.5 hover:border-primary hover:shadow-sm hover:-translate-y-0.5 transition-all"
-                data-testid={`kana-hub-mode-${mode}`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-xl bg-accent flex items-center justify-center text-primary flex-shrink-0">
-                    <MaterialIcon name={KANA_MODE_ICONS[mode]} filled size={22} />
+          <section aria-labelledby="kana-hub-modes">
+            <h2 id="kana-hub-modes" className="pg-section-title mb-4">{hub.modesTitle}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              {KANA_MODES.map((mode, i) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => startMode(mode)}
+                  className="pg-card-link text-left p-4 sm:p-5 mb-1 grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-1 items-center sm:items-stretch gap-3"
+                  data-tone={MODE_TONES[i % MODE_TONES.length]}
+                  data-testid={`kana-hub-mode-${mode}`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="pg-icon-box">
+                      <MaterialIcon name={KANA_MODE_ICONS[mode]} filled size={24} />
+                    </span>
+                    <span className="pg-chip text-[11px] px-2.5 py-0.5 max-sm:hidden">{t.modes[mode].tag}</span>
                   </div>
-                  <span className="text-[11px] font-bold text-[--color-text-secondary] bg-background border border-border px-2 py-0.5 rounded-full">
-                    {t.modes[mode].tag}
+                  <div>
+                    <h3 className="text-[17px] sm:text-[18px] font-black text-foreground leading-tight">{t.modes[mode].label}</h3>
+                    <p className="text-[14px] font-semibold text-(--color-text-secondary) leading-snug mt-0.5">
+                      {t.modes[mode].description}
+                    </p>
+                  </div>
+                  <span className="sm:mt-auto flex items-center gap-1 text-[14px] font-black uppercase tracking-wide text-pg-sky-ink">
+                    <span className="max-sm:hidden">{hub.practice}</span>
+                    <MaterialIcon name="arrow_forward" size={20} />
                   </span>
-                </div>
-                <div>
-                  <h3 className="font-heading text-base font-bold text-foreground mb-0.5">{t.modes[mode].label}</h3>
-                  <p className="text-xs text-[--color-text-secondary] leading-relaxed">{t.modes[mode].description}</p>
-                </div>
-                <div className="flex items-center gap-1 text-primary text-sm font-bold">
-                  {hub.practice}<MaterialIcon name="arrow_forward" size={16} />
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* Your progress */}
-        <section className="bg-card border border-border rounded-2xl p-6">
-          <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
-            <h3 className="font-heading text-lg font-bold text-foreground">{hub.progressTitle}</h3>
-            <div className="flex bg-background border border-border rounded-full p-0.5 gap-0.5">
-              <button
-                onClick={() => setGridScript('hiragana')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${gridScript === 'hiragana' ? 'bg-primary text-primary-foreground' : 'text-[--color-text-secondary] hover:text-foreground'}`}
-              >
-                あ Hiragana
-              </button>
-              <button
-                onClick={() => setGridScript('katakana')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${gridScript === 'katakana' ? 'bg-primary text-primary-foreground' : 'text-[--color-text-secondary] hover:text-foreground'}`}
-              >
-                ア Katakana
-              </button>
+                </button>
+              ))}
             </div>
-          </div>
-          <BentoCharacterGrid items={basicKana} />
-        </section>
+          </section>
 
-        {/* Cross-link to Kanji (direct access on narrow mobile, which has no tab of its own) */}
-        <Link
-          href="/kanji"
-          className="flex items-center justify-between gap-3 bg-card border border-border rounded-2xl p-5 hover:border-primary transition-colors"
-          data-testid="kana-hub-kanji-crosslink"
-        >
-          <div>
-            <h3 className="font-heading text-base font-bold text-foreground">{hub.kanjiTitle}</h3>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">{hub.kanjiDescription}</p>
-          </div>
-          <MaterialIcon name="arrow_forward" size={20} className="text-primary flex-shrink-0" />
-        </Link>
+          <HubGuide guide={HUB_GUIDES.kana} />
+        </div>
 
-        <HubGuide guide={HUB_GUIDES.kana} />
+        <aside className="pg-hub-rail">
+          <section className="pg-panel" aria-labelledby="kana-hub-review" data-tone="beak">
+            <h2 id="kana-hub-review" className="pg-panel-title text-[17px]">
+              <MaterialIcon name="replay" size={24} className="text-pg-beak-ink" />
+              {hub.reviewTitle}
+            </h2>
+            {stats.weak > 0 ? (
+              <p className="text-[15px] font-bold text-foreground">
+                <strong className="text-[28px] font-black text-pg-beak-ink tabular-nums">{stats.weak}</strong>
+                {hub.weakSuffix(stats.weak)}
+              </p>
+            ) : (
+              <p className="text-[14px] font-semibold text-(--color-text-secondary)">{hub.reviewEmpty}</p>
+            )}
+            <Link href="/kana/revisar" className="pg-btn pg-btn-small pg-btn-block" data-testid="kana-hub-review">
+              {hub.review}
+            </Link>
+          </section>
+
+          {/* Kanji has no tab of its own on a phone, so its hub links here. */}
+          <Link href="/kanji" className="pg-card-link flex items-center gap-3 p-4 mb-1" data-testid="kana-hub-kanji-crosslink">
+            <span className="pg-icon-box font-japanese text-[22px] font-bold" data-tone="grape">字</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[16px] font-black text-foreground leading-tight">{hub.kanjiTitle}</span>
+              <span className="block text-[13px] font-semibold text-(--color-text-secondary) mt-0.5">{hub.kanjiDescription}</span>
+            </span>
+            <MaterialIcon name="arrow_forward" size={20} className="text-pg-sky-ink flex-shrink-0" />
+          </Link>
+        </aside>
       </div>
     </div>
   );

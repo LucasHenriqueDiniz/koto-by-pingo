@@ -6,6 +6,8 @@ import { useKanjiModeCopy } from '../components/kanji/KanjiModeSelector';
 import { KANJI_MODE_COMPONENTS } from '../components/kanji/modes';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { AdSlot } from '../components/ads/AdSlot';
+import { SessionBar } from '../components/practice/SessionBar';
+import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
 import {
   Sheet,
   SheetContent,
@@ -20,7 +22,7 @@ import { KANJI_LEVELS_AVAILABLE } from '../data/kanji';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../types/kanji';
 
 export function KanjiTrainPage() {
-  useRegisterActiveSession(true);
+  useRegisterActiveSession(true, { focus: true });
 
   const { level, setLevel, onlyWeak, setOnlyWeak, filteredItems } = useKanjiFilters();
   const [trainMode] = useLocalStorage<KanjiTrainingMode>('kanji_train_mode', 'flashcards');
@@ -49,40 +51,53 @@ export function KanjiTrainPage() {
 
   const ModeComponent = KANJI_MODE_COMPONENTS[trainMode];
 
+  const modeLabel = modeCopy(trainMode).label;
+  const openSettings = () => setShowFilters(true);
+
   return (
     <div>
-      <div className="border-b border-border bg-card/85 backdrop-blur-sm sticky top-[var(--app-header-h)] z-10">
-        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Link
-            href="/kanji"
-            className="flex items-center gap-1.5 flex-shrink-0 bg-background border border-border text-[--color-text-secondary] px-3.5 py-2 rounded-full text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
-            data-testid="kanji-train-exit"
-          >
-            <MaterialIcon name="arrow_back" size={18} />
-            {train.exit}
-          </Link>
-          <div className="flex-1 text-center min-w-0">
-            <h1 className="font-heading text-base font-bold text-foreground truncate">{modeCopy(trainMode).label}</h1>
-            <p className="text-xs text-[--color-text-secondary] truncate">{level}</p>
-          </div>
-          <button
-            onClick={() => setShowFilters(true)}
-            className="flex items-center gap-1.5 flex-shrink-0 px-3.5 py-2 rounded-full text-sm font-semibold bg-background border border-border text-[--color-text-secondary] hover:border-primary hover:text-primary transition-colors"
-            data-testid="kanji-train-configure"
-          >
-            <MaterialIcon name="tune" size={18} />
-            {train.settings}
+      <SessionBar
+        exit={{ href: '/kanji' }}
+        title={level}
+        action={
+          <button type="button" onClick={openSettings} aria-label={train.settings} className="pg-lesson-close" data-testid="kanji-train-configure-phone">
+            <MaterialIcon name="tune" size={24} />
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+      <PracticeLayout
+        aside={
+          <>
+            <SessionCard heading={modeLabel} label={level}>
+              <Link href="/kanji" className="pg-btn pg-btn-ghost" data-testid="kanji-train-exit">
+                <MaterialIcon name="arrow_back" size={18} />
+                {train.exit}
+              </Link>
+              <button type="button" onClick={openSettings} className="pg-btn pg-btn-sky" data-testid="kanji-train-configure">
+                <MaterialIcon name="tune" size={18} />
+                {train.settings}
+              </button>
+            </SessionCard>
+            <PingoTip>{t.practice.tips.kanji}</PingoTip>
+          </>
+        }
+      >
+        <PracticeHead
+          crumbs={[
+            { label: t.practice.home, href: '/' },
+            { label: t.kanji.hub.title, href: '/kanji' },
+            { label: modeLabel },
+          ]}
+          chips={[{ label: level, tone: 'grape' }]}
+          title={modeLabel}
+        />
+
+        {/* Above the trainer, never beside its buttons (CLAUDE.md §4). */}
         <AdSlot slot="banner" />
 
-        <div className="bg-card border border-border rounded-3xl shadow-sm p-8 sm:p-10">
-          <ModeComponent key={trainerKey} items={filteredItems} />
-        </div>
-      </div>
+        <ModeComponent key={trainerKey} items={filteredItems} />
+      </PracticeLayout>
 
       <Sheet open={showFilters} onOpenChange={setShowFilters}>
         <SheetContent data-testid="kanji-train-filters-drawer">
@@ -99,9 +114,9 @@ export function KanjiTrainPage() {
                     key={l}
                     type="button"
                     onClick={() => handleLevelChange(l)}
-                    className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                      level === l ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'
-                    }`}
+                    aria-pressed={level === l}
+                    className="pg-chip cursor-pointer"
+                    data-tone={level === l ? 'sky' : undefined}
                     data-testid={`kanji-level-${l}`}
                   >
                     {l}
@@ -115,7 +130,7 @@ export function KanjiTrainPage() {
                 type="checkbox"
                 checked={onlyWeak}
                 onChange={e => handleOnlyWeakChange(e.target.checked)}
-                className="h-4 w-4 rounded border-border accent-[#E5484D]"
+                className="h-4 w-4 rounded border-border accent-[var(--pg-red)]"
                 data-testid="kanji-only-weak-checkbox"
               />
               {filters.onlyWeak}
