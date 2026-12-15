@@ -2,6 +2,7 @@ import { Link } from 'wouter';
 import { Show, UserButton } from '@clerk/react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { APP_NAME } from '@/constants/brand';
+import { BrandMark } from './BrandMark';
 import { useActiveSession } from '../../contexts/ActiveSessionContext';
 import { useStrings } from '../../contexts/LocaleContext';
 
@@ -22,9 +23,7 @@ export function MobileTopBar() {
     >
       <div className="px-4 h-14 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2" onClick={guardNav}>
-          <div className="w-8 h-8 bg-primary flex items-center justify-center rounded-lg flex-shrink-0">
-            <MaterialIcon name="translate" filled size={16} className="text-primary-foreground" />
-          </div>
+          <BrandMark size={32} />
           <span className="font-heading text-lg font-bold text-foreground">{APP_NAME}</span>
         </Link>
 

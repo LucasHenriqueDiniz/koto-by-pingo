@@ -4,6 +4,7 @@ import { SignIn } from '@clerk/react';
 import { useCurrentUser } from '../services/auth/auth.clerk';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { APP_NAME } from '../constants/brand';
+import { BrandMark } from '../components/layout/BrandMark';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
 import type { Strings } from '../strings';
@@ -36,7 +37,7 @@ export function LoginPage() {
         </div>
         <div className="relative flex flex-col items-center gap-8 text-center">
           <div className="flex items-center gap-3 bg-white/10 border border-white/25 rounded-2xl px-6 py-3.5">
-            <MaterialIcon name="translate" filled size={28} className="text-white" />
+            <BrandMark size={36} className="ring-1 ring-white/40" />
             <span className="font-heading font-extrabold text-2xl text-white">{APP_NAME}</span>
           </div>
           <div className="w-12 h-0.5 bg-white/35 rounded-full" />

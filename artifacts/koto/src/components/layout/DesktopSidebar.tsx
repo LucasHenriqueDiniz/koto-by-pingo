@@ -2,6 +2,7 @@ import { Link, useLocation } from 'wouter';
 import { Show, UserButton } from '@clerk/react';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { APP_NAME } from '@/constants/brand';
+import { BrandMark } from './BrandMark';
 import { useActiveSession } from '../../contexts/ActiveSessionContext';
 import { useStrings } from '../../contexts/LocaleContext';
 import type { Strings } from '../../strings';
@@ -74,9 +75,7 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
       {/* Logo */}
       <div className="px-2">
         <Link href="/" className={`flex items-center gap-3 ${collapsed ? 'justify-center' : ''}`} onClick={guardNav}>
-          <div className="w-10 h-10 bg-primary flex items-center justify-center rounded-lg shadow-sm flex-shrink-0">
-            <MaterialIcon name="translate" filled size={22} className="text-primary-foreground" />
-          </div>
+          <BrandMark size={40} alt={collapsed ? APP_NAME : ''} className="shadow-sm" />
           {!collapsed && (
             <div className="leading-none">
               {/* Not an h1: every page has its own, and this logo repeats on all of them. */}

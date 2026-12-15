@@ -1,7 +1,7 @@
 export const LANDING_ASSETS = {
-  hero: '/pingo-laptop.png',
-  learningPreview: '/pingo-hiragana.png',
-  gamification: '/pingo-celebrate.png',
-  ctaFinal: '/pingo-showing.png',
-  decorative: '/pingo-writing.png',
+  hero: '/pingo-laptop.webp',
+  learningPreview: '/pingo-hiragana.webp',
+  gamification: '/pingo-celebrate.webp',
+  ctaFinal: '/pingo-showing.webp',
+  decorative: '/pingo-writing.webp',
 } as const;
