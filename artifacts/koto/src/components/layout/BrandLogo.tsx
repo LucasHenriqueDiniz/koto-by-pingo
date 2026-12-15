@@ -13,7 +13,7 @@ export function BrandLogo({ compact = false, onDark = false }: { compact?: boole
         width={96}
         height={96}
         alt=""
-        className="size-[38px] lg:size-11 rounded-xl lg:rounded-[14px] shadow-[0_3px_0_var(--pg-red-edge)] flex-shrink-0"
+        className="size-[38px] lg:size-11 rounded-[12px] lg:rounded-[14px] shadow-[0_3px_0_var(--pg-red-edge)] flex-shrink-0"
       />
       {!compact && (
         <>
