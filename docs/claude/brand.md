@@ -3,11 +3,22 @@
 - **Name:** "Pingo Japonês", one of the Pingo apps (`pingoestudos.com`). It was "Koto" until 2026-12-13 (D12).
   The name and the links to Pingo ENEM and Pingo CNH live in `src/constants/brand.ts`; a page title reads
   "<topic> · Pingo Japonês" (`utils/seo.ts`). The copyright line names "Pingo Estudos", as the family site does.
-- **Wordmark:** Pingo's head on the brand red (`<BrandMark>`, from `public/pingo-icon-128.webp`) plus the name
-  in `font-heading`. The name is text, not part of the image, so a rename touches no artwork.
-- **Primary color:** `#ac2b2f`, the brand red. The full tokens are in `src/index.css`; use them instead of the hex.
-- **Fonts:** headings `Plus Jakarta Sans` (`font-heading`), body `Inter`, Japanese text `Noto Sans JP`
-  (`font-japanese`).
+- **Look:** the Pingo family's, as pingoestudos.com draws it (its `site.css` and `BRAND_GUIDELINES.md` in
+  `concursos-app`), since 2026-12-15. Light by default; dark is a choice in the settings, on the family app's
+  dark tokens. Below 1024px the site behaves like an app (brand bar, tab bar, one column); from 1024px like a
+  site (top bar, side navigation, several columns, footer).
+- **Logo:** Pingo's head on the brand red, the red word "Pingo" and the product in a black tag, "JAPONÊS"
+  (`<BrandLogo>`; `BRAND_WORD` and `BRAND_TAG` in `constants/brand.ts`), like "Pingo ENEM" and "Pingo CNH".
+  `<BrandMark>` is the head alone. The words are text, not part of the image, so a rename touches no artwork.
+- **Colours:** the family palette in `src/index.css`: red `#E11D2A` (the primary) and four tones, sky, green,
+  beak and grape, each with an edge, a wash, a line and an ink (`bg-pg-sky-wash`, `text-pg-green-ink`...; inside
+  `data-tone="…"` they are `var(--tone)`, `var(--tone-wash)`...). Use the tokens, not the hex.
+- **Building blocks:** the family's, as classes in `src/index.css`: `pg-btn` (chunky, with `pg-btn-primary`,
+  `-sky`, `-success`, `-small`, `-xl`, `-block`), `pg-panel`, `pg-card`, `pg-card-link`, `pg-tile`, `pg-chip`,
+  `pg-icon-box`, `pg-progress`, `pg-ring`, `pg-hero`, `pg-crumbs`, and the type `pg-h1`, `pg-h2`, `pg-lead`,
+  `pg-eyebrow`. A page's top is `<PageHeader>` (breadcrumbs, title, lead, sticker).
+- **Fonts:** `Nunito` for everything, served from `public/fonts/` like the family serves it (variable, 200 to
+  1000; body 500, titles 900), and `Noto Sans JP` for Japanese text (`font-japanese`).
 - **Mascot:** Pingo, the sticker penguin that every Pingo app uses since 2026-12-15. The canonical drawings are
   in the `concursos-app` repo, `public/site/art/`, live on pingoestudos.com: a navy body (about `#2D2F48`), a
   rounded tuft of 3 or 4 locks, a white face mask, pink cheeks, an orange beak and feet, a thick navy line and a
@@ -17,8 +28,8 @@
 
 | File | What it is |
 |---|---|
-| `public/pingo-{laptop,hiragana,celebrate,showing,writing}.webp` | The landing's poses (`constants/landingAssets.ts`) |
-| `public/pingo-icon-128.webp` | The mark of the header, footer, About and sign-in pages |
+| `public/pingo-{laptop,hiragana,celebrate,showing,writing}.webp` | The poses (`constants/landingAssets.ts`): `celebrate` on the landing's hero, `laptop` on the home, `hiragana` on the path, `writing` on the footer's hill |
+| `public/pingo-icon-128.webp` | The mark of the top bar, footer, About and sign-in pages |
 | `public/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | The browser and home-screen icons |
 | `public/og-image.png` | The picture a shared link shows (1200 × 630, set in `index.html`) |
 | `android/app/src/main/res/drawable-*/ic_launcher_*.png` | The Android icon and splash, once the app is merged |

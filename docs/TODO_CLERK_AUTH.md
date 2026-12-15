@@ -91,8 +91,7 @@ const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
 | Place | Component | Status |
 |-------|-----------|--------|
-| Sidebar (desktop) | the `Entrar` button ("sign in") or `<UserButton>` | ✅ `DesktopSidebar.tsx` |
-| MobileTopBar | profile icon | ✅ `MobileTopBar.tsx` |
+| Top bar | the `Entrar` button ("sign in"), a profile icon below 1024px, or `<UserButton>` | ✅ `TopBar.tsx` |
 | Dashboard | the `Sincronize seu progresso` banner ("sync your progress") | ✅ `SyncProgressBanner.tsx` |
 | After finishing a mock exam | `Salvar resultado na conta` ("save the result to the account") | not implemented |
 
