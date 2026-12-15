@@ -27,3 +27,7 @@ jobs:
       # and scripts.
       - name: Typecheck & build workspace
         run: pnpm run build
+
+      # Only the API has tests so far (cloudflare/api/*.test.ts); they need no network and no secret.
+      - name: Test workspace
+        run: pnpm run test

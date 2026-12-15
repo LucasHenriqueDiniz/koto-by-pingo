@@ -6,6 +6,7 @@
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
     "typecheck": "pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --filter \"./cloudflare\" --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
     "prepare": "git config --get core.hooksPath || git config core.hooksPath .githooks || exit 0"
   },
   "private": true,
