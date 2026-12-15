@@ -18,8 +18,8 @@ Pingo Japonês is part of **Pingo**, a Brazilian family of free study apps at
 was called "Koto" (or "Koto by Pingo"), which is why the repository, the Cloudflare projects and
 the code still say `koto` (decision D12 in `docs/architecture/ARCHITECTURE.md`).
 
-The **Pingo** mascot is a black penguin. Here he shows up as **Pingo-sensei**, the guide for the
-Japanese studies.
+The **Pingo** mascot is a navy penguin drawn as a sticker, the same in every Pingo app. Here he shows
+up as **Pingo-sensei**, the guide for the Japanese studies.
 
 ---
 

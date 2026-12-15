@@ -1,5 +1,5 @@
 import { usePageSEO } from '../hooks/usePageSEO';
-import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { BrandMark } from '@/components/layout/BrandMark';
 import { APP_NAME, PINGO_FAMILY } from '@/constants/brand';
 
 const [ENEM, CNH] = PINGO_FAMILY;
@@ -11,9 +11,7 @@ export function AboutPage() {
     <div className="max-w-6xl mx-auto px-4 py-10">
       <div className="max-w-2xl">
         <div className="mb-8 flex items-center gap-3">
-          <div className="w-12 h-12 bg-primary flex items-center justify-center rounded-lg flex-shrink-0">
-            <MaterialIcon name="translate" filled size={26} className="text-primary-foreground" />
-          </div>
+          <BrandMark size={48} />
           <div className="leading-none">
             <h2 className="font-heading text-2xl font-bold text-foreground leading-none">{APP_NAME}</h2>
           </div>
@@ -39,7 +37,7 @@ export function AboutPage() {
               uma família brasileira de apps de estudo gratuitos. Na mesma família estão
               o <a href={ENEM.href} className="text-primary hover:underline">{ENEM.name}</a>, com as provas anteriores
               do ENEM, e o <a href={CNH.href} className="text-primary hover:underline">{CNH.name}</a>, com as questões
-              oficiais da prova teórica da CNH. O mascote Pingo — um pinguim preto — é o símbolo da marca e aparece
+              oficiais da prova teórica da CNH. O mascote Pingo — um pinguim azul-marinho — é o símbolo da marca e aparece
               aqui como Pingo-sensei, guia dos estudos de japonês.
             </p>
           </section>

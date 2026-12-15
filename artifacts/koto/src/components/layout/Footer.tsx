@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { BrandMark } from './BrandMark';
 import { APP_NAME, PINGO_FAMILY } from '@/constants/brand';
 import { useStrings } from '../../contexts/LocaleContext';
 
@@ -11,9 +11,7 @@ export function Footer() {
       <div className="max-w-6xl mx-auto px-4 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
         <div className="flex flex-col items-center md:items-start gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-primary flex items-center justify-center rounded-lg flex-shrink-0">
-              <MaterialIcon name="translate" filled size={16} className="text-primary-foreground" />
-            </div>
+            <BrandMark size={32} />
             <span className="font-heading text-lg font-bold text-foreground">{APP_NAME}</span>
           </div>
           <p className="text-sm text-[--color-text-secondary]" data-testid="footer-family">
