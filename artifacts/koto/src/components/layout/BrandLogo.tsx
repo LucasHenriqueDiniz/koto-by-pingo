@@ -1,4 +1,4 @@
-import { BRAND_ICON, BRAND_TAG, BRAND_WORD } from '@/constants/brand';
+import { BRAND_LOGO_ICON, BRAND_TAG, BRAND_WORD } from '@/constants/brand';
 
 /**
  * The family's logo: Pingo's head on red, the red word "Pingo" and the product in a black tag,
@@ -9,9 +9,9 @@ export function BrandLogo({ compact = false, onDark = false }: { compact?: boole
   return (
     <span className="inline-flex items-center gap-2.5">
       <img
-        src={BRAND_ICON}
-        width={44}
-        height={44}
+        src={BRAND_LOGO_ICON}
+        width={96}
+        height={96}
         alt=""
         className="size-[38px] lg:size-11 rounded-xl lg:rounded-[14px] shadow-[0_3px_0_var(--pg-red-edge)] flex-shrink-0"
       />

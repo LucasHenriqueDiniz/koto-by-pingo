@@ -10,6 +10,8 @@ export const APP_NAME = 'Pingo Japonês';
  * product in a black tag after it ("Pingo ENEM", "Pingo CNH" on pingoestudos.com).
  */
 export const BRAND_WORD = 'Pingo';
+/** The logo's head: the family header's own file (concursos-app, public/site/pingo-icon-96.webp). */
+export const BRAND_LOGO_ICON = '/pingo-logo-96.webp';
 export const BRAND_TAG = 'Japonês';
 
 /**

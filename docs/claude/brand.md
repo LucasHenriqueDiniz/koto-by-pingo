@@ -29,7 +29,8 @@
 | File | What it is |
 |---|---|
 | `public/pingo-{laptop,hiragana,celebrate,showing,writing}.webp` | The poses (`constants/landingAssets.ts`): `celebrate` on the landing's hero, `laptop` on the home, `hiragana` on the path, `writing` on the footer's hill |
-| `public/pingo-icon-128.webp` | The mark of the top bar, footer, About and sign-in pages |
+| `public/pingo-logo-96.webp` | The head in the logo of the top bar and the footer: the family header's own file (`concursos-app`, `public/site/pingo-icon-96.webp`), so the logo is the same as on pingoestudos.com |
+| `public/pingo-icon-128.webp` | The mark alone (`<BrandMark>`) on the About and sign-in pages, drawn for the favicon in PR #46 on the old red |
 | `public/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | The browser and home-screen icons |
 | `public/og-image.png` | The picture a shared link shows (1200 × 630, set in `index.html`) |
 | `android/app/src/main/res/drawable-*/ic_launcher_*.png` | The Android icon and splash, once the app is merged |
