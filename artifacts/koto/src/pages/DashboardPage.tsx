@@ -95,7 +95,7 @@ export function DashboardPage() {
           </div>
           <div>
             <p className="text-base font-medium text-foreground">{t.empty.title}</p>
-            <p className="text-sm text-[--color-text-secondary] mt-1">
+            <p className="text-sm text-(--color-text-secondary) mt-1">
               {t.empty.hint}
             </p>
           </div>
@@ -121,9 +121,9 @@ export function DashboardPage() {
             <MaterialIcon name="check_circle" filled size={24} className="text-primary" />
             <div className="flex items-baseline gap-1 mt-1">
               <span className="font-heading text-2xl font-extrabold text-foreground">{masteredCount}</span>
-              <span className="text-xs font-semibold text-[--color-text-secondary]">/{basicKana.length} kana</span>
+              <span className="text-xs font-semibold text-(--color-text-secondary)">/{basicKana.length} kana</span>
             </div>
-            <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.masteredKana}</span>
+            <span className="text-xs font-semibold text-(--color-text-secondary)">{t.stats.masteredKana}</span>
             <span className="text-[11px] font-semibold text-[hsl(var(--tertiary))] mt-1">{t.stats.kanaComplete(masteryPct)}</span>
           </div>
 
@@ -132,9 +132,9 @@ export function DashboardPage() {
             <MaterialIcon name="language" filled size={24} className="text-primary" />
             <div className="flex items-baseline gap-1 mt-1">
               <span className="font-heading text-2xl font-extrabold text-foreground">{kanjiStats.mastered}</span>
-              <span className="text-xs font-semibold text-[--color-text-secondary]">/{kanjiStats.total} kanji</span>
+              <span className="text-xs font-semibold text-(--color-text-secondary)">/{kanjiStats.total} kanji</span>
             </div>
-            <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.masteredKanji}</span>
+            <span className="text-xs font-semibold text-(--color-text-secondary)">{t.stats.masteredKanji}</span>
             <span className="text-[11px] font-semibold text-[hsl(var(--tertiary))] mt-1">{t.stats.kanjiSeen(kanjiStats.seen)}</span>
           </div>
 
@@ -143,9 +143,9 @@ export function DashboardPage() {
             <MaterialIcon name="menu_book" filled size={24} className="text-primary" />
             <div className="flex items-baseline gap-1 mt-1">
               <span className="font-heading text-2xl font-extrabold text-foreground">{vocabStats.mastered}</span>
-              <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.outOfWords(vocabStats.total)}</span>
+              <span className="text-xs font-semibold text-(--color-text-secondary)">{t.stats.outOfWords(vocabStats.total)}</span>
             </div>
-            <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.masteredVocabulary}</span>
+            <span className="text-xs font-semibold text-(--color-text-secondary)">{t.stats.masteredVocabulary}</span>
             <span className="text-[11px] font-semibold text-[hsl(var(--tertiary))] mt-1">{t.stats.wordsSeen(vocabStats.seen)}</span>
           </div>
 
@@ -154,10 +154,10 @@ export function DashboardPage() {
             <MaterialIcon name="schedule" filled size={24} className="text-primary" />
             <div className="flex items-baseline gap-1 mt-1">
               <span className="font-heading text-2xl font-extrabold text-foreground">{weeklyTotal}</span>
-              <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.attemptsUnit(weeklyTotal)}</span>
+              <span className="text-xs font-semibold text-(--color-text-secondary)">{t.stats.attemptsUnit(weeklyTotal)}</span>
             </div>
-            <span className="text-xs font-semibold text-[--color-text-secondary]">{t.stats.thisWeek}</span>
-            <span className="text-[11px] text-[--color-text-secondary] mt-1">{t.stats.weekScope}</span>
+            <span className="text-xs font-semibold text-(--color-text-secondary)">{t.stats.thisWeek}</span>
+            <span className="text-[11px] text-(--color-text-secondary) mt-1">{t.stats.weekScope}</span>
           </div>
         </section>
 
@@ -168,7 +168,7 @@ export function DashboardPage() {
             <div className="flex items-start justify-between gap-3 mb-4 flex-wrap">
               <div>
                 <h2 className="font-heading text-base font-bold text-foreground mb-0.5">{t.kanaMastery.title}</h2>
-                <p className="text-xs text-[--color-text-secondary]">
+                <p className="text-xs text-(--color-text-secondary)">
                   {t.kanaMastery.summary(masteredCount, basicKana.length, masteryPct)}
                 </p>
               </div>
@@ -176,7 +176,7 @@ export function DashboardPage() {
                 <button
                   onClick={() => setKanaSet('hiragana')}
                   className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${
-                    kanaSet === 'hiragana' ? 'bg-foreground text-background' : 'bg-card border border-border text-[--color-text-secondary] font-medium'
+                    kanaSet === 'hiragana' ? 'bg-foreground text-background' : 'bg-card border border-border text-(--color-text-secondary) font-medium'
                   }`}
                 >
                   あ Hiragana
@@ -184,7 +184,7 @@ export function DashboardPage() {
                 <button
                   onClick={() => setKanaSet('katakana')}
                   className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${
-                    kanaSet === 'katakana' ? 'bg-foreground text-background' : 'bg-card border border-border text-[--color-text-secondary] font-medium'
+                    kanaSet === 'katakana' ? 'bg-foreground text-background' : 'bg-card border border-border text-(--color-text-secondary) font-medium'
                   }`}
                 >
                   ア Katakana
@@ -221,15 +221,15 @@ export function DashboardPage() {
             <div className="flex items-center gap-5 mt-4 pt-3.5 border-t border-border flex-wrap">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-foreground" />
-                <span className="text-xs text-[--color-text-secondary]">{t.legend.mastered(masteredCount)}</span>
+                <span className="text-xs text-(--color-text-secondary)">{t.legend.mastered(masteredCount)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-accent border border-[#fecaca]" />
-                <span className="text-xs text-[--color-text-secondary]">{t.legend.learning(learningCount)}</span>
+                <span className="text-xs text-(--color-text-secondary)">{t.legend.learning(learningCount)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-background border border-border" />
-                <span className="text-xs text-[--color-text-secondary]">{t.legend.new}</span>
+                <span className="text-xs text-(--color-text-secondary)">{t.legend.new}</span>
               </div>
             </div>
           </div>
@@ -238,7 +238,7 @@ export function DashboardPage() {
           <div className="flex flex-col gap-4">
             <div className="bg-card border border-border rounded-2xl p-5">
               <h3 className="font-heading text-sm font-bold text-foreground mb-0.5">{t.weekly.title}</h3>
-              <p className="text-xs text-[--color-text-secondary] mb-4">{t.weekly.summary(weeklyTotal)}</p>
+              <p className="text-xs text-(--color-text-secondary) mb-4">{t.weekly.summary(weeklyTotal)}</p>
               <WeeklyActivityChart data={weekly} />
             </div>
 
@@ -248,7 +248,7 @@ export function DashboardPage() {
                 <Link href="/kana/revisar" className="text-xs font-bold text-primary hover:underline">{t.reviews.seeAll}</Link>
               </div>
               {nextReviews.length === 0 ? (
-                <p className="text-xs text-[--color-text-secondary]">{t.reviews.none}</p>
+                <p className="text-xs text-(--color-text-secondary)">{t.reviews.none}</p>
               ) : (
                 <div className="flex flex-col gap-1.5">
                   {nextReviews.map(k => {
@@ -276,7 +276,7 @@ export function DashboardPage() {
             <div className="flex items-start justify-between gap-3 mb-4 flex-wrap">
               <div>
                 <h2 className="font-heading text-base font-bold text-foreground mb-0.5">{t.kanjiMastery.title}</h2>
-                <p className="text-xs text-[--color-text-secondary]">
+                <p className="text-xs text-(--color-text-secondary)">
                   {t.kanjiMastery.summary(kanjiMasteredCount, kanjiViewItems.length, kanjiMasteryPct)}
                 </p>
               </div>
@@ -286,7 +286,7 @@ export function DashboardPage() {
                     key={lvl}
                     onClick={() => setKanjiLevelView(lvl)}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${
-                      kanjiLevelView === lvl ? 'bg-foreground text-background' : 'bg-card border border-border text-[--color-text-secondary] font-medium'
+                      kanjiLevelView === lvl ? 'bg-foreground text-background' : 'bg-card border border-border text-(--color-text-secondary) font-medium'
                     }`}
                   >
                     {lvl}
@@ -324,15 +324,15 @@ export function DashboardPage() {
             <div className="flex items-center gap-5 mt-4 pt-3.5 border-t border-border flex-wrap">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-foreground" />
-                <span className="text-xs text-[--color-text-secondary]">{t.legend.mastered(kanjiMasteredCount)}</span>
+                <span className="text-xs text-(--color-text-secondary)">{t.legend.mastered(kanjiMasteredCount)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-accent border border-[#fecaca]" />
-                <span className="text-xs text-[--color-text-secondary]">{t.legend.learning(kanjiLearningCount)}</span>
+                <span className="text-xs text-(--color-text-secondary)">{t.legend.learning(kanjiLearningCount)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-[3px] bg-background border border-border" />
-                <span className="text-xs text-[--color-text-secondary]">{t.legend.new}</span>
+                <span className="text-xs text-(--color-text-secondary)">{t.legend.new}</span>
               </div>
             </div>
           </section>
@@ -343,18 +343,18 @@ export function DashboardPage() {
           <div className="flex items-start justify-between flex-wrap gap-3 mb-5">
             <div>
               <h2 className="font-heading text-base font-bold text-foreground mb-0.5">{t.calendar.title}</h2>
-              <p className="text-xs text-[--color-text-secondary]">{t.calendar.lastWeeks(heatmap.length)}</p>
+              <p className="text-xs text-(--color-text-secondary)">{t.calendar.lastWeeks(heatmap.length)}</p>
             </div>
             <div className="flex items-center gap-1">
-              <span className="text-[11px] text-[--color-text-secondary] mr-0.5">{t.calendar.less}</span>
+              <span className="text-[11px] text-(--color-text-secondary) mr-0.5">{t.calendar.less}</span>
               {HEATMAP_COLORS.map(c => <span key={c} className={`w-3.5 h-3.5 rounded-[3px] ${c}`} />)}
-              <span className="text-[11px] text-[--color-text-secondary] ml-0.5">{t.calendar.more}</span>
+              <span className="text-[11px] text-(--color-text-secondary) ml-0.5">{t.calendar.more}</span>
             </div>
           </div>
           <div className="flex gap-1 overflow-x-auto">
             <div className="flex flex-col gap-1 mr-0.5 flex-shrink-0">
               {t.calendar.weekdays.map((d, i) => (
-                <div key={i} className="w-5 h-4 flex items-center justify-center text-[8px] font-semibold text-[--color-text-secondary]">{d}</div>
+                <div key={i} className="w-5 h-4 flex items-center justify-center text-[8px] font-semibold text-(--color-text-secondary)">{d}</div>
               ))}
             </div>
             {heatmap.map((week, wi) => (
@@ -381,12 +381,12 @@ export function DashboardPage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <p className="text-sm font-medium text-foreground">{t.reset.title}</p>
-              <p className="text-xs text-[--color-text-secondary]">{t.reset.description}</p>
+              <p className="text-xs text-(--color-text-secondary)">{t.reset.description}</p>
             </div>
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <button
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-border text-[--color-text-secondary] hover:text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-border text-(--color-text-secondary) hover:text-foreground hover:bg-muted transition-colors"
                   data-testid="reset-progress-btn"
                 >
                   <MaterialIcon name="restart_alt" size={16} />

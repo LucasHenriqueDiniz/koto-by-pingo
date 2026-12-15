@@ -35,9 +35,9 @@ export function PathStepPage() {
   if (!found) {
     return (
       <div className="max-w-md mx-auto px-[var(--pg-gutter)] py-16 text-center grid justify-items-center gap-5">
-        <MaterialIcon name="search_off" size={48} className="text-[--color-text-secondary]" />
+        <MaterialIcon name="search_off" size={48} className="text-(--color-text-secondary)" />
         <h1 className="pg-panel-title">{t.step.notFoundTitle}</h1>
-        <p className="text-[15px] font-semibold text-[--color-text-secondary]">{t.step.notFoundText}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.step.notFoundText}</p>
         <Link href="/trilha" className="pg-btn pg-btn-primary">
           <MaterialIcon name="arrow_back" size={18} />
           {t.step.backToPath}
@@ -80,7 +80,7 @@ export function PathStepPage() {
         <h1 className="pg-h2">{step.title[locale]}</h1>
         <p className="pg-lead">{step.summary[locale]}</p>
         {t.page.lessonLanguageNote && (
-          <p className="pg-card px-4 py-3 text-sm font-semibold text-[--color-text-secondary]">{t.page.lessonLanguageNote}</p>
+          <p className="pg-card px-4 py-3 text-sm font-semibold text-(--color-text-secondary)">{t.page.lessonLanguageNote}</p>
         )}
       </header>
 
@@ -94,7 +94,7 @@ export function PathStepPage() {
           <LessonBlocks blocks={step.blocks} />
           {step.furtherReading && step.furtherReading.length > 0 && (
             <div className="grid gap-2">
-              <p className="pg-explain-title text-[--color-text-secondary]">{t.step.furtherReading}</p>
+              <p className="pg-explain-title text-(--color-text-secondary)">{t.step.furtherReading}</p>
               <ul className="grid gap-1">
                 {step.furtherReading.map(link => (
                   <li key={link.href}>

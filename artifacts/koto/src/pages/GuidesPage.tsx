@@ -15,7 +15,7 @@ export function GuidesPage() {
       <PageHeader title="Guias" description="Leituras curtas para entender o que você treina no Pingo Japonês." />
 
       <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
-        <p className="text-sm text-[--color-text-secondary] leading-relaxed max-w-2xl">
+        <p className="text-sm text-(--color-text-secondary) leading-relaxed max-w-2xl">
           Os treinos ensinam pela repetição; os guias explicam o porquê. Cada um parte de uma dúvida comum de quem fala
           português e aponta para o treino do Pingo Japonês que pratica aquele ponto.
         </p>
@@ -29,8 +29,8 @@ export function GuidesPage() {
               data-testid={`guide-card-${guide.slug}`}
             >
               <h2 className="font-heading text-lg font-bold text-foreground leading-snug">{guide.title}</h2>
-              <p className="text-sm text-[--color-text-secondary] leading-relaxed flex-1">{guide.summary}</p>
-              <div className="flex items-center justify-between text-xs text-[--color-text-secondary]">
+              <p className="text-sm text-(--color-text-secondary) leading-relaxed flex-1">{guide.summary}</p>
+              <div className="flex items-center justify-between text-xs text-(--color-text-secondary)">
                 <span>Atualizado em {formatGuideDate(guide.updatedAt)}</span>
                 <span className="flex items-center gap-1 text-primary font-bold">
                   Ler <MaterialIcon name="arrow_forward" size={16} />

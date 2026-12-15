@@ -35,7 +35,7 @@ function WordRow({ word }: { word: JlptWord }) {
       <button
         type="button"
         onClick={() => speech.speak(word.kana, 0.85)}
-        className="flex-shrink-0 w-9 h-9 rounded-full border border-border flex items-center justify-center text-[--color-text-secondary] hover:border-primary hover:text-primary transition-colors"
+        className="flex-shrink-0 w-9 h-9 rounded-full border border-border flex items-center justify-center text-(--color-text-secondary) hover:border-primary hover:text-primary transition-colors"
         aria-label={t.listen(word.written)}
       >
         <MaterialIcon name="volume_up" size={18} />
@@ -44,9 +44,9 @@ function WordRow({ word }: { word: JlptWord }) {
         <div className="sm:w-56 flex-shrink-0">
           <span lang="ja" className="font-japanese text-xl font-bold text-foreground">{word.written}</span>
           {word.written !== word.kana && (
-            <span lang="ja" className="font-japanese text-sm text-[--color-text-secondary] ml-2">{word.kana}</span>
+            <span lang="ja" className="font-japanese text-sm text-(--color-text-secondary) ml-2">{word.kana}</span>
           )}
-          <span className="block text-xs font-mono text-[--color-text-secondary]">{word.romaji}</span>
+          <span className="block text-xs font-mono text-(--color-text-secondary)">{word.romaji}</span>
         </div>
         <p className="text-sm text-foreground">{meaningIn(word, locale)}</p>
       </div>
@@ -61,31 +61,31 @@ function KanjiCard({ kanji, words }: { kanji: JlptKanji; words: JlptWord[] }) {
     <li className="bg-card border border-card-border rounded-2xl p-4 flex gap-4 [content-visibility:auto] [contain-intrinsic-size:auto_160px]">
       <div className="flex flex-col items-center flex-shrink-0 w-16">
         <span lang="ja" className="font-japanese text-5xl font-bold text-foreground leading-none">{kanji.character}</span>
-        <span className="mt-2 text-[11px] text-[--color-text-secondary]">{t.strokes(kanji.strokes)}</span>
+        <span className="mt-2 text-[11px] text-(--color-text-secondary)">{t.strokes(kanji.strokes)}</span>
       </div>
       <div className="min-w-0 flex-1 space-y-1.5">
         <p className="text-sm font-semibold text-foreground">{meaningIn(kanji, locale)}</p>
         {kanji.onyomi.length > 0 && (
-          <p className="text-xs text-[--color-text-secondary]">
+          <p className="text-xs text-(--color-text-secondary)">
             <span className="font-bold mr-1.5">{t.onyomi}</span>
             <span lang="ja" className="font-japanese">{kanji.onyomi.join('、')}</span>
           </p>
         )}
         {kanji.kunyomi.length > 0 && (
-          <p className="text-xs text-[--color-text-secondary]">
+          <p className="text-xs text-(--color-text-secondary)">
             <span className="font-bold mr-1.5">{t.kunyomi}</span>
             <span lang="ja" className="font-japanese">{kanji.kunyomi.join('、')}</span>
           </p>
         )}
         {words.length > 0 && (
           <div className="pt-1">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[--color-text-secondary]">{t.wordsWithKanji}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-(--color-text-secondary)">{t.wordsWithKanji}</p>
             <ul className="text-sm text-foreground">
               {words.map((word) => (
                 <li key={word.id}>
                   <span lang="ja" className="font-japanese">{word.written}</span>
-                  <span lang="ja" className="font-japanese text-xs text-[--color-text-secondary] mx-1.5">{word.kana}</span>
-                  <span className="text-xs text-[--color-text-secondary]">{meaningIn(word, locale)}</span>
+                  <span lang="ja" className="font-japanese text-xs text-(--color-text-secondary) mx-1.5">{word.kana}</span>
+                  <span className="text-xs text-(--color-text-secondary)">{meaningIn(word, locale)}</span>
                 </li>
               ))}
             </ul>
@@ -146,7 +146,7 @@ function ListBody({ data }: { data: JlptListData }) {
               aria-selected={tab === id}
               onClick={() => setTab(id)}
               className={`px-4 py-2 rounded-full text-sm whitespace-nowrap transition-colors ${
-                tab === id ? 'bg-primary text-primary-foreground font-extrabold' : 'text-[--color-text-secondary] font-semibold hover:text-foreground'
+                tab === id ? 'bg-primary text-primary-foreground font-extrabold' : 'text-(--color-text-secondary) font-semibold hover:text-foreground'
               }`}
               data-testid={`jlpt-tab-${id}`}
             >
@@ -155,27 +155,27 @@ function ListBody({ data }: { data: JlptListData }) {
           ))}
         </div>
         <div className="flex items-center bg-card border border-border rounded-xl px-3 flex-1 sm:max-w-md focus-within:border-primary transition-colors">
-          <MaterialIcon name="search" size={20} className="text-[--color-text-secondary] flex-shrink-0" />
+          <MaterialIcon name="search" size={20} className="text-(--color-text-secondary) flex-shrink-0" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="flex-1 border-none py-2.5 px-2 text-sm bg-transparent text-foreground placeholder:text-[--color-text-secondary] outline-none"
+            className="flex-1 border-none py-2.5 px-2 text-sm bg-transparent text-foreground placeholder:text-(--color-text-secondary) outline-none"
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
             type="search"
             data-testid="jlpt-search"
           />
           {query && (
-            <button type="button" onClick={() => setQuery('')} className="text-[--color-text-secondary] hover:text-foreground p-1" aria-label={t.clearSearch}>
+            <button type="button" onClick={() => setQuery('')} className="text-(--color-text-secondary) hover:text-foreground p-1" aria-label={t.clearSearch}>
               <MaterialIcon name="close" size={18} />
             </button>
           )}
         </div>
-        <span className="text-xs text-[--color-text-secondary] sm:ml-auto">{t.resultCount(shown, total)}</span>
+        <span className="text-xs text-(--color-text-secondary) sm:ml-auto">{t.resultCount(shown, total)}</span>
       </div>
 
       {shown === 0 ? (
-        <p className="py-12 text-center text-sm text-[--color-text-secondary]">{t.empty}</p>
+        <p className="py-12 text-center text-sm text-(--color-text-secondary)">{t.empty}</p>
       ) : tab === 'words' ? (
         <ul className="bg-card border border-card-border rounded-2xl divide-y divide-border">
           {listedWords.map((word) => (
@@ -190,7 +190,7 @@ function ListBody({ data }: { data: JlptListData }) {
         </ul>
       )}
       {cut && tab === 'words' && (
-        <p className="text-center text-sm text-[--color-text-secondary]" data-testid="jlpt-prerender-more">
+        <p className="text-center text-sm text-(--color-text-secondary)" data-testid="jlpt-prerender-more">
           {t.prerenderMore(words.length - PRERENDERED_WORDS)}
         </p>
       )}
@@ -217,7 +217,7 @@ export function JlptListPage() {
     return (
       <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center space-y-3">
         <h1 className="font-heading text-2xl font-bold text-foreground">{t.notFoundTitle}</h1>
-        <p className="text-sm text-[--color-text-secondary]">{t.notFoundBody}</p>
+        <p className="text-sm text-(--color-text-secondary)">{t.notFoundBody}</p>
         <div className="flex justify-center gap-3 pt-2">
           {JLPT_LISTS.map((item) => (
             <Link key={item.level} href={`/vocabulario/jlpt/${item.level}`} className="text-sm font-semibold text-primary hover:underline">
@@ -236,7 +236,7 @@ export function JlptListPage() {
       <PageHeader title={t.title(label)} description={t.description(summary.words, summary.kanji)} />
 
       <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
-        <section className="max-w-3xl space-y-3 text-sm text-[--color-text-secondary] leading-relaxed">
+        <section className="max-w-3xl space-y-3 text-sm text-(--color-text-secondary) leading-relaxed">
           <p>{t.intro}</p>
           <p>{t.howToUse}</p>
           <p className="flex flex-wrap gap-x-5 gap-y-2">
@@ -267,13 +267,13 @@ export function JlptListPage() {
           <ListBody data={data} />
         ) : failed ? (
           <div className="py-12 text-center space-y-3">
-            <p className="text-sm text-[--color-text-secondary]">{t.loadError}</p>
+            <p className="text-sm text-(--color-text-secondary)">{t.loadError}</p>
             <button type="button" onClick={retry} className="px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-bold">
               {t.retry}
             </button>
           </div>
         ) : (
-          <p className="py-12 text-center text-sm text-[--color-text-secondary]" role="status">{t.loading}</p>
+          <p className="py-12 text-center text-sm text-(--color-text-secondary)" role="status">{t.loading}</p>
         )}
 
         {otherLevels.length > 0 && (

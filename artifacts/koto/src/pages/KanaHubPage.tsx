@@ -53,7 +53,7 @@ export function KanaHubPage() {
         {/* Stats */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div className="bg-card border border-border rounded-xl p-[18px]">
-            <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{hub.mastered}</p>
+            <p className="text-[11px] font-bold text-(--color-text-secondary) uppercase tracking-wider mb-2">{hub.mastered}</p>
             <p className="font-heading text-2xl font-extrabold text-foreground">
               {stats.mastered}<span className="text-base text-muted-foreground/50">/{stats.total}</span>
             </p>
@@ -62,16 +62,16 @@ export function KanaHubPage() {
             </div>
           </div>
           <div className="bg-card border border-border rounded-xl p-[18px]">
-            <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{hub.accuracy}</p>
+            <p className="text-[11px] font-bold text-(--color-text-secondary) uppercase tracking-wider mb-2">{hub.accuracy}</p>
             <p className="font-heading text-2xl font-extrabold text-[hsl(var(--tertiary))]">{accuracy}%</p>
             <div className="w-full h-1 bg-[hsl(var(--tertiary))]/15 rounded-full overflow-hidden mt-2.5">
               <div className="h-full bg-[hsl(var(--tertiary))] rounded-full" style={{ width: `${accuracy}%` }} />
             </div>
           </div>
           <div className="bg-card border border-border rounded-xl p-[18px]">
-            <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider mb-2">{hub.seen}</p>
+            <p className="text-[11px] font-bold text-(--color-text-secondary) uppercase tracking-wider mb-2">{hub.seen}</p>
             <p className="font-heading text-2xl font-extrabold text-foreground">{stats.seen}<span className="text-base text-muted-foreground/50">/{stats.total}</span></p>
-            <p className="text-xs text-[--color-text-secondary] mt-1.5">{stats.weak}{hub.weakSuffix(stats.weak)}</p>
+            <p className="text-xs text-(--color-text-secondary) mt-1.5">{stats.weak}{hub.weakSuffix(stats.weak)}</p>
           </div>
         </section>
 
@@ -92,13 +92,13 @@ export function KanaHubPage() {
                   <div className="w-11 h-11 rounded-xl bg-accent flex items-center justify-center text-primary flex-shrink-0">
                     <MaterialIcon name={KANA_MODE_ICONS[mode]} filled size={22} />
                   </div>
-                  <span className="text-[11px] font-bold text-[--color-text-secondary] bg-background border border-border px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-(--color-text-secondary) bg-background border border-border px-2 py-0.5 rounded-full">
                     {t.modes[mode].tag}
                   </span>
                 </div>
                 <div>
                   <h3 className="font-heading text-base font-bold text-foreground mb-0.5">{t.modes[mode].label}</h3>
-                  <p className="text-xs text-[--color-text-secondary] leading-relaxed">{t.modes[mode].description}</p>
+                  <p className="text-xs text-(--color-text-secondary) leading-relaxed">{t.modes[mode].description}</p>
                 </div>
                 <div className="flex items-center gap-1 text-primary text-sm font-bold">
                   {hub.practice}<MaterialIcon name="arrow_forward" size={16} />
@@ -115,13 +115,13 @@ export function KanaHubPage() {
             <div className="flex bg-background border border-border rounded-full p-0.5 gap-0.5">
               <button
                 onClick={() => setGridScript('hiragana')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${gridScript === 'hiragana' ? 'bg-primary text-primary-foreground' : 'text-[--color-text-secondary] hover:text-foreground'}`}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${gridScript === 'hiragana' ? 'bg-primary text-primary-foreground' : 'text-(--color-text-secondary) hover:text-foreground'}`}
               >
                 あ Hiragana
               </button>
               <button
                 onClick={() => setGridScript('katakana')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${gridScript === 'katakana' ? 'bg-primary text-primary-foreground' : 'text-[--color-text-secondary] hover:text-foreground'}`}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${gridScript === 'katakana' ? 'bg-primary text-primary-foreground' : 'text-(--color-text-secondary) hover:text-foreground'}`}
               >
                 ア Katakana
               </button>
@@ -138,7 +138,7 @@ export function KanaHubPage() {
         >
           <div>
             <h3 className="font-heading text-base font-bold text-foreground">{hub.kanjiTitle}</h3>
-            <p className="text-xs text-[--color-text-secondary] mt-0.5">{hub.kanjiDescription}</p>
+            <p className="text-xs text-(--color-text-secondary) mt-0.5">{hub.kanjiDescription}</p>
           </div>
           <MaterialIcon name="arrow_forward" size={20} className="text-primary flex-shrink-0" />
         </Link>

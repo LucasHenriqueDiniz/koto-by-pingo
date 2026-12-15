@@ -31,7 +31,7 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
           {guide.tips.items.map(tip => (
             <div key={tip.term} className="bg-background border border-border rounded-xl p-4">
               <dt className="font-heading text-sm font-bold text-foreground mb-1">{tip.term}</dt>
-              <dd className="text-sm text-[--color-text-secondary] leading-relaxed">{tip.text}</dd>
+              <dd className="text-sm text-(--color-text-secondary) leading-relaxed">{tip.text}</dd>
             </div>
           ))}
         </dl>
@@ -43,7 +43,7 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
           {guide.faq.map(item => (
             <div key={item.question} className="py-3 first:pt-0 last:pb-0">
               <h3 className="text-sm font-bold text-foreground mb-1">{item.question}</h3>
-              <p className="text-sm text-[--color-text-secondary] leading-relaxed">{item.answer}</p>
+              <p className="text-sm text-(--color-text-secondary) leading-relaxed">{item.answer}</p>
             </div>
           ))}
         </div>

@@ -50,7 +50,7 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   const title = useFeedbackTitle(outcome, sessionTotal);
 
   if (!current) {
-    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.kanji.session.empty}</p>;
+    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.kanji.session.empty}</p>;
   }
 
   return (

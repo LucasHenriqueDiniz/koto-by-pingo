@@ -43,7 +43,7 @@ export function TracingMode({ items }: TracingModeProps) {
   }, [current, hintRevealed, next]);
 
   if (!current) {
-    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.kanji.session.empty}</p>;
+    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.kanji.session.empty}</p>;
   }
 
   const practiceCount = practiceMap[current.id] ?? 0;
@@ -61,11 +61,11 @@ export function TracingMode({ items }: TracingModeProps) {
         <div className="flex items-center justify-between gap-3">
           {/* What to draw: the meaning and the readings. The kanji itself is the hint, and looking at it counts as a miss. */}
           <div className="grid gap-1 min-w-0">
-            <p className="text-sm font-extrabold text-[--color-text-secondary]">{copy.draw}</p>
+            <p className="text-sm font-extrabold text-(--color-text-secondary)">{copy.draw}</p>
             <p className="text-3xl font-black leading-tight" data-testid="kanji-tracing-prompt">{meaningIn(current, locale)}</p>
-            {readings && <p lang="ja" className="font-japanese text-[15px] font-bold text-[--color-text-secondary]">{readings}</p>}
+            {readings && <p lang="ja" className="font-japanese text-[15px] font-bold text-(--color-text-secondary)">{readings}</p>}
             {practiceCount > 0 && (
-              <p className="text-sm font-bold text-[--color-text-secondary]">{copy.practicedPrefix}{practiceCount}×</p>
+              <p className="text-sm font-bold text-(--color-text-secondary)">{copy.practicedPrefix}{practiceCount}×</p>
             )}
           </div>
           {hintRevealed ? (

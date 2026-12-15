@@ -82,7 +82,7 @@ export function LoginPage() {
               },
             }}
           />
-          <p className="text-xs text-[--color-text-secondary] text-center max-w-xs">
+          <p className="text-xs text-(--color-text-secondary) text-center max-w-xs">
             {t.optionalNote}
           </p>
         </div>

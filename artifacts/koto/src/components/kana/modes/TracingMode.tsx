@@ -47,7 +47,7 @@ export function TracingMode({ items }: TracingModeProps) {
   }, [current, freeMode, hintRevealed, next]);
 
   if (!freeMode && !current) {
-    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.trainer.noItems}</p>;
+    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.trainer.noItems}</p>;
   }
 
   const practiceCount = !freeMode && current ? (practiceMap[current.id] ?? 0) : 0;
@@ -83,7 +83,7 @@ export function TracingMode({ items }: TracingModeProps) {
               lang="ja"
               className="size-16 text-3xl text-center font-japanese border-2 border-pg-line-2 rounded-[16px] bg-[var(--pg-surface)] text-foreground focus:outline-none focus:border-pg-sky"
             />
-            <p className="text-sm font-bold text-[--color-text-secondary] flex-1">{t.tracing.freeHint}</p>
+            <p className="text-sm font-bold text-(--color-text-secondary) flex-1">{t.tracing.freeHint}</p>
           </div>
         )}
 
@@ -91,13 +91,13 @@ export function TracingMode({ items }: TracingModeProps) {
           <div className="flex items-center justify-between gap-3">
             {/* What to draw: the reading. The kana itself is the hint, and looking at it counts as a miss. */}
             <div className="grid gap-1">
-              <p className="text-sm font-extrabold text-[--color-text-secondary]">{t.tracing.draw}</p>
+              <p className="text-sm font-extrabold text-(--color-text-secondary)">{t.tracing.draw}</p>
               <p className="flex items-center gap-2">
                 <span className="font-mono text-4xl font-black leading-none" data-testid="kana-tracing-prompt">{current.romaji}</span>
                 <span className="pg-chip">{t.scripts[current.script]}</span>
               </p>
               {practiceCount > 0 && (
-                <p className="text-sm font-bold text-[--color-text-secondary]">{t.tracing.practiced}{practiceCount}×</p>
+                <p className="text-sm font-bold text-(--color-text-secondary)">{t.tracing.practiced}{practiceCount}×</p>
               )}
             </div>
             {hintRevealed ? (

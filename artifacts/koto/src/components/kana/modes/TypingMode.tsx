@@ -58,7 +58,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
   const title = useFeedbackTitle(outcome, sessionTotal);
 
   if (!current) {
-    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.trainer.noItems}</p>;
+    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.trainer.noItems}</p>;
   }
 
   return (
@@ -74,7 +74,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
           {current.character}
         </span>
         {showRomajiHint && feedback === 'idle' && (
-          <p className="text-sm font-bold text-[--color-text-secondary]">
+          <p className="text-sm font-bold text-(--color-text-secondary)">
             {t.typing.reading}<span className="font-mono text-foreground">{current.romaji}</span>
           </p>
         )}
@@ -83,7 +83,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
       <div className="grid gap-3">
         <label htmlFor="kana-typing-input" className="pg-options-legend">{t.typing.prompt}</label>
         <div className="pg-field">
-          <MaterialIcon name="keyboard" size={22} className="text-[--color-text-secondary] flex-shrink-0" />
+          <MaterialIcon name="keyboard" size={22} className="text-(--color-text-secondary) flex-shrink-0" />
           <KanaInput
             value={inputValue}
             onChange={setInputValue}

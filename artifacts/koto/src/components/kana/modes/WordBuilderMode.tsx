@@ -92,7 +92,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
   }, [current, selected, registerResult]);
 
   if (!current) {
-    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.wordBuilder.noWords}</p>;
+    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.wordBuilder.noWords}</p>;
   }
 
   const outcome = feedback === 'idle' ? null : feedback;
@@ -100,7 +100,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
   return (
     <div className="grid gap-[18px]">
       <div className="pg-statement grid justify-items-center gap-2 text-center">
-        <p className="text-lg font-bold text-[--color-text-secondary]">
+        <p className="text-lg font-bold text-(--color-text-secondary)">
           {t.wordBuilder.buildPrompt}<strong className="text-foreground font-black">{meaningIn(current, locale)}</strong>
         </p>
         {feedback === 'idle' && (

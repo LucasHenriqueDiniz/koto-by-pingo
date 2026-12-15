@@ -69,7 +69,7 @@ export function TranslationQuizMode({ words, onAttempt }: TranslationQuizModePro
           {current.japanese}
         </span>
         {current.japanese !== current.kana && (
-          <span lang="ja" className="font-japanese text-xl font-bold text-[--color-text-secondary]">{current.kana}</span>
+          <span lang="ja" className="font-japanese text-xl font-bold text-(--color-text-secondary)">{current.kana}</span>
         )}
       </div>
 

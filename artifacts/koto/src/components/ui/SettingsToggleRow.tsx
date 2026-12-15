@@ -34,7 +34,7 @@ export function SettingsToggleRow({
         )}
         <div className="min-w-0">
           <p id={labelId} className="text-sm font-medium text-foreground">{label}</p>
-          {description && <p id={descriptionId} className="text-xs text-[--color-text-secondary]">{description}</p>}
+          {description && <p id={descriptionId} className="text-xs text-(--color-text-secondary)">{description}</p>}
         </div>
       </div>
       <Switch

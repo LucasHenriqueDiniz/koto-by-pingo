@@ -43,7 +43,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
   }, [next]);
 
   if (!current) {
-    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.kanji.session.empty}</p>;
+    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.kanji.session.empty}</p>;
   }
 
   const example = current.examples?.[0];
@@ -69,7 +69,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             <span lang="ja" className="font-japanese text-8xl select-none leading-none" data-testid="kanji-flashcard-character">
               {current.character}
             </span>
-            <p className="text-sm font-bold text-[--color-text-secondary] mt-5">{copy.clickToReveal}</p>
+            <p className="text-sm font-bold text-(--color-text-secondary) mt-5">{copy.clickToReveal}</p>
           </div>
 
           <div
@@ -85,7 +85,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
               {current.kunyomi.length > 0 && <>kun: {current.kunyomi.join('、')}</>}
             </p>
             {example && (
-              <p className="text-sm font-bold text-[--color-text-secondary] mt-1">
+              <p className="text-sm font-bold text-(--color-text-secondary) mt-1">
                 <span lang="ja" className="font-japanese text-foreground">{example.japanese}</span>
                 {' '}({example.reading}) · {meaningIn(example, locale)}
               </p>

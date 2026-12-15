@@ -73,11 +73,11 @@ export function PairBoard({
           <div className="pg-progress flex-1" data-tone="green" aria-hidden="true">
             <span style={{ width: `${(matched / Math.max(pairs, 1)) * 100}%` }} />
           </div>
-          <span className="text-sm font-black text-[--color-text-secondary] tabular-nums">
+          <span className="text-sm font-black text-(--color-text-secondary) tabular-nums">
             {matched}/{pairs}
           </span>
         </div>
-        {score && <p className="text-sm font-bold text-[--color-text-secondary]">{score}</p>}
+        {score && <p className="text-sm font-bold text-(--color-text-secondary)">{score}</p>}
       </div>
 
       <div className="grid grid-cols-2 gap-x-3 sm:gap-x-4" data-testid={props['data-testid']}>
@@ -108,9 +108,9 @@ export function PairRoundDone({ pairs, label, summary, newRound, onNewRound, ...
         <p className="text-3xl font-black text-pg-green-ink">
           {pairs}/{pairs}
         </p>
-        <p className="text-[15px] font-bold text-[--color-text-secondary] mt-1">{label}</p>
+        <p className="text-[15px] font-bold text-(--color-text-secondary) mt-1">{label}</p>
       </div>
-      <p className="text-sm font-bold text-[--color-text-secondary]">{summary}</p>
+      <p className="text-sm font-bold text-(--color-text-secondary)">{summary}</p>
       <button type="button" onClick={onNewRound} autoFocus className="pg-btn pg-btn-primary" data-testid={props['data-testid']}>
         {newRound}
         <MaterialIcon name="arrow_forward" size={20} />

@@ -90,7 +90,7 @@ export function ExamsPage() {
                   <div className="flex items-start justify-between mb-4">
                     <div>
                       <span className="font-heading text-3xl font-extrabold leading-none block text-primary">{exam.level}</span>
-                      <span className="text-sm text-[--color-text-secondary] font-semibold">{t.exams.levelNames[exam.level]}</span>
+                      <span className="text-sm text-(--color-text-secondary) font-semibold">{t.exams.levelNames[exam.level]}</span>
                     </div>
                     <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-accent text-primary">
                       <MaterialIcon name="assignment" filled size={22} />
@@ -100,7 +100,7 @@ export function ExamsPage() {
                   <div className="flex flex-col gap-2 mb-4">
                     {exam.sections.map(sec => (
                       <div key={sec.id} className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-1.5 text-[--color-text-secondary]">
+                        <span className="flex items-center gap-1.5 text-(--color-text-secondary)">
                           <MaterialIcon name={SECTION_ICONS[sec.type]} size={15} className="text-muted-foreground" />
                           {sec.title[locale]}
                         </span>
@@ -108,7 +108,7 @@ export function ExamsPage() {
                       </div>
                     ))}
                   </div>
-                  <div className="flex items-center gap-2 px-3.5 py-2.5 bg-background rounded-lg mb-4 text-xs text-[--color-text-secondary]">
+                  <div className="flex items-center gap-2 px-3.5 py-2.5 bg-background rounded-lg mb-4 text-xs text-(--color-text-secondary)">
                     <MaterialIcon name="schedule" size={16} />
                     <span className="font-semibold text-foreground">{exam.estimatedMinutes}{hub.totalMinutesUnit}</span>
                     <span className="ml-auto">{questionCount}{t.exams.questionsUnit(questionCount)}</span>
@@ -132,7 +132,7 @@ export function ExamsPage() {
           <section>
             <h3 className="font-heading text-lg font-bold text-foreground mb-4">{hub.historyTitle}</h3>
             <div className="bg-card border border-border rounded-2xl overflow-hidden">
-              <div className="grid grid-cols-[1fr_1fr_1fr_80px] gap-0 px-5 py-2.5 border-b border-border/60 text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider">
+              <div className="grid grid-cols-[1fr_1fr_1fr_80px] gap-0 px-5 py-2.5 border-b border-border/60 text-[11px] font-bold text-(--color-text-secondary) uppercase tracking-wider">
                 <span>{hub.historyColumns.exam}</span><span>{hub.historyColumns.date}</span><span>{hub.historyColumns.score}</span><span>{hub.historyColumns.time}</span>
               </div>
               {sorted.slice(0, 8).map(a => {
@@ -145,7 +145,7 @@ export function ExamsPage() {
                       <span className="font-heading text-base font-extrabold text-primary">{exam?.level ?? '—'}</span>
                       <span className="text-sm font-semibold text-foreground">{hub.historyExam}</span>
                     </div>
-                    <span className="text-sm text-[--color-text-secondary]">{date}</span>
+                    <span className="text-sm text-(--color-text-secondary)">{date}</span>
                     <div className="flex items-center gap-2">
                       <div className="w-20 h-1.5 bg-muted rounded-full overflow-hidden">
                         <div className="h-full bg-[hsl(var(--tertiary))] rounded-full" style={{ width: `${score}%` }} />

@@ -177,7 +177,7 @@ export function PlacementPage() {
       <section className="pg-panel justify-items-center text-center" data-testid="placement-between">
         <Sticker pose="celebrate" className="w-24 h-auto" />
         <p className="text-xl font-black">{t.blockDone(last.right, last.total)}</p>
-        <p className="text-[15px] font-semibold text-[--color-text-secondary]">{t.nextBlock(next.level.title[locale])}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.nextBlock(next.level.title[locale])}</p>
         <div className="flex flex-col items-center gap-3">
           <button
             type="button"
@@ -208,13 +208,13 @@ export function PlacementPage() {
           <h2 className="pg-panel-title">
             {startLevel ? t.resultTitle(startLevel.title[locale]) : t.resultAllTitle}
           </h2>
-          <p className="text-[15px] font-semibold text-[--color-text-secondary] leading-relaxed">
+          <p className="text-[15px] font-semibold text-(--color-text-secondary) leading-relaxed">
             {!startLevel ? t.resultAllText : atZero ? t.resultZeroText : t.resultText}
           </p>
         </div>
 
         <div className="grid gap-2">
-          <p className="pg-explain-title text-[--color-text-secondary]">{t.scoresHeading}</p>
+          <p className="pg-explain-title text-(--color-text-secondary)">{t.scoresHeading}</p>
           <ul className="pg-card divide-y-2 divide-[var(--pg-line)] px-4">
             {phase.blocks.map((block, i) => {
               const score = phase.scores[i];
@@ -226,11 +226,11 @@ export function PlacementPage() {
                       name={!score ? 'radio_button_unchecked' : passed ? 'check_circle' : 'cancel'}
                       filled={!!score}
                       size={18}
-                      className={!score ? 'text-[--color-text-secondary]' : passed ? 'text-[var(--pg-green)]' : 'text-[var(--pg-red)]'}
+                      className={!score ? 'text-(--color-text-secondary)' : passed ? 'text-[var(--pg-green)]' : 'text-[var(--pg-red)]'}
                     />
                     {block.level.title[locale]}
                   </span>
-                  <span className="text-[--color-text-secondary] whitespace-nowrap">{score ? t.score(score.right, score.total) : t.notTaken}</span>
+                  <span className="text-(--color-text-secondary) whitespace-nowrap">{score ? t.score(score.right, score.total) : t.notTaken}</span>
                 </li>
               );
             })}
@@ -275,8 +275,8 @@ export function PlacementPage() {
             <li key={level.id}>{level.title[locale]}</li>
           ))}
         </ol>
-        <p className="text-[15px] font-semibold text-[--color-text-secondary]">{t.length(sizes.blocks, sizes.questions)}</p>
-        <p className="text-[15px] font-semibold text-[--color-text-secondary]">{t.honest}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.length(sizes.blocks, sizes.questions)}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.honest}</p>
         <button
           type="button"
           onClick={start}

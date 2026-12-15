@@ -86,7 +86,7 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
   if (phase === 'intro') {
     return (
       <div className="pg-panel justify-items-start">
-        <p className="text-[15px] font-semibold text-[--color-text-secondary]">{t.intro(questions.length, PASS_SCORE)}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.intro(questions.length, PASS_SCORE)}</p>
         <button type="button" onClick={start} className="pg-btn pg-btn-primary" data-testid="path-quiz-start">
           {t.start}
           <MaterialIcon name="arrow_forward" size={20} />
@@ -106,21 +106,21 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
           <Sticker pose={passed ? 'celebrate' : 'crying'} className="w-full h-auto" />
           <div className="grid gap-1">
             <p className={`text-2xl font-black ${passed ? 'text-pg-green-ink' : 'text-foreground'}`}>{t.resultTitle(score)}</p>
-            <p className="text-[15px] font-semibold text-[--color-text-secondary]">{passed ? t.passed : t.failed}</p>
+            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{passed ? t.passed : t.failed}</p>
           </div>
         </div>
         {missed.length > 0 && (
           <div className="grid gap-3">
-            <p className="pg-explain-title text-[--color-text-secondary]">{t.review}</p>
+            <p className="pg-explain-title text-(--color-text-secondary)">{t.review}</p>
             {missed.map(q => (
               <div key={q.id} className="pg-card grid gap-1.5 px-5 py-4">
                 <p className="text-[15px] font-extrabold">{q.prompt[locale]}</p>
                 {q.japanese && <p lang="ja" className="font-japanese text-lg">{q.japanese}</p>}
                 <p className="text-[15px] font-semibold">
-                  <span className="text-[--color-text-secondary]">{t.answerWas} </span>
+                  <span className="text-(--color-text-secondary)">{t.answerWas} </span>
                   <span className="font-extrabold text-pg-green-ink">{q.options[q.answer][locale]}</span>
                 </p>
-                <p className="text-[15px] text-[--color-text-secondary] leading-relaxed">{q.explanation}</p>
+                <p className="text-[15px] text-(--color-text-secondary) leading-relaxed">{q.explanation}</p>
               </div>
             ))}
           </div>
@@ -141,7 +141,7 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
         <div className="pg-progress flex-1" aria-hidden="true">
           <span style={{ width: `${Math.round(((index + (answered ? 1 : 0)) / questions.length) * 100)}%` }} />
         </div>
-        <span className="text-sm font-black text-[--color-text-secondary] whitespace-nowrap">{t.question(index + 1, questions.length)}</span>
+        <span className="text-sm font-black text-(--color-text-secondary) whitespace-nowrap">{t.question(index + 1, questions.length)}</span>
       </div>
 
       <div className="pg-statement grid gap-2">

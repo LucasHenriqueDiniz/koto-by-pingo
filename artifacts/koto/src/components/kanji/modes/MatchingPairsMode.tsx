@@ -104,7 +104,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
   };
 
   if (size < 2) {
-    return <p className="pg-statement text-center text-[--color-text-secondary]">{copy.tooFew}</p>;
+    return <p className="pg-statement text-center text-(--color-text-secondary)">{copy.tooFew}</p>;
   }
 
   if (batchDone) {

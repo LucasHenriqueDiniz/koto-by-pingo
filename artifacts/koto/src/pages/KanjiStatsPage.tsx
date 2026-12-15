@@ -68,7 +68,7 @@ export function KanjiStatsPage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <p className="text-sm font-bold text-foreground">{copy.resetTitle}</p>
-              <p className="text-xs text-[--color-text-secondary] mt-0.5">{copy.resetText}</p>
+              <p className="text-xs text-(--color-text-secondary) mt-0.5">{copy.resetText}</p>
             </div>
             <div className="flex items-center gap-2">
               {confirmReset && (

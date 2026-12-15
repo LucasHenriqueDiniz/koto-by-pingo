@@ -91,8 +91,8 @@ function CardFace({ item }: { item: StudyItem }) {
   return (
     <div className="grid justify-items-center gap-1.5 text-center">
       <p lang="ja" className="font-japanese text-6xl leading-tight text-foreground">{item.front}</p>
-      {item.reading && <p lang="ja" className="font-japanese text-lg font-bold text-[--color-text-secondary]">{item.reading}</p>}
-      {item.romaji && <p className="text-sm font-bold font-mono text-[--color-text-secondary]">{item.romaji}</p>}
+      {item.reading && <p lang="ja" className="font-japanese text-lg font-bold text-(--color-text-secondary)">{item.reading}</p>}
+      {item.romaji && <p className="text-sm font-bold font-mono text-(--color-text-secondary)">{item.romaji}</p>}
       <p className="text-xl font-black text-pg-sky-ink">{item.meaning}</p>
       <div className="pt-1">
         <SpeakButton text={item.speak} label={t.listen(item.front)} />
@@ -305,7 +305,7 @@ export function JlptStudyPage() {
     return (
       <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center space-y-3">
         <h1 className="font-heading text-2xl font-bold text-foreground">{strings.list.notFoundTitle}</h1>
-        <p className="text-sm text-[--color-text-secondary]">{strings.list.notFoundBody}</p>
+        <p className="text-sm text-(--color-text-secondary)">{strings.list.notFoundBody}</p>
       </div>
     );
   }
@@ -334,13 +334,13 @@ export function JlptStudyPage() {
   if (!data) {
     body = failed ? (
       <div className="py-12 text-center space-y-3">
-        <p className="text-sm text-[--color-text-secondary]">{strings.list.loadError}</p>
+        <p className="text-sm text-(--color-text-secondary)">{strings.list.loadError}</p>
         <button type="button" onClick={retry} className="px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-bold">
           {strings.list.retry}
         </button>
       </div>
     ) : (
-      <p className="py-12 text-center text-sm text-[--color-text-secondary]" role="status">{strings.list.loading}</p>
+      <p className="py-12 text-center text-sm text-(--color-text-secondary)" role="status">{strings.list.loading}</p>
     );
   } else if (phase.kind === 'show') {
     return (
@@ -369,7 +369,7 @@ export function JlptStudyPage() {
         <Sticker pose="celebrate" className="w-24 h-auto" />
         <h2 className="pg-panel-title">{t.doneTitle}</h2>
         <p className="text-lg font-black text-pg-green-ink">{t.doneScore(phase.right, phase.total)}</p>
-        <p className="text-[15px] font-semibold text-[--color-text-secondary]">{phase.learning ? t.doneNextLearn : t.doneNext}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{phase.learning ? t.doneNextLearn : t.doneNext}</p>
         <button
           type="button"
           onClick={() => setPhase({ kind: 'overview' })}
@@ -398,7 +398,7 @@ export function JlptStudyPage() {
               aria-selected={deck === id}
               onClick={() => setDeck(id)}
               className={`px-4 py-2 rounded-full text-sm whitespace-nowrap transition-colors ${
-                deck === id ? 'bg-primary text-primary-foreground font-extrabold' : 'text-[--color-text-secondary] font-semibold hover:text-foreground'
+                deck === id ? 'bg-primary text-primary-foreground font-extrabold' : 'text-(--color-text-secondary) font-semibold hover:text-foreground'
               }`}
               data-testid={`study-deck-${id}`}
             >
@@ -410,7 +410,7 @@ export function JlptStudyPage() {
         <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {statItems.map(([name, value]) => (
             <div key={name} className="bg-card border border-card-border rounded-2xl px-4 py-3">
-              <dt className="text-xs font-semibold text-[--color-text-secondary]">{name}</dt>
+              <dt className="text-xs font-semibold text-(--color-text-secondary)">{name}</dt>
               <dd className="font-heading text-2xl font-bold text-foreground">{value}</dd>
             </div>
           ))}
@@ -436,11 +436,11 @@ export function JlptStudyPage() {
               {t.learnNew(fresh.length)}
             </button>
           ) : (
-            <p className="text-sm text-[--color-text-secondary] self-center">{t.allStarted}</p>
+            <p className="text-sm text-(--color-text-secondary) self-center">{t.allStarted}</p>
           )}
         </div>
 
-        <div className="max-w-3xl space-y-2 text-sm text-[--color-text-secondary] leading-relaxed">
+        <div className="max-w-3xl space-y-2 text-sm text-(--color-text-secondary) leading-relaxed">
           <p>{t.howItWorks}</p>
           <p>{t.localOnly}</p>
         </div>

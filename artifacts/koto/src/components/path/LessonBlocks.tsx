@@ -24,8 +24,8 @@ function ExampleRow({ example }: { example: PathExample }) {
       </button>
       <div className="min-w-0">
         <p lang="ja" className="font-japanese text-xl text-foreground leading-snug">{example.japanese}</p>
-        {example.reading && <p lang="ja" className="font-japanese text-sm text-[--color-text-secondary]">{example.reading}</p>}
-        <p className="text-[13px] font-bold font-mono text-[--color-text-secondary]">{example.romaji}</p>
+        {example.reading && <p lang="ja" className="font-japanese text-sm text-(--color-text-secondary)">{example.reading}</p>}
+        <p className="text-[13px] font-bold font-mono text-(--color-text-secondary)">{example.romaji}</p>
         <p className="text-[15px] font-semibold text-foreground">{example.translation[locale]}</p>
       </div>
     </li>

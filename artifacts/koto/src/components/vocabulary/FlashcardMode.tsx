@@ -65,11 +65,11 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
               {current.japanese}
             </span>
             {current.japanese !== current.kana && (
-              <span lang="ja" className="font-japanese text-xl font-bold text-[--color-text-secondary] mt-2 select-none">
+              <span lang="ja" className="font-japanese text-xl font-bold text-(--color-text-secondary) mt-2 select-none">
                 {current.kana}
               </span>
             )}
-            <p className="text-sm font-bold text-[--color-text-secondary] mt-5">{t.session.revealHint}</p>
+            <p className="text-sm font-bold text-(--color-text-secondary) mt-5">{t.session.revealHint}</p>
           </div>
 
           <div
@@ -81,7 +81,7 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
             </span>
             <span className="text-[15px] font-bold font-mono text-foreground">{current.romaji}</span>
             {/* The category shows lowercase, as the stored pt-BR values always did. */}
-            <span className="text-sm font-bold text-[--color-text-secondary]">
+            <span className="text-sm font-bold text-(--color-text-secondary)">
               {categoryLabel(t.categories, current.category).toLocaleLowerCase(locale)} · {current.level}
             </span>
           </div>

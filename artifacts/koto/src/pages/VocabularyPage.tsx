@@ -241,7 +241,7 @@ export function VocabularyPage() {
             title={modeTitle}
           />
           {words.length === 0 ? (
-            <p className="pg-statement text-center text-[--color-text-secondary]">{train.noWords}</p>
+            <p className="pg-statement text-center text-(--color-text-secondary)">{train.noWords}</p>
           ) : (
             renderMode()
           )}
@@ -282,11 +282,11 @@ export function VocabularyPage() {
                   <div className="w-11 h-11 rounded-xl bg-accent flex items-center justify-center text-primary flex-shrink-0">
                     <MaterialIcon name={mc.icon} filled size={22} />
                   </div>
-                  <span className="text-[11px] font-bold text-[--color-text-secondary] bg-background border border-border px-2 py-0.5 rounded-full">{train.modes[mc.value].tag}</span>
+                  <span className="text-[11px] font-bold text-(--color-text-secondary) bg-background border border-border px-2 py-0.5 rounded-full">{train.modes[mc.value].tag}</span>
                 </div>
                 <div>
                   <h3 className="font-heading text-base font-bold text-foreground mb-0.5">{train.modes[mc.value].title}</h3>
-                  <p className="text-xs text-[--color-text-secondary] leading-relaxed">{train.modes[mc.value].desc}</p>
+                  <p className="text-xs text-(--color-text-secondary) leading-relaxed">{train.modes[mc.value].desc}</p>
                 </div>
                 <div className="flex items-center gap-1 text-primary text-sm font-bold">
                   {train.practice}<MaterialIcon name="arrow_forward" size={16} />
@@ -304,7 +304,7 @@ export function VocabularyPage() {
             </div>
             <div>
               <div className="font-heading text-2xl font-extrabold text-foreground">{words.length}</div>
-              <div className="text-xs text-[--color-text-secondary] font-semibold mt-0.5">{train.stats.available}</div>
+              <div className="text-xs text-(--color-text-secondary) font-semibold mt-0.5">{train.stats.available}</div>
             </div>
           </div>
           <div className="bg-card border border-border rounded-2xl p-5 flex items-center gap-4">
@@ -313,7 +313,7 @@ export function VocabularyPage() {
             </div>
             <div>
               <div className="font-heading text-2xl font-extrabold text-foreground">{stats.weak}</div>
-              <div className="text-xs text-[--color-text-secondary] font-semibold mt-0.5">{train.stats.weak}</div>
+              <div className="text-xs text-(--color-text-secondary) font-semibold mt-0.5">{train.stats.weak}</div>
             </div>
           </div>
           <div className="bg-card border border-border rounded-2xl p-5 flex items-center gap-4">
@@ -322,7 +322,7 @@ export function VocabularyPage() {
             </div>
             <div>
               <div className="font-heading text-2xl font-extrabold text-[hsl(var(--tertiary))]">{stats.mastered}</div>
-              <div className="text-xs text-[--color-text-secondary] font-semibold mt-0.5">{train.stats.mastered}</div>
+              <div className="text-xs text-(--color-text-secondary) font-semibold mt-0.5">{train.stats.mastered}</div>
             </div>
           </div>
         </section>

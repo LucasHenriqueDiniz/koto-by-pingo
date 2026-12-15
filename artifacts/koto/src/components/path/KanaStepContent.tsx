@@ -32,12 +32,12 @@ function KanaCard({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaI
     <li className="pg-card p-4 flex gap-4" data-testid={`path-kana-${item.id}`}>
       <div className="flex flex-col items-center gap-1 flex-shrink-0 w-16">
         <span lang="ja" className="font-japanese text-5xl leading-none text-foreground">{item.character}</span>
-        <span className="font-mono text-sm font-bold text-[--color-text-secondary]">{item.romaji}</span>
+        <span className="font-mono text-sm font-bold text-(--color-text-secondary)">{item.romaji}</span>
       </div>
       <div className="min-w-0 flex-1 space-y-1.5">
         {mnemonic && <p className="text-[15px] font-semibold text-foreground leading-relaxed">{mnemonic}</p>}
         {example && (
-          <p className="text-[13px] font-semibold text-[--color-text-secondary]">
+          <p className="text-[13px] font-semibold text-(--color-text-secondary)">
             {t.example}: <span className="font-japanese text-sm text-foreground">{example.word}</span> ({example.reading},{' '}
             {locale === 'en' ? example.meaningEn : example.meaningPt})
           </p>
@@ -63,7 +63,7 @@ function KanaTile({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaI
     return (
       <li className="pg-card py-3 flex flex-col items-center gap-1" data-testid={`path-kana-${item.id}`}>
         <span lang="ja" className="font-japanese text-3xl leading-none">{item.character}</span>
-        <span className="font-mono text-xs font-bold text-[--color-text-secondary]">{item.romaji}</span>
+        <span className="font-mono text-xs font-bold text-(--color-text-secondary)">{item.romaji}</span>
       </li>
     );
   }
@@ -77,7 +77,7 @@ function KanaTile({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaI
         data-testid={`path-kana-${item.id}`}
       >
         <span lang="ja" className="font-japanese text-3xl leading-none">{item.character}</span>
-        <span className="font-mono text-xs font-bold text-[--color-text-secondary]">{item.romaji}</span>
+        <span className="font-mono text-xs font-bold text-(--color-text-secondary)">{item.romaji}</span>
       </button>
     </li>
   );
@@ -138,7 +138,7 @@ export function KanaStepContent({ step, onProgress }: KanaStepContentProps) {
         <h2 id="path-practice-heading" className="pg-panel-title">
           {t.practiceHeading}
         </h2>
-        <p className="text-[15px] font-semibold text-[--color-text-secondary] leading-relaxed">{t.practiceIntro}</p>
+        <p className="text-[15px] font-semibold text-(--color-text-secondary) leading-relaxed">{t.practiceIntro}</p>
 
         <div className="flex flex-wrap gap-2" role="tablist">
           {PRACTICE_MODES.map(m => (

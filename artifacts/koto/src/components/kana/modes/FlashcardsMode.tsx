@@ -43,7 +43,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
   }, [next]);
 
   if (!current) {
-    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.trainer.noItems}</p>;
+    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.trainer.noItems}</p>;
   }
 
   const example = current.examples?.[0];
@@ -68,7 +68,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             <span lang="ja" className="font-japanese text-8xl select-none leading-none" data-testid="kana-flashcard-character">
               {current.character}
             </span>
-            <p className="text-sm font-bold text-[--color-text-secondary] mt-5">{t.flashcards.tapToReveal}</p>
+            <p className="text-sm font-bold text-(--color-text-secondary) mt-5">{t.flashcards.tapToReveal}</p>
           </div>
 
           <div
