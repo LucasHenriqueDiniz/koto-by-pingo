@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { ClerkProvider, Show, SignIn, UserButton, useAuth } from '@clerk/react';
+import { ptBR } from '@clerk/localizations';
 import type { Accounts } from '../../ports/accounts';
+import type { Locale } from '../../strings/locale';
 import { ACCOUNTS_ENABLED, CLERK_PUBLISHABLE_KEY, useCurrentUser } from '../../services/auth/auth.clerk';
 import { createNoAccounts } from '../none/accounts';
 
@@ -39,11 +41,16 @@ export function createWebAccounts(): Accounts {
   };
 }
 
-/** Mounts Clerk around the app when the site has accounts; otherwise renders the app as it is. */
-export function WebAccountsProvider({ children }: { children: ReactNode }) {
+/**
+ * Mounts Clerk around the app when the site has accounts; otherwise renders the app as it is.
+ * Clerk's own screens (the sign-in form, the account menu) follow the interface language the page
+ * opened in: Portuguese from `@clerk/localizations`, English being Clerk's default. The provider sits
+ * outside LocaleProvider, so a language changed in Configurações reaches Clerk on the next load.
+ */
+export function WebAccountsProvider({ children, locale }: { children: ReactNode; locale: Locale }) {
   if (!ACCOUNTS_ENABLED) return <>{children}</>;
   return (
-    <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY} afterSignOutUrl="/">
+    <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY} afterSignOutUrl="/" localization={locale === 'pt-BR' ? ptBR : undefined}>
       {children}
     </ClerkProvider>
   );
