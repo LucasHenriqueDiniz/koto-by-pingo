@@ -78,7 +78,7 @@ export function PathPage() {
         title={t.page.title}
         description={t.page.description}
         crumbs={[{ label: nav.home, href: '/' }, { label: t.page.title }]}
-        art={LANDING_ASSETS.learningPreview}
+        art={LANDING_ASSETS.hiragana}
       />
 
       <div className="max-w-6xl mx-auto px-5 lg:px-10 pb-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10 items-start">

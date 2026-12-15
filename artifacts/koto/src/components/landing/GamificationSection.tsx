@@ -8,7 +8,7 @@ export function GamificationSection() {
   return (
     <section className="py-12 md:py-20 space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
+        <h2 className="pg-h2 text-foreground">
           {copy.title}
         </h2>
       </div>
@@ -23,25 +23,19 @@ export function GamificationSection() {
           className="space-y-8"
         >
           {/* Progress */}
-          <Card className="border-2">
+          <Card>
             <CardContent className="p-6 space-y-3">
               <div className="text-sm font-medium text-foreground">
                 {copy.hiraganaMastered}
               </div>
-              <div className="w-full bg-secondary rounded-full h-4">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: '71%' }}
-                  transition={{ duration: 1, ease: 'easeOut' }}
-                  viewport={{ once: true }}
-                  className="bg-primary h-full rounded-full"
-                />
+              <div className="pg-progress" role="presentation">
+                <span style={{ width: '71%' }} />
               </div>
             </CardContent>
           </Card>
 
           {/* Review */}
-          <Card className="border-2">
+          <Card>
             <CardContent className="p-6 space-y-3">
               <div className="text-sm font-medium text-foreground">
                 {copy.reviewTitle}
@@ -66,7 +60,7 @@ export function GamificationSection() {
         >
           <div className="relative w-full max-w-sm aspect-square flex items-center justify-center">
             <motion.img
-              src={LANDING_ASSETS.gamification}
+              src={LANDING_ASSETS.laptop}
               alt={copy.imageAlt}
               className="w-full max-w-xs object-contain"
               animate={{ y: [0, -8, 0] }}
@@ -77,7 +71,7 @@ export function GamificationSection() {
       </div>
 
       <div className="text-center">
-        <p className="text-lg text-text-secondary font-medium">
+        <p className="text-lg text-[hsl(var(--text-secondary))] font-semibold font-medium">
           {copy.closing}
         </p>
       </div>

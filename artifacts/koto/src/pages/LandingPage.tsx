@@ -30,10 +30,11 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-20">
-        {/* 1. Hero */}
-        <LandingHero />
+    <div>
+      {/* 1. Hero and the strip of what the app trains */}
+      <LandingHero />
+
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pt-8 space-y-16 lg:space-y-20">
 
         {/* 2. How it works (NEW) */}
         <section id="how-works">

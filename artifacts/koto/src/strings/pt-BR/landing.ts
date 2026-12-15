@@ -10,19 +10,25 @@ export const landing = {
   },
   hero: {
     badges: {
-      noSignUp: '✓ Sem cadastro',
-      free: '✓ Grátis',
-      webApp: 'Web App',
+      noSignUp: 'Sem cadastro',
+      free: 'Grátis',
+      webApp: 'No navegador',
     },
     title: 'Aprenda japonês em treinos curtos todos os dias',
     subtitle:
       'Comece por hiragana, katakana e vocabulário N5 com lições rápidas, progresso visual e o Pingo te acompanhando.',
     start: 'Começar agora',
     seeHowItWorks: 'Ver como funciona',
-    imageAlt: 'Pingo com laptop estudando',
-    /** Under the "🔥 7" of the floating card. */
-    accuracyLabel: 'de precisão',
-    quizPrompt: 'Qual é o som?',
+    imageAlt: 'Pingo comemorando de braços abertos',
+    /** The strip under the hero: what the app trains, each a link to its area. */
+    stripLabel: 'O que você treina',
+    strip: {
+      hiragana: 'Hiragana',
+      katakana: 'Katakana',
+      kanji: 'Kanji',
+      vocabulary: 'Vocabulário',
+      exams: 'Simulados JLPT',
+    },
   },
   howItWorks: {
     title: 'Como funciona',

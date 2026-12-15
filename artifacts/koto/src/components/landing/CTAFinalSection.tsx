@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
 import { LANDING_ASSETS } from '@/constants/landingAssets';
 import { Link } from 'wouter';
 import { useStrings } from '@/contexts/LocaleContext';
@@ -17,19 +16,19 @@ export function CTAFinalSection() {
         className="space-y-6"
       >
         <div>
-          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <h2 className="pg-h2 text-foreground mb-4">
             {copy.title}
           </h2>
-          <p className="text-lg text-text-secondary">
+          <p className="text-lg text-[hsl(var(--text-secondary))] font-semibold">
             {copy.subtitle}
           </p>
         </div>
 
-        <Button asChild size="lg" className="bg-primary hover:bg-primary/90 w-full sm:w-auto">
-          <Link href="/kana">{copy.start}</Link>
-        </Button>
+        <Link href="/trilha" className="pg-btn pg-btn-primary pg-btn-xl w-full sm:w-auto">
+          {copy.start}
+        </Link>
 
-        <p className="text-sm text-text-secondary">
+        <p className="text-sm text-[hsl(var(--text-secondary))] font-semibold">
           {copy.reassurance}
         </p>
       </motion.div>
@@ -43,7 +42,7 @@ export function CTAFinalSection() {
         className="flex justify-center"
       >
         <motion.img
-          src={LANDING_ASSETS.ctaFinal}
+          src={LANDING_ASSETS.showing}
           alt={copy.imageAlt}
           className="w-full max-w-xs object-contain"
           animate={{ y: [0, -8, 0] }}

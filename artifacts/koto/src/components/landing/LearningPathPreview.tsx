@@ -14,10 +14,10 @@ export function LearningPathPreview() {
       className="py-12 md:py-20 space-y-8 scroll-mt-20"
     >
       <div className="text-center space-y-2">
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
+        <h2 className="pg-h2 text-foreground">
           {copy.title}
         </h2>
-        <p className="text-text-secondary">{copy.subtitle}</p>
+        <p className="text-[hsl(var(--text-secondary))] font-semibold">{copy.subtitle}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
@@ -30,7 +30,7 @@ export function LearningPathPreview() {
           className="hidden lg:flex justify-center"
         >
           <img
-            src={LANDING_ASSETS.learningPreview}
+            src={LANDING_ASSETS.hiragana}
             alt={copy.imageAlt}
             className="w-32 h-auto"
           />
@@ -45,7 +45,7 @@ export function LearningPathPreview() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Card className="border-2">
+            <Card>
               <CardHeader>
                 <CardTitle>{copy.kana.title}</CardTitle>
                 <CardDescription>
@@ -65,7 +65,7 @@ export function LearningPathPreview() {
             transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            <Card className="border-2">
+            <Card>
               <CardHeader>
                 <CardTitle>{copy.vocabulary.title}</CardTitle>
                 <CardDescription>
@@ -85,7 +85,7 @@ export function LearningPathPreview() {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <Card className="border-2">
+            <Card>
               <CardHeader>
                 <CardTitle>{copy.studyModes.title}</CardTitle>
                 <CardDescription>

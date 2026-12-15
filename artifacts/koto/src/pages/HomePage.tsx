@@ -89,7 +89,7 @@ export function HomePage() {
             </div>
           </div>
           <img
-            src={LANDING_ASSETS.hero}
+            src={LANDING_ASSETS.laptop}
             alt=""
             width={640}
             height={640}

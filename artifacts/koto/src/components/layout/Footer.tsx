@@ -36,7 +36,7 @@ export function Footer() {
   return (
     <footer className="relative mt-36 lg:mt-48 bg-[#0f1115] text-[#c9d0da]">
       <img
-        src={LANDING_ASSETS.gamification}
+        src={LANDING_ASSETS.writing}
         alt=""
         width={640}
         height={640}
