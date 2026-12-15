@@ -14,7 +14,7 @@ export function ContactPage() {
       <section className="pg-legal-section">
         <a href={`mailto:${CONTACT_EMAIL}`} className="pg-btn pg-btn-sky w-fit max-w-full no-underline! text-white!" data-testid="contact-email">
           <MaterialIcon name="mail" size={22} />
-          <span className="normal-case tracking-normal truncate">{CONTACT_EMAIL}</span>
+          <span className="normal-case tracking-normal min-w-0 [overflow-wrap:anywhere]">{CONTACT_EMAIL}</span>
         </a>
         <p>{contact.subjectHint}</p>
         <ul>

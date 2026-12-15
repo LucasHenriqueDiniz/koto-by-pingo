@@ -56,8 +56,10 @@ export function PathStepPage() {
     refresh();
   };
 
+  // One column that may be narrower than its content: a wide table then scrolls inside its card
+  // instead of making the whole page scroll sideways on a phone.
   return (
-    <article className="max-w-3xl mx-auto px-[var(--pg-gutter)] py-8 grid gap-8">
+    <article className="max-w-3xl mx-auto px-[var(--pg-gutter)] py-8 grid grid-cols-[minmax(0,1fr)] gap-8">
       <header className="grid gap-3">
         <nav aria-label={strings.common.nav.breadcrumbLabel}>
           <ol className="pg-crumbs">
