@@ -11,6 +11,16 @@ const config: CapacitorConfig = {
   webDir: 'dist/android',
   // `server` stays at its defaults on purpose. Progress is in the localStorage of their origin,
   // https://localhost, so another hostname or scheme would open the app with everything lost.
+  plugins: {
+    SystemBars: {
+      // `native` keeps Capacitor's handling of the system bars and leaves out what `css`, the
+      // default, adds on top: --safe-area-inset-* variables injected into the page. Nothing here
+      // reads them (the CSS uses env(safe-area-inset-*)), and the injection threw "Error injecting
+      // safe area CSS" whenever it ran before the page had a document element, e.g. when the app
+      // came back to the front.
+      insetsHandling: 'native',
+    },
+  },
 };
 
 export default config;
