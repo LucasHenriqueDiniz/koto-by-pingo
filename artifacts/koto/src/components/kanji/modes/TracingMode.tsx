@@ -58,11 +58,11 @@ export function TracingMode({ items }: TracingModeProps) {
       </Link>
 
       <div className="pg-statement grid gap-4">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           {/* What to draw: the meaning and the readings. The kanji itself is the hint, and looking at it counts as a miss. */}
           <div className="grid gap-1 min-w-0">
             <p className="text-sm font-extrabold text-(--color-text-secondary)">{copy.draw}</p>
-            <p className="text-3xl font-black leading-tight" data-testid="kanji-tracing-prompt">{meaningIn(current, locale)}</p>
+            <p className="text-2xl sm:text-3xl font-black leading-tight break-words" data-testid="kanji-tracing-prompt">{meaningIn(current, locale)}</p>
             {readings && <p lang="ja" className="font-japanese text-[15px] font-bold text-(--color-text-secondary)">{readings}</p>}
             {practiceCount > 0 && (
               <p className="text-sm font-bold text-(--color-text-secondary)">{copy.practicedPrefix}{practiceCount}×</p>

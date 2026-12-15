@@ -88,7 +88,7 @@ export function TracingMode({ items }: TracingModeProps) {
         )}
 
         {!freeMode && current && (
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             {/* What to draw: the reading. The kana itself is the hint, and looking at it counts as a miss. */}
             <div className="grid gap-1">
               <p className="text-sm font-extrabold text-(--color-text-secondary)">{t.tracing.draw}</p>

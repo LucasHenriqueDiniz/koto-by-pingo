@@ -136,6 +136,6 @@ export const kanji = {
     draw: 'Desenhe o kanji de',
     drawFromMemory: 'Desenhe este kanji de memória.',
     skip: 'Pular',
-    markPracticed: 'Marcar como praticado',
+    markPracticed: 'Pratiquei',
   },
 };

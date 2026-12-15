@@ -104,7 +104,7 @@ export const kana = {
     draw: 'Desenhe o kana de',
     drawFromMemory: 'Desenhe este kana de memória.',
     skip: 'Pular',
-    markPracticed: 'Marcar como praticado',
+    markPracticed: 'Pratiquei',
   },
   typing: {
     prompt: 'Escreva o romaji deste kana',

@@ -96,7 +96,7 @@ export const kana: typeof source = {
     draw: 'Draw the kana for',
     drawFromMemory: 'Draw this kana from memory.',
     skip: 'Skip',
-    markPracticed: 'Mark as practiced',
+    markPracticed: 'Done',
   },
   typing: {
     prompt: 'Type the romaji for this kana',

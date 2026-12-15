@@ -126,6 +126,6 @@ export const kanji: typeof source = {
     draw: 'Draw the kanji for',
     drawFromMemory: 'Draw this kanji from memory.',
     skip: 'Skip',
-    markPracticed: 'Mark as practiced',
+    markPracticed: 'Done',
   },
 };
