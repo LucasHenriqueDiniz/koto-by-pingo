@@ -26,5 +26,6 @@ export const practice: typeof source = {
     lesson: 'Read the lesson again before the quiz if you need to: you can take the quiz as many times as you like.',
     placement: 'Don\'t guess: "I don\'t know" is the honest answer, and the test only looks for your starting point.',
     review: 'Review a little every day: a card you get right comes back later each time, and one you miss comes back soon.',
+    exam: 'The answer shows as soon as you pick, so read it all before you tap. You can skip a question and come back to it from the list of sections.',
   },
 };
