@@ -56,7 +56,7 @@ const NO_DEVICE_LANGUAGES: readonly string[] = [];
 export function render(path: string, locale: Locale = DEFAULT_LOCALE): RenderedPage {
   const meta: PageMeta = {};
   const html = renderToString(
-    <WebAccountsProvider>
+    <WebAccountsProvider locale={locale}>
       <PlatformProvider platform={platform}>
         <LocaleProvider initialLocale={locale} deviceLanguages={NO_DEVICE_LANGUAGES}>
           <PageMetaCollector.Provider value={meta}>

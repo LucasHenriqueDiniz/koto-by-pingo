@@ -43,7 +43,7 @@ async function loadPrerenderedData(pathname: string): Promise<void> {
 
 void loadPrerenderedData(window.location.pathname).then(() => {
   createRoot(document.getElementById("root")!).render(
-    <WebAccountsProvider>
+    <WebAccountsProvider locale={initialLocale}>
       <PlatformProvider platform={platform}>
         <LocaleProvider initialLocale={initialLocale} deviceLanguages={deviceLanguages}>
           <App />

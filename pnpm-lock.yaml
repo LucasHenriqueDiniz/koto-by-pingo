@@ -87,6 +87,9 @@ importers:
       '@capacitor/core':
         specifier: 8.6.3
         version: 8.6.3
+      '@clerk/localizations':
+        specifier: 4.8.0
+        version: 4.8.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       '@clerk/react':
         specifier: ^6.9.0
         version: 6.9.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -621,6 +624,10 @@ packages:
   '@clerk/backend@2.33.5':
     resolution: {integrity: sha512-YOzUYJfb1d4w+0rKKm+LnnNpkJGQ+NI/g7qmF3mgaSN9X9huteuwCZyufdsI7z2DDkwy/yGRgb9eUWV96t7xLg==}
     engines: {node: '>=18.17.0'}
+
+  '@clerk/localizations@4.8.0':
+    resolution: {integrity: sha512-MI7YE1YPGJSiKoAcBWRO7iEFX4DStJWNtYbR+s8I4r7MafRpzccLt06jXReE9Y6yaNy/CmJwFUs+2c8YVnTL7A==}
+    engines: {node: '>=20.9.0'}
 
   '@clerk/react@6.9.0':
     resolution: {integrity: sha512-M0QGyGS732tYBXeG+28UgElXM2TfoSZ+4mWGisC8yxJX8NjH4hEPJTAQuZmYRLNaCyGQCuzjYVQiQRC+GbDtmA==}
@@ -3550,6 +3557,13 @@ snapshots:
       '@clerk/types': 4.101.25
       standardwebhooks: 1.0.0
       tslib: 2.8.1
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
+  '@clerk/localizations@4.8.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)':
+    dependencies:
+      '@clerk/shared': 4.17.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
     transitivePeerDependencies:
       - react
       - react-dom
