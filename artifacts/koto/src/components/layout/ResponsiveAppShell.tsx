@@ -1,19 +1,26 @@
 import { useEffect, useRef } from 'react';
-import { DesktopSidebar } from './DesktopSidebar';
+import { TopBar } from './TopBar';
+import { SideNav } from './SideNav';
 import { MobileBottomNav } from './MobileBottomNav';
-import { MobileTopBar } from './MobileTopBar';
 import { Footer } from './Footer';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useActiveSession } from '../../contexts/ActiveSessionContext';
+import { useStrings } from '../../contexts/LocaleContext';
 import { getSettings } from '../../services/settings/settings.local';
 
 interface ResponsiveAppShellProps {
   children: React.ReactNode;
+  sideNav: boolean;
 }
 
-export function ResponsiveAppShell({ children }: ResponsiveAppShellProps) {
+/**
+ * The frame of every page, as on pingoestudos.com. From 1024px: the top bar, the side navigation
+ * and the footer. Below it: the brand bar on top and the tab bar at the bottom, like an app.
+ */
+export function ResponsiveAppShell({ children, sideNav }: ResponsiveAppShellProps) {
   const [collapsed, setCollapsed] = useLocalStorage('sidebar_collapsed', false);
   const { isSessionActive } = useActiveSession();
+  const t = useStrings();
   const autoCollapsedRef = useRef(false);
 
   const toggleCollapsed = () => {
@@ -38,30 +45,32 @@ export function ResponsiveAppShell({ children }: ResponsiveAppShellProps) {
     }
   }, [isSessionActive, setCollapsed]);
 
+  /** Leaving a page in the middle of a training session asks first: the session would be lost. */
+  const guardNav = (e: React.MouseEvent) => {
+    if (isSessionActive && !window.confirm(t.common.confirmLeaveSession)) {
+      e.preventDefault();
+    }
+  };
+
+  const offset = !sideNav ? '' : collapsed ? 'lg:pl-[var(--app-sidenav-w-collapsed)]' : 'lg:pl-[var(--app-sidenav-w)]';
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Desktop sidebar (lg+) */}
-      <DesktopSidebar collapsed={collapsed} onToggleCollapse={toggleCollapsed} />
+      <TopBar guardNav={guardNav} />
 
-      {/* Mobile top bar (< lg) */}
-      <MobileTopBar />
+      {sideNav && <SideNav collapsed={collapsed} onToggleCollapse={toggleCollapsed} guardNav={guardNav} />}
 
-      {/* Main content — offset for sidebar on desktop, top bar on mobile */}
-      <div className={`flex flex-col min-h-screen transition-[padding] duration-200 ${collapsed ? 'lg:pl-20' : 'lg:pl-64'}`}>
-        <main className="flex-1 pb-16 lg:pb-0">
+      {/* Below 1024px the tab bar covers the bottom of the page: the padding keeps the end in view. */}
+      <div className={`flex flex-col min-h-[calc(100vh-var(--app-header-h))] pb-[calc(76px+env(safe-area-inset-bottom,0px))] lg:pb-0 transition-[padding] duration-200 ${offset}`}>
+        <main className="flex-1">
           {children}
         </main>
 
-        {/* Desktop footer — hidden while a training or mock-exam session is active */}
-        {!isSessionActive && (
-          <div className="hidden lg:block">
-            <Footer />
-          </div>
-        )}
+        {/* Hidden while a training or mock-exam session is active. */}
+        {!isSessionActive && <Footer />}
       </div>
 
-      {/* Mobile bottom nav */}
-      <MobileBottomNav />
+      <MobileBottomNav guardNav={guardNav} />
     </div>
   );
 }

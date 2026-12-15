@@ -212,6 +212,11 @@
   --pg-surface: #ffffff;
   --pg-bar: rgba(255, 255, 255, 0.94);
   --pg-focus: #1d4ed8;
+  /* The top bar's height (TopBar.tsx); a sticky bar below it starts here. */
+  --app-header-h: 64px;
+  /* The side navigation's width from 1024px (SideNav.tsx), open and collapsed. */
+  --app-sidenav-w: 264px;
+  --app-sidenav-w-collapsed: 96px;
 
   /* bg: #FFFFFF */
   --background: 0 0% 100%;
@@ -402,6 +407,10 @@
   --shadow-lg: 0px 10px 15px -3px rgba(0,0,0,0.28), 0px 4px 6px -4px rgba(0,0,0,0.16);
   --shadow-xl: 0px 20px 25px -5px rgba(0,0,0,0.28), 0px 8px 10px -6px rgba(0,0,0,0.16);
   --shadow-2xl: 0px 25px 50px -12px rgba(0,0,0,0.40);
+}
+
+@media (min-width: 1024px) {
+  :root { --app-header-h: 76px; }
 }
 
 @layer base {

@@ -19,6 +19,9 @@ export const common: typeof source = {
     sidebarLabel: 'Side navigation',
     expandMenu: 'Expand menu',
     collapseMenu: 'Collapse menu',
+    logoLabel: (name: string) => `${name}: home page`,
+    familyLabel: 'Other Pingo apps',
+    breadcrumbLabel: 'You are here',
   },
   bottomNav: {
     label: 'Mobile navigation',
@@ -31,8 +34,11 @@ export const common: typeof source = {
   },
   footer: {
     rights: ' Pingo Estudos. All rights reserved.',
-    family: 'Also from Pingo:',
     linksLabel: 'Site links',
+    blurb: 'Japanese in small daily drills: kana, kanji, vocabulary and JLPT-style mock exams, for free.',
+    trainHeading: 'Practice',
+    siteHeading: 'About the site',
+    familyHeading: 'Pingo family',
     guides: 'Guides',
     about: 'About',
     privacy: 'Privacy',

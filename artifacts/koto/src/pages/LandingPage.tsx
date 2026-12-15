@@ -11,7 +11,6 @@ import { GamificationSection } from '@/components/landing/GamificationSection';
 import { FeaturesGrid } from '@/components/landing/FeaturesGrid';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { CTAFinalSection } from '@/components/landing/CTAFinalSection';
-import { Footer } from '@/components/layout/Footer';
 
 export default function LandingPage() {
   const { user } = useUser();
@@ -32,7 +31,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-20">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-20">
         {/* 1. Hero */}
         <LandingHero />
 
@@ -61,7 +60,6 @@ export default function LandingPage() {
         {/* 9. Final CTA */}
         <CTAFinalSection />
       </div>
-      <Footer />
     </div>
   );
 }

@@ -44,8 +44,13 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Switch>
-      {/* Full-screen routes, outside the app shell */}
-      <Route path="/" component={LandingPage} />
+      {/* The front door: the top bar, the tab bar and the footer, without the side navigation. */}
+      <Route path="/">
+        <AppLayout sideNav={false}>
+          <LandingPage />
+        </AppLayout>
+      </Route>
+      {/* Full screen, outside the app shell */}
       <Route path="/entrar" component={LoginPage} />
 
       {/* Every other route inside the default layout */}

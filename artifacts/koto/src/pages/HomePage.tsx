@@ -49,7 +49,7 @@ export function HomePage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-7">
+    <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-7">
       {/* Greeting */}
       <motion.div
         initial={{ opacity: 0, y: 14 }}

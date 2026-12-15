@@ -8,7 +8,7 @@ export function AboutPage() {
   usePageSEO('Sobre', 'Saiba mais sobre o Pingo Japonês, app grátis de treino de japonês para brasileiros, da família Pingo.');
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
+    <div className="max-w-6xl mx-auto px-5 lg:px-10 py-10">
       <div className="max-w-2xl">
         <div className="mb-8 flex items-center gap-3">
           <BrandMark size={48} />

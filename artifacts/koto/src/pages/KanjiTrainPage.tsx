@@ -51,7 +51,7 @@ export function KanjiTrainPage() {
 
   return (
     <div>
-      <div className="border-b border-border bg-card/85 backdrop-blur-sm sticky top-0 z-10">
+      <div className="border-b border-border bg-card/85 backdrop-blur-sm sticky top-[var(--app-header-h)] z-10">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
           <Link
             href="/kanji"

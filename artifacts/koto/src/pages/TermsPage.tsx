@@ -4,7 +4,7 @@ export function TermsPage() {
   usePageSEO('Termos de Uso', 'Termos de uso do Pingo Japonês — condições de utilização do aplicativo.');
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
+    <div className="max-w-6xl mx-auto px-5 lg:px-10 py-10">
       <div className="max-w-2xl">
         <h1 className="text-2xl font-bold text-foreground mb-2">Termos de Uso</h1>
         <p className="text-muted-foreground text-sm mb-8">Última atualização: dezembro de 2026</p>

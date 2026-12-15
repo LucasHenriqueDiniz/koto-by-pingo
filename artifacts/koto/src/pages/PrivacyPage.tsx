@@ -22,7 +22,7 @@ export function PrivacyPage() {
   usePageSEO('Política de Privacidade', 'Política de privacidade do Pingo Japonês — como seus dados são tratados.');
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
+    <div className="max-w-6xl mx-auto px-5 lg:px-10 py-10">
       <div className="max-w-2xl">
         <h1 className="text-2xl font-bold text-foreground mb-2">Política de Privacidade</h1>
         <p className="text-muted-foreground text-sm mb-8">Última atualização: dezembro de 2026</p>
