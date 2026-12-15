@@ -19,7 +19,7 @@ export function CreditsPage() {
   usePageSEO(t.seoTitle, t.seoDescription);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
+    <div className="max-w-6xl mx-auto px-5 lg:px-10 py-10">
       <div className="max-w-2xl space-y-8">
         <header className="space-y-3">
           <h1 className="font-heading text-2xl font-bold text-foreground">{t.title}</h1>

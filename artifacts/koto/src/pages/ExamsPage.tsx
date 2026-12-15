@@ -41,7 +41,7 @@ export function ExamsPage() {
     <div>
       <PageHeader title={hub.title} description={hub.description} />
 
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-7">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-7">
         {/* Hero */}
         <section className="relative overflow-hidden bg-foreground rounded-2xl p-7 md:p-8 flex flex-col md:flex-row items-center gap-7">
           <div className="absolute -right-3 -top-5 opacity-[0.05] pointer-events-none select-none text-background font-japanese">

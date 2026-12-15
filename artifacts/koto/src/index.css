@@ -7,6 +7,61 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Nunito, the Pingo family's typeface (pingoestudos.com), served from /fonts like the family site
+ * serves it, so the Android shell has it offline too. One variable file per subset covers every
+ * weight from 200 to 1000. Licence: public/fonts/nunito-OFL.txt.
+ */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(/fonts/nunito-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(/fonts/nunito-latin-wght-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(/fonts/nunito-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(/fonts/nunito-latin-ext-wght-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Arial resized to Nunito's width, so the swap to the web font does not reflow the page. */
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 99%;
+  ascent-override: 100%;
+  descent-override: 35%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -64,6 +119,44 @@
   --color-sidebar-accent-border: var(--sidebar-accent-border);
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
+  /*
+   * The Pingo family palette (pingoestudos.com): five tones, each with a solid colour, the darker
+   * edge under a chunky button, a wash for tiles, a line for their border and an ink for text on
+   * the wash. `bg-pg-sky-wash`, `border-pg-green-line`, `text-pg-beak-ink`...
+   */
+  --color-pg-red: var(--pg-red);
+  --color-pg-red-edge: var(--pg-red-edge);
+  --color-pg-red-wash: var(--pg-red-wash);
+  --color-pg-red-line: var(--pg-red-line);
+  --color-pg-red-ink: var(--pg-red-ink);
+  --color-pg-sky: var(--pg-sky);
+  --color-pg-sky-edge: var(--pg-sky-edge);
+  --color-pg-sky-wash: var(--pg-sky-wash);
+  --color-pg-sky-line: var(--pg-sky-line);
+  --color-pg-sky-ink: var(--pg-sky-ink);
+  --color-pg-green: var(--pg-green);
+  --color-pg-green-edge: var(--pg-green-edge);
+  --color-pg-green-wash: var(--pg-green-wash);
+  --color-pg-green-line: var(--pg-green-line);
+  --color-pg-green-ink: var(--pg-green-ink);
+  --color-pg-beak: var(--pg-beak);
+  --color-pg-beak-edge: var(--pg-beak-edge);
+  --color-pg-beak-wash: var(--pg-beak-wash);
+  --color-pg-beak-line: var(--pg-beak-line);
+  --color-pg-beak-ink: var(--pg-beak-ink);
+  --color-pg-grape: var(--pg-grape);
+  --color-pg-grape-edge: var(--pg-grape-edge);
+  --color-pg-grape-wash: var(--pg-grape-wash);
+  --color-pg-grape-line: var(--pg-grape-line);
+  --color-pg-grape-ink: var(--pg-grape-ink);
+  --color-pg-ink: var(--pg-ink);
+  --color-pg-line: var(--pg-line);
+  --color-pg-line-2: var(--pg-line-2);
+  --color-pg-ice: var(--pg-ice);
+  --color-pg-ice-2: var(--pg-ice-2);
+  --color-pg-ice-3: var(--pg-ice-3);
+  --color-pg-surface: var(--pg-surface);
+
   --font-sans: var(--app-font-sans);
   --font-heading: var(--app-font-heading);
   --font-serif: var(--app-font-serif);
@@ -77,7 +170,7 @@
   --radius-full: 9999px;
 }
 
-/* LIGHT MODE */
+/* LIGHT MODE, the default (docs/claude/brand.md) */
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
@@ -85,76 +178,118 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* bg: #F8FAFC */
-  --background: 210 40% 98%;
-  /* text: #0b1c30 */
-  --foreground: 212 63% 12%;
-  /* border: #E2E8F0 */
-  --border: 214 32% 91%;
-  /* input */
-  --input: 214 32% 86%;
-  /* ring: primary */
-  --ring: 358 60% 42%;
+  /* The family palette, as on pingoestudos.com (BRAND_GUIDELINES.md in concursos-app). */
+  --pg-red: #e11d2a;
+  --pg-red-edge: #b0141f;
+  --pg-red-wash: #fce4e5;
+  --pg-red-line: #f5b3b7;
+  --pg-red-ink: #b0141f;
+  --pg-sky: #2563eb;
+  --pg-sky-edge: #1e40af;
+  --pg-sky-wash: #dbeafe;
+  --pg-sky-line: #9cc0fa;
+  --pg-sky-ink: #1d4ed8;
+  --pg-green: #15843f;
+  --pg-green-edge: #0e6530;
+  --pg-green-wash: #dcfce7;
+  --pg-green-line: #8fdcab;
+  --pg-green-ink: #166534;
+  --pg-beak: #ff9b21;
+  --pg-beak-edge: #d97706;
+  --pg-beak-wash: #fff1de;
+  --pg-beak-line: #ffcf94;
+  --pg-beak-ink: #a3530a;
+  --pg-grape: #7c3aed;
+  --pg-grape-edge: #5b21b6;
+  --pg-grape-wash: #ede9fe;
+  --pg-grape-line: #c4b1fa;
+  --pg-grape-ink: #6025c9;
+  --pg-ink: #0f1115;
+  --pg-line: #e4e9f0;
+  --pg-line-2: #d3dbe6;
+  --pg-ice: #f1f7fd;
+  --pg-ice-2: #e3effb;
+  --pg-ice-3: #cfe3f7;
+  /* A card's own colour, for what sits on it (the hole of a ring, a white button). */
+  --pg-surface: #ffffff;
+  --pg-bar: rgba(255, 255, 255, 0.94);
+  --pg-focus: #1d4ed8;
+  /* The top bar's height (TopBar.tsx); a sticky bar below it starts here. */
+  --app-header-h: 64px;
+  /* The side navigation's width from 1024px (SideNav.tsx), open and collapsed. */
+  --app-sidenav-w: 264px;
+  --app-sidenav-w-collapsed: 96px;
+
+  /* bg: #FFFFFF */
+  --background: 0 0% 100%;
+  /* text: #0F1115 (pg-ink) */
+  --foreground: 220 17% 7%;
+  /* border: #E4E9F0 (pg-line) */
+  --border: 215 29% 92%;
+  /* input: #D3DBE6 (pg-line-2) */
+  --input: 215 28% 86%;
+  /* ring: #1D4ED8 (pg-focus) */
+  --ring: 224 76% 48%;
 
   /* surface: #FFFFFF */
   --card: 0 0% 100%;
-  --card-foreground: 212 63% 12%;
-  --card-border: 214 32% 91%;
+  --card-foreground: 220 17% 7%;
+  --card-border: 215 29% 92%;
 
   --sidebar: 0 0% 100%;
-  --sidebar-foreground: 212 63% 12%;
-  --sidebar-border: 214 32% 91%;
-  --sidebar-primary: 358 60% 42%;
+  --sidebar-foreground: 220 17% 7%;
+  --sidebar-border: 215 29% 92%;
+  --sidebar-primary: 356 77% 50%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 0 100% 97%;
-  --sidebar-accent-foreground: 358 60% 42%;
-  --sidebar-ring: 358 60% 42%;
+  --sidebar-accent: 358 80% 94%;
+  --sidebar-accent-foreground: 356 80% 38%;
+  --sidebar-ring: 224 76% 48%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 212 63% 12%;
-  --popover-border: 214 32% 91%;
+  --popover-foreground: 220 17% 7%;
+  --popover-border: 215 29% 92%;
 
-  /* primary: #ac2b2f */
-  --primary: 358 60% 42%;
+  /* primary: #E11D2A (pg-red) */
+  --primary: 356 77% 50%;
   --primary-foreground: 0 0% 100%;
 
-  /* secondary: soft cool gray (shadcn bg/button semantics, kept distinct from text-secondary below) */
-  --secondary: 214 32% 95%;
-  --secondary-foreground: 212 63% 12%;
+  /* secondary: #F1F7FD (pg-ice), kept distinct from text-secondary below */
+  --secondary: 210 75% 97%;
+  --secondary-foreground: 220 17% 7%;
 
-  /* muted-foreground: #94a3b8 */
-  --muted: 214 32% 95%;
-  --muted-foreground: 215 20% 65%;
+  /* muted: pg-ice; muted-foreground: #5F6875 (pg-text-3) */
+  --muted: 210 75% 97%;
+  --muted-foreground: 215 10% 42%;
 
-  /* accent / cherry-blossom-light wash: #FFF1F1 */
-  --accent: 0 100% 97%;
-  --accent-foreground: 358 60% 35%;
+  /* accent: #FCE4E5 (pg-red-wash), its text #B0141F (pg-red-ink) */
+  --accent: 358 80% 94%;
+  --accent-foreground: 356 80% 38%;
 
   /* destructive: #ba1a1a */
   --destructive: 0 75% 42%;
   --destructive-foreground: 0 0% 100%;
 
-  /* tertiary: #006856 (accuracy/success) */
-  --tertiary: 170 100% 20%;
+  /* tertiary: #15843F (pg-green: accuracy, success) */
+  --tertiary: 143 73% 30%;
   --tertiary-foreground: 0 0% 100%;
-  /* cherry-blossom-light: #FFF1F1 (same hue as accent, exposed under its own design name) */
-  --cherry-blossom-light: 0 100% 97%;
-  /* text-secondary: #565e74 (mockup's secondary text, distinct from shadcn's --secondary) */
-  --text-secondary: 224 15% 40%;
+  /* cherry-blossom-light: pg-red-wash, under its old design name */
+  --cherry-blossom-light: 358 80% 94%;
+  /* text-secondary: #4F5866 (pg-text-2), distinct from shadcn's --secondary */
+  --text-secondary: 217 13% 35%;
 
-  /* charts */
-  --chart-1: 358 60% 42%;
-  --chart-2: 271 75% 57%;
-  --chart-3: 199 97% 41%;
-  --chart-4: 24 87% 50%;
-  --chart-5: 170 100% 20%;
+  /* charts: red, grape, sky, beak, green */
+  --chart-1: 356 77% 50%;
+  --chart-2: 262 83% 58%;
+  --chart-3: 221 83% 53%;
+  --chart-4: 33 100% 56%;
+  --chart-5: 143 73% 30%;
 
-  --app-font-sans: 'Inter', system-ui, sans-serif;
-  --app-font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --app-font-sans: 'Nunito', 'Nunito Fallback', ui-rounded, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --app-font-heading: var(--app-font-sans);
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --app-font-japanese: 'Noto Sans JP', system-ui, sans-serif;
-  --radius: 0.625rem;
+  --radius: 1rem;
 
   --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0,0.05);
   --shadow-xs: 0px 1px 3px 0px rgba(0,0,0,0.07);
@@ -176,6 +311,7 @@
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
+/* DARK MODE, an option in the settings: the family app's dark tokens (BRAND_GUIDELINES.md). */
 .dark {
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
@@ -183,54 +319,87 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 222 24% 9%;
-  --foreground: 220 30% 92%;
-  --border: 220 10% 20%;
-  --input: 220 10% 25%;
-  --ring: 358 50% 47%;
+  --pg-red-wash: #3a1517;
+  --pg-red-line: #6b2026;
+  --pg-red-ink: #fca5ab;
+  --pg-sky-wash: #14223f;
+  --pg-sky-line: #27447e;
+  --pg-sky-ink: #9cc0fa;
+  --pg-green-wash: #10291b;
+  --pg-green-line: #1f5a36;
+  --pg-green-ink: #8fdcab;
+  --pg-beak-wash: #33230f;
+  --pg-beak-line: #6b4614;
+  --pg-beak-ink: #ffcf94;
+  --pg-grape-wash: #24193f;
+  --pg-grape-line: #4a2f85;
+  --pg-grape-ink: #c4b1fa;
+  --pg-ink: #f5f7fa;
+  --pg-line: #2b313b;
+  --pg-line-2: #363d49;
+  --pg-ice: #161a21;
+  --pg-ice-2: #1d2430;
+  --pg-ice-3: #26324a;
+  --pg-surface: #1b1f26;
+  --pg-bar: rgba(15, 17, 21, 0.92);
+  --pg-focus: #9cc0fa;
 
-  --card: 220 13% 12%;
-  --card-foreground: 220 30% 92%;
-  --card-border: 220 10% 18%;
+  /* #0F1115 */
+  --background: 220 17% 7%;
+  /* #F5F7FA */
+  --foreground: 216 33% 97%;
+  /* #2B313B */
+  --border: 218 16% 20%;
+  --input: 218 15% 25%;
+  --ring: 217 88% 80%;
 
-  --sidebar: 220 13% 11%;
-  --sidebar-foreground: 220 30% 92%;
-  --sidebar-border: 220 10% 18%;
-  --sidebar-primary: 358 50% 47%;
+  /* #1B1F26 */
+  --card: 218 17% 13%;
+  --card-foreground: 216 33% 97%;
+  --card-border: 218 16% 20%;
+
+  --sidebar: 218 17% 13%;
+  --sidebar-foreground: 216 33% 97%;
+  --sidebar-border: 218 16% 20%;
+  --sidebar-primary: 356 77% 50%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 358 35% 18%;
-  --sidebar-accent-foreground: 358 60% 80%;
-  --sidebar-ring: 358 50% 47%;
+  --sidebar-accent: 357 47% 16%;
+  --sidebar-accent-foreground: 356 94% 82%;
+  --sidebar-ring: 217 88% 80%;
 
-  --popover: 220 13% 12%;
-  --popover-foreground: 220 30% 92%;
-  --popover-border: 220 10% 20%;
+  --popover: 218 17% 13%;
+  --popover-foreground: 216 33% 97%;
+  --popover-border: 218 16% 20%;
 
-  --primary: 358 50% 47%;
+  --primary: 356 77% 50%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 220 10% 18%;
-  --secondary-foreground: 220 30% 92%;
+  /* #161A21 */
+  --secondary: 218 20% 11%;
+  --secondary-foreground: 216 33% 97%;
 
-  --muted: 220 10% 16%;
-  --muted-foreground: 220 5% 55%;
+  --muted: 218 20% 11%;
+  /* #8B94A3 */
+  --muted-foreground: 217 12% 59%;
 
-  --accent: 358 35% 18%;
-  --accent-foreground: 358 60% 80%;
+  /* #3A1517, its text #FCA5AB */
+  --accent: 357 47% 16%;
+  --accent-foreground: 356 94% 82%;
 
   --destructive: 0 70% 55%;
   --destructive-foreground: 0 0% 100%;
 
-  --tertiary: 170 70% 40%;
+  --tertiary: 142 55% 50%;
   --tertiary-foreground: 0 0% 100%;
-  --cherry-blossom-light: 358 35% 18%;
-  --text-secondary: 220 12% 65%;
+  --cherry-blossom-light: 357 47% 16%;
+  /* #A4AEBC */
+  --text-secondary: 215 15% 69%;
 
-  --chart-1: 358 50% 55%;
-  --chart-2: 271 75% 65%;
-  --chart-3: 199 97% 55%;
-  --chart-4: 24 87% 60%;
-  --chart-5: 170 70% 45%;
+  --chart-1: 356 80% 60%;
+  --chart-2: 262 83% 70%;
+  --chart-3: 221 83% 65%;
+  --chart-4: 33 100% 60%;
+  --chart-5: 142 55% 50%;
 
   --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0,0.20);
   --shadow-xs: 0px 1px 3px 0px rgba(0,0,0,0.25);
@@ -242,17 +411,319 @@
   --shadow-2xl: 0px 25px 50px -12px rgba(0,0,0,0.40);
 }
 
+@media (min-width: 1024px) {
+  :root { --app-header-h: 76px; }
+}
+
 @layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    font-weight: 500;
   }
 
   h1, h2, h3, h4 {
-    @apply font-heading font-bold;
+    @apply font-heading font-black;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--pg-focus);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * The family's building blocks (site.css in concursos-app), so a page reads like pingoestudos.com:
+ * chunky buttons with an edge under them, panels with a flat shadow, tone tiles and chips. They sit
+ * in the components layer, so a utility class on the same element still wins.
+ */
+@layer components {
+  /* A tone for what is inside: tiles, chips, icons. */
+  [data-tone='red'] { --tone: var(--pg-red); --tone-edge: var(--pg-red-edge); --tone-wash: var(--pg-red-wash); --tone-line: var(--pg-red-line); --tone-ink: var(--pg-red-ink); }
+  [data-tone='sky'] { --tone: var(--pg-sky); --tone-edge: var(--pg-sky-edge); --tone-wash: var(--pg-sky-wash); --tone-line: var(--pg-sky-line); --tone-ink: var(--pg-sky-ink); }
+  [data-tone='green'] { --tone: var(--pg-green); --tone-edge: var(--pg-green-edge); --tone-wash: var(--pg-green-wash); --tone-line: var(--pg-green-line); --tone-ink: var(--pg-green-ink); }
+  [data-tone='beak'] { --tone: var(--pg-beak); --tone-edge: var(--pg-beak-edge); --tone-wash: var(--pg-beak-wash); --tone-line: var(--pg-beak-line); --tone-ink: var(--pg-beak-ink); }
+  [data-tone='grape'] { --tone: var(--pg-grape); --tone-edge: var(--pg-grape-edge); --tone-wash: var(--pg-grape-wash); --tone-line: var(--pg-grape-line); --tone-ink: var(--pg-grape-ink); }
+
+  .pg-btn {
+    --btn-bg: var(--pg-surface);
+    --btn-fg: var(--pg-sky-ink);
+    --btn-border: var(--pg-line-2);
+    --btn-edge: var(--pg-line-2);
+    --btn-press: 4px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    margin-bottom: var(--btn-press);
+    padding: 12px 24px;
+    border: 2px solid var(--btn-border);
+    border-radius: 16px;
+    background: var(--btn-bg);
+    box-shadow: 0 var(--btn-press) 0 var(--btn-edge);
+    color: var(--btn-fg);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease, background-color 0.15s ease;
+    user-select: none;
+  }
+
+  .pg-btn:hover { filter: brightness(1.06); }
+
+  .pg-btn:active {
+    transform: translateY(var(--btn-press));
+    box-shadow: 0 0 0 var(--btn-edge);
+  }
+
+  .pg-btn-primary { --btn-bg: var(--pg-red); --btn-border: var(--pg-red); --btn-edge: var(--pg-red-edge); --btn-fg: #fff; }
+  .pg-btn-sky { --btn-bg: var(--pg-sky); --btn-border: var(--pg-sky); --btn-edge: var(--pg-sky-edge); --btn-fg: #fff; }
+  .pg-btn-success { --btn-bg: var(--pg-green); --btn-border: var(--pg-green); --btn-edge: var(--pg-green-edge); --btn-fg: #fff; }
+  .pg-btn-on-color { --btn-bg: #fff; --btn-border: #fff; --btn-edge: rgba(15, 17, 21, 0.25); --btn-fg: var(--pg-red-edge); }
+  .pg-btn-block { width: 100%; }
+  .pg-btn-small { min-height: 44px; padding: 8px 18px; font-size: 14px; }
+  .pg-btn-xl { min-height: 64px; padding: 16px 28px; font-size: 17px; border-radius: 18px; }
+
+  .pg-btn:disabled,
+  .pg-btn[aria-disabled='true'] {
+    --btn-bg: var(--pg-line);
+    --btn-border: var(--pg-line);
+    --btn-edge: var(--pg-line-2);
+    --btn-fg: hsl(var(--muted-foreground));
+    cursor: not-allowed;
+    filter: none;
+    transform: none;
+  }
+
+  /* A white panel with a flat shadow, the family's dashboard card. */
+  .pg-panel {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    padding: 18px;
+    border: 2px solid var(--pg-line-2);
+    border-radius: 24px;
+    background: var(--pg-surface);
+    box-shadow: 0 5px 0 var(--pg-line-2);
+  }
+
+  @media (min-width: 1024px) {
+    .pg-panel { gap: 20px; padding: 24px; }
+  }
+
+  .pg-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  /* A card with no shadow: a list row, a lighter block. */
+  .pg-card {
+    border: 2px solid var(--pg-line);
+    border-radius: 24px;
+    background: var(--pg-surface);
+  }
+
+  /* A link card that lifts a little on hover, the family's year and module cards. */
+  .pg-card-link {
+    border: 2px solid var(--pg-line-2);
+    border-radius: 20px;
+    background: var(--pg-surface);
+    box-shadow: 0 4px 0 var(--pg-line-2);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease;
+  }
+
+  .pg-card-link:hover {
+    border-color: var(--pg-sky-line);
+    box-shadow: 0 4px 0 var(--pg-sky-line);
+  }
+
+  .pg-card-link:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--pg-line-2);
+  }
+
+  /* A tile in a tone: a number over its label. */
+  .pg-tile {
+    display: grid;
+    gap: 2px;
+    align-content: start;
+    min-width: 0;
+    padding: 12px 6px;
+    border: 2px solid var(--tone-line, var(--pg-line-2));
+    border-radius: 18px;
+    background: var(--tone-wash, var(--pg-surface));
+    text-align: center;
+  }
+
+  .pg-tile > strong {
+    color: var(--tone-ink, inherit);
+    font-size: 24px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .pg-tile > span {
+    overflow: hidden;
+    color: hsl(var(--text-secondary));
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 2px solid var(--tone-line, var(--pg-line-2));
+    border-radius: 999px;
+    background: var(--tone-wash, var(--pg-surface));
+    color: var(--tone-ink, hsl(var(--text-secondary)));
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  /* An icon in a rounded square of its tone. */
+  .pg-icon-box {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--tone-line, var(--pg-line-2));
+    border-radius: 14px;
+    background: var(--tone-wash, var(--pg-ice));
+    color: var(--tone-ink, var(--pg-sky-ink));
+  }
+
+  .pg-eyebrow {
+    color: var(--pg-red);
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .pg-h1 {
+    font-size: clamp(34px, 5.2vw, 56px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  .pg-h2 {
+    font-size: clamp(26px, 3.4vw, 40px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .pg-lead {
+    color: hsl(var(--text-secondary));
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  /* The top of a page: the breadcrumbs, the title and the lead on a wash of ice. */
+  .pg-hero {
+    background: linear-gradient(180deg, var(--pg-ice) 0%, hsl(var(--background)) 100%);
+  }
+
+  .pg-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: hsl(var(--text-secondary));
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .pg-crumbs a { color: var(--pg-sky-ink); text-decoration: none; }
+  .pg-crumbs a:hover { text-decoration: underline; }
+
+  /* A thick progress bar with a highlight, as in a lesson of the app. */
+  .pg-progress {
+    position: relative;
+    height: 16px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--pg-line);
+  }
+
+  .pg-progress > span {
+    position: relative;
+    display: block;
+    height: 100%;
+    min-width: 16px;
+    border-radius: inherit;
+    background: var(--tone, var(--pg-red));
+    transition: width 0.4s ease;
+  }
+
+  .pg-progress > span::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    right: 8px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  /* A ring that fills to --pct, a number in its hole. */
+  .pg-ring {
+    --pct: 0%;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: conic-gradient(var(--tone, var(--pg-beak)) var(--pct), var(--pg-line) 0);
+  }
+
+  .pg-ring > span {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--pg-surface);
+    color: var(--tone-ink, var(--pg-beak-ink));
+    font-size: 20px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -281,6 +752,10 @@
   word-wrap: normal;
   direction: ltr;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-btn, .pg-card-link, .pg-progress > span { transition: none; }
 }
 
 @layer utilities {

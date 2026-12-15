@@ -80,10 +80,21 @@ const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 `useSignOut()` (built on `useClerk()`), mapping onto the `AuthUser`/`AuthSession` types in
 `auth.types.ts`. It replaces the old `auth.placeholder.ts`.
 
+Accounts are optional. `ACCOUNTS_ENABLED`, in the same file, is true only in a site build with a
+valid publishable key; `docs/deploy.md` says why. The Android app has none at all (decision D7).
+
 ### 5. Sign-in buttons (UI)
 
-`<Show when="signed-out">` + `<SignInButton mode="modal">` / `<Show when="signed-in">` +
-`<UserButton />`, both from `@clerk/react`.
+Pages never import Clerk. They ask the accounts port (`src/ports/accounts.ts`, through
+`usePlatform().accounts`): `available`, `useCurrentUser()`, `useGetToken()`, `<SignedIn>`,
+`<SignedOut>`, `<UserButton>` and `<SignInForm>`. Anything that links to `/entrar` checks
+`available` first. The adapters:
+
+- `adapters/web/accounts.tsx`: Clerk when `ACCOUNTS_ENABLED`, otherwise none. Its
+  `<WebAccountsProvider>` wraps the app in `main.tsx` and `entry-server.tsx` and mounts
+  `<ClerkProvider>` only then.
+- `adapters/none/accounts.ts`: the anonymous visitor and no sign-in, for a site without a key and
+  for the Android app (`adapters/android/accounts.ts`).
 
 ---
 
@@ -91,8 +102,7 @@ const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
 | Place | Component | Status |
 |-------|-----------|--------|
-| Sidebar (desktop) | the `Entrar` button ("sign in") or `<UserButton>` | ✅ `DesktopSidebar.tsx` |
-| MobileTopBar | profile icon | ✅ `MobileTopBar.tsx` |
+| Top bar | the `Entrar` button ("sign in"), a profile icon below 1024px, or `<UserButton>` | ✅ `TopBar.tsx` |
 | Dashboard | the `Sincronize seu progresso` banner ("sync your progress") | ✅ `SyncProgressBanner.tsx` |
 | After finishing a mock exam | `Salvar resultado na conta` ("save the result to the account") | not implemented |
 

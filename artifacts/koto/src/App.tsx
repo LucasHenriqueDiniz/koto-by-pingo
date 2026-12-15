@@ -47,9 +47,17 @@ function Router() {
 
   return (
     <Switch>
-      {/* Full-screen routes, outside the app shell */}
-      {hasLanding && <Route path="/" component={LandingPage} />}
-      {accounts.available && <Route path="/entrar" component={LoginPage} />}
+      {/* The front door: the top bar, the tab bar and the footer, without the side navigation.
+          The Android app has no landing page; its "/" is the study home (AppShellRoutes). */}
+      {hasLanding && (
+        <Route path="/">
+          <AppLayout sideNav={false}>
+            <LandingPage />
+          </AppLayout>
+        </Route>
+      )}
+      {/* Full screen, outside the app shell. Without accounts there is nothing to sign in to. */}
+      <Route path="/entrar">{accounts.available ? <LoginPage /> : <Redirect to="/" replace />}</Route>
 
       {/* Every other route inside the default layout */}
       <Route>

@@ -57,7 +57,7 @@ export function KanaLearnPage() {
     <div>
       <PageHeader title={learn.title} description={learn.description} color="#0284C7" />
 
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 space-y-6">
         <KanaSubNav />
 
         <div className="bg-card border border-border rounded-2xl p-5 sm:p-6">

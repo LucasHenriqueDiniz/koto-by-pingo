@@ -1,7 +1,6 @@
 import { createRoot } from "react-dom/client";
-import { ClerkProvider } from "@clerk/react";
 import App from "./App";
-import { createWebAccounts } from "./adapters/web/accounts";
+import { createWebAccounts, WebAccountsProvider } from "./adapters/web/accounts";
 import { createWebAds } from "./adapters/web/ads";
 import { createWebReminders } from "./adapters/web/reminders";
 import { createWebSpeech } from "./adapters/web/speech";
@@ -30,12 +29,6 @@ const platform: Platform = {
 const deviceLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
 const initialLocale = pickLocale(getSettings().language, deviceLanguages);
 
-const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
-
-if (!PUBLISHABLE_KEY) {
-  throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY");
-}
-
 /**
  * What a prerendered page shows that the bundle loads on demand: the list of a /vocabulario/jlpt/<level>
  * URL, and the pages and lessons of a /trilha one. createRoot replaces the static markup, so without
@@ -50,12 +43,12 @@ async function loadPrerenderedData(pathname: string): Promise<void> {
 
 void loadPrerenderedData(window.location.pathname).then(() => {
   createRoot(document.getElementById("root")!).render(
-    <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/">
+    <WebAccountsProvider>
       <PlatformProvider platform={platform}>
         <LocaleProvider initialLocale={initialLocale} deviceLanguages={deviceLanguages}>
           <App />
         </LocaleProvider>
       </PlatformProvider>
-    </ClerkProvider>,
+    </WebAccountsProvider>,
   );
 });

@@ -1,9 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'wouter';
-import { motion } from 'framer-motion';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
+import { LANDING_ASSETS } from '@/constants/landingAssets';
 import { updatePageSEO } from '../utils/seo';
-import { getKanaStats, getKanaAccuracy, getWeeklyActivity } from '../services/progress/progress.local';
+import {
+  getKanaStats,
+  getKanaAccuracy,
+  getPathStepStatuses,
+  getStudyStreak,
+  getWeeklyActivity,
+} from '../services/progress/progress.local';
+import { allPathSteps, stepHref } from '../data/path';
 import { getWordOfDay } from '../utils/dailyWord';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
@@ -17,19 +24,25 @@ type QuickModeId = Extract<KanaTrainingMode, keyof Strings['app']['home']['quick
 interface QuickMode {
   mode: QuickModeId;
   icon: MaterialIconName;
+  tone: 'sky' | 'grape' | 'beak' | 'green';
 }
 
 const QUICK_MODES: QuickMode[] = [
-  { mode: 'flashcards', icon: 'style' },
-  { mode: 'multiple_choice', icon: 'quiz' },
-  { mode: 'listening', icon: 'hearing' },
-  { mode: 'tracing', icon: 'stylus' },
+  { mode: 'flashcards', icon: 'style', tone: 'sky' },
+  { mode: 'multiple_choice', icon: 'quiz', tone: 'grape' },
+  { mode: 'listening', icon: 'hearing', tone: 'beak' },
+  { mode: 'tracing', icon: 'stylus', tone: 'green' },
 ];
 
+/**
+ * The learner's home (/home, where a signed-in visitor lands): the next step of the path first,
+ * then a quick drill, the numbers and the week, like the dashboard of the family's hubs.
+ */
 export function HomePage() {
   const [, navigate] = useLocation();
   const [, setKanaMode] = useLocalStorage<KanaTrainingMode>('kana_train_mode', 'typing');
-  const home = useStrings().app.home;
+  const t = useStrings();
+  const home = t.app.home;
   const { locale } = useLocale();
 
   useEffect(() => {
@@ -38,119 +51,207 @@ export function HomePage() {
 
   const stats = getKanaStats();
   const accuracy = getKanaAccuracy();
-  const masteryPct = stats.total > 0 ? Math.round((stats.mastered / stats.total) * 100) : 0;
   const weekly = getWeeklyActivity();
   const todayCount = weekly[weekly.length - 1]?.count ?? 0;
+  const streak = getStudyStreak();
   const wordOfDay = getWordOfDay();
+
+  const steps = useMemo(() => allPathSteps(), []);
+  const statuses = useMemo(() => getPathStepStatuses(steps.map(s => s.step)), [steps]);
+  const next = steps.find(({ step }) => !statuses[step.id]?.done);
+  const nextHref = next ? stepHref(next.level.id, next.step.id) : '/trilha';
+  const levelDone = next ? next.level.steps.filter(step => statuses[step.id]?.done).length : 0;
+  const levelPct = next && next.level.steps.length > 0 ? Math.round((levelDone / next.level.steps.length) * 100) : 100;
 
   const startQuick = (mode: KanaTrainingMode) => {
     setKanaMode(mode);
     navigate('/kana/treinar');
   };
 
+  const dateFormat = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-7">
-      {/* Greeting */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="flex items-center justify-between flex-wrap gap-4"
-      >
-        <div>
-          <h1 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground mb-2">{home.greeting}</h1>
-        </div>
-        <Link
-          href="/kana"
-          className="flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-foreground font-semibold text-sm hover:border-primary hover:text-primary transition-colors"
-        >
-          {`${home.practiceKana} `}<MaterialIcon name="arrow_forward" size={18} />
-        </Link>
-      </motion.div>
-
-      {/* Main grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-5 items-start">
-        {/* Left column */}
-        <div className="flex flex-col gap-5">
-          {/* Pick up where you left off (real kana progress) */}
-          <div className="relative overflow-hidden bg-primary rounded-2xl p-7 text-primary-foreground flex items-center gap-6">
-            <div className="absolute -right-5 -bottom-8 font-japanese font-bold text-[160px] leading-none opacity-10 pointer-events-none select-none">さ</div>
-            <div className="flex-1 relative z-10 min-w-0">
-              <div className="text-[11px] font-bold uppercase tracking-widest opacity-70 mb-2">{home.resumeEyebrow}</div>
-              <div className="font-heading text-xl font-extrabold mb-1">{home.resumeTitle}</div>
-              <div className="font-japanese text-lg tracking-widest opacity-85 mb-4">あ か さ た な</div>
-              <div className="flex items-center gap-3">
-                <div className="flex-1 h-1 bg-white/25 rounded-full overflow-hidden">
-                  <div className="h-full bg-white rounded-full" style={{ width: `${masteryPct}%` }} />
-                </div>
-                <span className="text-xs opacity-80">{masteryPct}%</span>
-              </div>
+    <div>
+      {/* Hero: the greeting and the way into today's step. */}
+      <section className="pg-hero">
+        <div className="max-w-6xl mx-auto px-5 lg:px-10 pt-6 pb-8 lg:pt-10 lg:pb-12 flex items-center gap-4 lg:gap-12">
+          <div className="min-w-0 flex-1 grid gap-3 lg:gap-4 justify-items-start">
+            <h1 className="pg-h1 text-foreground">{home.greeting}</h1>
+            <p className="pg-lead max-w-[52ch]">{home.lead}</p>
+            <div className="hidden sm:flex flex-wrap gap-3 pt-2">
+              <Link href={nextHref} className="pg-btn pg-btn-primary pg-btn-xl" data-testid="home-continue-hero">
+                {home.continuePath}
+                <MaterialIcon name="arrow_forward" size={22} />
+              </Link>
+              <Link href="/kana" className="pg-btn pg-btn-xl">
+                {home.practiceKana}
+              </Link>
             </div>
-            <Link
-              href="/kana/treinar"
-              className="relative z-10 flex items-center gap-1.5 bg-white/20 border border-white/30 px-5 py-3 rounded-full font-bold text-sm whitespace-nowrap hover:bg-white/30 transition-colors flex-shrink-0"
-            >
-              {`${home.resume} `}<MaterialIcon name="arrow_forward" size={18} />
-            </Link>
           </div>
+          <img
+            src={LANDING_ASSETS.laptop}
+            alt=""
+            width={640}
+            height={640}
+            className="w-28 sm:w-36 lg:w-64 flex-shrink-0 self-start lg:self-center pointer-events-none select-none"
+          />
+        </div>
+      </section>
 
-          {/* Quick access */}
-          <div>
-            <div className="text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider mb-3.5">{home.quickAccess}</div>
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pb-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start">
+        <div className="grid gap-6 min-w-0">
+          {/* The next step of the path. */}
+          <section className="pg-panel" aria-labelledby="home-resume">
+            <h2 id="home-resume" className="pg-panel-title">
+              <MaterialIcon name="route" filled size={26} className="text-pg-green" />
+              {home.resumeEyebrow}
+            </h2>
+            {next ? (
+              <>
+                <div className="flex items-start gap-4">
+                  <span data-tone="green" className="pg-icon-box size-14 text-xl font-black">
+                    {next.level.badge}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[19px] font-black leading-snug text-foreground">{next.step.title[locale]}</p>
+                    <p className="text-[15px] font-semibold text-[hsl(var(--text-secondary))] leading-relaxed">
+                      {next.step.summary[locale]}
+                    </p>
+                  </div>
+                </div>
+                <div className="grid gap-2">
+                  <p className="text-[13px] font-extrabold text-[hsl(var(--text-secondary))]">
+                    {home.levelOf(next.level.title[locale], t.path.page.levelProgress(levelDone, next.level.steps.length))}
+                  </p>
+                  <div className="pg-progress" data-tone="green" role="presentation">
+                    <span style={{ width: `${levelPct}%` }} />
+                  </div>
+                </div>
+                <Link
+                  href={nextHref}
+                  className="pg-btn pg-btn-success pg-btn-block pg-btn-xl"
+                  data-testid="home-continue"
+                >
+                  {home.resume}
+                  <MaterialIcon name="arrow_forward" size={22} />
+                </Link>
+              </>
+            ) : (
+              <p className="text-[15px] font-semibold text-[hsl(var(--text-secondary))]" data-testid="home-path-done">
+                {t.path.page.allDone}
+              </p>
+            )}
+          </section>
+
+          {/* A quick kana drill in one tap. */}
+          <section className="grid gap-3" aria-labelledby="home-quick">
+            <h2 id="home-quick" className="text-[13px] font-black uppercase tracking-[0.12em] text-[hsl(var(--text-secondary))]">
+              {home.quickAccess}
+            </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {QUICK_MODES.map(q => (
                 <button
                   key={q.mode}
+                  type="button"
                   onClick={() => startQuick(q.mode)}
-                  className="bg-card border border-border rounded-2xl p-5 flex flex-col items-center gap-2.5 hover:border-primary hover:bg-accent hover:-translate-y-0.5 transition-all"
+                  className="pg-card-link flex flex-col items-center gap-2.5 px-3 py-5 mb-1"
                   data-testid={`quick-${q.mode}`}
                 >
-                  <div className="w-11 h-11 bg-accent rounded-xl flex items-center justify-center text-primary">
-                    <MaterialIcon name={q.icon} filled size={24} />
-                  </div>
-                  <span className="text-sm font-bold text-foreground">{home.quickModes[q.mode]}</span>
+                  <span data-tone={q.tone} className="pg-icon-box size-14 rounded-2xl">
+                    <MaterialIcon name={q.icon} filled size={30} />
+                  </span>
+                  <span className="text-[15px] font-black text-foreground">{home.quickModes[q.mode]}</span>
                 </button>
               ))}
             </div>
-          </div>
+          </section>
 
-          {/* Mini stats */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="bg-card border border-border rounded-xl p-4">
-              <div className="text-[11px] text-[--color-text-secondary] font-semibold uppercase tracking-wider mb-1.5">{home.masteredKana}</div>
-              <div className="font-heading text-xl font-extrabold text-foreground">
-                {stats.mastered}<span className="text-sm text-muted-foreground/50">/{stats.total}</span>
+          {/* The numbers, in the family's tone tiles. */}
+          <section className="pg-panel" aria-labelledby="home-progress">
+            <h2 id="home-progress" className="pg-panel-title">
+              <MaterialIcon name="bar_chart" size={26} className="text-pg-red" />
+              {home.progressTitle}
+            </h2>
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="pg-tile" data-tone="sky">
+                <strong>
+                  {stats.mastered}
+                  <span className="text-[15px] opacity-60">/{stats.total}</span>
+                </strong>
+                <span>{home.masteredKana}</span>
+              </div>
+              <div className="pg-tile" data-tone="green">
+                <strong>{accuracy}%</strong>
+                <span>{home.accuracy}</span>
+              </div>
+              <div className="pg-tile" data-tone="beak">
+                <strong>{todayCount}</strong>
+                <span>{home.today}</span>
               </div>
             </div>
-            <div className="bg-card border border-border rounded-xl p-4">
-              <div className="text-[11px] text-[--color-text-secondary] font-semibold uppercase tracking-wider mb-1.5">{home.accuracy}</div>
-              <div className="font-heading text-xl font-extrabold text-[hsl(var(--tertiary))]">{accuracy}%</div>
-            </div>
-            <div className="bg-card border border-border rounded-xl p-4">
-              <div className="text-[11px] text-[--color-text-secondary] font-semibold uppercase tracking-wider mb-1.5">{home.today}</div>
-              <div className="font-heading text-xl font-extrabold text-foreground">{todayCount}</div>
-            </div>
-          </div>
+          </section>
         </div>
 
-        {/* Right column */}
-        <div className="flex flex-col gap-4">
-          {/* Word of the day */}
-          <div className="bg-foreground rounded-2xl overflow-hidden relative">
-            <div className="p-5 pb-0 relative">
-              <div className="text-[10px] font-bold tracking-widest uppercase text-background/50 mb-3">{home.wordOfDay}</div>
-              <div className="font-japanese text-[110px] font-extrabold text-background leading-none mb-2">{wordOfDay.japanese}</div>
-              <div className="absolute right-3 top-7 font-japanese text-[180px] font-extrabold text-background opacity-[0.04] leading-none pointer-events-none">{wordOfDay.japanese}</div>
+        <aside className="grid gap-6 min-w-0">
+          {/* The week: the streak and a dot per day. */}
+          <section className="pg-panel" aria-labelledby="home-week">
+            <h2 id="home-week" className="pg-panel-title">
+              <MaterialIcon name="local_fire_department" filled size={26} className="text-pg-beak" />
+              {home.weekTitle}
+            </h2>
+            <div>
+              <p className="text-[28px] font-black leading-tight text-pg-beak-ink" data-testid="home-streak">
+                {home.streak(streak)}
+              </p>
+              <p className="text-[15px] font-semibold text-[hsl(var(--text-secondary))]">
+                {todayCount > 0 ? home.streakToday : home.streakPending}
+              </p>
             </div>
-            <div className="bg-primary px-5 py-4 flex items-center gap-3">
-              <span className="text-2xl">✨</span>
-              <div>
-                <div className="font-heading text-sm font-extrabold text-primary-foreground uppercase tracking-wide">{meaningIn(wordOfDay, locale)} · {wordOfDay.kana}</div>
-                <div className="text-[11px] text-primary-foreground/70 mt-0.5">{wordOfDay.romaji}</div>
-              </div>
+            <ol className="grid grid-cols-7 gap-1.5">
+              {weekly.map(day => {
+                const studied = day.count > 0;
+                const label = dateFormat.format(new Date(`${day.date}T12:00:00`));
+                return (
+                  <li key={day.date} className="grid justify-items-center gap-1.5">
+                    <span
+                      className={`grid place-items-center size-9 rounded-full border-2 ${
+                        studied
+                          ? 'border-pg-beak-edge bg-pg-beak text-white'
+                          : day.isToday
+                            ? 'border-pg-beak bg-pg-beak-wash'
+                            : 'border-pg-line-2 bg-pg-surface'
+                      }`}
+                      title={studied ? home.dayStudied(label) : home.dayMissed(label)}
+                    >
+                      {studied && <MaterialIcon name="check" size={20} weight={700} />}
+                      <span className="sr-only">{studied ? home.dayStudied(label) : home.dayMissed(label)}</span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`text-xs font-black ${day.isToday ? 'text-pg-beak-ink' : 'text-[hsl(var(--text-secondary))]'}`}
+                    >
+                      {home.weekdays[day.weekday]}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+
+          {/* The word of the day. */}
+          <section className="pg-panel" aria-labelledby="home-word">
+            <h2 id="home-word" className="pg-panel-title">
+              <MaterialIcon name="auto_awesome" filled size={26} className="text-pg-grape" />
+              {home.wordOfDay}
+            </h2>
+            <div className="rounded-[18px] border-2 border-pg-grape-line bg-pg-grape-wash px-4 py-5 text-center">
+              <p lang="ja" className="font-japanese text-[64px] font-bold leading-none text-foreground">{wordOfDay.japanese}</p>
+              <p lang="ja" className="mt-3 font-japanese text-lg font-bold text-pg-grape-ink">{wordOfDay.kana}</p>
+              <p className="text-sm font-bold text-[hsl(var(--text-secondary))]">{wordOfDay.romaji}</p>
             </div>
-          </div>
-        </div>
+            <p className="text-center text-[17px] font-black text-foreground">{meaningIn(wordOfDay, locale)}</p>
+          </section>
+        </aside>
       </div>
     </div>
   );

@@ -15,12 +15,12 @@ const demoModes: { id: DemoModeId; icon: string }[] = [
 export function ProductMockSection() {
   const copy = useStrings().landing.lessonDemo;
   return (
-    <section className="py-16 md:py-24 space-y-12 bg-gradient-to-b from-accent/30 to-transparent">
+    <section className="py-16 md:py-24 space-y-12">
       <div className="text-center space-y-3">
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
+        <h2 className="pg-h2 text-foreground">
           {copy.title}
         </h2>
-        <p className="text-text-secondary">
+        <p className="text-[hsl(var(--text-secondary))] font-semibold">
           {copy.subtitle}
         </p>
       </div>
@@ -33,26 +33,26 @@ export function ProductMockSection() {
         className="max-w-2xl mx-auto"
       >
         {/* Large Quiz Mock */}
-        <Card className="border-2 border-primary shadow-2xl overflow-hidden">
+        <Card className="overflow-hidden">
           {/* Header with progress */}
-          <div className="bg-gradient-to-r from-primary/10 to-accent/10 p-4 md:p-6 space-y-3">
+          <div className="bg-pg-ice p-4 md:p-6 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-foreground">{copy.questionCount}</span>
-              <span className="text-xs text-text-secondary">Hiragana</span>
+              <span className="text-xs text-[hsl(var(--text-secondary))] font-semibold">Hiragana</span>
             </div>
-            <div className="w-full bg-secondary rounded-full h-2">
-              <div className="bg-primary w-1/10 h-full rounded-full" />
+            <div className="pg-progress" role="presentation">
+              <span style={{ width: '10%' }} />
             </div>
           </div>
 
           {/* Content */}
           <CardContent className="p-6 md:p-8 space-y-8 text-center">
             <div>
-              <p className="text-sm text-text-secondary mb-4">{copy.prompt}</p>
+              <p className="text-sm text-[hsl(var(--text-secondary))] font-semibold mb-4">{copy.prompt}</p>
               <div className="text-6xl font-bold text-primary font-japanese mb-2">
                 「か」
               </div>
-              <p className="text-xs text-text-secondary">{copy.hint}</p>
+              <p className="text-xs text-[hsl(var(--text-secondary))] font-semibold">{copy.hint}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -64,10 +64,10 @@ export function ProductMockSection() {
               ].map((item) => (
                 <button
                   key={item.opt}
-                  className={`py-6 rounded-lg font-bold text-lg transition-all transform hover:scale-105 ${
+                  className={`py-5 rounded-2xl border-2 text-lg font-black ${
                     item.correct
-                      ? 'bg-tertiary text-white border-2 border-tertiary shadow-lg'
-                      : 'bg-secondary text-foreground border-2 border-secondary hover:border-primary/50'
+                      ? 'border-pg-green-line bg-pg-green-wash text-pg-green-ink shadow-[0_4px_0_var(--pg-green-line)]'
+                      : 'border-pg-line-2 bg-pg-surface text-foreground shadow-[0_4px_0_var(--pg-line-2)]'
                   }`}
                   disabled
                 >
@@ -76,7 +76,7 @@ export function ProductMockSection() {
               ))}
             </div>
 
-            <div className="flex items-center justify-center gap-6 text-sm text-text-secondary pt-4 border-t border-secondary">
+            <div className="flex items-center justify-center gap-6 text-sm text-[hsl(var(--text-secondary))] font-semibold pt-4 border-t border-secondary">
               <div className="flex items-center gap-2">
                 <MaterialIcon name="flash_on" className="text-orange-500" />
                 <span>{copy.score}</span>
@@ -100,11 +100,11 @@ export function ProductMockSection() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Card className="border-2 hover:border-primary transition-colors h-full">
+            <Card className="h-full">
               <CardContent className="p-4 text-center space-y-2">
                 <MaterialIcon name={mode.icon} className="text-2xl text-primary mx-auto" />
                 <h3 className="font-bold text-foreground text-sm">{copy.modes[mode.id].title}</h3>
-                <p className="text-xs text-text-secondary">{copy.modes[mode.id].description}</p>
+                <p className="text-xs text-[hsl(var(--text-secondary))] font-semibold">{copy.modes[mode.id].description}</p>
               </CardContent>
             </Card>
           </motion.div>

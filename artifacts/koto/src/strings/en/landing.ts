@@ -7,18 +7,24 @@ export const landing: typeof source = {
   },
   hero: {
     badges: {
-      noSignUp: '✓ No sign-up',
-      free: '✓ Free',
-      webApp: 'Web app',
+      noSignUp: 'No sign-up',
+      free: 'Free',
+      webApp: 'In the browser',
     },
     title: 'Learn Japanese with short practice sessions every day',
     subtitle:
       'Start with hiragana, katakana and N5 vocabulary through quick lessons, visual progress and Pingo by your side.',
     start: 'Start now',
     seeHowItWorks: 'See how it works',
-    imageAlt: 'Pingo studying on a laptop',
-    accuracyLabel: 'accuracy',
-    quizPrompt: 'What sound is this?',
+    imageAlt: 'Pingo cheering with open wings',
+    stripLabel: 'What you practise',
+    strip: {
+      hiragana: 'Hiragana',
+      katakana: 'Katakana',
+      kanji: 'Kanji',
+      vocabulary: 'Vocabulary',
+      exams: 'JLPT mock exams',
+    },
   },
   howItWorks: {
     title: 'How it works',

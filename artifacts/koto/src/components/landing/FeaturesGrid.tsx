@@ -24,7 +24,7 @@ export function FeaturesGrid() {
   return (
     <section className="py-12 md:py-20 space-y-8">
       <div className="text-center space-y-2">
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
+        <h2 className="pg-h2 text-foreground">
           {copy.title}
         </h2>
       </div>
@@ -33,7 +33,7 @@ export function FeaturesGrid() {
         {features.map((feature) => (
           <Card
             key={feature.id}
-            className="border-2 hover:border-primary hover:bg-accent/30 transition-all hover:-translate-y-1 cursor-default"
+            className="hover:border-pg-sky-line transition-colors"
           >
             <CardContent className="p-6 space-y-3">
               <div className="flex items-start gap-4">
@@ -45,7 +45,7 @@ export function FeaturesGrid() {
                   <h3 className="font-heading text-lg font-bold text-foreground">
                     {copy.items[feature.id].title}
                   </h3>
-                  <p className="text-sm text-text-secondary leading-relaxed">
+                  <p className="text-sm text-[hsl(var(--text-secondary))] font-semibold leading-relaxed">
                     {copy.items[feature.id].description}
                   </p>
                 </div>

@@ -1,48 +1,64 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Fragment } from 'react';
+import { Link } from 'wouter';
+import { useStrings } from '../../contexts/LocaleContext';
+
+/** A step of the breadcrumbs; the last one, the page itself, has no link. */
+export interface Crumb {
+  label: string;
+  href?: string;
+}
 
 interface PageHeaderProps {
   title: string;
   description?: string;
-  /** @deprecated kept for compatibility; the new design always uses the primary color for the title. */
+  /** @deprecated kept for compatibility; the title takes the family's ink colour. */
   color?: string;
+  /** The way back up, ending with the page itself ("Início › Trilha"). */
+  crumbs?: Crumb[];
+  /** A sticker of Pingo beside the title (a path under public/). */
+  art?: string;
+  /** Buttons or chips under the description. */
   children?: React.ReactNode;
 }
 
-const SCROLL_THRESHOLD = 8;
-
-export function PageHeader({ title, description, children }: PageHeaderProps) {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+/**
+ * The top of a page, as on pingoestudos.com: breadcrumbs, a big bold title and a lead on a wash
+ * of ice, with Pingo on the side when the page has a sticker for it.
+ */
+export function PageHeader({ title, description, crumbs, art, children }: PageHeaderProps) {
+  const t = useStrings();
 
   return (
-    <header className="sticky top-14 lg:top-0 z-20 bg-background/80 backdrop-blur-md border-b border-border">
-      <div
-        className={`max-w-6xl mx-auto px-4 flex items-center justify-between gap-4 transition-[padding] duration-200 ${scrolled ? 'py-2.5' : 'py-4'}`}
-      >
-        <div className="min-w-0">
-          <h1 className="font-heading text-2xl font-bold text-primary truncate">{title}</h1>
-          <AnimatePresence initial={false}>
-            {description && !scrolled && (
-              <motion.p
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.2, ease: 'easeInOut' }}
-                className="text-sm text-[--color-text-secondary] overflow-hidden"
-              >
-                <span className="block mt-0.5">{description}</span>
-              </motion.p>
-            )}
-          </AnimatePresence>
+    <header className="pg-hero">
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pt-6 pb-8 lg:pt-10 lg:pb-12 flex items-center gap-4 lg:gap-12">
+        <div className="min-w-0 flex-1 grid gap-3 lg:gap-4 justify-items-start">
+          {crumbs && crumbs.length > 0 && (
+            <nav aria-label={t.common.nav.breadcrumbLabel}>
+              <ol className="pg-crumbs">
+                {crumbs.map((crumb, i) => (
+                  <Fragment key={`${crumb.label}-${i}`}>
+                    {i > 0 && <li aria-hidden="true" className="text-[hsl(var(--text-secondary))]">›</li>}
+                    <li>
+                      {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
+                    </li>
+                  </Fragment>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <h1 className="pg-h1 text-foreground">{title}</h1>
+          {description && <p className="pg-lead max-w-[62ch]">{description}</p>}
+          {children && <div className="flex flex-wrap items-center gap-3 pt-1">{children}</div>}
         </div>
-        {children && <div className="flex-shrink-0 flex items-center gap-3">{children}</div>}
+        {art && (
+          <img
+            src={art}
+            alt=""
+            width={640}
+            height={640}
+            className="w-24 sm:w-32 lg:w-60 flex-shrink-0 self-start lg:self-center pointer-events-none select-none"
+          />
+        )}
       </div>
     </header>
   );

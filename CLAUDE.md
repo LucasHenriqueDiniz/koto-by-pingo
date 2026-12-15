@@ -31,8 +31,9 @@ There is no test suite and no linter. A change is done when the app's `build` pa
 on screen, you have seen it in the browser. Changes to learning data have their own check, in the
 `learning-content` skill.
 
-The app needs `VITE_CLERK_PUBLISHABLE_KEY` to run: without it `main.tsx` throws before rendering and the
-page is blank, with the error only in the browser console. The build passes either way.
+`VITE_CLERK_PUBLISHABLE_KEY` turns accounts on. Without it (a local checkout, a Pages preview, CI) the
+app runs with no account at all: no "Entrar", no Clerk script, every drill working. The switch is
+`ACCOUNTS_ENABLED` in `services/auth/auth.clerk.ts`.
 
 ## Language
 

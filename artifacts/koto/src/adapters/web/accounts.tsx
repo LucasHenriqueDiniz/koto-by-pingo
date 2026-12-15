@@ -1,9 +1,15 @@
-import { Show, SignIn, UserButton, useAuth } from '@clerk/react';
+import type { ReactNode } from 'react';
+import { ClerkProvider, Show, SignIn, UserButton, useAuth } from '@clerk/react';
 import type { Accounts } from '../../ports/accounts';
-import { useCurrentUser } from '../../services/auth/auth.clerk';
+import { ACCOUNTS_ENABLED, CLERK_PUBLISHABLE_KEY, useCurrentUser } from '../../services/auth/auth.clerk';
+import { createNoAccounts } from '../none/accounts';
 
-/** Accounts through Clerk. Needs `<ClerkProvider>` above the app. */
+/**
+ * Accounts on the site: Clerk when the build carries a publishable key, none otherwise
+ * (services/auth/auth.clerk.ts explains the switch). Pair it with <WebAccountsProvider>.
+ */
 export function createWebAccounts(): Accounts {
+  if (!ACCOUNTS_ENABLED) return createNoAccounts();
   return {
     available: true,
     useCurrentUser,
@@ -16,17 +22,27 @@ export function createWebAccounts(): Accounts {
         routing="hash"
         appearance={{
           variables: {
-            colorPrimary: '#ac2b2f',
-            fontFamily: 'Inter, system-ui, sans-serif',
-            borderRadius: '0.625rem',
+            colorPrimary: '#e11d2a',
+            fontFamily: "'Nunito', ui-rounded, system-ui, sans-serif",
+            borderRadius: '1rem',
           },
           elements: {
             rootBox: 'w-full',
-            card: 'shadow-none border border-border bg-card',
+            card: 'shadow-none border-2 border-pg-line-2 bg-card',
             headerTitle: 'font-heading',
           },
         }}
       />
     ),
   };
+}
+
+/** Mounts Clerk around the app when the site has accounts; otherwise renders the app as it is. */
+export function WebAccountsProvider({ children }: { children: ReactNode }) {
+  if (!ACCOUNTS_ENABLED) return <>{children}</>;
+  return (
+    <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY} afterSignOutUrl="/">
+      {children}
+    </ClerkProvider>
+  );
 }

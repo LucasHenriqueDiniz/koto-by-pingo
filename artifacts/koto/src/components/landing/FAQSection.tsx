@@ -25,7 +25,7 @@ export function FAQSection() {
   return (
     <section className="py-12 md:py-20 space-y-8 max-w-2xl mx-auto">
       <div className="text-center space-y-2">
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
+        <h2 className="pg-h2 text-foreground">
           {copy.title}
         </h2>
       </div>
@@ -46,7 +46,7 @@ export function FAQSection() {
               <AccordionTrigger className="hover:no-underline hover:text-primary">
                 <span className="font-medium text-left">{copy.items[faq.key].question}</span>
               </AccordionTrigger>
-              <AccordionContent className="text-text-secondary">
+              <AccordionContent className="text-[hsl(var(--text-secondary))] font-semibold">
                 {copy.items[faq.key].answer}
               </AccordionContent>
             </AccordionItem>

@@ -19,6 +19,13 @@ export const path = {
     allDone: 'Você concluiu todos os passos disponíveis. Continue revisando nas ferramentas de cada nível.',
     levelProgress: (done: number, total: number) => `${done} de ${total} passos`,
     toolsHeading: 'Ferramentas deste nível',
+    /** Over the next step's circle on the path. */
+    startHere: 'Comece aqui',
+    progressTitle: 'Sua trilha',
+    stepsDone: 'passos feitos',
+    levelsDone: 'níveis completos',
+    /** The eyebrow of a level's banner: "Nível N5". */
+    levelLabel: (badge: string) => `Nível ${badge}`,
     lessonLanguageNote: '',
   },
   status: {

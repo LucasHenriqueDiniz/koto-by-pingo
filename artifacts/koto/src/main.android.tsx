@@ -10,9 +10,8 @@ import { PlatformProvider } from './contexts/PlatformContext';
 import { getSettings } from './services/settings/settings.local';
 import { pickLocale } from './strings/locale';
 import type { Platform } from './ports/platform';
-// The site's fonts (fonts.web.css), bundled: the app has to open with no network.
-import '@fontsource-variable/inter/opsz.css';
-import '@fontsource-variable/plus-jakarta-sans/wght.css';
+// The site's fonts (fonts.web.css), bundled: the app has to open with no network. Nunito, the
+// interface font, is self-hosted in public/fonts and declared in index.css, so it is bundled already.
 import '@fontsource-variable/noto-sans-jp/wght.css';
 import '@fontsource-variable/material-symbols-outlined/fill.css';
 import './index.css';

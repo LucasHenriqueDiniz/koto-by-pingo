@@ -19,7 +19,8 @@ export interface AppSettings {
 const KEY = 'app_settings';
 
 const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'system',
+  // Light, like the rest of the Pingo family; dark is a choice in the settings.
+  theme: 'light',
   soundEffects: true,
   dailyReminders: false,
   showRomajiEverywhere: false,

@@ -27,7 +27,7 @@ export function StudyModesGrid({ className = '' }: StudyModesGridProps) {
   return (
     <div className={`grid grid-cols-4 md:grid-cols-7 gap-3 ${className}`}>
       {modes.map((mode) => (
-        <Card key={mode.id} className="border-2 hover:border-primary transition-colors">
+        <Card key={mode.id}>
           <CardContent className="p-4 flex flex-col items-center gap-2 text-center">
             <MaterialIcon
               name={mode.icon}
