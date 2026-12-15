@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { updatePageSEO } from "@/utils/seo";
 import { useStrings } from "../contexts/LocaleContext";
+import { Sticker } from "../components/practice/Sticker";
 
 export default function NotFound() {
   const t = useStrings();
@@ -12,20 +13,14 @@ export default function NotFound() {
   }, [notFound]);
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-card border border-card-border rounded-xl p-8 text-center">
-        <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center mx-auto mb-5">
-          <MaterialIcon name="error" filled size={32} className="text-primary" />
-        </div>
-        <h1 className="text-2xl font-heading font-bold text-foreground mb-2">404</h1>
-        <p className="text-muted-foreground mb-6">
-          {notFound.message}
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
-        >
-          <MaterialIcon name="home" size={18} />
+    <div className="max-w-6xl mx-auto px-5 lg:px-10">
+      <div className="pg-empty">
+        <Sticker pose="crying" eager className="w-40 h-auto" />
+        <p className="pg-eyebrow">404</p>
+        <h1 className="pg-h2">{notFound.seoTitle}</h1>
+        <p className="pg-lead">{notFound.message}</p>
+        <Link href="/" className="pg-btn pg-btn-primary">
+          <MaterialIcon name="home" filled size={20} />
           {notFound.backHome}
         </Link>
       </div>
