@@ -1,11 +1,12 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import type { KanaItem } from '../../../types/kana';
 import { allKana } from '../../../data/kana';
 import { shuffle } from '../../../utils/scoring';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
-import { KanaStats } from '../KanaStats';
+import { SessionStats } from '../../practice/SessionStats';
+import { ChoiceList } from '../../practice/ChoiceList';
+import { AnswerBar, NextButton, useFeedbackTitle } from '../../practice/AnswerBar';
 import { useStrings } from '../../../contexts/LocaleContext';
 
 interface MultipleChoiceModeProps {
@@ -15,7 +16,9 @@ interface MultipleChoiceModeProps {
 export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
   const [selected, setSelected] = useState<string | null>(null);
-  const t = useStrings().kana;
+  const strings = useStrings();
+  const t = strings.kana;
+  const p = strings.practice;
 
   useEffect(() => () => endSession(), [endSession]);
 
@@ -39,85 +42,46 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
     next();
   }, [next]);
 
+  const outcome = selected === null || !current ? null : selected === current.romaji ? 'correct' : 'wrong';
+  const title = useFeedbackTitle(outcome, sessionTotal);
+
   if (!current) {
-    return (
-      <div className="text-center py-8 text-muted-foreground text-sm">
-        {t.trainer.noItems}
-      </div>
-    );
+    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.trainer.noItems}</p>;
   }
 
   return (
-    <div className="flex flex-col items-center gap-7 w-full max-w-md mx-auto">
-      <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-[0.14em] text-center">
-        {t.multipleChoice.prompt}
-      </p>
-
-      <AnimatePresence mode="wait">
-        <motion.div
+    <div className="grid gap-[18px]">
+      <div className="pg-statement grid place-items-center py-6 lg:py-8">
+        <span
           key={current.id}
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.94 }}
-          transition={{ duration: 0.18 }}
-          className="font-japanese select-none leading-none text-[7.5rem] sm:text-[8.5rem]"
+          lang="ja"
+          className="font-japanese select-none leading-none text-[6.5rem] sm:text-[8rem] animate-in fade-in zoom-in-95 duration-200"
           data-testid="kana-mc-character-display"
         >
           {current.character}
-        </motion.div>
-      </AnimatePresence>
-
-      <div className="grid grid-cols-2 gap-2 w-full" data-testid="kana-mc-options">
-        {options.map(romaji => {
-          const isCorrect = romaji === current.romaji;
-          const isSelected = romaji === selected;
-          let cls = 'border-border bg-card text-foreground hover:bg-muted cursor-pointer';
-          if (selected) {
-            if (isCorrect) cls = 'border-[#2F9E44] bg-[#DCFCE7] text-[#166534]';
-            else if (isSelected) cls = 'border-[#E5484D] bg-[#FFE5E7] text-[#B4232A]';
-            else cls = 'border-border bg-card text-muted-foreground opacity-50';
-          }
-          return (
-            <button
-              key={romaji}
-              onClick={() => handleSelect(romaji)}
-              disabled={!!selected}
-              className={`border-2 rounded-xl px-3 py-3 text-center font-mono font-semibold transition-all ${cls}`}
-              data-testid={`kana-mc-option-${romaji}`}
-            >
-              {romaji}
-            </button>
-          );
-        })}
+        </span>
       </div>
 
-      <div className="h-5 text-center -mt-1">
-        {selected && (
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-sm font-bold"
-            style={{ color: selected === current.romaji ? '#00846d' : '#ba1a1a' }}
-          >
-            {selected === current.romaji ? t.trainer.correctContinue : (
-              <>{t.trainer.almostBefore}<span className="font-mono">{current.romaji}</span>{t.trainer.almostAfter}</>
-            )}
-          </motion.p>
-        )}
-      </div>
+      <ChoiceList
+        legend={t.multipleChoice.prompt}
+        choices={options.map(romaji => ({ id: romaji, label: romaji, 'data-testid': `kana-mc-option-${romaji}` }))}
+        selectedId={selected}
+        correctId={current.romaji}
+        onPick={handleSelect}
+        bodyClassName="font-mono text-lg"
+        compact
+      />
 
-      {selected && (
-        <button
-          onClick={handleNext}
-          autoFocus
-          className="px-12 py-3.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
-          data-testid="kana-mc-next-btn"
-        >
-          {t.trainer.next}
-        </button>
-      )}
+      <AnswerBar
+        outcome={outcome}
+        hint={p.pickHint}
+        title={title}
+        message={outcome === 'wrong' ? p.answerWas(current.romaji) : p.correctMessage}
+      >
+        {outcome && <NextButton outcome={outcome} onClick={handleNext} data-testid="kana-mc-next-btn" />}
+      </AnswerBar>
 
-      <KanaStats correct={sessionCorrect} total={sessionTotal} accuracy={sessionAccuracy} />
+      <SessionStats correct={sessionCorrect} total={sessionTotal} accuracy={sessionAccuracy} />
     </div>
   );
 }

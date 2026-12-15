@@ -1,10 +1,10 @@
 import { useState, useCallback, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import type { KanaItem } from '../../../types/kana';
 import { useKanaTrainer } from '../../../hooks/useKanaTrainer';
 import { KanaInput } from '../KanaInput';
-import { KanaStats } from '../KanaStats';
+import { SessionStats } from '../../practice/SessionStats';
 import { MaterialIcon } from '../../ui/MaterialIcon';
+import { AnswerBar, NextButton, useFeedbackTitle } from '../../practice/AnswerBar';
 import { useStrings } from '../../../contexts/LocaleContext';
 
 interface TypingModeProps {
@@ -12,10 +12,11 @@ interface TypingModeProps {
   showRomajiHint?: boolean;
 }
 
+/** The kana's colour after the check: the family's green or red ink. */
 const KANA_COLOR = {
   idle: undefined,
-  correct: '#00846d',
-  wrong: '#ba1a1a',
+  correct: 'var(--pg-green-ink)',
+  wrong: 'var(--pg-red-ink)',
 } as const;
 
 export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
@@ -32,7 +33,9 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
   } = useKanaTrainer(items);
 
   const [inputValue, setInputValue] = useState('');
-  const t = useStrings().kana;
+  const strings = useStrings();
+  const t = strings.kana;
+  const p = strings.practice;
 
   useEffect(() => () => endSession(), [endSession]);
 
@@ -51,93 +54,73 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
     skip();
   }, [skip]);
 
+  const outcome = feedback === 'idle' ? null : feedback;
+  const title = useFeedbackTitle(outcome, sessionTotal);
+
   if (!current) {
-    return (
-      <div className="text-center py-8 text-muted-foreground text-sm">
-        {t.trainer.noItems}
-      </div>
-    );
+    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.trainer.noItems}</p>;
   }
 
   return (
-    <div className="flex flex-col items-center gap-7 w-full max-w-md mx-auto">
-      <p className="text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-[0.14em] text-center">
-        {t.typing.prompt}
-      </p>
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current.id + feedback}
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.94 }}
-          transition={{ duration: 0.18 }}
-          className="font-japanese select-none leading-none text-[7.5rem] sm:text-[8.5rem]"
+    <div className="grid gap-[18px]">
+      <div className="pg-statement grid place-items-center gap-3 py-6 lg:py-8">
+        <span
+          key={current.id}
+          lang="ja"
+          className="font-japanese select-none leading-none text-[6.5rem] sm:text-[8rem] transition-colors animate-in fade-in zoom-in-95 duration-200"
           style={{ color: KANA_COLOR[feedback] }}
           data-testid="kana-character-display"
         >
           {current.character}
-        </motion.div>
-      </AnimatePresence>
-
-      {showRomajiHint && feedback === 'idle' && (
-        <p className="text-sm text-[--color-text-secondary] -mt-3">
-          {t.typing.reading}<span className="font-mono font-semibold text-foreground">{current.romaji}</span>
-        </p>
-      )}
-
-      <div className="h-5 text-center -mt-1">
-        {feedback === 'correct' && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm font-bold" style={{ color: '#00846d' }}>
-            {t.trainer.correctContinue}
-          </motion.p>
-        )}
-        {feedback === 'wrong' && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm font-bold" style={{ color: '#ba1a1a' }}>
-            {t.trainer.almostBefore}<span className="font-mono">{current.romaji}</span>{t.trainer.almostAfter}
-          </motion.p>
+        </span>
+        {showRomajiHint && feedback === 'idle' && (
+          <p className="text-sm font-bold text-[--color-text-secondary]">
+            {t.typing.reading}<span className="font-mono text-foreground">{current.romaji}</span>
+          </p>
         )}
       </div>
 
-      {feedback === 'idle' ? (
-        <div className="w-full flex flex-col gap-3">
-          <div className="flex items-center bg-background border-2 border-border rounded-2xl focus-within:border-primary transition-colors pl-1">
-            <MaterialIcon name="keyboard" size={20} className="text-muted-foreground/40 ml-3 mr-1 flex-shrink-0" />
-            <KanaInput
-              value={inputValue}
-              onChange={setInputValue}
-              onSubmit={handleSubmit}
-              className="flex-1 min-w-0 border-none outline-none bg-transparent py-3.5 px-2 text-lg text-center text-foreground placeholder:text-muted-foreground/50"
-            />
+      <div className="grid gap-3">
+        <label htmlFor="kana-typing-input" className="pg-options-legend">{t.typing.prompt}</label>
+        <div className="pg-field">
+          <MaterialIcon name="keyboard" size={22} className="text-[--color-text-secondary] flex-shrink-0" />
+          <KanaInput
+            value={inputValue}
+            onChange={setInputValue}
+            onSubmit={handleSubmit}
+            disabled={feedback !== 'idle'}
+            className="font-mono"
+          />
+        </div>
+      </div>
+
+      <AnswerBar
+        outcome={outcome}
+        hint={t.typing.hint}
+        title={title}
+        message={outcome === 'wrong' ? p.answerWas(current.romaji) : p.correctMessage}
+      >
+        {outcome ? (
+          <NextButton outcome={outcome} onClick={handleNext} data-testid="kana-next-btn" />
+        ) : (
+          <>
+            <button type="button" onClick={handleSkip} className="pg-btn pg-btn-ghost" data-testid="kana-skip-btn">
+              {t.typing.dontKnow}
+            </button>
             <button
+              type="button"
               onClick={handleSubmit}
               disabled={!inputValue.trim()}
-              className="bg-primary text-primary-foreground rounded-xl px-6 py-2.5 m-1.5 font-bold text-sm disabled:opacity-40 transition-opacity flex-shrink-0"
+              className="pg-btn pg-btn-primary"
               data-testid="kana-submit-btn"
             >
               {t.trainer.check}
             </button>
-          </div>
-          <button
-            onClick={handleSkip}
-            className="text-sm text-muted-foreground hover:text-foreground self-center font-semibold transition-colors"
-            data-testid="kana-skip-btn"
-          >
-            {t.typing.dontKnow}
-          </button>
-        </div>
-      ) : (
-        <button
-          onClick={handleNext}
-          autoFocus
-          className="px-12 py-3.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
-          data-testid="kana-next-btn"
-        >
-          {t.trainer.next}
-        </button>
-      )}
+          </>
+        )}
+      </AnswerBar>
 
-      <KanaStats correct={sessionCorrect} total={sessionTotal} accuracy={sessionAccuracy} />
+      <SessionStats correct={sessionCorrect} total={sessionTotal} accuracy={sessionAccuracy} />
     </div>
   );
 }

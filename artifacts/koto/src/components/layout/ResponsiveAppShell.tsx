@@ -19,7 +19,7 @@ interface ResponsiveAppShellProps {
  */
 export function ResponsiveAppShell({ children, sideNav }: ResponsiveAppShellProps) {
   const [collapsed, setCollapsed] = useLocalStorage('sidebar_collapsed', false);
-  const { isSessionActive } = useActiveSession();
+  const { isSessionActive, isSessionFocused } = useActiveSession();
   const t = useStrings();
   const autoCollapsedRef = useRef(false);
 
@@ -55,13 +55,15 @@ export function ResponsiveAppShell({ children, sideNav }: ResponsiveAppShellProp
   const offset = !sideNav ? '' : collapsed ? 'lg:pl-[var(--app-sidenav-w-collapsed)]' : 'lg:pl-[var(--app-sidenav-w)]';
 
   return (
-    <div className="min-h-screen bg-background">
-      <TopBar guardNav={guardNav} />
+    // data-focus: on a phone a focused session's own bars stand in for the brand bar and the tab bar
+    // (index.css sets the bars' heights to 0 under it).
+    <div className="min-h-screen bg-background" data-focus={isSessionFocused || undefined}>
+      <TopBar guardNav={guardNav} hideOnPhone={isSessionFocused} />
 
       {sideNav && <SideNav collapsed={collapsed} onToggleCollapse={toggleCollapsed} guardNav={guardNav} />}
 
       {/* Below 1024px the tab bar covers the bottom of the page: the padding keeps the end in view. */}
-      <div className={`flex flex-col min-h-[calc(100vh-var(--app-header-h))] pb-[calc(76px+env(safe-area-inset-bottom,0px))] lg:pb-0 transition-[padding] duration-200 ${offset}`}>
+      <div className={`flex flex-col min-h-[calc(100vh-var(--app-header-h))] pb-[var(--app-tabbar-h)] lg:pb-0 transition-[padding] duration-200 ${offset}`}>
         <main className="flex-1">
           {children}
         </main>
@@ -70,7 +72,7 @@ export function ResponsiveAppShell({ children, sideNav }: ResponsiveAppShellProp
         {!isSessionActive && <Footer />}
       </div>
 
-      <MobileBottomNav guardNav={guardNav} />
+      {!isSessionFocused && <MobileBottomNav guardNav={guardNav} />}
     </div>
   );
 }

@@ -1,8 +1,10 @@
 import { useState, useCallback, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
 import { recordWordAttempt } from '../../services/progress/progress.local';
+import { ChoiceList } from '../practice/ChoiceList';
+import { AnswerBar, NextButton, useFeedbackTitle } from '../practice/AnswerBar';
+import { SessionStats } from '../practice/SessionStats';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { meaningIn } from '../../strings/locale';
 
@@ -20,7 +22,9 @@ function buildReadingOptions(correct: VocabularyWord, pool: VocabularyWord[]): s
 }
 
 export function WordSelectionMode({ words, showTranslationHint, onAttempt }: WordSelectionModeProps) {
-  const t = useStrings().vocabulary;
+  const strings = useStrings();
+  const t = strings.vocabulary;
+  const p = strings.practice;
   const { locale } = useLocale();
   const [queue] = useState(() => shuffle([...words]));
   const [index, setIndex] = useState(0);
@@ -30,6 +34,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
   const [total, setTotal] = useState(0);
 
   const current = queue[index % queue.length];
+  const title = useFeedbackTitle(selected === null ? null : selected === current.romaji ? 'correct' : 'wrong', total);
 
   useEffect(() => {
     setOptions(buildReadingOptions(current, words));
@@ -55,90 +60,47 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
     setIndex(i => i + 1);
   }, []);
 
+  const outcome = selected === null ? null : selected === current.romaji ? 'correct' : 'wrong';
+
   return (
-    <div className="flex flex-col gap-5 w-full">
-      {/* Stats */}
-      {total > 0 && (
-        <div className="text-sm text-center text-muted-foreground">
-          {t.session.correctLabel}<strong className="text-foreground">{correct}/{total}</strong>
-          {' — '}
-          {t.session.accuracyLabel}<strong className="text-foreground">{Math.round((correct / total) * 100)}%</strong>
-        </div>
-      )}
-
-      {/* Question */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current.id}
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 6 }}
-          className="bg-card border-2 border-border rounded-2xl p-8 text-center"
-          data-testid="word-selection-question"
-        >
-          <p className="text-xs text-muted-foreground mb-1">{t.session.readingQuestion}</p>
-          <span
-            className="text-5xl font-medium block my-3"
-            style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
-          >
-            {current.japanese}
-          </span>
-          {showTranslationHint && (
-            <span className="inline-block mt-1 text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full">
-              {meaningIn(current, locale)}
-            </span>
-          )}
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Options (romaji) */}
-      <div className="grid grid-cols-2 gap-2">
-        {options.map(option => {
-          const isCorrect = option === current.romaji;
-          const isSelected = option === selected;
-          let cls = 'border-border bg-card text-foreground hover:bg-muted cursor-pointer';
-          if (selected) {
-            if (isCorrect) cls = 'border-[#2F9E44] bg-[#DCFCE7] text-[#166534]';
-            else if (isSelected) cls = 'border-[#E5484D] bg-[#FFE5E7] text-[#B4232A]';
-            else cls = 'border-border bg-card text-muted-foreground opacity-50';
-          }
-          return (
-            <button
-              key={option}
-              onClick={() => handleSelect(option)}
-              disabled={!!selected}
-              className={`border-2 rounded-xl px-3 py-3.5 text-sm font-mono font-medium text-center transition-all ${cls}`}
-              data-testid={`word-selection-option-${option}`}
-            >
-              {option}
-            </button>
-          );
-        })}
+    <div className="grid gap-[18px]">
+      <div className="pg-statement grid justify-items-center gap-2 py-6 lg:py-8 text-center" data-testid="word-selection-question">
+        <span key={current.id} lang="ja" className="font-japanese text-6xl leading-tight animate-in fade-in zoom-in-95 duration-200">
+          {current.japanese}
+        </span>
+        {showTranslationHint && (
+          <span className="pg-chip">{meaningIn(current, locale)}</span>
+        )}
       </div>
 
-      {selected && (
-        <motion.div
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-2"
-        >
-          {selected !== current.romaji && (
-            <p className="text-center text-sm text-muted-foreground">
-              {t.session.correctReadingWas}{' '}
-              <span className="font-bold font-mono text-foreground">{current.romaji}</span>
-              {' — '}
-              <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }}>{current.kana}</span>
-            </p>
-          )}
-          <button
-            onClick={handleNext}
-            className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold"
-            data-testid="word-selection-next-btn"
-          >
-            {t.session.next}
-          </button>
-        </motion.div>
-      )}
+      <ChoiceList
+        legend={t.session.readingQuestion}
+        choices={options.map(option => ({ id: option, label: option, 'data-testid': `word-selection-option-${option}` }))}
+        selectedId={selected}
+        correctId={current.romaji}
+        onPick={handleSelect}
+        bodyClassName="font-mono text-lg"
+        compact
+      />
+
+      <AnswerBar
+        outcome={outcome}
+        hint={p.pickHint}
+        title={title}
+        message={
+          outcome === 'wrong' ? (
+            <>
+              {t.session.correctReadingWas} <span className="font-mono">{current.romaji}</span> (<span lang="ja" className="font-japanese">{current.kana}</span>).
+            </>
+          ) : (
+            p.correctMessage
+          )
+        }
+      >
+        {outcome && <NextButton outcome={outcome} onClick={handleNext} label={t.session.next} data-testid="word-selection-next-btn" />}
+      </AnswerBar>
+
+      <SessionStats correct={correct} total={total} accuracy={total > 0 ? Math.round((correct / total) * 100) : 0} />
     </div>
   );
 }

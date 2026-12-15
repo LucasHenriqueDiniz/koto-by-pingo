@@ -6,6 +6,7 @@ import { recordTracingPractice, getTracingPracticeMap, recordKanjiAttempt } from
 import { DrawingCanvas } from '../../kana/DrawingCanvas';
 import { fetchStrokes } from '../../../data/strokeData';
 import { MaterialIcon } from '../../ui/MaterialIcon';
+import { AnswerBar } from '../../practice/AnswerBar';
 import { useLocale, useStrings } from '../../../contexts/LocaleContext';
 import { meaningIn } from '../../../strings/locale';
 
@@ -42,77 +43,62 @@ export function TracingMode({ items }: TracingModeProps) {
   }, [current, hintRevealed, next]);
 
   if (!current) {
-    return (
-      <div className="text-center py-8 text-muted-foreground text-sm">
-        {t.kanji.session.empty}
-      </div>
-    );
+    return <p className="pg-statement text-center text-[--color-text-secondary]">{t.kanji.session.empty}</p>;
   }
 
   const practiceCount = practiceMap[current.id] ?? 0;
+  const readings = [current.onyomi.join('、'), current.kunyomi.join('、')].filter(Boolean).join(' · ');
 
   return (
-    <div className="flex flex-col gap-4 w-full max-w-sm mx-auto">
-      <Link
-        href="/kanji/aprender"
-        className="flex items-center gap-2 text-xs text-[--color-text-secondary] hover:text-primary transition-colors w-fit"
-      >
-        <MaterialIcon name="info" size={15} />
+    <div className="grid gap-[18px]">
+      {/* This is the drawing test: the stroke order lives on the learn page. */}
+      <Link href="/kanji/aprender" className="inline-flex items-center gap-1.5 text-sm font-extrabold text-pg-sky-ink hover:underline w-fit">
+        <MaterialIcon name="info" size={18} />
         {copy.strokeOrderLink}
       </Link>
 
-      <div className="flex items-center justify-between">
-        {hintRevealed ? (
-          <div
-            className="text-5xl font-bold"
-            style={{ fontFamily: "'Noto Sans JP', sans-serif", color: '#E5484D' }}
-            data-testid="kanji-tracing-character"
-          >
-            {current.character}
+      <div className="pg-statement grid gap-4">
+        <div className="flex items-center justify-between gap-3">
+          {/* What to draw: the meaning and the readings. The kanji itself is the hint, and looking at it counts as a miss. */}
+          <div className="grid gap-1 min-w-0">
+            <p className="text-sm font-extrabold text-[--color-text-secondary]">{copy.draw}</p>
+            <p className="text-3xl font-black leading-tight" data-testid="kanji-tracing-prompt">{meaningIn(current, locale)}</p>
+            {readings && <p lang="ja" className="font-japanese text-[15px] font-bold text-[--color-text-secondary]">{readings}</p>}
+            {practiceCount > 0 && (
+              <p className="text-sm font-bold text-[--color-text-secondary]">{copy.practicedPrefix}{practiceCount}×</p>
+            )}
           </div>
-        ) : (
-          <button
-            onClick={handleRevealHint}
-            className="flex items-center gap-1.5 text-sm text-muted-foreground border border-border rounded-lg px-3 py-2 hover:bg-muted transition-colors"
-            data-testid="kanji-tracing-reveal-hint-btn"
-          >
-            <MaterialIcon name="visibility" size={15} />
-            {copy.showHint}
-          </button>
-        )}
-        <div className="text-right">
-          {hintRevealed && (
-            <p className="text-sm text-muted-foreground">{meaningIn(current, locale)}</p>
-          )}
-          {hintRevealed && (
-            <p className="text-xs" style={{ color: '#E5484D' }}>{copy.countsAsWrong}</p>
-          )}
-          {practiceCount > 0 && (
-            <p className="text-xs text-muted-foreground">{copy.practicedPrefix}{practiceCount}×</p>
+          {hintRevealed ? (
+            <div className="grid justify-items-end gap-1 flex-shrink-0">
+              <span lang="ja" className="font-japanese text-6xl font-bold text-pg-red-ink leading-none" data-testid="kanji-tracing-character">
+                {current.character}
+              </span>
+              <span className="text-sm font-bold text-pg-red-ink">{copy.countsAsWrong}</span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={handleRevealHint}
+              className="pg-btn pg-btn-ghost pg-btn-small flex-shrink-0"
+              data-testid="kanji-tracing-reveal-hint-btn"
+            >
+              <MaterialIcon name="visibility" size={18} />
+              {copy.showHint}
+            </button>
           )}
         </div>
+
+        <DrawingCanvas strokes={hintRevealed ? strokes : []} />
       </div>
 
-      {!hintRevealed && (
-        <p className="text-xs text-muted-foreground -mt-2">{copy.drawFromMemory}</p>
-      )}
-
-      <DrawingCanvas strokes={hintRevealed ? strokes : []} />
-
-      <div className="flex gap-2 w-full pt-1">
-        <button
-          onClick={() => next()}
-          className="flex-1 py-2.5 rounded-xl border border-border text-muted-foreground text-sm hover:bg-muted transition-colors"
-        >
+      <AnswerBar outcome={null} hint={copy.drawFromMemory}>
+        <button type="button" onClick={() => next()} className="pg-btn pg-btn-ghost">
           {copy.skip}
         </button>
-        <button
-          onClick={handlePracticed}
-          className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
-        >
+        <button type="button" onClick={handlePracticed} className="pg-btn pg-btn-primary">
           {copy.markPracticed}
         </button>
-      </div>
+      </AnswerBar>
     </div>
   );
 }
