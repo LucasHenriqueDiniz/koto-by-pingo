@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useMemo, useState, useCallback } from 'react';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { vocabulary, categories, categoryLabel } from '../data/vocabulary';
 import type { VocabularyTrainingMode, VocabularyWord } from '../types/vocabulary';
@@ -75,7 +75,9 @@ export function VocabularyPage() {
     updatePageSEO(train.seoTitle, train.seoDescription);
   }, [train]);
 
-  const words = getFilteredWords(filter, category);
+  // Kept while the scope stays the same: a new array on every render made the quiz modes reset the
+  // question the moment it was answered (their options are rebuilt when `words` changes).
+  const words = useMemo(() => getFilteredWords(filter, category), [filter, category]);
   const stats = getVocabStats();
 
   const startMode = useCallback((m: VocabularyTrainingMode) => {
