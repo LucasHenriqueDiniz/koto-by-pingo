@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --config wrangler.toml",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"api/**/*.test.ts\""
   },
   "dependencies": {
     "@clerk/backend": "^2.18.0",
+    "jose": "^6.3.1",
     "zod": "catalog:"
   },
   "devDependencies": {

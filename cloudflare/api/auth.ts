@@ -1,4 +1,5 @@
 import { verifyToken } from '@clerk/backend';
+import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from 'jose';
 import type { Env } from './types';
 
 /**
@@ -55,8 +56,112 @@ function constantTimeEquals(a: string, b: string): boolean {
   return diff === 0;
 }
 
+/**
+ * The browser origins whose session tokens the Worker takes: the site and its `pages.dev` address.
+ * `EXTRA_AUTHORIZED_PARTIES` (comma-separated, optional) adds others, such as
+ * `http://localhost:5173` in a local `.dev.vars`. The Pingo Clerk instance is shared with
+ * pingoestudos.com, so without this list a token minted there would be taken here too.
+ */
+export const SITE_ORIGINS: readonly string[] = ['https://japones.pingoestudos.com', 'https://koto-by-pingo.pages.dev'];
+
+export function authorizedPartiesOf(env: Pick<Env, 'EXTRA_AUTHORIZED_PARTIES'>): string[] {
+  const extra = (env.EXTRA_AUTHORIZED_PARTIES ?? '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  return [...SITE_ORIGINS, ...extra];
+}
+
+/**
+ * A token minted in a browser names the page's origin in `azp`, and one from another origin is
+ * refused. A token without `azp` passes: a native app's token may come without it. Clerk's own
+ * `authorizedParties` option is not used for this because the JWKS path below does not go through
+ * Clerk, and one rule in one place keeps both paths the same.
+ */
+export function isAuthorizedParty(azp: unknown, authorizedParties: readonly string[]): boolean {
+  if (azp === undefined || azp === null || azp === '') return true;
+  return typeof azp === 'string' && authorizedParties.includes(azp);
+}
+
+/** The leeway on `exp`, `nbf` and `iat`. Five seconds is Clerk's own default. */
+export const CLOCK_SKEW_SECONDS = 5;
+
+export interface JwksVerifyOptions {
+  /** Picks the public key by the token's `kid`: the remote JWKS in production, a local set in tests. */
+  getKey: JWTVerifyGetKey;
+  issuer: string;
+  authorizedParties: readonly string[];
+}
+
+/**
+ * Verifies a Clerk session token against the instance's public keys, with no secret. It checks
+ * what Clerk's `verifyToken` checks, plus the issuer: RS256 only, `iss`, a `sub`, `exp` (required),
+ * `nbf` and `iat` within the clock skew, a `typ` header of `JWT` when there is one (which keeps out
+ * the OAuth access tokens, `at+jwt`, that the same keys sign), and `azp` as above.
+ */
+export async function verifyJwksToken(token: string, options: JwksVerifyOptions): Promise<string | null> {
+  try {
+    const { payload, protectedHeader } = await jwtVerify(token, options.getKey, {
+      algorithms: ['RS256'],
+      issuer: options.issuer,
+      clockTolerance: CLOCK_SKEW_SECONDS,
+      requiredClaims: ['exp', 'sub'],
+    });
+    if (protectedHeader.typ !== undefined && protectedHeader.typ !== 'JWT') return null;
+    // jose checks `iat` only when given a maximum age; Clerk refuses one from the future.
+    if (typeof payload.iat === 'number' && payload.iat > Date.now() / 1000 + CLOCK_SKEW_SECONDS) return null;
+    if (!isAuthorizedParty(payload.azp, options.authorizedParties)) return null;
+    return typeof payload.sub === 'string' && payload.sub !== '' ? payload.sub : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * One key set per URL for the life of the isolate, so the JWKS is fetched once and not on every
+ * request. jose keeps the keys for ten minutes, and a token with a `kid` it does not hold makes it
+ * fetch again (at most every 30 seconds), which is how a rotated key gets picked up.
+ */
+const remoteKeySets = new Map<string, JWTVerifyGetKey>();
+
+function remoteKeySet(url: string): JWTVerifyGetKey {
+  let keySet = remoteKeySets.get(url);
+  if (!keySet) {
+    keySet = createRemoteJWKSet(new URL(url));
+    remoteKeySets.set(url, keySet);
+  }
+  return keySet;
+}
+
+/** Turns a bearer token into the Clerk user id (`sub`), or null when it is not valid. */
+export type TokenVerifier = (token: string, env: Env) => Promise<string | null>;
+
+/**
+ * Production sets `CLERK_ISSUER` (and `CLERK_JWKS_URL`) in `[vars]`, so it verifies against the
+ * public JWKS of the Pingo Clerk instance and needs no secret. With no issuer (an empty string in
+ * `.dev.vars` counts as none) it falls back to `CLERK_SECRET_KEY`, which is how a local session on
+ * the Koto development instance is checked. The `azp` rule applies to both.
+ */
+export const clerkTokenVerifier: TokenVerifier = async (token, env) => {
+  const authorizedParties = authorizedPartiesOf(env);
+  const issuer = env.CLERK_ISSUER?.trim();
+
+  if (issuer) {
+    const jwksUrl = env.CLERK_JWKS_URL?.trim() || `${issuer}/.well-known/jwks.json`;
+    return verifyJwksToken(token, { getKey: remoteKeySet(jwksUrl), issuer, authorizedParties });
+  }
+
+  try {
+    const payload = await verifyToken(token, { secretKey: env.CLERK_SECRET_KEY });
+    if (!isAuthorizedParty(payload.azp, authorizedParties)) return null;
+    return payload.sub ?? null;
+  } catch {
+    return null;
+  }
+};
+
 /** Returns the clerk_id (sub) from the session token, or null when absent/invalid. */
-export async function requireUserId(request: Request, env: Env): Promise<string | null> {
+export async function requireUserId(request: Request, env: Env, verify: TokenVerifier = clerkTokenVerifier): Promise<string | null> {
   const bypassed = testBypassUserId(request, env);
   if (bypassed) return bypassed;
 
@@ -64,13 +169,8 @@ export async function requireUserId(request: Request, env: Env): Promise<string 
   if (!authHeader?.startsWith('Bearer ')) return null;
 
   const token = authHeader.slice('Bearer '.length);
-
-  try {
-    const payload = await verifyToken(token, { secretKey: env.CLERK_SECRET_KEY });
-    return payload.sub ?? null;
-  } catch {
-    return null;
-  }
+  if (!token) return null;
+  return verify(token, env);
 }
 
 /** Ensures a row exists in `users` and `user_progress_summary` for this clerk_id. */
