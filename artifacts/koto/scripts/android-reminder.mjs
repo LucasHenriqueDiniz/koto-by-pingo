@@ -7,6 +7,7 @@
 // It answers the system's permission dialog and taps the notification through uiautomator.
 // ⚠️ It clears the test app's data on the device first.
 
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -23,11 +24,31 @@ const TRAINER = '/kana/treinar';
 const SETTINGS = '/configuracoes';
 
 const screenshot = name => shoot(outDir, name);
+
+/**
+ * A screenshot of the app once it has drawn its page. A slow emulator shows an empty white screen
+ * for a while after the app starts or comes back, and the page's own state cannot tell: the
+ * document is there before the screen is. An empty screen compresses to about 20 kB, a page to
+ * well over 100 kB. One that stays empty is a failure, and the picture of it is kept.
+ */
+async function screenshotOfPage(name) {
+  let capture;
+  try {
+    await until('the app to draw its page', () => {
+      capture = execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 2 ** 26 });
+      return capture.length > 60_000;
+    }, 30);
+  } finally {
+    if (capture) writeFileSync(path.join(outDir, `${name}.png`), capture);
+  }
+  await sleep(1500);
+  screenshot(name);
+}
+
 /** A screenshot of the settings with the reminder in the middle of the screen. */
 async function screenshotSetting(page, name) {
   await page(`${byTestId('setting-reminder')}.scrollIntoView({ block: 'center' })`);
-  await sleep(700);
-  screenshot(name);
+  await screenshotOfPage(name);
 }
 const save = (name, text) => writeFileSync(path.join(outDir, name), text);
 const shell = (...args) => adb('shell', ...args);
@@ -189,8 +210,8 @@ async function run() {
   await until('the reminder to leave the shade', () => !reminderShown());
   alarms = pendingAlarms();
   check('the tapped reminder leaves the shade, and the next one is set', alarms.length === 1, `(${alarms[0]})`);
-  await sleep(1000);
-  screenshot('reminder-4-trainer');
+  await screenshotOfPage('reminder-4-trainer');
+  check('started from the reminder, the app draws the trainer', true);
 
   // 3. The same with the app still open, behind the home screen.
   await goTo(page, SETTINGS, 'setting-reminder-time');
@@ -200,7 +221,7 @@ async function run() {
   await until('the app to leave the front', () => !onTop().includes(PACKAGE));
   late = await reminderArrives(target);
   check('a reminder arrives with the app in the background', late >= 0, `(${late}s after ${clock(target)})`);
-  await tapReminder('reminder-5-notification');
+  await tapReminder('reminder-5-notification-again');
   await until('the app to come to the front', () => onTop().includes(PACKAGE));
   // Android may end a process it keeps in the background; then the tap was another cold start.
   const keptRunning = appPid() === openPid;
@@ -212,6 +233,8 @@ async function run() {
     keptRunning ? '(the same process, kept in the background)' : '(Android had ended the process: it started again)',
   );
   await until('the reminder to leave the shade', () => !reminderShown());
+  await screenshotOfPage('reminder-6-trainer-again');
+  check('brought back by the reminder, the app draws the trainer', true);
 
   // 4. Force-stopped, which is when Android forgets the app's alarms: the next start sets it again.
   shell('am', 'force-stop', PACKAGE);
@@ -238,7 +261,7 @@ async function run() {
   check('turned off: nothing arrives', !reminderShown() && pendingAlarms().length === 0, `(watched until ${clock(deviceNow())}; it had been set for ${clock(target)})`);
   shell('am', 'start', '-W', '-n', activity);
   await until('the app to come to the front', () => onTop().includes(PACKAGE));
-  await screenshotSetting(page, 'reminder-6-off');
+  await screenshotSetting(page, 'reminder-7-off');
 }
 
 try {
