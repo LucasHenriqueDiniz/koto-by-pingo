@@ -138,6 +138,14 @@ export const app = {
         label: 'Recolher menu durante o treino',
         description: 'Esconde a barra lateral automaticamente ao iniciar um treino ou simulado.',
       },
+      /** Only where the platform has a reminder: the Android app. */
+      reminder: {
+        label: 'Lembrete diário',
+        description: 'Um aviso por dia, na hora que você escolher, para abrir o treino de kana.',
+        time: 'Horário do lembrete',
+        blocked:
+          'O Android está bloqueando as notificações do Pingo Japonês. Libere em Configurações do aparelho > Apps > Pingo Japonês > Notificações e ative o lembrete de novo.',
+      },
     },
     appearance: {
       title: 'Aparência',
@@ -169,6 +177,13 @@ export const app = {
       manage: 'Gerenciar conta',
       signInToSync: 'Entrar para sincronizar',
     },
+  },
+  /** The daily reminder's notification, as the phone shows it outside the app. */
+  reminder: {
+    title: 'Bora treinar japonês hoje?',
+    body: 'Um treino rápido de kana leva só alguns minutos.',
+    /** The name of this kind of notification in the phone's settings. */
+    channelName: 'Lembrete diário',
   },
   signIn: {
     /** The X of the bar: back to the start without signing in. */

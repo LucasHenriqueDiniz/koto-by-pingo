@@ -1,3 +1,4 @@
+/// <reference types="@capacitor/local-notifications" />
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
@@ -19,6 +20,13 @@ const config: CapacitorConfig = {
       // safe area CSS" whenever it ran before the page had a document element, e.g. when the app
       // came back to the front.
       insetsHandling: 'native',
+    },
+    LocalNotifications: {
+      // The daily reminder's icon in the status bar: Pingo's head, cut from the launcher's
+      // monochrome layer (res/drawable-*/ic_stat_reminder.png), tinted with the brand red of
+      // res/values/colors.xml. Without it the plugin shows Android's "i" in a circle.
+      smallIcon: 'ic_stat_reminder',
+      iconColor: '#AC2B2F',
     },
   },
 };

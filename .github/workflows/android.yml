@@ -57,6 +57,14 @@ jobs:
           ./gradlew assembleDebug --no-daemon
           mv app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/$APK"
 
+      # The daily reminder is an inexact alarm (slice 6 of plan play-app). The notifications plugin
+      # declares the exact-alarm permission itself; this fails if it reaches the APK again.
+      - name: Check the APK's permissions
+        run: |
+          aapt="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)aapt"
+          "$aapt" dump permissions "$APK" | tee "$RUNNER_TEMP/permissions.txt"
+          ! grep -q SCHEDULE_EXACT_ALARM "$RUNNER_TEMP/permissions.txt"
+
       # Unzipped, so a phone can open the download directly.
       - uses: actions/upload-artifact@v7
         with:
@@ -86,6 +94,12 @@ jobs:
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           node artifacts/koto/scripts/android-smoke.mjs "$APK" "$RUNNER_TEMP/screens"
+
+      # Waits for three real notifications, a minute or two ahead each: about ten minutes.
+      - name: Check the daily reminder on it
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          node artifacts/koto/scripts/android-reminder.mjs "$APK" "$RUNNER_TEMP/screens"
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

@@ -127,6 +127,13 @@ export const app: typeof source = {
         label: 'Collapse menu during practice',
         description: 'Hides the sidebar automatically when you start a practice session or mock exam.',
       },
+      reminder: {
+        label: 'Daily reminder',
+        description: 'One notification a day, at the time you choose, that opens the kana practice.',
+        time: 'Reminder time',
+        blocked:
+          'Android is blocking notifications from Pingo Japonês. Allow them in your phone\'s Settings > Apps > Pingo Japonês > Notifications, then turn the reminder on again.',
+      },
     },
     appearance: {
       title: 'Appearance',
@@ -156,6 +163,11 @@ export const app: typeof source = {
       manage: 'Manage account',
       signInToSync: 'Sign in to sync',
     },
+  },
+  reminder: {
+    title: 'Time for your Japanese practice',
+    body: 'A quick kana session takes just a few minutes.',
+    channelName: 'Daily reminder',
   },
   signIn: {
     back: 'Go back without signing in',

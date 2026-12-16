@@ -1,13 +1,16 @@
 import { createRoot } from 'react-dom/client';
 import { App as CapacitorApp } from '@capacitor/app';
 import App from './App';
+import { navigate } from 'wouter/use-browser-location';
 import { createAndroidAccounts } from './adapters/android/accounts';
+import { createAndroidReminders } from './adapters/android/reminders';
 import { createAndroidSpeech } from './adapters/android/speech';
 import { createWebAds } from './adapters/web/ads';
-import { createWebReminders } from './adapters/web/reminders';
 import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
+import { restoreDailyReminder } from './services/reminders/dailyReminder';
 import { getSettings } from './services/settings/settings.local';
+import { catalogues } from './strings';
 import { pickLocale } from './strings/locale';
 import type { Platform } from './ports/platform';
 // The site's fonts (fonts.web.css), bundled: the app has to open with no network. Nunito, the
@@ -20,16 +23,20 @@ import './index.css';
 // (scripts/vite-android-shell.ts), which keeps Clerk and AdSense out of the APK.
 const platform: Platform = {
   accounts: createAndroidAccounts(),
-  // No ads and no reminder yet: the web adapters do nothing. Slices 4 and 6 of plan play-app bring
-  // the Android ones.
+  // No ads yet: the web adapter does nothing. Slice 4 of plan play-app brings the Android one.
   ads: createWebAds({ showPlaceholders: false }),
-  reminders: createWebReminders(),
+  // A tap on the reminder opens the kana trainer, the shortest way into a drill.
+  reminders: createAndroidReminders({ onOpen: () => navigate('/kana/treinar') }),
   speech: createAndroidSpeech(),
   hasLanding: false,
 };
 
 const deviceLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
 const initialLocale = pickLocale(getSettings().language, deviceLanguages);
+
+void restoreDailyReminder(platform.reminders, catalogues[initialLocale].app.reminder).catch(error =>
+  console.error('could not restore the daily reminder', error),
+);
 
 // Without this, the back button on the first screen does nothing at all.
 void CapacitorApp.addListener('backButton', ({ canGoBack }) => {

@@ -4,6 +4,8 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
 import { getSettings, updateSettings, type AppSettings } from '../services/settings/settings.local';
+import { fromTimeInputValue, toTimeInputValue } from '../services/reminders/dailyReminder';
+import { useDailyReminder } from '../hooks/useDailyReminder';
 import { updatePageSEO } from '../utils/seo';
 import type { Tone } from '../constants/tones';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
@@ -44,6 +46,7 @@ export function SettingsPage() {
   const strings = useStrings();
   const t = strings.app.settings;
   const { setPreference } = useLocale();
+  const reminder = useDailyReminder();
 
   useEffect(() => {
     updatePageSEO(t.seoTitle, t.seoDescription);
@@ -54,6 +57,16 @@ export function SettingsPage() {
     setPreference(language);
     setSettings(getSettings());
   };
+  const collapseSidebarRow = (
+    <SettingsToggleRow
+      icon="chevron_left"
+      label={t.study.collapseSidebar.label}
+      description={t.study.collapseSidebar.description}
+      checked={settings.autoCollapseSidebarInTraining}
+      onCheckedChange={v => patch({ autoCollapseSidebarInTraining: v })}
+      data-testid="setting-auto-collapse-sidebar"
+    />
+  );
   // The visitor's name comes from the catalogue; a signed-in user's from their account.
   const displayName = !user || user.isAnonymous ? t.profile.guestName : user.displayName;
   const initial = displayName.charAt(0).toUpperCase();
@@ -130,14 +143,50 @@ export function SettingsPage() {
               </div>
             </div>
             <div className="border-t-2 border-pg-line divide-y-2 divide-pg-line">
-              <SettingsToggleRow
-                icon="chevron_left"
-                label={t.study.collapseSidebar.label}
-                description={t.study.collapseSidebar.description}
-                checked={settings.autoCollapseSidebarInTraining}
-                onCheckedChange={v => patch({ autoCollapseSidebarInTraining: v })}
-                data-testid="setting-auto-collapse-sidebar"
-              />
+              {/* The site has no reminder, and there this list is the first row alone, as it was
+                  before the reminder existed: an empty slot beside it would renumber the ids React
+                  gives the row, and the site's HTML is checked to be the same as before. */}
+              {reminder.available ? (
+                <>
+                  {collapseSidebarRow}
+                  <div>
+                    <SettingsToggleRow
+                      icon="notifications"
+                      label={t.study.reminder.label}
+                      description={t.study.reminder.description}
+                      checked={reminder.enabled}
+                      onCheckedChange={on => void reminder.toggle(on)}
+                      data-testid="setting-reminder"
+                    />
+                    {reminder.enabled && (
+                      <label className="flex items-center justify-between gap-4 pb-3 text-[15px] font-extrabold text-foreground">
+                        {t.study.reminder.time}
+                        <input
+                          type="time"
+                          value={toTimeInputValue(reminder.time)}
+                          onChange={event => {
+                            const time = fromTimeInputValue(event.target.value);
+                            if (time) reminder.changeTime(time);
+                          }}
+                          className="pg-chip min-h-11 px-3 text-[15px] font-black"
+                          data-testid="setting-reminder-time"
+                        />
+                      </label>
+                    )}
+                    {reminder.blocked && (
+                      <p
+                        role="status"
+                        className="pb-3 text-[13px] font-bold text-pg-red-ink"
+                        data-testid="setting-reminder-blocked"
+                      >
+                        {t.study.reminder.blocked}
+                      </p>
+                    )}
+                  </div>
+                </>
+              ) : (
+                collapseSidebarRow
+              )}
             </div>
           </section>
 

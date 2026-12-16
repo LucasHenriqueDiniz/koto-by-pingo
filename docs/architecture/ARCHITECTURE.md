@@ -46,7 +46,7 @@ Koto talks to its platform through four ports. Each build has its own compositio
 | `speech` | Web Speech API | device TTS, through a Capacitor plugin |
 | `accounts` | Clerk | none (D7) |
 
-Until slices 4 and 6 are done, the app uses the web `ads` and `reminders` adapters, which do nothing.
+Until slice 4 is done, the app uses the web `ads` adapter, which does nothing.
 
 Where they live (slice 2 of plan play-app, 2026-12-09):
 
@@ -54,6 +54,7 @@ Where they live (slice 2 of plan play-app, 2026-12-09):
 - `src/adapters/web/` holds the web set. The web `ads` adapter renders nothing until AdSense approves the site; the real ad unit goes there then. An empty placeholder box on every page read as a site under construction (AdSense audit, 2026-12-09).
 - `main.tsx` is the site's composition root and `main.android.tsx` the app's (slice 3). Only they, and `entry-server.tsx` for the prerender, construct adapters. Components read the set through `usePlatform()` (`contexts/PlatformContext.tsx`), and pages show ads only through `<AdSlot>`.
 - The `ads` port is a **component**, `Slot`, not the pitch's `showBanner(slot)` / `hideBanner()`. A web ad is an element inside the page, so the page has to say where it goes. The Android adapter's `Slot` can call AdMob's show and hide on mount and unmount.
+- The `reminders` port has an `available` flag, like `accounts`: the settings page offers the reminder only where it is true, so the site renders exactly what it did before the reminder existed. The Android adapter (slice 6) schedules one inexact local notification a day; `main.android.tsx` tells it where a tap goes (`/kana/treinar`) and, on every start, puts the device back in line with the saved setting (`services/reminders/dailyReminder.ts`). The plugin declares `SCHEDULE_EXACT_ALARM` in its own manifest; the app's `AndroidManifest.xml` removes it and the Android workflow fails if it reaches the APK.
 - This diverges from the house layout (`ports/driven/`, `adapters/driven/<resource>/`) on purpose. These are the app's only driven ports, and the plan's checks name `adapters/web`.
 
 The "no ads" entitlement is **not** a port. It is a property of the Android `ads` adapter: the adapter asks Play Billing whether `remove_ads` is owned, and if so it renders nothing. The web adapter never sells it.
