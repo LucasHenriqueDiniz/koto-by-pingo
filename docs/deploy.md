@@ -107,6 +107,30 @@ account.
 The key is set on the Pages project, never in a file. The Worker needs nothing
 from Clerk but public values (below).
 
+## The Android app's AdMob ids
+
+The Android app (plan play-app) is not deployed from here: `.github/workflows/android.yml` builds a
+debug APK on every pull request, and the Play release job comes with slice 8. Every build but that
+release serves Google's **test** ads, and must: a real ad in a test build is invalid traffic, the
+quickest way to get the AdMob account suspended.
+
+The release job will take two Actions secrets, both from the AdMob app the owner creates:
+
+| variable | read by | value | without it |
+| --- | --- | --- | --- |
+| `ADMOB_APP_ID` | `android/app/build.gradle`, into the manifest | `ca-app-pub-…~…` | Google's test app |
+| `VITE_ADMOB_BANNER_UNIT` | `src/main.android.tsx`, inlined by Vite | `ca-app-pub-…/…` | Google's test banner |
+
+Both are checked for the right shape; anything else falls back to the test id. A debug build takes
+the test app id whatever is set. Neither is a secret in the strict sense (both end up in the APK),
+but they stay out of the repo so that no other build can pick them up. The banner id has to be set
+for `build:android`, the app id for Gradle; a build with only one of them fails to show ads, since
+a unit only serves its own app.
+
+`VITE_ADMOB_TEST_DEVICE_IDS` (hashed ids, comma-separated) is for a test build on a real phone:
+UMP's EEA simulation, which shows the consent form, only applies to a registered test device. An
+emulator is one already. Logcat prints a phone's hashed id when UMP is asked.
+
 ## Bindings and secrets
 
 `DB` binds the `koto_by_pingo` D1 database, declared in the config with its id.

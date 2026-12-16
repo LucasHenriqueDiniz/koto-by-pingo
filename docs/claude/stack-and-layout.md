@@ -49,7 +49,8 @@ copies it into `android/`. It needs neither `VITE_CLERK_PUBLISHABLE_KEY` nor an 
 from `.github/workflows/android.yml`, which also checks it on an emulator with `scripts/android-smoke.mjs`.
 
 To change what the app shows, add to a port; do not test for the platform inside a component. What differs
-from the site today: no sign-in, no landing page (`/` is the study home), and no ads until slice 4.
+from the site today: no sign-in, no landing page (`/` is the study home), and AdMob instead of AdSense: one banner anchored above
+the tab bar, behind UMP consent, never on a drill (`src/adapters/android/ads.tsx`).
 
 `cloudflare/wrangler.toml` stays out of the repo root on purpose: the Pages build would read a root one as its
 own config and break.
