@@ -23,6 +23,12 @@
 
         </activity>
 
+        <!-- The AdMob app (src/adapters/android/ads.tsx). The id comes from android/app/build.gradle:
+             Google's test app in every build but a release given the real one. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

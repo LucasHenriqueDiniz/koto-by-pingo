@@ -15,6 +15,8 @@ export const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', ma
 
 /** Every console.error the page logged, across every opening of the app. */
 export const consoleErrors = [];
+/** Everything the page logged, as "<type>: <text>", across every opening of the app. */
+export const consoleMessages = [];
 
 export function screenshot(outDir, name) {
   writeFileSync(path.join(outDir, `${name}.png`), execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 2 ** 26 }));
@@ -70,8 +72,10 @@ export async function attach() {
   const pending = new Map();
   socket.onmessage = event => {
     const message = JSON.parse(event.data);
-    if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
-      consoleErrors.push(message.params.args.map(arg => arg.value ?? arg.description).join(' '));
+    if (message.method === 'Runtime.consoleAPICalled') {
+      const text = message.params.args.map(arg => arg.value ?? arg.description).join(' ');
+      consoleMessages.push(`${message.params.type}: ${text}`);
+      if (message.params.type === 'error') consoleErrors.push(text);
     }
     pending.get(message.id)?.(message);
     pending.delete(message.id);

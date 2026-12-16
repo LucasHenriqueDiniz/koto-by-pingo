@@ -40,7 +40,7 @@ function SectionHeader({ icon, title, tone }: { icon: MaterialIconName; title: s
 }
 
 export function SettingsPage() {
-  const { accounts } = usePlatform();
+  const { accounts, ads } = usePlatform();
   const { user, isAuthenticated } = accounts.useCurrentUser();
   const [settings, setSettings] = useState<AppSettings>(() => getSettings());
   const strings = useStrings();
@@ -66,6 +66,35 @@ export function SettingsPage() {
       onCheckedChange={v => patch({ autoCollapseSidebarInTraining: v })}
       data-testid="setting-auto-collapse-sidebar"
     />
+  );
+  const accountSection = (
+    <section className="pg-panel content-start">
+      <SectionHeader icon="manage_accounts" title={t.account.title} tone="green" />
+      <Link
+        href="/progresso"
+        className="pg-card-link flex items-center gap-3 px-4 py-3.5 mb-1 text-[15px] font-extrabold text-foreground"
+      >
+        <MaterialIcon name="trending_up" size={22} className="text-pg-sky-ink" />
+        {t.account.progressLink}
+      </Link>
+      <accounts.SignedIn>
+        <div className="pg-card flex items-center gap-3 px-4 py-3">
+          <accounts.UserButton />
+          <span className="text-[15px] font-extrabold text-foreground">{t.account.manage}</span>
+        </div>
+      </accounts.SignedIn>
+      {accounts.available && (
+        <accounts.SignedOut>
+          <Link
+            href="/entrar"
+            className="pg-card-link flex items-center gap-3 px-4 py-3.5 mb-1 text-[15px] font-extrabold text-foreground"
+          >
+            <MaterialIcon name="login" size={22} className="text-pg-sky-ink" />
+            {t.account.signInToSync}
+          </Link>
+        </accounts.SignedOut>
+      )}
+    </section>
   );
   // The visitor's name comes from the catalogue; a signed-in user's from their account.
   const displayName = !user || user.isAnonymous ? t.profile.guestName : user.displayName;
@@ -260,34 +289,20 @@ export function SettingsPage() {
             </div>
           </section>
 
-          {/* Account / Data */}
-          <section className="pg-panel content-start">
-            <SectionHeader icon="manage_accounts" title={t.account.title} tone="green" />
-            <Link
-              href="/progresso"
-              className="pg-card-link flex items-center gap-3 px-4 py-3.5 mb-1 text-[15px] font-extrabold text-foreground"
-            >
-              <MaterialIcon name="trending_up" size={22} className="text-pg-sky-ink" />
-              {t.account.progressLink}
-            </Link>
-            <accounts.SignedIn>
-              <div className="pg-card flex items-center gap-3 px-4 py-3">
-                <accounts.UserButton />
-                <span className="text-[15px] font-extrabold text-foreground">{t.account.manage}</span>
-              </div>
-            </accounts.SignedIn>
-            {accounts.available && (
-              <accounts.SignedOut>
-                <Link
-                  href="/entrar"
-                  className="pg-card-link flex items-center gap-3 px-4 py-3.5 mb-1 text-[15px] font-extrabold text-foreground"
-                >
-                  <MaterialIcon name="login" size={22} className="text-pg-sky-ink" />
-                  {t.account.signInToSync}
-                </Link>
-              </accounts.SignedOut>
-            )}
-          </section>
+          {/* Account / Data. The ads' section follows it only where the ads have settings (the
+              Android app): the site's page keeps one child here, as before, for the reason the
+              reminder's rows give above. */}
+          {ads.Settings ? (
+            <>
+              {accountSection}
+              <section className="pg-panel content-start" data-testid="settings-ads">
+                <SectionHeader icon="campaign" title={t.ads.title} tone="beak" />
+                <ads.Settings />
+              </section>
+            </>
+          ) : (
+            accountSection
+          )}
         </div>
       </div>
     </div>

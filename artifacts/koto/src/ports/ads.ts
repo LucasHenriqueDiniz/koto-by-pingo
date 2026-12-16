@@ -17,4 +17,9 @@ export interface AdSlotProps {
 export interface Ads {
   /** Renders the ad for one slot, or nothing when this platform or this user shows no ads. */
   Slot: ComponentType<AdSlotProps>;
+  /**
+   * The rows the settings show for this platform's ads (the age question, the consent's privacy
+   * choices), or undefined where the ads need none. The settings page puts them in a section.
+   */
+  Settings?: ComponentType;
 }

@@ -72,6 +72,8 @@ export type MaterialIconName =
   | 'contrast'
   | 'language'
   | 'palette'
+  | 'campaign'
+  | 'privacy_tip'
   | (string & {});
 
 interface MaterialIconProps extends Omit<React.ComponentProps<'span'>, 'children'> {

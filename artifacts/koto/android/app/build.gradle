@@ -4,6 +4,13 @@ apply plugin: 'com.android.application'
 // to be built with `build:android` before Gradle runs.
 def capacitorConfig = new groovy.json.JsonSlurper().parse(file('src/main/assets/capacitor.config.json'))
 
+// The AdMob app id (src/adapters/android/ads.tsx). Google's test app, unless a release is built with
+// ADMOB_APP_ID set, which the release job takes from an Actions secret (docs/deploy.md). A debug build
+// never gets the real one: a real ad in a test build is invalid traffic.
+def admobTestAppId = 'ca-app-pub-3940256099942544~3347511713'
+def admobAppId = System.getenv('ADMOB_APP_ID') ?: ''
+if (!(admobAppId ==~ /ca-app-pub-\d+~\d+/)) admobAppId = admobTestAppId
+
 android {
     // The package of the Java code here: the same name as appId in capacitor.config.ts (decision D13).
     namespace = "com.pingo.japones"
@@ -14,6 +21,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        manifestPlaceholders = [admobAppId: admobAppId]
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
@@ -36,6 +44,7 @@ android {
             // Installs beside the app from Play instead of blocking it with another signature.
             applicationIdSuffix '.debug'
             versionNameSuffix '-debug'
+            manifestPlaceholders = [admobAppId: admobTestAppId]
         }
         release {
             minifyEnabled false
