@@ -2,6 +2,9 @@ import { storageGet, storageSet } from '../../utils/storage';
 import type { ReminderTime } from '../../ports/reminders';
 import type { LanguagePreference } from '../../strings/locale';
 
+/** The answer to the Android app's one age question, which only picks how ads are requested. */
+export type AgeGroup = 'under-18' | 'adult';
+
 /**
  * General app preferences (not to be confused with learning progress).
  * Its own domain, separate from progress.local.ts — not a parallel auth/sync service.
@@ -18,6 +21,13 @@ export interface AppSettings {
   autoCollapseSidebarInTraining: boolean;
   /** Interface language; 'auto' follows the device (strings/locale.ts). */
   language: LanguagePreference;
+  /**
+   * The answer to the Android app's age question, null until given. Under 18, or no answer, gets
+   * only non-personalised ads (adapters/android/ads.tsx). It never leaves the phone.
+   */
+  adsAgeGroup: AgeGroup | null;
+  /** Whether the age question was put once already, answered or not: it is not put again. */
+  adsAgeAsked: boolean;
 }
 
 const KEY = 'app_settings';
@@ -34,6 +44,8 @@ const DEFAULT_SETTINGS: AppSettings = {
   // pt-BR until the visitor picks otherwise: a crawler with an English device (Googlebot, the
   // AdSense review) must get the pt-BR page it indexes, not an English render of it.
   language: 'pt-BR',
+  adsAgeGroup: null,
+  adsAgeAsked: false,
 };
 
 export function getSettings(): AppSettings {

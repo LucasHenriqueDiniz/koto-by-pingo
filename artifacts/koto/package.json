@@ -76,6 +76,7 @@
     "zod": "catalog:"
   },
   "dependencies": {
+    "@capacitor-community/admob": "8.5.1",
     "@capacitor-community/text-to-speech": "8.0.2",
     "@capacitor/android": "8.6.3",
     "@capacitor/app": "8.1.2",

@@ -440,6 +440,30 @@
   }
 }
 
+/*
+ * The band the Android app's AdMob banner sits on (adapters/android/ads.tsx, which sets the attribute
+ * and the height while a banner shows). The banner is a native view over the page, fixed
+ * --app-tabbar-h above the bottom; the band under it runs from the bottom of the screen, behind the
+ * tab bar, so the page shows neither through the 24px gap above the ad nor between the ad and the
+ * tab bar, which is a little shorter than the space it reserves. The padding lets the end of the
+ * page scroll above it. The site never sets the attribute.
+ */
+html[data-ad-band] body {
+  padding-bottom: var(--app-ad-h, 0px);
+}
+
+html[data-ad-band] body::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--app-tabbar-h, 0px) + var(--app-ad-h, 0px));
+  z-index: 39;
+  border-top: 1px solid var(--pg-line);
+  background: hsl(var(--background));
+}
+
 @layer base {
   * {
     @apply border-border;

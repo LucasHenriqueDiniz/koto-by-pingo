@@ -177,6 +177,30 @@ export const app = {
       manage: 'Gerenciar conta',
       signInToSync: 'Entrar para sincronizar',
     },
+    /** Only where the app shows AdMob ads: the Android app. */
+    ads: {
+      title: 'Anúncios',
+      age: {
+        label: 'Sua idade',
+        description: 'Com menos de 18 anos, ou sem resposta, os anúncios não usam seus dados para personalização.',
+      },
+      privacy: {
+        label: 'Privacidade dos anúncios',
+        description: 'Reveja o consentimento que você deu para os anúncios.',
+      },
+    },
+  },
+  /**
+   * The Android app's one age question, put once when ads start. It only picks how ads are
+   * requested; the settings can change the answer.
+   */
+  adsAge: {
+    title: 'Quantos anos você tem?',
+    description:
+      'É só para os anúncios. Com menos de 18 anos, ou sem resposta, eles não usam seus dados para personalização. Dá para mudar em Configurações.',
+    under18: 'Menos de 18',
+    adult: '18 ou mais',
+    skip: 'Prefiro não dizer',
   },
   /** The daily reminder's notification, as the phone shows it outside the app. */
   reminder: {

@@ -27,7 +27,7 @@ jobs:
   apk:
     name: Test APK
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       APK: koto-teste-${{ github.run_number }}.apk
       ANDROID_AVD_HOME: /home/runner/.android/avd
@@ -100,6 +100,14 @@ jobs:
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           node artifacts/koto/scripts/android-reminder.mjs "$APK" "$RUNNER_TEMP/screens"
+
+      # The consent form once, then test banners only where CLAUDE.md §4 allows them (slice 4 of plan
+      # play-app). It turns the network back on, which the smoke check took away. About five minutes.
+      - name: Check the ads on it
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          node artifacts/koto/scripts/android-ads.mjs "$APK" "$RUNNER_TEMP/screens"
+          cat "$RUNNER_TEMP/screens/ads-report.md" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

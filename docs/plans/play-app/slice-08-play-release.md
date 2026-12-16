@@ -9,6 +9,8 @@ kanban: edbf2887-87be-4e8f-ade2-b79eeb27ccdd
 - the Play listing in pt-BR and en, built around `hiragana`, `katakana`, `kana`, `jlpt n5` and `kanji n5`;
 - screenshots, the Data safety form, and target audience 13+ (pitch question 6);
 - `/privacidade` naming AdMob and Play Billing, and `/privacidade`, `/termos` and `/sobre` no longer describing sign-in and AdSense to someone reading them inside the app, which has neither;
+- a release job that builds with the real AdMob ids from the Actions secrets `ADMOB_APP_ID` and `VITE_ADMOB_BANNER_UNIT` (slice 4, `docs/deploy.md`), and never hands them to a debug build;
+- the Data safety form saying the app uses the advertising ID: play-services-ads puts `com.google.android.gms.permission.AD_ID` in the APK;
 - a closed test, then production access.
 
 **Needs**

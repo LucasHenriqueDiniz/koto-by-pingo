@@ -3,9 +3,9 @@ import { App as CapacitorApp } from '@capacitor/app';
 import App from './App';
 import { navigate } from 'wouter/use-browser-location';
 import { createAndroidAccounts } from './adapters/android/accounts';
+import { createAndroidAds, resolveBannerUnit, TEST_BANNER_UNIT } from './adapters/android/ads';
 import { createAndroidReminders } from './adapters/android/reminders';
 import { createAndroidSpeech } from './adapters/android/speech';
-import { createWebAds } from './adapters/web/ads';
 import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { restoreDailyReminder } from './services/reminders/dailyReminder';
@@ -21,10 +21,19 @@ import './index.css';
 
 // Composition root of the Android app. `vite build --mode android` starts here instead of main.tsx
 // (scripts/vite-android-shell.ts), which keeps Clerk and AdSense out of the APK.
+
+// The real banner unit comes only into the release build, from an Actions secret (docs/deploy.md).
+// Every other build serves Google's test ads.
+const bannerUnit = resolveBannerUnit(import.meta.env.VITE_ADMOB_BANNER_UNIT);
+const ads = createAndroidAds({
+  bannerUnit,
+  testing: bannerUnit === TEST_BANNER_UNIT,
+  testDeviceIds: (import.meta.env.VITE_ADMOB_TEST_DEVICE_IDS ?? '').split(',').filter(Boolean),
+});
+
 const platform: Platform = {
   accounts: createAndroidAccounts(),
-  // No ads yet: the web adapter does nothing. Slice 4 of plan play-app brings the Android one.
-  ads: createWebAds({ showPlaceholders: false }),
+  ads,
   // A tap on the reminder opens the kana trainer, the shortest way into a drill.
   reminders: createAndroidReminders({ onOpen: () => navigate('/kana/treinar') }),
   speech: createAndroidSpeech(),
@@ -33,6 +42,8 @@ const platform: Platform = {
 
 const deviceLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
 const initialLocale = pickLocale(getSettings().language, deviceLanguages);
+
+void ads.start();
 
 void restoreDailyReminder(platform.reminders, catalogues[initialLocale].app.reminder).catch(error =>
   console.error('could not restore the daily reminder', error),
@@ -48,6 +59,7 @@ createRoot(document.getElementById('root')!).render(
   <PlatformProvider platform={platform}>
     <LocaleProvider initialLocale={initialLocale} deviceLanguages={deviceLanguages}>
       <App />
+      <ads.AgeQuestion />
     </LocaleProvider>
   </PlatformProvider>,
 );

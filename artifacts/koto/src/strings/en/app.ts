@@ -163,6 +163,25 @@ export const app: typeof source = {
       manage: 'Manage account',
       signInToSync: 'Sign in to sync',
     },
+    ads: {
+      title: 'Ads',
+      age: {
+        label: 'Your age',
+        description: 'Under 18, or with no answer, ads are not personalised with your data.',
+      },
+      privacy: {
+        label: 'Ad privacy',
+        description: 'Review the consent you gave for ads.',
+      },
+    },
+  },
+  adsAge: {
+    title: 'How old are you?',
+    description:
+      'It is only for the ads. Under 18, or with no answer, they are not personalised with your data. You can change it in Settings.',
+    under18: 'Under 18',
+    adult: '18 or over',
+    skip: 'Prefer not to say',
   },
   reminder: {
     title: 'Time for your Japanese practice',
