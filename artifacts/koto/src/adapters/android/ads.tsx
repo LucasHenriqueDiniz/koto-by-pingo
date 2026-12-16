@@ -227,12 +227,15 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
     setState({ ready: info.canRequestAds, privacyOptionsRequired });
   }
 
+  const requestConsentInfo = () =>
+    AdMob.requestConsentInfo(
+      testing ? { debugGeography: AdmobConsentDebugGeography.EEA, testDeviceIdentifiers: testDeviceIds } : {},
+    );
+
   async function start() {
     try {
       // UMP comes first: a request before it would go out without the right legal basis in the EEA and UK.
-      let info = await AdMob.requestConsentInfo(
-        testing ? { debugGeography: AdmobConsentDebugGeography.EEA, testDeviceIdentifiers: testDeviceIds } : {},
-      );
+      let info = await requestConsentInfo();
       if (info.status === AdmobConsentStatus.REQUIRED) info = await AdMob.showConsentForm();
       await applyConsent(info);
     } catch (error) {
@@ -244,7 +247,7 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
   async function showPrivacyOptions() {
     try {
       await AdMob.showPrivacyOptionsForm();
-      await applyConsent(await AdMob.requestConsentInfo());
+      await applyConsent(await requestConsentInfo());
     } catch (error) {
       console.error('could not show the ad privacy options', error);
     }
