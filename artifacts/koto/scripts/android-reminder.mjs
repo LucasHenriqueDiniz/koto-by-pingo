@@ -23,6 +23,12 @@ const TRAINER = '/kana/treinar';
 const SETTINGS = '/configuracoes';
 
 const screenshot = name => shoot(outDir, name);
+/** A screenshot of the settings with the reminder in the middle of the screen. */
+async function screenshotSetting(page, name) {
+  await page(`${byTestId('setting-reminder')}.scrollIntoView({ block: 'center' })`);
+  await sleep(700);
+  screenshot(name);
+}
 const save = (name, text) => writeFileSync(path.join(outDir, name), text);
 const shell = (...args) => adb('shell', ...args);
 const deviceNow = () => Number(shell('date', '+%s').trim()) * 1000;
@@ -152,8 +158,7 @@ async function run() {
     appPid() === pid && onTop().includes(PACKAGE) && (await page('location.pathname')) === SETTINGS && reminderErrors.length === 0,
     reminderErrors.join(' | '),
   );
-  await sleep(500);
-  screenshot('reminder-1-denied');
+  await screenshotSetting(page, 'reminder-1-denied');
 
   // 2. The permission granted, and a reminder two minutes ahead, with the app no longer running.
   await click(page, 'setting-reminder');
@@ -167,8 +172,7 @@ async function run() {
     `window.Capacitor.nativePromise('LocalNotifications', 'getPending', {}).then(({ notifications }) => notifications.map(notification => notification.isExactNotification))`,
   );
   check('the plugin holds it as an inexact notification', exact.length === 1 && exact[0] === false);
-  await sleep(500);
-  screenshot('reminder-2-on');
+  await screenshotSetting(page, 'reminder-2-on');
   shell('input', 'keyevent', 'HOME');
   await until('the app to leave the front', () => !onTop().includes(PACKAGE));
   await until('the app process to end', () => {
@@ -209,7 +213,18 @@ async function run() {
   );
   await until('the reminder to leave the shade', () => !reminderShown());
 
-  // 4. Turned off.
+  // 4. Force-stopped, which is when Android forgets the app's alarms: the next start sets it again.
+  shell('am', 'force-stop', PACKAGE);
+  await until('Android to drop the alarm', () => pendingAlarms().length === 0);
+  check('force-stopping the app drops its alarm', true);
+  page = await open(activity);
+  alarms = await until('the app to set the reminder again', () => {
+    const pending = pendingAlarms();
+    return pending.length === 1 && pending;
+  });
+  check('started again, the app sets the reminder again by itself', true, `(${alarms[0]})`);
+
+  // 5. Turned off.
   await goTo(page, SETTINGS, 'setting-reminder-time');
   target = await setReminderAhead(page, 1);
   check('before it is turned off, one alarm is set', pendingAlarms().length === 1, `(for ${clock(target)})`);
@@ -221,7 +236,9 @@ async function run() {
   const waitUntil = target + 90_000;
   await sleep(Math.max(0, waitUntil - deviceNow()));
   check('turned off: nothing arrives', !reminderShown() && pendingAlarms().length === 0, `(watched until ${clock(deviceNow())}; it had been set for ${clock(target)})`);
-  screenshot('reminder-6-off');
+  shell('am', 'start', '-W', '-n', activity);
+  await until('the app to come to the front', () => onTop().includes(PACKAGE));
+  await screenshotSetting(page, 'reminder-6-off');
 }
 
 try {
