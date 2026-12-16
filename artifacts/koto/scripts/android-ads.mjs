@@ -140,10 +140,11 @@ const ALLOWED = [
   '/kana', '/kana/aprender', '/kana/revisar', '/kana/estatisticas',
   '/kanji', '/kanji/aprender', '/kanji/revisar', '/kanji/estatisticas',
   '/vocabulario', '/vocabulario/jlpt/n5', '/trilha', '/simulados', '/simulados/jlpt-n5-mini',
-  '/guias/hiragana-pronuncia-para-brasileiros', '/progresso',
+  '/guias/hiragana-pronuncia-para-brasileiros',
 ];
-// Screens with no slot: no banner.
-const NO_SLOT = ['/', '/guias', '/kana/configurar', '/configuracoes', '/sobre'];
+// Screens with no slot: no banner. /progresso has one only once there is progress; on this fresh
+// install it shows its empty state, which has none.
+const NO_SLOT = ['/', '/guias', '/kana/configurar', '/configuracoes', '/sobre', '/progresso'];
 const KANA_MODES = ['typing', 'flashcards', 'multiple_choice', 'matching_pairs', 'listening', 'word_builder', 'tracing'];
 const VOCAB_MODES = ['flashcards', 'translation_quiz', 'matching_pairs', 'word_selection'];
 
