@@ -1,4 +1,5 @@
 import { storageGet, storageSet } from '../../utils/storage';
+import type { ReminderTime } from '../../ports/reminders';
 import type { LanguagePreference } from '../../strings/locale';
 
 /**
@@ -8,7 +9,10 @@ import type { LanguagePreference } from '../../strings/locale';
 export interface AppSettings {
   theme: 'light' | 'dark' | 'system';
   soundEffects: boolean;
+  /** Whether the daily reminder is on. Only the Android app has one (ports/reminders.ts). */
   dailyReminders: boolean;
+  /** When the daily reminder arrives. Kept while the reminder is off, for the next time it is on. */
+  dailyReminderTime: ReminderTime;
   showRomajiEverywhere: boolean;
   dailyGoalMinutes: number;
   autoCollapseSidebarInTraining: boolean;
@@ -23,6 +27,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   theme: 'light',
   soundEffects: true,
   dailyReminders: false,
+  dailyReminderTime: { hour: 19, minute: 0 },
   showRomajiEverywhere: false,
   dailyGoalMinutes: 15,
   autoCollapseSidebarInTraining: true,
