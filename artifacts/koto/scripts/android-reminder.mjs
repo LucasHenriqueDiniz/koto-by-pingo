@@ -209,7 +209,12 @@ async function run() {
   await until(`the app to open ${TRAINER}`, async () => (await page('location.pathname')) === TRAINER);
   check(`tapping the reminder starts the app on ${TRAINER}`, true);
   await until('the reminder to leave the shade', () => !reminderShown());
-  alarms = pendingAlarms();
+  // The app's start sets the alarm again (restoreDailyReminder), and the plugin cancels the old one
+  // before it sets the new one: a look in between finds none.
+  alarms = await until('the next alarm to be set', () => {
+    const pending = pendingAlarms();
+    return pending.length === 1 && pending;
+  }, 15);
   check('the tapped reminder leaves the shade, and the next one is set', alarms.length === 1, `(${alarms[0]})`);
   await screenshotOfPage('reminder-4-trainer');
   check('started from the reminder, the app draws the trainer', true);
