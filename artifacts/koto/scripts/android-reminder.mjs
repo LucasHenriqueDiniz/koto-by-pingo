@@ -192,6 +192,7 @@ async function run() {
   const exact = await page(
     `window.Capacitor.nativePromise('LocalNotifications', 'getPending', {}).then(({ notifications }) => notifications.map(notification => notification.isExactNotification))`,
   );
+  // The emulator runs Android 16, where the app cannot set an exact alarm without asking.
   check('the plugin holds it as an inexact notification', exact.length === 1 && exact[0] === false);
   await screenshotSetting(page, 'reminder-2-on');
   shell('input', 'keyevent', 'HOME');
