@@ -29,9 +29,9 @@ pnpm run test                             # also in CI: the API's tests
 ```
 
 The app has no test suite and there is no linter. A change is done when the app's `build` passes and,
-if it shows on screen, you have seen it in the browser. The API has tests (`cloudflare/api/*.test.ts`,
-on Node's test runner, with no network), which `pnpm run test` and CI run. Changes to learning data
-have their own check, in the `learning-content` skill.
+if it shows on screen, you have seen it: the site in the browser, the app on a phone with the `screens`
+skill. The API has tests (`cloudflare/api/*.test.ts`, on Node's test runner, with no network), which
+`pnpm run test` and CI run. Changes to learning data have their own check, in the `learning-content` skill.
 
 `VITE_CLERK_PUBLISHABLE_KEY` turns accounts on. Without it (a local checkout, a Pages preview, CI) the
 app runs with no account at all: no "Entrar", no Clerk script, every drill working. The switch is
