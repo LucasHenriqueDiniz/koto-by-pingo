@@ -1,6 +1,7 @@
 ---
 status: todo
 kanban: edbf2887-87be-4e8f-ade2-b79eeb27ccdd
+due_date: 2026-12-31
 ---
 
 # Slice 8 — Play listing, closed test, production
