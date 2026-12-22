@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo } from 'react';
 import type { KanaItem } from '../../../types/kana';
+import { pickDistinct } from '../../../utils/rounds';
 import { shuffle } from '../../../utils/scoring';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { PAIR_COLORS, PairBoard, PairRoundDone, type PairTile } from '../../practice/PairBoard';
@@ -21,16 +22,16 @@ interface PairItem {
 
 const BATCH_SIZE = 6;
 
-function buildBatch(items: KanaItem[], size: number): { left: PairItem[]; right: PairItem[] } {
-  const batch = shuffle([...items]).slice(0, size);
+/** The right column shows only the romaji, so a round never has ず with づ, nor や with ヤ. */
+export function buildBatch(items: KanaItem[]): { left: PairItem[]; right: PairItem[] } {
+  const batch = pickDistinct(items, BATCH_SIZE, k => k.romaji);
   const left: PairItem[] = batch.map(k => ({ kanaId: k.id, displayText: k.character, state: 'idle' }));
   const right: PairItem[] = shuffle(batch.map(k => ({ kanaId: k.id, displayText: k.romaji, state: 'idle' as PairState })));
   return { left, right };
 }
 
 export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
-  const size = Math.min(BATCH_SIZE, items.length);
-  const [batch, setBatch] = useState(() => buildBatch(items, size));
+  const [batch, setBatch] = useState(() => buildBatch(items));
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [correct, setCorrect] = useState(0);
   const [total, setTotal] = useState(0);
@@ -88,11 +89,11 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
   }, [selectedLeft, batch, itemMap]);
 
   const handleNewBatch = useCallback(() => {
-    setBatch(buildBatch(items, size));
+    setBatch(buildBatch(items));
     setBatchDone(false);
     setSelectedLeft(null);
     setMatchColor({});
-  }, [items, size]);
+  }, [items]);
 
   const markOf = (item: PairItem, isLeft: boolean): PairMark | undefined => {
     if (item.state === 'correct') return 'correct';
@@ -101,7 +102,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
     return undefined;
   };
 
-  if (size < 2) {
+  if (items.length < 2) {
     return (
       <p className="pg-statement text-center text-(--color-text-secondary)">{t.tooFew}</p>
     );

@@ -1,8 +1,7 @@
 import { useState, useCallback, useMemo } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import type { KanaItem } from '../../../types/kana';
-import { allKana } from '../../../data/kana';
-import { shuffle } from '../../../utils/scoring';
+import { listeningOptions } from '../../../utils/kana';
 import { useSpeak } from '../../../hooks/useSpeak';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
@@ -28,12 +27,7 @@ export function ListeningMode({ items }: ListeningModeProps) {
   const noVoiceHint = strings.common.speech.noVoice;
   const p = strings.practice;
 
-  const options = useMemo(() => {
-    if (!current) return [];
-    const pool = allKana.filter(k => k.script === current.script && k.romaji !== current.romaji);
-    const distractors = shuffle(pool).slice(0, 3);
-    return shuffle([current, ...distractors]);
-  }, [current]);
+  const options = useMemo(() => (current ? listeningOptions(current) : []), [current]);
 
   const speak = useCallback(() => {
     if (!current || speaking) return;

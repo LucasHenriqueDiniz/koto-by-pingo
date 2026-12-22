@@ -100,6 +100,9 @@ restart with a new list through `reset(newItems)` / `resetQueue(newItems)`.
 under `kana.modes` in both catalogues, and an entry in the `KANA_MODES` array of `KanaModeSelector.tsx`. The compiler
 catches all of them except the last, which just leaves the mode out of the selector.
 
+Things on one screen that would read or sound the same (two "zu" tiles, お and を by ear) are two right answers with only one
+accepted. `pickDistinct` (`utils/rounds.ts`) picks a round or the wrong options without them.
+
 Vocabulary modes are the four in `VocabularyTrainingMode`, one component each in `components/vocabulary/`.
 
 ### Practice screens
