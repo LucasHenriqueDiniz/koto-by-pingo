@@ -103,7 +103,7 @@ Pages never import Clerk. They ask the accounts port (`src/ports/accounts.ts`, t
 | Place | Component | Status |
 |-------|-----------|--------|
 | Top bar | the `Entrar` button ("sign in"), a profile icon below 1024px, or `<UserButton>` | ✅ `TopBar.tsx` |
-| Dashboard | the `Sincronize seu progresso` banner ("sync your progress") | ✅ `SyncProgressBanner.tsx` |
+| Dashboard | the `Cópia do progresso na conta` banner ("copy of your progress in your account") | ✅ `SyncProgressBanner.tsx` |
 | After finishing a mock exam | `Salvar resultado na conta` ("save the result to the account") | not implemented |
 
 ---

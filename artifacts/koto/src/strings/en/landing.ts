@@ -106,7 +106,7 @@ export const landing: typeof source = {
       noSignUp: {
         title: 'No sign-up',
         description:
-          'Your progress is saved in your browser, no account needed. If you sign in, it syncs with your account.',
+          'Your progress is saved in your browser, no account needed. If you sign in, you can keep a copy in your account.',
       },
       accuracy: {
         title: 'Visible progress',
@@ -137,7 +137,7 @@ export const landing: typeof source = {
       internet: {
         question: 'Do I need an internet connection?',
         answer:
-          'To open the site, yes. Your progress is saved in your browser and, if you sign in, it syncs with your account.',
+          'To open the site, yes. Your progress is saved in your browser and, if you sign in, you can keep a copy in your account.',
       },
       whereToStart: {
         question: 'Where do I start?',
@@ -149,7 +149,7 @@ export const landing: typeof source = {
       },
       savedProgress: {
         question: 'Is my progress saved?',
-        answer: 'Yes, everything is saved on your device. If you sign in, it syncs with your account.',
+        answer: 'Yes, everything is saved on your device. If you sign in, you can keep a copy in your account, which does not show up on another device yet.',
       },
       level: {
         question: 'What level of Japanese is it for?',

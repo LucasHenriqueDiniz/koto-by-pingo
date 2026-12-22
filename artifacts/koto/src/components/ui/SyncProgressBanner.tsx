@@ -9,7 +9,10 @@ interface SyncProgressBannerProps {
   hasLocalProgress: boolean;
 }
 
-/** Post-login banner offering to sync local progress with the cloud account (D1). */
+/**
+ * Offers a signed-in learner to send a copy of the local progress to the account (D1). It stays after a copy was
+ * sent: the app sends nothing by itself, so this button is the only way for later practice to get there.
+ */
 export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps) {
   const { accounts } = usePlatform();
   const { isAuthenticated, user } = accounts.useCurrentUser();
@@ -17,15 +20,16 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
   const [status, setStatus] = useState<'idle' | 'syncing' | 'done' | 'error'>('idle');
   const t = useStrings().app.syncBanner;
 
-  if (!isAuthenticated || !hasLocalProgress || hasSyncedToRemote() || status === 'done') {
-    return null;
-  }
+  if (!isAuthenticated || !user || !hasLocalProgress) return null;
+
+  const hasCopy = hasSyncedToRemote(user.id);
+  const message = status === 'error' ? t.error : status === 'done' ? t.done : hasCopy ? t.promptAgain : t.prompt;
 
   const handleSync = async () => {
     setStatus('syncing');
     try {
-      await syncProgressToRemote(getToken, { displayName: user?.displayName, email: user?.email });
-      markSyncedToRemote();
+      await syncProgressToRemote(getToken, { displayName: user.displayName, email: user.email });
+      markSyncedToRemote(user.id);
       setStatus('done');
     } catch {
       setStatus('error');
@@ -38,9 +42,8 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
         <MaterialIcon name="cloud_upload" size={24} className="text-pg-sky-ink flex-shrink-0" />
         <div>
           <p className="text-[15px] font-black text-foreground">{t.title}</p>
-          <p className="text-[13px] font-semibold text-(--color-text-secondary)">
-            {status === 'error' ? t.error : t.prompt}
-          </p>
+          <p className="text-[13px] font-semibold text-(--color-text-secondary)" role="status">{message}</p>
+          <p className="text-[13px] font-semibold text-(--color-text-secondary)">{t.scope}</p>
         </div>
       </div>
       <button
@@ -57,7 +60,7 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
           </>
         ) : (
           <>
-            <MaterialIcon name="check" size={14} /> {t.sync}
+            <MaterialIcon name="cloud_upload" size={14} /> {hasCopy ? t.syncAgain : t.sync}
           </>
         )}
       </button>

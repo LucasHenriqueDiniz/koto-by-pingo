@@ -101,12 +101,17 @@ export const app: typeof source = {
     weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   },
   syncBanner: {
-    title: 'Sync your progress',
-    prompt: 'You have progress saved on this device. Link it to your account?',
-    error: "Couldn't sync right now. Please try again.",
-    syncing: 'Syncing...',
+    title: 'Copy of your progress in your account',
+    prompt: 'You can keep a copy of the progress on this device in your account.',
+    promptAgain: 'Your account already has a copy. What you practise later only gets into it when you send it again.',
+    scope:
+      'It includes your kana, vocabulary and mock exam results, and the log of your study sessions. Results from kanji, the learning path and the JLPT lists stay on this device only. The copy does not show up on another device yet.',
+    done: 'Copy sent to your account.',
+    error: "Couldn't send the copy right now. Please try again.",
+    syncing: 'Sending...',
     retry: 'Try again',
-    sync: 'Sync',
+    sync: 'Send a copy',
+    syncAgain: 'Send again',
   },
   settings: {
     seoTitle: 'Settings',
@@ -161,7 +166,7 @@ export const app: typeof source = {
       title: 'Account and data',
       progressLink: 'View progress and reset data',
       manage: 'Manage account',
-      signInToSync: 'Sign in to sync',
+      signInToSync: 'Sign in to keep a copy',
     },
     ads: {
       title: 'Ads',
@@ -191,16 +196,16 @@ export const app: typeof source = {
   signIn: {
     back: 'Go back without signing in',
     seoTitle: 'Sign in',
-    seoDescription: 'Sign in to your Pingo Japonês account to sync your Japanese progress.',
+    seoDescription: 'Sign in to your Pingo Japonês account to keep a copy of your Japanese progress.',
     heroLine1: 'Learn Japanese',
     heroLine2: 'the right way.',
     heroSubtitle: 'Kana, vocabulary and listening — all in one place.',
     features: {
       adaptive: 'Practice adapted to your level',
-      progress: 'Progress saved to your account, on any device',
+      progress: 'A copy of your progress kept in your account',
       listening: 'Listening and pronunciation practice',
     },
     optionalNote:
-      'Signing in is optional — Pingo Japonês works without an account. Sign in only to sync your progress across devices.',
+      'Signing in is optional: Pingo Japonês works without an account. With one, you can keep a copy of your progress, which does not show up on another device yet.',
   },
 };
