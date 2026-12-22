@@ -3,68 +3,35 @@ import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useStrings } from '../../contexts/LocaleContext';
 
 interface DrawingCanvasProps {
-  strokes: string[];
+  /** The strokes to show under the drawing, one list per character; empty for none. */
+  guide: string[][];
 }
 
 const SIZE = 300;
+/** The side of a KanjiVG drawing. */
+const GLYPH_SIZE = 109;
 
-export function DrawingCanvas({ strokes }: DrawingCanvasProps) {
+/**
+ * A square to draw on. The guide is a layer of its own behind the canvas, so when it appears or changes
+ * the drawing stays. For an empty square, mount a new one with another `key`.
+ */
+export function DrawingCanvas({ guide }: DrawingCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const points = useRef<{ x: number; y: number }[]>([]);
-  const dprRef = useRef(1);
   const clearLabel = useStrings().kana.canvas.clear;
+  const scale = SIZE / GLYPH_SIZE / Math.max(guide.length, 1);
 
-  const drawGuide = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
-
-    ctx.clearRect(0, 0, SIZE, SIZE);
-
-    // Center cross guide
-    ctx.save();
-    ctx.strokeStyle = 'rgba(0,0,0,0.06)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(SIZE / 2, 4); ctx.lineTo(SIZE / 2, SIZE - 4);
-    ctx.moveTo(4, SIZE / 2); ctx.lineTo(SIZE - 4, SIZE / 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.restore();
-
-    if (strokes.length === 0) return;
-
-    // KanjiVG guide paths
-    const scale = SIZE / 109;
-    ctx.save();
-    ctx.scale(scale, scale);
-    ctx.strokeStyle = 'rgba(0,0,0,0.08)';
-    ctx.lineWidth = 4 / scale;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    for (const d of strokes) {
-      ctx.beginPath();
-      ctx.stroke(new Path2D(d));
-    }
-    ctx.restore();
-  }, [strokes]);
-
-  // Setup canvas with DPR and draw initial guide
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const dpr = window.devicePixelRatio || 1;
-    dprRef.current = dpr;
     canvas.width = SIZE * dpr;
     canvas.height = SIZE * dpr;
     canvas.style.width = `${SIZE}px`;
     canvas.style.height = `${SIZE}px`;
-    const ctx = canvas.getContext('2d');
-    if (ctx) ctx.scale(dpr, dpr);
-    drawGuide();
-  }, [drawGuide]);
+    canvas.getContext('2d')?.scale(dpr, dpr);
+  }, []);
 
   const getPoint = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
@@ -132,17 +99,47 @@ export function DrawingCanvas({ strokes }: DrawingCanvasProps) {
   }, []);
 
   const handleClear = useCallback(() => {
-    drawGuide();
-  }, [drawGuide]);
+    canvasRef.current?.getContext('2d')?.clearRect(0, 0, SIZE, SIZE);
+  }, []);
 
   return (
     <div className="flex flex-col items-center gap-3 w-full">
       <div
-        className="rounded-[20px] overflow-hidden border-2 border-pg-line-2 bg-white"
+        className="relative rounded-[20px] overflow-hidden border-2 border-pg-line-2 bg-white"
         style={{ touchAction: 'none', lineHeight: 0 }}
       >
+        <svg
+          viewBox={`0 0 ${SIZE} ${SIZE}`}
+          width={SIZE}
+          height={SIZE}
+          fill="none"
+          stroke="#000"
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          data-testid="drawing-guide"
+        >
+          <path
+            d={`M${SIZE / 2} 4V${SIZE - 4}M4 ${SIZE / 2}H${SIZE - 4}`}
+            strokeOpacity={0.06}
+            strokeDasharray="4 4"
+          />
+          {/* The characters of a combination share the width, side by side. */}
+          {guide.map((strokes, i) => (
+            <g
+              key={i}
+              transform={`translate(${(i * SIZE) / guide.length} ${(SIZE - GLYPH_SIZE * scale) / 2}) scale(${scale})`}
+              strokeOpacity={0.08}
+              strokeWidth={4 / scale}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              {strokes.map((d, j) => <path key={j} d={d} />)}
+            </g>
+          ))}
+        </svg>
         <canvas
           ref={canvasRef}
+          className="relative"
           style={{ display: 'block', cursor: 'crosshair', touchAction: 'none' }}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}

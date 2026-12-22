@@ -61,7 +61,7 @@ function KanaCard({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaI
 /** Small tile for kana without a mnemonic (marks and combinations: the introduction teaches the rule). */
 function KanaTile({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaItem) => void }) {
   const t = useStrings().path.step;
-  // Stroke data is per character; a combination such as きゃ is two of them, so it gets no animation.
+  // A combination such as きゃ gets no animation here: its kana had theirs in the steps before.
   if ([...item.character].length > 1) {
     return (
       <li className="pg-card py-3 flex flex-col items-center gap-1" data-testid={`path-kana-${item.id}`}>

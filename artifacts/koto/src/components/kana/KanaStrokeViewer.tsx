@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import { fetchStrokes } from '../../data/strokeData';
+import { useStrokes } from '../../hooks/useStrokes';
 import { useStrings } from '../../contexts/LocaleContext';
 
 interface StrokePathProps {
@@ -47,6 +47,7 @@ function StrokePath({ d, state, duration }: StrokePathProps) {
 }
 
 interface KanaStrokeViewerProps {
+  /** One character, or a combination such as きゃ: its two kana play one after the other. */
   character: string;
 }
 
@@ -55,54 +56,41 @@ const STROKE_PAUSE = 300;
 
 export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
   const t = useStrings().kana.strokeViewer;
-  const [strokes, setStrokes] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+  const { glyphs, loading } = useStrokes(character);
+  const strokeTotal = glyphs.flat().length;
   const [revealed, setRevealed] = useState(0);
   const [playing, setPlaying] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
     setRevealed(0);
     setPlaying(false);
-    setStrokes([]);
-    if (timerRef.current) clearTimeout(timerRef.current);
-
-    fetchStrokes(character).then(paths => {
-      if (paths.length === 0) setNotFound(true);
-      else setStrokes(paths);
-      setLoading(false);
-    });
-
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
   }, [character]);
 
   useEffect(() => {
     if (!playing) return;
-    if (revealed >= strokes.length) { setPlaying(false); return; }
+    if (revealed >= strokeTotal) { setPlaying(false); return; }
 
     timerRef.current = setTimeout(() => {
       setRevealed(r => r + 1);
     }, STROKE_DURATION + STROKE_PAUSE);
 
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [playing, revealed, strokes.length]);
+  }, [playing, revealed, strokeTotal]);
 
   const handlePlay = useCallback(() => {
-    if (revealed >= strokes.length) {
+    if (revealed >= strokeTotal) {
       setRevealed(0);
       setTimeout(() => setPlaying(true), 50);
     } else {
       setPlaying(p => !p);
     }
-  }, [revealed, strokes.length]);
+  }, [revealed, strokeTotal]);
 
   const handleNext = useCallback(() => {
     setPlaying(false);
-    setRevealed(r => Math.min(r + 1, strokes.length));
-  }, [strokes.length]);
+    setRevealed(r => Math.min(r + 1, strokeTotal));
+  }, [strokeTotal]);
 
   const handleReset = useCallback(() => {
     setPlaying(false);
@@ -117,7 +105,7 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
     );
   }
 
-  if (notFound) {
+  if (strokeTotal === 0) {
     return (
       <div className="flex items-center justify-center h-52 text-muted-foreground text-sm text-center px-4">
         {t.notFound}
@@ -125,35 +113,45 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
     );
   }
 
-  const allDone = revealed >= strokes.length;
+  const allDone = revealed >= strokeTotal;
 
   return (
     <div className="flex flex-col items-center gap-3 w-full">
-      <div className="rounded-2xl bg-muted/20 border border-border p-2">
-        <svg
-          viewBox="0 0 109 109"
-          width={192}
-          height={192}
-          xmlns="http://www.w3.org/2000/svg"
-          style={{ display: 'block' }}
-        >
-          {strokes.map((d, i) => (
-            <StrokePath
-              key={i}
-              d={d}
-              state={i < revealed ? (i === revealed - 1 ? 'active' : 'done') : 'future'}
-              duration={STROKE_DURATION}
-            />
-          ))}
-        </svg>
+      <div className="flex justify-center gap-2 w-full">
+        {glyphs.map((strokes, g) => {
+          const before = glyphs.slice(0, g).flat().length;
+          return (
+            <div key={g} className="rounded-2xl bg-muted/20 border border-border p-2 min-w-0">
+              <svg
+                viewBox="0 0 109 109"
+                width={192}
+                height={192}
+                xmlns="http://www.w3.org/2000/svg"
+                className="block max-w-full h-auto"
+              >
+                {strokes.map((d, i) => {
+                  const position = before + i;
+                  return (
+                    <StrokePath
+                      key={i}
+                      d={d}
+                      state={position < revealed ? (position === revealed - 1 ? 'active' : 'done') : 'future'}
+                      duration={STROKE_DURATION}
+                    />
+                  );
+                })}
+              </svg>
+            </div>
+          );
+        })}
       </div>
 
       <p className="text-xs text-muted-foreground">
         {revealed === 0
-          ? t.strokeCount(strokes.length)
+          ? t.strokeCount(strokeTotal)
           : allDone
           ? t.complete
-          : t.strokeProgress(revealed, strokes.length)}
+          : t.strokeProgress(revealed, strokeTotal)}
       </p>
 
       <div className="flex items-center gap-2">

@@ -2,9 +2,9 @@ import { useState, useCallback, useEffect } from 'react';
 import { Link } from 'wouter';
 import type { KanjiItem } from '../../../types/kanji';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
+import { useStrokes } from '../../../hooks/useStrokes';
 import { recordTracingPractice, getTracingPracticeMap, recordKanjiAttempt } from '../../../services/progress/progress.local';
 import { DrawingCanvas } from '../../kana/DrawingCanvas';
-import { fetchStrokes } from '../../../data/strokeData';
 import { MaterialIcon } from '../../ui/MaterialIcon';
 import { AnswerBar } from '../../practice/AnswerBar';
 import { useLocale, useStrings } from '../../../contexts/LocaleContext';
@@ -15,18 +15,14 @@ interface TracingModeProps {
 }
 
 export function TracingMode({ items }: TracingModeProps) {
-  const { current, next } = useKanaQueue(items);
+  const { current, currentIndex, next } = useKanaQueue(items);
   const [practiceMap, setPracticeMap] = useState(() => getTracingPracticeMap());
-  const [strokes, setStrokes] = useState<string[]>([]);
   const [hintRevealed, setHintRevealed] = useState(false);
   const t = useStrings();
   const copy = t.kanji.tracing;
   const { locale } = useLocale();
 
-  useEffect(() => {
-    if (!current?.character) return;
-    fetchStrokes(current.character).then(setStrokes);
-  }, [current]);
+  const { glyphs } = useStrokes(current?.character ?? '');
 
   useEffect(() => {
     setHintRevealed(false);
@@ -88,7 +84,7 @@ export function TracingMode({ items }: TracingModeProps) {
           )}
         </div>
 
-        <DrawingCanvas strokes={hintRevealed ? strokes : []} />
+        <DrawingCanvas key={currentIndex} guide={hintRevealed ? glyphs : []} />
       </div>
 
       <AnswerBar outcome={null} hint={copy.drawFromMemory}>
