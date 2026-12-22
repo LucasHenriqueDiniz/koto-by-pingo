@@ -1,4 +1,4 @@
-import { useLocation } from 'wouter';
+import { Link } from 'wouter';
 import { countQuestions, mockExams } from '../data/mockExams';
 import type { Section } from '../types/exams';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -21,7 +21,6 @@ const SECTION_ICONS: Record<Section['type'], MaterialIconName> = {
 };
 
 export function ExamsPage() {
-  const [, setLocation] = useLocation();
   const t = useStrings();
   const { locale } = useLocale();
   const hub = t.exams.hub;
@@ -92,14 +91,13 @@ export function ExamsPage() {
                       <span className="font-black text-foreground">{exam.estimatedMinutes}{hub.totalMinutesUnit}</span>
                       <span className="ml-auto">{questionCount}{t.exams.questionsUnit(questionCount)}</span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setLocation(`/simulados/${exam.slug}`)}
+                    <Link
+                      href={`/simulados/${exam.slug}`}
                       className={`pg-btn pg-btn-block ${recommended ? 'pg-btn-primary' : 'pg-btn-sky'}`}
                     >
                       {hub.startNow}
                       <MaterialIcon name="arrow_forward" size={20} />
-                    </button>
+                    </Link>
                   </div>
                 );
               })}
