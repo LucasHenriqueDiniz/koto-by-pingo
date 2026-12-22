@@ -49,6 +49,11 @@ export const common: typeof source = {
   speech: {
     noVoice: 'This device could not speak Japanese. Install the Japanese voice in its text-to-speech settings and try again.',
   },
+  progressNotSaved: {
+    title: 'Your progress is not being saved',
+    description:
+      "We couldn't save your last answer, usually because there is no space left. What was already saved is still here. Free up space on your device and open Pingo Japonês again. Don't clear this site's data: that erases your progress.",
+  },
   editorial: {
     tocLabel: 'On this page',
   },

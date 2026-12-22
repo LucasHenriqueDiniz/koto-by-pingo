@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import type { KanaItem } from '../../../types/kana';
 import { useKanaTrainer } from '../../../hooks/useKanaTrainer';
 import { KanaInput } from '../KanaInput';
@@ -29,15 +29,12 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
     submit,
     next,
     skip,
-    endSession,
   } = useKanaTrainer(items);
 
   const [inputValue, setInputValue] = useState('');
   const strings = useStrings();
   const t = strings.kana;
   const p = strings.practice;
-
-  useEffect(() => () => endSession(), [endSession]);
 
   const handleSubmit = useCallback(() => {
     if (!inputValue.trim()) return;

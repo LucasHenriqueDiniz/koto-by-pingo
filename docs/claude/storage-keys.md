@@ -2,20 +2,32 @@
 
 `resetAllProgress()` clears every `koto:` key, preferences included.
 
-**Progress** (`services/progress/progress.local.ts`)
+**Progress** (`services/progress/progress.local.ts`, written through `progress.storage.ts`)
 
 | Key | Content |
 |-----|---------|
-| `kana_progress` | `{ attempts: KanaAttemptRecord[], lastUpdated }` |
+| `kana_progress` | `{ attempts: KanaAttemptRecord[], lastUpdated, archive? }`: the latest 5,000 attempts, and the totals of the older ones (below) |
 | `kanji_progress` | `KanjiProgress`, same shape |
-| `vocab_progress` | `{ attempts: VocabAttemptRecord[], lastUpdated }` (aggregate) |
+| `vocab_progress` | `{ attempts: VocabAttemptRecord[], lastUpdated, archive? }` (aggregate), same shape |
 | `word_progress` | `Record<wordId, WordProgressRecord>` (per word) |
 | `exam_attempts` | `ExamAttemptRecord[]` |
-| `sessions` | `StudySessionRecord[]` |
+| `sessions` | `StudySessionRecord[]`, the latest 2,000. One row per session, told apart by `module` + `startedAt`: a drill writes its row again on every answer |
+| `study_days` | `Record<YYYY-MM-DD, number>`, local days: answers of the lesson quizzes and the JLPT lists, which keep no dated answer. Read it through `getStudyDays()`, which adds the attempts and the mock exams by their own dates; the streak, the week and the calendar come from there |
 | `tracing_practice` | `Record<kanaId, number>`: times "mark as practised" was hit |
 | `remote_sync` | the id of the user whose account this browser last sent a copy to. `true` in browsers that sent one before December 2026: nobody knows to which account |
 | `review_cards` | `Record<cardId, ReviewCard>`: spaced review of the JLPT lists (`services/review/`). Ids are `w:<level>:<word id>` (a few JMdict entries are on two levels) and `k:<kanji>`; a card is `{ box, due, seen, lapses }`, `due` a local `YYYY-MM-DD`. Not synced to the account |
 | `path_progress` | `Record<stepId, PathStepRecord>`: best quiz score, first completion and tested-out flag per step of the path (`/trilha`). Kana steps store nothing here unless tested out; their state comes from `kana_progress`. Not synced to the account |
+
+Writing progress:
+
+- `saveProgress` (or `addAttempt` for the three histories), never `storageSet`: when the browser has no
+  room it shrinks the history and tries again, and if that fails the app warns the learner, once per visit.
+- **`archive`** is `{ items: Record<id, [answered, right, skipped]>, days: Record<YYYY-MM-DD, attempts> }`.
+  Read the history through `tallyItems` and `attemptDays` (`history.ts`), which count both parts; a loop
+  over `attempts` alone misses the older ones. An archived attempt no longer goes to the account.
+- A tab may still be open on the previous version, which reads an object, changes the part it knows and
+  writes it all back. So a format change adds an optional field, never replaces a shape, and what leaves
+  one part of an object enters the other in the same write.
 
 **Settings** (`services/settings/settings.local.ts`)
 

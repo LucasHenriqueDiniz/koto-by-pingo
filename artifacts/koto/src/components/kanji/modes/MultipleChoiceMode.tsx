@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import type { KanjiItem } from '../../../types/kanji';
 import { kanji as allKanji } from '../../../data/kanji';
 import { shuffle } from '../../../utils/scoring';
@@ -15,14 +15,12 @@ interface MultipleChoiceModeProps {
 }
 
 export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
-  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
+  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue(items, 'kanji');
   /** Id of the kanji whose meaning was picked. */
   const [selected, setSelected] = useState<string | null>(null);
   const t = useStrings();
   const copy = t.kanji.multipleChoice;
   const { locale } = useLocale();
-
-  useEffect(() => () => endSession('kanji'), [endSession]);
 
   /** The current kanji plus three of its level whose meaning reads differently in this locale. */
   const options = useMemo<KanjiItem[]>(() => {

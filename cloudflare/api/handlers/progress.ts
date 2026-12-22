@@ -1,7 +1,7 @@
 import type { Env } from '../types';
 import type { SyncPayload } from '../schemas';
-import { jsonResponse } from '../cors';
-import { generateId } from '../id';
+import { jsonResponse } from '../cors.ts';
+import { generateId } from '../id.ts';
 
 export async function getProgress(env: Env, userId: string, origin: string | null): Promise<Response> {
   const [summary, wordProgress, kanaAttempts, exams, sessions] = await Promise.all([
@@ -70,8 +70,9 @@ function stableIds(userId: string): (...key: string[]) => string {
 }
 
 /**
- * Stores a client's history. Safe to repeat: a record that is already stored stays as it is, and
- * the summary is counted from the stored rows, in the same transaction that adds them.
+ * Stores a client's history. Safe to repeat: a record that is already stored stays as it is, except that
+ * a session or a word's totals may grow, and the summary is counted from the stored rows, in the same
+ * transaction that adds them.
  */
 export async function syncProgress(env: Env, userId: string, origin: string | null, body: SyncPayload): Promise<Response> {
   const now = new Date().toISOString();
@@ -149,8 +150,13 @@ export async function syncProgress(env: Env, userId: string, origin: string | nu
   for (const session of sessions) {
     statements.push(
       env.DB.prepare(
+        // A drill can be sent while it is still running; the longer version of the same session wins.
         `INSERT INTO study_sessions (id, user_id, module, started_at, ended_at, items_count, correct_count) VALUES (?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(id) DO NOTHING`,
+         ON CONFLICT(id) DO UPDATE SET
+           ended_at = excluded.ended_at,
+           items_count = excluded.items_count,
+           correct_count = excluded.correct_count
+         WHERE excluded.items_count > study_sessions.items_count`,
       ).bind(
         sessionRowId(session.module, session.startedAt),
         userId,

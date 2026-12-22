@@ -53,7 +53,7 @@ export const app: typeof source = {
       wordsSeen: count => `${count} seen so far`,
       attemptsUnit: attempts,
       thisWeek: 'This week',
-      weekScope: 'Kana + kanji + vocabulary',
+      weekScope: 'All practice',
     },
     kanaMastery: {
       title: 'Kana mastery',
@@ -76,6 +76,7 @@ export const app: typeof source = {
       title: 'Up next for review',
       seeAll: 'See all →',
       none: 'No tricky kana right now. Nice work!',
+      noKanaYet: 'Practise kana, and the ones you miss most show up here.',
     },
     calendar: {
       title: 'Activity calendar',

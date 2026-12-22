@@ -59,7 +59,7 @@ export const app = {
       /** Unit next to this week's attempt count. */
       attemptsUnit: attempts,
       thisWeek: 'Esta semana',
-      weekScope: 'Kana + kanji + vocabulário',
+      weekScope: 'Todos os treinos',
     },
     kanaMastery: {
       title: 'Domínio de Kana',
@@ -84,6 +84,8 @@ export const app = {
       title: 'Próximas revisões',
       seeAll: 'Ver todas →',
       none: 'Nenhum kana difícil agora. Bom trabalho!',
+      /** Before the first kana answer, when "no hard kana" would be praise for nothing. */
+      noKanaYet: 'Treine kana, e os que você mais errar aparecem aqui.',
     },
     calendar: {
       title: 'Calendário de atividade',

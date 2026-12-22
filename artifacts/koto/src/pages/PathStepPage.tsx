@@ -52,8 +52,8 @@ export function PathStepPage() {
   const position = steps.findIndex(s => s.step.id === step.id);
   const next = steps[position + 1];
 
-  const handleQuizFinish = (score: number) => {
-    recordPathQuiz(step.id, score);
+  const handleQuizFinish = (score: number, questions: number) => {
+    recordPathQuiz(step.id, score, questions);
     refresh();
   };
 
@@ -126,7 +126,7 @@ export function PathStepPage() {
             <h2 id="path-quiz-heading" className="pg-panel-title">
               {t.quiz.heading}
             </h2>
-            <LessonQuiz key={step.id} questions={step.quiz} onFinish={handleQuizFinish} />
+            <LessonQuiz key={step.id} questions={step.quiz} onFinish={score => handleQuizFinish(score, step.quiz.length)} />
           </section>
         </>
       )}

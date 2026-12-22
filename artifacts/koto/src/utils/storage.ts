@@ -10,11 +10,13 @@ export function storageGet<T>(key: string): T | null {
   }
 }
 
-export function storageSet<T>(key: string, value: T): void {
+/** False when the browser refused: the site's storage is full or blocked. The old value is still there. */
+export function storageSet<T>(key: string, value: T): boolean {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    return true;
   } catch {
-    // silently fail if storage is full
+    return false;
   }
 }
 

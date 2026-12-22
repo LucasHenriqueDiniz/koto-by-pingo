@@ -1,9 +1,21 @@
 import type { KanaGroup, KanaTrainingMode } from '../../types/kana';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../../types/kanji';
 
+/**
+ * What is left of the oldest attempts once a history has too many: totals, no longer single answers
+ * (`foldAttempts` in history.ts). Readers add it to `attempts`; an object without it has the whole history listed.
+ */
+export interface AttemptArchive {
+  /** Item id → [answered, right, skipped]. */
+  items: Record<string, [attempts: number, correct: number, skipped: number]>;
+  /** Local day (YYYY-MM-DD) → attempts, skips included. */
+  days: Record<string, number>;
+}
+
 export interface KanaProgress {
   attempts: KanaAttemptRecord[];
   lastUpdated: string;
+  archive?: AttemptArchive;
 }
 
 export interface KanaAttemptRecord {
@@ -35,6 +47,7 @@ export interface KanaCharacterStats {
 export interface KanjiProgress {
   attempts: KanjiAttemptRecord[];
   lastUpdated: string;
+  archive?: AttemptArchive;
 }
 
 export interface KanjiAttemptRecord {
@@ -66,6 +79,7 @@ export interface KanjiCharacterStats {
 export interface VocabProgress {
   attempts: VocabAttemptRecord[];
   lastUpdated: string;
+  archive?: AttemptArchive;
 }
 
 export interface VocabAttemptRecord {

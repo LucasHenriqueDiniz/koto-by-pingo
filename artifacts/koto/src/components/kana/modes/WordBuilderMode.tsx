@@ -45,7 +45,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
     return filtered.length > 0 ? filtered : kanaWords;
   }, [ids]);
 
-  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue<KanaWord>(availableWords);
+  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue<KanaWord>(availableWords);
 
   const [blocks, setBlocks] = useState<BlockItem[]>([]);
   const [selected, setSelected] = useState<BlockItem[]>([]);
@@ -56,8 +56,6 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
   const p = strings.practice;
   const { locale } = useLocale();
   const title = useFeedbackTitle(feedback === 'idle' ? null : feedback, sessionTotal);
-
-  useEffect(() => () => endSession(), [endSession]);
 
   useEffect(() => {
     if (current) {
