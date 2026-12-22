@@ -11,6 +11,7 @@
 | `vocab_progress` | `{ attempts: VocabAttemptRecord[], lastUpdated, archive? }` (aggregate), same shape |
 | `word_progress` | `Record<wordId, WordProgressRecord>` (per word) |
 | `exam_attempts` | `ExamAttemptRecord[]` |
+| `exams_in_progress` | `Record<examId, ExamInProgress>`: the mock exams left halfway, one run each: `{ mode, startedAt, savedAt, seconds, position, answers }`, with `position` and the keys of `answers` as `<section id>/<question id>`. Stored on every answer and change of question, and `seconds` when the page goes away. It goes when the result is stored in `exam_attempts`, or when a new start of the same exam has its first answer. Read and written by `services/exams/inProgress.local.ts` only. Not synced to the account |
 | `sessions` | `StudySessionRecord[]`, the latest 2,000. One row per session, told apart by `module` + `startedAt`: a drill writes its row again on every answer |
 | `study_days` | `Record<YYYY-MM-DD, number>`, local days: answers of the lesson quizzes and the JLPT lists, which keep no dated answer. Read it through `getStudyDays()`, which adds the attempts and the mock exams by their own dates; the streak, the week and the calendar come from there |
 | `tracing_practice` | `Record<kanaId, number>`: times "mark as practised" was hit |

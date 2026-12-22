@@ -2,6 +2,9 @@
 export const common = {
   confirmLeaveSession:
     'Você tem um treino em andamento. Sair agora vai descartar o progresso desta sessão. Deseja continuar?',
+  /** The same question when the session is stored as it goes: a mock exam. */
+  confirmLeaveKeptSession:
+    'Quer sair agora? Suas respostas ficam guardadas neste navegador, e você pode continuar de onde parou.',
   nav: {
     home: 'Início',
     path: 'Trilha',

@@ -3,6 +3,8 @@ import type { common as source } from '../pt-BR/common';
 export const common: typeof source = {
   confirmLeaveSession:
     'You have a training session in progress. Leaving now discards this session\'s progress. Do you want to continue?',
+  confirmLeaveKeptSession:
+    'Leave now? Your answers are kept in this browser, and you can continue where you left off.',
   nav: {
     home: 'Home',
     path: 'Path',

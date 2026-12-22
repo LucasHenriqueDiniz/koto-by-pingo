@@ -53,6 +53,9 @@ export const exams: typeof source = {
     },
     startTimed: 'Timed mock exam',
     startPractice: 'Free practice, untimed',
+    inProgressTitle: 'Exam in progress',
+    resume: 'Continue',
+    startOver: 'Or start over. The saved answers are deleted.',
     coverageTitle: 'What\'s covered',
     aboutMinutes: (minutes: number) => ` · about ${minutes} min`,
     howItWorksTitle: 'How it works',
@@ -61,6 +64,7 @@ export const exams: typeof source = {
       'Free practice has no clock. Use it to study calmly, reading every explanation.',
       'Once you pick an option, the right answer and its explanation show up right away. You can go back to earlier questions and switch sections with the tabs.',
       'At the end, the results show your score for each section and go over every question, with your answer, the right one and why.',
+      'If you leave halfway, your answers are kept in this browser. Come back here and choose "Continue".',
       'Your result is saved in this browser and shows up in the history on the mock exams page.',
     ],
     disclaimer:
@@ -68,7 +72,7 @@ export const exams: typeof source = {
   },
   session: {
     title: (level: string) => `Mock exam · ${level}`,
-    quit: 'Quit',
+    quit: 'Leave',
     practiceBanner: 'Free practice — no time limit',
     sectionQuestions: (count: number) => `${count} ${count === 1 ? 'question' : 'questions'} in this section`,
     position: (current: number, total: number) => `Question ${current} of ${total}`,

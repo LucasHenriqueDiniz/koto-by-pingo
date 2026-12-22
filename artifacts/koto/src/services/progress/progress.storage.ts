@@ -26,6 +26,7 @@ export const KEYS = {
   VOCAB: 'vocab_progress',
   WORD_PROGRESS: 'word_progress',
   EXAMS: 'exam_attempts',
+  EXAMS_IN_PROGRESS: 'exams_in_progress',
   SESSIONS: 'sessions',
   STUDY_DAYS: 'study_days',
   TRACING: 'tracing_practice',

@@ -45,10 +45,13 @@ on every size. `/` uses the shell without the side navigation (`<AppLayout sideN
 outside it.
 
 While a session is active (`useRegisterActiveSession`), the sidebar collapses, the footer hides and the nav asks
-before leaving. A session that takes the whole page registers with `{ focus: true }`: on a phone the shell then
+before leaving. A session that is stored as it goes registers with `{ kept: true }`, as the mock exam does: the
+question then says that the answers are kept, and closing the tab asks nothing.
+
+A session that takes the whole page registers with `{ focus: true }`: on a phone the shell then
 hides the top bar and the tab bar (`data-focus` on its root), the page renders a `<SessionBar>` in their place,
 and the answer bar is fixed to the bottom of the screen. The trainers, the vocabulary modes, the JLPT study
-rounds and the placement test do; a practice inside a page (a lesson's quiz, a kana step) does not.
+rounds, the mock exams and the placement test do; a practice inside a page (a lesson's quiz, a kana step) does not.
 
 ## Progress criteria
 

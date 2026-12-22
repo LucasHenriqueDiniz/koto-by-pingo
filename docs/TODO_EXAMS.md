@@ -10,6 +10,7 @@
 - Four sections in each: vocabulary, kana/kanji, grammar and reading
 - A result screen with per-question review and explanations
 - Attempts saved in localStorage, listed in the history on `/simulados` with date, score and time
+- An exam left halfway is kept, and its page offers to continue it (`hooks/useExamRun.ts`)
 
 ---
 

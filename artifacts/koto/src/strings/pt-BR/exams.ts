@@ -64,6 +64,10 @@ export const exams = {
     },
     startTimed: 'Simulado cronometrado',
     startPractice: 'Treino livre, sem tempo',
+    inProgressTitle: 'Simulado em andamento',
+    resume: 'Continuar',
+    /** Above the two start buttons, when there is an exam to continue. */
+    startOver: 'Ou comece de novo. As respostas guardadas são apagadas.',
     coverageTitle: 'O que cai',
     /** Follows a section's question count. */
     aboutMinutes: (minutes: number) => ` · cerca de ${minutes} min`,
@@ -73,6 +77,7 @@ export const exams = {
       'No treino livre não há relógio. Use para estudar com calma, lendo cada explicação.',
       'Depois de escolher uma alternativa, a resposta certa e a explicação aparecem na hora. Você pode voltar às questões anteriores e trocar de seção pelas abas.',
       'No fim, o resultado mostra o acerto por seção e revê cada questão, com a sua resposta, a correta e o porquê.',
+      'Se você sair no meio, suas respostas ficam guardadas neste navegador. Volte aqui e escolha "Continuar".',
       'O resultado fica salvo neste navegador e aparece no histórico da página de simulados.',
     ],
     disclaimer:
@@ -80,7 +85,7 @@ export const exams = {
   },
   session: {
     title: (level: string) => `Simulado · ${level}`,
-    quit: 'Abandonar',
+    quit: 'Sair',
     practiceBanner: 'Treino livre — sem limite de tempo',
     sectionQuestions: (count: number) => `${count} ${count === 1 ? 'questão' : 'questões'} nesta seção`,
     position: (current: number, total: number) => `Questão ${current} de ${total}`,

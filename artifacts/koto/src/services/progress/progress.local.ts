@@ -458,12 +458,12 @@ export function getExamAttempts(): ExamAttemptRecord[] {
   return storageGet<ExamAttemptRecord[]>(KEYS.EXAMS) ?? [];
 }
 
-export function saveExamAttempt(attempt: Omit<ExamAttemptRecord, 'id'>): ExamAttemptRecord {
+/** Null when the browser had no room for it. */
+export function saveExamAttempt(attempt: Omit<ExamAttemptRecord, 'id'>): ExamAttemptRecord | null {
   const attempts = getExamAttempts();
   const full: ExamAttemptRecord = { ...attempt, id: generateId() };
   attempts.push(full);
-  saveProgress(KEYS.EXAMS, attempts);
-  return full;
+  return saveProgress(KEYS.EXAMS, attempts) ? full : null;
 }
 
 // ---------- SESSIONS ----------
