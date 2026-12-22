@@ -104,6 +104,8 @@ Things on one screen that would read or sound the same (two "zu" tiles, お and 
 accepted. `pickDistinct` (`utils/rounds.ts`) picks a round or the wrong options without them.
 
 Vocabulary modes are the four in `VocabularyTrainingMode`, one component each in `components/vocabulary/`.
+They practise exactly the words of the filter (`wordsInScope`, `utils/words.ts`), which can be one or none, so a quiz takes
+its wrong options from the whole vocabulary.
 
 ### Practice screens
 

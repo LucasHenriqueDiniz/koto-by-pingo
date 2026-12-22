@@ -86,7 +86,7 @@ export const vocabulary: typeof source = {
     sessionScore: (correct, total) => `${correct}/${total} correct this session`,
     wordCount: count => `${count} ${plural(count, 'word', 'words')}`,
     translationHint: 'Show the translation as a hint',
-    noWords: 'No words found for this filter.',
+    noWords: 'No words match these filters. Pick another scope or category.',
     config: {
       title: 'Settings',
       description: 'Choose which words go into practice',
