@@ -52,6 +52,12 @@ export const common = {
   speech: {
     noVoice: 'Este aparelho não conseguiu falar em japonês. Instale a voz japonesa nas configurações de conversão de texto em voz e tente de novo.',
   },
+  /** The browser refused to store an answer (hooks/useProgressNotSavedNotice.ts). Never suggest clearing the site's data. */
+  progressNotSaved: {
+    title: 'Seu progresso não está sendo salvo',
+    description:
+      'Não deu para gravar sua última resposta, em geral por falta de espaço. O que já estava salvo continua aqui. Libere espaço no aparelho e abra o Pingo Japonês de novo. Não limpe os dados do site: isso apaga seu progresso.',
+  },
   /** About, privacy, terms, contact and credits (components/ui/EditorialPage.tsx). */
   editorial: {
     tocLabel: 'Nesta página',

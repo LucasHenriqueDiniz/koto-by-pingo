@@ -6,6 +6,7 @@ import { useStrings } from '../../contexts/LocaleContext';
 import { usePlatform } from '../../contexts/PlatformContext';
 
 interface SyncProgressBannerProps {
+  /** Whether there is anything the copy takes (`hasProgressToSync`). */
   hasLocalProgress: boolean;
 }
 

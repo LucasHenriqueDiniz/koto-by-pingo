@@ -35,6 +35,7 @@ import {
   getActivityHeatmap,
   getWeakKana,
 } from '../services/progress/progress.local';
+import { hasProgressToSync } from '../services/progress/progress.remote';
 import type { KanaScript } from '../types/kana';
 import type { KanjiJlptLevel } from '../types/kanji';
 
@@ -65,7 +66,7 @@ export function DashboardPage() {
     refresh();
   }, [refresh]);
 
-  const isEmpty = summary.totalAttempts === 0 && summary.examsCompleted === 0;
+  const isEmpty = !summary.hasStudied;
 
   const basicKana = useMemo(() => getKanaByGroup(getKanaByScript(kanaSet), 'basic'), [kanaSet]);
   const statsMap = getKanaStatsMap();
@@ -123,7 +124,7 @@ export function DashboardPage() {
 
       <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
         <div className="pg-hub-main">
-          <SyncProgressBanner hasLocalProgress={!isEmpty} />
+          <SyncProgressBanner hasLocalProgress={hasProgressToSync()} />
 
           {/* The four numbers. */}
           <section className="grid grid-cols-2 xl:grid-cols-4 gap-3" aria-label={t.title}>
@@ -345,7 +346,7 @@ export function DashboardPage() {
               </Link>
             </div>
             {nextReviews.length === 0 ? (
-              <p className="text-[14px] font-semibold text-(--color-text-secondary)">{t.reviews.none}</p>
+              <p className="text-[14px] font-semibold text-(--color-text-secondary)">{summary.kanaStats.seen > 0 ? t.reviews.none : t.reviews.noKanaYet}</p>
             ) : (
               <ul className="grid gap-2">
                 {nextReviews.map(k => {

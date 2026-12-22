@@ -39,6 +39,7 @@ import { useEffect } from 'react';
 import { applyTheme } from './services/settings/settings.local';
 import { ActiveSessionProvider } from './contexts/ActiveSessionContext';
 import { usePlatform } from './contexts/PlatformContext';
+import { useProgressNotSavedNotice } from './hooks/useProgressNotSavedNotice';
 
 const queryClient = new QueryClient();
 
@@ -121,6 +122,7 @@ function App({ ssrPath }: AppProps = {}) {
   useEffect(() => {
     applyTheme();
   }, []);
+  useProgressNotSavedNotice();
 
   return (
     <QueryClientProvider client={queryClient}>

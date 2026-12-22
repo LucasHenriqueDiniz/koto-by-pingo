@@ -67,6 +67,10 @@ Each module has its own set in `services/progress/progress.local.ts`, with paral
 Extend the matching set rather than computing a classification in a component. A word attempt also records a
 `WeakReason` (`reading`, `meaning`, `listening`, `typing`), which the training mode decides.
 
+Every kind of practice counts for the streak, the week and the calendar (`getStudyDays`). Recording an attempt or a
+mock exam is enough; a drill that stores no dated answer calls `recordStudy(answers)`, as the lesson quiz and the JLPT
+lists do.
+
 ## Kana and kanji modules
 
 Both have the same six pages: hub, `aprender` (reference table), `treinar` (mode selector, filters, training),

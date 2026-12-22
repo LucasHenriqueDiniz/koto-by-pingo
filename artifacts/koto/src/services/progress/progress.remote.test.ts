@@ -53,3 +53,17 @@ describe('syncProgressToRemote', () => {
     expect((await syncProgressToRemote(token)).synced).toEqual({ kana: 35, words: 12, exams: 1, sessions: 6 });
   });
 });
+
+describe('hasProgressToSync', () => {
+  it.each<[boolean, (keyof typeof weekOfPractice)[]]>([
+    [true, ['koto:kana_progress']],
+    [true, ['koto:word_progress']],
+    [true, ['koto:exam_attempts']],
+    [true, ['koto:sessions']],
+    [false, ['koto:kanji_progress', 'koto:path_progress', 'koto:review_cards']],
+    [false, []],
+  ])('is %s when all there is is %j', async (expected, keys) => {
+    const content = Object.fromEntries(keys.map(key => [key, weekOfPractice[key]]));
+    expect((await open(content)).hasProgressToSync()).toBe(expected);
+  });
+});

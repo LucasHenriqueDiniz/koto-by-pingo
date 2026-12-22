@@ -46,7 +46,7 @@ async function authedFetch(path: string, getToken: GetToken, init: RequestInit =
 }
 
 /**
- * Kana attempts, or sessions, per request. The local history has no limit, the Worker refuses
+ * Kana attempts, or sessions, per request. The local history has thousands of each, the Worker refuses
  * more than 10,000 in one request, and the free Workers plan stops a request after 10 ms of CPU: 500
  * kana attempts take about 3 ms, 2,000 about 10.
  */
@@ -66,9 +66,23 @@ function splitRows<T>(rows: T[], timeOf: (row: T) => string): T[][] {
   return parts;
 }
 
+/** Whether this device has anything `syncProgressToRemote` sends. Kanji, the path and the JLPT lists are not part of it. */
+export function hasProgressToSync(): boolean {
+  return (
+    getKanaProgress().attempts.length > 0 ||
+    getWordProgress().length > 0 ||
+    getExamAttempts().length > 0 ||
+    getSessions().length > 0
+  );
+}
+
 /**
- * Pushes all local progress (kana, vocabulary, mock exams, sessions) to the user's Clerk account.
+ * Pushes the local progress (kana, vocabulary, mock exams, sessions) to the user's Clerk account.
  * If it fails halfway, calling it again is safe: the Worker skips what it already has.
+ *
+ * Only what is still listed one by one goes. The device keeps the latest 5,000 kana attempts and 2,000
+ * sessions (`KEEP` in progress.storage.ts), so an answer older than that which was never sent stays on
+ * this device, as part of its totals.
  */
 export async function syncProgressToRemote(getToken: GetToken, profile?: { displayName?: string; email?: string }): Promise<SyncResult> {
   const [firstKana = [], ...moreKana] = splitRows(getKanaProgress().attempts, attempt => attempt.timestamp);

@@ -1,4 +1,5 @@
-import { storageGet, storageSet } from '../../utils/storage';
+import { storageGet } from '../../utils/storage';
+import { recordStudy, saveProgress } from '../progress/progress.storage';
 import type { ReviewCard } from './leitner';
 import type { JlptListLevel } from '../../types/jlpt';
 
@@ -22,7 +23,8 @@ export function getReviewCards(): Record<string, ReviewCard> {
   return storageGet<Record<string, ReviewCard>>(KEY) ?? {};
 }
 
-/** Writes the given cards over the stored ones; other cards are kept. */
+/** Writes the cards just answered over the stored ones, other cards are kept, and counts the answers in today's study. */
 export function saveReviewCards(updates: Record<string, ReviewCard>): void {
-  storageSet(KEY, { ...getReviewCards(), ...updates });
+  saveProgress(KEY, { ...getReviewCards(), ...updates });
+  recordStudy(Object.keys(updates).length);
 }
