@@ -12,13 +12,16 @@ import type { KanaItem, KanaTrainingMode } from '../../types/kana';
 import type { KanaStep } from '../../types/path';
 
 const PRACTICE_MODES = ['multiple_choice', 'typing', 'listening'] as const satisfies readonly KanaTrainingMode[];
-type PracticeMode = (typeof PRACTICE_MODES)[number];
+export type PracticeMode = (typeof PRACTICE_MODES)[number];
 
 /** How often the mastered count refreshes while practising: the modes write attempts straight to storage. */
 const REFRESH_MS = 2000;
 
 interface KanaStepContentProps {
   step: KanaStep;
+  /** Held by the page, so the chosen mode outlives the step. */
+  mode: PracticeMode;
+  onModeChange: (mode: PracticeMode) => void;
   /** Called while practising, so the page can re-read the step's status. */
   onProgress: () => void;
 }
@@ -84,7 +87,7 @@ function KanaTile({ item, onStrokes }: { item: KanaItem; onStrokes: (item: KanaI
 }
 
 /** A kana step: introduction, the characters with mnemonics and strokes, then practice on just these kana. */
-export function KanaStepContent({ step, onProgress }: KanaStepContentProps) {
+export function KanaStepContent({ step, mode, onModeChange, onProgress }: KanaStepContentProps) {
   const t = useStrings().path.step;
   const items = useMemo(() => {
     const byId = new Map(allKana.map(k => [k.id, k]));
@@ -95,7 +98,6 @@ export function KanaStepContent({ step, onProgress }: KanaStepContentProps) {
 
   const [strokeItem, setStrokeItem] = useState<KanaItem | null>(null);
   const [practising, setPractising] = useState(false);
-  const [mode, setMode] = useState<PracticeMode>('multiple_choice');
 
   useRegisterActiveSession(practising);
 
@@ -147,7 +149,7 @@ export function KanaStepContent({ step, onProgress }: KanaStepContentProps) {
               type="button"
               role="tab"
               aria-selected={mode === m}
-              onClick={() => setMode(m)}
+              onClick={() => onModeChange(m)}
               className="pg-chip cursor-pointer"
               data-tone={mode === m ? 'sky' : undefined}
               data-testid={`path-mode-${m}`}

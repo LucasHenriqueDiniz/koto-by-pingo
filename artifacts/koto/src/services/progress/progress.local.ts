@@ -695,11 +695,14 @@ export function resetAllProgress(): void {
 }
 
 // ---------- REMOTE SYNC ----------
-/** Whether local progress has already been pushed to the cloud account (D1). */
-export function hasSyncedToRemote(): boolean {
-  return storageGet<boolean>(KEYS.REMOTE_SYNC) ?? false;
+/**
+ * Whether this browser already sent a copy of the progress to this user's account (D1). Until December 2026 the
+ * key held `true`, with no word on whose account it was: that counts as not sent, and sending again is harmless.
+ */
+export function hasSyncedToRemote(userId: string): boolean {
+  return storageGet<string | boolean>(KEYS.REMOTE_SYNC) === userId;
 }
 
-export function markSyncedToRemote(): void {
-  storageSet(KEYS.REMOTE_SYNC, true);
+export function markSyncedToRemote(userId: string): void {
+  storageSet(KEYS.REMOTE_SYNC, userId);
 }

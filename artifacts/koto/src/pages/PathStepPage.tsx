@@ -5,7 +5,7 @@ import { Sticker } from '../components/practice/Sticker';
 import { AdSlot } from '../components/ads/AdSlot';
 import { LessonBlocks } from '../components/path/LessonBlocks';
 import { LessonQuiz } from '../components/path/LessonQuiz';
-import { KanaStepContent } from '../components/path/KanaStepContent';
+import { KanaStepContent, type PracticeMode } from '../components/path/KanaStepContent';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { allPathSteps, findPathStep, stepHref } from '../data/path';
@@ -27,6 +27,7 @@ export function PathStepPage() {
   // Bumped when a quiz ends or practice records attempts, so the status below is read again.
   const [revision, setRevision] = useState(0);
   const refresh = useCallback(() => setRevision(r => r + 1), []);
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>('multiple_choice');
   const status = useMemo(
     () => (found ? getPathStepStatuses([found.step])[found.step.id] : undefined),
     [found?.step, revision],
@@ -91,7 +92,13 @@ export function PathStepPage() {
 
       {step.kind === 'kana' ? (
         // The key closes a running practice when the step changes: its queue keeps the kana it opened with.
-        <KanaStepContent key={step.id} step={step} onProgress={refresh} />
+        <KanaStepContent
+          key={step.id}
+          step={step}
+          mode={practiceMode}
+          onModeChange={setPracticeMode}
+          onProgress={refresh}
+        />
       ) : (
         <>
           <LessonBlocks blocks={step.blocks} />
