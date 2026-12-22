@@ -111,12 +111,20 @@ export const app = {
     weekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
   },
   syncBanner: {
-    title: 'Sincronize seu progresso',
-    prompt: 'Você tem progresso salvo neste dispositivo. Deseja vinculá-lo à sua conta?',
-    error: 'Não foi possível sincronizar agora. Tente novamente.',
-    syncing: 'Sincronizando...',
+    title: 'Cópia do progresso na conta',
+    /** Before the first copy. */
+    prompt: 'Você pode guardar na sua conta uma cópia do progresso deste dispositivo.',
+    /** Once the account has a copy, which nothing updates by itself. */
+    promptAgain: 'Sua conta já tem uma cópia. O que você treinar depois só entra nela quando você enviar de novo.',
+    /** What the copy holds and what it does not do yet. */
+    scope:
+      'Vão kana, vocabulário, simulados e sessões de estudo. Kanji, trilha e listas JLPT ficam só neste dispositivo, e a cópia ainda não aparece em outro aparelho.',
+    done: 'Cópia enviada para a sua conta.',
+    error: 'Não foi possível enviar a cópia agora. Tente de novo.',
+    syncing: 'Enviando...',
     retry: 'Tentar de novo',
-    sync: 'Sincronizar',
+    sync: 'Enviar cópia',
+    syncAgain: 'Enviar de novo',
   },
   settings: {
     seoTitle: 'Configurações',
@@ -175,7 +183,7 @@ export const app = {
       title: 'Conta e dados',
       progressLink: 'Ver progresso e resetar dados',
       manage: 'Gerenciar conta',
-      signInToSync: 'Entrar para sincronizar',
+      signInToSync: 'Entrar para guardar uma cópia',
     },
     /** Only where the app shows AdMob ads: the Android app. */
     ads: {
@@ -213,17 +221,17 @@ export const app = {
     /** The X of the bar: back to the start without signing in. */
     back: 'Voltar sem entrar',
     seoTitle: 'Entrar',
-    seoDescription: 'Entre na sua conta do Pingo Japonês para sincronizar seu progresso de japonês.',
+    seoDescription: 'Entre na sua conta do Pingo Japonês para guardar uma cópia do seu progresso de japonês.',
     /** The hero headline, split by a line break. */
     heroLine1: 'Aprenda japonês',
     heroLine2: 'do jeito certo.',
     heroSubtitle: 'Kana, vocabulário e escuta — tudo em um só lugar.',
     features: {
       adaptive: 'Treinos adaptativos por nível',
-      progress: 'Progresso salvo na conta, em qualquer dispositivo',
+      progress: 'Cópia do seu progresso guardada na conta',
       listening: 'Treino de escuta e pronúncia',
     },
     optionalNote:
-      'Entrar é opcional — o Pingo Japonês funciona sem conta. Faça login apenas para sincronizar seu progresso entre dispositivos.',
+      'Entrar é opcional: o Pingo Japonês funciona sem conta. Com ela, você pode guardar uma cópia do seu progresso, que por enquanto não aparece em outro dispositivo.',
   },
 };
