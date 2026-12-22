@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { examSteps, gradeRun } from '../services/exams/examRun';
-import { getExamInProgress, removeExamInProgress, saveExamInProgress, saveExamTime } from '../services/exams/inProgress.local';
+import { followExamInProgress, getExamInProgress, removeExamInProgress, saveExamInProgress, saveExamTime } from '../services/exams/inProgress.local';
 import { saveExamAttempt } from '../services/progress/progress.local';
-import type { ExamInProgress } from '../services/progress/progress.types';
+import type { ExamAttemptRecord, ExamInProgress } from '../services/progress/progress.types';
 import type { Exam, ExamMode } from '../types/exams';
+import { generateId } from '../utils/scoring';
 
 interface FinishedExam {
   run: ExamInProgress;
-  attempt: ReturnType<typeof gradeRun>;
+  attempt: ExamAttemptRecord;
+  /** False when the browser had no room for the result: it is on screen, and not in the history. */
+  isSaved: boolean;
 }
 
 /**
@@ -26,11 +29,12 @@ export function useExamRun(exam: Exam) {
     setRun(next);
   };
 
-  const save = (next: ExamInProgress) => {
-    const saved = saveExamInProgress(exam, next);
-    show(saved.run);
-    setIsStored(saved.isStored);
+  const showStored = (stored: ReturnType<typeof saveExamInProgress>) => {
+    show(stored.run);
+    setIsStored(stored.isStored);
   };
+
+  const save = (next: ExamInProgress) => showStored(saveExamInProgress(exam, next));
 
   const isRunning = run !== null;
   const isTimed = run?.mode === 'timed';
@@ -51,9 +55,15 @@ export function useExamRun(exam: Exam) {
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') saveTime();
     };
+    // Another tab wrote: the same exam may be open there.
+    const onStorage = () => {
+      if (latest.current) showStored(followExamInProgress(exam, latest.current));
+    };
+    window.addEventListener('storage', onStorage);
     window.addEventListener('pagehide', saveTime);
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
+      window.removeEventListener('storage', onStorage);
       window.removeEventListener('pagehide', saveTime);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       // The Back button lands here.
@@ -61,11 +71,25 @@ export function useExamRun(exam: Exam) {
     };
   }, [isRunning, exam]);
 
+  /** Puts the result in the history. When it does not fit, the run stays, to be finished later. */
+  const saveResult = ({ run, attempt }: Pick<FinishedExam, 'run' | 'attempt'>): boolean => {
+    if (!saveExamAttempt(attempt)) return false;
+    removeExamInProgress(exam, run);
+    return true;
+  };
+
+  const retrySave = () => {
+    if (finished) setFinished({ ...finished, isSaved: saveResult(finished) });
+  };
+
+  const closeResult = () => setFinished(null);
+
   /** A new run. The one stored before stays until this one has an answer. */
   const start = (mode: ExamMode) => {
+    if (finished && !finished.isSaved) saveResult(finished);
     setFinished(null);
     setIsStored(false);
-    show({ mode, startedAt: new Date().toISOString(), savedAt: '', seconds: 0, position: examSteps(exam)[0].key, answers: {} });
+    show({ id: generateId(), mode, savedAt: '', seconds: 0, position: examSteps(exam)[0].key, answers: {} });
   };
 
   /** Goes on with the stored run; `shown` is the one on screen, in case another tab has just finished it. */
@@ -95,11 +119,11 @@ export function useExamRun(exam: Exam) {
     if (!latest.current) return;
     const last = saveExamInProgress(exam, latest.current).run;
     const attempt = gradeRun(exam, last);
-    // With no answer there is nothing to keep. And when the result did not fit, the run stays to be finished later.
-    if (attempt.answers.length > 0 && saveExamAttempt(attempt)) removeExamInProgress(exam, last);
-    setFinished({ run: last, attempt });
+    // With no answer there is nothing to keep.
+    const isSaved = attempt.answers.length === 0 || saveResult({ run: last, attempt });
+    setFinished({ run: last, attempt, isSaved });
     show(null);
   };
 
-  return { run, isStored, finished, start, resume, answer, moveTo, leave, finish };
+  return { run, isStored, finished, start, resume, answer, moveTo, leave, finish, retrySave, closeResult };
 }

@@ -18,7 +18,7 @@ export function examSteps(exam: Exam): ExamStep[] {
 }
 
 /** The attempt a finished run becomes: the same record goes to the result screen and to the history. */
-export function gradeRun(exam: Exam, run: ExamInProgress): Omit<ExamAttemptRecord, 'id'> {
+export function gradeRun(exam: Exam, run: ExamInProgress): ExamAttemptRecord {
   const answers = examSteps(exam).flatMap(({ key, question }) => {
     const selectedOptionId = run.answers[key];
     if (!selectedOptionId) return [];
@@ -26,6 +26,7 @@ export function gradeRun(exam: Exam, run: ExamInProgress): Omit<ExamAttemptRecor
   });
   const now = Date.now();
   return {
+    id: run.id,
     examId: exam.id,
     examSlug: exam.slug,
     startedAt: new Date(now - run.seconds * 1000).toISOString(),

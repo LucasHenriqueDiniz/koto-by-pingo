@@ -6,6 +6,8 @@ import { useStrings } from '../../contexts/LocaleContext';
 export interface Crumb {
   label: string;
   href?: string;
+  /** For a step at the address already open, where the link alone changes nothing. */
+  onClick?: () => void;
 }
 
 interface PageHeaderProps {
@@ -39,7 +41,7 @@ export function PageHeader({ title, description, crumbs, art, children }: PageHe
                   <Fragment key={`${crumb.label}-${i}`}>
                     {i > 0 && <li aria-hidden="true" className="text-[hsl(var(--text-secondary))]">›</li>}
                     <li>
-                      {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
+                      {crumb.href ? <Link href={crumb.href} onClick={crumb.onClick}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
                     </li>
                   </Fragment>
                 ))}

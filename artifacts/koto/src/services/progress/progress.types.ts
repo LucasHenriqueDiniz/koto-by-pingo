@@ -119,9 +119,9 @@ export interface ExamAttemptRecord {
 
 /** A mock exam that is being taken, as it is stored so it can go on after the page is gone. */
 export interface ExamInProgress {
+  /** Tells this run from another one of the same exam. The attempt it becomes takes it. */
+  id: string;
   mode: ExamMode;
-  /** Tells this run from another one of the same exam. */
-  startedAt: string;
   /** The last write of an answer or a position. A tab that finds another value here is behind another tab. */
   savedAt: string;
   /** Time on the clock, which only runs while the exam is open. Always 0 in a practice. */

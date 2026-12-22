@@ -117,12 +117,17 @@ export const exams = {
     correct: 'Corretas',
     incorrect: 'Incorretas',
     skipped: 'Puladas',
+    /** When the browser had no room for the result. */
+    notSaved:
+      'Este resultado não coube no navegador e não está no histórico. Libere espaço no aparelho e tente salvar de novo. Se você refizer o simulado antes disso, ele se perde.',
+    retrySave: 'Salvar de novo',
     bySectionTitle: 'Desempenho por seção',
     retake: 'Refazer simulado',
     back: 'Voltar',
     reviewTitle: 'Revisão das questões',
     /** Followed by the answer given. */
     yourAnswer: 'Sua resposta: ',
+    /** Also in place of the score of a section with no answer. */
     notAnswered: 'não respondida',
     /** Followed by the right answer. */
     correctAnswer: 'Correta: ',

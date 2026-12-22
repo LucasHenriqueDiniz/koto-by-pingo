@@ -102,6 +102,9 @@ export const exams: typeof source = {
     correct: 'Correct',
     incorrect: 'Incorrect',
     skipped: 'Skipped',
+    notSaved:
+      'This result did not fit in the browser and is not in your history. Free up space on your device and try saving again. If you retake the exam before that, it is lost.',
+    retrySave: 'Save again',
     bySectionTitle: 'Score by section',
     retake: 'Retake mock exam',
     back: 'Back',

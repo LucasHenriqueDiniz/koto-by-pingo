@@ -15,7 +15,7 @@ function runWith(mode: ExamMode, right: number, wrong = 0): ExamInProgress {
     const wrongOption = question.options.find(option => option.id !== question.correctOptionId)!;
     return [key, i < right ? question.correctOptionId : wrongOption.id];
   });
-  return { mode, startedAt: '2026-12-22T13:00:00.000Z', savedAt: '', seconds: 90, position: steps[0].key, answers: Object.fromEntries(answers) };
+  return { id: 'run', mode, savedAt: '', seconds: 90, position: steps[0].key, answers: Object.fromEntries(answers) };
 }
 
 describe('the score of a mock exam', () => {

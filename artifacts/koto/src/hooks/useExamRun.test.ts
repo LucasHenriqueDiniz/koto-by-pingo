@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getExamBySlug } from '../data/mockExams';
 import { examSteps, scoreAttempt } from '../services/exams/examRun';
-import { getExamInProgress, saveExamInProgress, saveExamTime } from '../services/exams/inProgress.local';
+import { followExamInProgress, getExamInProgress, saveExamInProgress, saveExamTime } from '../services/exams/inProgress.local';
 import { getExamAttempts } from '../services/progress/progress.local';
 import { FakeStorage, contentOf } from '../test/fakeStorage';
 import weekOfPractice from '../test/progress-2026-12.json';
@@ -137,7 +137,7 @@ describe('a mock exam left halfway', () => {
 
 describe('a mock exam whose questions changed since', () => {
   const stored = (position: string, answers: Record<string, string>) => ({
-    [KEY]: { [n5.id]: { mode: 'timed', startedAt: '2026-12-20T12:00:00.000Z', savedAt: '2026-12-20T12:05:00.000Z', seconds: 60, position, answers } },
+    [KEY]: { [n5.id]: { id: 'run', mode: 'timed', savedAt: '2026-12-20T12:05:00.000Z', seconds: 60, position, answers } },
   });
 
   it('goes on with what is still there, from the first question left to answer', () => {
@@ -210,12 +210,48 @@ describe('a mock exam open in two tabs', () => {
     ahead.finish();
     saveExamTime(n5, { ...left, seconds: 900 });
     expect(getExamInProgress(n5)).toBeNull();
+
+    // Going on in the tab left behind neither offers it again nor makes it two exams.
+    behind.answer('a');
+    behind.moveTo(steps[3].key);
+    expect(getExamInProgress(n5)).toBeNull();
+    behind.finish();
+    expect(getExamAttempts()).toMatchObject([{ id: left.id, answers: { length: 3 } }]);
+  });
+
+  it('keeps the first answer to a question answered in both', () => {
+    const one = openPage();
+    one.start('timed');
+    answer(one, 2);
+    const left = getExamInProgress(n5)!;
+    const other = openPage();
+    other.resume(left);
+    other.answer('a');
+    one.answer('b');
+    expect(getExamInProgress(n5)!.answers[steps[2].key]).toBe('a');
+  });
+
+  it('says that a run replaced by a new start is no longer stored, and keeps what is only on screen', () => {
+    const page = openPage();
+    page.start('timed');
+    answer(page, 3);
+    const run = getExamInProgress(n5)!;
+    expect(followExamInProgress(n5, run)).toEqual({ run, isStored: true });
+
+    // An answer that did not fit is on screen only.
+    const ahead = { ...run, answers: { ...run.answers, [steps[3].key]: 'b' } };
+    expect(followExamInProgress(n5, ahead)).toEqual({ run: ahead, isStored: false });
+
+    const again = openPage();
+    again.start('timed');
+    again.answer('a');
+    expect(followExamInProgress(n5, run)).toEqual({ run, isStored: false });
   });
 });
 
 it('a run is merged only with itself', () => {
-  const run = { mode: 'timed' as const, startedAt: '2026-12-22T13:00:00.000Z', savedAt: '', seconds: 10, position: steps[0].key, answers: { [steps[0].key]: 'a' } };
+  const run = { id: 'one', mode: 'timed' as const, savedAt: '', seconds: 10, position: steps[0].key, answers: { [steps[0].key]: 'a' } };
   saveExamInProgress(n5, run);
-  const other = { ...run, startedAt: '2026-12-22T14:00:00.000Z', seconds: 1, answers: { [steps[1].key]: 'b' } };
+  const other = { ...run, id: 'other', seconds: 1, answers: { [steps[1].key]: 'b' } };
   expect(saveExamInProgress(n5, other).run).toMatchObject({ seconds: 1, answers: { [steps[1].key]: 'b' } });
 });

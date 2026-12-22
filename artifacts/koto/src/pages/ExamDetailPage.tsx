@@ -211,7 +211,7 @@ export function ExamDetailPage() {
 }
 
 function ExamView({ exam }: { exam: Exam }) {
-  const { run, isStored, finished, start, resume, answer, moveTo, leave, finish } = useExamRun(exam);
+  const { run, isStored, finished, start, resume, answer, moveTo, leave, finish, retrySave, closeResult } = useExamRun(exam);
   useRegisterActiveSession(run !== null, { focus: true, kept: isStored });
   const t = useStrings();
   const { locale } = useLocale();
@@ -407,7 +407,7 @@ function ExamView({ exam }: { exam: Exam }) {
   }
 
   const results = t.exams.results;
-  const { attempt, run: { mode, answers } } = finished;
+  const { attempt, isSaved, run: { mode, answers } } = finished;
   const { percent: accuracy, basis } = scoreAttempt(attempt);
   const sectionResults = exam.sections.map(section => {
     const inSection = steps.filter(step => step.section === section);
@@ -417,6 +417,7 @@ function ExamView({ exam }: { exam: Exam }) {
       id: section.id,
       name: section.title[locale],
       score: calcAccuracy(correct, basis === 'exam' ? inSection.length : answered.length),
+      hasScore: basis === 'exam' || answered.length > 0,
     };
   });
 
@@ -430,7 +431,7 @@ function ExamView({ exam }: { exam: Exam }) {
         crumbs={[
           { label: t.common.nav.home, href: '/' },
           { label: t.common.nav.exams, href: '/simulados' },
-          { label: exam.level, href: `/simulados/${exam.slug}` },
+          { label: exam.level, href: `/simulados/${exam.slug}`, onClick: closeResult },
           { label: results.title },
         ]}
       />
@@ -459,8 +460,16 @@ function ExamView({ exam }: { exam: Exam }) {
                 <span>{results.skipped}</span>
               </div>
             </div>
+            {!isSaved && (
+              <div className="grid gap-3 w-full rounded-[18px] border-2 border-pg-red-line bg-pg-red-wash p-4" role="alert" data-testid="exam-not-saved">
+                <p className="text-[15px] font-semibold text-foreground">{results.notSaved}</p>
+                <button type="button" onClick={retrySave} className="pg-btn pg-btn-primary">
+                  {results.retrySave}
+                </button>
+              </div>
+            )}
             <div className="grid sm:grid-cols-2 gap-3 w-full">
-              <button type="button" onClick={() => start(mode)} className="pg-btn pg-btn-primary" data-testid="exam-retake">
+              <button type="button" onClick={() => start(mode)} className={`pg-btn ${isSaved ? 'pg-btn-primary' : ''}`} data-testid="exam-retake">
                 <MaterialIcon name="replay" size={20} />
                 {results.retake}
               </button>
@@ -540,7 +549,7 @@ function ExamView({ exam }: { exam: Exam }) {
               <div key={result.id} className="grid gap-1.5">
                 <div className="flex justify-between items-center gap-3 text-[14px]">
                   <span className="font-extrabold text-foreground">{result.name}</span>
-                  <span className="font-black tabular-nums text-foreground">{result.score}%</span>
+                  <span className="font-black tabular-nums text-foreground">{result.hasScore ? `${result.score}%` : results.notAnswered}</span>
                 </div>
                 <ProgressBar value={result.score} tone={accuracyTone(result.score)} label={result.name} />
               </div>

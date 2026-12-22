@@ -351,6 +351,7 @@ describe('study days', () => {
       9,
       app =>
         app.saveExamAttempt({
+          id: 'run',
           examId: 'n5',
           examSlug: 'jlpt-n5-mini',
           startedAt: new Date().toISOString(),
@@ -384,7 +385,7 @@ describe('study days', () => {
     const june = { ...exam, id: 'june', startedAt: '2026-06-15T15:00:00.000Z', completedAt: '2026-06-15T15:00:00.000Z', answers: [...answered, ...skipped] };
     const app = await open(new FakeStorage({ 'koto:exam_attempts': [june] }));
     const now = new Date().toISOString();
-    app.saveExamAttempt({ ...exam, mode: 'timed', startedAt: now, completedAt: now, answers: answered });
+    app.saveExamAttempt({ ...exam, id: 'december', mode: 'timed', startedAt: now, completedAt: now, answers: answered });
     expect(app.getStudyDays()).toEqual({ '2026-06-15': 2, '2026-12-22': 2 });
   });
 

@@ -1735,10 +1735,6 @@ export function getExamBySlug(slug: string): Exam | undefined {
   return mockExams.find(e => e.slug === slug);
 }
 
-export function getAllQuestions(exam: Exam) {
-  return exam.sections.flatMap(s => s.questions);
-}
-
 export function countQuestions(exam: Exam): number {
   return exam.sections.reduce((sum, section) => sum + section.questions.length, 0);
 }

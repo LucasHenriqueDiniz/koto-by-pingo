@@ -95,9 +95,8 @@ export const examAnswerSchema = z.object({
   questionId: identifier,
   /**
    * Empty means the question was left unanswered. The exam pages of 2026-06-10 to 2026-06-24
-   * saved it that way (`submitExam` in the app's `exams.local.ts`), and those attempts are
-   * still in people's browsers. A 400 rejects the whole sync, so refusing the empty string
-   * would leave them unable to sync anything, ever.
+   * saved it that way, and those attempts are still in people's browsers. A 400 rejects the
+   * whole sync, so refusing the empty string would leave them unable to sync anything, ever.
    */
   selectedOptionId: z.string().max(MAX_ID_LENGTH),
   isCorrect: z.boolean(),

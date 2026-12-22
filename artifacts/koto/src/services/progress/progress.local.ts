@@ -1,7 +1,7 @@
 import { storageGet, storageSet, storageClear } from '../../utils/storage';
 import { generateId } from '../../utils/scoring';
 import { dateKey } from '../review/leitner';
-import { tallyItems, type ItemTally } from './history';
+import { countAnswered, tallyItems, type ItemTally } from './history';
 import {
   KANA_LOG,
   KANJI_LOG,
@@ -458,12 +458,16 @@ export function getExamAttempts(): ExamAttemptRecord[] {
   return storageGet<ExamAttemptRecord[]>(KEYS.EXAMS) ?? [];
 }
 
-/** Null when the browser had no room for it. */
-export function saveExamAttempt(attempt: Omit<ExamAttemptRecord, 'id'>): ExamAttemptRecord | null {
+/**
+ * Says whether it was stored. An exam open in two tabs can be finished in both: it stays one attempt, the
+ * one with more answers.
+ */
+export function saveExamAttempt(attempt: ExamAttemptRecord): boolean {
   const attempts = getExamAttempts();
-  const full: ExamAttemptRecord = { ...attempt, id: generateId() };
-  attempts.push(full);
-  return saveProgress(KEYS.EXAMS, attempts) ? full : null;
+  const at = attempts.findIndex(a => a.id === attempt.id);
+  if (at === -1) attempts.push(attempt);
+  else if (countAnswered(attempt) > countAnswered(attempts[at])) attempts[at] = attempt;
+  return saveProgress(KEYS.EXAMS, attempts);
 }
 
 // ---------- SESSIONS ----------
