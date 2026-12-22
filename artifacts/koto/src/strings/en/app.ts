@@ -105,7 +105,7 @@ export const app: typeof source = {
     prompt: 'You can keep a copy of the progress on this device in your account.',
     promptAgain: 'Your account already has a copy. What you practise later only gets into it when you send it again.',
     scope:
-      'It includes kana, vocabulary, mock exams and study sessions. Kanji, the learning path and the JLPT lists stay on this device only, and the copy does not show up on another device yet.',
+      'It includes your kana, vocabulary and mock exam results, and the log of your study sessions. Results from kanji, the learning path and the JLPT lists stay on this device only. The copy does not show up on another device yet.',
     done: 'Copy sent to your account.',
     error: "Couldn't send the copy right now. Please try again.",
     syncing: 'Sending...',

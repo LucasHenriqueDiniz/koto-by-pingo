@@ -50,7 +50,7 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       },
       {
         question: 'Meu progresso fica salvo?',
-        answer: 'Fica, no navegador deste aparelho, sem precisar de conta. Entrar na conta é opcional e serve para sincronizar com ela o progresso feito aqui. Limpar os dados do navegador apaga o que estiver guardado nele.',
+        answer: 'Fica, no navegador deste aparelho, sem precisar de conta. Entrar na conta é opcional e permite guardar nela uma cópia do progresso, que por enquanto não aparece em outro dispositivo. Limpar os dados do navegador apaga o que estiver guardado nele.',
       },
     ],
     readMore: {

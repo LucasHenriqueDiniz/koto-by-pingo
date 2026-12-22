@@ -118,7 +118,7 @@ export const app = {
     promptAgain: 'Sua conta já tem uma cópia. O que você treinar depois só entra nela quando você enviar de novo.',
     /** What the copy holds and what it does not do yet. */
     scope:
-      'Vão kana, vocabulário, simulados e sessões de estudo. Kanji, trilha e listas JLPT ficam só neste dispositivo, e a cópia ainda não aparece em outro dispositivo.',
+      'Vão os resultados de kana, vocabulário e simulados, e o registro das sessões de estudo. Os resultados de kanji, da trilha e das listas JLPT ficam só neste dispositivo. A cópia ainda não aparece em outro dispositivo.',
     done: 'Cópia enviada para a sua conta.',
     error: 'Não foi possível enviar a cópia agora. Tente de novo.',
     syncing: 'Enviando...',

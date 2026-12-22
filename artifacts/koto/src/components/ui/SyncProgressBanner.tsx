@@ -20,16 +20,16 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
   const [status, setStatus] = useState<'idle' | 'syncing' | 'done' | 'error'>('idle');
   const t = useStrings().app.syncBanner;
 
-  if (!isAuthenticated || !hasLocalProgress) return null;
+  if (!isAuthenticated || !user || !hasLocalProgress) return null;
 
-  const hasCopy = hasSyncedToRemote();
+  const hasCopy = hasSyncedToRemote(user.id);
   const message = status === 'error' ? t.error : status === 'done' ? t.done : hasCopy ? t.promptAgain : t.prompt;
 
   const handleSync = async () => {
     setStatus('syncing');
     try {
-      await syncProgressToRemote(getToken, { displayName: user?.displayName, email: user?.email });
-      markSyncedToRemote();
+      await syncProgressToRemote(getToken, { displayName: user.displayName, email: user.email });
+      markSyncedToRemote(user.id);
       setStatus('done');
     } catch {
       setStatus('error');

@@ -100,9 +100,7 @@ pingoestudos.com uses, so Pingo Japonês and pingoestudos.com share accounts: on
 sign-up works on both. Before that the site ran on "Koto", a Clerk development
 instance (`pk_test_…`). Its accounts do not carry over: progress synced under one
 stays in D1 under that old user id. The progress is still in the browser's
-localStorage, but a browser that already used the sync banner will not offer it
-again, because the "synced" flag (`koto:remote_sync`) is per browser, not per
-account.
+localStorage, and the banner on `/progresso` sends a copy of it to the new account.
 
 The key is set on the Pages project, never in a file. The Worker needs nothing
 from Clerk but public values (below).
