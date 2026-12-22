@@ -19,7 +19,7 @@ export function PrivacyPage() {
       <EditorialSection title="1. Resumo">
         <p>
           Você usa o Pingo Japonês sem criar conta. Nesse caso, o seu progresso de estudo fica só no seu
-          navegador. Se você decidir entrar com uma conta, o progresso pode ser sincronizado com os nossos
+          navegador. Se você decidir entrar com uma conta, pode enviar uma cópia do progresso para os nossos
           servidores. O site é hospedado na Cloudflare, carrega fontes do Google e pode exibir anúncios do
           Google AdSense. Cada um desses serviços está descrito abaixo.
         </p>
@@ -50,12 +50,13 @@ export function PrivacyPage() {
         </p>
       </EditorialSection>
 
-      <EditorialSection title="4. Sincronização do progresso">
+      <EditorialSection title="4. Cópia do progresso na conta">
         <p>
-          Com a conta conectada, você pode sincronizar o progresso. Nesse caso guardamos, associados à sua
+          Com a conta conectada, você pode enviar uma cópia do progresso. Ela só é enviada quando você usa o
+          botão de enviar, na página Progresso. Nesse caso guardamos, associados à sua
           conta: o seu identificador de usuário, nome e e-mail, as tentativas de kana e vocabulário, as sessões
           de estudo e os resultados de simulados. Esses dados ficam num banco de dados da Cloudflare (D1) e são
-          usados só para mostrar o seu progresso em qualquer dispositivo.
+          usados só para guardar essa cópia. Por enquanto, o site não a mostra em outro dispositivo.
         </p>
       </EditorialSection>
 
