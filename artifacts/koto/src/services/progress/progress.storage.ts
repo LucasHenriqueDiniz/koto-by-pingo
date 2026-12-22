@@ -33,6 +33,9 @@ export const KEYS = {
   PATH: 'path_progress',
 } as const;
 
+/** The JLPT lists' cards, kept by services/review/review.local.ts. A kanji's id starts with `k:`. */
+export const REVIEW_CARDS_KEY = 'review_cards';
+
 interface Limits {
   /** Attempts listed one by one in each of the kana, kanji and vocabulary histories. */
   attempts: number;
@@ -59,18 +62,23 @@ export function onProgressNotSaved(listener: () => void): () => void {
   };
 }
 
-/** Writes what `build` returns. When it does not fit, makes room and tries a smaller one; then it warns. */
-function save(key: string, build: (keep: Limits) => unknown): void {
-  if (storageSet(key, build(KEEP))) return;
+/**
+ * Writes what `build` returns. When it does not fit, makes room and tries a smaller one; then it warns.
+ * Says whether it was stored.
+ */
+function save(key: string, build: (keep: Limits) => unknown): boolean {
+  if (storageSet(key, build(KEEP))) return true;
   makeRoom();
-  if (storageSet(key, build(KEEP_WHEN_FULL))) return;
-  if (warned || !onNotSaved) return;
-  warned = true;
-  onNotSaved();
+  if (storageSet(key, build(KEEP_WHEN_FULL))) return true;
+  if (!warned && onNotSaved) {
+    warned = true;
+    onNotSaved();
+  }
+  return false;
 }
 
-export function saveProgress(key: string, value: unknown): void {
-  save(key, () => value);
+export function saveProgress(key: string, value: unknown): boolean {
+  return save(key, () => value);
 }
 
 /** Shrinks the stored history. Each step stands on its own, so stopping between two loses nothing. */
@@ -78,13 +86,19 @@ function makeRoom(): void {
   rewriteSessions(collapseSessions);
   rewriteLog(KANA_LOG);
   rewriteLog(VOCAB_LOG);
-  // The first study days are read from the kanji attempts and the sessions, so they are stored before
-  // those shrink. When even that does not fit, only the kanji attempts are left to make the room.
+  keepingStudyDays(() => rewriteLog(KANJI_LOG));
+  rewriteSessions(sessions => capSessions(sessions, KEEP_WHEN_FULL.sessions));
+}
+
+/**
+ * The first study days tell the kanji drills from the JLPT rounds by the kanji attempts, so they are stored
+ * before those attempts go. When they do not fit, what `shrink` takes away makes the room.
+ */
+export function keepingStudyDays(shrink: () => void): void {
   const days = getRecordedDays();
   const stored = ensureStudyDays();
-  rewriteLog(KANJI_LOG);
+  shrink();
   if (!stored) storageSet(KEYS.STUDY_DAYS, days);
-  rewriteSessions(sessions => capSessions(sessions, KEEP_WHEN_FULL.sessions));
 }
 
 function rewriteLog<A extends LoggedAttempt>(log: LogSpec<A>): void {
@@ -162,12 +176,14 @@ function daysBeforeTheRecord(): Record<string, number> {
   for (const { completedAt } of Object.values(storageGet<Record<string, PathStepRecord>>(KEYS.PATH) ?? {})) {
     if (completedAt) addToDay(days, dayOf(completedAt), LESSON_QUESTIONS);
   }
-  // A JLPT round of words is the only `vocabulary` session. A `kanji` one may also be a kanji drill,
-  // whose answers are in the kanji history and count from there.
+  // A JLPT round of words is the only `vocabulary` session. A `kanji` one may also be a kanji drill, whose
+  // answers are in the kanji history and count from there. A reset takes those answers and leaves the session,
+  // so without a single kanji card, which every JLPT round leaves, it was a drill.
+  const hasKanjiCards = Object.keys(storageGet<Record<string, unknown>>(REVIEW_CARDS_KEY) ?? {}).some(id => id.startsWith('k:'));
   const kanjiTimes = getLog(KANJI_LOG).attempts.map(a => a.timestamp);
   for (const { module, startedAt, endedAt, itemsCount } of getSessions()) {
     const isJlptRound =
-      module === 'vocabulary' || (module === 'kanji' && !kanjiTimes.some(time => time >= startedAt && time <= endedAt));
+      module === 'vocabulary' || (module === 'kanji' && hasKanjiCards && !kanjiTimes.some(time => time >= startedAt && time <= endedAt));
     if (isJlptRound) addToDay(days, dayOf(endedAt), itemsCount);
   }
   return days;

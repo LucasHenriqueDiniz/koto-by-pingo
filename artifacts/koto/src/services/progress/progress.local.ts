@@ -12,6 +12,7 @@ import {
   getLog,
   getSessions,
   getStudyDays,
+  keepingStudyDays,
   recordStudy,
   saveProgress,
   saveSessions,
@@ -295,9 +296,7 @@ export function getKanjiLevelStats(): KanjiLevelStats[] {
 
 /** Resets kanji progress only (keeps kana, vocabulary, mock exams and sessions). */
 export function resetKanjiProgress(): void {
-  // The first study days tell the kanji drills from the JLPT rounds by these attempts.
-  ensureStudyDays();
-  saveProgress(KEYS.KANJI, { attempts: [], lastUpdated: new Date().toISOString() });
+  keepingStudyDays(() => saveProgress(KEYS.KANJI, { attempts: [], lastUpdated: new Date().toISOString() }));
 }
 
 export function getWeakKanji(ids: string[], limit = 50): string[] {
@@ -630,7 +629,7 @@ export function getPathProgress(): Record<string, PathStepRecord> {
 /** Saves a finished lesson quiz: its score (0–100), keeping the best and dating the first pass, and its questions in today's study. */
 export function recordPathQuiz(stepId: string, score: number, questions: number): PathStepRecord {
   // Before the first pass is dated: the first study days are filled from those dates.
-  recordStudy(questions);
+  ensureStudyDays();
   const progress = getPathProgress();
   const previous = progress[stepId] ?? {};
   const record: PathStepRecord = {
@@ -639,7 +638,7 @@ export function recordPathQuiz(stepId: string, score: number, questions: number)
   };
   if (!record.completedAt && score >= PASS_SCORE) record.completedAt = new Date().toISOString();
   progress[stepId] = record;
-  saveProgress(KEYS.PATH, progress);
+  if (saveProgress(KEYS.PATH, progress)) recordStudy(questions);
   return record;
 }
 

@@ -1,5 +1,5 @@
 import { storageGet } from '../../utils/storage';
-import { recordStudy, saveProgress } from '../progress/progress.storage';
+import { REVIEW_CARDS_KEY, recordStudy, saveProgress } from '../progress/progress.storage';
 import type { ReviewCard } from './leitner';
 import type { JlptListLevel } from '../../types/jlpt';
 
@@ -9,7 +9,7 @@ import type { JlptListLevel } from '../../types/jlpt';
  * JMdict entry number, and a few entries are on two lists with different readings (開く あく on N5,
  * 空く あく on N4), so word cards carry the level. Local only: the account sync does not carry it yet.
  */
-const KEY = 'review_cards';
+const KEY = REVIEW_CARDS_KEY;
 
 export function wordCardId(level: JlptListLevel, wordId: string): string {
   return `w:${level}:${wordId}`;
@@ -25,6 +25,5 @@ export function getReviewCards(): Record<string, ReviewCard> {
 
 /** Writes the cards just answered over the stored ones, other cards are kept, and counts the answers in today's study. */
 export function saveReviewCards(updates: Record<string, ReviewCard>): void {
-  saveProgress(KEY, { ...getReviewCards(), ...updates });
-  recordStudy(Object.keys(updates).length);
+  if (saveProgress(KEY, { ...getReviewCards(), ...updates })) recordStudy(Object.keys(updates).length);
 }

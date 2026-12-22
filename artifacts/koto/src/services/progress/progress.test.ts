@@ -410,6 +410,37 @@ describe('study days', () => {
     app.resetKanjiProgress();
     expect(app.getStudyDays()).toEqual({ ...EXPECTED_DAYS, '2026-12-17': 10 });
   });
+
+  it('do not take it for one when that reset finds the browser full', async () => {
+    const storage = new FakeStorage(week());
+    storage.fill();
+    const app = await open(storage);
+    app.resetKanjiProgress();
+    expect(app.getKanjiStatsMap()).toEqual({});
+    expect(app.getStudyDays()).toEqual({ ...EXPECTED_DAYS, '2026-12-17': 10 });
+  });
+
+  it('leave out the kanji drills that the older version reset', async () => {
+    const content = week();
+    content['koto:kanji_progress'] = { attempts: [], lastUpdated: '2026-12-19T12:00:00.000Z' };
+    content['koto:sessions'] = content['koto:sessions'].filter((s: { startedAt: string }) => s.startedAt !== '2026-12-17T15:30:01.738Z');
+    content['koto:review_cards'] = {};
+    const { '2026-12-17': _, ...others } = EXPECTED_DAYS;
+    expect((await open(new FakeStorage(content))).getStudyDays()).toEqual(others);
+  });
+
+  it('do not count an answer or a lesson that was not stored', async () => {
+    const storage = new FakeStorage({});
+    const app = await open(storage);
+    const card = { box: 1, due: '2026-12-23', seen: 1, lapses: 0 };
+    app.saveReviewCards({ 'k:一': card });
+    storage.fill();
+    app.saveReviewCards({ 'k:二': card });
+    app.recordPathQuiz('lesson', 100, 5);
+    expect(Object.keys(app.getReviewCards())).toEqual(['k:一']);
+    expect(app.getPathProgress()).toEqual({});
+    expect(app.getStudyDays()).toEqual({ '2026-12-22': 1 });
+  });
 });
 
 describe('a tab still open on the older version', () => {
