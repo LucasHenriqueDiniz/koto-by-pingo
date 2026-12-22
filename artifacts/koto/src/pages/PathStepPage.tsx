@@ -90,7 +90,8 @@ export function PathStepPage() {
       <AdSlot slot="banner" />
 
       {step.kind === 'kana' ? (
-        <KanaStepContent step={step} onProgress={refresh} />
+        // The key closes a running practice when the step changes: its queue keeps the kana it opened with.
+        <KanaStepContent key={step.id} step={step} onProgress={refresh} />
       ) : (
         <>
           <LessonBlocks blocks={step.blocks} />
