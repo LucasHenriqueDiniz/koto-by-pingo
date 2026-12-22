@@ -1,5 +1,5 @@
 import { dateKey } from '../review/leitner';
-import type { AttemptArchive, StudySessionRecord } from './progress.types';
+import type { AttemptArchive, ExamAttemptRecord, StudySessionRecord } from './progress.types';
 
 /**
  * The attempt history of a module, and how it is kept from growing without end. Pure functions, no
@@ -73,6 +73,11 @@ export function foldAttempts<A extends Attempt>(log: AttemptLog<A>, keep: number
   const items: AttemptArchive['items'] = {};
   for (const [id, t] of Object.entries(tallyItems(old, idOf))) items[id] = [t.attempts, t.correct, t.skipped];
   return { ...log, attempts: log.attempts.slice(excess), archive: { items, days: attemptDays(old) } };
+}
+
+/** Questions answered in a mock exam, whatever its score is over. */
+export function countAnswered(attempt: Pick<ExamAttemptRecord, 'answers'>): number {
+  return attempt.answers.filter(answer => answer.selectedOptionId).length;
 }
 
 /**

@@ -1,3 +1,6 @@
+import { countQuestions } from '../../data/mockExams';
+import { calcAccuracy } from '../../utils/scoring';
+import { countAnswered } from '../progress/history';
 import type { ExamAttemptRecord, ExamInProgress } from '../progress/progress.types';
 import type { Exam, Question, Section } from '../../types/exams';
 
@@ -27,8 +30,27 @@ export function gradeRun(exam: Exam, run: ExamInProgress): Omit<ExamAttemptRecor
     examSlug: exam.slug,
     startedAt: new Date(now - run.seconds * 1000).toISOString(),
     completedAt: new Date(now).toISOString(),
-    totalQuestions: answers.length,
+    mode: run.mode,
+    // In an exam a question left blank is a point lost. In a practice, a skip counts towards no metric.
+    totalQuestions: run.mode === 'timed' ? countQuestions(exam) : answers.length,
     correctAnswers: answers.filter(answer => answer.isCorrect).length,
     answers,
+  };
+}
+
+/** What a score is over: the whole exam, or only the questions answered. */
+export type ScoreBasis = 'exam' | 'answered';
+
+type ScoredAttempt = Pick<ExamAttemptRecord, 'mode' | 'totalQuestions' | 'correctAnswers' | 'answers'>;
+
+/**
+ * An attempt's score, 0–100, as its result screen showed it. The attempts with no mode were scored over
+ * the questions answered, except those of June 2026: they counted the skipped ones.
+ */
+export function scoreAttempt(attempt: ScoredAttempt): { percent: number; basis: ScoreBasis } {
+  const countsSkipped = attempt.mode === 'timed' || attempt.totalQuestions > countAnswered(attempt);
+  return {
+    percent: calcAccuracy(attempt.correctAnswers, attempt.totalQuestions),
+    basis: countsSkipped ? 'exam' : 'answered',
   };
 }

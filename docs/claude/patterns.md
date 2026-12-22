@@ -63,7 +63,9 @@ The same for kana, kanji and words:
 | Troublesome ("weak") | ≥ 3 | < 60% |
 | Never seen | 0 | — |
 
-Attempts with `skipped: true` count towards no metric.
+Attempts with `skipped: true` count towards no metric. The one exception is the timed mock exam: its score is over
+every question, skipped ones included, as in a real exam, while free practice is scored over the answered ones. The
+result screen and the history both take the score and its label from `scoreAttempt` (`services/exams/examRun.ts`).
 
 Each module has its own set in `services/progress/progress.local.ts`, with parallel names:
 `recordKanaAttempt`, `recordKanjiAttempt`, `recordWordAttempt`; `getWeak…`, `getMastered…`, `getNeverSeen…`, `get…Stats`.

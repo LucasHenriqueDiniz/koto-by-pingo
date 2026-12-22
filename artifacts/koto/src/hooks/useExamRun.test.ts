@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getExamBySlug } from '../data/mockExams';
-import { examSteps } from '../services/exams/examRun';
+import { examSteps, scoreAttempt } from '../services/exams/examRun';
 import { getExamInProgress, saveExamInProgress, saveExamTime } from '../services/exams/inProgress.local';
 import { getExamAttempts } from '../services/progress/progress.local';
 import { FakeStorage, contentOf } from '../test/fakeStorage';
@@ -77,7 +77,8 @@ describe('a mock exam left halfway', () => {
     second.answer(steps[5].question.correctOptionId);
     second.finish();
     expect(getExamAttempts()).toHaveLength(1);
-    expect(getExamAttempts()[0]).toMatchObject({ correctAnswers: 6, totalQuestions: 6 });
+    expect(getExamAttempts()[0]).toMatchObject({ mode: 'timed', correctAnswers: 6, totalQuestions: 16 });
+    expect(scoreAttempt(getExamAttempts()[0])).toEqual({ percent: 38, basis: 'exam' });
     expect(getExamInProgress(n5)).toBeNull();
   });
 
@@ -146,7 +147,7 @@ describe('a mock exam whose questions changed since', () => {
     page.resume(getExamInProgress(n5)!);
     page.answer(steps[1].question.correctOptionId);
     page.finish();
-    expect(getExamAttempts()[0]).toMatchObject({ totalQuestions: 2, answers: [{ selectedOptionId: 'a' }, { isCorrect: true }] });
+    expect(getExamAttempts()[0]).toMatchObject({ totalQuestions: 16, answers: [{ selectedOptionId: 'a' }, { isCorrect: true }] });
   });
 
   it('is not offered when none of its answers is left', () => {
@@ -171,7 +172,7 @@ describe('a mock exam in a full browser', () => {
     const later = openPage();
     later.resume(getExamInProgress(n5)!);
     later.finish();
-    expect(getExamAttempts()).toEqual([...old, expect.objectContaining({ correctAnswers: 16, totalQuestions: 16 })]);
+    expect(getExamAttempts()).toEqual([...old, expect.objectContaining({ mode: 'timed', correctAnswers: 16, totalQuestions: 16 })]);
     expect(getExamInProgress(n5)).toBeNull();
   });
 });

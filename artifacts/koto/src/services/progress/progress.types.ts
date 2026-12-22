@@ -108,8 +108,12 @@ export interface ExamAttemptRecord {
   examSlug: string;
   startedAt: string;
   completedAt: string;
+  /** Missing in the attempts from before it existed, in December 2026. */
+  mode?: ExamMode;
+  /** What the score is over: every question in a timed exam, the answered ones in a practice (`scoreAttempt`). */
   totalQuestions: number;
   correctAnswers: number;
+  /** The questions answered. Attempts of June 2026 also list the skipped ones, with an empty option. */
   answers: { questionId: string; selectedOptionId: string; isCorrect: boolean }[];
 }
 

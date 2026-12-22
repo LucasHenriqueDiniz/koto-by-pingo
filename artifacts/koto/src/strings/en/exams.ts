@@ -32,7 +32,7 @@ export const exams: typeof source = {
       exam: 'Exam',
       date: 'Date',
       score: 'Score',
-      time: 'Time',
+      correct: 'Correct',
     },
     historyExam: 'Mock exam',
   },
@@ -64,6 +64,7 @@ export const exams: typeof source = {
       'Free practice has no clock. Use it to study calmly, reading every explanation.',
       'Once you pick an option, the right answer and its explanation show up right away. You can go back to earlier questions and switch sections with the tabs.',
       'At the end, the results show your score for each section and go over every question, with your answer, the right one and why.',
+      'The timed mock exam is scored over every question, including the skipped ones. Free practice is scored only over the ones you answered.',
       'If you leave halfway, your answers are kept in this browser. Come back here and choose "Continue".',
       'Your result is saved in this browser and shows up in the history on the mock exams page.',
     ],
@@ -91,6 +92,10 @@ export const exams: typeof source = {
   results: {
     title: 'Results · Mock exam',
     scoreLabel: (level: string) => `Results · ${level} · unofficial`,
+    scoreBasis: {
+      exam: 'correct over the whole exam',
+      answered: 'correct over the answered questions',
+    },
     excellent: '✨ Excellent!',
     good: '👍 Good job!',
     keepPracticing: '💪 Keep practicing',

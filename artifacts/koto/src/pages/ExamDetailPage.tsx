@@ -5,7 +5,7 @@ import { AdSlot } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { countQuestions, getExamBySlug } from '../data/mockExams';
 import { useExamRun } from '../hooks/useExamRun';
-import { examSteps } from '../services/exams/examRun';
+import { examSteps, scoreAttempt } from '../services/exams/examRun';
 import { getExamInProgress } from '../services/exams/inProgress.local';
 import type { ExamInProgress } from '../services/progress/progress.types';
 import { calcAccuracy } from '../utils/scoring';
@@ -408,14 +408,15 @@ function ExamView({ exam }: { exam: Exam }) {
 
   const results = t.exams.results;
   const { attempt, run: { mode, answers } } = finished;
-  const accuracy = calcAccuracy(attempt.correctAnswers, attempt.totalQuestions);
+  const { percent: accuracy, basis } = scoreAttempt(attempt);
   const sectionResults = exam.sections.map(section => {
-    const answered = steps.filter(step => step.section === section && answers[step.key]);
+    const inSection = steps.filter(step => step.section === section);
+    const answered = inSection.filter(step => answers[step.key]);
     const correct = answered.filter(step => answers[step.key] === step.question.correctOptionId).length;
     return {
       id: section.id,
       name: section.title[locale],
-      score: calcAccuracy(correct, answered.length),
+      score: calcAccuracy(correct, basis === 'exam' ? inSection.length : answered.length),
     };
   });
 
@@ -440,6 +441,7 @@ function ExamView({ exam }: { exam: Exam }) {
             <Sticker pose={accuracy >= 60 ? 'celebrate' : 'crying'} className="w-28 h-auto" />
             <p className="pg-label">{results.scoreLabel(exam.level)}</p>
             <p className="text-[64px] font-black leading-none text-(--tone-ink) tabular-nums" data-tone={tone}>{accuracy}%</p>
+            <p className="text-[15px] font-extrabold text-(--color-text-secondary)">{results.scoreBasis[basis]}</p>
             <p className="text-[20px] font-black text-foreground">
               {accuracy >= 80 ? results.excellent : accuracy >= 60 ? results.good : results.keepPracticing}
             </p>
