@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import type { KanaItem } from '../../../types/kana';
 import { allKana } from '../../../data/kana';
 import { shuffle } from '../../../utils/scoring';
@@ -14,13 +14,11 @@ interface MultipleChoiceModeProps {
 }
 
 export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
-  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
+  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue(items);
   const [selected, setSelected] = useState<string | null>(null);
   const strings = useStrings();
   const t = strings.kana;
   const p = strings.practice;
-
-  useEffect(() => () => endSession(), [endSession]);
 
   const options = useMemo(() => {
     if (!current) return [];

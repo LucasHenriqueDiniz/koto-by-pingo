@@ -50,6 +50,5 @@ export function useKanaTrainer(items: KanaItem[]) {
     next,
     skip,
     resetQueue,
-    endSession: queue.endSession,
   };
 }

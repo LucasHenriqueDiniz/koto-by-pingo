@@ -11,7 +11,7 @@
 | `vocab_progress` | `{ attempts: VocabAttemptRecord[], lastUpdated }` (aggregate) |
 | `word_progress` | `Record<wordId, WordProgressRecord>` (per word) |
 | `exam_attempts` | `ExamAttemptRecord[]` |
-| `sessions` | `StudySessionRecord[]` |
+| `sessions` | `StudySessionRecord[]`. One row per session, told apart by `module` + `startedAt`: a drill writes its row again on every answer |
 | `tracing_practice` | `Record<kanaId, number>`: times "mark as practised" was hit |
 | `remote_sync` | `boolean`: local progress was already pushed to the account |
 | `review_cards` | `Record<cardId, ReviewCard>`: spaced review of the JLPT lists (`services/review/`). Ids are `w:<level>:<word id>` (a few JMdict entries are on two levels) and `k:<kanji>`; a card is `{ box, due, seen, lapses }`, `due` a local `YYYY-MM-DD`. Not synced to the account |

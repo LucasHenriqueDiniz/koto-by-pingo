@@ -82,9 +82,10 @@ matches, so a trainer never gets an empty queue.
 `KANA_MODE_COMPONENTS` and `KANJI_MODE_COMPONENTS` (`components/<module>/modes/index.ts`) map each mode to its component.
 Every kana mode takes `{ items, showRomajiHint? }`, every kanji mode `{ items }`.
 
-`useKanaQueue<T>(items)` is the generic queue and session (the kanji modes use it too); it does not check
-answers. `useKanaTrainer(items)` wraps it for the typing mode. Both take items, not a script name, and restart
-with a new list through `reset(newItems)` / `resetQueue(newItems)`.
+`useKanaQueue<T>(items, module?)` is the generic queue and session (the kanji modes use it too, with
+`'kanji'`); it does not check answers. `registerResult` also saves the session, so a mode has nothing to do on
+the way out. `useKanaTrainer(items)` wraps it for the typing mode. Both take items, not a script name, and
+restart with a new list through `reset(newItems)` / `resetQueue(newItems)`.
 
 **A new kana mode** needs the `KanaTrainingMode` type, a component in the registry, an icon in `KANA_MODE_ICONS`, its copy
 under `kana.modes` in both catalogues, and an entry in the `KANA_MODES` array of `KanaModeSelector.tsx`. The compiler

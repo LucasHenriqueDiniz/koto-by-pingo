@@ -28,6 +28,7 @@ jobs:
       - name: Typecheck & build workspace
         run: pnpm run build
 
-      # Only the API has tests so far (cloudflare/api/*.test.ts); they need no network and no secret.
+      # The API's tests (cloudflare/api/*.test.ts) and the app's, which cover its stored progress
+      # (artifacts/koto/src/**/*.test.ts). They need no network and no secret.
       - name: Test workspace
         run: pnpm run test

@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import type { KanjiItem } from '../../../types/kanji';
 import { recordKanjiAttempt } from '../../../services/progress/progress.local';
@@ -18,7 +18,7 @@ const FLIP_DURATION_MS = 350;
 const FACE = 'w-full h-60 sm:h-64 flex flex-col items-center justify-center rounded-[24px] border-2 px-6 text-center';
 
 export function FlashcardsMode({ items }: FlashcardsModeProps) {
-  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
+  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue(items, 'kanji');
   const [flipped, setFlipped] = useState(false);
   const [result, setResult] = useState<AnswerOutcome | null>(null);
   const t = useStrings();
@@ -26,8 +26,6 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
   const p = t.practice;
   const { locale } = useLocale();
   const title = useFeedbackTitle(result, sessionTotal);
-
-  useEffect(() => () => endSession('kanji'), [endSession]);
 
   const handleResult = useCallback((correct: boolean) => {
     if (!current) return;

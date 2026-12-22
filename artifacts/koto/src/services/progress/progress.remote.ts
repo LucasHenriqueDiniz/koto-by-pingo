@@ -1,5 +1,4 @@
 import { getKanaProgress, getWordProgress, getExamAttempts, getSessions } from './progress.local';
-import type { KanaAttemptRecord } from './progress.types';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
 
@@ -47,21 +46,21 @@ async function authedFetch(path: string, getToken: GetToken, init: RequestInit =
 }
 
 /**
- * Kana attempts per request. The local history has one entry per answer and no limit, the Worker
- * refuses more than 10,000 in one request, and the free Workers plan stops a request after 10 ms of
- * CPU: 500 take about 3 ms, 2,000 about 10.
+ * Kana attempts, or sessions, per request. The local history has no limit, the Worker refuses
+ * more than 10,000 in one request, and the free Workers plan stops a request after 10 ms of CPU: 500
+ * kana attempts take about 3 ms, 2,000 about 10.
  */
-const KANA_PER_REQUEST = 500;
+const ROWS_PER_REQUEST = 500;
 
-function splitKana(attempts: KanaAttemptRecord[]): KanaAttemptRecord[][] {
-  const parts: KanaAttemptRecord[][] = [];
+function splitRows<T>(rows: T[], timeOf: (row: T) => string): T[][] {
+  const parts: T[][] = [];
   let start = 0;
-  while (start < attempts.length) {
-    let end = Math.min(start + KANA_PER_REQUEST, attempts.length);
-    // Attempts of the same millisecond stay together: the Worker tells two answers to the same kana
-    // apart by their order within one request.
-    while (end < attempts.length && attempts[end].timestamp === attempts[end - 1].timestamp) end += 1;
-    parts.push(attempts.slice(start, end));
+  while (start < rows.length) {
+    let end = Math.min(start + ROWS_PER_REQUEST, rows.length);
+    // Rows of the same millisecond stay together: the Worker tells two rows with the same key apart by
+    // their order within one request.
+    while (end < rows.length && timeOf(rows[end]) === timeOf(rows[end - 1])) end += 1;
+    parts.push(rows.slice(start, end));
     start = end;
   }
   return parts;
@@ -72,7 +71,8 @@ function splitKana(attempts: KanaAttemptRecord[]): KanaAttemptRecord[][] {
  * If it fails halfway, calling it again is safe: the Worker skips what it already has.
  */
 export async function syncProgressToRemote(getToken: GetToken, profile?: { displayName?: string; email?: string }): Promise<SyncResult> {
-  const [firstKana = [], ...moreKana] = splitKana(getKanaProgress().attempts);
+  const [firstKana = [], ...moreKana] = splitRows(getKanaProgress().attempts, attempt => attempt.timestamp);
+  const [firstSessions = [], ...moreSessions] = splitRows(getSessions(), session => session.startedAt);
 
   const result = await postSync(getToken, {
     displayName: profile?.displayName,
@@ -80,12 +80,16 @@ export async function syncProgressToRemote(getToken: GetToken, profile?: { displ
     kana: firstKana,
     wordProgress: getWordProgress(),
     exams: getExamAttempts(),
-    sessions: getSessions(),
+    sessions: firstSessions,
   });
 
   for (const kana of moreKana) {
     const part = await postSync(getToken, { kana });
     result.synced.kana += part.synced.kana;
+  }
+  for (const sessions of moreSessions) {
+    const part = await postSync(getToken, { sessions });
+    result.synced.sessions += part.synced.sessions;
   }
 
   return result;

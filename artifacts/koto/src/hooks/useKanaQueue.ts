@@ -1,20 +1,24 @@
 import { useState, useCallback, useRef } from 'react';
-import { shuffle, generateId } from '../utils/scoring';
+import { shuffle } from '../utils/scoring';
 import { saveSession } from '../services/progress/progress.local';
 import type { StudySessionRecord } from '../services/progress/progress.types';
 
+function newSession() {
+  return { startedAt: new Date().toISOString(), itemsCount: 0, correctCount: 0 };
+}
+
 /**
- * Generic queue and session stats, shared by the kana training modes.
- * Does not check answers — each mode records its own result.
+ * Generic queue and session stats, shared by the kana and kanji training modes.
+ * Does not check answers — each mode records its own result. The session is saved on every answer, as
+ * one row that grows: a clean-up on the way out would not run when the tab is closed.
  */
-export function useKanaQueue<T>(items: T[]) {
+export function useKanaQueue<T>(items: T[], module: StudySessionRecord['module'] = 'kana') {
   const [queue, setQueue] = useState<T[]>(() => shuffle([...items]));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sessionCorrect, setSessionCorrect] = useState(0);
   const [sessionTotal, setSessionTotal] = useState(0);
   const [sessionSkipped, setSessionSkipped] = useState(0);
-  const sessionStartRef = useRef(new Date().toISOString());
-  const sessionIdRef = useRef(generateId());
+  const sessionRef = useRef(newSession());
 
   const current = queue[currentIndex % queue.length];
 
@@ -24,8 +28,7 @@ export function useKanaQueue<T>(items: T[]) {
     setSessionCorrect(0);
     setSessionTotal(0);
     setSessionSkipped(0);
-    sessionStartRef.current = new Date().toISOString();
-    sessionIdRef.current = generateId();
+    sessionRef.current = newSession();
   }, []);
 
   const next = useCallback(() => {
@@ -35,23 +38,16 @@ export function useKanaQueue<T>(items: T[]) {
   const registerResult = useCallback((correct: boolean) => {
     setSessionTotal(t => t + 1);
     if (correct) setSessionCorrect(c => c + 1);
-  }, []);
+
+    const session = sessionRef.current;
+    session.itemsCount += 1;
+    if (correct) session.correctCount += 1;
+    saveSession({ module, ...session, endedAt: new Date().toISOString() });
+  }, [module]);
 
   const registerSkip = useCallback(() => {
     setSessionSkipped(s => s + 1);
   }, []);
-
-  const endSession = useCallback((module: StudySessionRecord['module'] = 'kana') => {
-    if (sessionTotal > 0) {
-      saveSession({
-        module,
-        startedAt: sessionStartRef.current,
-        endedAt: new Date().toISOString(),
-        itemsCount: sessionTotal,
-        correctCount: sessionCorrect,
-      });
-    }
-  }, [sessionTotal, sessionCorrect]);
 
   return {
     queue,
@@ -65,6 +61,5 @@ export function useKanaQueue<T>(items: T[]) {
     reset,
     registerResult,
     registerSkip,
-    endSession,
   };
 }

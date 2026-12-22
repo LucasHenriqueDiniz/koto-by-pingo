@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import type { KanaItem } from '../../../types/kana';
 import { allKana } from '../../../data/kana';
@@ -18,7 +18,7 @@ interface ListeningModeProps {
 const WAVE_BARS = 7;
 
 export function ListeningMode({ items }: ListeningModeProps) {
-  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next, endSession } = useKanaQueue(items);
+  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue(items);
   const say = useSpeak();
   const [speaking, setSpeaking] = useState(false);
   const [noVoice, setNoVoice] = useState(false);
@@ -27,8 +27,6 @@ export function ListeningMode({ items }: ListeningModeProps) {
   const t = strings.kana;
   const noVoiceHint = strings.common.speech.noVoice;
   const p = strings.practice;
-
-  useEffect(() => () => endSession(), [endSession]);
 
   const options = useMemo(() => {
     if (!current) return [];

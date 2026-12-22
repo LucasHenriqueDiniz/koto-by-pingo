@@ -1,5 +1,6 @@
 import { storageGet, storageSet, storageClear } from '../../utils/storage';
 import { generateId } from '../../utils/scoring';
+import { collapseSessions } from './history';
 import { vocabulary } from '../../data/vocabulary';
 import { allKana, KANA_GROUPS } from '../../data/kana';
 import { kanji, KANJI_LEVELS } from '../../data/kanji';
@@ -458,12 +459,18 @@ export function saveExamAttempt(attempt: Omit<ExamAttemptRecord, 'id'>): ExamAtt
 
 // ---------- SESSIONS ----------
 export function getSessions(): StudySessionRecord[] {
-  return storageGet<StudySessionRecord[]>(KEYS.SESSIONS) ?? [];
+  return collapseSessions(storageGet<StudySessionRecord[]>(KEYS.SESSIONS) ?? []);
 }
 
+/**
+ * Stores a session, or updates it: a drill saves its running session on every answer, so closing the
+ * tab loses nothing. The module and the start say which session it is.
+ */
 export function saveSession(session: Omit<StudySessionRecord, 'id'>): void {
   const sessions = getSessions();
-  sessions.push({ ...session, id: generateId() });
+  const at = sessions.findIndex(s => s.module === session.module && s.startedAt === session.startedAt);
+  if (at === -1) sessions.push({ ...session, id: generateId() });
+  else sessions[at] = { ...session, id: sessions[at].id };
   storageSet(KEYS.SESSIONS, sessions);
 }
 
