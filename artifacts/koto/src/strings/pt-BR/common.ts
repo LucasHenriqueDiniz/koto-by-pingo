@@ -53,7 +53,7 @@ export const common = {
   },
   /** Japanese read aloud (hooks/useSpeak.ts). */
   speech: {
-    noVoice: 'Este aparelho não conseguiu falar em japonês. Instale a voz japonesa nas configurações de conversão de texto em voz e tente de novo.',
+    noVoice: 'Não deu para tocar o som em japonês. Instale uma voz japonesa nas configurações do celular ou do computador e abra o Pingo Japonês de novo.',
   },
   /** The browser refused to store an answer (hooks/useProgressNotSavedNotice.ts). Never suggest clearing the site's data. */
   progressNotSaved: {

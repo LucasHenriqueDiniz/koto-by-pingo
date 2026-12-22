@@ -75,6 +75,9 @@ export const kana = {
   },
   listening: {
     prompt: 'Ouça e escolha o kana correto',
+    /** The answer bar when there is no Japanese voice (common.speech.noVoice is on the screen too). */
+    noVoiceHint: 'Sem som, sua resposta não conta.',
+    skip: 'Pular',
   },
   multipleChoice: {
     prompt: 'Escolha o romaji correto',

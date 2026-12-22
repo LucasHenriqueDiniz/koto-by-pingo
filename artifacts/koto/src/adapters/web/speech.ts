@@ -1,5 +1,8 @@
 import type { Speech } from '../../ports/speech';
 
+/** `ja-JP`, or `ja_JP` as Chrome on Android writes it, or the three-letter `jpn` of some engines. */
+const isJapanese = (voice: SpeechSynthesisVoice) => /^(ja|jpn)([-_]|$)/i.test(voice.lang);
+
 /**
  * Speech through the Web Speech API.
  *
@@ -7,18 +10,20 @@ import type { Speech } from '../../ports/speech';
  * undocumented endpoint, and the app must not depend on it (pitch play-app).
  */
 export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
-  const japaneseVoice = () => synth?.getVoices().find(voice => voice.lang.startsWith('ja'));
+  const isAvailable = () => {
+    if (!synth) return false;
+    // An empty list means "not known": the browser may still be loading it, and some never fill it
+    // and speak all the same.
+    const voices = synth.getVoices();
+    return voices.length === 0 || voices.some(isJapanese);
+  };
 
   return {
-    isAvailable() {
-      if (!synth) return false;
-      // Browsers load the voice list asynchronously; an empty list means "not known yet".
-      const voices = synth.getVoices();
-      return voices.length === 0 || voices.some(voice => voice.lang.startsWith('ja'));
-    },
+    isAvailable,
 
-    speak(text, rate, { onStart, onEnd } = {}) {
-      if (!synth) {
+    speak(text, rate, { onStart, onEnd, onUnavailable } = {}) {
+      if (!synth || !isAvailable()) {
+        onUnavailable?.();
         onEnd?.();
         return;
       }
@@ -26,7 +31,7 @@ export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
       utterance.lang = 'ja-JP';
       utterance.rate = rate;
       // With no Japanese voice listed yet, the browser picks one from `lang`.
-      const voice = japaneseVoice();
+      const voice = synth.getVoices().find(isJapanese);
       if (voice) utterance.voice = voice;
       utterance.onend = () => onEnd?.();
       utterance.onerror = () => onEnd?.();

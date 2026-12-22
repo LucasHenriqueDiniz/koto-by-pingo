@@ -49,7 +49,7 @@ export const common: typeof source = {
     credits: 'Credits',
   },
   speech: {
-    noVoice: 'This device could not speak Japanese. Install the Japanese voice in its text-to-speech settings and try again.',
+    noVoice: "We couldn't play the sound in Japanese. Install a Japanese voice in the settings of your phone or computer, then open Pingo Japonês again.",
   },
   progressNotSaved: {
     title: 'Your progress is not being saved',

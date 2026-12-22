@@ -44,10 +44,12 @@ export function ListeningMode({ items }: ListeningModeProps) {
   const handleSelect = useCallback((romaji: string) => {
     if (!current || selected) return;
     setSelected(romaji);
+    // With nothing to hear the answer is a guess, and says nothing about the kana.
+    if (noVoice) return;
     const isCorrect = romaji === current.romaji;
     recordKanaAttempt(current.id, isCorrect, { mode: 'listening', group: current.group });
     registerResult(isCorrect);
-  }, [current, selected, registerResult]);
+  }, [current, selected, noVoice, registerResult]);
 
   const handleNext = useCallback(() => {
     setSelected(null);
@@ -109,11 +111,16 @@ export function ListeningMode({ items }: ListeningModeProps) {
 
       <AnswerBar
         outcome={outcome}
-        hint={p.pickHint}
+        hint={noVoice ? t.listening.noVoiceHint : p.pickHint}
         title={title}
         message={outcome === 'wrong' ? p.answerWas(`${current.character} (${current.romaji})`) : p.correctMessage}
       >
         {outcome && <NextButton outcome={outcome} onClick={handleNext} data-testid="kana-listening-next-btn" />}
+        {!outcome && noVoice && (
+          <button type="button" onClick={handleNext} className="pg-btn pg-btn-ghost" data-testid="kana-listening-skip-btn">
+            {t.listening.skip}
+          </button>
+        )}
       </AnswerBar>
 
       <SessionStats correct={sessionCorrect} total={sessionTotal} accuracy={sessionAccuracy} />

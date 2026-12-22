@@ -72,6 +72,8 @@ export const kana: typeof source = {
   },
   listening: {
     prompt: 'Listen and pick the right kana',
+    noVoiceHint: "With no sound, your answer doesn't count.",
+    skip: 'Skip',
   },
   multipleChoice: {
     prompt: 'Pick the right romaji',
