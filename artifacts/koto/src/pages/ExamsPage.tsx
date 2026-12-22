@@ -109,7 +109,7 @@ export function ExamsPage() {
 
         {/* History */}
         {sorted.length > 0 && (
-          <section aria-labelledby="exams-history">
+          <section aria-labelledby="exams-history" className="min-w-0">
             <h2 id="exams-history" className="pg-section-title mb-4">{hub.historyTitle}</h2>
             <div className="pg-card overflow-x-auto">
               <div className="min-w-[480px]">
