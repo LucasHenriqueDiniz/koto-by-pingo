@@ -87,6 +87,7 @@ export const vocabulary: typeof source = {
     wordCount: count => `${count} ${plural(count, 'word', 'words')}`,
     translationHint: 'Show the translation as a hint',
     noWords: 'No words match these filters. Pick another scope or category.',
+    onlyOneWord: 'Only one word matches these filters, and matching pairs needs at least two. Pick other filters or another mode.',
     config: {
       title: 'Settings',
       description: 'Choose which words go into practice',

@@ -142,6 +142,31 @@ describe('speech on the site', () => {
     expect(synth.spoken.map(u => u.text)).toEqual(['あ', 'い']);
   });
 
+  it('does not go back to an audio that waited once a newer one is playing', () => {
+    const synth = new FakeSynth(['ja-JP']);
+    const speech = speechWith(synth);
+    speak(speech, 'あ');
+    speak(speech, 'い');
+    synth.speaking = false;
+    speak(speech, 'う');
+    synth.spoken[1].onstart!();
+    vi.advanceTimersByTime(300);
+    synth.spoken[0].onend!();
+    synth.spoken[1].onend!();
+    expect(synth.spoken.map(u => u.text)).toEqual(['あ', 'う']);
+    expect(synth.cancel).not.toHaveBeenCalled();
+  });
+
+  it('stops waiting for an audio that never starts', () => {
+    const synth = new FakeSynth(['ja-JP']);
+    const speech = speechWith(synth);
+    speak(speech, 'あ');
+    speak(speech, 'い');
+    vi.advanceTimersByTime(5000);
+    expect(synth.cancel).toHaveBeenCalledTimes(1);
+    expect(synth.spoken.map(u => u.text)).toEqual(['あ', 'い']);
+  });
+
   it('turns the old indicator off before the new one goes on', () => {
     const synth = new FakeSynth(['ja-JP']);
     const speech = speechWith(synth);

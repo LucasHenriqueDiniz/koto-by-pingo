@@ -8,6 +8,8 @@ const isJapanese = (voice: SpeechSynthesisVoice) => /^(ja|jpn)([-_]|$)/i.test(vo
  * starting, now and then left Chrome's engine stuck on macOS: no sound until the browser was closed.
  */
 const SETTLE_MS = 250;
+/** An audio that has not started by now may never do: the next one stops waiting for it. */
+const GIVE_UP_MS = 5000;
 
 /**
  * Speech through the Web Speech API.
@@ -63,14 +65,15 @@ export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
           playWaiting = null;
           next?.();
         };
-        utterance.onstart = () => {
-          setTimeout(() => {
-            mine.settled = true;
-            if (playing !== mine || !playWaiting) return;
-            synth.cancel();
-            playNext();
-          }, SETTLE_MS);
+        const settle = () => {
+          if (mine.settled) return;
+          mine.settled = true;
+          if (playing !== mine || !playWaiting) return;
+          synth.cancel();
+          playNext();
         };
+        utterance.onstart = () => setTimeout(settle, SETTLE_MS);
+        setTimeout(settle, GIVE_UP_MS);
         // The browser reports a cancelled audio a moment later, when the new one is already playing.
         utterance.onend = utterance.onerror = () => {
           end();
@@ -90,6 +93,7 @@ export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
         return;
       }
       if (busy) synth.cancel();
+      playWaiting = null;
       play();
     },
   };

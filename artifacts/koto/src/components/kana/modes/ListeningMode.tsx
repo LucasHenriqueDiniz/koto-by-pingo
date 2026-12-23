@@ -3,6 +3,7 @@ import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import type { KanaItem } from '../../../types/kana';
 import { listeningOptions } from '../../../utils/kana';
 import { useSpeak } from '../../../hooks/useSpeak';
+import { usePlatform } from '../../../contexts/PlatformContext';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
 import { SessionStats } from '../../practice/SessionStats';
@@ -17,8 +18,9 @@ interface ListeningModeProps {
 const WAVE_BARS = 7;
 
 export function ListeningMode({ items }: ListeningModeProps) {
-  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue(items);
+  const { current, currentIndex, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue(items);
   const say = useSpeak();
+  const { speech } = usePlatform();
   const [speaking, setSpeaking] = useState(false);
   const [noVoice, setNoVoice] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -27,7 +29,8 @@ export function ListeningMode({ items }: ListeningModeProps) {
   const noVoiceHint = strings.common.speech.noVoice;
   const p = strings.practice;
 
-  const options = useMemo(() => (current ? listeningOptions(current) : []), [current]);
+  // By the round too: with one kana in the queue, the next round would have it in the same place.
+  const options = useMemo(() => (current ? listeningOptions(current) : []), [current, currentIndex]);
 
   const speak = useCallback(() => {
     if (!current || speaking) return;
@@ -44,12 +47,16 @@ export function ListeningMode({ items }: ListeningModeProps) {
   const handleSelect = useCallback((romaji: string) => {
     if (!current || selected) return;
     setSelected(romaji);
-    // With nothing to hear the answer is a guess, and says nothing about the kana.
-    if (noVoice) return;
+    // With nothing to hear the answer is a guess, and says nothing about the kana. The voice is asked for
+    // again here because the learner may answer before playing the sound.
+    if (noVoice || !speech.isAvailable()) {
+      setNoVoice(true);
+      return;
+    }
     const isCorrect = romaji === current.romaji;
     recordKanaAttempt(current.id, isCorrect, { mode: 'listening', group: current.group });
     registerResult(isCorrect);
-  }, [current, selected, noVoice, registerResult]);
+  }, [current, selected, noVoice, speech, registerResult]);
 
   const handleNext = useCallback(() => {
     setSelected(null);

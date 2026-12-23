@@ -102,7 +102,8 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
     return undefined;
   };
 
-  if (items.length < 2) {
+  // や and ヤ are two kana and one pair: with nothing to mix it up with, its answer means nothing.
+  if (batch.left.length < 2) {
     return (
       <p className="pg-statement text-center text-(--color-text-secondary)">{t.tooFew}</p>
     );

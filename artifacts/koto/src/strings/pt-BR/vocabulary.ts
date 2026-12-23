@@ -103,6 +103,8 @@ export const vocabulary = {
     wordCount: (count: number) => `${count} palavra${count !== 1 ? 's' : ''}`,
     translationHint: 'Mostrar tradução como dica',
     noWords: 'Nenhuma palavra com esses filtros. Escolha outro escopo ou outra categoria.',
+    /** In the matching mode. */
+    onlyOneWord: 'Só há uma palavra com esses filtros, e ligar pares precisa de pelo menos duas. Escolha outros filtros ou outro modo.',
     config: {
       title: 'Configuração',
       description: 'Filtre quais palavras entram no treino',

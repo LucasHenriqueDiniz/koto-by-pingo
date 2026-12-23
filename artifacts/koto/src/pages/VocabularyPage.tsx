@@ -98,6 +98,8 @@ export function VocabularyPage() {
   };
 
   const activeMeta = MODE_CARDS.find(m => m.value === mode);
+  // One pair alone cannot be matched wrong, so its answer would mean nothing.
+  const isTooFew = words.length < (mode === 'matching_pairs' ? 2 : 1);
 
   const scopeOptions: { value: WordScope; label: string }[] = [
     { value: 'todos', label: train.config.scopeAll(vocabulary.length) },
@@ -222,9 +224,9 @@ export function VocabularyPage() {
             chips={[{ label: scopeLabel, tone: 'green' }, { label: train.wordCount(words.length) }]}
             title={modeTitle}
           />
-          {words.length === 0 ? (
+          {isTooFew ? (
             <div className="pg-statement grid justify-items-center gap-4 text-center" data-testid="vocab-no-words">
-              <p className="font-bold text-(--color-text-secondary)">{train.noWords}</p>
+              <p className="font-bold text-(--color-text-secondary)">{words.length === 0 ? train.noWords : train.onlyOneWord}</p>
               <button type="button" onClick={openConfig} className="pg-btn pg-btn-sky" data-testid="vocab-no-words-configure">
                 <MaterialIcon name="tune" size={18} />
                 {train.settings}
