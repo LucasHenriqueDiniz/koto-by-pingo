@@ -9,10 +9,9 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import * as cloth from './cloth.mjs';
 import * as desk from './desk.mjs';
-import * as home from './home.mjs';
 import { g, svg } from './kit.mjs';
-import * as nature from './nature.mjs';
 import { DAY, NIGHT } from './palette.mjs';
 import { PLACES, planeOf } from './places.mjs';
 import { ORDER, island, mark } from './map.mjs';
@@ -24,26 +23,24 @@ import { GROUNDS, LANTERNS, SIDES, arrival } from './trail.mjs';
 const OUT = fileURLToPath(new URL('../../public/art/', import.meta.url));
 
 const pictures = {
-  'home-clouds': c => home.clouds(c),
-  'home-mountain': c => home.mountain(c),
-  'home-hills': (c, night) => home.hills(c, night),
-  'home-water': c => home.water(c),
-  'home-bank': c => home.bank(c),
-  'home-pine': c => svg(560, 460, g(250, 450, 1, nature.pine(c))),
-  'home-branch': c => svg(470, 200, nature.sakuraBranch(c)),
-  'home-roof': c => home.roof(c),
   'desk-book': c => desk.book(c),
   'word-dog': c => words.dog(c),
   'word-cat': c => words.cat(c),
   'word-book': c => words.book(c),
   'desk-wood': c => desk.planks(c),
-  'desk-room': c => desk.room(c),
   'desk-tea': c => desk.piece(210, 212, desk.tea(c), 98, 98),
   'desk-dango': c => desk.piece(250, 252, desk.dango(c), 118, 118),
   'desk-ink': c => desk.piece(170, 172, desk.inkPad(c), 78, 78),
   'desk-stamp': c => desk.piece(210, 104, desk.stamp(c), 94, 46),
   'desk-pencil': c => desk.piece(356, 52, desk.pencil(c), 14, 20),
   'desk-eraser': c => desk.piece(140, 84, desk.eraser(c), 64, 36),
+  'tile-wall': c => cloth.wall(c),
+  'tile-hemp': c => cloth.hemp(c),
+  'tile-tatami': c => cloth.tatami(c),
+  'tile-cherry': c => cloth.cherry(c),
+  'kit-window': c => cloth.roundWindow(c),
+  'kit-peg': c => cloth.peg(c),
+  'kit-ring': c => cloth.ring(c),
   'arrival-on': c => arrival(c, true),
   'arrival-off': c => arrival(c, false),
 };
@@ -60,6 +57,7 @@ for (const name of ORDER) {
   pictures[`near-${name}`] = (c, night) => planeOf(name, 'near', c, night);
   pictures[`mark-${name}`] = (c, night) => mark(name, c, night);
 }
+for (const [name, draw] of Object.entries(cloth.tapes)) pictures[`tape-${name}`] = draw;
 for (const [name, draw] of Object.entries(SPRITES)) pictures[`fly-${name}`] = draw;
 
 // The big ones, with where things stand on them, which the page needs to put its links there.

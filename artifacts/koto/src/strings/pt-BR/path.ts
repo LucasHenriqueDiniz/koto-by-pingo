@@ -22,13 +22,7 @@ export const path = {
     levelProgress: (done: number, total: number) => `${done} de ${total} passos`,
     toolsHeading: 'Ferramentas deste nível',
     again: 'Rever',
-    /** On the platform board of the train line, and the stop after it. */
-    nextStop: 'Próxima parada',
-    after: 'Depois',
     stepsDone: 'passos feitos',
-    levelsDone: 'níveis completos',
-    /** Two drawings of the path, one of them to be kept. */
-    ideas: { label: 'Duas ideias:', 1: '1. Carimbos', 2: '2. Linha de trem' },
     /** Names the bar with the seven places of the journey, one per level. */
     places: 'Lugares da viagem',
     youAreHere: 'Você está aqui',

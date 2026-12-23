@@ -33,8 +33,8 @@ export const mushroom = c => inked('M-5 0V-14H5V0Z', c.cream, 3) + inked('M-14 -
 export const shoot = c => inked('M-13 0C-11 -20 -5 -36 0 -46C5 -36 11 -20 13 0Z', c.woodLight, 3) + path('M3 -38C8 -28 10 -14 10 -2H3Z', c.wood) + line('M-10 -14Q0 -7 10 -14M-7 -27Q0 -21 7 -27', 2.5, c.woodShade);
 /** The bamboo that fills, tips and knocks on its stone; the tube itself moves on the page (`tip`). */
 export const fountain = c => inked('M-44 0C-46 -18 -30 -26 -4 -26C24 -26 40 -16 38 0Z', c.stone) + `<ellipse cx="-4" cy="-24" rx="26" ry="7" fill="${c.lakeLight}" stroke="${INK}" stroke-width="3"/>` + line('M26 -4V-60M44 -4V-60', 8) + line('M26 -4V-60M44 -4V-60', 4, c.bamboo[0]) + line('M20 -44H50', 5, c.bamboo[1]) + inked('M60 0V-84H72V0Z', c.bamboo[0], 3.5) + inked('M38 -84H74V-74H38Z', c.bamboo[2], 3.5);
-/** Bamboo stalks from the ground up, cut by nothing: a grove of its own. */
-export const grove = (c, tall, seed) => [[-34, 0.94, 19], [-6, 1, 24], [26, 0.86, 21], [50, 0.7, 16]].map(([x, k, w], i) => N.bamboo(x, -tall * k, 0, w, c, c.bamboo, 3.4, seed + i)).join('')
+/** Bamboo stalks from the ground up: a grove of its own. They end a joint or two above `tall`, or about there with `exact`. */
+export const grove = (c, tall, seed, exact = false) => [[-34, 0.94, 19], [-6, 1, 24], [26, 0.86, 21], [50, 0.7, 16]].map(([x, k, w], i) => N.bamboo(x, -tall * k + (exact ? w * 7.8 : 0), 0, w, c, c.bamboo, 3.4, seed + i)).join('')
   + g(-30, -tall * 0.86, 1.3, N.bambooLeaves(c.bamboo[2], c.bamboo[0])) + g(24, -tall * 0.94, -1.4, N.bambooLeaves(c.bamboo[2], c.bamboo[0])) + g(48, -tall * 0.58, 1.1, N.bambooLeaves(c.bamboo[0], c.bamboo[1])) + g(-4, -tall * 1.02, 1.2, N.bambooLeaves(c.bamboo[2], c.bamboo[0]));
 /** A rock in the water with a leaning pine on it. */
 export const isle = (c, tree = true) => `<ellipse cx="0" cy="2" rx="78" ry="15" fill="${c.lakeLight}"/>` + inked('M-62 0C-64 -20 -44 -30 -22 -28C-6 -40 26 -36 34 -24C54 -24 66 -12 62 0C30 10 -30 10 -62 0Z', c.stone) + path('M20 -30C42 -26 62 -14 60 -2C40 4 20 5 6 5C30 -4 34 -18 20 -30Z', c.stoneShade) + path('M-48 -20C-34 -30 -10 -32 6 -30C-4 -22 -30 -20 -44 -12Z', c.grass)

@@ -1,0 +1,413 @@
+/*
+ * The art standard as CSS: what every page of the site is made of (components/kit, docs/claude/art-standard.md).
+ *
+ * The first block names the ink, the paper and the five materials; everything after it only reads those names. A
+ * picture of a material comes from scripts/art, by day and by night.
+ */
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/nunito-black.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D, U+2026;
+}
+
+:root {
+  /* The outline of everything drawn, Pingo's own. */
+  --sc-ink: #141829;
+  --sc-paper: #fffdf6;
+  --sc-wood: #c98545;
+  --sc-wood-dark: #9a5f2d;
+  --app-font-round: 'Nunito', 'Klee Kana', 'Klee One', var(--app-font-sans);
+
+  /* The materials: a colour while the picture comes, and the picture. */
+  --k-wood-base: #df9d56;
+  --k-wood: url(/art/desk-wood.svg);
+  --k-wood-edge: #f0b878;
+  --k-wall-base: #17716b;
+  --k-wall: url(/art/tile-wall.svg);
+  --k-cloth-base: #2a4797;
+  --k-cloth: url(/art/tile-hemp.svg);
+  --k-floor-base: #ddd396;
+  --k-floor: url(/art/tile-tatami.svg);
+  --k-print-base: #ffdce6;
+  --k-print: url(/art/tile-cherry.svg);
+
+  /* A thing lying on something throws a soft shadow; a thing to press has a hard edge under it. */
+  --k-lie: 4px 6px 0 rgb(20 24 41 / 0.2);
+  --k-edge: 0 6px 0 var(--sc-ink);
+
+  /* The five tints of paper, in the order a row of things takes them. */
+  --k-sun: #ffd66b;
+  --k-leaf: #b4e58f;
+  --k-sky: #a6defb;
+  --k-blossom: #ffc2d3;
+  --k-red: #d1261f;
+}
+
+.dark {
+  --sc-ink: #0b0e1c;
+  --sc-paper: #ede3cd;
+  --sc-wood: #8a5c3c;
+  --sc-wood-dark: #63402f;
+  --k-wood-base: #7c5444;
+  --k-wood: url(/art/desk-wood-night.svg);
+  --k-wood-edge: #926653;
+  --k-wall-base: #23406b;
+  --k-wall: url(/art/tile-wall-night.svg);
+  --k-cloth-base: #1b2a5e;
+  --k-cloth: url(/art/tile-hemp-night.svg);
+  --k-floor-base: #575c58;
+  --k-floor: url(/art/tile-tatami-night.svg);
+  --k-print-base: #42233c;
+  --k-print: url(/art/tile-cherry-night.svg);
+  --k-sun: #f0c65c;
+  --k-leaf: #9fcb7d;
+  --k-sky: #8fc3e0;
+  --k-blossom: #e5a5ba;
+}
+
+@layer components {
+  .pn { font-family: var(--app-font-round); font-weight: 900; letter-spacing: -0.015em; }
+
+  .art { display: block; background: var(--day) center / 100% 100% no-repeat; }
+  .dark .art { background-image: var(--night); }
+
+  /* ---------- paper ---------- */
+  /* It stays paper at night, by lamplight: what is written on it keeps the colours of the day. */
+  .sc-paper, .st-board, .st-book {
+    --pg-surface: var(--sc-paper);
+    --pg-ice: #f6eedd;
+    --pg-ice-3: #cfc6b5;
+    --pg-line-2: #edc5bd;
+    --pg-rule-faint: #f6dcd5;
+    --pg-model: #dcdae4;
+    --pg-pencil: #6e7086;
+    --pg-red-ink: #b3141f;
+    --pg-red-wash: #ffe3df;
+    --pg-sky-line: #8d90a4;
+    --pg-green: #1c7a45;
+    --pg-green-edge: #115a31;
+    --pg-green-wash: #e2f4dd;
+    --pg-green-line: #a5cfb4;
+    --pg-green-ink: #14623a;
+    --pg-stamp-blend: multiply;
+    --pg-focus: #141829;
+    --muted-foreground: 229 14% 33%;
+    --foreground: 229 34% 12%;
+    --background: 47 100% 98%;
+    --text-secondary: 229 14% 33%;
+    --color-text-secondary: hsl(229 14% 33%);
+    color: hsl(var(--foreground));
+  }
+  .dark :is(.sc-paper, .st-board, .st-book) { --background: 41 47% 87%; --pg-ice: #e0d4ba; --pg-ice-3: #b5aa95; --pg-line-2: #d3aca0; --pg-rule-faint: #e2cdbb; --pg-model: #c8c3c6; --pg-pencil: #5b5c70; --pg-red-ink: #9c0f1a; --pg-red-wash: #f0cfc4; }
+
+  .k-sheet { position: relative; padding: 16px 18px 18px; border: 3px solid var(--sc-ink); border-radius: 7px; background-color: var(--sc-paper); box-shadow: var(--k-lie); }
+  .k-sheet[data-tint='sun'] { background-color: var(--k-sun); }
+  .k-sheet[data-tint='leaf'] { background-color: var(--k-leaf); }
+  .k-sheet[data-tint='sky'] { background-color: var(--k-sky); }
+  .k-sheet[data-tint='blossom'] { background-color: var(--k-blossom); }
+  /* On a tint, grey text would be too faint. */
+  .k-sheet[data-tint] { --text-secondary: 229 34% 17%; --color-text-secondary: hsl(229 34% 17%); }
+  /* A page of a school notebook: rules in pencil blue and the red margin. */
+  .k-sheet[data-ruled] { padding-left: 40px; background-image: linear-gradient(90deg, transparent 25px, #f0a59c 25px 27px, transparent 27px), linear-gradient(transparent 31px, #cfe0f2 31px); background-size: 100% 100%, 100% 32px; background-position: 0 0, 0 8px; }
+  .dark .k-sheet[data-ruled] { background-image: linear-gradient(90deg, transparent 25px, #cd8478 25px 27px, transparent 27px), linear-gradient(transparent 31px, #c3c4c0 31px); }
+  .k-tape { position: absolute; z-index: 1; top: -18px; left: 50%; width: 104px; height: 30px; translate: -50%; rotate: -3deg; pointer-events: none; }
+  .k-tape[data-at='left'] { left: 22px; translate: -30%; rotate: -24deg; }
+  .k-tape[data-at='right'] { right: 22px; left: auto; translate: 30%; rotate: 21deg; }
+
+  /* ---------- what a page lies on ---------- */
+  .k-on { position: relative; border-top: 5px solid var(--sc-ink); background: var(--k-base) 50% 0 repeat; color: var(--sc-ink); }
+  .k-on::before { content: ''; position: absolute; inset: 0 0 auto; pointer-events: none; }
+  .k-on[data-on='wood'] { --k-base: var(--k-wood-base); background-image: var(--k-wood); background-size: 1500px 675px; }
+  .k-on[data-on='wood']::before { height: 14px; border-bottom: 3px solid var(--sc-ink); background: var(--k-wood-edge); }
+  .k-on[data-on='wall'] { --k-base: var(--k-wall-base); background-image: var(--k-wall); background-size: 80px 80px; color: #fff; }
+  .k-on[data-on='wall']::before { height: 14px; border-bottom: 3px solid var(--sc-ink); background: var(--sc-wood); }
+  .k-on[data-on='cloth'] { --k-base: var(--k-cloth-base); background-image: var(--k-cloth); background-size: 104px 180px; color: #fff; }
+  .k-on[data-on='cloth']::before { top: 10px; border-top: 3px dashed #fff; opacity: 0.75; }
+  .k-on[data-on='floor'] { --k-base: var(--k-floor-base); background-image: var(--k-floor); background-size: 1200px 560px; }
+  .k-on[data-on='print'] { --k-base: var(--k-print-base); background-image: var(--k-print); background-size: 260px 260px; }
+  .k-on[data-on='print']::before { top: 10px; border-top: 3px dashed #d9577d; opacity: 0.7; }
+  /* The same table goes on: no edge between one block and the next. */
+  .k-on[data-flush] { border-top: 0; background-position: 50% -120px; }
+  .k-on[data-flush]::before { display: none; }
+  .dark .k-on { color: #fff; }
+  .k-on > :is(.k-in) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; justify-items: start; max-width: 72rem; margin: 0 auto; padding: 48px var(--pg-gutter) 56px; }
+  .k-in > * { width: 100%; }
+  .k-in > .pg-btn { width: auto; }
+  .k-head h2 { font-size: clamp(28px, 3.7vw, 44px); line-height: 1.06; text-wrap: balance; }
+  .k-head p { max-width: 60ch; margin-top: 7px; font-size: 18px; font-weight: 500; line-height: 1.4; }
+  /* The last block of a page goes down to the footer, whose Pingo sits on its edge. */
+  .k-on[data-last] > .k-in { padding-bottom: 150px; }
+  main:has(.k-on[data-last]) + footer { margin-top: 0 !important; border-top: 5px solid var(--sc-ink); }
+
+  /* Off the screen a block waits, and its pictures with it. */
+  section.k-on { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+
+  /* ---------- the top of a page ---------- */
+  .k-top { position: relative; border-top: 11px solid var(--sc-wood-dark); background: var(--k-wall) 50% 0 / 80px 80px var(--k-wall-base); color: #fff; }
+  .k-top-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; max-width: 72rem; margin: 0 auto; padding: 14px var(--pg-gutter) 0; }
+  .k-top-text { display: grid; gap: 9px; align-content: start; justify-items: start; padding-bottom: 24px; }
+  .k-top :is(.pg-crumbs, .pg-crumbs a) { color: #fff; }
+  .k-top .pg-crumbs a { text-decoration-color: rgb(255 255 255 / 0.65); }
+  .k-top h1 { font-size: clamp(33px, 5vw, 58px); line-height: 1.03; text-wrap: balance; }
+  .k-top-text > p { max-width: 52ch; font-size: clamp(16.5px, 1.5vw, 19.5px); font-weight: 500; line-height: 1.4; }
+  .k-top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 5px; }
+  /* He stands on the edge of the desk, which is where the next block begins. */
+  .k-top-pingo { position: relative; z-index: 2; align-self: end; width: 104px; margin-bottom: -7px; container-type: inline-size; pointer-events: none; }
+  .k-top-pingo[data-pose='showing'] { width: 128px; }
+  .k-guide > section > :first-child { border-top: 0; padding-top: 0; }
+  .k-top-pingo > b { position: absolute; top: 21.5%; left: 57%; display: grid; place-items: center; width: 36%; height: 45%; color: #17171b; font-family: var(--app-font-japanese); font-size: 26cqw; font-weight: 600; line-height: 1; }
+
+  /* The place where a lesson happens, with its name on the sign. */
+  .k-place { position: relative; z-index: 2; }
+  .k-place-view { height: clamp(178px, 21vw, 300px); background-position: 50% 64%; background-size: cover; }
+  .k-place-crumbs { position: absolute; z-index: 2; top: 10px; left: max(12px, 50% - 35rem); max-width: calc(100% - 24px); padding: 3px 13px; border: 3px solid var(--sc-ink); border-radius: 12px; background: #fffdf6; color: #141829; }
+  .k-place-crumbs :is(.pg-crumbs, .pg-crumbs a) { color: inherit; }
+  .k-place > .k-place-sign { position: relative; bottom: auto; left: auto; width: min(100% - 24px, 70rem); margin: -52px auto -32px; }
+  .k-place-pingo { position: absolute; right: 18px; bottom: calc(100% - 6px); width: 74px; }
+  .k-place-notes.k-place-notes { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 7px; color: #474c62; font-size: 15px; font-weight: 700; }
+  .k-place + .k-on > .k-in { padding-top: 76px; }
+
+  /* The red notebook, open on the tool of the page. */
+  .k-notebook { position: relative; padding: 14px 12px 18px; border: 3px solid var(--sc-ink); border-radius: 9px; background: var(--sc-paper); box-shadow: 0 0 0 5px var(--pg-cover), 0 0 0 8px var(--sc-ink), 7px 12px 0 7px rgb(20 24 41 / 0.2); }
+
+  /* ---------- what is pressed ---------- */
+  /* Every button of a page in the standard: ink around it, and an edge that sinks. */
+  :is(.k-on, .k-page) .pg-btn { border: 3px solid var(--sc-ink); border-radius: 14px; --btn-edge: var(--sc-ink); }
+  :is(.k-on, .k-page) .pg-btn:not(.pg-btn-primary, .pg-btn-success, .pg-btn-danger) { --btn-bg: var(--sc-paper); --btn-hover: #ffe9a8; --btn-fg: #141829; }
+  .k-press { box-shadow: var(--k-edge); cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
+  .k-press:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--sc-ink); }
+  .k-press:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--sc-ink); }
+
+  /* A note taped down, to start something. A row of them is a list (.k-notes). */
+  .k-notes { display: grid; gap: 30px 22px; padding-top: 16px; }
+  .k-note { display: flex; align-items: center; gap: 14px; width: 100%; height: 100%; min-height: 86px; padding: 24px 16px 14px; line-height: 1.25; text-align: left; }
+  .k-note > span > span { display: block; }
+  .k-note strong { font-size: 18px; }
+
+  /* A book sewn the old way: the cover, the thread along the spine and the slip with its name. */
+  .k-book { --cover: #2563eb; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 14px; height: 100%; padding: 15px 9px 14px 38px; border: 3px solid var(--sc-ink); border-radius: 5px 13px 13px 5px; background: linear-gradient(90deg, rgb(20 24 41 / 0.2) 29px, transparent 29px) var(--cover); box-shadow: 4px 6px 0 var(--sc-paper), 4px 6px 0 3px var(--sc-ink), 9px 13px 0 3px rgb(20 24 41 / 0.2); color: #fff; line-height: 1.25; transition: transform 0.14s ease; }
+  .k-book::before { content: ''; position: absolute; inset: 9px auto 9px 0; width: 23px; background: linear-gradient(#fff, #fff) 100% 0 / 3px 100% no-repeat, repeating-linear-gradient(#fff 0 3px, transparent 3px 25%) 0 0 / 20px 100% no-repeat; border-bottom: 3px solid #fff; opacity: 0.92; }
+  .k-book:hover { transform: translateY(-5px) rotate(-0.6deg); }
+  .k-book[data-cover='gold'] { --cover: #ffb01f; color: #141829; }
+  .k-book[data-cover='green'] { --cover: #15803d; }
+  .k-book[data-cover='red'] { --cover: #d1261f; }
+  .k-book-slip { display: flex; justify-content: center; gap: 4px; justify-self: end; min-width: 74px; padding: 7px 11px 9px; border: 3px solid var(--sc-ink); outline: 2px solid var(--k-red); outline-offset: -8px; background: #fffdf6; color: #141829; font-family: var(--app-font-japanese); font-size: 46px; font-weight: 600; line-height: 1.12; }
+  .k-book strong { display: block; font-size: clamp(16.5px, 4.75vw, 26px); line-height: 1.08; }
+  .k-book strong + span { display: block; margin-top: 4px; font-size: 15.5px; }
+
+  /* A postcard on a string, held by a peg. The row of them is a list (.k-string). */
+  .k-string { --gap: 16px; display: grid; gap: 46px var(--gap); padding-top: 24px; }
+  .k-string > li { position: relative; }
+  .k-string > li::before { content: ''; position: absolute; top: -17px; right: calc(var(--gap) / -2 - 1px); left: calc(var(--gap) / -2 - 1px); height: 4px; background: #fffdf6; border-bottom: 2px solid var(--sc-ink); }
+  .k-peg { position: absolute; z-index: 1; top: -31px; left: 50%; width: 22px; height: 46px; translate: -50%; pointer-events: none; }
+  .k-postcard { display: block; height: 100%; padding: 8px 8px 0; border: 3px solid var(--sc-ink); border-radius: 5px; background: var(--sc-paper); box-shadow: var(--k-lie); color: #141829; transform-origin: 50% -14px; rotate: var(--tilt, 0deg); transition: rotate 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
+  .k-string > li:nth-child(3n + 1) .k-postcard { --tilt: -1.1deg; }
+  .k-string > li:nth-child(3n) .k-postcard { --tilt: 0.9deg; }
+  a.k-postcard:hover { rotate: calc(var(--tilt, 0.4deg) * -1.6); }
+  .k-postcard-view { height: 116px; border: 2.5px solid var(--sc-ink); background-size: auto 122%; background-position: 50% 78%; background-repeat: repeat-x; }
+  .k-postcard-name { display: flex; align-items: center; gap: 10px; padding: 9px 2px 11px; line-height: 1.25; }
+  .k-postcard-name > span > * { display: block; }
+  .k-postcard-name strong { font-size: 17.5px; }
+
+  /* A study card on its ring. */
+  .k-card { position: relative; display: block; width: 100%; padding: 14px 16px 16px; border: 3px solid var(--sc-ink); border-radius: 13px; background: var(--sc-paper); text-align: left; rotate: var(--tilt, 0deg); }
+  .k-card::before { content: ''; position: absolute; z-index: 1; top: 13px; left: 13px; width: 17px; height: 17px; border: 3px solid var(--sc-ink); border-radius: 50%; background: var(--k-hole, #b9ad72); }
+  .k-card::after { content: ''; position: absolute; z-index: 1; top: -15px; left: 5px; width: 32px; height: 38px; background: url(/art/kit-ring.svg) 0 0 / 100% 100%; rotate: -12deg; }
+  .dark .k-card::after { background-image: url(/art/kit-ring-night.svg); }
+
+  /* A strip of paper that unfolds. */
+  .k-strip { border: 3px solid var(--sc-ink); border-radius: 7px; background: var(--sc-paper); box-shadow: var(--k-lie); color: #141829; }
+  .k-strip summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 12px 16px 12px 18px; font-size: 18px; font-weight: 700; line-height: 1.25; cursor: pointer; list-style: none; }
+  .k-strip summary::-webkit-details-marker { display: none; }
+  .k-strip summary:hover { background: #ffefb8; }
+  .k-strip summary .material-symbols-outlined { flex: none; transition: rotate 0.15s ease; }
+  .k-strip[open] summary { border-bottom: 2px dashed #cbbda3; }
+  .k-strip[open] summary .material-symbols-outlined { rotate: 180deg; }
+  .k-strip > p { padding: 13px 18px 17px; font-size: 17px; line-height: 1.5; }
+
+  /* A number in a seal, red as the ink of the stamp. */
+  .k-seal { display: grid; flex: none; place-items: center; width: 50px; height: 50px; border: 3px solid var(--sc-ink); border-radius: 50%; background: var(--k-red); box-shadow: inset 0 0 0 3px #fffdf6; color: #fff; font-size: 24px; }
+
+  /* A label: a count, a state, where someone is. */
+  .k-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 12px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #ffc83a; color: #141829; font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .k-tag[data-tone='paper'] { background: var(--sc-paper); }
+  .k-tag[data-tone='red'] { background: var(--k-red); color: #fff; }
+
+  .k-meter { display: block; height: 14px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #fff; overflow: hidden; }
+  .k-meter > span { display: block; height: 100%; background: #ffc83a; transition: width 0.5s ease; }
+  .k-meter[data-full] > span { background: #2f9e5f; }
+
+  /* ---------- a page's sheets, with what goes at their side ---------- */
+  .k-lesson, .k-lesson-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; align-content: start; }
+  .k-lesson-rail { display: grid; gap: 34px; align-content: start; }
+  .k-level-index { display: none; }
+  .k-pair { display: grid; gap: 34px 26px; }
+  .k-book-wide { grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: center; padding-right: 16px; }
+  .k-done { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 18px; width: auto; max-width: 620px; }
+  .k-done .pn { font-size: 26px; line-height: 1.1; }
+  .k-page .k-turn { grid-template-columns: 62px minmax(0, 1fr) auto; gap: 14px; }
+  .k-turn .jr-object { width: 62px; }
+  .k-page .k-turn[data-way='previous'] { grid-template-columns: 50px minmax(0, 1fr) auto; }
+  .k-turn[data-way='previous'] .jr-object { width: 50px; }
+  .k-page .k-turn strong { font-size: 19.5px; }
+  /* A question open: nothing but the desk around it. */
+  .k-session { min-height: calc(100svh - var(--app-header-h)); background: var(--k-wood) 50% 0 / 1500px 675px var(--k-wood-base); }
+  .k-session .pg-lessonbar { border-bottom: 3px solid var(--sc-ink); }
+
+  /* ---------- the tools of a page, in the standard ---------- */
+  .k-page .pg-section-title, .k-page .pg-qtitle { font-family: var(--app-font-round); font-weight: 900; letter-spacing: -0.015em; }
+  .k-page .pg-chip:is([aria-pressed], [role='tab']) { border: 3px solid var(--sc-ink); border-radius: 12px; background: var(--sc-paper); color: #141829; }
+  .k-page .pg-chip:is([aria-pressed], [role='tab']):hover { background: #ffe9a8; }
+  .k-page .pg-chip:is([aria-pressed='true'], [aria-selected='true']) { background: #ffc83a; }
+  .k-page .pg-progress { height: 16px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #fff; }
+  .k-page .pg-progress > span { border-radius: 0; background: #ffc83a; }
+  .k-page .pg-progress-thin { height: 14px; }
+  /* A tip is a yellow note, with Pingo standing on its lower edge. */
+  .k-page .pg-tip { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: end; padding: 14px 16px 0; border: 3px solid var(--sc-ink); border-radius: 7px; background: var(--k-sun); color: #141829; }
+  .k-page .pg-tip-title { color: #8c0f18; }
+  .k-page .pg-explain { border: 3px solid var(--sc-ink); border-radius: 7px; background: var(--k-sky); color: #141829; }
+  .k-page .pg-statement { padding: 18px 0 20px; border-block: 3px solid var(--sc-ink); }
+  .k-page .pg-option { --edge: var(--sc-ink); border: 3px solid var(--edge); border-radius: 13px; }
+  .k-page .pg-option:hover { background: #ffe9a8; }
+  .k-page .pg-option-key { border: 2.5px solid var(--sc-ink); border-radius: 9px; background: #fff; color: #141829; }
+  .k-page .pg-option[data-mark='correct'] { background: #c9eeb0; }
+  .k-page .pg-option[data-mark='wrong'] { background: #ffc9c4; }
+  .k-page .pg-answer-bar { border: 3px solid var(--sc-ink); border-radius: 13px; background: var(--sc-paper); box-shadow: 0 5px 0 var(--sc-ink); }
+  .k-page .pg-answer-bar[data-state='correct'] { background: #d6f3c3; }
+  .k-page .pg-answer-bar[data-state='wrong'] { background: #ffd9d5; }
+  .k-page .pg-key { border: 3px solid var(--sc-ink); border-radius: 50%; background: #e11d2a; color: #fff; }
+  .k-page .pg-key:hover, .k-page button.group:hover > .pg-key { background: #b3141f; }
+  /* Where there are many in a row, they are drawn, not filled. */
+  .k-mnemonics .pg-key { margin-right: 6px; border-color: #cbbda3; background: #fff; color: var(--pg-red-ink); }
+  .k-mnemonics .pg-key:hover { border-color: var(--sc-ink); background: #ffe9a8; }
+  .k-mnemonics .-ml-2\.5 { margin: 8px 0 0; }
+  .k-page .nb-tray, .k-page .nb-board .nb-paper { border: 3px solid var(--sc-ink); }
+  .k-page .nb-board .nb-paper { background: #fffefb; }
+  .dark .k-page .nb-board .nb-paper { background: var(--sc-paper); }
+  .k-page .nb-tray { border-top: 0; }
+  .k-page .nb-example { border: 3px solid var(--sc-ink); border-radius: 13px; background: var(--k-sky); }
+  .k-page .nb-example, .k-page .nb-example strong { color: #141829; }
+  .k-page .nb-example:hover { background: #ffe9a8; }
+  .k-page .nb-example .material-symbols-outlined { color: #8c0f18; }
+  .k-page .nb-index { border-top: 0; }
+  .k-page .nb-index [aria-current] { background: #ffe48a; }
+  .k-page .overflow-x-auto { border: 3px solid var(--sc-ink); border-radius: 7px; }
+  /* The sections of a hub: dividers standing on the desk. */
+  .k-page .pg-dashnav { border-bottom: 0; background: var(--k-wall) 50% 40px / 80px 80px var(--k-wall-base); }
+  .k-page .pg-dashnav ul { gap: 5px; padding-top: 5px; }
+  .k-page .pg-dashnav li:first-child a { margin-left: 0; }
+  .k-page .pg-dashnav a { min-height: 44px; padding: 0 15px; border: 3px solid var(--sc-ink); border-bottom: 0; border-radius: 12px 12px 0 0; background: #f1dfba; color: #141829; }
+  .k-page .pg-dashnav a:hover { background: #ffe9a8; }
+  .k-page .pg-dashnav a[aria-current='page'] { background: #ffc83a; color: #141829; }
+
+  /* ---------- the page of samples (pages/SamplesPage.tsx) ---------- */
+  .k-samples { display: grid; gap: 34px 26px; align-items: start; }
+  .k-swatch { padding: 46px 22px 30px; border: 3px solid var(--sc-ink); }
+  .k-pingo-sample { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 26px 20px; align-items: end; }
+  .k-pingo-sample > ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 22px 18px; align-items: end; }
+  .k-pingo-sample li { display: grid; gap: 8px; justify-items: center; text-align: center; }
+  .k-pingo-sample li .k-tag { border-radius: 12px; }
+
+  /* ---------- Pingo, awake ---------- */
+  .lp { position: relative; aspect-ratio: 720 / 1144; pointer-events: none; user-select: none; }
+  .lp-body { position: absolute; inset: 0; transform-origin: 50% 96%; animation: lp-breathe 3.4s ease-in-out infinite; }
+  .lp-body > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lp-body svg { overflow: visible; }
+  .lp-shadow { position: absolute; right: 2%; bottom: -1.5%; left: 5%; height: 9%; border-radius: 50%; background: #141829; opacity: 0.25; }
+  .lp-eyes { transform: translate(calc(var(--gx, 0) * 8px), calc(var(--gy, 0) * 8px)); transition: transform 0.14s ease-out; }
+  .lp-eyes > g { transform-box: fill-box; transform-origin: 50% 50%; animation: lp-blink 5.2s linear infinite; }
+  .lp-shine { transform: translate(calc(var(--gx, 0) * 2.6px), calc(var(--gy, 0) * 2.6px)); transition: transform 0.14s ease-out; }
+  .lp-glad, .lp-drop { opacity: 0; }
+  /* A right stroke: he nods and his eyes close for joy. The two names restart the same movement. */
+  .lp[data-beat='odd'] .lp-body { animation: lp-nod-a 0.5s ease-out, lp-breathe 3.4s 0.5s ease-in-out infinite; }
+  .lp[data-beat='even'] .lp-body { animation: lp-nod-b 0.5s ease-out, lp-breathe 3.4s 0.5s ease-in-out infinite; }
+  .lp[data-beat='odd']:not([data-mood='oops']) .lp-glad { animation: lp-on-a 0.75s step-end; }
+  .lp[data-beat='even']:not([data-mood='oops']) .lp-glad { animation: lp-on-b 0.75s step-end; }
+  .lp[data-beat='odd']:not([data-mood='oops']) .lp-eyes { animation: lp-off-a 0.75s step-end; }
+  .lp[data-beat='even']:not([data-mood='oops']) .lp-eyes { animation: lp-off-b 0.75s step-end; }
+  .lp[data-mood='oops'] .lp-body { animation: lp-tilt 0.6s ease forwards; }
+  .lp[data-mood='oops'] .lp-drop { animation: lp-drop 1.5s ease-in both; }
+  .lp[data-mood='party'] :is(.lp-body) { visibility: hidden; }
+  .lp-party { position: absolute; bottom: 0; left: -9%; width: 124%; max-width: none; height: auto; animation: lp-jump 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) 3; }
+  .lp-petals { position: absolute; inset: 40% 50% auto auto; }
+  .lp-petals i { position: absolute; width: 15px; height: 13px; border: 2px solid var(--sc-ink); border-radius: 75% 15% 75% 25%; background: #ffb3c9; opacity: 0; animation: lp-petal 1.7s calc(var(--i) * 22ms) cubic-bezier(0.15, 0.7, 0.4, 1) both; --a: calc(var(--i) * 25.7deg); }
+  .lp-petals i:nth-child(3n) { background: #ffc83a; }
+  .lp-petals i:nth-child(3n + 1) { background: #ff6a55; }
+
+  @media (min-width: 700px) {
+    .k-notes { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .k-on > .k-in { gap: 36px; padding: 74px 40px 84px; }
+    .k-on[data-last] > .k-in { padding-bottom: 190px; }
+    .k-on[data-on='wood'] { background-size: 2000px 900px; }
+    .k-sheet:not(.k-note) { padding: 22px 24px 24px; }
+    .k-sheet[data-ruled] { padding-left: 56px; background-image: linear-gradient(90deg, transparent 37px, #f0a59c 37px 39px, transparent 39px), linear-gradient(transparent 31px, #cfe0f2 31px); }
+    .dark .k-sheet[data-ruled] { background-image: linear-gradient(90deg, transparent 37px, #cd8478 37px 39px, transparent 39px), linear-gradient(transparent 31px, #c3c4c0 31px); }
+    .k-top-in { column-gap: 40px; padding: 22px 40px 0; }
+    .k-top-text { gap: 12px; padding-bottom: 34px; }
+    .k-top-pingo { width: 176px; }
+    .k-top-pingo[data-pose='showing'] { width: 268px; }
+    /* Between him and the desk there are the dividers, on the other side. */
+    .k-top:has(+ .pg-dashnav) { z-index: 1; }
+    .k-top:has(+ .pg-dashnav) .k-top-pingo { margin-bottom: -60px; }
+    .k-place-pingo { right: 54px; width: 124px; }
+    .k-place > .jr-sign { padding: 18px 24px 20px; }
+    .k-place > .jr-sign h1 { font-size: clamp(30px, 2.9vw, 42px); }
+    .k-place > .jr-sign h1 + p { font-size: 17.5px; }
+    .k-place + .k-on > .k-in { padding-top: 88px; }
+    .k-notebook { padding: 26px 30px 30px; }
+    .k-page .pg-tip { grid-template-columns: 74px minmax(0, 1fr); gap: 16px; }
+    .k-lesson { grid-template-columns: minmax(0, 1fr) 320px; gap: 36px 30px; align-items: start; }
+    .k-lesson-rail, .k-level-index { position: sticky; top: calc(var(--app-header-h) + 34px); }
+    .k-level-index { display: grid; gap: 12px; padding: 12px !important; }
+    .k-level-index .k-postcard-view { height: 104px; }
+    .k-level-index h2 { padding: 0 4px; font-size: 21px; }
+    .k-level-index .nb-index { max-height: calc(100vh - var(--app-header-h) - 270px); }
+    .k-samples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .k-pingo-sample { grid-template-columns: 240px 260px minmax(0, 1fr); gap: 40px; }
+    .k-pingo-sample > ul { grid-column: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .k-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 8px; }
+    .k-book-wide { min-height: 0; }
+    .k-done { grid-template-columns: 112px minmax(0, 1fr); }
+    .k-page .pg-dashnav a { min-height: 48px; padding: 0 20px; }
+    .k-tape { width: 132px; height: 38px; top: -22px; }
+    .k-string { --gap: 22px; gap: 54px var(--gap); padding-top: 30px; }
+    .k-string > li::before { top: -21px; }
+    .k-peg { top: -40px; width: 28px; height: 58px; }
+    .k-postcard { padding: 10px 10px 0; }
+    .k-postcard-view { height: 150px; }
+    .k-book { min-height: 264px; padding: 20px 20px 20px 58px; background-image: linear-gradient(90deg, rgb(20 24 41 / 0.2) 40px, transparent 40px); }
+    .k-book::before { width: 30px; background-size: 3px 100%, 27px 100%; }
+    .k-book-slip { min-width: 96px; font-size: 66px; }
+    .k-book strong { font-size: 29px; }
+    .lp-petals i { width: 24px; height: 20px; --far: 250px; }
+  }
+}
+
+@keyframes lp-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.014, 0.984); } }
+@keyframes lp-blink { 0%, 95.5%, 100% { transform: none; } 97.6% { transform: scaleY(0.08); } }
+@keyframes lp-nod-a { 0%, 100% { transform: none; } 30% { transform: scale(1.03, 0.95); } 65% { transform: scale(0.985, 1.025); } }
+@keyframes lp-nod-b { 0%, 100% { transform: none; } 30% { transform: scale(1.03, 0.95); } 65% { transform: scale(0.985, 1.025); } }
+@keyframes lp-on-a { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes lp-on-b { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes lp-off-a { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes lp-off-b { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes lp-tilt { 0% { transform: none; } 30% { transform: rotate(-6deg); } 65% { transform: rotate(5deg); } 100% { transform: rotate(3deg); } }
+@keyframes lp-drop { 0% { opacity: 0; transform: translateY(-14px); } 15%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(26px); } }
+@keyframes lp-jump { 0%, 100% { transform: translateY(0) scale(1.04, 0.95); } 45% { transform: translateY(-9%) scale(0.98, 1.03); } }
+@keyframes lp-petal {
+  0% { opacity: 0; transform: rotate(var(--a)) translateX(10px) scale(0.3); }
+  20% { opacity: 1; }
+  60% { opacity: 1; transform: rotate(var(--a)) translateX(var(--far, 120px)) rotate(120deg); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--far, 120px) * 1.15)) translateY(30px) rotate(260deg); }
+}
+
+/* Still: the choice of the page's own button, or of the system. He looks at the page and smiles. */
+html[data-still] :is(.lp-body, .lp-eyes > g) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lp *, .k-press, .k-book, .k-postcard { animation: none !important; transition: none !important; }
+  .lp-petals { display: none; }
+}

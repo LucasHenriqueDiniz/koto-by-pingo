@@ -4,7 +4,6 @@ import { PLACES } from '@/components/path/places';
 import { StepGlyph } from '@/components/path/StepGlyph';
 import { Art, artOf } from '@/components/scene/Art';
 import { KanaBoard, KanaBook, Stage } from '@/components/scene/Stage';
-import type { SceneIdea } from '@/components/scene/useSceneIdea';
 import { useWriting } from '@/components/scene/useWriting';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useLocale, useStrings } from '@/contexts/LocaleContext';
@@ -20,7 +19,6 @@ export interface OutlineEntry {
 }
 
 interface ResumeStageProps {
-  idea: SceneIdea;
   entry: OutlineEntry;
   /** The steps after this one. */
   ahead: OutlineEntry[];
@@ -43,7 +41,7 @@ export function ResumeStage(props: ResumeStageProps) {
 }
 
 /** A kana step: the notebook of its script, with the next kana of the step on the board. */
-function KanaResume({ idea, entry, levelDone, untouched, kana: ofStep }: ResumeStageProps & { kana: KanaItem[] }) {
+function KanaResume({ entry, levelDone, untouched, kana: ofStep }: ResumeStageProps & { kana: KanaItem[] }) {
   const strings = useStrings();
   const t = strings.landing.stage;
   const stage = useRef<HTMLElement>(null);
@@ -61,9 +59,8 @@ function KanaResume({ idea, entry, levelDone, untouched, kana: ofStep }: ResumeS
   return (
     <Stage
       ref={stage}
-      idea={idea}
       title={strings.app.home.greeting}
-      mood={writing.mood}
+      writing={writing}
       said={writing.said}
       pingoAlt={t.pingoAlt}
       board={<KanaBoard writing={writing} />}
@@ -83,7 +80,7 @@ function KanaResume({ idea, entry, levelDone, untouched, kana: ofStep }: ResumeS
 }
 
 /** A lesson: what it teaches on the board, and the road ahead in the notebook. */
-function LessonResume({ idea, entry, ahead, levelDone, untouched }: ResumeStageProps) {
+function LessonResume({ entry, ahead, levelDone, untouched }: ResumeStageProps) {
   const strings = useStrings();
   const home = strings.app.home;
   const { locale } = useLocale();
@@ -91,9 +88,7 @@ function LessonResume({ idea, entry, ahead, levelDone, untouched }: ResumeStageP
   const { art } = PLACES[level.id];
   return (
     <Stage
-      idea={idea}
       title={home.greeting}
-      mood="calm"
       said={home.lead}
       pingoAlt=""
       board={

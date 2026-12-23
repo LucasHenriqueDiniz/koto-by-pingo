@@ -42,9 +42,7 @@ export const landing = {
     next: (kana: string) => `Agora o ${kana}`,
     toLesson: 'Treinar na lição',
     whole: 'Ver o caderno inteiro',
-    pingoAlt: 'Pingo de asas abertas, esperando você escrever',
-    /** Two drawings of the first screen, one of them to be kept. */
-    ideas: { label: 'Duas ideias:', 1: '1. Paisagem', 2: '2. Mesa do Pingo' },
+    pingoAlt: 'Pingo sentado na mesa com o caderno dele, de olho no que você escreve',
   },
   pathStart: {
     title: 'A trilha começa aqui',
@@ -188,6 +186,6 @@ export const landing = {
     subtitle: 'Treinos pequenos. Progresso real. Japonês sem complicação.',
     start: 'Estudar agora',
     reassurance: 'Leva menos de 1 minuto para começar. Sem cartão de crédito.',
-    imageAlt: 'Pingo apontando para o primeiro passo',
+    imageAlt: 'Pingo sentado na mesa, embaixo da janela',
   },
 };

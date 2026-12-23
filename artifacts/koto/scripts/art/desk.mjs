@@ -1,6 +1,5 @@
-/** Pingo's desk seen from above, and the room behind it. The things on it are drawn from above too. */
+/** Pingo's desk seen from above, and the things on it, drawn from above too. */
 import { INK, circle, dice, g, inked, line, n, path, range, rect, svg } from './kit.mjs';
-import * as N from './nature.mjs';
 
 const ring = (r, fill, width = 4) => `<circle r="${n(r)}" fill="${fill}" stroke="${INK}" stroke-width="${width}"/>`;
 /** The shadow a thing throws on the wood, down and to the right. */
@@ -64,27 +63,17 @@ export function planks(c) {
     }));
 }
 
-/** The room: a papered wall and a round window with the mountain in it. 2000 × 330. */
-export function room(c) {
-  const bars = 'M-150 -44H150M-150 44H150M-50 -150V150M50 -150V150';
-  return svg(2000, 330,
-    rect(0, 0, 2000, 330, c.plaster)
-    // A pattern of overlapping waves in the paper, barely there.
-    + `<g opacity=".5">${range(8, row => range(26, i => circle(i * 80 + (row % 2) * 40, row * 40 + 40, 38, 'none', ` stroke="${c.plasterLine}" stroke-width="3"`)))}</g>`
-    + rect(0, 0, 2000, 16, c.woodShade) + line('M0 17H2000', 4)
-    + g(1496, 142, 0.86, `<clipPath id="w"><circle r="140"/></clipPath><g clip-path="url(#w)">${rect(-150, -150, 300, 300, c.windowSky)}${circle(66, -40, 40, c.sun)}${g(-170, -78, 0.46, N.fuji(c))}${path('M-150 96C-90 70 -20 92 40 84C90 78 130 92 160 84V160H-150Z', c.grass)}${g(150, -168, 0.62, `<g transform="scale(-1 1)">${N.sakuraBranch(c)}</g>`)}</g>${line(bars, 0.01)}<circle r="146" fill="none" stroke="${INK}" stroke-width="22"/><circle r="146" fill="none" stroke="${c.wood}" stroke-width="13"/>`));
-}
-
-/** The notebook open on the desk, 1106 × 470: a red cover and two pages that curve into the fold. */
+/** The notebook open on the desk, 956 × 480: a red cover and two pages that curve into the fold. */
 export function book(c) {
-  const pages = 'M22 30C170 10 430 8 553 32C676 8 936 10 1084 30V440C936 424 676 424 553 446C430 424 170 424 22 440Z';
-  return svg(1106, 480,
-    `<rect x="14" y="20" width="1092" height="456" rx="20" fill="${INK}" opacity=".22"/>`
-    + `<rect x="2.5" y="10" width="1095" height="452" rx="18" fill="${c.red}" stroke="${INK}" stroke-width="5"/>` + rect(8, 446, 1084, 12, c.redShade, 6)
-    + inked('M22 38C170 20 430 18 553 40C676 18 936 20 1084 38V448C936 434 676 434 553 454C430 434 170 434 22 448Z', c.creamShade, 4) + inked(pages, c.page, 4)
-    + path('M553 34C590 26 640 22 700 20V427C640 430 590 436 553 444Z', 'url(#r)') + path('M553 34C516 26 466 22 406 20V427C466 430 516 436 553 444Z', 'url(#l)') + line('M553 33V445', 3.5, c.pageFold),
-    `<linearGradient id="r"><stop stop-color="${c.pageFold}" stop-opacity=".62"/><stop offset=".5" stop-color="${c.pageFold}" stop-opacity=".12"/><stop offset="1" stop-color="${c.pageFold}" stop-opacity="0"/></linearGradient>`
-    + `<linearGradient id="l"><stop stop-color="${c.pageFold}" stop-opacity="0"/><stop offset=".5" stop-color="${c.pageFold}" stop-opacity=".12"/><stop offset="1" stop-color="${c.pageFold}" stop-opacity=".62"/></linearGradient>`);
+  const [w, fold, edge] = [956, 478, 934];
+  const page = (y, dip) => `M22 ${y + 6}C150 ${y - 12} 370 ${y - 14} ${fold} ${y + 8}C586 ${y - 14} 806 ${y - 12} ${edge} ${y + 6}V${448 - dip}C806 ${432 - dip} 586 ${432 - dip} ${fold} ${454 - dip}C370 ${432 - dip} 150 ${432 - dip} 22 ${448 - dip}Z`;
+  const shade = (side, id) => path(`M${fold} 34C${fold + side * 34} 26 ${fold + side * 80} 22 ${fold + side * 130} 19V427C${fold + side * 80} 430 ${fold + side * 34} 436 ${fold} 444Z`, `url(#${id})`);
+  const fade = (id, stops) => `<linearGradient id="${id}">${stops.map(([at, o]) => `<stop offset="${at}" stop-color="${c.pageFold}" stop-opacity="${o}"/>`).join('')}</linearGradient>`;
+  return svg(w, 480,
+    `<rect x="14" y="20" width="${w - 14}" height="456" rx="20" fill="${INK}" opacity=".22"/>`
+    + `<rect x="2.5" y="10" width="${w - 11}" height="452" rx="18" fill="${c.red}" stroke="${INK}" stroke-width="5"/>` + rect(8, 446, w - 22, 12, c.redShade, 6)
+    + inked(page(32, 0), c.creamShade, 4) + inked(page(24, 9), c.page, 4) + shade(1, 'r') + shade(-1, 'l') + line(`M${fold} 33V445`, 3.5, c.pageFold),
+    fade('r', [[0, 0.62], [0.5, 0.12], [1, 0]]) + fade('l', [[0, 0], [0.5, 0.12], [1, 0.62]]));
 }
 
 export const piece = (width, height, body, x = width / 2, y = height / 2) => svg(width, height, g(x, y, 1, body));

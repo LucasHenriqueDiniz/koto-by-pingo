@@ -94,9 +94,9 @@ export function island(view, c, night) {
 
 /** The landmark of each place, standing on y 206 and 260 wide without the leaves that reach further (300 × 236 in all). */
 export const MARKS = {
-  village: (c, night) => g(2, 18, 0.35, N.fuji(c)) + g(132, 196, 0.94, B.farmhouse(c, night, 4.6)) + g(42, 202, 0.76, B.farmhouse(c, night, 5)) + g(220, 204, 0.86, blossomTree(c, 5)),
+  village: (c, night) => g(2, 18, 0.35, N.fuji(c)) + g(132, 196, 0.94, B.farmhouse(c, night, 4.6)) + g(42, 202, 0.76, B.farmhouse(c, night, 5)) + g(210, 204, 0.8, blossomTree(c, 5)),
   gates: c => g(56, 176, 0.92, N.cedar(c, c.cedar, c.cedarShade, 4.6)) + g(206, 172, 1, N.cedar(c, c.cedar, c.cedarShade, 4.6)) + g(130, 142, 0.5, B.torii(c, 8)) + g(130, 168, 0.68, B.torii(c, 6)) + g(130, 206, 0.92, B.torii(c, 4.8)) + g(36, 206, 0.62, P.fox(c)) + g(226, 206, 0.62, `<g transform="scale(-1 1)">${P.fox(c)}</g>`),
-  bamboos: (c, night) => g(52, 190, 0.86, P.grove(c, 188, 2)) + g(206, 188, 0.88, P.grove(c, 196, 9)) + g(130, 204, 0.98, B.farmhouse(c, true, 4.4)) + g(30, 206, 0.7, P.shoot(c)) + g(232, 206, 0.8, P.shoot(c)) + (night ? '' : ''),
+  bamboos: (c, night) => g(52, 190, 0.86, P.grove(c, 168, 2, true)) + g(206, 188, 0.88, P.grove(c, 156, 9, true)) + g(130, 204, 0.98, B.farmhouse(c, true, 4.4)) + g(30, 206, 0.7, P.shoot(c)) + g(232, 206, 0.8, P.shoot(c)) + (night ? '' : ''),
   lake: (c, night) => path('M8 178C20 148 80 140 130 142C190 140 244 150 252 178C244 208 190 216 130 216C70 216 20 208 8 178Z', c.lake, ` stroke="${INK}" stroke-width="4.6"`) + line('M36 186q10 -7 20 0t20 0M176 196q10 -7 20 0t20 0', 3.4, c.lakeLight) + g(182, 162, 0.72, B.pagoda(c, 5, night, 4.6)) + g(48, 168, 0.8, blossomTree(c, 5)) + g(116, 192, 1, B.bridge(c, 136, 26, 4.4)),
   castle: (c, night) => g(130, 204, 0.5, B.castle(c, night, 7.4)) + g(32, 204, 0.72, maple(c, c.maple, c.mapleShade, c.mapleLight, 5)) + g(230, 204, 0.76, maple(c, c.ginkgo, c.ginkgoShade, c.ginkgoLight, 5)),
   city: () => {

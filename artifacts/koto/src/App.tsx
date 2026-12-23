@@ -35,7 +35,7 @@ import { CreditsPage } from './pages/CreditsPage';
 import { LoginPage } from './pages/LoginPage';
 import { SettingsPage } from './pages/SettingsPage';
 import NotFound from '@/pages/not-found';
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { travel } from './components/scene/travel';
 import { applyTheme } from './services/settings/settings.local';
 import { ActiveSessionProvider } from './contexts/ActiveSessionContext';
@@ -43,6 +43,9 @@ import { usePlatform } from './contexts/PlatformContext';
 import { useProgressNotSavedNotice } from './hooks/useProgressNotSavedNotice';
 
 const queryClient = new QueryClient();
+
+/** Only on a preview (vite.config.ts); elsewhere neither the route nor the page's file exists. */
+const SamplesPage = __SAMPLES__ ? lazy(() => import('./pages/SamplesPage')) : undefined;
 
 function Router() {
   const { accounts, hasLanding } = usePlatform();
@@ -109,6 +112,7 @@ function AppShellRoutes() {
         <Route path="/termos" component={TermsPage} />
         <Route path="/contato" component={ContactPage} />
         <Route path="/creditos" component={CreditsPage} />
+        {SamplesPage && <Route path="/amostra"><Suspense fallback={null}><SamplesPage /></Suspense></Route>}
         <Route component={NotFound} />
       </Switch>
     </AppLayout>

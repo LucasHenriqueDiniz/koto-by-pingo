@@ -1,7 +1,6 @@
-import { Fragment, type ReactNode } from 'react';
-import { Link } from 'wouter';
+import type { ReactNode } from 'react';
 import { useStrings } from '../../contexts/LocaleContext';
-import type { Crumb } from '../ui/PageHeader';
+import { Crumbs, type Crumb } from '../ui/Crumbs';
 import { Pose } from '../ui/Pose';
 
 interface PracticeLayoutProps {
@@ -9,20 +8,22 @@ interface PracticeLayoutProps {
   children: ReactNode;
   /** The rail: a `SessionCard` and a `PingoTip`. On a phone it comes after the question. */
   aside?: ReactNode;
+  /** The question and each card of the rail on their own sheets, for a page that lies on the desk. */
+  paper?: boolean;
 }
 
 /**
  * A practice screen laid out like a question of pingoestudos.com: the question in a column and, from
  * 1024px, a rail on the right that stays in view.
  */
-export function PracticeLayout({ children, aside }: PracticeLayoutProps) {
+export function PracticeLayout({ children, aside, paper }: PracticeLayoutProps) {
   const t = useStrings().practice;
   return (
     <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10">
       <div className="pg-qlayout">
-        <div className="pg-qmain">{children}</div>
+        <div className={`pg-qmain ${paper ? 'k-sheet sc-paper' : ''}`}>{children}</div>
         {aside && (
-          <aside className="pg-aside" aria-label={t.asideLabel}>
+          <aside className={`pg-aside ${paper ? 'k-sheet sc-paper' : ''}`} aria-label={t.asideLabel}>
             {aside}
           </aside>
         )}
@@ -43,21 +44,9 @@ interface PracticeHeadProps {
 
 /** The top of the question column: crumbs, the title and its topic. */
 export function PracticeHead({ crumbs, title, topic, notes }: PracticeHeadProps) {
-  const t = useStrings();
   return (
     <div className="grid gap-3">
-      {crumbs && crumbs.length > 0 && (
-        <nav aria-label={t.common.nav.breadcrumbLabel} className="max-lg:hidden">
-          <ol className="pg-crumbs">
-            {crumbs.map((crumb, i) => (
-              <Fragment key={`${crumb.label}-${i}`}>
-                {i > 0 && <li aria-hidden="true">›</li>}
-                <li>{crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}</li>
-              </Fragment>
-            ))}
-          </ol>
-        </nav>
-      )}
+      {crumbs && crumbs.length > 0 && <Crumbs crumbs={crumbs} className="max-lg:hidden" />}
       <h1 className="pg-qtitle">
         {title}
         {topic && (

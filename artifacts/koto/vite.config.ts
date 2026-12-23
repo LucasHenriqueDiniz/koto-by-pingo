@@ -27,8 +27,13 @@ const basePath = process.env.BASE_PATH ?? "/";
 // dist/server, outside the published dist/public, and gets no copy of public/.
 //
 // `vite build --mode android` is the app's own build, into dist/android. It is never prerendered.
-export default defineConfig(({ isSsrBuild, mode }) => ({
+export default defineConfig(({ command, isSsrBuild, mode }) => ({
   base: basePath,
+  // The page of samples (/amostra) is for whoever draws the site: Cloudflare Pages names the branch it builds, and a
+  // build of `main`, of the app or of CI leaves the page out, code and all.
+  define: {
+    __SAMPLES__: JSON.stringify(command === "serve" || (mode !== "android" && Boolean(process.env.CF_PAGES_BRANCH) && process.env.CF_PAGES_BRANCH !== "main")),
+  },
   plugins: [
     react(),
     tailwindcss(),

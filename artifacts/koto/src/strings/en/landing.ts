@@ -35,8 +35,7 @@ export const landing: typeof source = {
     next: (kana: string) => `Now ${kana}`,
     toLesson: 'Practise in the lesson',
     whole: 'See the whole notebook',
-    pingoAlt: 'Pingo with open wings, waiting for you to write',
-    ideas: { label: 'Two ideas:', 1: '1. Landscape', 2: "2. Pingo's desk" },
+    pingoAlt: 'Pingo sitting on the desk with his notebook, watching you write',
   },
   pathStart: {
     title: 'The path starts here',
@@ -178,6 +177,6 @@ export const landing: typeof source = {
     subtitle: 'Short practice sessions. Real progress. Japanese made simple.',
     start: 'Study now',
     reassurance: 'Takes less than a minute to get started. No credit card.',
-    imageAlt: 'Pingo pointing to the first step',
+    imageAlt: 'Pingo sitting on the desk, under the window',
   },
 };

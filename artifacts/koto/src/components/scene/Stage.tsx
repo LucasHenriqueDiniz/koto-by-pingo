@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react';
-import { Link } from 'wouter';
+import { LivePingo } from '@/components/kit/LivePingo';
 import { KanaTable } from '@/components/notebook/KanaTable';
 import { WritingBoard } from '@/components/notebook/WritingBoard';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
@@ -7,16 +7,13 @@ import { useStrings } from '@/contexts/LocaleContext';
 import type { KanaMarks } from '@/hooks/useKanaMarks';
 import type { KanaItem } from '@/types/kana';
 import { Art } from './Art';
-import type { SceneIdea } from './useSceneIdea';
 import type { Writing } from './useWriting';
 
-export type Mood = Writing['mood'];
-
 interface StageProps {
-  idea: SceneIdea;
-  /** The page's h1, written on the sky or on the wall. */
+  /** The page's h1, written on the wall. */
   title: string;
-  mood: Mood;
+  /** What moves Pingo: without it he only looks around. */
+  writing?: Pick<Writing, 'mood' | 'beat'>;
   /** What Pingo says. */
   said: string;
   pingoAlt: string;
@@ -26,74 +23,26 @@ interface StageProps {
 }
 
 /**
- * The first screen as a scene (stage.css): Pingo in the middle, the board where a kana is written on one side and
- * the notebook it goes to on the other. Idea 1 is outdoors, under the mountain; idea 2 is Pingo's desk.
+ * The first screen as a scene (stage.css): Pingo's desk under the window, with him sitting on it, the page where a kana
+ * is written and the notebook it goes to.
  */
-export function Stage({ idea, title, mood, said, pingoAlt, board, book, ref }: StageProps) {
+export function Stage({ title, writing, said, pingoAlt, board, book, ref }: StageProps) {
   return (
-    <section ref={ref} className="st" data-idea={idea} data-mood={mood}>
-      <div className="st-back" aria-hidden="true">{idea === 1 ? <Landscape /> : <Room />}</div>
+    <section ref={ref} className="st">
+      <div className="st-wall" aria-hidden="true"><Art name="kit-window" className="st-window" /></div>
       <div className="st-set">
         <h1 className="st-title pn">{title}</h1>
-        <Pingo mood={mood} alt={pingoAlt} />
-        {idea === 2 && <Desk />}
-        <p role="status" className="st-say"><span key={said}>{said}</span></p>
-        <div className="st-board">
-          {idea === 1 && <Art name="home-roof" className="st-roof" />}
-          {board}
+        <div className="st-desk" aria-hidden="true">
+          <Art name="desk-book" className="st-cover" />
+          <Art name="desk-pencil" className="st-pencil" />
         </div>
+        <LivePingo first className="st-pingo" mood={writing?.mood} beat={writing?.beat} alt={pingoAlt} sizes="(min-width: 1180px) 27vw, 170px" />
+        <Art name="desk-tea" className="st-tea" />
+        <p role="status" className="st-say"><span key={said}>{said}</span></p>
+        <div className="st-board">{board}</div>
         <div className="st-book">{book}</div>
       </div>
     </section>
-  );
-}
-
-function Landscape() {
-  return (
-    <>
-      <Art name="home-clouds" className="st-clouds" />
-      <Art name="home-mountain" className="st-mountain" />
-      <Art name="home-hills" className="st-hills" />
-      <Art name="home-water" className="st-water" />
-      <Art name="home-bank" className="st-bank" />
-      <Art name="home-pine" className="st-pine" />
-    </>
-  );
-}
-
-const Room = () => <Art name="desk-room" className="st-room" />;
-
-/** In front of Pingo: the wood, the open notebook and what is around it. */
-function Desk() {
-  return (
-    <div className="st-desk" aria-hidden="true">
-      <Art name="desk-wood" className="st-wood" />
-      <Art name="desk-tea" className="st-tea" />
-      <Art name="desk-dango" className="st-dango" />
-      <Art name="desk-ink" className="st-inkpad" />
-      <Art name="desk-stamp" className="st-stamp" />
-      <Art name="desk-pencil" className="st-pencil" />
-      <Art name="desk-eraser" className="st-eraser" />
-      <Art name="desk-book" className="st-cover" />
-    </div>
-  );
-}
-
-const PETALS = 14;
-
-/** Pingo waits with open wings, and jumps under a rain of petals when a kana is done. */
-function Pingo({ mood, alt }: { mood: Mood; alt: string }) {
-  return (
-    <div className="st-pingo">
-      <span className="st-shadow" aria-hidden="true" />
-      <img className="st-pose st-pose-calm" src="/pingo-happy-720.webp" srcSet="/pingo-happy-360.webp 322w, /pingo-happy-720.webp 643w" sizes="(min-width: 1180px) 27vw, 150px" width={643} height={720} alt={alt} fetchPriority="high" />
-      {mood === 'party' && (
-        <>
-          <img className="st-pose st-pose-party" src="/pingo-jump-720.webp" srcSet="/pingo-jump-400.webp 400w, /pingo-jump-720.webp 720w" sizes="(min-width: 1180px) 27vw, 150px" width={720} height={891} alt="" />
-          <span className="st-petals" aria-hidden="true">{Array.from({ length: PETALS }, (_, i) => <i key={i} style={{ '--i': i } as CSSProperties} />)}</span>
-        </>
-      )}
-    </div>
   );
 }
 
@@ -185,18 +134,5 @@ export function KanaBook({ items, marks, writing, title, count, children }: Kana
       </div>
       {children}
     </>
-  );
-}
-
-/** The two drawings of the scene under review (`?ideia=2`); the one not chosen goes away, and this with it. */
-export function SceneIdeas({ idea, path }: { idea: SceneIdea; path: string }) {
-  const t = useStrings().landing.stage.ideas;
-  return (
-    <nav className="st-ideas" aria-label={t.label}>
-      <span aria-hidden="true">{t.label}</span>
-      {([1, 2] as const).map(n => (
-        <Link key={n} href={n === 1 ? path : `${path}?ideia=${n}`} replace aria-current={idea === n ? 'true' : undefined}>{t[n]}</Link>
-      ))}
-    </nav>
   );
 }

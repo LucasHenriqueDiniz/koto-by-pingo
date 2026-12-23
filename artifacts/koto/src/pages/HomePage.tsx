@@ -1,10 +1,9 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ResumeStage } from '@/components/home/ResumeStage';
+import { Sheet, Surface, Tag, type Tint } from '@/components/kit';
 import { KanaSquare } from '@/components/notebook/KanaTable';
 import { Stamp } from '@/components/notebook/Stamp';
-import { SceneIdeas } from '@/components/scene/Stage';
-import { useSceneIdea } from '@/components/scene/useSceneIdea';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { allKana } from '../data/kana';
 import { outlineSteps } from '../data/path/outline';
@@ -30,12 +29,15 @@ import { updatePageSEO } from '../utils/seo';
 /** A kana training mode that has a quick-start button, and so a label in the catalogue. */
 type QuickModeId = Extract<KanaTrainingMode, keyof Strings['app']['home']['quickModes']>;
 
-const QUICK_MODES: { mode: QuickModeId; icon: MaterialIconName }[] = [
-  { mode: 'flashcards', icon: 'style' },
-  { mode: 'multiple_choice', icon: 'quiz' },
-  { mode: 'listening', icon: 'hearing' },
-  { mode: 'tracing', icon: 'stylus' },
+const QUICK_MODES: { mode: QuickModeId; icon: MaterialIconName; tint: Tint }[] = [
+  { mode: 'flashcards', icon: 'style', tint: 'sun' },
+  { mode: 'multiple_choice', icon: 'quiz', tint: 'leaf' },
+  { mode: 'listening', icon: 'hearing', tint: 'sky' },
+  { mode: 'tracing', icon: 'stylus', tint: 'blossom' },
 ];
+
+/** The paper of each number. */
+const NUMBER_TINTS: Tint[] = ['sky', 'leaf', 'sun'];
 
 /** The kana to review that fit in a row. */
 const REVIEW_KANA = 5;
@@ -60,7 +62,6 @@ export function HomePage() {
     updatePageSEO(home.seoTitle, home.seoDescription);
   }, [home]);
 
-  const idea = useSceneIdea();
   const stats = getKanaStats();
   const accuracy = getKanaAccuracy();
   const weekly = getWeeklyActivity();
@@ -87,20 +88,19 @@ export function HomePage() {
   return (
     <>
       {next ? (
-        <ResumeStage idea={idea} entry={next} levelDone={levelDone} untouched={untouched} ahead={steps.slice(nextIndex + 1, nextIndex + 1 + STEPS_AHEAD)} />
+        <ResumeStage entry={next} levelDone={levelDone} untouched={untouched} ahead={steps.slice(nextIndex + 1, nextIndex + 1 + STEPS_AHEAD)} />
       ) : (
-        <header className="bk-in pb-0!">
+        <header className="bk-in">
           <h1 className="pn text-4xl lg:text-5xl">{home.greeting}</h1>
           <p className="text-lg" data-testid="home-path-done">{t.path.page.allDone}</p>
         </header>
       )}
-      <SceneIdeas idea={idea} path="/home" />
 
-      <div className="bk-in hm">
-        <section aria-labelledby="home-week" className="sk hm-week">
+      <Surface on="wood" flush={!!next} last className="hm">
+        <Sheet as="section" aria-labelledby="home-week" className="hm-week">
           <div className="hm-head">
             <h2 id="home-week" className="pn">{home.weekTitle}</h2>
-            <strong className="pn" data-testid="home-streak"><MaterialIcon name="local_fire_department" size={24} />{home.streak(streak)}</strong>
+            <strong data-testid="home-streak"><Tag><MaterialIcon name="local_fire_department" size={24} />{home.streak(streak)}</Tag></strong>
           </div>
           <ol>
             {weekly.map((day, i) => {
@@ -118,7 +118,7 @@ export function HomePage() {
             })}
           </ol>
           <p>{todayCount > 0 ? home.streakToday : home.streakPending}</p>
-        </section>
+        </Sheet>
 
         <section aria-labelledby="home-progress" className="hm-numbers">
           <h2 id="home-progress" className="sr-only">{home.progressTitle}</h2>
@@ -127,17 +127,17 @@ export function HomePage() {
               { value: stats.mastered, total: stats.total, label: home.masteredKana },
               { value: `${accuracy}%`, label: home.accuracy },
               { value: todayCount, label: home.today },
-            ].map(item => (
-              <div key={item.label} className="sk">
+            ].map((item, i) => (
+              <Sheet key={item.label} tint={NUMBER_TINTS[i]}>
                 <dt>{item.label}</dt>
                 <dd><strong className="pn">{item.value}</strong>{item.total !== undefined && `/${item.total}`}</dd>
-              </div>
+              </Sheet>
             ))}
           </dl>
         </section>
 
         {review.length > 0 && (
-          <section aria-labelledby="home-review" className="sk hm-review" data-testid="home-review">
+          <Sheet as="section" tint="blossom" tape="red" aria-labelledby="home-review" className="hm-review" data-testid="home-review">
             <div>
               <h2 id="home-review" className="pn">{home.reviewTitle}</h2>
               <p>{home.reviewText}</p>
@@ -149,8 +149,8 @@ export function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/kana/revisar" className="pg-btn sk-btn" data-testid="home-review-start">{home.review}</Link>
-          </section>
+            <Link href="/kana/revisar" className="pg-btn" data-testid="home-review-start">{home.review}</Link>
+          </Sheet>
         )}
 
         <section aria-labelledby="home-quick" className="hm-quick">
@@ -161,16 +161,16 @@ export function HomePage() {
           <ul>
             {QUICK_MODES.map(q => (
               <li key={q.mode}>
-                <button type="button" onClick={() => startQuick(q.mode)} className="sk" data-testid={`quick-${q.mode}`}>
+                <Sheet as="button" type="button" tint={q.tint} onClick={() => startQuick(q.mode)} className="k-press" data-testid={`quick-${q.mode}`}>
                   <MaterialIcon name={q.icon} size={34} />
                   {home.quickModes[q.mode]}
-                </button>
+                </Sheet>
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="home-word" className="sk hm-word">
+        <section aria-labelledby="home-word" className="k-card sc-paper hm-word">
           <h2 id="home-word" className="pn">{home.wordOfDay}</h2>
           <p lang="ja" className="hm-word-ja">
             <b style={{ fontSize: `${Math.min(76, 250 / [...wordOfDay.japanese].length)}px` }}>{wordOfDay.japanese}</b>
@@ -181,7 +181,7 @@ export function HomePage() {
             <MaterialIcon name="volume_up" size={24} />
           </button>
         </section>
-      </div>
+      </Surface>
     </>
   );
 }

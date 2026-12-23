@@ -1,14 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Link, useLocation } from 'wouter';
+import { Head, ModeNotes, PageTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { KANA_MODES, KANA_MODE_ICONS } from '../components/kana/KanaModeSelector';
 import { KanaDialog } from '../components/kana/KanaDialog';
 import { KanaLegend, KanaTable } from '../components/notebook/KanaTable';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
-import { WritingScene } from '../components/notebook/HeaderScenes';
-import { ModeList } from '../components/practice/ModeList';
 import { Figures } from '../components/ui/Figures';
-import { PageHeader } from '../components/ui/PageHeader';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { HubGuide } from '../components/content/HubGuide';
@@ -18,7 +16,7 @@ import { getKanaByScript, getKanaByGroup } from '../data/kana';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useKanaMarks } from '../hooks/useKanaMarks';
 import type { KanaItem, KanaScript, KanaTrainingMode } from '../types/kana';
-import { useStrings } from '../contexts/LocaleContext';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
 
 /** Kana's home: the chart with how well each kana is known, the ways to practise, what to review and where to go next. */
 export function KanaHubPage() {
@@ -30,6 +28,7 @@ export function KanaHubPage() {
   const [revision, setRevision] = useState(0);
 
   const strings = useStrings();
+  const { locale } = useLocale();
   const t = strings.kana;
   const hub = t.hub;
   usePageSEO(hub.seoTitle, hub.seoDescription);
@@ -45,12 +44,13 @@ export function KanaHubPage() {
   };
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={hub.title}
-        description={hub.description}
+        lead={hub.description}
         crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: hub.title }]}
-        scene={<WritingScene word="kana" />}
+        pose="showing"
+        board={gridScript === 'hiragana' ? 'あ' : 'ア'}
       >
         <Link href="/kana/treinar" className="pg-btn pg-btn-primary" data-testid="kana-hub-start">
           {hub.start}
@@ -60,13 +60,13 @@ export function KanaHubPage() {
           <MaterialIcon name="tune" size={20} />
           {hub.configure}
         </Link>
-      </PageHeader>
+      </PageTop>
 
       <KanaSubNav />
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-6 lg:pt-9 pb-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:gap-16">
-        {/* The chart: every basic kana with how well it is known. A tap opens it, to hear and write. */}
-        <section aria-labelledby="kana-hub-progress" className="grid grid-cols-[minmax(0,1fr)] gap-4">
+      {/* The chart: every basic kana with how well it is known. A tap opens it, to hear and write. */}
+      <Surface on="wood" labelledBy="kana-hub-progress">
+        <div className="k-notebook sc-paper grid grid-cols-[minmax(0,1fr)] gap-4">
           <div className="flex items-center justify-between flex-wrap gap-x-8 gap-y-3">
             <h2 id="kana-hub-progress" className="pg-section-title">{hub.progressTitle}</h2>
             <div className="flex gap-2">
@@ -86,19 +86,21 @@ export function KanaHubPage() {
           />
           <KanaTable items={basicKana} marks={marks} onPick={setPicked} layout="flow" label={t.scripts[gridScript]} testIdPrefix="kana-hub-square" />
           <KanaLegend sample={basicKana[0]} />
-        </section>
+        </div>
+      </Surface>
 
-        <section aria-labelledby="kana-hub-modes" className="grid gap-4">
-          <h2 id="kana-hub-modes" className="pg-section-title">{hub.modesTitle}</h2>
-          <ModeList
-            modes={KANA_MODES.map(mode => ({ id: mode, icon: KANA_MODE_ICONS[mode], title: t.modes[mode].label, description: t.modes[mode].description }))}
-            onStart={startMode}
-            testIdPrefix="kana-hub-mode"
-          />
-        </section>
+      <Surface on="cloth" labelledBy="kana-hub-modes">
+        <Head id="kana-hub-modes" title={hub.modesTitle} />
+        <ModeNotes
+          modes={KANA_MODES.map(mode => ({ id: mode, icon: KANA_MODE_ICONS[mode], title: t.modes[mode].label, description: t.modes[mode].description }))}
+          onStart={startMode}
+          testIdPrefix="kana-hub-mode"
+        />
+      </Surface>
 
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 items-start">
-          <section aria-labelledby="kana-hub-review" className="grid gap-3 justify-items-start">
+      <Surface on="floor">
+        <div className="k-pair">
+          <Sheet as="section" tint="blossom" tape="red" aria-labelledby="kana-hub-review" className="grid gap-3 content-start justify-items-start">
             <h2 id="kana-hub-review" className="pg-section-title">{hub.reviewTitle}</h2>
             {stats.weak > 0 ? (
               <p>
@@ -106,24 +108,26 @@ export function KanaHubPage() {
                 {hub.weakSuffix(stats.weak)}
               </p>
             ) : (
-              <p className="text-(--color-text-secondary)">{hub.reviewEmpty}</p>
+              <p>{hub.reviewEmpty}</p>
             )}
             <Link href="/kana/revisar" className="pg-btn" data-testid="kana-hub-review">{hub.review}</Link>
-          </section>
+          </Sheet>
 
           {/* Kanji has no tab of its own on a phone, so its hub links here. */}
-          <Link href="/kanji" className="group grid grid-cols-[92px_minmax(0,1fr)] items-center gap-4" data-testid="kana-hub-kanji-crosslink">
-            <span className="block border border-pg-line-2 group-hover:bg-pg-ice transition-colors"><span lang="ja" className="nb-square font-japanese text-[56px] leading-none">字</span></span>
-            <span className="min-w-0">
-              <strong className="block text-lg leading-snug group-hover:underline underline-offset-4">{hub.kanjiTitle}</strong>
-              <span className="block text-(--color-text-secondary) leading-snug">{hub.kanjiDescription}</span>
+          <Link href="/kanji" className="k-book k-book-wide" data-cover="green" data-testid="kana-hub-kanji-crosslink">
+            <span>
+              <strong className="pn">{hub.kanjiTitle}</strong>
+              <span>{hub.kanjiDescription}</span>
             </span>
+            <span className="k-book-slip" aria-hidden="true" lang="ja">字</span>
           </Link>
         </div>
+      </Surface>
 
-        <HubGuide guide={HUB_GUIDES.kana} />
+      <Surface on="wood" last>
+        {locale === 'pt-BR' && <Sheet className="k-guide"><HubGuide guide={HUB_GUIDES.kana} /></Sheet>}
         <EndOfPageAd />
-      </div>
+      </Surface>
 
       <KanaDialog kana={picked} marks={marks} onClose={() => setPicked(null)} onWritten={() => setRevision(n => n + 1)} />
     </div>

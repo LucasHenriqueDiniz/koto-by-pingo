@@ -1,4 +1,5 @@
 import { Link } from 'wouter';
+import { Sheet } from '@/components/kit';
 import { StepGlyph } from '@/components/path/StepGlyph';
 import { Art, artOf } from '@/components/scene/Art';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
@@ -23,10 +24,10 @@ export function PathStart() {
       <Art name="place-village" className="bk-road-view" />
       <div className="bk-road-ground art" style={artOf('ground-village')}>
         <div className="bk-in">
-          <div className="sk sc-paper bk-road-sign">
+          <Sheet className="bk-road-sign" tape="gold">
             <h2 id="path-start" className="pn">{t.title}</h2>
             <p>{t.text(LEVEL_0.steps.length)}</p>
-          </div>
+          </Sheet>
           <ol>
             {SHOWN.map((step, i) => (
               <li key={step.id}>
@@ -38,11 +39,11 @@ export function PathStart() {
             ))}
           </ol>
           <div className="bk-road-go">
-            <Link href={outlineHref(LEVEL_0.id, FIRST_KANA_STEP.id)} className="pg-btn pg-btn-primary pg-btn-xl sk-btn">
+            <Link href={outlineHref(LEVEL_0.id, FIRST_KANA_STEP.id)} className="pg-btn pg-btn-primary pg-btn-xl">
               {t.start}
               <MaterialIcon name="arrow_forward" size={22} />
             </Link>
-            <Link href="/trilha" className="pg-btn pg-btn-xl sk-btn">{t.all(ALL_STEPS.length)}</Link>
+            <Link href="/trilha" className="pg-btn pg-btn-xl">{t.all(ALL_STEPS.length)}</Link>
           </div>
         </div>
       </div>

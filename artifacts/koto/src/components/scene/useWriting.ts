@@ -33,6 +33,8 @@ export function useWriting(items: KanaItem[], first: KanaItem, stage: RefObject<
   /** Changes when a kana lands on the notebook: what is on the page is read again. */
   const [revision, setRevision] = useState(0);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
+  /** Counts the right strokes, for Pingo to nod at each. */
+  const [beat, setBeat] = useState(0);
   const loaded = useStrokes(kana.character === 'あ' ? '' : kana.character);
   const glyphs = kana.character === 'あ' ? FIRST_KANA_STROKES : loaded.glyphs;
   const onStage = useRef(true);
@@ -62,6 +64,7 @@ export function useWriting(items: KanaItem[], first: KanaItem, stage: RefObject<
   const handleProgress = (done: number, total: number) => {
     void loadKana();
     setProgress({ done, total });
+    setBeat(n => n + 1);
     setMood('calm');
     if (done < total) setSaid(board.next(done + 1));
   };
@@ -87,7 +90,7 @@ export function useWriting(items: KanaItem[], first: KanaItem, stage: RefObject<
     }, ADMIRE_MS);
   };
 
-  return { kana, next, glyphs, finished, said, mood, revision, progress, handle, start, handleProgress, handleMiss, handleFinish, speak };
+  return { kana, next, glyphs, finished, said, mood, beat, revision, progress, handle, start, handleProgress, handleMiss, handleFinish, speak };
 }
 
 export type Writing = ReturnType<typeof useWriting>;

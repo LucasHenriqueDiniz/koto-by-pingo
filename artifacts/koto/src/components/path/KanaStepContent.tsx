@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Head, Sheet, Surface } from '@/components/kit';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { KanaStrokeViewer } from '../kana/KanaStrokeViewer';
 import { KANA_MODE_COMPONENTS } from '../kana/modes';
@@ -88,58 +89,59 @@ export function KanaStepContent({ step, mode, onModeChange, onProgress, revision
   const ModeComponent = KANA_MODE_COMPONENTS[mode];
 
   return (
-    <div className="grid gap-14 lg:gap-20">
-      <div className={`grid gap-9 ${beside ? 'lg:grid-cols-[166px_minmax(0,1fr)] lg:gap-x-12' : 'lg:gap-12'}`}>
-        <div ref={studyRef} className={`scroll-mt-[calc(var(--app-header-h)+8px)] min-w-0 ${beside ? 'lg:col-start-2' : ''}`}>
-          <KanaStudy
-            kana={current}
-            next={next}
-            onNext={openKana}
-            onWritten={onProgress}
-            after={
-              <button type="button" className="pg-btn pg-btn-primary" onClick={() => readRef.current?.scrollIntoView({ behavior: 'smooth' })}>
-                {nb.sheet.title}
-                <MaterialIcon name="arrow_forward" size={20} />
-              </button>
-            }
-          />
-        </div>
-
-        <section aria-labelledby="path-kana-heading" className={`grid gap-3 content-start ${beside ? 'lg:row-start-1 lg:col-start-1' : ''}`}>
-          <div className={`flex flex-wrap items-baseline justify-between gap-x-4 ${beside ? 'lg:min-h-9 lg:items-end' : ''}`}>
-            <h2 id="path-kana-heading" className={`pg-section-title ${beside ? 'lg:text-[17px]! lg:tracking-normal' : ''}`}>{t.characters}</h2>
-            <p className="text-(--color-text-secondary)" aria-label={nb.table.countLabel(masteredCount, items.length)}>
-              <strong className="font-hand text-2xl text-pg-red-ink">{count.mastered}</strong>{count.rest}
-            </p>
+    <>
+      <Surface on="wood">
+        <div className={`k-notebook sc-paper grid gap-9 ${beside ? 'lg:grid-cols-[166px_minmax(0,1fr)] lg:gap-x-12' : 'lg:gap-12'}`}>
+          <div ref={studyRef} className={`scroll-mt-[calc(var(--app-header-h)+8px)] min-w-0 ${beside ? 'lg:col-start-2' : ''}`}>
+            <KanaStudy
+              kana={current}
+              next={next}
+              onNext={openKana}
+              onWritten={onProgress}
+              after={
+                <button type="button" className="pg-btn pg-btn-primary" onClick={() => readRef.current?.scrollIntoView({ behavior: 'smooth' })}>
+                  {nb.sheet.title}
+                  <MaterialIcon name="arrow_forward" size={20} />
+                </button>
+              }
+            />
           </div>
-          <KanaTable
-            items={items}
-            marks={marks}
-            currentId={current.id}
-            onPick={openKana}
-            layout={beside ? 'side' : 'flow'}
-            label={t.characters}
-          />
-          <KanaLegend sample={items[0]} />
-        </section>
-      </div>
 
-      <LessonBlocks blocks={step.intro} wide />
-
-      <section ref={readRef} className="grid gap-5 scroll-mt-[calc(var(--app-header-h)+16px)]" aria-labelledby="path-read-heading">
-        <div className="grid gap-1.5">
-          <h2 id="path-read-heading" className="pg-section-title">{nb.sheet.title}</h2>
-          <p className="max-w-[58ch] text-(--color-text-secondary)">{nb.sheet.intro}</p>
+          <section aria-labelledby="path-kana-heading" className={`grid gap-3 content-start ${beside ? 'lg:row-start-1 lg:col-start-1' : ''}`}>
+            <div className={`flex flex-wrap items-baseline justify-between gap-x-4 ${beside ? 'lg:min-h-9 lg:items-end' : ''}`}>
+              <h2 id="path-kana-heading" className={`pg-section-title ${beside ? 'lg:text-[17px]! lg:tracking-normal' : ''}`}>{t.characters}</h2>
+              <p className="text-(--color-text-secondary)" aria-label={nb.table.countLabel(masteredCount, items.length)}>
+                <strong className="font-hand text-2xl text-pg-red-ink">{count.mastered}</strong>{count.rest}
+              </p>
+            </div>
+            <KanaTable
+              items={items}
+              marks={marks}
+              currentId={current.id}
+              onPick={openKana}
+              layout={beside ? 'side' : 'flow'}
+              label={t.characters}
+            />
+            <KanaLegend sample={items[0]} />
+          </section>
         </div>
-        <ReadingSheet items={items} onMarked={onProgress} />
-      </section>
+      </Surface>
 
-      <section className="grid gap-5" aria-labelledby="path-practice-heading">
-        <div className="grid gap-5 lg:grid-cols-2 lg:gap-14 lg:items-end lg:py-8 lg:border-y lg:border-pg-line-2">
+      <Surface on="floor">
+        <Sheet tape="blue"><LessonBlocks blocks={step.intro} wide /></Sheet>
+
+        <Sheet as="section" ref={readRef} tape="gold" className="grid gap-5 scroll-mt-[calc(var(--app-header-h)+16px)]" aria-labelledby="path-read-heading">
           <div className="grid gap-1.5">
-            <h2 id="path-practice-heading" className="pg-section-title">{t.practiceHeading}</h2>
-            <p className="max-w-[62ch] text-(--color-text-secondary) leading-relaxed">{t.practiceIntro}</p>
+            <h2 id="path-read-heading" className="pg-section-title">{nb.sheet.title}</h2>
+            <p className="max-w-[58ch] text-(--color-text-secondary)">{nb.sheet.intro}</p>
           </div>
+          <ReadingSheet items={items} onMarked={onProgress} />
+        </Sheet>
+      </Surface>
+
+      <Surface on="cloth" labelledBy="path-practice-heading">
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-14 lg:items-end">
+          <Head id="path-practice-heading" title={t.practiceHeading}>{t.practiceIntro}</Head>
 
           <div className="grid gap-4">
             <div className="flex flex-wrap gap-2" role="tablist">
@@ -166,20 +168,20 @@ export function KanaStepContent({ step, mode, onModeChange, onProgress, revision
         </div>
 
         {practising && (
-          <div className="grid gap-4 max-w-3xl lg:mx-auto lg:w-full">
+          <Sheet className="grid gap-4 max-w-3xl lg:mx-auto">
             <ModeComponent key={mode} items={items} />
             <button type="button" onClick={() => setPractising(false)} className="pg-btn justify-self-start" data-testid="path-practice-stop">
               {t.stopPractice}
             </button>
-          </div>
+          </Sheet>
         )}
-      </section>
+      </Surface>
 
       {withMnemonic.length > 0 && (
-        <section className="grid gap-4" aria-labelledby="path-mnemonics-heading">
-          <h2 id="path-mnemonics-heading" className="pg-section-title">{nb.mnemonics.title}</h2>
-          <MnemonicList items={withMnemonic} marks={marks} onStrokes={setStrokeItem} onWrite={openKana} />
-        </section>
+        <Surface on="print" labelledBy="path-mnemonics-heading">
+          <Head id="path-mnemonics-heading" title={nb.mnemonics.title} />
+          <Sheet className="k-mnemonics"><MnemonicList items={withMnemonic} marks={marks} onStrokes={setStrokeItem} onWrite={openKana} /></Sheet>
+        </Surface>
       )}
 
       <Dialog open={!!strokeItem} onOpenChange={open => !open && setStrokeItem(null)}>
@@ -191,6 +193,6 @@ export function KanaStepContent({ step, mode, onModeChange, onProgress, revision
           {strokeItem && <KanaStrokeViewer character={strokeItem.character} />}
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }

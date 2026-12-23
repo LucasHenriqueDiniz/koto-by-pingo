@@ -1,15 +1,7 @@
-import { Fragment } from 'react';
-import { Link } from 'wouter';
-import { useStrings } from '../../contexts/LocaleContext';
+import { Crumbs, type Crumb } from './Crumbs';
 import { Pose, type PoseName } from './Pose';
 
-/** A step of the breadcrumbs; the last one, the page itself, has no link. */
-export interface Crumb {
-  label: string;
-  href?: string;
-  /** For a step at the address already open, where the link alone changes nothing. */
-  onClick?: () => void;
-}
+export type { Crumb };
 
 interface PageHeaderProps {
   title: string;
@@ -29,27 +21,13 @@ interface PageHeaderProps {
  * line when the page has a pose or a scene for it.
  */
 export function PageHeader({ title, description, crumbs, art, scene, children }: PageHeaderProps) {
-  const t = useStrings();
   const side = scene ?? (art && <Pose pose={art} className={`lg:w-auto lg:h-[172px] ${art === 'showing' ? 'w-28' : 'w-20'} sm:w-28`} />);
 
   return (
     <header className="pg-hero">
       <div className={`max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 grid gap-x-4 lg:gap-x-14 ${side ? 'grid-cols-[minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)]'}`}>
         <div className={`min-w-0 grid gap-3 lg:gap-3.5 justify-items-start content-start pt-6 lg:pt-9 ${children ? '' : 'pb-8 lg:pb-10'}`}>
-          {crumbs && crumbs.length > 0 && (
-            <nav aria-label={t.common.nav.breadcrumbLabel}>
-              <ol className="pg-crumbs">
-                {crumbs.map((crumb, i) => (
-                  <Fragment key={`${crumb.label}-${i}`}>
-                    {i > 0 && <li aria-hidden="true" className="text-[hsl(var(--text-secondary))]">›</li>}
-                    <li>
-                      {crumb.href ? <Link href={crumb.href} onClick={crumb.onClick}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
-                    </li>
-                  </Fragment>
-                ))}
-              </ol>
-            </nav>
-          )}
+          {crumbs && crumbs.length > 0 && <Crumbs crumbs={crumbs} />}
           <h1 className="pg-h1 text-foreground">{title}</h1>
           {description && <p className="pg-lead max-w-[62ch]">{description}</p>}
         </div>

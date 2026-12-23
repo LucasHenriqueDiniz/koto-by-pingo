@@ -41,7 +41,7 @@ function Landing() {
   usePageSEO(seo.title, seo.description);
 
   return (
-    <div data-landing>
+    <div data-landing className="k-page">
       <LandingHero />
       <TrainingSection />
       <PathStart />
