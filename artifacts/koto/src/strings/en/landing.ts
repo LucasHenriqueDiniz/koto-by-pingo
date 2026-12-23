@@ -42,7 +42,6 @@ export const landing: typeof source = {
     title: 'The path starts here',
     text: (steps: number) => `Level 0 teaches you to read hiragana and katakana in ${steps} steps. Follow the order or jump to where you like.`,
     start: 'Start with あ',
-    kana: (count: number) => `${count} kana`,
     all: (steps: number) => `See the ${steps} steps of the path`,
   },
   levels: {

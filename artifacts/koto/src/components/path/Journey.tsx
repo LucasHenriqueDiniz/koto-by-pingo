@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'wouter';
 import { Art, artOf } from '../scene/Art';
 import { MaterialIcon } from '../ui/MaterialIcon';
@@ -95,7 +95,7 @@ interface PlaceSectionProps {
   currentIndex: number;
 }
 
-const PlaceSection = memo(function PlaceSection({ level, view, currentIndex }: PlaceSectionProps) {
+function PlaceSection({ level, view, currentIndex }: PlaceSectionProps) {
   const t = useStrings().path;
   const { locale } = useLocale();
   const place = PLACES[level.id];
@@ -138,7 +138,7 @@ const PlaceSection = memo(function PlaceSection({ level, view, currentIndex }: P
       </div>
     </section>
   );
-});
+}
 
 function RoadDrawing({ road, reached, className }: { road: Road; reached: number; className: string }) {
   const whole = road.stretches.join('');

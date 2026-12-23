@@ -50,7 +50,6 @@ export const landing = {
     title: 'A trilha começa aqui',
     text: (steps: number) => `O nível 0 ensina a ler hiragana e katakana em ${steps} passos. Siga na ordem ou pule para onde quiser.`,
     start: 'Começar pelo あ',
-    kana: (count: number) => `${count} kana`,
     all: (steps: number) => `Ver os ${steps} passos da trilha`,
   },
   levels: {

@@ -73,6 +73,8 @@ function fillTemplate(template, { url, pathname, html, title, description }) {
   page = setMeta(page, 'property', 'og:description', safeDescription);
   page = setMeta(page, 'name', 'twitter:title', safeTitle);
   page = setMeta(page, 'name', 'twitter:description', safeDescription);
+  // A page whose h1 is in the round face (styles/stage.css) asks for that font first, in place of the interface's black.
+  if (/<h1 class="[^"]*\bpn\b/.test(html)) page = replaceOnce(page, /\/fonts\/zen-kaku-latin-900\.woff2/, () => '/fonts/nunito-black.woff2', 'the preload of zen-kaku-latin-900.woff2');
   page = replaceOnce(
     page,
     new RegExp(ROOT_DIV),

@@ -9,6 +9,7 @@ import { getPathStepStatuses } from '@/services/progress/progress.local';
 const [LEVEL_0] = PATH_OUTLINE;
 /** How many of the first steps stand by the road. */
 const SHOWN = LEVEL_0.steps.slice(0, 6);
+const FIRST_KANA_STEP = LEVEL_0.steps.find(step => step.kind === 'kana')!;
 const ALL_STEPS = outlineSteps().map(({ step }) => step);
 
 /** Where the journey begins, right under the first screen: the village, and its first lanterns by name. */
@@ -36,10 +37,13 @@ export function PathStart() {
               </li>
             ))}
           </ol>
-          <Link href="/trilha" className="pg-btn pg-btn-primary pg-btn-xl sk-btn">
-            {t.all(ALL_STEPS.length)}
-            <MaterialIcon name="arrow_forward" size={22} />
-          </Link>
+          <div className="bk-road-go">
+            <Link href={outlineHref(LEVEL_0.id, FIRST_KANA_STEP.id)} className="pg-btn pg-btn-primary pg-btn-xl sk-btn">
+              {t.start}
+              <MaterialIcon name="arrow_forward" size={22} />
+            </Link>
+            <Link href="/trilha" className="pg-btn pg-btn-xl sk-btn">{t.all(ALL_STEPS.length)}</Link>
+          </div>
         </div>
       </div>
     </section>
