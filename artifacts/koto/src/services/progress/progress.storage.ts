@@ -1,6 +1,6 @@
 import { storageGet, storageSet } from '../../utils/storage';
 import { dateKey } from '../review/leitner';
-import { addToDay, attemptDays, collapseSessions, dayOf, foldAttempts, type AttemptLog } from './history';
+import { addToDay, attemptDays, collapseSessions, countAnswered, dayOf, foldAttempts, type AttemptLog } from './history';
 import type {
   ExamAttemptRecord,
   KanaAttemptRecord,
@@ -26,6 +26,7 @@ export const KEYS = {
   VOCAB: 'vocab_progress',
   WORD_PROGRESS: 'word_progress',
   EXAMS: 'exam_attempts',
+  EXAMS_IN_PROGRESS: 'exams_in_progress',
   SESSIONS: 'sessions',
   STUDY_DAYS: 'study_days',
   TRACING: 'tracing_practice',
@@ -207,6 +208,6 @@ export function getStudyDays(): Record<string, number> {
   for (const log of [attemptDays(getLog(KANA_LOG)), attemptDays(getLog(KANJI_LOG)), attemptDays(getLog(VOCAB_LOG))]) {
     for (const [day, count] of Object.entries(log)) addToDay(days, day, count);
   }
-  for (const exam of storageGet<ExamAttemptRecord[]>(KEYS.EXAMS) ?? []) addToDay(days, dayOf(exam.completedAt), exam.totalQuestions);
+  for (const exam of storageGet<ExamAttemptRecord[]>(KEYS.EXAMS) ?? []) addToDay(days, dayOf(exam.completedAt), countAnswered(exam));
   return days;
 }

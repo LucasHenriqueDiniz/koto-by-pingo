@@ -19,7 +19,7 @@ interface ResponsiveAppShellProps {
  */
 export function ResponsiveAppShell({ children, sideNav }: ResponsiveAppShellProps) {
   const [collapsed, setCollapsed] = useLocalStorage('sidebar_collapsed', false);
-  const { isSessionActive, isSessionFocused } = useActiveSession();
+  const { isSessionActive, isSessionFocused, isSessionKept } = useActiveSession();
   const t = useStrings();
   const autoCollapsedRef = useRef(false);
 
@@ -45,9 +45,9 @@ export function ResponsiveAppShell({ children, sideNav }: ResponsiveAppShellProp
     }
   }, [isSessionActive, setCollapsed]);
 
-  /** Leaving a page in the middle of a training session asks first: the session would be lost. */
+  /** Leaving a page in the middle of a training session asks first: most sessions would be lost. */
   const guardNav = (e: React.MouseEvent) => {
-    if (isSessionActive && !window.confirm(t.common.confirmLeaveSession)) {
+    if (isSessionActive && !window.confirm(isSessionKept ? t.common.confirmLeaveKeptSession : t.common.confirmLeaveSession)) {
       e.preventDefault();
     }
   };

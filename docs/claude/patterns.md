@@ -45,10 +45,13 @@ on every size. `/` uses the shell without the side navigation (`<AppLayout sideN
 outside it.
 
 While a session is active (`useRegisterActiveSession`), the sidebar collapses, the footer hides and the nav asks
-before leaving. A session that takes the whole page registers with `{ focus: true }`: on a phone the shell then
+before leaving. A session that is stored as it goes registers with `{ kept: true }`, as the mock exam does: the
+question then says that the answers are kept, and closing the tab asks nothing.
+
+A session that takes the whole page registers with `{ focus: true }`: on a phone the shell then
 hides the top bar and the tab bar (`data-focus` on its root), the page renders a `<SessionBar>` in their place,
 and the answer bar is fixed to the bottom of the screen. The trainers, the vocabulary modes, the JLPT study
-rounds and the placement test do; a practice inside a page (a lesson's quiz, a kana step) does not.
+rounds, the mock exams and the placement test do; a practice inside a page (a lesson's quiz, a kana step) does not.
 
 ## Progress criteria
 
@@ -60,7 +63,9 @@ The same for kana, kanji and words:
 | Troublesome ("weak") | ≥ 3 | < 60% |
 | Never seen | 0 | — |
 
-Attempts with `skipped: true` count towards no metric.
+Attempts with `skipped: true` count towards no metric. The one exception is the timed mock exam: its score is over
+every question, skipped ones included, as in a real exam, while free practice is scored over the answered ones. The
+result screen and the history both take the score and its label from `scoreAttempt` (`services/exams/examRun.ts`).
 
 Each module has its own set in `services/progress/progress.local.ts`, with parallel names:
 `recordKanaAttempt`, `recordKanjiAttempt`, `recordWordAttempt`; `getWeak…`, `getMastered…`, `getNeverSeen…`, `get…Stats`.

@@ -351,13 +351,14 @@ describe('study days', () => {
       9,
       app =>
         app.saveExamAttempt({
+          id: 'run',
           examId: 'n5',
           examSlug: 'jlpt-n5-mini',
           startedAt: new Date().toISOString(),
           completedAt: new Date().toISOString(),
           totalQuestions: 9,
           correctAnswers: 3,
-          answers: [],
+          answers: Array.from({ length: 9 }, (_, i) => ({ questionId: `n5-q${i}`, selectedOptionId: 'a', isCorrect: i < 3 })),
         }),
     ],
   ];
@@ -371,6 +372,21 @@ describe('study days', () => {
     expect(app.getWeeklyActivity().at(-1)).toMatchObject({ date: '2026-12-22', count: answers, isToday: true });
     expect(app.getActivityHeatmap(1).flat().find(day => day.isToday)).toMatchObject({ count: answers });
     expect(app.getProgressSummary().hasStudied).toBe(true);
+  });
+
+  it('count the questions answered in a mock exam, not the ones skipped', async () => {
+    const answered = [
+      { questionId: 'n5-q1', selectedOptionId: 'b', isCorrect: true },
+      { questionId: 'n5-q3', selectedOptionId: 'a', isCorrect: false },
+    ];
+    const exam = { examId: 'exam-n5-mini', examSlug: 'jlpt-n5-mini', totalQuestions: 16, correctAnswers: 1 };
+    // The exams of June 2026 also stored the skipped questions, with an empty option.
+    const skipped = Array.from({ length: 14 }, (_, i) => ({ questionId: `n5-s${i}`, selectedOptionId: '', isCorrect: false }));
+    const june = { ...exam, id: 'june', startedAt: '2026-06-15T15:00:00.000Z', completedAt: '2026-06-15T15:00:00.000Z', answers: [...answered, ...skipped] };
+    const app = await open(new FakeStorage({ 'koto:exam_attempts': [june] }));
+    const now = new Date().toISOString();
+    app.saveExamAttempt({ ...exam, id: 'december', mode: 'timed', startedAt: now, completedAt: now, answers: answered });
+    expect(app.getStudyDays()).toEqual({ '2026-06-15': 2, '2026-12-22': 2 });
   });
 
   it('count a JLPT round by its answers, not again by its session', async () => {

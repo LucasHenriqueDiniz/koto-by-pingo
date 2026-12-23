@@ -1,5 +1,6 @@
 import type { KanaGroup, KanaTrainingMode } from '../../types/kana';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../../types/kanji';
+import type { ExamMode } from '../../types/exams';
 
 /**
  * What is left of the oldest attempts once a history has too many: totals, no longer single answers
@@ -107,9 +108,28 @@ export interface ExamAttemptRecord {
   examSlug: string;
   startedAt: string;
   completedAt: string;
+  /** Missing in the attempts from before it existed, in December 2026. */
+  mode?: ExamMode;
+  /** What the score is over: every question in a timed exam, the answered ones in a practice (`scoreAttempt`). */
   totalQuestions: number;
   correctAnswers: number;
+  /** The questions answered. Attempts of June 2026 also list the skipped ones, with an empty option. */
   answers: { questionId: string; selectedOptionId: string; isCorrect: boolean }[];
+}
+
+/** A mock exam that is being taken, as it is stored so it can go on after the page is gone. */
+export interface ExamInProgress {
+  /** Tells this run from another one of the same exam. The attempt it becomes takes it. */
+  id: string;
+  mode: ExamMode;
+  /** The last write of an answer or a position. A tab that finds another value here is behind another tab. */
+  savedAt: string;
+  /** Time on the clock, which only runs while the exam is open. Always 0 in a practice. */
+  seconds: number;
+  /** The question on screen, named as in `answers`. */
+  position: string;
+  /** `<section id>/<question id>` → option id. */
+  answers: Record<string, string>;
 }
 
 export interface StudySessionRecord {

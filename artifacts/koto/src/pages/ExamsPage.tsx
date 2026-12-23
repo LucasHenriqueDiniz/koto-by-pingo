@@ -1,4 +1,4 @@
-import { useLocation } from 'wouter';
+import { Link } from 'wouter';
 import { countQuestions, mockExams } from '../data/mockExams';
 import type { Section } from '../types/exams';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -8,6 +8,7 @@ import { usePageSEO } from '../hooks/usePageSEO';
 import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
 import { getExamAttempts } from '../services/progress/progress.local';
+import { scoreAttempt } from '../services/exams/examRun';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { accuracyTone } from '../constants/tones';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
@@ -21,7 +22,6 @@ const SECTION_ICONS: Record<Section['type'], MaterialIconName> = {
 };
 
 export function ExamsPage() {
-  const [, setLocation] = useLocation();
   const t = useStrings();
   const { locale } = useLocale();
   const hub = t.exams.hub;
@@ -32,7 +32,7 @@ export function ExamsPage() {
   const sorted = [...attempts].sort((a, b) => (b.completedAt ?? '').localeCompare(a.completedAt ?? ''));
 
   const avgScore = attempts.length > 0
-    ? Math.round(attempts.reduce((sum, a) => sum + (a.correctAnswers / a.totalQuestions) * 100, 0) / attempts.length)
+    ? Math.round(attempts.reduce((sum, a) => sum + scoreAttempt(a).percent, 0) / attempts.length)
     : 0;
 
   // One card per level that has an exam, easiest first. Levels without one are not shown.
@@ -92,14 +92,13 @@ export function ExamsPage() {
                       <span className="font-black text-foreground">{exam.estimatedMinutes}{hub.totalMinutesUnit}</span>
                       <span className="ml-auto">{questionCount}{t.exams.questionsUnit(questionCount)}</span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setLocation(`/simulados/${exam.slug}`)}
+                    <Link
+                      href={`/simulados/${exam.slug}`}
                       className={`pg-btn pg-btn-block ${recommended ? 'pg-btn-primary' : 'pg-btn-sky'}`}
                     >
                       {hub.startNow}
                       <MaterialIcon name="arrow_forward" size={20} />
-                    </button>
+                    </Link>
                   </div>
                 );
               })}
@@ -110,27 +109,30 @@ export function ExamsPage() {
 
         {/* History */}
         {sorted.length > 0 && (
-          <section aria-labelledby="exams-history">
+          <section aria-labelledby="exams-history" className="min-w-0">
             <h2 id="exams-history" className="pg-section-title mb-4">{hub.historyTitle}</h2>
             <div className="pg-card overflow-x-auto">
               <div className="min-w-[480px]">
-              <div className="grid grid-cols-[1fr_1fr_1fr_80px] gap-2 px-5 py-3 border-b-2 border-pg-line bg-pg-ice pg-label text-[11px]">
-                <span>{hub.historyColumns.exam}</span><span>{hub.historyColumns.date}</span><span>{hub.historyColumns.score}</span><span>{hub.historyColumns.time}</span>
+              <div className="grid grid-cols-[1fr_1fr_1.4fr_64px] gap-2 px-5 py-3 border-b-2 border-pg-line bg-pg-ice pg-label text-[11px]">
+                <span>{hub.historyColumns.exam}</span><span>{hub.historyColumns.date}</span><span>{hub.historyColumns.score}</span><span>{hub.historyColumns.correct}</span>
               </div>
               {sorted.slice(0, 8).map(a => {
                 const exam = mockExams.find(e => e.id === a.examId);
                 const date = a.completedAt ? new Date(a.completedAt).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
-                const score = Math.round((a.correctAnswers / a.totalQuestions) * 100);
+                const { percent: score, basis } = scoreAttempt(a);
                 return (
-                  <div key={a.id} className="grid grid-cols-[1fr_1fr_1fr_80px] gap-2 px-5 py-3.5 border-b-2 border-pg-line last:border-b-0 items-center">
+                  <div key={a.id} className="grid grid-cols-[1fr_1fr_1.4fr_64px] gap-2 px-5 py-3.5 border-b-2 border-pg-line last:border-b-0 items-center">
                     <div className="flex items-center gap-2.5">
                       <span className="text-[16px] font-black text-pg-red">{exam?.level ?? '—'}</span>
                       <span className="text-[14px] font-bold text-foreground">{hub.historyExam}</span>
                     </div>
                     <span className="text-[14px] font-semibold text-(--color-text-secondary)">{date}</span>
-                    <div className="flex items-center gap-2">
-                      <ProgressBar value={score} tone={accuracyTone(score)} className="w-16" />
-                      <span className="text-[14px] font-black text-foreground tabular-nums">{score}%</span>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <ProgressBar value={score} tone={accuracyTone(score)} className="w-16" />
+                        <span className="text-[14px] font-black text-foreground tabular-nums">{score}%</span>
+                      </div>
+                      <p className="mt-1 text-[12px] font-semibold leading-tight text-(--color-text-secondary)">{t.exams.results.scoreBasis[basis]}</p>
                     </div>
                     <span className="text-[14px] font-bold text-(--color-text-secondary) tabular-nums">{a.correctAnswers}/{a.totalQuestions}</span>
                   </div>

@@ -1,11 +1,14 @@
-import { useEffect, useState, useRef } from 'react';
 import { Link, useParams } from 'wouter';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { AdSlot } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { countQuestions, getExamBySlug } from '../data/mockExams';
-import { saveExamAttempt } from '../services/progress/progress.local';
+import { useExamRun } from '../hooks/useExamRun';
+import { examSteps, scoreAttempt } from '../services/exams/examRun';
+import { getExamInProgress } from '../services/exams/inProgress.local';
+import type { ExamInProgress } from '../services/progress/progress.types';
+import { calcAccuracy } from '../utils/scoring';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { SessionBar } from '../components/practice/SessionBar';
@@ -16,17 +19,7 @@ import { Sticker } from '../components/practice/Sticker';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { accuracyTone } from '../constants/tones';
 import type { Locale } from '../strings/locale';
-import type { Exam, Question, Section } from '../types/exams';
-
-type ViewState = 'intro' | 'exam' | 'results';
-type ExamMode = 'simulado' | 'treino';
-
-/** One answer per question, keyed by section and question so the pair stays unambiguous. */
-type Answers = Record<string, string>;
-
-function answerKey(section: Section, question: Question): string {
-  return `${section.id}/${question.id}`;
-}
+import type { Exam, ExamMode, Question } from '../types/exams';
 
 /** A word or two shows large; a sentence or a reading passage shows as text. */
 function isLongJapaneseText(text: string): boolean {
@@ -37,7 +30,20 @@ function optionText(question: Question, optionId: string | undefined, locale: Lo
   return question.options.find(option => option.id === optionId)?.text[locale];
 }
 
-function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) => void }) {
+/** 200 → "3:20". */
+function formatClock(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${(seconds % 60).toString().padStart(2, '0')}`;
+}
+
+interface ExamIntroProps {
+  exam: Exam;
+  /** The run that was left before its end. */
+  inProgress: ExamInProgress | null;
+  onStart: (mode: ExamMode) => void;
+  onResume: (run: ExamInProgress) => void;
+}
+
+function ExamIntro({ exam, inProgress, onStart, onResume }: ExamIntroProps) {
   const totalQuestions = countQuestions(exam);
   const t = useStrings();
   const { locale } = useLocale();
@@ -63,6 +69,32 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
         <div className="pg-hub-main">
           <section className="pg-panel" aria-labelledby="exam-intro-start">
             <h2 id="exam-intro-start" className="sr-only">{exam.title[locale]}</h2>
+            {inProgress && (
+              <div className="grid gap-3 rounded-[18px] border-2 border-pg-sky-line bg-pg-sky-wash p-4" data-testid="exam-in-progress">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[17px] font-black text-foreground">{intro.inProgressTitle}</h3>
+                  <div className="flex gap-2">
+                    <span className="pg-chip" data-tone={inProgress.mode === 'timed' ? 'sky' : 'green'}>
+                      {inProgress.mode === 'timed' ? t.exams.session.timedChip : t.exams.session.practiceChip}
+                    </span>
+                    {inProgress.mode === 'timed' && (
+                      <span className="pg-chip tabular-nums" data-tone="sky">
+                        <MaterialIcon name="schedule" size={16} />
+                        {formatClock(inProgress.seconds)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <p className="text-[15px] font-semibold text-(--color-text-secondary)">
+                  {t.exams.session.answered(Object.keys(inProgress.answers).length, totalQuestions)}
+                </p>
+                <button type="button" onClick={() => onResume(inProgress)} className="pg-btn pg-btn-primary" data-testid="exam-resume">
+                  <MaterialIcon name="play_arrow" filled size={22} />
+                  {intro.resume}
+                </button>
+              </div>
+            )}
+
             <p className="text-[16px] font-medium text-foreground leading-relaxed">{exam.description[locale]}</p>
 
             <div className="grid grid-cols-3 gap-2.5">
@@ -80,12 +112,24 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
               </div>
             </div>
 
+            {inProgress && <p className="text-[14px] font-semibold text-(--color-text-secondary)">{intro.startOver}</p>}
+
             <div className="grid sm:grid-cols-2 gap-3">
-              <button type="button" onClick={() => onStart('simulado')} className="pg-btn pg-btn-primary" data-testid="exam-start-timed">
+              <button
+                type="button"
+                onClick={() => onStart('timed')}
+                className={`pg-btn ${inProgress ? '' : 'pg-btn-primary'}`}
+                data-testid="exam-start-timed"
+              >
                 <MaterialIcon name="timer" size={20} />
                 {intro.startTimed}
               </button>
-              <button type="button" onClick={() => onStart('treino')} className="pg-btn pg-btn-sky" data-testid="exam-start-practice">
+              <button
+                type="button"
+                onClick={() => onStart('practice')}
+                className={`pg-btn ${inProgress ? '' : 'pg-btn-sky'}`}
+                data-testid="exam-start-practice"
+              >
                 <MaterialIcon name="school" size={20} />
                 {intro.startPractice}
               </button>
@@ -136,16 +180,39 @@ function ExamIntro({ exam, onStart }: { exam: Exam; onStart: (mode: ExamMode) =>
 export function ExamDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const exam = slug ? getExamBySlug(slug) : undefined;
+  const t = useStrings();
+  const { locale } = useLocale();
 
-  const [view, setView] = useState<ViewState>('intro');
-  useRegisterActiveSession(view === 'exam', { focus: true });
-  const [examMode, setExamMode] = useState<ExamMode>('simulado');
-  const [sectionIdx, setSectionIdx] = useState(0);
-  const [questionIdx, setQuestionIdx] = useState(0);
-  const [answers, setAnswers] = useState<Answers>({});
-  const [timerSeconds, setTimerSeconds] = useState(0);
-  const [isTimerActive, setIsTimerActive] = useState(false);
-  const timerInterval = useRef<ReturnType<typeof setInterval> | null>(null);
+  usePageSEO(
+    exam ? t.exams.intro.seoTitle(exam.title[locale]) : t.exams.notFound.title,
+    exam?.description[locale],
+    { notFound: !exam },
+  );
+
+  // By key: a different exam in the URL starts over at its intro.
+  if (exam) return <ExamView key={exam.id} exam={exam} />;
+
+  return (
+    <div>
+      <PageHeader
+        title={t.exams.notFound.title}
+        description={t.exams.notFound.description}
+        crumbs={[{ label: t.common.nav.home, href: '/' }, { label: t.common.nav.exams, href: '/simulados' }]}
+      />
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page justify-items-start">
+        <p className="text-[16px] font-semibold text-(--color-text-secondary)">{t.exams.notFound.hint}</p>
+        <Link href="/simulados" className="pg-btn pg-btn-primary">
+          <MaterialIcon name="arrow_back" size={18} />
+          {t.exams.notFound.back}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function ExamView({ exam }: { exam: Exam }) {
+  const { run, isStored, finished, start, resume, answer, moveTo, leave, finish, retrySave, closeResult } = useExamRun(exam);
+  useRegisterActiveSession(run !== null, { focus: true, kept: isStored });
   const t = useStrings();
   const { locale } = useLocale();
   /** The feedback's title after an answer, varied by the question's number. */
@@ -155,147 +222,45 @@ export function ExamDetailPage() {
     return titles[seed % titles.length];
   };
 
-  usePageSEO(
-    exam ? t.exams.intro.seoTitle(exam.title[locale]) : t.exams.notFound.title,
-    exam?.description[locale],
-    { notFound: !exam },
-  );
+  const steps = examSteps(exam);
 
-  // A different exam in the URL starts over at its intro.
-  useEffect(() => {
-    setView('intro');
-    setIsTimerActive(false);
-  }, [slug]);
-
-  useEffect(() => {
-    if (!isTimerActive) return;
-
-    timerInterval.current = setInterval(() => {
-      setTimerSeconds(prev => prev + 1);
-    }, 1000);
-
-    return () => {
-      if (timerInterval.current) clearInterval(timerInterval.current);
-    };
-  }, [isTimerActive]);
-
-  if (!exam) {
-    return (
-      <div>
-        <PageHeader
-          title={t.exams.notFound.title}
-          description={t.exams.notFound.description}
-          crumbs={[{ label: t.common.nav.home, href: '/' }, { label: t.common.nav.exams, href: '/simulados' }]}
-        />
-        <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page justify-items-start">
-          <p className="text-[16px] font-semibold text-(--color-text-secondary)">{t.exams.notFound.hint}</p>
-          <Link href="/simulados" className="pg-btn pg-btn-primary">
-            <MaterialIcon name="arrow_back" size={18} />
-            {t.exams.notFound.back}
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  const startExam = (mode: ExamMode) => {
-    setExamMode(mode);
-    setSectionIdx(0);
-    setQuestionIdx(0);
-    setAnswers({});
-    setTimerSeconds(0);
-    setIsTimerActive(mode === 'simulado');
-    setView('exam');
-  };
-
-  const abandonExam = () => {
-    if (confirm(t.common.confirmLeaveSession)) {
-      setIsTimerActive(false);
-      setView('intro');
-    }
-  };
-
-  const finishExam = () => {
-    setIsTimerActive(false);
-
-    const answered = exam.sections.flatMap(section =>
-      section.questions
-        .filter(question => answers[answerKey(section, question)])
-        .map(question => {
-          const selectedOptionId = answers[answerKey(section, question)];
-          return { questionId: question.id, selectedOptionId, isCorrect: selectedOptionId === question.correctOptionId };
-        }),
-    );
-
-    // An attempt with no answer has no score; saving it would show NaN% in the history.
-    if (answered.length > 0) {
-      saveExamAttempt({
-        examId: exam.id,
-        examSlug: exam.slug,
-        startedAt: new Date(Date.now() - timerSeconds * 1000).toISOString(),
-        completedAt: new Date().toISOString(),
-        totalQuestions: answered.length,
-        correctAnswers: answered.filter(answer => answer.isCorrect).length,
-        answers: answered,
-      });
-    }
-
-    setView('results');
-  };
-
-  if (view === 'intro') {
-    return <ExamIntro exam={exam} onStart={startExam} />;
-  }
-
-  if (view === 'exam') {
-    const section = exam.sections[sectionIdx];
-    const question = section?.questions[questionIdx];
-    if (!section || !question) return null;
-
-    // The right answer shows as soon as one is picked, so the first pick is final.
-    const handleAnswer = (optionId: string) => {
-      const key = answerKey(section, question);
-      setAnswers(prev => (prev[key] ? prev : { ...prev, [key]: optionId }));
-    };
+  if (run) {
+    const { mode, answers } = run;
+    const stepIdx = steps.findIndex(step => step.key === run.position);
+    const { section, question } = steps[stepIdx];
+    const questionIdx = section.questions.indexOf(question);
+    const isLast = stepIdx === steps.length - 1;
+    const isFirst = stepIdx === 0;
 
     const goNextQuestion = () => {
-      if (questionIdx < section.questions.length - 1) {
-        setQuestionIdx(questionIdx + 1);
-      } else if (sectionIdx < exam.sections.length - 1) {
-        setSectionIdx(sectionIdx + 1);
-        setQuestionIdx(0);
-      } else {
-        finishExam();
-      }
+      if (isLast) finish();
+      else moveTo(steps[stepIdx + 1].key);
     };
 
     const goPrevQuestion = () => {
-      if (questionIdx > 0) {
-        setQuestionIdx(questionIdx - 1);
-      } else if (sectionIdx > 0) {
-        setSectionIdx(sectionIdx - 1);
-        setQuestionIdx(exam.sections[sectionIdx - 1].questions.length - 1);
-      }
+      if (!isFirst) moveTo(steps[stepIdx - 1].key);
     };
 
-    const selectedAnswer = answers[answerKey(section, question)];
+    const quit = () => {
+      if (confirm(isStored ? t.common.confirmLeaveKeptSession : t.common.confirmLeaveSession)) leave();
+    };
+
+    const selectedAnswer = answers[run.position];
     const isAnswered = !!selectedAnswer;
-    const totalQuestions = countQuestions(exam);
+    const totalQuestions = steps.length;
     const answeredQuestions = Object.keys(answers).length;
-    const timeFormatted = `${Math.floor(timerSeconds / 60)}:${(timerSeconds % 60).toString().padStart(2, '0')}`;
+    const timeFormatted = formatClock(run.seconds);
     const estimatedTotal = exam.estimatedMinutes * 60;
-    const timerPct = Math.max(0, Math.min(100, ((estimatedTotal - timerSeconds) / estimatedTotal) * 100));
+    const timerPct = Math.max(0, Math.min(100, ((estimatedTotal - run.seconds) / estimatedTotal) * 100));
     const session = t.exams.session;
 
     const outcome: AnswerOutcome | null = selectedAnswer
       ? selectedAnswer === question.correctOptionId ? 'correct' : 'wrong'
       : null;
-    const isLast = questionIdx === section.questions.length - 1 && sectionIdx === exam.sections.length - 1;
-    const isFirst = questionIdx === 0 && sectionIdx === 0;
     const progress = { current: answeredQuestions, total: totalQuestions };
     const position = session.position(questionIdx + 1, section.questions.length);
     const timer =
-      examMode === 'simulado' ? (
+      mode === 'timed' ? (
         <span className="pg-chip tabular-nums" data-tone="sky" data-testid="exam-timer">
           <MaterialIcon name="schedule" size={16} />
           {timeFormatted}
@@ -304,17 +269,17 @@ export function ExamDetailPage() {
 
     return (
       <div data-testid="exam-session">
-        <SessionBar exit={{ onClick: abandonExam }} progress={progress} action={timer} />
+        <SessionBar exit={{ onClick: quit }} progress={progress} action={timer} />
         <PracticeLayout
           aside={
             <>
               <SessionCard heading={session.title(exam.level)} label={session.answered(answeredQuestions, totalQuestions)} progress={progress}>
-                <button type="button" onClick={abandonExam} className="pg-btn pg-btn-ghost" data-testid="exam-quit">
+                <button type="button" onClick={quit} className="pg-btn pg-btn-ghost" data-testid="exam-quit">
                   <MaterialIcon name="close" size={18} />
                   {session.quit}
                 </button>
               </SessionCard>
-              {examMode === 'simulado' && (
+              {mode === 'timed' && (
                 <div className="pg-card px-4 py-3 grid gap-2 max-lg:hidden">
                   <div className="flex items-center justify-between">
                     <span className="pg-label">{session.timer}</span>
@@ -328,17 +293,15 @@ export function ExamDetailPage() {
               <section className="pg-card p-4 grid gap-3" aria-labelledby="exam-sections">
                 <h2 id="exam-sections" className="pg-label">{session.sectionsTitle}</h2>
                 <ul className="grid gap-2">
-                  {exam.sections.map((sec, idx) => {
-                    const doneCount = sec.questions.filter(q => answers[answerKey(sec, q)]).length;
-                    const current = sectionIdx === idx;
+                  {exam.sections.map(sec => {
+                    const inSection = steps.filter(step => step.section === sec);
+                    const doneCount = inSection.filter(step => answers[step.key]).length;
+                    const current = section === sec;
                     return (
                       <li key={sec.id}>
                         <button
                           type="button"
-                          onClick={() => {
-                            setSectionIdx(idx);
-                            setQuestionIdx(0);
-                          }}
+                          onClick={() => moveTo(inSection[0].key)}
                           aria-current={current ? 'step' : undefined}
                           className={`w-full flex items-center gap-2 rounded-[14px] border-2 px-3 py-2 text-left text-[14px] font-extrabold transition-colors ${
                             current ? 'border-pg-sky-line bg-pg-sky-wash text-pg-sky-ink' : 'border-pg-line bg-(--pg-surface) text-foreground hover:border-pg-sky-line'
@@ -357,11 +320,11 @@ export function ExamDetailPage() {
                   })}
                 </ul>
                 <div className="flex gap-1.5 flex-wrap" aria-hidden="true">
-                  {section.questions.map((q, idx) => (
+                  {steps.filter(step => step.section === section).map(step => (
                     <span
-                      key={q.id}
+                      key={step.key}
                       className={`h-2.5 rounded-full transition-all ${
-                        idx === questionIdx ? 'w-7 bg-pg-sky' : answers[answerKey(section, q)] ? 'w-2.5 bg-pg-green' : 'w-2.5 bg-pg-line-2'
+                        step.question === question ? 'w-7 bg-pg-sky' : answers[step.key] ? 'w-2.5 bg-pg-green' : 'w-2.5 bg-pg-line-2'
                       }`}
                     />
                   ))}
@@ -379,7 +342,7 @@ export function ExamDetailPage() {
             ]}
             chips={[
               { label: t.exams.unofficial, tone: 'red' },
-              { label: examMode === 'simulado' ? session.timedChip : session.practiceChip, tone: examMode === 'simulado' ? 'sky' : 'green' },
+              { label: mode === 'timed' ? session.timedChip : session.practiceChip, tone: mode === 'timed' ? 'sky' : 'green' },
             ]}
             title={section.title[locale]}
             topic={position}
@@ -398,7 +361,7 @@ export function ExamDetailPage() {
           </div>
 
           <ChoiceList
-            key={`${section.id}-${question.id}`}
+            key={run.position}
             legend={session.questionLabel}
             choices={question.options.map((opt, idx) => ({
               id: opt.id,
@@ -407,7 +370,7 @@ export function ExamDetailPage() {
             }))}
             selectedId={selectedAnswer ?? null}
             correctId={selectedAnswer ? question.correctOptionId : undefined}
-            onPick={handleAnswer}
+            onPick={answer}
             bodyClassName="font-japanese"
           />
 
@@ -439,23 +402,24 @@ export function ExamDetailPage() {
     );
   }
 
-  // Results
+  if (!finished) {
+    return <ExamIntro exam={exam} inProgress={getExamInProgress(exam)} onStart={start} onResume={resume} />;
+  }
+
   const results = t.exams.results;
-  const totalQuestions = countQuestions(exam);
+  const { attempt, isSaved, run: { mode, answers } } = finished;
+  const { percent: accuracy, basis } = scoreAttempt(attempt);
   const sectionResults = exam.sections.map(section => {
-    const answered = section.questions.filter(q => answers[answerKey(section, q)]);
-    const correct = answered.filter(q => answers[answerKey(section, q)] === q.correctOptionId).length;
+    const inSection = steps.filter(step => step.section === section);
+    const answered = inSection.filter(step => answers[step.key]);
+    const correct = answered.filter(step => answers[step.key] === step.question.correctOptionId).length;
     return {
       id: section.id,
       name: section.title[locale],
-      answered: answered.length,
-      correct,
-      score: answered.length > 0 ? Math.round((correct / answered.length) * 100) : 0,
+      score: calcAccuracy(correct, basis === 'exam' ? inSection.length : answered.length),
+      hasScore: basis === 'exam' || answered.length > 0,
     };
   });
-  const answeredTotal = sectionResults.reduce((sum, result) => sum + result.answered, 0);
-  const correctTotal = sectionResults.reduce((sum, result) => sum + result.correct, 0);
-  const accuracy = answeredTotal > 0 ? Math.round((correctTotal / answeredTotal) * 100) : 0;
 
   const tone = accuracy >= 80 ? 'green' : accuracy >= 60 ? 'beak' : 'red';
 
@@ -467,7 +431,7 @@ export function ExamDetailPage() {
         crumbs={[
           { label: t.common.nav.home, href: '/' },
           { label: t.common.nav.exams, href: '/simulados' },
-          { label: exam.level, href: `/simulados/${exam.slug}` },
+          { label: exam.level, href: `/simulados/${exam.slug}`, onClick: closeResult },
           { label: results.title },
         ]}
       />
@@ -478,25 +442,34 @@ export function ExamDetailPage() {
             <Sticker pose={accuracy >= 60 ? 'celebrate' : 'crying'} className="w-28 h-auto" />
             <p className="pg-label">{results.scoreLabel(exam.level)}</p>
             <p className="text-[64px] font-black leading-none text-(--tone-ink) tabular-nums" data-tone={tone}>{accuracy}%</p>
+            <p className="text-[15px] font-extrabold text-(--color-text-secondary)">{results.scoreBasis[basis]}</p>
             <p className="text-[20px] font-black text-foreground">
               {accuracy >= 80 ? results.excellent : accuracy >= 60 ? results.good : results.keepPracticing}
             </p>
             <div className="grid grid-cols-3 gap-2.5 w-full">
               <div className="pg-tile" data-tone="green">
-                <strong>{correctTotal}</strong>
+                <strong>{attempt.correctAnswers}</strong>
                 <span>{results.correct}</span>
               </div>
               <div className="pg-tile" data-tone="red">
-                <strong>{answeredTotal - correctTotal}</strong>
+                <strong>{attempt.answers.length - attempt.correctAnswers}</strong>
                 <span>{results.incorrect}</span>
               </div>
               <div className="pg-tile">
-                <strong>{totalQuestions - answeredTotal}</strong>
+                <strong>{steps.length - attempt.answers.length}</strong>
                 <span>{results.skipped}</span>
               </div>
             </div>
+            {!isSaved && (
+              <div className="grid gap-3 w-full rounded-[18px] border-2 border-pg-red-line bg-pg-red-wash p-4" role="alert" data-testid="exam-not-saved">
+                <p className="text-[15px] font-semibold text-foreground">{results.notSaved}</p>
+                <button type="button" onClick={retrySave} className="pg-btn pg-btn-primary">
+                  {results.retrySave}
+                </button>
+              </div>
+            )}
             <div className="grid sm:grid-cols-2 gap-3 w-full">
-              <button type="button" onClick={() => startExam(examMode)} className="pg-btn pg-btn-primary" data-testid="exam-retake">
+              <button type="button" onClick={() => start(mode)} className={`pg-btn ${isSaved ? 'pg-btn-primary' : ''}`} data-testid="exam-retake">
                 <MaterialIcon name="replay" size={20} />
                 {results.retake}
               </button>
@@ -516,13 +489,13 @@ export function ExamDetailPage() {
               <div key={section.id} className="grid gap-3">
                 <h3 className="pg-label">{section.title[locale]}</h3>
                 <ol className="grid gap-3">
-                  {section.questions.map(question => {
-                    const given = answers[answerKey(section, question)];
+                  {steps.filter(step => step.section === section).map(({ key, question }) => {
+                    const given = answers[key];
                     const isCorrect = given === question.correctOptionId;
                     const status = !given ? 'skipped' : isCorrect ? 'correct' : 'wrong';
                     return (
                       <li
-                        key={question.id}
+                        key={key}
                         className="pg-card p-4 grid gap-2 border-l-[6px]"
                         data-tone={status === 'correct' ? 'green' : status === 'wrong' ? 'red' : undefined}
                         style={{ borderLeftColor: status === 'skipped' ? 'var(--pg-line-2)' : 'var(--tone)' }}
@@ -576,7 +549,7 @@ export function ExamDetailPage() {
               <div key={result.id} className="grid gap-1.5">
                 <div className="flex justify-between items-center gap-3 text-[14px]">
                   <span className="font-extrabold text-foreground">{result.name}</span>
-                  <span className="font-black tabular-nums text-foreground">{result.score}%</span>
+                  <span className="font-black tabular-nums text-foreground">{result.hasScore ? `${result.score}%` : results.notAnswered}</span>
                 </div>
                 <ProgressBar value={result.score} tone={accuracyTone(result.score)} label={result.name} />
               </div>

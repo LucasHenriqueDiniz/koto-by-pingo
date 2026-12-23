@@ -1,5 +1,10 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
 
+interface SessionOptions {
+  focus?: boolean;
+  kept?: boolean;
+}
+
 interface ActiveSessionContextValue {
   isSessionActive: boolean;
   /**
@@ -8,7 +13,9 @@ interface ActiveSessionContextValue {
    * does on a question.
    */
   isSessionFocused: boolean;
-  setSessionActive: (active: boolean, focused?: boolean) => void;
+  /** The session is stored as it goes, so leaving it loses nothing. */
+  isSessionKept: boolean;
+  setSessionActive: (active: boolean, options?: SessionOptions) => void;
 }
 
 const ActiveSessionContext = createContext<ActiveSessionContextValue | null>(null);
@@ -16,24 +23,27 @@ const ActiveSessionContext = createContext<ActiveSessionContextValue | null>(nul
 export function ActiveSessionProvider({ children }: { children: ReactNode }) {
   const [isSessionActive, setIsSessionActive] = useState(false);
   const [isSessionFocused, setIsSessionFocused] = useState(false);
+  const [isSessionKept, setIsSessionKept] = useState(false);
 
-  const setSessionActive = useCallback((active: boolean, focused = false) => {
+  const setSessionActive = useCallback((active: boolean, { focus = false, kept = false }: SessionOptions = {}) => {
     setIsSessionActive(active);
-    setIsSessionFocused(active && focused);
+    setIsSessionFocused(active && focus);
+    setIsSessionKept(active && kept);
   }, []);
 
+  // The browser's own question says that changes may be lost.
   useEffect(() => {
-    if (!isSessionActive) return;
+    if (!isSessionActive || isSessionKept) return;
     const handler = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = '';
     };
     window.addEventListener('beforeunload', handler);
     return () => window.removeEventListener('beforeunload', handler);
-  }, [isSessionActive]);
+  }, [isSessionActive, isSessionKept]);
 
   return (
-    <ActiveSessionContext.Provider value={{ isSessionActive, isSessionFocused, setSessionActive }}>
+    <ActiveSessionContext.Provider value={{ isSessionActive, isSessionFocused, isSessionKept, setSessionActive }}>
       {children}
     </ActiveSessionContext.Provider>
   );
@@ -48,12 +58,13 @@ export function useActiveSession() {
 /**
  * Marks a training session as running while `active`: leaving the page asks first. With `focus`, the
  * session takes the page on a phone (see `isSessionFocused`); the page then renders a `<SessionBar>`.
+ * With `kept`, the question says that what was done is stored, and closing the tab does not ask.
  */
-export function useRegisterActiveSession(active: boolean, options: { focus?: boolean } = {}) {
+export function useRegisterActiveSession(active: boolean, options: SessionOptions = {}) {
   const { setSessionActive } = useActiveSession();
-  const focus = options.focus ?? false;
+  const { focus = false, kept = false } = options;
   useEffect(() => {
-    setSessionActive(active, focus);
+    setSessionActive(active, { focus, kept });
     return () => setSessionActive(false);
-  }, [active, focus, setSessionActive]);
+  }, [active, focus, kept, setSessionActive]);
 }
