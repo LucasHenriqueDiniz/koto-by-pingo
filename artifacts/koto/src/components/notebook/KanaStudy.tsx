@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { MaterialIcon } from '../ui/MaterialIcon';
 import { WritingBoard, type WritingBoardHandle } from './WritingBoard';
 import type { StrokeMiss } from './strokeMatch';
@@ -130,7 +130,7 @@ export function KanaStudy({ kana, next, onNext, onWritten, after }: KanaStudyPro
         {mnemonic && <p className="nb-mnemonic">{mnemonic}</p>}
         {example && (
           <button type="button" className="nb-example" onClick={() => say(example.word)} aria-label={path.listen(example.word)}>
-            <span lang="ja" className="font-japanese">{example.word}</span>
+            <span lang="ja" className="font-japanese" style={{ '--chars': [...example.word].length } as CSSProperties}>{example.word}</span>
             <span>
               <strong>{meaningIn(example, locale)}</strong>
               {example.reading}

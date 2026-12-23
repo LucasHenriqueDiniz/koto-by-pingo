@@ -975,14 +975,14 @@ html[data-ad-band] body::after {
   .nb-paper .nb-ink { stroke: hsl(var(--foreground)); stroke-width: 6.6; }
   .nb-paper .nb-live { stroke: hsl(var(--foreground)); stroke-width: 6.6; }
   .nb-paper .nb-live[data-miss] { stroke: var(--pg-red); stroke-width: 3; opacity: 0; transition: opacity 0.55s ease, stroke-width 0.15s ease; }
-  .nb-paper .nb-demo { stroke: var(--pg-red); stroke-width: 2.6; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+  .nb-paper .nb-demo { stroke: var(--pg-red); stroke-width: 2.6; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; opacity: 0; }
   .nb-paper .nb-start circle { fill: var(--pg-red); }
   .nb-paper .nb-start text { fill: #fff; font: 700 6.4px var(--app-font-sans); text-anchor: middle; }
-  .nb-paper .nb-pen { stroke: var(--pg-red); stroke-width: 1.7; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nb-pen 0.75s 0.1s ease-out forwards; }
+  .nb-paper .nb-pen { stroke: var(--pg-red); stroke-width: 1.7; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; animation: nb-pen 0.75s 0.1s ease-out forwards; }
   .nb-paper[data-shake] { animation: pg-shake 0.36s ease; }
 
   /* A kana that writes itself, stroke after stroke. */
-  .nb-paper .nb-draw path { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nb-pen 0.62s calc(0.25s + var(--n) * 0.72s) ease-in-out forwards; }
+  .nb-paper .nb-draw path { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; animation: nb-pen 0.62s calc(0.25s + var(--n) * 0.72s) ease-in-out forwards; }
 
   .nb-tray { display: flex; align-items: center; min-height: 50px; border: 2px solid var(--pg-line-2); border-top: 0; border-radius: 0 0 12px 12px; overflow: hidden; }
   .nb-tray button { display: grid; place-items: center; align-self: stretch; min-width: 50px; min-height: 48px; border-left: 1px solid var(--pg-line-2); color: hsl(var(--text-secondary)); cursor: pointer; }
@@ -1010,14 +1010,15 @@ html[data-ad-band] body::after {
   .nb-actions > * { flex: 1 1 150px; padding-inline: 12px; }
 
   @media (min-width: 1024px) {
-    .nb-study { grid-template-columns: minmax(0, 520px) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 48px; }
+    /* The square and its tray fit on the screen of a laptop, whatever its height. */
+    .nb-study { grid-template-columns: minmax(0, clamp(380px, 100svh - 322px, 520px)) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 48px; }
     .nb-said { grid-column: 1; }
     .nb-board { grid-area: 2 / 1; }
     .nb-notes { grid-area: 2 / 2; grid-template-rows: auto 1fr auto; padding-top: 0; }
     .nb-notes > .nb-actions { grid-row: 3; }
     .nb-mnemonic { font-size: 21px; line-height: 1.5; }
     .nb-example { grid-template-columns: auto auto auto; align-self: stretch; justify-content: center; gap: 28px; max-height: 260px; }
-    .nb-example > span:first-child { font-size: 66px; letter-spacing: 0.04em; line-height: 1; writing-mode: vertical-rl; }
+    .nb-example > span:first-child { font-size: min(66px, calc(212px / var(--chars, 1))); letter-spacing: 0.04em; line-height: 1; white-space: nowrap; writing-mode: vertical-rl; }
     .nb-example strong { font-size: 21px; }
     .nb-actions { flex-direction: column; }
     .nb-actions > * { flex: none; }
@@ -1040,7 +1041,7 @@ html[data-ad-band] body::after {
   .nb-sheet input { display: block; width: calc(100% + 1px); height: 50px; margin-top: -1px; border: 1px solid var(--pg-line-2); border-radius: 0; background: var(--pg-surface); color: hsl(var(--foreground)); font-family: var(--app-font-hand); font-size: 23px; font-weight: 600; text-align: center; }
   .nb-sheet input:focus { position: relative; z-index: 2; outline: 3px solid hsl(var(--foreground)); outline-offset: -2px; }
   .nb-sheet [data-mark='wrong'] input { color: hsl(var(--text-secondary)); text-decoration: line-through; text-decoration-color: var(--pg-red-ink); text-decoration-thickness: 2px; }
-  .nb-sheet .nb-pen { fill: none; stroke: var(--pg-red); stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nb-pen 0.32s calc(var(--n) * 80ms) ease-out forwards; }
+  .nb-sheet .nb-pen { fill: none; stroke: var(--pg-red); stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; animation: nb-pen 0.32s calc(var(--n) * 80ms) ease-out forwards; }
   .nb-sheet li > svg { position: absolute; inset: 0 0 auto; z-index: 3; width: 100%; aspect-ratio: 1; overflow: visible; pointer-events: none; }
   .nb-sheet em { position: absolute; top: 2px; right: 1px; z-index: 4; padding: 0 3px; background: var(--pg-surface); color: var(--pg-red-ink); font-family: var(--app-font-hand); font-size: 21px; font-style: normal; font-weight: 600; line-height: 1.1; }
   .nb-score { color: var(--pg-red-ink); font-family: var(--app-font-hand); font-size: 56px; font-weight: 600; line-height: 1; rotate: -5deg; }
@@ -1051,6 +1052,9 @@ html[data-ad-band] body::after {
     .nb-sheet input { height: 56px; font-size: 26px; }
     .nb-score { font-size: 76px; }
   }
+
+  /* A sentence in Japanese breaks between its phrases, never inside a word. */
+  .nb-sentence { word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; }
 
   /* A word in its square, the reading running down the margin at its side, as in a school notebook. */
   .nb-word { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--pg-line-2); }

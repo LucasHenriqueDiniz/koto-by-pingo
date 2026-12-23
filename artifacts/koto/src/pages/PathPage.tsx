@@ -40,13 +40,13 @@ export function PathPage() {
             <h1 className="pg-h1">{t.page.title}</h1>
             <p className="pg-lead">{t.page.description}</p>
           </div>
-          <dl className="flex gap-7">
+          <dl className="flex gap-x-7 max-[379px]:gap-x-4 max-[379px]:text-[14px] whitespace-nowrap">
             <Count done={view.totalDone} total={view.steps.length} label={t.page.stepsDone} />
             <Count done={view.levelsDone} total={view.levelsTotal} label={t.page.levelsDone} />
           </dl>
         </div>
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.page.ideas.label}>
-          <span aria-hidden="true" className="font-hand text-pg-red-ink">{t.page.ideas.label}</span>
+          <span aria-hidden="true" className="font-hand text-pg-red-ink max-[379px]:hidden">{t.page.ideas.label}</span>
           {IDEAS.map(n => (
             <button key={n} type="button" onClick={() => navigate(n === 1 ? '/trilha' : `/trilha?ideia=${n}`, { replace: true })} className="pg-chip" aria-pressed={idea === n}>
               {t.page.ideas[n]}

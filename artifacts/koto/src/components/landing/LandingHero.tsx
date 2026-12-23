@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'wouter';
-import { LANDING_ASSETS } from '@/constants/landingAssets';
+import { STICKERS } from '@/constants/stickers';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { WritingBoard, type WritingBoardHandle } from '@/components/notebook/WritingBoard';
 import { useStrings } from '@/contexts/LocaleContext';
@@ -106,12 +106,12 @@ export function LandingHero() {
           )}
         </div>
         <img
-          src={LANDING_ASSETS.celebrate}
+          src={STICKERS.celebrate.src}
           alt={copy.imageAlt}
-          width={640}
-          height={640}
+          width={STICKERS.celebrate.width}
+          height={STICKERS.celebrate.height}
           fetchPriority="high"
-          className="w-[152px] sm:w-48 lg:w-[200px] -ml-8 lg:-ml-24 -mr-4 lg:mr-0 -mb-2 relative pointer-events-none select-none"
+          className="w-[126px] sm:w-40 lg:w-[210px] -ml-12 sm:-ml-14 lg:-ml-[70px] -mr-1 -mb-1 relative pointer-events-none select-none"
         />
       </div>
 
