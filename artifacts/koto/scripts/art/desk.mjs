@@ -1,5 +1,5 @@
 /** Pingo's desk seen from above, and the room behind it. The things on it are drawn from above too. */
-import { INK, circle, dice, g, inked, line, n, path, puff, range, rect, svg } from './kit.mjs';
+import { INK, circle, dice, g, inked, line, n, path, range, rect, svg } from './kit.mjs';
 import * as N from './nature.mjs';
 
 const ring = (r, fill, width = 4) => `<circle r="${n(r)}" fill="${fill}" stroke="${INK}" stroke-width="${width}"/>`;
@@ -75,5 +75,16 @@ export function room(c) {
     + g(1496, 142, 0.86, `<clipPath id="w"><circle r="140"/></clipPath><g clip-path="url(#w)">${rect(-150, -150, 300, 300, c.windowSky)}${circle(66, -40, 40, c.sun)}${g(-170, -78, 0.46, N.fuji(c))}${path('M-150 96C-90 70 -20 92 40 84C90 78 130 92 160 84V160H-150Z', c.grass)}${g(150, -168, 0.62, `<g transform="scale(-1 1)">${N.sakuraBranch(c)}</g>`)}</g>${line(bars, 0.01)}<circle r="146" fill="none" stroke="${INK}" stroke-width="22"/><circle r="146" fill="none" stroke="${c.wood}" stroke-width="13"/>`));
 }
 
+/** The notebook open on the desk, 1106 × 470: a red cover and two pages that curve into the fold. */
+export function book(c) {
+  const pages = 'M22 30C170 10 430 8 553 32C676 8 936 10 1084 30V440C936 424 676 424 553 446C430 424 170 424 22 440Z';
+  return svg(1106, 480,
+    `<rect x="14" y="20" width="1092" height="456" rx="20" fill="${INK}" opacity=".22"/>`
+    + `<rect x="2.5" y="10" width="1095" height="452" rx="18" fill="${c.red}" stroke="${INK}" stroke-width="5"/>` + rect(8, 446, 1084, 12, c.redShade, 6)
+    + inked('M22 38C170 20 430 18 553 40C676 18 936 20 1084 38V448C936 434 676 434 553 454C430 434 170 434 22 448Z', c.creamShade, 4) + inked(pages, c.page, 4)
+    + path('M553 34C590 26 640 22 700 20V427C640 430 590 436 553 444Z', 'url(#r)') + path('M553 34C516 26 466 22 406 20V427C466 430 516 436 553 444Z', 'url(#l)') + line('M553 33V445', 3.5, c.pageFold),
+    `<linearGradient id="r"><stop stop-color="${c.pageFold}" stop-opacity=".62"/><stop offset=".5" stop-color="${c.pageFold}" stop-opacity=".12"/><stop offset="1" stop-color="${c.pageFold}" stop-opacity="0"/></linearGradient>`
+    + `<linearGradient id="l"><stop stop-color="${c.pageFold}" stop-opacity="0"/><stop offset=".5" stop-color="${c.pageFold}" stop-opacity=".12"/><stop offset="1" stop-color="${c.pageFold}" stop-opacity=".62"/></linearGradient>`);
+}
+
 export const piece = (width, height, body, x = width / 2, y = height / 2) => svg(width, height, g(x, y, 1, body));
-void puff;

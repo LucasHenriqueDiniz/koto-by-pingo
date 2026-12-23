@@ -55,3 +55,9 @@ export function bank(c) {
     + range(15, i => g(90 + i * 132 + roll() * 50, 60 + roll() * 46, 0.5 + roll() * 0.25, N.blossom(c, i % 2 ? c.sakura : c.sakuraLight)))
     + g(150, 60, 1, N.stone(c, 96, 58)) + g(222, 70, 1, N.stone(c, 58, 34)) + g(1846, 60, 1, N.stone(c, 104, 62)) + g(1766, 72, 1, N.stone(c, 60, 36)));
 }
+
+/** The little roof over the board where あ is written, 500 × 78. */
+export const roof = c => svg(500, 78,
+  inked('M62 6H438C448 34 470 56 496 66C420 78 80 78 4 66C30 56 52 34 62 6Z', c.tile, 5)
+  + path('M12 64C90 74 410 74 488 64C478 60 470 55 463 50C380 60 120 60 37 50C30 55 22 60 12 64Z', c.tileShade) + path('M68 12H432L436 22H64Z', c.tileLight)
+  + range(9, i => line(`M${82 + i * 42} 24C${80 + i * 42.4} 38 ${74 + i * 43.5} 50 ${66 + i * 45.8} 58`, 3.5, c.tileShade)));

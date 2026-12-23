@@ -15,6 +15,7 @@ import { g, svg } from './kit.mjs';
 import * as nature from './nature.mjs';
 import { DAY, NIGHT } from './palette.mjs';
 import { PLACES } from './places.mjs';
+import * as words from './words.mjs';
 import { GROUNDS, LANTERNS, SIDES, arrival } from './trail.mjs';
 
 const OUT = fileURLToPath(new URL('../../public/art/', import.meta.url));
@@ -27,6 +28,11 @@ const pictures = {
   'home-bank': c => home.bank(c),
   'home-pine': c => svg(560, 460, g(250, 450, 1, nature.pine(c))),
   'home-branch': c => svg(470, 200, nature.sakuraBranch(c)),
+  'home-roof': c => home.roof(c),
+  'desk-book': c => desk.book(c),
+  'word-dog': c => words.dog(c),
+  'word-cat': c => words.cat(c),
+  'word-book': c => words.book(c),
   'desk-wood': c => desk.planks(c),
   'desk-room': c => desk.room(c),
   'desk-tea': c => desk.piece(210, 212, desk.tea(c), 98, 98),

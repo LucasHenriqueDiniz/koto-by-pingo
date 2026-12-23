@@ -19,6 +19,7 @@ export const DAY = {
   maple: '#E2452F', mapleShade: '#B52E24', mapleLight: '#FF7A5C', ginkgo: '#FFC533', ginkgoShade: '#E39B1E', ginkgoLight: '#FFE07A', amber: '#F58A2E', amberShade: '#CC641C', amberLight: '#FFB163', autumn: '#F0B44A', autumnFar: '#F5A469', autumnMid: '#E07F3E',
   cloud: '#FFFFFF', cloudShade: '#DCE6FA', snowGround: '#F3F8FF',
   unlit: '#E4E2EC', unlitLight: '#F7F6FB', unlitShade: '#C3C1D2', redDull: '#C98F8D', redDullShade: '#A87274', bambooDull: ['#A9BFA0', '#8AA384', '#CBD9C2'],
+  page: '#FFFDF6', pageFold: '#C9B79A',
   bamboo: ['#6FBF4B', '#4A9A3E', '#B4E27C'], bambooFar: ['#9AD37E', '#84C26C', '#B7E39C'], bambooMid: ['#83C95F', '#63B04C', '#ABDD84'],
 };
 
@@ -42,5 +43,6 @@ export const NIGHT = {
   maple: '#9C3546', mapleShade: '#74263A', mapleLight: '#C2585C', ginkgo: '#B98A44', ginkgoShade: '#8F6635', ginkgoLight: '#DBB06A', amber: '#A85A3C', amberShade: '#7E4031', amberLight: '#CB7E55', autumn: '#6F4A56', autumnFar: '#57386B', autumnMid: '#623C58',
   cloud: '#5F72B4', cloudShade: '#485A9A', snowGround: '#5E72AE',
   unlit: '#8D93B4', unlitLight: '#A6ACCA', unlitShade: '#6E7499', redDull: '#7A4E63', redDullShade: '#5F3C52', bambooDull: ['#4C6B69', '#3B5757', '#66857F'],
+  page: '#EDE3CD', pageFold: '#A8977A',
   bamboo: ['#2F7A55', '#205C47', '#58A274'], bambooFar: ['#234F56', '#1D454D', '#2F6167'], bambooMid: ['#286553', '#1F5148', '#3C8066'],
 };
