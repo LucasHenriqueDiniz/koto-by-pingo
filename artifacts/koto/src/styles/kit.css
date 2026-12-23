@@ -208,15 +208,20 @@
   .k-note strong { font-size: 18px; }
 
   /* A book sewn the old way: the cover, the thread along the spine and the slip with its name. */
-  .k-book { --cover: #2563eb; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 14px; height: 100%; padding: 15px 9px 14px 38px; border: 3px solid var(--sc-ink); border-radius: 5px 13px 13px 5px; background: linear-gradient(90deg, rgb(20 24 41 / 0.2) 29px, transparent 29px) var(--cover); box-shadow: 4px 6px 0 var(--sc-paper), 4px 6px 0 3px var(--sc-ink), 9px 13px 0 3px rgb(20 24 41 / 0.2); color: #fff; line-height: 1.25; transition: transform 0.14s ease; }
+  .k-book { --cover: #2563eb; container-type: inline-size; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 14px; height: 100%; padding: 15px 9px 14px 38px; border: 3px solid var(--sc-ink); border-radius: 5px 13px 13px 5px; background: linear-gradient(90deg, rgb(20 24 41 / 0.2) 29px, transparent 29px) var(--cover); box-shadow: 4px 6px 0 var(--sc-paper), 4px 6px 0 3px var(--sc-ink), 9px 13px 0 3px rgb(20 24 41 / 0.2); color: #fff; line-height: 1.25; transition: transform 0.14s ease; }
   .k-book::before { content: ''; position: absolute; inset: 9px auto 9px 0; width: 23px; background: linear-gradient(#fff, #fff) 100% 0 / 3px 100% no-repeat, repeating-linear-gradient(#fff 0 3px, transparent 3px 25%) 0 0 / 20px 100% no-repeat; border-bottom: 3px solid #fff; opacity: 0.92; }
   .k-book:hover { transform: translateY(-5px) rotate(-0.6deg); }
   .k-book[data-cover='gold'] { --cover: #ffb01f; color: #141829; }
   .k-book[data-cover='green'] { --cover: #15803d; }
   .k-book[data-cover='red'] { --cover: #d1261f; }
   .k-book-slip { display: flex; justify-content: center; gap: 4px; justify-self: end; min-width: 74px; padding: 7px 11px 9px; border: 3px solid var(--sc-ink); outline: 2px solid var(--k-red); outline-offset: -8px; background: #fffdf6; color: #141829; font-family: var(--app-font-japanese); font-size: 46px; font-weight: 600; line-height: 1.12; }
-  .k-book strong { display: block; font-size: clamp(16.5px, 4.75vw, 26px); line-height: 1.08; }
+  /* As big as the longest name, Vocabulário, lets it be on this cover. */
+  .k-book strong { display: block; font-size: clamp(14.5px, 17.2cqi, 26px); line-height: 1.08; }
   .k-book strong + span { display: block; margin-top: 4px; font-size: 15.5px; }
+  @media (max-width: 345px) {
+    .k-book strong + span { font-size: 14px; }
+    .k-book-slip { font-size: 28px; }
+  }
 
   /* A postcard on a string, held by a peg. The row of them is a list (.k-string). */
   .k-string { --gap: 16px; display: grid; gap: 46px var(--gap); padding-top: 24px; }
@@ -403,7 +408,6 @@
     .k-book { min-height: 264px; padding: 20px 20px 20px 58px; background-image: linear-gradient(90deg, rgb(20 24 41 / 0.2) 40px, transparent 40px); }
     .k-book::before { width: 30px; background-size: 3px 100%, 27px 100%; }
     .k-book-slip { min-width: 96px; font-size: 66px; }
-    .k-book strong { font-size: 29px; }
     .lp-petals i { width: 24px; height: 20px; --far: 250px; }
   }
 }

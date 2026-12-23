@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'wouter';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { Sheet, Surface } from '../components/kit';
@@ -8,6 +9,7 @@ import { PLACES } from '../components/path/places';
 import { usePathView } from '../components/path/usePathView';
 import { Art, artOf } from '../components/scene/Art';
 import { Drift, StillButton } from '../components/scene/Life';
+import { prepareOnApproach } from '../components/scene/travel';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { levelHref } from '../data/path';
@@ -43,6 +45,7 @@ function Place({ level }: { level: PathLevel }) {
   const t = strings.path;
   const { locale } = useLocale();
   const view = usePathView();
+  useEffect(prepareOnApproach, []);
   const { art, falls } = PLACES[level.id];
   const at = LEVELS.indexOf(level);
   const done = view.doneIn(level);

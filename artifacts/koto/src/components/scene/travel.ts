@@ -1,9 +1,10 @@
 import { flushSync } from 'react-dom';
 import type { AroundNavHandler } from 'wouter';
+import { PLACES } from '../path/places';
 
 /** The places of the path, in the order they are visited: /trilha/<id>. */
-const PLACES = ['nivel-0', 'nivel-1', 'n5', 'n4', 'n3', 'n2', 'n1'];
-const placeIn = (path: string) => PLACES.indexOf(/\/trilha\/([a-z0-9-]+)$/.exec(path)?.[1] ?? '');
+const ORDER = Object.keys(PLACES) as (keyof typeof PLACES)[];
+const placeIn = (path: string) => ORDER.findIndex(id => id === /\/trilha\/([a-z0-9-]+)$/.exec(path)?.[1]);
 const isMap = (path: string) => /\/trilha$/.test(path);
 
 type Trip = 'enter' | 'leave' | 'next' | 'previous';
@@ -17,6 +18,39 @@ export function tripBetween(from: string, to: string): Trip | undefined {
   if (a >= 0 && b >= 0 && a !== b) return b > a ? 'next' : 'previous';
   return undefined;
 }
+
+const drawings = new Map<string, Promise<unknown>>();
+
+/** Fetches the drawings a place opens with, once each: without them the page would arrive as a plain field. */
+function prepare(index: number) {
+  const { art } = PLACES[ORDER[index]];
+  const size = window.matchMedia('(min-width: 1180px)').matches ? 'wide' : 'narrow';
+  const night = document.documentElement.classList.contains('dark') ? '-night' : '';
+  return Promise.all([`far-${art}`, `near-${art}`, `trip-${art}-${size}`, `step-${art}-on`, `step-${art}-off`].map(name => {
+    const src = `/art/${name}${night}.svg`;
+    if (!drawings.has(src)) {
+      const image = new Image();
+      image.src = src;
+      drawings.set(src, image.decode().catch(() => undefined));
+    }
+    return drawings.get(src);
+  }));
+}
+
+/** Prepares a place as soon as a finger, a pointer or the keyboard reaches a link to it. Returns how to stop. */
+export function prepareOnApproach() {
+  const approach = (event: Event) => {
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
+    const index = link ? placeIn(link.pathname) : -1;
+    if (index >= 0) void prepare(index);
+  };
+  const events = ['pointerover', 'pointerdown', 'focusin'];
+  events.forEach(name => document.addEventListener(name, approach, { passive: true }));
+  return () => events.forEach(name => document.removeEventListener(name, approach));
+}
+
+/** The longest a tap waits for the drawings, in ms: after it the page opens as it is. */
+const PATIENCE = 350;
 
 export const wantsStillness = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -37,11 +71,13 @@ export const travel: AroundNavHandler = (navigate, to, options) => {
 
   const root = document.documentElement;
   // The one picture that both pages have: the landmark on the map and the view of the place.
-  const place = PLACES[trip === 'leave' ? placeIn(window.location.pathname) : placeIn(target)];
+  const index = placeIn(trip === 'leave' ? window.location.pathname : target);
+  const place = ORDER[index];
   const mark = (on: boolean) => document.querySelector<HTMLElement>(`[data-mark="${place}"]`)?.style.setProperty('view-transition-name', on ? 'place' : '');
   root.dataset.trip = trip;
   if (trip === 'enter') mark(true);
-  const change = document.startViewTransition(() => {
+  const change = document.startViewTransition(async () => {
+    if (trip !== 'leave') await Promise.race([prepare(index), new Promise(resolve => window.setTimeout(resolve, PATIENCE))]);
     flushSync(go);
     if (trip === 'leave') mark(true);
   });
