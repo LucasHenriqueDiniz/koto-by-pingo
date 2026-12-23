@@ -1,5 +1,5 @@
 import { Card, CardContent } from '@/components/ui/card';
-import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { useStrings } from '@/contexts/LocaleContext';
 import type { Strings } from '@/strings';
 
@@ -7,7 +7,7 @@ type FeatureId = keyof Strings['landing']['features']['items'];
 
 interface Feature {
   id: FeatureId;
-  icon: string;
+  icon: MaterialIconName;
 }
 
 const features: Feature[] = [
