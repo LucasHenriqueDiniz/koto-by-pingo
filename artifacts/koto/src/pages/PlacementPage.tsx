@@ -68,7 +68,7 @@ function BlockRun({
 
   const progress = { current: index, total: block.questions.length };
 
-  const choices = (legend: string) => (
+  const choices = (legend: string, compact = false) => (
     <ChoiceList
       key={question.id}
       legend={legend}
@@ -80,6 +80,7 @@ function BlockRun({
       selectedId={null}
       onPick={id => answer(Number(id))}
       bodyClassName="font-japanese"
+      compact={compact}
     />
   );
 
@@ -120,7 +121,7 @@ function BlockRun({
           </>
         ) : (
           <Ask text={question.japanese ?? ''} answer={null} outcome={null}>
-            {choices(t.kanaPrompt)}
+            {choices(t.kanaPrompt, true)}
           </Ask>
         )}
 

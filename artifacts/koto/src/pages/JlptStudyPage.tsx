@@ -92,7 +92,7 @@ function CardFace({ item }: { item: StudyItem }) {
   const t = useStrings().jlpt.study;
   const count = Array.from(item.front).length;
   return (
-    <div className="nb-ask" data-long={count > 2 || undefined}>
+    <div className="nb-ask" data-card data-long={count > 2 || undefined}>
       <AskSheet count={count} outcome={null} answer={null} note={item.reading ? <span lang="ja">{item.reading}</span> : item.romaji}>
         <Squares text={item.front} />
       </AskSheet>

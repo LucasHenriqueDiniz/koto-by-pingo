@@ -148,7 +148,7 @@ export function VocabularyLibraryPage() {
           </label>
         </section>
 
-        <section className="grid gap-6" aria-label={lib.wordBank}>
+        <section className="grid grid-cols-[minmax(0,1fr)] gap-6" aria-label={lib.wordBank}>
           {/* Categories and the view */}
           <div className="flex items-start justify-between gap-3.5">
             <div className="nb-chips" role="group" aria-label={lib.categoryLabel}>
