@@ -68,13 +68,13 @@ export function LandingHero() {
   const writing = phase === 'write' || phase === 'wrote';
 
   return (
-    <section className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-4 lg:pt-10 grid gap-x-16 gap-y-4 lg:gap-y-5 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr]">
+    <section className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-4 lg:pt-10 grid gap-x-16 gap-y-4 lg:gap-y-5 lg:grid-cols-[minmax(0,1.32fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr]">
       <h1 className="text-[27px] sm:text-4xl lg:text-[46px] leading-[1.14] tracking-[-0.03em] text-balance lg:col-start-2 lg:row-start-1 lg:pt-6">
         {copy.title}
       </h1>
 
       {/* あ and Pingo, who stands on the line of the page. */}
-      <div className="lg:col-start-1 lg:row-start-1 lg:row-span-4 grid grid-cols-[minmax(0,1fr)_auto] items-end">
+      <div className="lg:col-start-1 lg:row-start-1 lg:row-span-4 lg:self-center grid grid-cols-[minmax(0,1fr)_auto] items-end">
         <div className="relative w-full max-lg:max-w-[min(100%,34svh)] min-w-[200px]">
           {writing ? (
             <WritingBoard

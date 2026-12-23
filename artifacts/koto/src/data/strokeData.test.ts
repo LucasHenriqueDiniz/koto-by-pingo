@@ -77,6 +77,15 @@ describe('the strokes of a kana', () => {
     expect(asked).toEqual([]);
   });
 
+  it('are at hand without waiting once loaded, and a kanji is not', async () => {
+    vi.resetModules();
+    const { loadKana, strokesAtHand } = await import('./strokeData');
+    expect(strokesAtHand('あ')).toBeNull();
+    await loadKana();
+    expect(strokesAtHand('きゃ')?.map(strokes => strokes.length)).toEqual([4, 3]);
+    expect(strokesAtHand('木')).toBeNull();
+  });
+
   it('are there for every kana of the lessons', async () => {
     const { allKana } = await import('./kana');
     const fetchStrokes = await open();

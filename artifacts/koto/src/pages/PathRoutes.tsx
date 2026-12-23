@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { useStrings } from '../contexts/LocaleContext';
+import { loadKana } from '../data/strokeData';
 
 /**
  * The /trilha pages load on demand: with their lessons they are over half of the app's JavaScript, and
@@ -13,8 +14,9 @@ let loaded: PathPages | undefined;
 let loading: Promise<PathPages> | undefined;
 
 export function loadPathPages(): Promise<PathPages> {
-  loading ??= import('./pathPages').then(
-    (pages) => (loaded = pages),
+  // The strokes too: a kana step opens with one drawn on its board.
+  loading ??= Promise.all([import('./pathPages'), loadKana()]).then(
+    ([pages]) => (loaded = pages),
     (error: unknown) => {
       loading = undefined;
       throw error;

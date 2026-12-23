@@ -5,10 +5,12 @@ const cache = new Map<string, string[] | 'not-found'>();
 
 /** The kana ship with the app (kanaStrokes.json, made by scripts/kana-strokes.mjs) and load with the first one asked. */
 let kana: Promise<Record<string, string[]>> | undefined;
+let kanaAtHand: Record<string, string[]> | undefined;
 
-function loadKana(): Promise<Record<string, string[]>> {
+/** Fetches the strokes of the kana ahead, so a page that opens on one has them in its first render. */
+export function loadKana(): Promise<Record<string, string[]>> {
   kana ??= import('./kanaStrokes.json').then(
-    file => file.default as Record<string, string[]>,
+    file => (kanaAtHand = file.default as Record<string, string[]>),
     () => {
       kana = undefined;
       return {};
@@ -52,6 +54,12 @@ async function fetchCharacter(character: string): Promise<string[]> {
   } catch {
     return [];
   }
+}
+
+/** The strokes of a text of kana without waiting, once they are loaded; null when they have to be fetched. */
+export function strokesAtHand(text: string): string[][] | null {
+  const glyphs = [...text].map(character => kanaAtHand?.[character]);
+  return glyphs.length > 0 && glyphs.every(strokes => strokes !== undefined) ? glyphs : null;
 }
 
 /**
