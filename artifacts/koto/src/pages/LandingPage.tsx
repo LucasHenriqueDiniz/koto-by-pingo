@@ -43,16 +43,14 @@ function Landing() {
   return (
     <div data-landing>
       <LandingHero />
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-14 lg:pt-24 grid grid-cols-[minmax(0,1fr)] gap-20 lg:gap-28">
-        <PathStart />
-        <LevelsSection />
-        <WordsSection />
-        <TrainingSection />
-        <HowSection />
-        <FeaturesSection />
-        <FaqSection />
-        <LastCallSection />
-      </div>
+      <TrainingSection />
+      <PathStart />
+      <LevelsSection />
+      <WordsSection />
+      <HowSection />
+      <FeaturesSection />
+      <FaqSection />
+      <LastCallSection />
     </div>
   );
 }

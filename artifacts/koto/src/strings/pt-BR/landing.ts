@@ -30,17 +30,21 @@ export const landing = {
       exams: 'Simulados JLPT',
     },
   },
-  /** The hero's invitation: hear, read and write あ before anything else. */
-  invite: {
-    question: 'Qual é o som dele?',
-    /** After a wrong pick, which is the sound of another kana: "“i” é o som do い. Tente outro." */
-    wrong: (romaji: string, kana: string) => `“${romaji}” é o som do ${kana}. Tente outro.`,
-    right: 'Isso! あ se lê “a”.',
-    write: 'Agora escreva o あ',
-    wrote: 'Você leu e escreveu seu primeiro hiragana. O caderno guardou a sua letra.',
-    goOn: 'Continuar com o い',
-    toLesson: 'Ir para a lição',
-    replay: 'Ver os traços de novo',
+  /** The first screen: a kana on the board, Pingo, and the notebook it goes to. */
+  stage: {
+    hiragana: 'Seu caderno de hiragana',
+    katakana: 'Seu caderno de katakana',
+    written: (done: number, total: number) => `${done} de ${total} escritos`,
+    /** For whoever already studies: the kana known by heart, by the module's own criteria. */
+    mastered: (done: number, total: number) => `${done} de ${total} dominados`,
+    /** After "Certo! い se lê “i”.": an example word. */
+    inWord: (word: string, meaning: string) => `Como em ${word}, ${meaning}.`,
+    next: (kana: string) => `Agora o ${kana}`,
+    toLesson: 'Treinar na lição',
+    whole: 'Ver o caderno inteiro',
+    pingoAlt: 'Pingo de asas abertas, esperando você escrever',
+    /** Two drawings of the first screen, one of them to be kept. */
+    ideas: { label: 'Duas ideias:', 1: '1. Paisagem', 2: '2. Mesa do Pingo' },
   },
   pathStart: {
     title: 'A trilha começa aqui',

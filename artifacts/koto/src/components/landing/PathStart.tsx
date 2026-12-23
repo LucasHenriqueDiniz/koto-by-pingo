@@ -1,66 +1,45 @@
 import { Link } from 'wouter';
-import { KanaTable } from '@/components/notebook/KanaTable';
+import { StepGlyph } from '@/components/path/StepGlyph';
+import { Art, artOf } from '@/components/scene/Art';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useLocale, useStrings } from '@/contexts/LocaleContext';
-import { allKana } from '@/data/kana';
 import { PATH_OUTLINE, outlineHref, outlineSteps } from '@/data/path/outline';
-import { useKanaMarks } from '@/hooks/useKanaMarks';
+import { getPathStepStatuses } from '@/services/progress/progress.local';
 
 const [LEVEL_0] = PATH_OUTLINE;
-/** The first kana step, open on the page, and how many of the ones after it are listed. */
-const OPEN = LEVEL_0.steps.findIndex(step => step.kind === 'kana');
-const LISTED = 5;
+/** How many of the first steps stand by the road. */
+const SHOWN = LEVEL_0.steps.slice(0, 6);
+const ALL_STEPS = outlineSteps().map(({ step }) => step);
 
-const kanaById = new Map(allKana.map(kana => [kana.id, kana]));
-const FIRST_KANA = LEVEL_0.steps[OPEN].kanaIds!.map(id => kanaById.get(id)!);
-
-/** Where the path begins, right under the invitation: the first page of the notebook open, and the next ones by name. */
+/** Where the journey begins, right under the first screen: the village, and its first lanterns by name. */
 export function PathStart() {
-  const strings = useStrings();
-  const t = strings.landing.pathStart;
+  const t = useStrings().landing.pathStart;
   const { locale } = useLocale();
-  const marks = useKanaMarks(FIRST_KANA);
-  const open = LEVEL_0.steps[OPEN];
-  const openHref = outlineHref(LEVEL_0.id, open.id);
-  const rows = LEVEL_0.steps.map((step, i) => ({ step, number: `${LEVEL_0.badge}.${i + 1}` }));
-  const listed = [rows[0], ...rows.slice(OPEN + 1, OPEN + 1 + LISTED)];
+  const statuses = getPathStepStatuses(ALL_STEPS);
 
   return (
-    <section aria-labelledby="path-start" className="grid gap-6">
-      <div className="grid gap-1.5">
-        <h2 id="path-start" className="pg-h2">{t.title}</h2>
-        <p className="max-w-[60ch] text-(--color-text-secondary)">{t.text(LEVEL_0.steps.length)}</p>
-      </div>
-
-      <div className="grid gap-9 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:gap-16 items-start">
-        <div className="grid gap-4">
-          <p className="flex items-baseline gap-2.5">
-            <span className="font-hand text-2xl text-pg-red-ink">{LEVEL_0.badge}.{OPEN + 1}</span>
-            <Link href={openHref} className="text-xl font-black tracking-tight hover:underline underline-offset-4">{open.title[locale]}</Link>
-          </p>
-          <KanaTable items={FIRST_KANA} marks={marks} currentId="h-a" label={open.title[locale]} testIdPrefix="path-start" />
-          <Link href={openHref} className="pg-btn pg-btn-primary pg-btn-xl" data-testid="path-start-first">
-            {t.start}
-            <MaterialIcon name="arrow_forward" size={22} />
-          </Link>
-        </div>
-
-        <div className="grid gap-3">
-          <ol className="pg-ruled">
-            {listed.map(({ step, number }) => (
+    <section aria-labelledby="path-start" className="bk-road">
+      <Art name="place-village" className="bk-road-view" />
+      <div className="bk-road-ground art" style={artOf('ground-village')}>
+        <div className="bk-in">
+          <div className="sk sc-paper bk-road-sign">
+            <h2 id="path-start" className="pn">{t.title}</h2>
+            <p>{t.text(LEVEL_0.steps.length)}</p>
+          </div>
+          <ol>
+            {SHOWN.map((step, i) => (
               <li key={step.id}>
-                <Link href={outlineHref(LEVEL_0.id, step.id)} className="grid grid-cols-[46px_minmax(0,1fr)_auto] items-center gap-x-2 min-h-[72px] py-2.5 hover:bg-pg-ice">
-                  <span className="font-hand text-[21px] text-pg-red-ink">{number}</span>
-                  <span className="min-w-0">
-                    <strong className="block leading-snug">{step.title[locale]}</strong>
-                    <span className="block text-[15.5px] text-(--color-text-secondary) leading-snug">{step.summary[locale]}</span>
-                  </span>
-                  <MaterialIcon name="arrow_forward" size={20} className="text-pg-red-ink" />
+                <Link href={outlineHref(LEVEL_0.id, step.id)}>
+                  <span className="jr-object art" style={artOf(`step-village-${i === 0 || statuses[step.id]?.done ? 'on' : 'off'}`)}><span className="jr-glyph"><StepGlyph step={step} /></span></span>
+                  <strong>{LEVEL_0.badge}.{i + 1} {step.title[locale]}</strong>
                 </Link>
               </li>
             ))}
           </ol>
-          <Link href="/trilha" className="pg-link justify-self-start">{t.all(outlineSteps().length)}</Link>
+          <Link href="/trilha" className="pg-btn pg-btn-primary pg-btn-xl sk-btn">
+            {t.all(ALL_STEPS.length)}
+            <MaterialIcon name="arrow_forward" size={22} />
+          </Link>
         </div>
       </div>
     </section>
