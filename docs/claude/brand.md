@@ -1,5 +1,8 @@
 # Brand
 
+How a page is drawn is in [art-standard.md](art-standard.md), which wins where the two differ. Pages that have not moved to
+it yet follow the notebook described here.
+
 - **Name:** "Pingo Japonês", one of the Pingo apps (`pingoestudos.com`). It was "Koto" until 2026-12-13 (D12).
   The name and the links to Pingo ENEM and Pingo CNH live in `src/constants/brand.ts`; a page title reads
   "<topic> · Pingo Japonês" (`utils/seo.ts`). The copyright line names "Pingo Estudos", as the family site does.
@@ -46,6 +49,7 @@
 | File | What it is |
 |---|---|
 | `public/pingo-{laptop,hiragana,celebrate,showing,writing}.webp` | The poses (`constants/landingAssets.ts`): `celebrate` on the landing's hero, `laptop` on the home, `hiragana` on the path, `writing` on the footer's hill |
+| `public/pingo-sit-{400,720}.webp` | Pingo awake on the front page and the home (`<LivePingo>`): the `laptop` pose with the laptop turned into a red notebook and no eyes, which the component draws. `pingo-jump-*` is the end of the same scene |
 | `public/pingo-{celebrate,crying,happy}-360.webp` | The family's small stickers (`constants/stickers.ts`, `<Sticker>`): `celebrate` after a right answer and a finished round, `crying` after a wrong one, `happy` beside "Dica do Pingo". Copied from `concursos-app`, `public/site/` |
 | `public/pingo-stamp.webp` | The red stamp of a mastered kana, a finished step and a day of practice (`<Stamp>`) |
 | `public/pingo-logo-96.webp` | The head in the logo of the top bar and the footer: the family header's own file (`concursos-app`, `public/site/pingo-icon-96.webp`), so the logo is the same as on pingoestudos.com |

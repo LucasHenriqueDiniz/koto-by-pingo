@@ -29,11 +29,15 @@ artifacts/koto/
 │   ├── services/           progress, settings, exams, auth: state and remote calls
 │   ├── hooks/, contexts/   training queue, filters, SEO; locale, platform, active session
 │   ├── components/         by module (kana, kanji, vocabulary, landing, layout…); the squares, the board to write on
-│   │                       and the stamps in notebook/; shared ones in ui/
+│   │                       and the stamps in notebook/; shared ones in ui/; the art standard's pieces in kit/
+│   │                       (art-standard.md); the first screen, what moves and the page turns in scene/
+│   ├── styles/             kit.css (the standard), stage.css (the first screen), blocks.css (front page and home),
+│   │                       trip.css (the path); everything older is in index.css
 │   ├── pages/              one component per route
 │   └── utils/storage.ts    the only file that touches localStorage
 ├── public/sitemap.xml      the list of routes the build prerenders
-├── scripts/                prerender, vite-android-shell (build steps); render-routes,
+├── scripts/                art/ (draws public/art/ and components/path/scenes.json: node scripts/art/build.mjs);
+│                           prerender, vite-android-shell (build steps); render-routes,
 │                           count-missing-translations, android-smoke (checks)
 ├── capacitor.config.ts     the Android package name (also the namespace and Java package in android/)
 └── android/                Capacitor's native project: hand-edited, except what its .gitignore lists

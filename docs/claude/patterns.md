@@ -137,7 +137,8 @@ hints and one Pingo tip per kind of screen.
 
 ## Learning path
 
-`/trilha` lists the levels in `data/path/index.ts` (`PATH_LEVELS`); `/trilha/:level/:step` renders one step. A step is
+`/trilha` is the map of the seven levels in `data/path/index.ts` (`PATH_LEVELS`), with the links to every step under it;
+`/trilha/:level` is one level, its steps along a road; `/trilha/:level/:step` renders one step. A step is
 `kind: 'kana'` (kana ids from `data/kana.ts`, practised with the kana modes, done when every kana is mastered) or
 `kind: 'lesson'` (blocks and a quiz, done at `PASS_SCORE`). `getPathStepStatuses` in `progress.local.ts` is the only place
 that decides whether a step is done. Lesson prose and mnemonics (`data/path/mnemonics.ts`) are pt-BR only (D11); titles,
