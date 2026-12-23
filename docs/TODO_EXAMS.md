@@ -1,12 +1,12 @@
 # TODO — Feature: JLPT mock exams
 
-**Status:** MVP implemented with the N5 and N4 minis. Expansion planned.
+**Status:** MVP implemented with a mini for each level, N5 to N1. Expansion planned.
 
 ---
 
 ## Current structure
 
-- 2 mock exams, JLPT N5 Mini and JLPT N4 Mini, with 16 questions each
+- 5 mock exams, one mini for each level: 16 questions in N5 and N4, 12 in N3, N2 and N1
 - Four sections in each: vocabulary, kana/kanji, grammar and reading
 - A result screen with per-question review and explanations
 - Attempts saved in localStorage, listed in the history on `/simulados` with date, score and right answers
@@ -37,8 +37,8 @@ type SectionType = 'vocabulary' | 'grammar' | 'reading' | 'listening';
 | Section | What it tests | Notes |
 |---------|---------------|-------|
 | Vocabulary | reading, meaning, contextual use | ✅ implemented |
-| Grammar | particles, conjugation, structure | ✅ implemented (N5 and N4) |
-| Reading | interpreting a Japanese text | ✅ implemented (N5 and N4) |
+| Grammar | particles, conjugation, structure | ✅ implemented (N5 to N1) |
+| Reading | interpreting a Japanese text | ✅ implemented (N5 to N1) |
 | Listening | audio recognition | 🔲 blocked on audio |
 
 ---
@@ -81,7 +81,6 @@ type SectionType = 'vocabulary' | 'grammar' | 'reading' | 'listening';
 | N5 Full | High | 35 questions, 3 sections |
 | N4 Full | High | 35 questions, 3 sections |
 | N5 Grammar | Medium | 15 questions |
-| N3 Mini | Low | 10 questions |
 
 ---
 
@@ -123,4 +122,4 @@ in English (`types/exams.ts`); an option that is Japanese and reads the same in 
 | Full history | partial: a list with date, score and time on `/simulados`, in localStorage |
 | Review by mistake | ✅ implemented |
 | Question bank | minimal |
-| N3 / N2 / N1 | not implemented |
+| N3, N2 and N1 mini exams | ✅ implemented |

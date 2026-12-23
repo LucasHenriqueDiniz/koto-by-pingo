@@ -268,7 +268,7 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       heading: 'Como funcionam os simulados',
       steps: [
         'No topo da página você vê quantos simulados já fez, sua média geral e o nível atual.',
-        'Em Escolha um simulado, cada nível lista as seções, o tempo estimado e o número de questões. Há um simulado de N5 e um de N4, cada um com 16 questões de vocabulário, kanji, gramática e leitura.',
+        'Em Escolha um simulado, cada nível lista as seções, o tempo estimado e o número de questões. Há um simulado para cada nível, do N5 ao N1, com questões de vocabulário, kanji, gramática e leitura: 16 no N5 e no N4, 12 no N3, no N2 e no N1.',
         'Ao abrir um simulado, a tela inicial resume título, nível, seções, número de questões e tempo estimado. Escolha Simulado cronometrado para treinar com o relógio correndo ou Treino livre para responder sem pressa.',
         'Durante a prova, a explicação aparece depois de cada resposta. Leia mesmo quando acertar: às vezes o acerto foi chute.',
         'No resultado, cada questão aparece com a resposta que você deu, a correta e a explicação. A tentativa entra no Histórico de simulados, com data, nota e acertos.',
