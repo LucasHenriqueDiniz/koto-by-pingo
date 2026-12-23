@@ -22,6 +22,7 @@ export const kanji = {
     onlyWeak: 'Apenas problemáticos',
   },
   hub: {
+    seoTitle: 'Kanji do JLPT N5 e N4: aprender e treinar',
     title: 'Kanji',
     description: 'Aprenda, treine e acompanhe seu progresso em kanji do N5 e N4.',
     settings: 'Configurar',
@@ -43,9 +44,10 @@ export const kanji = {
     review: 'Revisar',
   },
   learn: {
-    seoTitle: 'Aprender Kanji',
-    seoDescription: 'Tabela de referência de kanji do N5 e N4 com leituras, significado e exemplos de palavras.',
-    title: 'Aprender Kanji',
+    seoTitle: 'Tabela de kanji: 100 do N5 e 45 do N4',
+    seoDescription:
+      'Os primeiros 145 kanji do JLPT, com leitura, significado em português, ordem dos traços e exemplos de palavras.',
+    title: 'Tabela dos primeiros kanji',
     description: 'Consulte a tabela de kanji por nível JLPT, com leituras, significado e exemplos.',
     cardTitle: 'Ver ordem dos traços',
     strokeOrder: 'Ordem dos traços',

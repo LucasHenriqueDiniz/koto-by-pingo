@@ -10,6 +10,7 @@ import { AdSlot } from '../components/ads/AdSlot';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { HubGuide } from '../components/content/HubGuide';
+import { JlptListLinks } from '../components/content/JlptListLinks';
 import { HUB_GUIDES } from '../data/hubGuides';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { meaningIn } from '../strings/locale';
@@ -84,6 +85,8 @@ export function KanjiLearnPage() {
             </div>
           </section>
         ))}
+
+        <JlptListLinks />
 
         <HubGuide guide={HUB_GUIDES.kanjiLearn} />
       </div>

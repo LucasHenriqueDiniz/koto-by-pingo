@@ -28,10 +28,17 @@ function groupByRow(items: KanaItem[]): { row: string; items: KanaItem[] }[] {
   return order.map(row => ({ row, items: map.get(row)! }));
 }
 
+/** With both scripts in the chart, each starts on its own line: あ to お, then ア to オ. */
+function byScript(items: KanaItem[]): KanaItem[][] {
+  return (['hiragana', 'katakana'] as const)
+    .map(script => items.filter(item => item.script === script))
+    .filter(ofScript => ofScript.length > 0);
+}
+
 export function KanaLearnPage() {
   const {
     script, setScript, groupPrefs, setGroupPrefs, onlyWeak, setOnlyWeak, filteredItems,
-  } = useKanaFilters();
+  } = useKanaFilters('mixed');
 
   const [strokeItem, setStrokeItem] = useState<KanaItem | null>(null);
 
@@ -94,25 +101,29 @@ export function KanaLearnPage() {
               {rows.map(({ row, items }) => (
                 <div key={row}>
                   <p className="pg-label mb-2">{getRowLabel(row)}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {items.map(item => (
-                      <div key={item.id} className="flex flex-col items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => setStrokeItem(item)}
-                          className="rounded-[20px] mb-1 hover:[&>div]:border-pg-sky-line"
-                          title={learn.viewStrokeOrder}
-                          data-testid={`kana-learn-card-${item.id}`}
-                        >
-                          <KanaCharacterCard character={item.character} romaji={item.romaji} showRomaji size="sm" />
-                        </button>
-                        {item.examples?.[0] && (
-                          <p className="text-[12px] font-semibold text-(--color-text-secondary) text-center max-w-24 sm:max-w-28 leading-tight">
-                            <span className="font-japanese">{item.examples[0].word}</span>
-                            {' · '}
-                            {meaningIn(item.examples[0], locale)}
-                          </p>
-                        )}
+                  <div className="space-y-2">
+                    {byScript(items).map(ofScript => (
+                      <div key={ofScript[0].id} className="flex flex-wrap gap-2">
+                        {ofScript.map(item => (
+                          <div key={item.id} className="flex flex-col items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setStrokeItem(item)}
+                              className="rounded-[20px] mb-1 hover:[&>div]:border-pg-sky-line"
+                              title={learn.viewStrokeOrder}
+                              data-testid={`kana-learn-card-${item.id}`}
+                            >
+                              <KanaCharacterCard character={item.character} romaji={item.romaji} showRomaji size="sm" />
+                            </button>
+                            {item.examples?.[0] && (
+                              <p className="text-[12px] font-semibold text-(--color-text-secondary) text-center max-w-24 sm:max-w-28 leading-tight">
+                                <span className="font-japanese">{item.examples[0].word}</span>
+                                {' · '}
+                                {meaningIn(item.examples[0], locale)}
+                              </p>
+                            )}
+                          </div>
+                        ))}
                       </div>
                     ))}
                   </div>

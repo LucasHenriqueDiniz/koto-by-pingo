@@ -15,7 +15,7 @@ import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { useSpeak } from '../hooks/useSpeak';
 import { meaningIn } from '../strings/locale';
 import { searchKey } from '../utils/search';
-import { JLPT_LISTS } from '../data/jlptLists';
+import { JlptListLinks } from '../components/content/JlptListLinks';
 import { LANDING_ASSETS } from '../constants/landingAssets';
 import type { Tone } from '../constants/tones';
 
@@ -61,7 +61,6 @@ const STATUS_STYLES: Record<Status, { tone?: Tone }> = {
 export function VocabularyLibraryPage() {
   const strings = useStrings();
   const t = strings.vocabulary;
-  const jlptStrings = strings.jlpt;
   const lib = t.library;
   const { locale } = useLocale();
   const speak = useSpeak();
@@ -186,26 +185,7 @@ export function VocabularyLibraryPage() {
           </label>
         </section>
 
-        {/* The full generated JLPT lists, one page per level */}
-        <section className="pg-card p-5 grid gap-3" data-testid="vocab-jlpt-lists">
-          <div>
-            <h2 className="text-[18px] font-black text-foreground">{jlptStrings.library.title}</h2>
-            <p className="text-[14px] font-semibold text-(--color-text-secondary)">{jlptStrings.library.body}</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {JLPT_LISTS.map(list => (
-              <Link
-                key={list.level}
-                href={`/vocabulario/jlpt/${list.level}`}
-                className="pg-chip hover:border-pg-sky-line"
-                data-testid={`vocab-jlpt-list-${list.level}`}
-              >
-                <MaterialIcon name="list_alt" size={16} />
-                {jlptStrings.list.levelLink(list.level.toUpperCase(), list.words, list.kanji)}
-              </Link>
-            ))}
-          </div>
-        </section>
+        <JlptListLinks />
 
         {/* Categories and the view */}
         <div className="flex items-start justify-between gap-3.5">

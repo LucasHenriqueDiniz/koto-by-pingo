@@ -25,7 +25,7 @@ export function KanjiHubPage() {
   const hub = strings.kanji.hub;
   const modeCopy = useKanjiModeCopy();
 
-  usePageSEO(hub.title, hub.description);
+  usePageSEO(hub.seoTitle, hub.description);
 
   const stats = getKanjiStats();
   const accuracy = getKanjiAccuracy();
