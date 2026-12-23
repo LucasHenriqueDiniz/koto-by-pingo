@@ -1,9 +1,8 @@
 import { Fragment, type ReactNode } from 'react';
 import { Link } from 'wouter';
-import { MaterialIcon } from '../ui/MaterialIcon';
 import { useStrings } from '../../contexts/LocaleContext';
 import type { Crumb } from '../ui/PageHeader';
-import { Sticker } from './Sticker';
+import { Pose } from '../ui/Pose';
 
 interface PracticeLayoutProps {
   /** The question column: the head, the statement, the options and the answer bar. */
@@ -35,15 +34,15 @@ export function PracticeLayout({ children, aside }: PracticeLayoutProps) {
 interface PracticeHeadProps {
   /** Shown from 1024px; on a phone the session bar stands for them. */
   crumbs?: Crumb[];
-  /** Small tags over the title: the script, the level. From 1024px; on a phone the session bar says it. */
-  chips?: { label: string; tone?: 'red' | 'sky' | 'green' | 'beak' | 'grape' }[];
   title: string;
   /** A quieter line under the title. */
   topic?: string;
+  /** What else the session is, after the topic. From 1024px: on a phone there is room for one line. */
+  notes?: string[];
 }
 
-/** The top of the question column: crumbs, chips, the title and its topic. */
-export function PracticeHead({ crumbs, chips, title, topic }: PracticeHeadProps) {
+/** The top of the question column: crumbs, the title and its topic. */
+export function PracticeHead({ crumbs, title, topic, notes }: PracticeHeadProps) {
   const t = useStrings();
   return (
     <div className="grid gap-3">
@@ -59,18 +58,14 @@ export function PracticeHead({ crumbs, chips, title, topic }: PracticeHeadProps)
           </ol>
         </nav>
       )}
-      {chips && chips.length > 0 && (
-        <div className="flex flex-wrap gap-2 max-lg:hidden">
-          {chips.map(chip => (
-            <span key={chip.label} className="pg-chip" data-tone={chip.tone}>
-              {chip.label}
-            </span>
-          ))}
-        </div>
-      )}
       <h1 className="pg-qtitle">
         {title}
-        {topic && <span className="pg-qtitle-topic">{topic}</span>}
+        {topic && (
+          <span className="pg-qtitle-topic">
+            {topic}
+            {notes && <span className="max-lg:hidden"> · {notes.join(' · ')}</span>}
+          </span>
+        )}
       </h1>
     </div>
   );
@@ -84,7 +79,7 @@ interface SessionCardProps {
   children?: ReactNode;
 }
 
-/** The rail's first card, the family's position card: what the session is and what it can do. */
+/** The top of the rail: what the session is and what it can do. */
 export function SessionCard({ heading, label, progress, children }: SessionCardProps) {
   return (
     <section className="pg-progress-card max-lg:hidden" data-testid="session-card">
@@ -102,17 +97,14 @@ export function SessionCard({ heading, label, progress, children }: SessionCardP
   );
 }
 
-/** "Dica do Pingo": the mascot and one short tip, on the beak's wash. */
+/** "Dica do Pingo": the mascot and one short tip. */
 export function PingoTip({ children }: { children: ReactNode }) {
   const t = useStrings().practice;
   return (
     <div className="pg-tip" data-testid="pingo-tip">
-      <Sticker pose="happy" />
+      <Pose pose="happy" />
       <div>
-        <p className="pg-tip-title">
-          <MaterialIcon name="lightbulb" size={18} />
-          {t.tipTitle}
-        </p>
+        <p className="pg-tip-title">{t.tipTitle}</p>
         <p className="pg-tip-text">{children}</p>
       </div>
     </div>

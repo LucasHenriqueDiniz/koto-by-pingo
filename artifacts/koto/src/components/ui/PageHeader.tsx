@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Link } from 'wouter';
 import { useStrings } from '../../contexts/LocaleContext';
+import { Pose, type PoseName } from './Pose';
 
 /** A step of the breadcrumbs; the last one, the page itself, has no link. */
 export interface Crumb {
@@ -13,27 +14,28 @@ export interface Crumb {
 interface PageHeaderProps {
   title: string;
   description?: string;
-  /** @deprecated kept for compatibility; the title takes the family's ink colour. */
-  color?: string;
   /** The way back up, ending with the page itself ("Início › Trilha"). */
   crumbs?: Crumb[];
-  /** A sticker of Pingo beside the title (a path under public/). */
-  art?: string;
+  /** Pingo beside the title, standing on the line that closes the header. */
+  art?: PoseName;
+  /** The same place, for a page with a scene of its own (components/notebook/HeaderScenes.tsx). */
+  scene?: React.ReactNode;
   /** Buttons or chips under the description. */
   children?: React.ReactNode;
 }
 
 /**
- * The top of a page, as on pingoestudos.com: breadcrumbs, a big bold title and a lead on a wash
- * of ice, with Pingo on the side when the page has a sticker for it.
+ * The top of a page: breadcrumbs, a big bold title and a lead, ruled off from what follows, with Pingo on the
+ * line when the page has a pose or a scene for it.
  */
-export function PageHeader({ title, description, crumbs, art, children }: PageHeaderProps) {
+export function PageHeader({ title, description, crumbs, art, scene, children }: PageHeaderProps) {
   const t = useStrings();
+  const side = scene ?? (art && <Pose pose={art} className={`lg:w-auto lg:h-[172px] ${art === 'showing' ? 'w-28' : 'w-20'} sm:w-28`} />);
 
   return (
     <header className="pg-hero">
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-6 pb-8 lg:pt-10 lg:pb-12 flex items-center gap-4 lg:gap-12">
-        <div className="min-w-0 flex-1 grid gap-3 lg:gap-4 justify-items-start">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 flex items-end gap-4 lg:gap-14">
+        <div className="min-w-0 flex-1 grid gap-3 lg:gap-3.5 justify-items-start pt-6 pb-8 lg:pt-9 lg:pb-10">
           {crumbs && crumbs.length > 0 && (
             <nav aria-label={t.common.nav.breadcrumbLabel}>
               <ol className="pg-crumbs">
@@ -52,15 +54,7 @@ export function PageHeader({ title, description, crumbs, art, children }: PageHe
           {description && <p className="pg-lead max-w-[62ch]">{description}</p>}
           {children && <div className="flex flex-wrap items-center gap-3 pt-1">{children}</div>}
         </div>
-        {art && (
-          <img
-            src={art}
-            alt=""
-            width={640}
-            height={640}
-            className="w-24 sm:w-32 lg:w-60 flex-shrink-0 self-start lg:self-center pointer-events-none select-none"
-          />
-        )}
+        {side && <div className="shrink-0 self-start pt-14 lg:self-end lg:pt-6">{side}</div>}
       </div>
     </header>
   );

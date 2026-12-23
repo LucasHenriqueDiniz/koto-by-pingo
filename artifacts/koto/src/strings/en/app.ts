@@ -10,6 +10,8 @@ export const app: typeof source = {
     lead: 'One step of the path and one quick drill a day add up.',
     practiceKana: 'Practice kana',
     stepKana: 'The kana of this step',
+    /** Beside a lesson: the two steps that come next. */
+    upNext: 'After this one',
     reviewTitle: 'To review',
     reviewText: 'The kana you missed the most.',
     review: 'Review',
@@ -126,7 +128,7 @@ export const app: typeof source = {
       guestName: 'Guest',
       localOnly: 'Your progress is saved on this device.',
       levelBadge: 'Beginner',
-      localBadge: 'Local practice 🔥',
+      localBadge: 'Local practice',
       signIn: 'Sign in',
     },
     study: {

@@ -24,6 +24,8 @@ export const notebook: typeof source = {
     },
     stroke: (stroke: number, total: number) => `Stroke ${stroke} of ${total}`,
     strokes: (total: number) => `${total} stroke${total === 1 ? '' : 's'}`,
+    /** The row of squares that adds one stroke at a time. */
+    order: 'Stroke order',
     show: 'Show the stroke',
     clear: 'Erase and write again',
     skipTo: (kana: string) => `Skip to ${kana}`,

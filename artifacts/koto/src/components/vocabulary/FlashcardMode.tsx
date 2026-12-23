@@ -1,10 +1,11 @@
 import { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { recordWordAttempt } from '../../services/progress/progress.local';
 import { shuffle } from '../../utils/scoring';
 import { categoryLabel } from '../../data/vocabulary';
 import { AnswerBar } from '../practice/AnswerBar';
+import { Squares } from '../practice/Ask';
+import { FlipCard } from '../practice/FlipCard';
 import { SessionStats } from '../practice/SessionStats';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { meaningIn } from '../../strings/locale';
@@ -13,9 +14,6 @@ interface FlashcardModeProps {
   words: VocabularyWord[];
   onAttempt?: (correct: boolean) => void;
 }
-
-/** A face of the card: the family's statement card, with a flat shadow so it reads as something to tap. */
-const FACE = 'w-full h-60 sm:h-64 flex flex-col items-center justify-center rounded-xl border px-6 text-center';
 
 export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
   const t = useStrings().vocabulary;
@@ -46,47 +44,28 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
 
   return (
     <div className="grid gap-[18px]">
-      <div
-        className="w-full max-w-md mx-auto cursor-pointer"
-        style={{ perspective: '1000px' }}
-        onClick={() => setFlipped(f => !f)}
-        data-testid="flashcard"
-      >
-        <motion.div
-          animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={{ duration: 0.35, ease: 'easeInOut' }}
-          style={{ transformStyle: 'preserve-3d', position: 'relative' }}
-        >
-          <div
-            className={`${FACE} border-pg-line-2 bg-[var(--pg-surface)]`}
-            style={{ backfaceVisibility: 'hidden' }}
-          >
-            <span lang="ja" className="font-japanese text-6xl select-none leading-tight" data-testid="flashcard-japanese">
-              {current.japanese}
-            </span>
-            {current.japanese !== current.kana && (
-              <span lang="ja" className="font-japanese text-xl font-bold text-(--color-text-secondary) mt-2 select-none">
-                {current.kana}
-              </span>
-            )}
-            <p className="text-sm font-bold text-(--color-text-secondary) mt-5">{t.session.revealHint}</p>
-          </div>
-
-          <div
-            className={`${FACE} gap-1.5 border-pg-sky-line bg-pg-sky-wash absolute inset-0`}
-            style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-          >
-            <span className="text-3xl font-black text-pg-sky-ink" data-testid="flashcard-meaning">
-              {meaningIn(current, locale)}
-            </span>
-            <span className="text-[15px] font-bold font-mono text-foreground">{current.romaji}</span>
+      <FlipCard
+        flipped={flipped}
+        onFlip={() => setFlipped(f => !f)}
+        front={
+          <>
+            <Squares text={current.japanese} data-testid="flashcard-japanese" />
+            {current.japanese !== current.kana && <p lang="ja" className="font-japanese text-[21px] text-(--color-text-secondary)">{current.kana}</p>}
+          </>
+        }
+        hint={t.session.revealHint}
+        back={
+          <>
+            <strong data-testid="flashcard-meaning">{meaningIn(current, locale)}</strong>
+            <p className="font-hand text-[22px]">{current.romaji}</p>
             {/* The category shows lowercase, as the stored pt-BR values always did. */}
-            <span className="text-sm font-bold text-(--color-text-secondary)">
+            <p className="text-(--color-text-secondary)">
               {categoryLabel(t.categories, current.category).toLocaleLowerCase(locale)} · {current.level}
-            </span>
-          </div>
-        </motion.div>
-      </div>
+            </p>
+          </>
+        }
+        data-testid="flashcard"
+      />
 
       <AnswerBar outcome={null} hint={flipped ? t.session.backHint : t.session.frontHint}>
         {flipped ? (
@@ -99,7 +78,7 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
             </button>
           </>
         ) : (
-          <button type="button" onClick={() => setFlipped(true)} className="pg-btn pg-btn-sky" data-testid="flashcard-reveal-btn">
+          <button type="button" onClick={() => setFlipped(true)} className="pg-btn pg-btn-primary" data-testid="flashcard-reveal-btn">
             {t.session.showAnswer}
           </button>
         )}

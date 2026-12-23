@@ -24,6 +24,8 @@ export const notebook = {
     },
     stroke: (stroke: number, total: number) => `Traço ${stroke} de ${total}`,
     strokes: (total: number) => `${total} traço${total === 1 ? '' : 's'}`,
+    /** The row of squares that adds one stroke at a time. */
+    order: 'Ordem dos traços',
     show: 'Ver o traço',
     clear: 'Apagar e escrever de novo',
     skipTo: (kana: string) => `Pular para o ${kana}`,

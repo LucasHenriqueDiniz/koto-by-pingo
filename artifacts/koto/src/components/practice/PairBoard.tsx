@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { MaterialIcon } from '../ui/MaterialIcon';
-import { Sticker } from './Sticker';
+import { Pose } from '../ui/Pose';
 
 /** A dot per matched pair, so the two halves of a pair can be found again: the family's tones. */
 export const PAIR_COLORS = ['var(--pg-sky)', 'var(--pg-red)', 'var(--pg-grape)', 'var(--pg-green)', 'var(--pg-beak)', 'var(--pg-sky-edge)'];
@@ -73,11 +73,11 @@ export function PairBoard({
           <div className="pg-progress flex-1" data-tone="green" aria-hidden="true">
             <span style={{ width: `${(matched / Math.max(pairs, 1)) * 100}%` }} />
           </div>
-          <span className="text-sm font-black text-(--color-text-secondary) tabular-nums">
+          <span className="font-hand text-[20px] text-(--color-text-secondary) tabular-nums">
             {matched}/{pairs}
           </span>
         </div>
-        {score && <p className="text-sm font-bold text-(--color-text-secondary)">{score}</p>}
+        {score && <p className="text-[15px] text-(--color-text-secondary)">{score}</p>}
       </div>
 
       <div className="grid grid-cols-2 gap-x-3 sm:gap-x-4" data-testid={props['data-testid']}>
@@ -100,17 +100,13 @@ interface PairRoundDoneProps {
 /** The end of a matching round: Pingo celebrating, the pairs, the session so far and a new round. */
 export function PairRoundDone({ pairs, label, summary, newRound, onNewRound, ...props }: PairRoundDoneProps) {
   return (
-    <div className="pg-panel justify-items-center text-center py-8">
-      <div className="w-24" aria-hidden="true">
-        <Sticker pose="celebrate" eager />
-      </div>
-      <div>
-        <p className="text-3xl font-black text-pg-green-ink">
-          {pairs}/{pairs}
-        </p>
-        <p className="text-[15px] font-bold text-(--color-text-secondary) mt-1">{label}</p>
-      </div>
-      <p className="text-sm font-bold text-(--color-text-secondary)">{summary}</p>
+    <div className="grid justify-items-center gap-3 py-8 border-y border-pg-line-2 text-center">
+      <Pose pose="celebrate" className="w-32" />
+      <p>
+        <strong className="block font-hand text-[44px] leading-none text-pg-green-ink">{pairs}/{pairs}</strong>
+        {label}
+      </p>
+      <p className="text-(--color-text-secondary)">{summary}</p>
       <button type="button" onClick={onNewRound} autoFocus className="pg-btn pg-btn-primary" data-testid={props['data-testid']}>
         {newRound}
         <MaterialIcon name="arrow_forward" size={20} />

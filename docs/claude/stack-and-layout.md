@@ -6,7 +6,7 @@
 |---|---|
 | Routing | Wouter |
 | Styling | Tailwind CSS; Shadcn/UI components in `src/components/ui/` |
-| Animation | framer-motion |
+| Animation | CSS, and `usePassiveLoop` for what moves by itself |
 | Icons | Material Symbols Outlined, through `<MaterialIcon name="..." />`. lucide-react was removed; do not bring it back |
 | Audio | the `speech` port: the Web Speech API on the site, the device's TTS in the Android app (its WebView has no Web Speech API) |
 | Stroke order | KanjiVG: the kana in `data/kanaStrokes.json` (made by `scripts/kana-strokes.mjs`), the kanji fetched from jsDelivr at run time (`data/strokeData.ts`) |

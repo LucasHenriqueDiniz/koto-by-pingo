@@ -1,17 +1,8 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { PageHeader } from './PageHeader';
+import type { PoseName } from './Pose';
 import { useStrings } from '../../contexts/LocaleContext';
-
-/** The anchor of a section, from its title: "3. Conta opcional (Clerk)" → "conta-opcional-clerk". */
-function sectionId(title: string): string {
-  return title
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/^\d+\.\s*/, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
+import { sectionId } from '../../utils/sectionId';
 
 interface EditorialSectionProps {
   title: string;
@@ -31,7 +22,7 @@ export function EditorialSection({ title, children }: EditorialSectionProps) {
 interface EditorialPageProps {
   title: string;
   description?: string;
-  art?: string;
+  art?: PoseName;
   /** The `EditorialSection`s; any other child goes between them as it is, without a TOC entry. */
   children: ReactNode;
 }

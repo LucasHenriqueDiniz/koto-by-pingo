@@ -6,7 +6,7 @@ import { loadKana } from '../data/strokeData';
  * The /trilha pages load on demand: with their lessons they are over half of the app's JavaScript, and
  * no other page needs them. main.tsx loads them before the first render when the URL is a /trilha one,
  * and the prerender loads them before rendering (entry-server.tsx, `prepare`), so both render them in
- * one pass. A visitor who arrives elsewhere and opens the path sees a short loading line.
+ * one pass. A visitor who arrives elsewhere and opens the path sees its outline for a moment.
  */
 type PathPages = typeof import('./pathPages');
 
@@ -32,11 +32,22 @@ export function isPathRoute(pathname: string): boolean {
 function PathLoading({ failed, onRetry }: { failed: boolean; onRetry: () => void }) {
   const t = useStrings().path.loading;
   if (!failed) {
-    return <p className="py-16 text-center text-sm text-(--color-text-secondary)" role="status">{t.text}</p>;
+    return (
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 py-8 lg:py-12 grid gap-8" role="status">
+        <span className="sr-only">{t.text}</span>
+        <span className="pg-skeleton h-10 w-3/4 max-w-md" />
+        <span className="grid grid-cols-5 lg:grid-cols-10 gap-px">
+          {Array.from({ length: 10 }, (_, i) => <span key={i} className="pg-skeleton rounded-none! aspect-[5/6]" />)}
+        </span>
+        <span className="grid gap-3">
+          {Array.from({ length: 3 }, (_, i) => <span key={i} className="pg-skeleton h-14" />)}
+        </span>
+      </div>
+    );
   }
   return (
-    <div className="py-16 text-center space-y-3">
-      <p className="text-sm text-(--color-text-secondary)">{t.error}</p>
+    <div className="py-16 px-[var(--pg-gutter)] grid justify-items-center gap-4 text-center">
+      <p>{t.error}</p>
       <button type="button" onClick={onRetry} className="pg-btn pg-btn-primary">
         {t.retry}
       </button>

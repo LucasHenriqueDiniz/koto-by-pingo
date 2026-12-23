@@ -34,8 +34,23 @@ function ExampleRow({ example }: { example: PathExample }) {
   );
 }
 
+interface LessonBlocksProps {
+  blocks: LessonBlock[];
+  /** From 1024px the tips stand at the side of the text instead of under it. */
+  wide?: boolean;
+}
+
 /** Renders a lesson's blocks: paragraphs, examples with audio, tables and tips. */
-export function LessonBlocks({ blocks }: { blocks: LessonBlock[] }) {
+export function LessonBlocks({ blocks, wide = false }: LessonBlocksProps) {
+  const isTip = (block: LessonBlock) => block.kind === 'tip';
+  if (wide && blocks.some(isTip) && !blocks.every(isTip)) {
+    return (
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:gap-14 lg:items-center">
+        <LessonBlocks blocks={blocks.filter(block => !isTip(block))} />
+        <LessonBlocks blocks={blocks.filter(isTip)} />
+      </div>
+    );
+  }
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
       {blocks.map((block, i) => {

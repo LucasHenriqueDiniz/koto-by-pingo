@@ -1,5 +1,4 @@
 import { Link } from 'wouter';
-import { MaterialIcon } from '../ui/MaterialIcon';
 import { JLPT_LISTS } from '../../data/jlptLists';
 import { useStrings } from '../../contexts/LocaleContext';
 
@@ -7,24 +6,21 @@ import { useStrings } from '../../contexts/LocaleContext';
 export function JlptListLinks() {
   const t = useStrings().jlpt;
   return (
-    <section className="pg-card p-5 grid gap-3" data-testid="jlpt-lists">
+    <section className="grid gap-4" aria-labelledby="jlpt-lists" data-testid="jlpt-lists">
       <div>
-        <h2 className="text-[18px] font-black text-foreground">{t.library.title}</h2>
-        <p className="text-[14px] font-semibold text-(--color-text-secondary)">{t.library.body}</p>
+        <h2 id="jlpt-lists" className="pg-section-title">{t.library.title}</h2>
+        <p className="text-(--color-text-secondary)">{t.library.body}</p>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <ul className="nb-levels">
         {JLPT_LISTS.map(list => (
-          <Link
-            key={list.level}
-            href={`/vocabulario/jlpt/${list.level}`}
-            className="pg-chip hover:border-pg-sky-line"
-            data-testid={`jlpt-list-${list.level}`}
-          >
-            <MaterialIcon name="list_alt" size={16} />
-            {t.list.levelLink(list.level.toUpperCase(), list.words, list.kanji)}
-          </Link>
+          <li key={list.level}>
+            <Link href={`/vocabulario/jlpt/${list.level}`} data-testid={`jlpt-list-${list.level}`}>
+              <span className="font-hand text-[34px] lg:text-[46px] leading-none text-pg-red-ink" aria-hidden="true">{list.level.toUpperCase()}</span>
+              <span className="leading-snug">{t.list.levelLink(list.level.toUpperCase(), list.words, list.kanji)}</span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

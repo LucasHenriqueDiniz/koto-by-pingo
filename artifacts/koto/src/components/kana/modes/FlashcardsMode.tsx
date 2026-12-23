@@ -1,8 +1,9 @@
 import { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
 import type { KanaItem } from '../../../types/kana';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
+import { Squares } from '../../practice/Ask';
+import { FlipCard } from '../../practice/FlipCard';
 import { SessionStats } from '../../practice/SessionStats';
 import { AnswerBar, NextButton, useFeedbackTitle, type AnswerOutcome } from '../../practice/AnswerBar';
 import { useLocale, useStrings } from '../../../contexts/LocaleContext';
@@ -13,9 +14,6 @@ interface FlashcardsModeProps {
 }
 
 const FLIP_DURATION_MS = 350;
-
-/** A face of the card: the family's statement card, with a flat shadow so it reads as something to tap. */
-const FACE = 'w-full h-56 sm:h-64 flex flex-col items-center justify-center rounded-xl border px-6 text-center';
 
 export function FlashcardsMode({ items }: FlashcardsModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue(items);
@@ -41,50 +39,30 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
   }, [next]);
 
   if (!current) {
-    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.trainer.noItems}</p>;
+    return <p className="pg-statement text-(--color-text-secondary)">{t.trainer.noItems}</p>;
   }
 
   const example = current.examples?.[0];
 
   return (
     <div className="grid gap-[18px]">
-      <div
-        className="w-full max-w-md mx-auto cursor-pointer"
-        style={{ perspective: '1000px' }}
-        onClick={() => { if (!result) setFlipped(f => !f); }}
-        data-testid="kana-flashcard"
-      >
-        <motion.div
-          animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={{ duration: 0.35, ease: 'easeInOut' }}
-          style={{ transformStyle: 'preserve-3d', position: 'relative' }}
-        >
-          <div
-            className={`${FACE} border-pg-line-2 bg-[var(--pg-surface)]`}
-            style={{ backfaceVisibility: 'hidden' }}
-          >
-            <span lang="ja" className="font-japanese text-8xl select-none leading-none" data-testid="kana-flashcard-character">
-              {current.character}
-            </span>
-            <p className="text-sm font-bold text-(--color-text-secondary) mt-5">{t.flashcards.tapToReveal}</p>
-          </div>
-
-          <div
-            className={`${FACE} border-pg-sky-line bg-pg-sky-wash absolute inset-0`}
-            style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-          >
-            <span className="text-4xl font-black text-pg-sky-ink font-mono" data-testid="kana-flashcard-romaji">
-              {current.romaji}
-            </span>
+      <FlipCard
+        flipped={flipped}
+        onFlip={() => { if (!result) setFlipped(f => !f); }}
+        front={<Squares text={current.character} data-testid="kana-flashcard-character" />}
+        hint={t.flashcards.tapToReveal}
+        back={
+          <>
+            <strong className="font-hand text-[56px]" data-testid="kana-flashcard-romaji">{current.romaji}</strong>
             {example && (
-              <p className="text-[15px] font-bold text-foreground mt-3">
-                <span lang="ja" className="font-japanese">{example.word}</span>
-                {' '}({example.reading}) · {meaningIn(example, locale)}
+              <p>
+                <span lang="ja" className="font-japanese text-[22px]">{example.word}</span> ({example.reading}) · {meaningIn(example, locale)}
               </p>
             )}
-          </div>
-        </motion.div>
-      </div>
+          </>
+        }
+        data-testid="kana-flashcard"
+      />
 
       <AnswerBar
         outcome={result}
@@ -104,7 +82,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             </button>
           </>
         ) : (
-          <button type="button" onClick={() => setFlipped(true)} className="pg-btn pg-btn-sky" data-testid="kana-flashcard-reveal-btn">
+          <button type="button" onClick={() => setFlipped(true)} className="pg-btn pg-btn-primary" data-testid="kana-flashcard-reveal-btn">
             {t.flashcards.reveal}
           </button>
         )}

@@ -50,6 +50,10 @@ export const jlpt: typeof source = {
     howItWorks:
       'A card you get right comes back after 1, 3, 7, 16, 35 and 90 days. Get it wrong and it comes back the next day. A card counts as learned once it can go a week without review.',
     localOnly: 'This study is saved on this device.',
+    /** The six boxes of the schedule, with how many cards are in each. */
+    boxesTitle: 'When each card comes back',
+    days: (days: number) => (days === 1 ? '1 day' : `${days} days`),
+    boxLabel: (cards: number, days: number) => `${cards} ${cards === 1 ? 'card comes back' : 'cards come back'} after ${days} ${days === 1 ? 'day' : 'days'}`,
     decks: { words: 'Words', kanji: 'Kanji' },
     stats: {
       learned: 'Learned',

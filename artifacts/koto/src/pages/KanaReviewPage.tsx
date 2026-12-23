@@ -91,7 +91,7 @@ function Section({ title, rule, empty, items, marks, accuracy = false, children 
     <section className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <div>
         <h2 className="pg-section-title">
-          {title}<span className="font-hand font-semibold text-pg-red-ink">({items.length})</span>
+          {title}<span className="font-hand text-pg-red-ink">({items.length})</span>
         </h2>
         <p className="text-(--color-text-secondary)">{rule}</p>
       </div>
@@ -102,11 +102,7 @@ function Section({ title, rule, empty, items, marks, accuracy = false, children 
           {items.slice(0, DISPLAY_LIMIT).map(item => (
             <li key={item.id}>
               <span className="nb-cell" data-state={marks[item.id].state} data-wide={[...item.character].length > 1 || undefined}>
-                <KanaSquare kana={item} mark={marks[item.id]} reading={false} />
-                <span className="nb-reading">
-                  {item.romaji}
-                  {accuracy && <b className="text-pg-red-ink"> {getKanaCharacterStats(item.id).accuracy}%</b>}
-                </span>
+                <KanaSquare kana={item} mark={marks[item.id]} margin={accuracy ? <b className="text-pg-red-ink">{getKanaCharacterStats(item.id).accuracy}%</b> : undefined} />
               </span>
             </li>
           ))}

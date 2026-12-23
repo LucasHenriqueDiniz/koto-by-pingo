@@ -1,6 +1,5 @@
 import { Link } from 'wouter';
 import { EditorialPage, EditorialSection } from '../components/ui/EditorialPage';
-import { LANDING_ASSETS } from '../constants/landingAssets';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { PINGO_FAMILY } from '@/constants/brand';
 import { usePlatform } from '../contexts/PlatformContext';
@@ -19,7 +18,7 @@ export function AboutPage() {
   usePageSEO('Sobre', 'Saiba mais sobre o Pingo Japonês, app grátis de treino de japonês para brasileiros, da família Pingo.');
 
   return (
-    <EditorialPage title="Sobre o Pingo Japonês" description="Última atualização: dezembro de 2026" art={LANDING_ASSETS.laptop}>
+    <EditorialPage title="Sobre o Pingo Japonês" description="Última atualização: dezembro de 2026" art="laptop">
       <EditorialSection title="O que é o Pingo Japonês?">
         <p>
           O Pingo Japonês é uma plataforma gratuita de treino de japonês desenvolvida para estudantes brasileiros.

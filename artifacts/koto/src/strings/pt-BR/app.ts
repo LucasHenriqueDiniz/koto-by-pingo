@@ -11,6 +11,8 @@ export const app = {
     practiceKana: 'Treinar kana',
     /** Under the squares of the next step. */
     stepKana: 'Os kana deste passo',
+    /** Beside a lesson: the two steps that come next. */
+    upNext: 'Depois deste',
     reviewTitle: 'Para revisar',
     reviewText: 'Os kana que você mais errou.',
     review: 'Revisar',
@@ -142,7 +144,7 @@ export const app = {
       guestName: 'Visitante',
       localOnly: 'Seu progresso fica salvo neste dispositivo.',
       levelBadge: 'Iniciante',
-      localBadge: 'Treino local 🔥',
+      localBadge: 'Treino local',
       signIn: 'Entrar',
     },
     study: {

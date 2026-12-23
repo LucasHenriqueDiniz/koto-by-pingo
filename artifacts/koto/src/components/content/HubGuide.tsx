@@ -16,21 +16,21 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
 
   return (
     <section className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:gap-14" data-testid="hub-guide">
-      <div className="grid gap-4 max-w-[74ch]">
+      <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-x-12 gap-y-4 lg:border-t lg:border-pg-line-2 lg:pt-7">
         <h2 className="pg-section-title">{guide.howTo.heading}</h2>
-        <ol className="grid gap-2.5 text-[17px] leading-relaxed">
+        <ol className="grid gap-3 text-[17px] leading-relaxed max-w-[76ch]">
           {guide.howTo.steps.map((step, i) => (
-            <li key={step} className="grid grid-cols-[30px_minmax(0,1fr)]">
-              <span aria-hidden="true" className="font-hand text-[22px] leading-[1.25] text-pg-red-ink">{i + 1}</span>
+            <li key={step} className="grid grid-cols-[34px_minmax(0,1fr)]">
+              <span aria-hidden="true" className="font-hand text-[24px] leading-[1.15] text-pg-red-ink">{i + 1}</span>
               {step}
             </li>
           ))}
         </ol>
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-x-12 gap-y-4 lg:border-t lg:border-pg-line-2 lg:pt-7">
         <h2 className="pg-section-title">{guide.tips.heading}</h2>
-        <dl className="grid sm:grid-cols-2 gap-x-14 border-t border-pg-line-2">
+        <dl className="grid sm:grid-cols-2 gap-x-12 max-lg:border-t border-pg-line-2 lg:-mt-4">
           {guide.tips.items.map(tip => (
             <div key={tip.term} className="border-b border-pg-line-2 py-4">
               <dt className="text-[17px] font-bold mb-0.5">{tip.term}</dt>
@@ -40,9 +40,9 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
         </dl>
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-x-12 gap-y-4 lg:border-t lg:border-pg-line-2 lg:pt-7">
         <h2 className="pg-section-title">Perguntas frequentes</h2>
-        <dl className="grid sm:grid-cols-2 gap-x-14 border-t border-pg-line-2">
+        <dl className="grid sm:grid-cols-2 gap-x-12 max-lg:border-t border-pg-line-2 lg:-mt-4">
           {guide.faq.map(item => (
             <div key={item.question} className="border-b border-pg-line-2 py-4">
               <dt><h3 className="text-[17px] mb-0.5">{item.question}</h3></dt>

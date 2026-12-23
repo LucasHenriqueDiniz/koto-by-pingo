@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, type CSSProperties } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useStrokes } from '../../hooks/useStrokes';
 import { useStrings } from '../../contexts/LocaleContext';
@@ -37,11 +37,8 @@ function StrokePath({ d, state, duration }: StrokePathProps) {
     <path
       ref={ref}
       d={d}
-      fill="none"
-      stroke={state === 'future' ? '#d4d4d8' : state === 'active' ? '#E5484D' : '#1a1a1a'}
-      strokeWidth={state === 'active' ? 4 : 3}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      className={state === 'future' ? 'nb-model' : 'nb-ink'}
+      style={state === 'active' ? { stroke: 'var(--pg-red)' } : undefined}
     />
   );
 }
@@ -97,38 +94,22 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
     setRevealed(0);
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-52 text-muted-foreground text-sm">
-        {t.loading}
-      </div>
-    );
-  }
+  if (loading) return <div role="status" aria-label={t.loading} className="pg-skeleton w-full max-w-[280px] aspect-[5/6] mx-auto" />;
 
-  if (strokeTotal === 0) {
-    return (
-      <div className="flex items-center justify-center h-52 text-muted-foreground text-sm text-center px-4">
-        {t.notFound}
-      </div>
-    );
-  }
+  if (strokeTotal === 0) return <p className="py-8 text-center text-(--color-text-secondary)">{t.notFound}</p>;
 
   const allDone = revealed >= strokeTotal;
 
   return (
-    <div className="flex flex-col items-center gap-3 w-full">
-      <div className="flex justify-center gap-2 w-full">
-        {glyphs.map((strokes, g) => {
-          const before = glyphs.slice(0, g).flat().length;
-          return (
-            <div key={g} className="rounded-xl bg-muted/20 border border-border p-2 min-w-0">
-              <svg
-                viewBox="0 0 109 109"
-                width={192}
-                height={192}
-                xmlns="http://www.w3.org/2000/svg"
-                className="block max-w-full h-auto"
-              >
+    <div className="nb-canvas" style={{ '--side': glyphs.length > 1 ? '380px' : '280px' } as CSSProperties}>
+      <div className="nb-paper">
+        <svg viewBox={`0 0 ${109 * glyphs.length} 109`} aria-hidden="true">
+          {glyphs.map((strokes, g) => {
+            const before = glyphs.slice(0, g).flat().length;
+            return (
+              <g key={g} transform={`translate(${109 * g} 0)`}>
+                <path className="nb-cross" d="M54.5 3V106M3 54.5H106" />
+                {g > 0 && <path className="nb-divide" d="M0 0V109" />}
                 {strokes.map((d, i) => {
                   const position = before + i;
                   return (
@@ -140,48 +121,24 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
                     />
                   );
                 })}
-              </svg>
-            </div>
-          );
-        })}
+              </g>
+            );
+          })}
+        </svg>
       </div>
 
-      <p className="text-xs text-muted-foreground">
-        {revealed === 0
-          ? t.strokeCount(strokeTotal)
-          : allDone
-          ? t.complete
-          : t.strokeProgress(revealed, strokeTotal)}
-      </p>
-
-      <div className="flex items-center gap-2">
-        <button
-          onClick={handleReset}
-          type="button"
-          className="pg-btn pg-btn-small size-11 p-0"
-          title={t.restart}
-          aria-label={t.restart}
-        >
-          <MaterialIcon name="skip_previous" size={20} />
-        </button>
-        <button
-          onClick={handlePlay}
-          type="button"
-          className="pg-btn pg-btn-sky pg-btn-small"
-        >
-          {playing ? <MaterialIcon name="pause" filled size={20} /> : <MaterialIcon name="play_arrow" filled size={20} />}
+      <div className="nb-tray" data-plain>
+        <button onClick={handlePlay} type="button">
+          <MaterialIcon name={playing ? 'pause' : 'play_arrow'} filled size={22} />
           {playing ? t.pause : allDone ? t.replay : revealed === 0 ? t.play : t.resume}
         </button>
-        <button
-          onClick={handleNext}
-          disabled={allDone}
-          type="button"
-          className="pg-btn pg-btn-small size-11 p-0"
-          title={t.nextStroke}
-          aria-label={t.nextStroke}
-        >
-          <MaterialIcon name="chevron_right" size={20} />
+        <button onClick={handleReset} type="button" title={t.restart} aria-label={t.restart}>
+          <MaterialIcon name="skip_previous" size={22} />
         </button>
+        <button onClick={handleNext} disabled={allDone} type="button" title={t.nextStroke} aria-label={t.nextStroke}>
+          <MaterialIcon name="chevron_right" size={22} />
+        </button>
+        <span>{revealed === 0 ? t.strokeCount(strokeTotal) : allDone ? t.complete : t.strokeProgress(revealed, strokeTotal)}</span>
       </div>
     </div>
   );

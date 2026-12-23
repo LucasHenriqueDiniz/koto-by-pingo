@@ -3,6 +3,7 @@ import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { ChoiceList } from '../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../practice/AnswerBar';
 import { Sticker } from '../practice/Sticker';
+import { Pose } from '../ui/Pose';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { useRegisterActiveSession } from '../../contexts/ActiveSessionContext';
 import { PASS_SCORE } from '../../data/path/score';
@@ -85,8 +86,8 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
 
   if (phase === 'intro') {
     return (
-      <div className="pg-panel justify-items-start">
-        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.intro(questions.length, PASS_SCORE)}</p>
+      <div className="grid gap-4 justify-items-start">
+        <p className="text-lg text-(--color-text-secondary)">{t.intro(questions.length, PASS_SCORE)}</p>
         <button type="button" onClick={start} className="pg-btn pg-btn-primary" data-testid="path-quiz-start">
           {t.start}
           <MaterialIcon name="arrow_forward" size={20} />
@@ -100,32 +101,32 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
     const missed = questions.filter((q, i) => answers[i] !== q.answer);
     return (
       <div className="grid gap-4" data-testid="path-quiz-result">
-        <div
-          className={`pg-panel grid-cols-[72px_minmax(0,1fr)] items-center ${passed ? 'border-pg-green-line bg-pg-green-wash' : ''}`}
-        >
-          <Sticker pose={passed ? 'celebrate' : 'crying'} className="w-full h-auto" />
-          <div className="grid gap-1">
-            <p className={`text-2xl font-black ${passed ? 'text-pg-green-ink' : 'text-foreground'}`}>{t.resultTitle(score)}</p>
-            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{passed ? t.passed : t.failed}</p>
+        <div className="grid grid-cols-[96px_minmax(0,1fr)] items-end gap-5 border-b border-pg-line-2">
+          {passed ? <Pose pose="celebrate" /> : <Sticker pose="crying" className="w-full h-auto" />}
+          <div className="pb-4">
+            <p className={`text-[30px] font-black leading-tight ${passed ? 'text-pg-green-ink' : ''}`}>{t.resultTitle(score)}</p>
+            <p className="text-(--color-text-secondary)">{passed ? t.passed : t.failed}</p>
           </div>
         </div>
         {missed.length > 0 && (
-          <div className="grid gap-3">
-            <p className="pg-explain-title text-(--color-text-secondary)">{t.review}</p>
-            {missed.map(q => (
-              <div key={q.id} className="pg-card grid gap-1.5 px-5 py-4">
-                <p className="text-[15px] font-extrabold">{q.prompt[locale]}</p>
-                {q.japanese && <p lang="ja" className="font-japanese text-lg">{q.japanese}</p>}
-                <p className="text-[15px] font-semibold">
-                  <span className="text-(--color-text-secondary)">{t.answerWas} </span>
-                  <span className="font-extrabold text-pg-green-ink">{q.options[q.answer][locale]}</span>
-                </p>
-                <p className="text-[15px] text-(--color-text-secondary) leading-relaxed">{q.explanation}</p>
-              </div>
-            ))}
+          <div className="grid gap-2">
+            <h3 className="text-xl font-bold">{t.review}</h3>
+            <ul className="pg-ruled">
+              {missed.map(q => (
+                <li key={q.id} className="grid gap-1 py-4">
+                  <p className="font-bold">{q.prompt[locale]}</p>
+                  {q.japanese && <p lang="ja" className="font-japanese text-xl">{q.japanese}</p>}
+                  <p>
+                    <span className="text-(--color-text-secondary)">{t.answerWas} </span>
+                    <strong className="text-pg-green-ink">{q.options[q.answer][locale]}</strong>
+                  </p>
+                  <p className="text-(--color-text-secondary) leading-relaxed">{q.explanation}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
-        <button type="button" onClick={start} className="pg-btn pg-btn-ghost justify-self-start" data-testid="path-quiz-retry">
+        <button type="button" onClick={start} className="pg-btn justify-self-start" data-testid="path-quiz-retry">
           <MaterialIcon name="replay" size={20} />
           {t.retry}
         </button>
@@ -141,11 +142,11 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
         <div className="pg-progress flex-1" aria-hidden="true">
           <span style={{ width: `${Math.round(((index + (answered ? 1 : 0)) / questions.length) * 100)}%` }} />
         </div>
-        <span className="text-sm font-black text-(--color-text-secondary) whitespace-nowrap">{t.question(index + 1, questions.length)}</span>
+        <span className="font-hand text-[19px] text-(--color-text-secondary) whitespace-nowrap">{t.question(index + 1, questions.length)}</span>
       </div>
 
       <div className="pg-statement grid gap-2">
-        <p className="text-lg font-extrabold">{question.prompt[locale]}</p>
+        <p className="text-xl font-bold">{question.prompt[locale]}</p>
         {question.japanese && <p lang="ja" className="font-japanese text-3xl">{question.japanese}</p>}
       </div>
 
@@ -165,10 +166,7 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
 
       {answered && (
         <div className="pg-explain">
-          <p className="pg-explain-title">
-            <MaterialIcon name="menu_book" size={18} />
-            {t.explanation}
-          </p>
+          <p className="pg-explain-title">{t.explanation}</p>
           <p>{question.explanation}</p>
         </div>
       )}

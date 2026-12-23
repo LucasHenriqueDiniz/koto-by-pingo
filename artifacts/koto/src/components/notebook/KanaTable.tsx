@@ -21,8 +21,18 @@ function rowsOf(items: KanaItem[], vowels: string[]): (KanaItem | null)[][] {
 /** A small tilt of its own for each stamp, always the same one: no hand stamps twice at the same angle. */
 export const tiltOf = (character: string) => ((character.codePointAt(0)! * 7) % 26) - 13;
 
-/** What is inside a kana's square: the printed kana or the learner's own, the stamp, and the reading in the margin. */
-export function KanaSquare({ kana, mark, reading = true }: { kana: KanaItem; mark: KanaMark | undefined; reading?: boolean }) {
+interface KanaSquareProps {
+  kana: KanaItem;
+  mark: KanaMark | undefined;
+  /** What goes after the reading; `false` leaves the margin out. */
+  margin?: ReactNode | false;
+}
+
+/**
+ * What is inside a kana's square: the printed kana or the learner's own, and in the margin under it the reading,
+ * with the stamp of a mastered one. Nothing is ever printed over the kana: the learner has to see all of it.
+ */
+export function KanaSquare({ kana, mark, margin }: KanaSquareProps) {
   const wide = [...kana.character].length > 1;
   return (
     <>
@@ -34,9 +44,14 @@ export function KanaSquare({ kana, mark, reading = true }: { kana: KanaItem; mar
         ) : (
           <span lang="ja" className="nb-glyph">{kana.character}</span>
         )}
-        {mark?.state === 'mastered' && <Stamp tilt={tiltOf(kana.character)} />}
       </span>
-      {reading && <span className="nb-reading">{kana.romaji}</span>}
+      {margin !== false && (
+        <span className="nb-reading">
+          {kana.romaji}
+          {margin}
+          {mark?.state === 'mastered' && <Stamp tilt={tiltOf(kana.character)} />}
+        </span>
+      )}
     </>
   );
 }
@@ -102,9 +117,11 @@ export function KanaLegend({ sample }: { sample: KanaItem }) {
     <ul className="nb-legend" aria-label={t.legend}>
       {LEGEND.map(state => (
         <li key={state}>
-          <span className="nb-cell" data-state={state} aria-hidden="true">
-            <KanaSquare kana={sample} mark={{ state, attempts: 0, correct: 0 }} reading={false} />
-          </span>
+          {state === 'mastered' ? <Stamp className="w-7 h-auto" /> : (
+            <span className="nb-cell" data-state={state} aria-hidden="true">
+              <KanaSquare kana={sample} mark={{ state, attempts: 0, correct: 0 }} margin={false} />
+            </span>
+          )}
           {t.states[state]}
         </li>
       ))}

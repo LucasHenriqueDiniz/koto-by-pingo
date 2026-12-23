@@ -44,91 +44,88 @@ export function TracingMode({ items }: TracingModeProps) {
   }, [current, freeMode, hintRevealed, next]);
 
   if (!freeMode && !current) {
-    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.trainer.noItems}</p>;
+    return <p className="pg-statement text-(--color-text-secondary)">{t.trainer.noItems}</p>;
   }
 
   const practiceCount = !freeMode && current ? (practiceMap[current.id] ?? 0) : 0;
 
   return (
     <div className="grid gap-[18px]">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {/* This is the drawing test: the stroke order lives on the learn page. */}
-        <Link href="/kana/aprender" className="inline-flex items-center gap-1.5 text-sm font-extrabold text-pg-sky-ink hover:underline">
-          <MaterialIcon name="info" size={18} />
-          {t.tracing.strokeOrderLink}
-        </Link>
-        <button
-          type="button"
-          onClick={() => setFreeMode(f => !f)}
-          aria-pressed={freeMode}
-          className={`pg-chip cursor-pointer ${freeMode ? '' : 'hover:bg-[var(--pg-ice)]'}`}
-          data-tone={freeMode ? 'sky' : undefined}
-        >
-          {freeMode ? t.tracing.backToKana : t.tracing.anyKanji}
-        </button>
-      </div>
-
-      <div className="pg-statement grid gap-4">
-        {freeMode && (
-          <div className="flex gap-3 items-center">
-            <input
-              type="text"
-              maxLength={1}
-              value={freeChar}
-              onChange={e => setFreeChar(e.target.value.slice(-1))}
-              placeholder="漢"
-              lang="ja"
-              className="size-16 text-3xl text-center font-japanese border border-pg-line-2 rounded-xl bg-[var(--pg-surface)] text-foreground focus:outline-none focus:border-pg-sky"
-            />
-            <p className="text-sm font-bold text-(--color-text-secondary) flex-1">{t.tracing.freeHint}</p>
-          </div>
-        )}
-
-        {!freeMode && current && (
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            {/* What to draw: the reading. The kana itself is the hint, and looking at it counts as a miss. */}
-            <div className="grid gap-1">
-              <p className="text-sm font-extrabold text-(--color-text-secondary)">{t.tracing.draw}</p>
-              <p className="flex items-center gap-2">
-                <span className="font-mono text-4xl font-black leading-none" data-testid="kana-tracing-prompt">{current.romaji}</span>
-                <span className="pg-chip">{t.scripts[current.script]}</span>
-              </p>
-              {practiceCount > 0 && (
-                <p className="text-sm font-bold text-(--color-text-secondary)">{t.tracing.practiced}{practiceCount}×</p>
+      <div className="nb-ask" data-draw>
+        <div className="grid gap-4 content-start">
+          {!freeMode && current && (
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+              {/* What to draw: the reading. The kana itself is the hint, and looking at it counts as a miss. */}
+              <div className="grid gap-1">
+                <p className="text-(--color-text-secondary)">{t.tracing.draw}</p>
+                <p className="flex flex-wrap items-baseline gap-x-3">
+                  <strong className="font-hand text-[52px] leading-none" data-testid="kana-tracing-prompt">{current.romaji}</strong>
+                  <span>{t.scripts[current.script]}</span>
+                </p>
+                {practiceCount > 0 && (
+                  <p className="text-[15px] text-(--color-text-secondary)">{t.tracing.practiced}{practiceCount}×</p>
+                )}
+              </div>
+              {hintRevealed ? (
+                <div className="grid justify-items-end gap-1 text-pg-red-ink">
+                  <span lang="ja" className="font-japanese text-6xl leading-none" data-testid="kana-tracing-character">
+                    {current.character}
+                  </span>
+                  <span className="text-[15px]">{t.tracing.countsAsWrong}</span>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleRevealHint}
+                  className="pg-btn pg-btn-small"
+                  data-testid="kana-tracing-reveal-hint-btn"
+                >
+                  <MaterialIcon name="visibility" size={20} />
+                  {t.tracing.showHint}
+                </button>
               )}
             </div>
-            {hintRevealed ? (
-              <div className="grid justify-items-end gap-1">
-                <span lang="ja" className="font-japanese text-6xl font-bold text-pg-red-ink leading-none" data-testid="kana-tracing-character">
-                  {current.character}
-                </span>
-                <span className="text-sm font-bold text-pg-red-ink">{t.tracing.countsAsWrong}</span>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={handleRevealHint}
-                className="pg-btn pg-btn-ghost pg-btn-small"
-                data-testid="kana-tracing-reveal-hint-btn"
-              >
-                <MaterialIcon name="visibility" size={18} />
-                {t.tracing.showHint}
-              </button>
-            )}
-          </div>
-        )}
+          )}
 
-        {activeChar && (
-          <DrawingCanvas
-            key={freeMode ? freeChar : currentIndex}
-            guide={freeMode || hintRevealed ? glyphs : []}
-          />
-        )}
+          {freeMode && (
+            <label className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 items-center text-(--color-text-secondary)">
+              <input
+                type="text"
+                maxLength={1}
+                value={freeChar}
+                onChange={e => setFreeChar(e.target.value.slice(-1))}
+                placeholder="漢"
+                lang="ja"
+                className="size-[72px] text-[40px] text-center font-japanese border-[1.5px] border-foreground rounded-[10px] bg-(--pg-surface) text-foreground placeholder:text-(--pg-pencil)"
+              />
+              {t.tracing.freeHint}
+            </label>
+          )}
+        </div>
+
+        <div>
+          {activeChar && (
+            <DrawingCanvas
+              key={freeMode ? freeChar : currentIndex}
+              guide={freeMode || hintRevealed ? glyphs : []}
+            />
+          )}
+        </div>
+
+        <div className="grid justify-items-start gap-1 content-start">
+          <button type="button" onClick={() => setFreeMode(f => !f)} aria-pressed={freeMode} className="pg-link">
+            {freeMode ? t.tracing.backToKana : t.tracing.anyKanji}
+          </button>
+          {/* This is the drawing test: the stroke order lives on the learn page. */}
+          <Link href="/kana/aprender" className="pg-link">
+            {t.tracing.strokeOrderLink}
+          </Link>
+        </div>
       </div>
 
       {!freeMode && current && (
         <AnswerBar outcome={null} hint={t.tracing.drawFromMemory}>
-          <button type="button" onClick={() => next()} className="pg-btn pg-btn-ghost">
+          <button type="button" onClick={() => next()} className="pg-btn">
             {t.tracing.skip}
           </button>
           <button type="button" onClick={handlePracticed} className="pg-btn pg-btn-primary">

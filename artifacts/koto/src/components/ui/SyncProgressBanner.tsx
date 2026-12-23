@@ -37,30 +37,30 @@ export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps
   };
 
   return (
-    <div className="pg-card p-4 flex items-center justify-between flex-wrap gap-3 border-pg-sky-line bg-pg-sky-wash" data-testid="sync-progress-banner">
+    <div className="flex items-center justify-between flex-wrap gap-x-8 gap-y-3 rounded-xl border-2 border-foreground px-5 py-4" data-testid="sync-progress-banner">
       <div className="flex items-center gap-3">
-        <MaterialIcon name="cloud_upload" size={24} className="text-pg-sky-ink flex-shrink-0" />
+        <MaterialIcon name="cloud_upload" size={28} className="flex-shrink-0" />
         <div>
-          <p className="text-[15px] font-black text-foreground">{t.title}</p>
-          <p className="text-[13px] font-semibold text-(--color-text-secondary)" role="status">{message}</p>
-          <p className="text-[13px] font-semibold text-(--color-text-secondary)">{t.scope}</p>
+          <p className="text-[17px] font-black">{t.title}</p>
+          <p className="text-[15px] text-(--color-text-secondary)" role="status">{message}</p>
+          <p className="text-[15px] text-(--color-text-secondary)">{t.scope}</p>
         </div>
       </div>
       <button
         onClick={handleSync}
         disabled={status === 'syncing'}
-        className="pg-btn pg-btn-sky pg-btn-small"
+        className="pg-btn"
         data-testid="sync-progress-btn"
       >
         {status === 'syncing' ? (
           t.syncing
         ) : status === 'error' ? (
           <>
-            <MaterialIcon name="warning" size={14} /> {t.retry}
+            <MaterialIcon name="warning" size={20} /> {t.retry}
           </>
         ) : (
           <>
-            <MaterialIcon name="cloud_upload" size={14} /> {hasCopy ? t.syncAgain : t.sync}
+            <MaterialIcon name="cloud_upload" size={20} /> {hasCopy ? t.syncAgain : t.sync}
           </>
         )}
       </button>

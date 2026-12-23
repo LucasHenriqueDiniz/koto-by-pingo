@@ -74,7 +74,7 @@ function BlockRun({
         aside={
           <>
             <SessionCard heading={t.title} label={t.question(index + 1, block.questions.length)} progress={progress}>
-              <Link href="/trilha" className="pg-btn pg-btn-ghost">
+              <Link href="/trilha" className="pg-btn">
                 <MaterialIcon name="arrow_back" size={18} />
                 {strings.path.step.backToPath}
               </Link>
@@ -89,13 +89,13 @@ function BlockRun({
             { label: strings.path.page.title, href: '/trilha' },
             { label: t.title },
           ]}
-          chips={[{ label: blockLabel, tone: 'red' }]}
+          notes={[blockLabel]}
           title={t.title}
           topic={t.question(index + 1, block.questions.length)}
         />
 
         <div className={`pg-statement grid gap-2 ${question.prompt ? '' : 'justify-items-center text-center'}`}>
-          <p className="text-lg font-extrabold">{question.prompt ? question.prompt[locale] : t.kanaPrompt}</p>
+          <p className="text-lg font-bold">{question.prompt ? question.prompt[locale] : t.kanaPrompt}</p>
           {question.japanese && (
             <p key={question.id} lang="ja" className={`font-japanese ${question.prompt ? 'text-3xl' : 'text-7xl py-2'}`}>
               {question.japanese}
@@ -118,7 +118,7 @@ function BlockRun({
 
         {/* No verdict here: the test only looks for where to start. */}
         <AnswerBar outcome={null} hint={practice.pickHint}>
-          <button type="button" onClick={() => answer(null)} className="pg-btn pg-btn-ghost" data-testid="placement-dont-know">
+          <button type="button" onClick={() => answer(null)} className="pg-btn" data-testid="placement-dont-know">
             {t.dontKnow}
           </button>
         </AnswerBar>
@@ -174,15 +174,17 @@ export function PlacementPage() {
     const last = phase.scores[phase.scores.length - 1];
     const next = phase.blocks[phase.scores.length];
     body = (
-      <section className="pg-panel justify-items-center text-center" data-testid="placement-between">
-        <Sticker pose="celebrate" className="w-24 h-auto" />
-        <p className="text-xl font-black">{t.blockDone(last.right, last.total)}</p>
-        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.nextBlock(next.level.title[locale])}</p>
-        <div className="flex flex-col items-center gap-3">
+      <section className="grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-9 items-center" data-testid="placement-between">
+        <Sticker pose="celebrate" className="w-36 lg:w-48 h-auto max-sm:mx-auto" />
+        <div className="grid gap-4 justify-items-start">
+          <div>
+            <p className="pg-h2">{t.blockDone(last.right, last.total)}</p>
+            <p className="pg-lead mt-1">{t.nextBlock(next.level.title[locale])}</p>
+          </div>
           <button
             type="button"
             onClick={() => setPhase({ kind: 'block', blocks: phase.blocks, scores: phase.scores, index: phase.scores.length })}
-            className="pg-btn pg-btn-primary"
+            className="pg-btn pg-btn-primary pg-btn-xl"
             data-testid="placement-continue"
             autoFocus
           >
@@ -191,7 +193,7 @@ export function PlacementPage() {
           <button
             type="button"
             onClick={() => setPhase({ kind: 'result', blocks: phase.blocks, scores: phase.scores, start: next.level })}
-            className="pg-btn pg-btn-ghost pg-btn-small"
+            className="pg-link cursor-pointer text-left"
             data-testid="placement-stop"
           >
             {t.stopHere(next.level.title[locale])}
@@ -203,30 +205,33 @@ export function PlacementPage() {
     const startLevel = phase.start;
     const atZero = startLevel?.id === PATH_LEVELS[0].id;
     body = (
-      <section className="pg-panel" data-testid="placement-result">
-        <div className="grid gap-2">
-          <h2 className="pg-panel-title">
-            {startLevel ? t.resultTitle(startLevel.title[locale]) : t.resultAllTitle}
-          </h2>
-          <p className="text-[15px] font-semibold text-(--color-text-secondary) leading-relaxed">
-            {!startLevel ? t.resultAllText : atZero ? t.resultZeroText : t.resultText}
-          </p>
+      <section className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-start" data-testid="placement-result">
+        <div className="grid gap-5 justify-items-start">
+          <h2 className="pg-h2">{startLevel ? t.resultTitle(startLevel.title[locale]) : t.resultAllTitle}</h2>
+          <p className="leading-relaxed">{!startLevel ? t.resultAllText : atZero ? t.resultZeroText : t.resultText}</p>
+          <div className="flex flex-col sm:flex-row gap-3 w-full">
+            <button type="button" onClick={() => confirm(startLevel)} className="pg-btn pg-btn-primary" data-testid="placement-confirm">
+              {!startLevel ? t.confirmAll : atZero ? t.startZero : t.confirm}
+            </button>
+            {!atZero && <Link href="/trilha" className="pg-btn" data-testid="placement-back">{t.backWithout}</Link>}
+          </div>
+          <button type="button" onClick={start} className="pg-link cursor-pointer" data-testid="placement-retake">{t.retake}</button>
         </div>
 
-        <div className="grid gap-2">
-          <p className="pg-explain-title text-(--color-text-secondary)">{t.scoresHeading}</p>
-          <ul className="pg-card divide-y divide-[var(--pg-line-2)] px-4">
+        <div className="grid gap-3">
+          <h3 className="text-lg">{t.scoresHeading}</h3>
+          <ul className="pg-ruled">
             {phase.blocks.map((block, i) => {
               const score = phase.scores[i];
               const passed = score && blockPassed(score.right, score.total);
               return (
-                <li key={block.level.id} className="flex items-center justify-between gap-3 py-3 text-[15px] font-bold">
-                  <span className="flex items-center gap-2 text-foreground">
+                <li key={block.level.id} className="flex items-center justify-between gap-3 py-3">
+                  <span className="flex items-center gap-3 font-bold">
                     <MaterialIcon
                       name={!score ? 'radio_button_unchecked' : passed ? 'check_circle' : 'cancel'}
                       filled={!!score}
-                      size={18}
-                      className={!score ? 'text-(--color-text-secondary)' : passed ? 'text-[var(--pg-green)]' : 'text-[var(--pg-red)]'}
+                      size={22}
+                      className={!score ? 'text-(--color-text-secondary)' : passed ? 'text-pg-green' : 'text-pg-red'}
                     />
                     {block.level.title[locale]}
                   </span>
@@ -236,55 +241,28 @@ export function PlacementPage() {
             })}
           </ul>
         </div>
-
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            type="button"
-            onClick={() => confirm(startLevel)}
-            className="pg-btn pg-btn-primary"
-            data-testid="placement-confirm"
-          >
-            {!startLevel ? t.confirmAll : atZero ? t.startZero : t.confirm}
-          </button>
-          {!atZero && (
-            <Link
-              href="/trilha"
-              className="pg-btn pg-btn-ghost"
-              data-testid="placement-back"
-            >
-              {t.backWithout}
-            </Link>
-          )}
-        </div>
-        <button
-          type="button"
-          onClick={start}
-          className="pg-btn pg-btn-ghost pg-btn-small justify-self-start"
-          data-testid="placement-retake"
-        >
-          {t.retake}
-        </button>
       </section>
     );
   } else {
     body = (
-      <section className="pg-panel" data-testid="placement-intro">
-        <p className="text-[15px] font-semibold leading-relaxed">{t.intro}</p>
-        <ol className="grid gap-1 text-[15px] font-bold list-decimal list-inside">
+      <section className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-start" data-testid="placement-intro">
+        <div className="grid gap-4 justify-items-start">
+          <p className="text-lg leading-relaxed">{t.intro}</p>
+          <p className="text-(--color-text-secondary)">{t.length(sizes.blocks, sizes.questions)}</p>
+          <p className="text-(--color-text-secondary)">{t.honest}</p>
+          <button type="button" onClick={start} className="pg-btn pg-btn-primary pg-btn-xl mt-2" data-testid="placement-start">
+            {t.start}
+            <MaterialIcon name="arrow_forward" size={22} />
+          </button>
+        </div>
+        <ol className="pg-ruled">
           {PATH_LEVELS.filter(level => level.steps.length > 0).map(level => (
-            <li key={level.id}>{level.title[locale]}</li>
+            <li key={level.id} className="flex items-baseline gap-5 py-2.5">
+              <span className="font-hand text-[26px] leading-none text-pg-red-ink w-11 shrink-0" aria-hidden="true">{level.badge}</span>
+              <strong className="leading-snug">{level.title[locale]}</strong>
+            </li>
           ))}
         </ol>
-        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.length(sizes.blocks, sizes.questions)}</p>
-        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.honest}</p>
-        <button
-          type="button"
-          onClick={start}
-          className="pg-btn pg-btn-primary justify-self-start"
-          data-testid="placement-start"
-        >
-          {t.start}
-        </button>
       </section>
     );
   }
@@ -294,13 +272,10 @@ export function PlacementPage() {
 
   return (
     <div>
-      <PageHeader title={t.title} description={t.description} />
-      <div className="max-w-3xl mx-auto px-[var(--pg-gutter)] py-8 grid gap-6">
+      <PageHeader title={t.title} description={t.description} art="writing" />
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
         {body}
-        <Link href="/trilha" className="inline-flex items-center gap-1 text-sm font-extrabold text-pg-sky-ink hover:underline w-fit">
-          <MaterialIcon name="arrow_back" size={16} />
-          {strings.step.backToPath}
-        </Link>
+        <Link href="/trilha" className="pg-link justify-self-start">{strings.step.backToPath}</Link>
       </div>
     </div>
   );

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
-import type { Tone } from '../constants/tones';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { vocabulary, categories, categoryLabel } from '../data/vocabulary';
 import type { VocabularyTrainingMode } from '../types/vocabulary';
@@ -8,7 +7,13 @@ import { WordSelectionMode } from '../components/vocabulary/WordSelectionMode';
 import { MatchingPairsMode } from '../components/vocabulary/MatchingPairsMode';
 import { TranslationQuizMode } from '../components/vocabulary/TranslationQuizMode';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdSlot } from '../components/ads/AdSlot';
+import { EndOfPageAd } from '../components/ads/AdSlot';
+import { JlptListLinks } from '../components/content/JlptListLinks';
+import { BoardScene } from '../components/notebook/HeaderScenes';
+import { ModeList } from '../components/practice/ModeList';
+import { Figures } from '../components/ui/Figures';
+import { Switch } from '../components/ui/switch';
+import { ModeSwitch } from '../components/practice/ModeSwitch';
 import { SessionBar } from '../components/practice/SessionBar';
 import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '../components/ui/sheet';
@@ -24,9 +29,6 @@ interface ModeMeta {
   value: VocabularyTrainingMode;
   icon: MaterialIconName;
 }
-
-/** A tone per mode, as on the Kana and Kanji hubs. */
-const MODE_TONES: Tone[] = ['sky', 'grape', 'beak', 'green'];
 
 const MODE_CARDS: ModeMeta[] = [
   { value: 'flashcards', icon: 'style' },
@@ -117,15 +119,14 @@ export function VocabularyPage() {
         </SheetHeader>
         <div className="mt-6 space-y-5">
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-foreground">{train.config.scope}</p>
-            <div className="flex gap-1.5 flex-wrap">
+            <p className="pg-label">{train.config.scope}</p>
+            <div className="flex gap-2 flex-wrap">
               {scopeOptions.map(f => (
                 <button
                   key={f.value}
                   onClick={() => handleFilterChange(f.value)}
                   aria-pressed={filter === f.value}
-                  className="pg-chip cursor-pointer"
-                  data-tone={filter === f.value ? 'sky' : undefined}
+                  className="pg-chip"
                   data-testid={`vocab-filter-${f.value}`}
                 >
                   {f.label}
@@ -134,13 +135,12 @@ export function VocabularyPage() {
             </div>
           </div>
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-foreground">{train.config.category}</p>
-            <div className="flex flex-wrap gap-1.5" data-testid="vocab-categories">
+            <p className="pg-label">{train.config.category}</p>
+            <div className="flex flex-wrap gap-2" data-testid="vocab-categories">
               <button
                 onClick={() => handleCategoryChange('todos')}
                 aria-pressed={category === 'todos'}
-                className="pg-chip cursor-pointer"
-                data-tone={category === 'todos' ? 'sky' : undefined}
+                className="pg-chip"
                 data-testid="vocab-category-todos"
               >
                 {train.config.allCategories}
@@ -150,8 +150,7 @@ export function VocabularyPage() {
                   key={cat}
                   onClick={() => handleCategoryChange(cat)}
                   aria-pressed={category === cat}
-                  className="pg-chip cursor-pointer"
-                  data-tone={category === cat ? 'sky' : undefined}
+                  className="pg-chip"
                   data-testid={`vocab-category-${cat}`}
                 >
                   {categoryLabel(t.categories, cat)}
@@ -160,19 +159,9 @@ export function VocabularyPage() {
             </div>
           </div>
           {inMode && mode === 'word_selection' && (
-            <div className="flex items-center justify-between gap-3 text-sm font-bold text-foreground">
+            <div className="flex items-center justify-between gap-3 font-bold">
               <span id="vocab-hint-label">{train.translationHint}</span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={showTranslationHint}
-                aria-labelledby="vocab-hint-label"
-                onClick={() => setShowTranslationHint(v => !v)}
-                className={`relative inline-flex h-6 w-11 flex-shrink-0 items-center rounded-full transition-colors ${showTranslationHint ? 'bg-[var(--pg-sky)]' : 'bg-[var(--pg-line-2)]'}`}
-                data-testid="hint-toggle"
-              >
-                <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${showTranslationHint ? 'translate-x-6' : 'translate-x-1'}`} />
-              </button>
+              <Switch checked={showTranslationHint} onCheckedChange={setShowTranslationHint} aria-labelledby="vocab-hint-label" data-testid="hint-toggle" />
             </div>
           )}
         </div>
@@ -190,8 +179,8 @@ export function VocabularyPage() {
       <div>
         <SessionBar
           exit={{ onClick: () => setInMode(false) }}
-          title={scopeLabel}
-          subtitle={scoreLabel}
+          title={modeTitle}
+          subtitle={`${scopeLabel} · ${scoreLabel}`}
           action={
             <button type="button" onClick={openConfig} aria-label={train.settings} className="pg-lesson-close" data-testid="vocab-configure-phone">
               <MaterialIcon name="tune" size={24} />
@@ -201,16 +190,21 @@ export function VocabularyPage() {
         <PracticeLayout
           aside={
             <>
-              <SessionCard heading={modeTitle} label={scoreLabel}>
-                <button type="button" onClick={() => setInMode(false)} className="pg-btn pg-btn-ghost" data-testid="vocab-back-to-modes">
+              <SessionCard heading={scopeLabel} label={scoreLabel}>
+                <button type="button" onClick={() => setInMode(false)} className="pg-btn" data-testid="vocab-back-to-modes">
                   <MaterialIcon name="arrow_back" size={18} />
                   {train.exit}
                 </button>
-                <button type="button" onClick={openConfig} className="pg-btn pg-btn-sky" data-testid="vocab-configure-header">
+                <button type="button" onClick={openConfig} className="pg-btn" data-testid="vocab-configure-header">
                   <MaterialIcon name="tune" size={18} />
                   {train.settings}
                 </button>
               </SessionCard>
+              <ModeSwitch
+                modes={MODE_CARDS.map(({ value, icon }) => ({ id: value, icon, title: train.modes[value].title }))}
+                current={mode}
+                onPick={startMode}
+              />
               <PingoTip>{practice.tips.vocabulary}</PingoTip>
             </>
           }
@@ -221,13 +215,13 @@ export function VocabularyPage() {
               { label: t.library.title, href: '/vocabulario' },
               { label: modeTitle },
             ]}
-            chips={[{ label: scopeLabel, tone: 'green' }, { label: train.wordCount(words.length) }]}
+            topic={train.wordCount(words.length)}
             title={modeTitle}
           />
           {isTooFew ? (
-            <div className="pg-statement grid justify-items-center gap-4 text-center" data-testid="vocab-no-words">
-              <p className="font-bold text-(--color-text-secondary)">{words.length === 0 ? train.noWords : train.onlyOneWord}</p>
-              <button type="button" onClick={openConfig} className="pg-btn pg-btn-sky" data-testid="vocab-no-words-configure">
+            <div className="pg-statement grid justify-items-start gap-4" data-testid="vocab-no-words">
+              <p className="text-(--color-text-secondary)">{words.length === 0 ? train.noWords : train.onlyOneWord}</p>
+              <button type="button" onClick={openConfig} className="pg-btn pg-btn-primary" data-testid="vocab-no-words-configure">
                 <MaterialIcon name="tune" size={18} />
                 {train.settings}
               </button>
@@ -251,6 +245,7 @@ export function VocabularyPage() {
           { label: strings.common.nav.vocabulary, href: '/vocabulario' },
           { label: strings.common.nav.vocabularyTraining },
         ]}
+        scene={<BoardScene />}
       >
         <button
           type="button"
@@ -264,54 +259,25 @@ export function VocabularyPage() {
       </PageHeader>
 
       <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
-        {/* The words in play, in the family's tone tiles. */}
-        <section className="grid grid-cols-3 gap-2.5">
-          <div className="pg-tile" data-tone="sky">
-            <strong>{words.length}</strong>
-            <span>{train.stats.available}</span>
-          </div>
-          <div className="pg-tile" data-tone="beak">
-            <strong>{stats.weak}</strong>
-            <span>{train.stats.weak}</span>
-          </div>
-          <div className="pg-tile" data-tone="green">
-            <strong>{stats.mastered}</strong>
-            <span>{train.stats.mastered}</span>
-          </div>
+        <Figures
+          items={[
+            { value: words.length, label: train.stats.available },
+            { value: stats.weak, label: train.stats.weak },
+            { value: stats.mastered, label: train.stats.mastered },
+          ]}
+        />
+
+        <section aria-labelledby="vocab-modes" className="grid gap-4">
+          <h2 id="vocab-modes" className="pg-section-title">{train.modesTitle}</h2>
+          <ModeList
+            modes={MODE_CARDS.map(({ value, icon }) => ({ id: value, icon, title: train.modes[value].title, description: train.modes[value].desc }))}
+            onStart={startMode}
+            testIdPrefix="vocab-mode"
+          />
         </section>
 
-        <AdSlot slot="banner" />
-
-        <section aria-labelledby="vocab-modes">
-          <h2 id="vocab-modes" className="pg-section-title mb-4">{train.modesTitle}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {MODE_CARDS.map((mc, i) => (
-              <button
-                key={mc.value}
-                type="button"
-                onClick={() => startMode(mc.value)}
-                className="pg-card-link text-left p-4 sm:p-5 mb-1 grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-1 items-center sm:items-stretch gap-3"
-                data-tone={MODE_TONES[i % MODE_TONES.length]}
-                data-testid={`vocab-mode-${mc.value}`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="pg-icon-box">
-                    <MaterialIcon name={mc.icon} filled size={24} />
-                  </span>
-                  <span className="pg-chip text-[13px] px-2.5 py-0.5 max-sm:hidden">{train.modes[mc.value].tag}</span>
-                </div>
-                <div>
-                  <h3 className="text-[17px] sm:text-[18px] font-black text-foreground leading-tight">{train.modes[mc.value].title}</h3>
-                  <p className="text-[14px] font-semibold text-(--color-text-secondary) leading-snug mt-0.5">{train.modes[mc.value].desc}</p>
-                </div>
-                <span className="sm:mt-auto flex items-center gap-1 text-[14px] font-black text-pg-sky-ink">
-                  <span className="max-sm:hidden">{train.practice}</span>
-                  <MaterialIcon name="arrow_forward" size={20} />
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
+        <JlptListLinks />
+        <EndOfPageAd />
       </div>
 
       {configSheet}

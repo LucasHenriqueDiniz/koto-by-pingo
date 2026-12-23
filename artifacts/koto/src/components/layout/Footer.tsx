@@ -2,7 +2,8 @@ import { Link } from 'wouter';
 import { BrandLogo } from './BrandLogo';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { APP_NAME, PINGO_FAMILY } from '@/constants/brand';
-import { LANDING_ASSETS } from '@/constants/landingAssets';
+import { LooseKana } from '@/components/notebook/HeaderScenes';
+import { Pose } from '@/components/ui/Pose';
 import { useStrings } from '../../contexts/LocaleContext';
 
 /**
@@ -36,16 +37,12 @@ export function Footer() {
   const headingClass = 'mb-1 font-hand text-[19px] tracking-normal text-white';
 
   return (
-    <footer className="relative mt-40 lg:mt-52 bg-(--pg-cover) text-white [&_:focus-visible]:outline-white">
+    <footer className="relative mt-36 lg:mt-44 bg-(--pg-cover) text-white [&_:focus-visible]:outline-white">
       <div className="absolute inset-x-0 bottom-full max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pointer-events-none">
-        <img
-          src={LANDING_ASSETS.writing}
-          alt=""
-          width={640}
-          height={640}
-          loading="lazy"
-          className="ml-auto mr-2 lg:mr-16 -mb-[13px] lg:-mb-[17px] w-32 lg:w-44 select-none"
-        />
+        <div className="relative ml-auto mr-6 lg:mr-20 w-[76px] lg:w-[104px]">
+          <LooseKana className="-top-6 -left-1 lg:-top-7" />
+          <Pose pose="writing" lazy className="w-full -mb-px" />
+        </div>
       </div>
 
       <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-9 pb-10 lg:pt-14 lg:pb-12">

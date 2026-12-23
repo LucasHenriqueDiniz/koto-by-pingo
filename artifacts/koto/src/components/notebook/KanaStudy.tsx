@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { MaterialIcon } from '../ui/MaterialIcon';
 import { WritingBoard, type WritingBoardHandle } from './WritingBoard';
+import { StrokeOrder } from './StrokeOrder';
 import type { StrokeMiss } from './strokeMatch';
 import { KANA_MNEMONICS } from '../../data/path/mnemonics';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
@@ -95,7 +96,7 @@ export function KanaStudy({ kana, next, onNext, onWritten, after }: KanaStudyPro
 
   return (
     <div className="nb-study">
-      <p className="nb-said" role="status" data-tone={said.tone}>{said.text}</p>
+      <p className={`nb-said ${mastered ? 'pr-20' : ''}`} role="status" data-tone={said.tone}>{said.text}</p>
 
       <div className="nb-board" data-testid={`kana-board-${kana.id}`}>
         <WritingBoard
@@ -128,6 +129,7 @@ export function KanaStudy({ kana, next, onNext, onWritten, after }: KanaStudyPro
 
       <div className="nb-notes">
         {mnemonic && <p className="nb-mnemonic">{mnemonic}</p>}
+        <StrokeOrder glyphs={glyphs} className="max-lg:hidden" />
         {example && (
           <button type="button" className="nb-example" onClick={() => say(example.word)} aria-label={path.listen(example.word)}>
             <span lang="ja" className="font-japanese" style={{ '--chars': [...example.word].length } as CSSProperties}>{example.word}</span>

@@ -202,7 +202,7 @@ export function HowSection() {
           {STATES.map((state, i) => (
             <li key={state} className="text-center">
               <span className="nb-cell" data-state={state} aria-hidden="true">
-                <KanaSquare kana={VOWELS[i]} mark={{ state, attempts: 0, correct: 0 }} reading={false} />
+                <KanaSquare kana={VOWELS[i]} mark={{ state, attempts: 0, correct: 0 }} />
               </span>
               <span className="block pt-2.5 text-[15px] leading-tight">{states[state]}</span>
             </li>

@@ -22,21 +22,21 @@ export function CreditsPage() {
   return (
     <EditorialPage title={t.title} description={t.intro}>
       <EditorialSection title={t.sourcesTitle}>
-        <ul className="list-none! pl-0! grid divide-y divide-pg-line">
+        <ul className="list-none! pl-0! grid divide-y divide-pg-line-2">
           {CREDITED_SOURCES.map((source) => (
             <li key={source.id} className="grid gap-1 py-3 first:pt-0" data-testid={`credit-${source.id}`}>
-              <p className="font-extrabold">
+              <p>
                 <a href={source.url} target="_blank" rel="noopener noreferrer">
                   {source.name}
                 </a>
-                <span className="font-semibold text-(--color-text-secondary)"> · {source.author}</span>
+                <span className="text-(--color-text-secondary)"> · {source.author}</span>
               </p>
               <p className="text-[15px]! text-(--color-text-secondary)">
-                <span className="font-extrabold text-foreground">{t.usedFor}: </span>
+                <span className="font-bold text-foreground">{t.usedFor}: </span>
                 {t.sources[source.id]}
               </p>
               <p className="text-[15px]! text-(--color-text-secondary)">
-                <span className="font-extrabold text-foreground">{t.licence}: </span>
+                <span className="font-bold text-foreground">{t.licence}: </span>
                 <a href={source.licenceUrl} target="_blank" rel="noopener noreferrer">
                   {source.licence}
                 </a>
@@ -44,7 +44,7 @@ export function CreditsPage() {
             </li>
           ))}
         </ul>
-        <p className="rounded-xl bg-pg-ice px-4 py-3 text-[15px]!" data-testid="credit-edrdg-statement">
+        <p className="text-[15px]!" data-testid="credit-edrdg-statement">
           {t.edrdg.before}
           <ExternalLink href={EDRDG_LINKS.jmdict}>JMdict/EDICT</ExternalLink>
           {t.edrdg.between}
@@ -67,7 +67,7 @@ export function CreditsPage() {
         <ul className="list-none! pl-0! flex flex-wrap gap-2">
           {JLPT_LISTS.map((item) => (
             <li key={item.level}>
-              <Link href={`/vocabulario/jlpt/${item.level}`} className="pg-chip no-underline!" data-tone="sky">
+              <Link href={`/vocabulario/jlpt/${item.level}`} className="pg-chip no-underline! font-medium!">
                 {t.listsLink} · {item.level.toUpperCase()}
               </Link>
             </li>

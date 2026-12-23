@@ -107,8 +107,9 @@ function StepSquare({ level, step, index, view, open, onOpen, withMargin }: Step
   const done = view.isDone(step);
   const isNext = view.next?.step.id === step.id;
   const status = view.statuses[step.id];
-  const margin = status?.testedOut ? t.status.testedOut
-    : step.kind === 'kana' ? `${status?.mastered ?? 0}/${status?.total ?? 0}`
+  // Of a step done the stamp says it all, but for the grade of a quiz.
+  const margin = status?.testedOut ? ''
+    : step.kind === 'kana' ? (done ? '' : `${status?.mastered ?? 0}/${status?.total ?? 0}`)
     : status?.bestScore !== undefined ? `${status.bestScore}%` : '';
 
   return (
@@ -131,9 +132,13 @@ function StepSquare({ level, step, index, view, open, onOpen, withMargin }: Step
         <span className="nb-square">
           <span className="nb-number" aria-hidden="true">{index + 1}</span>
           <StepGlyph step={step} />
-          {done && <Stamp tilt={tiltOf(stepGlyph(step))} />}
         </span>
-        {withMargin && <span className="nb-reading" aria-hidden="true">{margin}</span>}
+        {withMargin && (
+          <span className="nb-reading" aria-hidden="true">
+            {margin}
+            {done && <Stamp tilt={tiltOf(stepGlyph(step))} />}
+          </span>
+        )}
         <span className="sr-only">
           {level.badge}.{index + 1} {step.title[locale]}. {view.detailOf(step)}. {done ? t.status.done : isNext ? t.status.next : t.status.todo}
         </span>

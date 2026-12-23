@@ -28,7 +28,7 @@ export interface WritingBoardProps {
   still?: boolean;
   /** The teacher's red pen over the finished kana: a circle for right, a flower for right from memory. */
   mark?: 'circle' | 'flower';
-  /** Pingo's stamp in the corner: the kana is mastered. */
+  /** Pingo's stamp over the top edge, off the drawing: the kana is mastered. */
   stamped?: boolean;
   label: (done: number, total: number) => string;
   onProgress?: (done: number, total: number) => void;
@@ -243,7 +243,7 @@ export function WritingBoard({
         )}
         {finished && mark && <PenMark kind={mark} width={width} />}
       </svg>
-      {finished && stamped && <Stamp fresh className="absolute right-[-3%] bottom-[-3%] w-[34%] h-auto -rotate-12" />}
+      {finished && stamped && <Stamp fresh className="absolute right-1 -top-[46px] w-[58px] h-auto rotate-12" />}
     </div>
   );
 }

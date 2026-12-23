@@ -104,3 +104,13 @@ export function deckStats(cards: Record<string, ReviewCard>, ids: readonly strin
   }
   return { total: ids.length, started, learned, due };
 }
+
+/** How many of `ids` sit in each box, from box 1 on: how much of the deck comes back after each interval. */
+export function boxCounts(cards: Record<string, ReviewCard>, ids: readonly string[]): number[] {
+  const counts = INTERVAL_DAYS.slice(1).map(() => 0);
+  for (const id of ids) {
+    const box = cards[id]?.box ?? 0;
+    if (box > 0) counts[box - 1] += 1;
+  }
+  return counts;
+}

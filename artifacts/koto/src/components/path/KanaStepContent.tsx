@@ -107,7 +107,7 @@ export function KanaStepContent({ step, mode, onModeChange, onProgress, revision
 
         <section aria-labelledby="path-kana-heading" className={`grid gap-3 content-start ${beside ? 'lg:row-start-1 lg:col-start-1' : ''}`}>
           <div className={`flex flex-wrap items-baseline justify-between gap-x-4 ${beside ? 'lg:min-h-9 lg:items-end' : ''}`}>
-            <h2 id="path-kana-heading" className={`pg-panel-title ${beside ? 'lg:text-[17px] lg:tracking-normal' : ''}`}>{t.characters}</h2>
+            <h2 id="path-kana-heading" className={`pg-section-title ${beside ? 'lg:text-[17px]! lg:tracking-normal' : ''}`}>{t.characters}</h2>
             <p className="text-(--color-text-secondary)" aria-label={nb.table.countLabel(masteredCount, items.length)}>
               <strong className="font-hand text-2xl text-pg-red-ink">{count.mastered}</strong>{count.rest}
             </p>
@@ -124,9 +124,7 @@ export function KanaStepContent({ step, mode, onModeChange, onProgress, revision
         </section>
       </div>
 
-      <div className="max-w-3xl">
-        <LessonBlocks blocks={step.intro} />
-      </div>
+      <LessonBlocks blocks={step.intro} wide />
 
       <section ref={readRef} className="grid gap-5 scroll-mt-[calc(var(--app-header-h)+16px)]" aria-labelledby="path-read-heading">
         <div className="grid gap-1.5">
@@ -137,38 +135,43 @@ export function KanaStepContent({ step, mode, onModeChange, onProgress, revision
       </section>
 
       <section className="grid gap-5" aria-labelledby="path-practice-heading">
-        <div className="grid gap-1.5">
-          <h2 id="path-practice-heading" className="pg-section-title">{t.practiceHeading}</h2>
-          <p className="max-w-[62ch] text-(--color-text-secondary) leading-relaxed">{t.practiceIntro}</p>
+        <div className="grid gap-5 lg:grid-cols-2 lg:gap-14 lg:items-end lg:py-8 lg:border-y lg:border-pg-line-2">
+          <div className="grid gap-1.5">
+            <h2 id="path-practice-heading" className="pg-section-title">{t.practiceHeading}</h2>
+            <p className="max-w-[62ch] text-(--color-text-secondary) leading-relaxed">{t.practiceIntro}</p>
+          </div>
+
+          <div className="grid gap-4">
+            <div className="flex flex-wrap gap-2" role="tablist">
+              {PRACTICE_MODES.map(m => (
+                <button
+                  key={m}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === m}
+                  onClick={() => onModeChange(m)}
+                  className="pg-chip"
+                  data-testid={`path-mode-${m}`}
+                >
+                  {t.modes[m]}
+                </button>
+              ))}
+            </div>
+            {!practising && (
+              <button type="button" onClick={() => setPractising(true)} className="pg-btn pg-btn-primary justify-self-start lg:min-w-56" data-testid="path-practice-start">
+                {t.startPractice}
+              </button>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="tablist">
-          {PRACTICE_MODES.map(m => (
-            <button
-              key={m}
-              type="button"
-              role="tab"
-              aria-selected={mode === m}
-              onClick={() => onModeChange(m)}
-              className="pg-chip"
-              data-testid={`path-mode-${m}`}
-            >
-              {t.modes[m]}
-            </button>
-          ))}
-        </div>
-
-        {practising ? (
-          <div className="grid gap-4 max-w-3xl">
+        {practising && (
+          <div className="grid gap-4 max-w-3xl lg:mx-auto lg:w-full">
             <ModeComponent key={mode} items={items} />
             <button type="button" onClick={() => setPractising(false)} className="pg-btn justify-self-start" data-testid="path-practice-stop">
               {t.stopPractice}
             </button>
           </div>
-        ) : (
-          <button type="button" onClick={() => setPractising(true)} className="pg-btn pg-btn-primary justify-self-start" data-testid="path-practice-start">
-            {t.startPractice}
-          </button>
         )}
       </section>
 

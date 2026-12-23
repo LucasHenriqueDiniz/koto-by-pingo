@@ -46,16 +46,16 @@ export function MnemonicList({ items, marks, onStrokes, onWrite }: MnemonicListP
       {shown.length === 0 ? (
         <p className="text-(--color-text-secondary)">{t.reviewEmpty}</p>
       ) : (
-        <ul className="pg-ruled lg:columns-2 lg:gap-14">
+        <ul className="pg-ruled lg:columns-2 xl:columns-3 lg:gap-12">
           {shown.map(item => {
             const mark = marks[item.id];
             const example = item.examples?.[0];
             return (
               <li key={item.id} className="grid grid-cols-[60px_minmax(0,1fr)] gap-x-4 py-4 break-inside-avoid" data-testid={`path-kana-${item.id}`}>
-                <div className="relative grid justify-items-center content-start gap-1">
+                <div className="grid justify-items-center content-start gap-1">
                   <span lang="ja" className="font-japanese text-[46px] leading-none">{item.character}</span>
                   <span className="font-hand text-[19px] leading-none text-pg-red-ink">{item.romaji}</span>
-                  {mark?.state === 'mastered' && <Stamp tilt={tiltOf(item.character)} className="absolute -right-1 top-6 w-8 h-auto" />}
+                  {mark?.state === 'mastered' && <Stamp tilt={tiltOf(item.character)} className="mt-1 w-9 h-auto" />}
                 </div>
                 <div className="min-w-0">
                   <p className="leading-relaxed">{KANA_MNEMONICS[item.id]}</p>

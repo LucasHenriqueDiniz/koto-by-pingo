@@ -10,6 +10,7 @@ import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { allPathSteps, findPathStep, stepHref } from '../data/path';
 import { getPathStepStatuses, recordPathQuiz } from '../services/progress/progress.local';
+import type { PathLevel } from '../types/path';
 
 export function PathStepPage() {
   const { level: levelId, step: stepId } = useParams<{ level: string; step: string }>();
@@ -37,8 +38,8 @@ export function PathStepPage() {
     return (
       <div className="max-w-md mx-auto px-[var(--pg-gutter)] py-16 text-center grid justify-items-center gap-5">
         <MaterialIcon name="search_off" size={48} className="text-(--color-text-secondary)" />
-        <h1 className="pg-panel-title">{t.step.notFoundTitle}</h1>
-        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.step.notFoundText}</p>
+        <h1 className="pg-h2">{t.step.notFoundTitle}</h1>
+        <p className="text-(--color-text-secondary)">{t.step.notFoundText}</p>
         <Link href="/trilha" className="pg-btn pg-btn-primary">
           <MaterialIcon name="arrow_back" size={18} />
           {t.step.backToPath}
@@ -83,7 +84,7 @@ export function PathStepPage() {
         </div>
         {isKana ? <p className="sr-only">{step.summary[locale]}</p> : <p className="pg-lead">{step.summary[locale]}</p>}
         {t.page.lessonLanguageNote && (
-          <p className="pg-card px-4 py-3 text-[15px] text-(--color-text-secondary)">{t.page.lessonLanguageNote}</p>
+          <p className="text-[15px] text-(--color-text-secondary)">{t.page.lessonLanguageNote}</p>
         )}
       </header>
 
@@ -98,7 +99,8 @@ export function PathStepPage() {
           revision={revision}
         />
       ) : (
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 max-w-3xl">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_330px] lg:gap-16">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
           <LessonBlocks blocks={step.blocks} />
           {step.furtherReading && step.furtherReading.length > 0 && (
             <div className="grid">
@@ -119,11 +121,13 @@ export function PathStepPage() {
             <h2 id="path-quiz-heading" className="pg-section-title">{t.quiz.heading}</h2>
             <LessonQuiz key={step.id} questions={step.quiz} onFinish={score => handleQuizFinish(score, step.quiz.length)} />
           </section>
+         </div>
+         <LevelIndex level={level} currentId={step.id} revision={revision} />
         </div>
       )}
 
       {status?.done && (
-        <section className="relative mt-8 pg-panel grid-cols-[84px_minmax(0,1fr)] sm:grid-cols-[120px_minmax(0,1fr)] items-center max-w-3xl" data-testid="path-step-done">
+        <section className="mt-8 grid gap-5 grid-cols-[84px_minmax(0,1fr)] sm:grid-cols-[112px_minmax(0,1fr)] items-center justify-self-start" data-testid="path-step-done">
           <Stamp className="w-full h-auto -rotate-12" />
           <div className="grid gap-1">
             <p className="text-2xl font-black tracking-tight">{t.step.doneTitle}</p>
@@ -157,5 +161,28 @@ export function PathStepPage() {
 
       <EndOfPageAd />
     </article>
+  );
+}
+
+/** The level's steps at the side of a lesson, from 1024px: where this one is, and the way to any other. */
+function LevelIndex({ level, currentId, revision }: { level: PathLevel; currentId: string; revision: number }) {
+  const t = useStrings().path;
+  const { locale } = useLocale();
+  const statuses = useMemo(() => getPathStepStatuses(level.steps), [level, revision]);
+  return (
+    <nav aria-labelledby="path-level-index" className="max-lg:hidden self-start sticky top-[calc(var(--app-header-h)+24px)] grid gap-3">
+      <h2 id="path-level-index" className="text-[17px]! tracking-normal!">{level.title[locale]}</h2>
+      <ol className="nb-index">
+        {level.steps.map((step, i) => (
+          <li key={step.id}>
+            <Link href={stepHref(level.id, step.id)} aria-current={step.id === currentId ? 'page' : undefined}>
+              <span className="font-hand text-pg-red-ink">{level.badge}.{i + 1}</span>
+              <span>{step.title[locale]}</span>
+              {statuses[step.id]?.done && <><Stamp className="w-7 h-auto" /><span className="sr-only">{t.status.done}</span></>}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }

@@ -12,7 +12,7 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       heading: 'Como usar esta página',
       steps: [
         'No topo, três números resumem seu treino de hiragana e katakana: quantos kana você já domina, sua precisão geral e quantos já viu, com o total de difíceis para revisar. Um kana conta como dominado depois de pelo menos 5 tentativas com 85% ou mais de acerto.',
-        'Em Modos de treino, escolha um dos sete cartões: Digitação, Flashcards, Escolha rápida, Combinar pares, Escuta, Montar palavra ou Traçado. O clique abre o treino já nesse modo.',
+        'Em Modos de treino, escolha um dos sete: Digitação, Flashcards, Escolha rápida, Combinar pares, Escuta, Montar palavra ou Traçado. O clique abre o treino já nesse modo.',
         'Em Seu progresso, alterne entre Hiragana e Katakana para ver os kana básicos. Os apagados você nunca treinou, o canto vermelho dobrado marca os que você mais erra e os já dominados ganham o carimbo do Pingo. Toque em qualquer um para ouvir e escrever.',
         'Nas abas do alto, Aprender traz a tabela completa, Revisar separa os difíceis e os nunca vistos, Estatísticas mostra a precisão por grupo e Configurar define grupos, modo padrão e dicas.',
         'Quando a grade estiver quase toda destacada, o cartão do fim da página leva aos primeiros kanji.',

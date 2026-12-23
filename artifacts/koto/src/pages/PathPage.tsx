@@ -67,7 +67,7 @@ export function PathPage() {
       <div className="grid gap-5 max-w-[68ch]">
         {/* For a visitor with no progress: someone who already knows some Japanese should not start at kana. */}
         {!view.started && (
-          <Link href="/trilha/nivelamento" className="pg-card-link flex items-center gap-4 p-4" data-testid="path-placement-banner">
+          <Link href="/trilha/nivelamento" className="flex items-center gap-4 py-4 border-y border-pg-line-2 hover:bg-pg-ice" data-testid="path-placement-banner">
             <MaterialIcon name="quiz" size={28} className="text-pg-red-ink" />
             <span className="min-w-0">
               <strong className="block">{t.placement.banner.title}</strong>

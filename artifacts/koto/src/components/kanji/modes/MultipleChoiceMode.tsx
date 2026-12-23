@@ -4,6 +4,7 @@ import { kanji as allKanji } from '../../../data/kanji';
 import { shuffle } from '../../../utils/scoring';
 import { recordKanjiAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
+import { Ask } from '../../practice/Ask';
 import { SessionStats } from '../../practice/SessionStats';
 import { ChoiceList } from '../../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../../practice/AnswerBar';
@@ -48,34 +49,25 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   const title = useFeedbackTitle(outcome, sessionTotal);
 
   if (!current) {
-    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.kanji.session.empty}</p>;
+    return <p className="pg-statement text-(--color-text-secondary)">{t.kanji.session.empty}</p>;
   }
 
   return (
     <div className="grid gap-[18px]">
-      <div className="pg-statement grid place-items-center py-6 lg:py-8">
-        <span
-          key={current.id}
-          lang="ja"
-          className="font-japanese select-none leading-none text-[6.5rem] sm:text-[8rem] animate-in fade-in zoom-in-95 duration-200"
-          data-testid="kanji-mc-character-display"
-        >
-          {current.character}
-        </span>
-      </div>
-
-      <ChoiceList
-        legend={copy.prompt}
-        choices={options.map(option => ({
-          id: option.id,
-          label: meaningIn(option, locale),
-          // meaningPt is fixed data, not the translated label, so the test id is the same in every locale.
-          'data-testid': `kanji-mc-option-${option.meaningPt}`,
-        }))}
-        selectedId={selected}
-        correctId={current.id}
-        onPick={handleSelect}
-      />
+      <Ask text={current.character} answer={meaningIn(current, locale)} outcome={outcome} data-testid="kanji-mc-character-display">
+        <ChoiceList
+          legend={copy.prompt}
+          choices={options.map(option => ({
+            id: option.id,
+            label: meaningIn(option, locale),
+            // meaningPt is fixed data, not the translated label, so the test id is the same in every locale.
+            'data-testid': `kanji-mc-option-${option.meaningPt}`,
+          }))}
+          selectedId={selected}
+          correctId={current.id}
+          onPick={handleSelect}
+        />
+      </Ask>
 
       <AnswerBar
         outcome={outcome}

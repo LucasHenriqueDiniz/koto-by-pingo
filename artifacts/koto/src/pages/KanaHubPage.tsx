@@ -5,6 +5,9 @@ import { KANA_MODES, KANA_MODE_ICONS } from '../components/kana/KanaModeSelector
 import { KanaDialog } from '../components/kana/KanaDialog';
 import { KanaLegend, KanaTable } from '../components/notebook/KanaTable';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
+import { WritingScene } from '../components/notebook/HeaderScenes';
+import { ModeList } from '../components/practice/ModeList';
+import { Figures } from '../components/ui/Figures';
 import { PageHeader } from '../components/ui/PageHeader';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
@@ -47,6 +50,7 @@ export function KanaHubPage() {
         title={hub.title}
         description={hub.description}
         crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: hub.title }]}
+        scene={<WritingScene word="kana" />}
       >
         <Link href="/kana/treinar" className="pg-btn pg-btn-primary" data-testid="kana-hub-start">
           {hub.start}
@@ -73,36 +77,24 @@ export function KanaHubPage() {
               ))}
             </div>
           </div>
-          <dl className="flex flex-wrap gap-x-7 gap-y-1">
-            <Count value={stats.mastered} total={stats.total} label={hub.mastered} />
-            <Count value={`${accuracy}%`} label={hub.accuracy} />
-            <Count value={stats.seen} total={stats.total} label={hub.seen} />
-          </dl>
+          <Figures
+            items={[
+              { value: stats.mastered, total: stats.total, label: hub.mastered },
+              { value: `${accuracy}%`, label: hub.accuracy },
+              { value: stats.seen, total: stats.total, label: hub.seen },
+            ]}
+          />
           <KanaTable items={basicKana} marks={marks} onPick={setPicked} layout="flow" label={t.scripts[gridScript]} testIdPrefix="kana-hub-square" />
           <KanaLegend sample={basicKana[0]} />
         </section>
 
         <section aria-labelledby="kana-hub-modes" className="grid gap-4">
           <h2 id="kana-hub-modes" className="pg-section-title">{hub.modesTitle}</h2>
-          <ul className="grid lg:grid-cols-2 lg:gap-x-14 border-t border-pg-line-2">
-            {KANA_MODES.map(mode => (
-              <li key={mode} className="border-b border-pg-line-2">
-                <button
-                  type="button"
-                  onClick={() => startMode(mode)}
-                  className="grid grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-x-3 w-full min-h-[70px] text-left cursor-pointer hover:bg-pg-ice transition-colors"
-                  data-testid={`kana-hub-mode-${mode}`}
-                >
-                  <MaterialIcon name={KANA_MODE_ICONS[mode]} size={26} />
-                  <span>
-                    <strong className="block text-[17px] leading-snug">{t.modes[mode].label}</strong>
-                    <span className="block text-[15.5px] leading-snug text-(--color-text-secondary)">{t.modes[mode].description}</span>
-                  </span>
-                  <MaterialIcon name="arrow_forward" size={20} className="text-pg-red-ink" />
-                </button>
-              </li>
-            ))}
-          </ul>
+          <ModeList
+            modes={KANA_MODES.map(mode => ({ id: mode, icon: KANA_MODE_ICONS[mode], title: t.modes[mode].label, description: t.modes[mode].description }))}
+            onStart={startMode}
+            testIdPrefix="kana-hub-mode"
+          />
         </section>
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 items-start">
@@ -134,18 +126,6 @@ export function KanaHubPage() {
       </div>
 
       <KanaDialog kana={picked} marks={marks} onClose={() => setPicked(null)} onWritten={() => setRevision(n => n + 1)} />
-    </div>
-  );
-}
-
-function Count({ value, total, label }: { value: string | number; total?: number; label: string }) {
-  return (
-    <div className="flex flex-row-reverse items-baseline gap-2">
-      <dt className="text-(--color-text-secondary)">{label}</dt>
-      <dd>
-        <strong className="font-hand text-[27px] leading-none text-pg-red-ink">{value}</strong>
-        {total !== undefined && <span className="text-(--color-text-secondary)">/{total}</span>}
-      </dd>
     </div>
   );
 }
