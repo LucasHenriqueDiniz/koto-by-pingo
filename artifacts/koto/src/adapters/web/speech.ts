@@ -4,6 +4,12 @@ import type { Speech } from '../../ports/speech';
 const isJapanese = (voice: SpeechSynthesisVoice) => /^(ja|jpn)([-_]|$)/i.test(voice.lang);
 
 /**
+ * How long an audio plays before it may be cancelled. Cancelling one that has not started, or is just
+ * starting, now and then left Chrome's engine stuck on macOS: no sound until the browser was closed.
+ */
+const SETTLE_MS = 250;
+
+/**
  * Speech through the Web Speech API.
  *
  * There is deliberately no fallback to Google Translate's text-to-speech URL: it is an
@@ -18,40 +24,73 @@ export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
     return voices.length === 0 || voices.some(isJapanese);
   };
 
-  /** Ends the audio of the last `speak`, for whoever asked for it. Does nothing once that audio is over. */
+  /** The audio the browser has and has not said is over. */
+  let playing: { settled: boolean } | null = null;
+  /** Plays the newest audio asked for while `playing` could not be cancelled yet. */
+  let playWaiting: (() => void) | null = null;
+  /** Tells whoever asked for the last audio that it is over. */
   let endLast = () => {};
 
   return {
     isAvailable,
 
+    // A new audio takes the place of the one before it.
     speak(text, rate, { onStart, onEnd, onUnavailable } = {}) {
       if (!synth || !isAvailable()) {
         onUnavailable?.();
         onEnd?.();
         return;
       }
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'ja-JP';
-      utterance.rate = rate;
-      // With no Japanese voice listed yet, the browser picks one from `lang`.
-      const voice = synth.getVoices().find(isJapanese);
-      if (voice) utterance.voice = voice;
       let ended = false;
       const end = () => {
         if (ended) return;
         ended = true;
         onEnd?.();
       };
-      utterance.onend = end;
-      utterance.onerror = end;
 
-      // A new audio takes the place of the one playing. The browser reports the cancelled one a moment
-      // later, when the new one has already started, so the old one ends here and that report is ignored.
+      const play = () => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ja-JP';
+        utterance.rate = rate;
+        // With no Japanese voice listed yet, the browser picks one from `lang`.
+        const voice = synth.getVoices().find(isJapanese);
+        if (voice) utterance.voice = voice;
+
+        const mine = { settled: false };
+        playing = mine;
+        const playNext = () => {
+          const next = playWaiting;
+          playWaiting = null;
+          next?.();
+        };
+        utterance.onstart = () => {
+          setTimeout(() => {
+            mine.settled = true;
+            if (playing !== mine || !playWaiting) return;
+            synth.cancel();
+            playNext();
+          }, SETTLE_MS);
+        };
+        // The browser reports a cancelled audio a moment later, when the new one is already playing.
+        utterance.onend = utterance.onerror = () => {
+          end();
+          if (playing !== mine) return;
+          playing = null;
+          playNext();
+        };
+        synth.speak(utterance);
+      };
+
       endLast();
       endLast = end;
-      if (synth.speaking || synth.pending) synth.cancel();
       onStart?.();
-      synth.speak(utterance);
+      const busy = playing !== null && (synth.speaking || synth.pending);
+      if (busy && !playing?.settled) {
+        playWaiting = play;
+        return;
+      }
+      if (busy) synth.cancel();
+      play();
     },
   };
 }

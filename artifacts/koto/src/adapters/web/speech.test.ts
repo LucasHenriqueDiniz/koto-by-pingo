@@ -1,10 +1,11 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createWebSpeech } from './speech';
 
 class FakeUtterance {
   lang = '';
   rate = 1;
   voice: { lang: string } | null = null;
+  onstart?: () => void;
   onend?: () => void;
   onerror?: () => void;
   constructor(readonly text: string) {}
@@ -38,7 +39,12 @@ function speak(speech: ReturnType<typeof createWebSpeech>, text = 'あ') {
 }
 
 beforeEach(() => {
+  vi.useFakeTimers();
   vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('speech on the site', () => {
@@ -74,6 +80,8 @@ describe('speech on the site', () => {
     const synth = new FakeSynth(['ja-JP']);
     const speech = speechWith(synth);
     const first = speak(speech, 'あ');
+    synth.spoken[0].onstart!();
+    vi.advanceTimersByTime(300);
     expect(synth.cancel).not.toHaveBeenCalled();
     const second = speak(speech, 'い');
     expect(synth.cancel).toHaveBeenCalledTimes(1);
@@ -90,12 +98,58 @@ describe('speech on the site', () => {
     expect(second).toEqual(['start', 'end']);
   });
 
+  it('never cancels an audio that has not started or is just starting, which can jam Chrome, and skips to the newest', () => {
+    const synth = new FakeSynth(['ja-JP']);
+    const speech = speechWith(synth);
+    const events = ['あ', 'い', 'う'].map(text => speak(speech, text));
+    expect(synth.cancel).not.toHaveBeenCalled();
+    expect(synth.spoken.map(u => u.text)).toEqual(['あ']);
+    expect(events).toEqual([['start', 'end'], ['start', 'end'], ['start']]);
+
+    synth.spoken[0].onstart!();
+    expect(synth.cancel).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(300);
+    expect(synth.cancel).toHaveBeenCalledTimes(1);
+    expect(synth.spoken.map(u => u.text)).toEqual(['あ', 'う']);
+    synth.spoken[0].onerror!();
+    synth.spoken[1].onstart!();
+    synth.spoken[1].onend!();
+    vi.advanceTimersByTime(300);
+    expect(events[2]).toEqual(['start', 'end']);
+    expect(synth.cancel).toHaveBeenCalledTimes(1);
+    expect(synth.spoken).toHaveLength(2);
+  });
+
+  it.each(['onend', 'onerror'] as const)('plays the one that waits as soon as the first is over (%s)', over => {
+    const synth = new FakeSynth(['ja-JP']);
+    const speech = speechWith(synth);
+    speak(speech, 'あ');
+    speak(speech, 'い');
+    synth.spoken[0].onstart!();
+    synth.spoken[0][over]!();
+    expect(synth.spoken.map(u => u.text)).toEqual(['あ', 'い']);
+    vi.advanceTimersByTime(300);
+    expect(synth.cancel).not.toHaveBeenCalled();
+    expect(synth.spoken).toHaveLength(2);
+  });
+
+  it('does not wait for an audio the browser has dropped without a word', () => {
+    const synth = new FakeSynth(['ja-JP']);
+    const speech = speechWith(synth);
+    speak(speech, 'あ');
+    synth.speaking = false;
+    speak(speech, 'い');
+    expect(synth.spoken.map(u => u.text)).toEqual(['あ', 'い']);
+  });
+
   it('turns the old indicator off before the new one goes on', () => {
     const synth = new FakeSynth(['ja-JP']);
     const speech = speechWith(synth);
     let speaking = false;
     const callbacks = { onStart: () => { speaking = true; }, onEnd: () => { speaking = false; } };
     speech.speak('あ', 1, callbacks);
+    synth.spoken[0].onstart!();
+    vi.advanceTimersByTime(300);
     speech.speak('い', 1, callbacks);
     synth.spoken[0].onerror!();
     expect(speaking).toBe(true);
