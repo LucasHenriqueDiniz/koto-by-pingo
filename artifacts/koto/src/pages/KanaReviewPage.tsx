@@ -9,7 +9,7 @@ import { KanaSquare } from '../components/notebook/KanaTable';
 import { useKanaMarks, type KanaMarks } from '../hooks/useKanaMarks';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdSlot } from '../components/ads/AdSlot';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
 
@@ -58,8 +58,6 @@ export function KanaReviewPage() {
 
       <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
 
-        <AdSlot slot="banner" />
-
         <Section title={review.weakTitle} rule={review.weakRule} empty={review.weakEmpty} items={weakItems} marks={marks} accuracy>
           <button onClick={handlePracticeWeak} type="button" className="pg-btn pg-btn-primary justify-self-start" data-testid="kana-review-practice-weak-btn">
             {review.practiceNow}
@@ -68,6 +66,7 @@ export function KanaReviewPage() {
         </Section>
         <Section title={review.neverSeenTitle} rule={review.neverSeenRule} empty={review.neverSeenEmpty} items={neverSeenItems} marks={marks} />
         <Section title={review.masteredTitle} rule={review.masteredRule} empty={review.masteredEmpty} items={masteredItems} marks={marks} />
+        <EndOfPageAd />
       </div>
     </div>
   );

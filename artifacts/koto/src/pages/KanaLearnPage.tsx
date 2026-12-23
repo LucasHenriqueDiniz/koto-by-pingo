@@ -9,7 +9,7 @@ import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { KanaGroupFilter } from '../components/kana/KanaGroupFilter';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdSlot } from '../components/ads/AdSlot';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
@@ -80,7 +80,7 @@ export function KanaLearnPage() {
 
       <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
 
-        <div className="pg-panel">
+        <div>
           <KanaGroupFilter
             script={script}
             onScriptChange={setScript}
@@ -90,8 +90,6 @@ export function KanaLearnPage() {
             onOnlyWeakChange={setOnlyWeak}
           />
         </div>
-
-        <AdSlot slot="banner" />
 
         {sections.length === 0 && (
           <p className="text-center text-(--color-text-secondary) py-8">{learn.noItems}</p>
@@ -133,6 +131,7 @@ export function KanaLearnPage() {
         ))}
 
         <HubGuide guide={HUB_GUIDES.kanaLearn} />
+        <EndOfPageAd />
       </div>
 
       <KanaDialog kana={picked} onClose={() => setPicked(null)} onWritten={() => setRevision(n => n + 1)} />

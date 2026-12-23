@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Link, useParams } from 'wouter';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { Stamp } from '../components/notebook/Stamp';
-import { AdSlot } from '../components/ads/AdSlot';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { LessonBlocks } from '../components/path/LessonBlocks';
 import { LessonQuiz } from '../components/path/LessonQuiz';
 import { KanaStepContent, type PracticeMode } from '../components/path/KanaStepContent';
@@ -155,10 +155,7 @@ export function PathStepPage() {
       </nav>
       <Link href="/trilha" className="pg-link justify-self-start">{t.step.backToPath}</Link>
 
-      {/* At the end of the page, a hand away from the last link (CLAUDE.md §4). */}
-      <div className="mt-[150px] max-lg:mt-[160px]">
-        <AdSlot slot="banner" />
-      </div>
+      <EndOfPageAd />
     </article>
   );
 }

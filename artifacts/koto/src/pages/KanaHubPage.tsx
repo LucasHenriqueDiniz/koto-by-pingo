@@ -6,7 +6,7 @@ import { KanaDialog } from '../components/kana/KanaDialog';
 import { KanaLegend, KanaTable } from '../components/notebook/KanaTable';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdSlot } from '../components/ads/AdSlot';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
@@ -82,8 +82,6 @@ export function KanaHubPage() {
           <KanaLegend sample={basicKana[0]} />
         </section>
 
-        <AdSlot slot="banner" />
-
         <section aria-labelledby="kana-hub-modes" className="grid gap-4">
           <h2 id="kana-hub-modes" className="pg-section-title">{hub.modesTitle}</h2>
           <ul className="grid lg:grid-cols-2 lg:gap-x-14 border-t border-pg-line-2">
@@ -132,6 +130,7 @@ export function KanaHubPage() {
         </div>
 
         <HubGuide guide={HUB_GUIDES.kana} />
+        <EndOfPageAd />
       </div>
 
       <KanaDialog kana={picked} onClose={() => setPicked(null)} onWritten={() => setRevision(n => n + 1)} />

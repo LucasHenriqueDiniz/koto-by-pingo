@@ -15,49 +15,50 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
   if (locale !== 'pt-BR') return null;
 
   return (
-    <section className="pg-panel gap-8" data-testid="hub-guide">
-      <div>
-        <h2 className="pg-section-title mb-4">{guide.howTo.heading}</h2>
-        <ol className="list-decimal pl-6 space-y-2 text-[16px] font-medium text-foreground leading-relaxed marker:text-pg-red marker:font-black">
-          {guide.howTo.steps.map(step => (
-            <li key={step}>{step}</li>
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:gap-14" data-testid="hub-guide">
+      <div className="grid gap-4 max-w-[74ch]">
+        <h2 className="pg-section-title">{guide.howTo.heading}</h2>
+        <ol className="grid gap-2.5 text-[17px] leading-relaxed">
+          {guide.howTo.steps.map((step, i) => (
+            <li key={step} className="grid grid-cols-[30px_minmax(0,1fr)]">
+              <span aria-hidden="true" className="font-hand text-[22px] leading-[1.25] text-pg-red-ink">{i + 1}</span>
+              {step}
+            </li>
           ))}
         </ol>
       </div>
 
-      <div>
-        <h2 className="pg-section-title mb-4">{guide.tips.heading}</h2>
-        <dl className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4">
+        <h2 className="pg-section-title">{guide.tips.heading}</h2>
+        <dl className="grid sm:grid-cols-2 gap-x-14 border-t border-pg-line-2">
           {guide.tips.items.map(tip => (
-            <div key={tip.term} className="rounded-xl border border-pg-line-2 bg-pg-ice p-4">
-              <dt className="text-[16px] font-black text-foreground mb-1">{tip.term}</dt>
-              <dd className="text-[15px] font-medium text-(--color-text-secondary) leading-relaxed">{tip.text}</dd>
+            <div key={tip.term} className="border-b border-pg-line-2 py-4">
+              <dt className="text-[17px] font-bold mb-0.5">{tip.term}</dt>
+              <dd className="text-(--color-text-secondary) leading-relaxed">{tip.text}</dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <div>
-        <h2 className="pg-section-title mb-2">Perguntas frequentes</h2>
-        <div className="divide-y divide-pg-line">
+      <div className="grid gap-4">
+        <h2 className="pg-section-title">Perguntas frequentes</h2>
+        <dl className="grid sm:grid-cols-2 gap-x-14 border-t border-pg-line-2">
           {guide.faq.map(item => (
-            <div key={item.question} className="py-4 last:pb-0">
-              <h3 className="text-[16px] font-black text-foreground mb-1">{item.question}</h3>
-              <p className="text-[15px] font-medium text-(--color-text-secondary) leading-relaxed">{item.answer}</p>
+            <div key={item.question} className="border-b border-pg-line-2 py-4">
+              <dt><h3 className="text-[17px] mb-0.5">{item.question}</h3></dt>
+              <dd className="text-(--color-text-secondary) leading-relaxed">{item.answer}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
 
       {guide.readMore && (
         <Link
           href={guide.readMore.href}
-          className="pg-card-link flex items-center justify-between gap-3 px-5 py-4"
+          className="pg-link justify-self-start"
         >
-          <span className="text-[15px] font-semibold text-foreground">
-            <span className="font-black">Leia o guia:</span> {guide.readMore.label}
-          </span>
-          <MaterialIcon name="arrow_forward" size={20} className="text-pg-sky-ink flex-shrink-0" />
+          Leia o guia: {guide.readMore.label}
+          <MaterialIcon name="arrow_forward" size={20} />
         </Link>
       )}
     </section>

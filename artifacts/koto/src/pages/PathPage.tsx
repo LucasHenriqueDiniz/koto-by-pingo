@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearch } from 'wouter';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
-import { AdSlot } from '../components/ads/AdSlot';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { PathStampCard } from '../components/path/PathStampCard';
 import { PathTrainLine } from '../components/path/PathTrainLine';
 import { usePathView } from '../components/path/usePathView';
@@ -80,8 +80,7 @@ export function PathPage() {
         {t.page.lessonLanguageNote && <p className="text-(--color-text-secondary)">{t.page.lessonLanguageNote}</p>}
       </div>
 
-      {/* After the editorial content, away from the next-step button (CLAUDE.md §4). */}
-      <AdSlot slot="banner" />
+      <EndOfPageAd />
     </div>
   );
 }
