@@ -77,7 +77,7 @@ export function useWriting(items: KanaItem[], first: KanaItem, stage: RefObject<
     speak(kana.character, 0.85);
     setFinished(true);
     setMood('party');
-    const word = kana.example;
+    const word = kana.examples?.[0];
     setSaid(`${board.done(kana.character, kana.romaji)}${word ? ` ${t.inWord(word.word, meaningIn(word, locale))}` : ''}`);
     timer.current = window.setTimeout(async () => {
       const paper = stage.current?.querySelector('.nb-paper > svg');
