@@ -127,7 +127,7 @@ export const kana = {
   hub: {
     seoTitle: 'Hiragana e katakana: aprender e treinar',
     seoDescription:
-      'Aprenda o hiragana e o katakana com a tabela completa, a ordem dos traços e 7 modos de treino. Grátis e sem conta.',
+      'Treine hiragana e katakana em 7 modos, veja o que você já domina e revise os difíceis. Grátis e sem conta.',
     title: 'Kana',
     description: 'Hiragana e katakana: aprenda, treine e acompanhe seu progresso.',
     configure: 'Configurar',

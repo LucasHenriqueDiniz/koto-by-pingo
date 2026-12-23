@@ -24,11 +24,11 @@ export const vocabulary = {
     adjetivos: 'Adjetivos',
   },
   library: {
-    seoTitle: 'Vocabulário japonês do N5 ao N1',
+    seoTitle: 'Vocabulário japonês: listas do N5 ao N1',
     seoDescription:
       'Palavras japonesas com leitura, significado em português e pronúncia, e as listas completas do JLPT, do N5 ao N1.',
     title: 'Vocabulário',
-    description: 'Explore e ouça as palavras do seu caminho.',
+    description: 'Explore e ouça as palavras do seu caminho, ou abra a lista completa de cada nível do JLPT.',
     practiceCta: 'Treinar',
     wordBank: 'Banco de palavras',
     /** Sits between the word count and the mastered count: "45 palavras · 0 dominadas". */

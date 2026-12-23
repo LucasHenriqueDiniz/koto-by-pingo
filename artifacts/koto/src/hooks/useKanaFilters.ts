@@ -11,10 +11,11 @@ const DEFAULT_GROUP_PREFS: Record<KanaGroup, boolean> = KANA_GROUPS.reduce(
 
 /**
  * Shared kana filter preferences (script, groups, troublesome-only), persisted in
- * localStorage and used by the learn/train/review/settings pages.
+ * localStorage and used by the learn/train/review/settings pages. `defaultScript` is what the page
+ * shows until the person picks one: the chart has both, the exercises start with hiragana.
  */
-export function useKanaFilters() {
-  const [script, setScript] = useLocalStorage<KanaType>('kana_type', 'hiragana');
+export function useKanaFilters(defaultScript: KanaType = 'hiragana') {
+  const [script, setScript] = useLocalStorage<KanaType>('kana_type', defaultScript);
   const [groupPrefs, setGroupPrefs] = useLocalStorage<Record<KanaGroup, boolean>>('kana_group_prefs', DEFAULT_GROUP_PREFS);
   const [onlyWeak, setOnlyWeak] = useLocalStorage('kana_only_weak', false);
 

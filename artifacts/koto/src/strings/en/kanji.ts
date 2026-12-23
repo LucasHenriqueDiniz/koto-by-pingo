@@ -41,9 +41,9 @@ export const kanji: typeof source = {
     review: 'Review',
   },
   learn: {
-    seoTitle: 'N5 and N4 kanji chart with meanings',
-    seoDescription: 'Reference table of N5 and N4 kanji with readings, meanings and example words.',
-    title: 'Learn kanji',
+    seoTitle: 'Kanji chart: 100 from N5 and 45 from N4',
+    seoDescription: 'The first 145 JLPT kanji with readings, meanings, stroke order and example words.',
+    title: 'Chart of your first kanji',
     description: 'Browse the kanji table by JLPT level, with readings, meanings and examples.',
     cardTitle: 'See stroke order',
     strokeOrder: 'Stroke order',

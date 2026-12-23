@@ -31,7 +31,7 @@ function groupByRow(items: KanaItem[]): { row: string; items: KanaItem[] }[] {
 export function KanaLearnPage() {
   const {
     script, setScript, groupPrefs, setGroupPrefs, onlyWeak, setOnlyWeak, filteredItems,
-  } = useKanaFilters();
+  } = useKanaFilters('mixed');
 
   const [strokeItem, setStrokeItem] = useState<KanaItem | null>(null);
 

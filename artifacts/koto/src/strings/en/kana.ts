@@ -135,8 +135,8 @@ export const kana: typeof source = {
   },
   learn: {
     seoTitle: 'Hiragana and katakana chart with romaji',
-    seoDescription: 'A hiragana and katakana reference chart, organized by group and row, with example words.',
-    title: 'Learn kana',
+    seoDescription: 'A hiragana and katakana chart by group and row, with romaji, stroke order and example words.',
+    title: 'Hiragana and katakana chart',
     description: 'Browse the hiragana and katakana chart, organized by group and row.',
     noItems: 'No characters available for this filter.',
     viewStrokeOrder: 'See stroke order',

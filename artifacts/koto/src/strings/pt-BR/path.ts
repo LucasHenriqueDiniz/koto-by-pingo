@@ -43,7 +43,8 @@ export const path = {
   step: {
     notFoundTitle: 'Passo não encontrado',
     notFoundText: 'Este passo não existe ou mudou de lugar.',
-    seoTitle: (title: string) => title,
+    /** A short title does not say what it is; a long one has no room for more (Google shows about 60 characters). */
+    seoTitle: (title: string) => (title.length <= 26 ? `${title} — aula de japonês` : title),
     characters: 'Os kana deste passo',
     strokes: 'Ordem dos traços',
     strokesOf: (character: string) => `Ordem dos traços de ${character}`,
