@@ -9,7 +9,7 @@ export function LevelTools({ level }: { level: PathLevel }) {
   if (level.tools.length === 0) return null;
   return (
     <div>
-      <p className="text-(--color-text-secondary)">{t.toolsHeading}</p>
+      <p>{t.toolsHeading}</p>
       <ul className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-7">
         {level.tools.map(tool => (
           <li key={tool.href}><Link href={tool.href} className="pg-link">{tool.label[locale]}</Link></li>

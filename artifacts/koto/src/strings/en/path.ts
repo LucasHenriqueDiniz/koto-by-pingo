@@ -26,6 +26,10 @@ export const path: typeof source = {
     stepsDone: 'steps done',
     levelsDone: 'levels complete',
     ideas: { label: 'Two ideas:', 1: '1. Stamps', 2: '2. Train line' },
+    places: 'Places of the journey',
+    youAreHere: 'You are here',
+    placeDone: (level: string) => `${level}: complete!`,
+    placeLeft: (steps: number) => (steps === 1 ? '1 step left to the gate' : `${steps} steps left to the gate`),
     levelLabel: (badge: string) => `Level ${badge}`,
     lessonLanguageNote:
       'Lesson texts and memory aids are written in Portuguese for now. The drills, examples and quizzes are in English.',

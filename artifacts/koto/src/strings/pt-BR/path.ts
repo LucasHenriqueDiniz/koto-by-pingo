@@ -27,6 +27,12 @@ export const path = {
     levelsDone: 'níveis completos',
     /** Two drawings of the path, one of them to be kept. */
     ideas: { label: 'Duas ideias:', 1: '1. Carimbos', 2: '2. Linha de trem' },
+    /** Names the bar with the seven places of the journey, one per level. */
+    places: 'Lugares da viagem',
+    youAreHere: 'Você está aqui',
+    /** At the gate that ends a level. */
+    placeDone: (level: string) => `${level}: completo!`,
+    placeLeft: (steps: number) => (steps === 1 ? 'Falta 1 passo para a chegada' : `Faltam ${steps} passos para a chegada`),
     /** Before a level's title, for a screen reader: "Nível N5". */
     levelLabel: (badge: string) => `Nível ${badge}`,
     lessonLanguageNote: '',

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./styles/stage.css";
+@import "./styles/blocks.css";
+@import "./styles/journey.css";
 @plugin "@tailwindcss/typography";
 
 /* Tailwind scans every file here for class names; the Android project holds none. */
@@ -1167,7 +1170,8 @@ html[data-ad-band] body::after {
 
   /* Someone who already studied here opens / : the prerendered invitation gives way to the study home (index.html). */
   [data-studied] [data-landing] { position: relative; visibility: hidden; }
-  [data-studied] [data-landing]::before { content: ''; position: absolute; top: 28px; left: 50%; width: min(1072px, 100% - 32px); height: 420px; translate: -50% 0; border-radius: 12px; background: linear-gradient(100deg, var(--pg-ice) 30%, var(--pg-ice-2) 50%, var(--pg-ice) 70%) 0 0 / 220% 100%; animation: pg-shimmer 1.4s linear infinite; visibility: visible; }
+  [data-studied] [data-landing]::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(100svh - var(--app-header-h)); background: linear-gradient(#46aeea, #9fdcf6 46%, #ffe8bc 76%); visibility: visible; }
+  .dark[data-studied] [data-landing]::before { background: linear-gradient(#121a45, #28377a 46%, #5a4b8e 76%); }
 
   /* What is coming, while it loads. */
   .pg-skeleton { border-radius: 8px; background: linear-gradient(100deg, var(--pg-ice) 30%, var(--pg-ice-2) 50%, var(--pg-ice) 70%) 0 0 / 220% 100%; animation: pg-shimmer 1.4s linear infinite; }
