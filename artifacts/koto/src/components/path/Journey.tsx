@@ -100,7 +100,7 @@ function PlaceSection({ level, view, currentIndex }: PlaceSectionProps) {
   const { locale } = useLocale();
   const place = PLACES[level.id];
   const narrow = narrowRoad(level.steps.length, currentIndex);
-  const wide = wideRoad(level.steps.length, currentIndex);
+  const wide = wideRoad(level.steps.map(step => step.title[locale]), currentIndex);
   const done = view.doneIn(level);
   const complete = done === level.steps.length;
   // The lit part of the road goes up to the step to do now.

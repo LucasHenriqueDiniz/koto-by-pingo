@@ -96,7 +96,7 @@
   .bk-word-ja b { font-size: 44px; font-weight: 600; }
   .bk-word-ja span { font-size: 21px; }
   .bk-word-pt { font-size: 17px; }
-  .bk-word-play { position: absolute; top: 11px; right: 11px; display: grid; place-items: center; width: 42px; height: 42px; border: 3px solid var(--sc-ink); border-radius: 50%; background: #e11d2a; color: #fff; }
+  .bk-word-play { position: absolute; top: 11px; right: 11px; display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid var(--sc-ink); border-radius: 50%; background: #e11d2a; color: #fff; }
 
   .bk-how { display: grid; gap: 17px; }
   .bk-how > li { position: relative; padding: 16px 18px 18px; }

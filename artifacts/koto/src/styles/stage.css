@@ -71,7 +71,8 @@
   .st-board :is(.nb-ink, .nb-live) { stroke-width: 7.4; }
   .st-board .nb-start circle { r: 6px; }
   .st-board .nb-tray { min-height: 48px; margin-top: 8px; border: 3px solid var(--sc-ink); border-radius: 8px; background: var(--sc-paper); }
-  .st-board .nb-tray > span { margin: 0 auto; padding: 0 4px; }
+  .st-board .nb-tray > span { margin: 0 auto; padding: 0 2px; font-size: clamp(13px, 3.8vw, 15px); }
+  .st-board .nb-tray button:first-child { gap: 5px; padding: 0 4px 0 9px; }
   .st-board .nb-tray button { min-width: 48px; min-height: 44px; color: hsl(var(--foreground)); }
   .st-go { display: flex; gap: 8px; min-height: 48px; margin-top: 8px; }
   .st-go .pg-btn { flex: 1; min-height: 44px; padding: 6px 12px; animation: st-pop 0.35s 0.35s both; }
@@ -131,7 +132,7 @@
   .st-pine { display: none; }
 
   /* Pingo's desk: he sits behind it, and the board and the notebook are its two pages. */
-  .st[data-idea='2'] .st-back { background: #2fa8a0; }
+  .st[data-idea='2'] .st-back { background: #1e807a; }
   .dark .st[data-idea='2'] .st-back { background: #23406b; }
   .st-room { top: 0; left: 50%; width: 1212px; height: 200px; margin-left: -784px; }
   .st-desk { grid-area: 2 / 1 / 6 / -1; position: relative; margin: 0 calc(50% - 50vw) -22px; border-top: 4px solid var(--sc-ink); overflow: hidden; }
@@ -198,7 +199,7 @@
     .st-go .pg-btn { min-height: calc(var(--u) * 52); }
     .st-book-head > p, .st-book-foot ul, .st-board .nb-tray > span { font-size: max(14px, calc(var(--u) * 15)); }
     .st-book-foot > .pg-link { font-size: max(16px, calc(var(--u) * 16)); }
-    .st-board .nb-tray button:first-child { font-size: calc(var(--u) * 26); }
+    .st-board .nb-tray button:first-child { gap: 8px; padding: 0 14px; font-size: calc(var(--u) * 26); }
 
     .st-pingo { bottom: calc(var(--u) * 48); left: calc(var(--u) * 460); width: calc(var(--u) * 352); }
     .st-petals i { width: calc(var(--u) * 26); height: calc(var(--u) * 22); --far: calc(var(--u) * 270); }

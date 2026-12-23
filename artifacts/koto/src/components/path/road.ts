@@ -47,8 +47,12 @@ export function narrowRoad(count: number, currentIndex: number): Road {
   };
 }
 
-/** A computer's road: four steps to the right, a bend, four to the left. */
-export function wideRoad(count: number, currentIndex: number): Road {
+/** Lines a name takes under its step on a computer, about 27 characters each; two fit in the pitch as it is. */
+const linesOver = (length: number) => Math.max(0, Math.ceil((length + 6) / 27) - 2);
+
+/** A computer's road: four steps to the right, a bend, four to the left. A row with long names gets more room under it. */
+export function wideRoad(names: string[], currentIndex: number): Road {
+  const count = names.length;
   const { columns } = WIDE;
   const steps: RoadPoint[] = [];
   const sides: RoadPoint[] = [];
@@ -57,7 +61,7 @@ export function wideRoad(count: number, currentIndex: number): Road {
     const row = Math.floor(i / columns.length);
     const place = i % columns.length;
     if (place === 0) {
-      if (i > 0) y += WIDE.pitch;
+      if (i > 0) y += WIDE.pitch + Math.max(...names.slice(i - columns.length, i).map(name => linesOver(name.length))) * 20;
       if (currentIndex >= i && currentIndex < i + columns.length) y += WIDE.extraBefore;
       if (currentIndex >= 0 && i > currentIndex && i - columns.length <= currentIndex) y += WIDE.extraAfter;
     }
@@ -85,7 +89,7 @@ export function wideRoad(count: number, currentIndex: number): Road {
   return {
     steps,
     gate,
-    height: gate.y + 164,
+    height: gate.y + 130 + (onRow < columns.length ? Math.max(...names.slice(-onRow).map(name => linesOver(name.length))) * 20 : 0),
     sides: sides.filter(side => Math.abs(side.x - (steps[currentIndex]?.x ?? -99)) > 14 || Math.abs(side.y - (steps[currentIndex]?.y ?? -999)) > 90),
     stretches: [
       `M${entrance.x} ${entrance.y}C50 ${n(steps[0].y * 0.62)} ${n(steps[0].x - 13)} ${n(steps[0].y * 0.3)} ${n(steps[0].x)} ${n(steps[0].y)}`,

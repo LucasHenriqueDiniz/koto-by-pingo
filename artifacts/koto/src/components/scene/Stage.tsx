@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react';
 import { Link } from 'wouter';
 import { KanaTable } from '@/components/notebook/KanaTable';
 import { WritingBoard } from '@/components/notebook/WritingBoard';
@@ -103,6 +103,13 @@ export function KanaBoard({ writing, after }: { writing: Writing; /** After the 
   const board = strings.notebook.board;
   const { kana, next, glyphs, finished, progress, handle, start, speak } = writing;
   const total = glyphs.flat().length;
+  const go = useRef<HTMLDivElement>(null);
+
+  // The board has nothing more to do: whoever is on it with the keyboard goes on to the button that took its place.
+  useEffect(() => {
+    if (finished && document.activeElement?.closest('.st-board')) go.current?.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true });
+  }, [finished]);
+
   return (
     <>
       <WritingBoard
@@ -117,7 +124,7 @@ export function KanaBoard({ writing, after }: { writing: Writing; /** After the 
         onFinish={writing.handleFinish}
       />
       {finished ? (
-        <div className="st-go">
+        <div className="st-go" ref={go}>
           {after || (next && (
             <button type="button" className="pg-btn pg-btn-primary pg-btn-block" onClick={() => start(next)} data-testid="stage-next">
               {strings.landing.stage.next(next.character)}

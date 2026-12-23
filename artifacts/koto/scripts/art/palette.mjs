@@ -14,7 +14,7 @@ export const DAY = {
   tile: '#3B4F86', tileShade: '#2A3865', tileLight: '#6379B4', paper: '#FFF7E2', paperShade: '#F1DDB2', window: '#FFD66B',
   hillFar: '#6CC3A4', hillFarTree: '#4AA98A', hillFarTreeShade: '#3A9279',
   china: '#FFFFFF', chinaShade: '#D9E6F8', chinaInk: '#2C5FC0', tea: '#A9CC54', teaShade: '#7FA437', teaLight: '#D3E88F', cream: '#FFFDF3', creamShade: '#E4DDCB', mochi: '#A5D66B', mochiShade: '#7DB64B',
-  desk: '#E3A25C', deskAlt: '#DB9850', deskGrain: '#C98140', deskSeam: '#A8642F', deskLight: '#F0B878', plaster: '#2FA8A0', plasterLine: '#5CC4B8', windowSky: '#BDE9FA',
+  desk: '#E3A25C', deskAlt: '#DB9850', deskGrain: '#C98140', deskSeam: '#A8642F', deskLight: '#F0B878', plaster: '#1E807A', plasterLine: '#3FA097', windowSky: '#BDE9FA',
   paddy: '#A8E2F2', woodFar: '#E8C877', woodFarShade: '#DDB866', woodMid: '#8DB565', woodMidShade: '#76A158', bambooGround: '#B7DD74', lake: '#3FA7E0', lakeLight: '#8AD4F5', lakeHill: '#F7A9C0',
   maple: '#E2452F', mapleShade: '#B52E24', mapleLight: '#FF7A5C', ginkgo: '#FFC533', ginkgoShade: '#E39B1E', ginkgoLight: '#FFE07A', amber: '#F58A2E', amberShade: '#CC641C', amberLight: '#FFB163', autumn: '#F0B44A', autumnFar: '#F5A469', autumnMid: '#E07F3E',
   cloud: '#FFFFFF', cloudShade: '#DCE6FA', snowGround: '#F3F8FF',
