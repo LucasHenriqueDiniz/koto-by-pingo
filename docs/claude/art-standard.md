@@ -26,7 +26,8 @@ the journey outside the window. If a page needs something new, ask what it would
 
 - **Do** change the material when the subject changes, and end with `last`, so that the page meets the footer.
 - **Avoid** the same material twice in a row (`flush` when the desk really goes on), flat colours behind a block, and
-  text longer than a title and a line straight on a material: it goes on paper.
+  text longer than a title and a line straight on a material: it goes on paper. The desk's planks have dark lines, so
+  even that one line gets plain wood under it (`.k-head`).
 
 ## Line, light and shadow
 
@@ -40,7 +41,8 @@ the journey outside the window. If a page needs something new, ask what it would
 
 `Sheet` for text, lists and forms; `ruled` once a page; `tint` in the order sun, leaf, sky, blossom, for things of the
 same kind side by side. `Strip` for a question that unfolds. `k-notebook`, the red notebook open, for the tool the page
-is about: one a page. `k-card`, on its ring, for one word at a time.
+is about: one a page. `k-dialog sc-paper` on a `DialogContent` for what opens over the page: the same notebook, closer.
+`k-card`, on its ring, for one word at a time.
 
 - **Do** hold a sheet with tape when it starts something: the first of a block, or each of a row. Red, gold, blue.
 - **Avoid** a sheet inside a sheet, a tilted sheet with something to read or to press in it (only postcards and study
@@ -57,7 +59,8 @@ is about: one a page. `k-card`, on its ring, for one word at a time.
 ## Titles and labels
 
 - Titles in `pn` (Nunito 900), one `h1` in `PageTop` or `PlaceTop`. Text in Zen Kaku Gothic New, Japanese in Klee One.
-- `PageTop` for a tool: the wall, Pingo at the desk. `PlaceTop` for a page of the path: the place, and the name on a sign.
+- `PageTop` for a tool: the wall, Pingo at the desk (no `pose` when the page below already shows him). `PlaceTop` for a
+  page of the path: the place, and the name on a sign.
 - `Tag` for a count or a state, `Seal` for the number of a step, `PlaceBadge` for a level, `Meter` beside its number.
 - Grey text only on white paper. On a tint, ink.
 
@@ -82,7 +85,7 @@ nothing else.
 |---|---|
 | The front page, the home, the end of the front page | `LivePingo`: his eyes follow the pointer; `mood` and `beat` make him nod, tilt his head or jump |
 | A tip, the path | `happy` |
-| An exam, the footer | `writing` |
+| An exam, a low score, the footer | `writing` |
 | A chart, a class | `showing`, with one character on his board |
 | A good result | `celebrate` |
 | A wrong answer | `crying`: only there |
