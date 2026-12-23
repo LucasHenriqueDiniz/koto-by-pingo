@@ -14,11 +14,16 @@ function toPermission(state: PermissionState): ReminderPermission {
 /**
  * The daily reminder as a local notification: the phone shows it by itself, with no server.
  *
- * It is an inexact alarm on purpose (pitch play-app): an exact one needs the SCHEDULE_EXACT_ALARM
- * permission, and "time to practise" loses nothing by arriving a little late. The plugin declares
- * that permission in its own manifest, so the app's AndroidManifest.xml removes it. The plugin also
- * asks for an exact alarm unless told otherwise, and without the permission that opens the system's
- * "Alarms & reminders" screen: `isExactNotification: false` keeps that away.
+ * From Android 12 it is an inexact alarm on purpose (pitch play-app): an exact one needs the
+ * SCHEDULE_EXACT_ALARM permission, and "time to practise" loses little by arriving up to an hour late.
+ * The plugin declares that permission in its own manifest, so the app's AndroidManifest.xml removes
+ * it. The plugin also asks for an exact alarm unless told otherwise, and without the permission that
+ * opens the system's "Alarms & reminders" screen: `isExactNotification: false` keeps that away.
+ *
+ * Android 11 and older are the exception: there an exact alarm needs no permission, and an inexact
+ * one can be most of a day late, because its window is three quarters of the time until it is due
+ * (docs/plans/play-app/slice-06-reminder.md). The plugin's `checkExactNotificationSetting` answers
+ * "granted" only where an exact alarm needs no asking, so it picks the kind of alarm.
  *
  * `onOpen` runs when the user taps the reminder, also when the tap is what started the app: the
  * plugin holds the event until this listener exists.
@@ -38,6 +43,7 @@ export function createAndroidReminders({ onOpen }: { onOpen: () => void }): Remi
 
       // Creating a channel that exists only updates its name, so it follows the interface language.
       await LocalNotifications.createChannel({ id: CHANNEL_ID, name: text.channelName, importance: 3 });
+      const { exact_alarm } = await LocalNotifications.checkExactNotificationSetting();
       await LocalNotifications.schedule({
         notifications: [
           {
@@ -47,7 +53,7 @@ export function createAndroidReminders({ onOpen }: { onOpen: () => void }): Remi
             body: text.body,
             // Without the seconds the plugin keeps those of the moment it was scheduled.
             schedule: { on: { hour: time.hour, minute: time.minute, second: 0 }, allowWhileIdle: true },
-            isExactNotification: false,
+            isExactNotification: exact_alarm === 'granted',
           },
         ],
       });
