@@ -11,49 +11,31 @@ interface WordListCardProps {
   categoryLabel: string;
 }
 
+/** A word on a ruled line: how it is written and read, what it means, and how well it is known, in five little squares. */
 export function WordListCard({ word, mastery, categoryLabel }: WordListCardProps) {
   const speak = useSpeak();
   const t = useStrings().vocabulary.wordList;
   const { locale } = useLocale();
-  const handleSpeak = () => speak(word.kana, 0.85);
 
   return (
-    <div className="pg-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div className="flex items-center gap-4 min-w-0">
-        <div className="min-w-16 h-16 px-2 rounded-[16px] border-2 border-pg-line bg-pg-ice flex items-center justify-center flex-shrink-0">
-          <span className="text-2xl font-bold text-foreground font-japanese">{word.japanese}</span>
-        </div>
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-            <span className="text-[15px] font-bold text-pg-sky-ink font-japanese">{word.kana}</span>
-            <span className="text-(--color-text-secondary) opacity-40">•</span>
-            <span className="text-[14px] font-semibold text-(--color-text-secondary)">{word.romaji}</span>
-          </div>
-          <h4 className="text-[18px] font-black text-foreground truncate">{meaningIn(word, locale)}</h4>
-          <div className="flex gap-2 mt-2 flex-wrap">
-            <span className="pg-chip text-[11px] px-2 py-0.5" data-tone="green">{categoryLabel}</span>
-            <span className="pg-chip text-[11px] px-2 py-0.5">{word.level}</span>
-          </div>
-        </div>
+    <li className="grid grid-cols-[44px_minmax(0,1fr)_auto] sm:grid-cols-[44px_minmax(0,1.1fr)_minmax(0,1.2fr)_minmax(0,1fr)_auto] items-center gap-x-4 py-2.5">
+      <button type="button" onClick={() => speak(word.kana, 0.85)} aria-label={t.listen(word.kana)} className="pg-key">
+        <MaterialIcon name="volume_up" size={23} />
+      </button>
+      <p className="min-w-0">
+        <span lang="ja" className="font-japanese text-[27px] leading-tight">{word.japanese}</span>
+        <span className="block text-[15px] text-(--color-text-secondary)"><span lang="ja" className="font-japanese">{word.kana}</span> · {word.romaji}</span>
+      </p>
+      <p className="font-bold leading-snug max-sm:col-start-2 max-sm:row-start-2">{meaningIn(word, locale)}</p>
+      <p className="text-[15px] text-(--color-text-secondary) max-sm:col-start-2 max-sm:row-start-3">{categoryLabel} · {word.level}</p>
+      <div className="grid gap-1 justify-items-end max-sm:col-start-3 max-sm:row-start-1">
+        <span className="text-[15px] text-(--color-text-secondary)">{t.mastery}</span>
+        <span className="flex">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <span key={i} className={`size-3.5 -ml-px border border-pg-line-2 ${i < mastery ? 'bg-foreground' : ''}`} />
+          ))}
+        </span>
       </div>
-
-      <div className="flex items-center gap-4 flex-shrink-0">
-        <div className="flex flex-col items-end">
-          <span className="pg-label text-[11px] mb-1">{t.mastery}</span>
-          <div className="flex gap-1">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <span key={i} className={`size-2.5 rounded-full ${i < mastery ? 'bg-pg-sky' : 'bg-pg-line'}`} />
-            ))}
-          </div>
-        </div>
-        <button
-          onClick={handleSpeak}
-          aria-label={t.listen(word.kana)}
-          className="size-11 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:bg-pg-sky hover:text-white transition-colors"
-        >
-          <MaterialIcon name="volume_up" size={22} />
-        </button>
-      </div>
-    </div>
+    </li>
   );
 }

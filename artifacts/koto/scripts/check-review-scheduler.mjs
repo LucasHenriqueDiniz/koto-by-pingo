@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 
 const leitner = await import(new URL('../src/services/review/leitner.ts', import.meta.url).href);
-const { addDays, answerCard, dateKey, deckStats, dueCards, newCard, unseenCards, INTERVAL_DAYS, MAX_BOX, LEARNED_BOX } = leitner;
+const { addDays, answerCard, dateKey, boxCounts, deckStats, dueCards, newCard, unseenCards, INTERVAL_DAYS, MAX_BOX, LEARNED_BOX } = leitner;
 
 assert.deepEqual([...INTERVAL_DAYS], [0, 1, 3, 7, 16, 35, 90]);
 assert.equal(addDays('2026-12-31', 1), '2027-01-01');
@@ -52,5 +52,11 @@ assert.deepEqual(dueCards(cards, ids, '2026-12-14'), ['w:2', 'w:1']);
 assert.deepEqual(unseenCards(cards, ids, 10), ['w:4', 'w:5']);
 assert.deepEqual(deckStats(cards, ids, '2026-12-14'), { total: 5, started: 3, learned: 2, due: 2 });
 assert.equal(LEARNED_BOX, 3);
+
+// The boxes count only the cards asked for, and a new card is in none.
+assert.deepEqual(
+  boxCounts({ a: { ...newCard(day0), box: 1 }, b: { ...newCard(day0), box: 6 }, c: { ...newCard(day0), box: 1 }, d: newCard(day0) }, ['a', 'b', 'd', 'e']),
+  [1, 0, 0, 0, 0, 1],
+);
 
 console.log('review scheduler: all checks pass');

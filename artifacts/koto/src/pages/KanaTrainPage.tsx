@@ -7,6 +7,8 @@ import { KANA_MODE_COMPONENTS } from '../components/kana/modes';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { AdSlot } from '../components/ads/AdSlot';
+import { KANA_MODES, KANA_MODE_ICONS } from '../components/kana/KanaModeSelector';
+import { ModeSwitch } from '../components/practice/ModeSwitch';
 import { SessionBar } from '../components/practice/SessionBar';
 import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
 import {
@@ -34,7 +36,7 @@ export function KanaTrainPage() {
   const {
     script, setScript, groupPrefs, setGroupPrefs, onlyWeak, setOnlyWeak, filteredItems,
   } = useKanaFilters();
-  const [trainMode] = useLocalStorage<KanaTrainingMode>('kana_train_mode', 'typing');
+  const [trainMode, setTrainMode] = useLocalStorage<KanaTrainingMode>('kana_train_mode', 'typing');
   const [showRomajiHint, setShowRomajiHint] = useLocalStorage('kana_romaji_hint', false);
   const [trainerKey, setTrainerKey] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
@@ -59,6 +61,11 @@ export function KanaTrainPage() {
     setOnlyWeak(value);
     resetTrainer();
   }, [setOnlyWeak, resetTrainer]);
+
+  const handleModeChange = useCallback((mode: KanaTrainingMode) => {
+    setTrainMode(mode);
+    resetTrainer();
+  }, [setTrainMode, resetTrainer]);
 
   const ModeComponent = KANA_MODE_COMPONENTS[trainMode];
 
@@ -86,16 +93,21 @@ export function KanaTrainPage() {
       <PracticeLayout
         aside={
           <>
-            <SessionCard heading={modeLabel} label={t.scripts[script]}>
-              <Link href="/kana" className="pg-btn pg-btn-ghost" data-testid="kana-train-exit">
+            <SessionCard heading={t.scripts[script]} label={groupsLabel}>
+              <Link href="/kana" className="pg-btn" data-testid="kana-train-exit">
                 <MaterialIcon name="arrow_back" size={18} />
                 {train.back}
               </Link>
-              <button type="button" onClick={openSettings} className="pg-btn pg-btn-sky" data-testid="kana-train-configure">
+              <button type="button" onClick={openSettings} className="pg-btn" data-testid="kana-train-configure">
                 <MaterialIcon name="tune" size={18} />
                 {train.configure}
               </button>
             </SessionCard>
+            <ModeSwitch
+              modes={KANA_MODES.map(mode => ({ id: mode, icon: KANA_MODE_ICONS[mode], title: t.modes[mode].label }))}
+              current={trainMode}
+              onPick={handleModeChange}
+            />
             <PingoTip>{practice.tips.kana}</PingoTip>
           </>
         }
@@ -106,7 +118,6 @@ export function KanaTrainPage() {
             { label: t.hub.title, href: '/kana' },
             { label: modeLabel },
           ]}
-          chips={[{ label: t.scripts[script], tone: 'red' }, { label: groupsLabel }]}
           title={modeLabel}
         />
 
@@ -133,7 +144,7 @@ export function KanaTrainPage() {
               onOnlyWeakChange={handleOnlyWeakChange}
             />
             {HINT_MODES.includes(trainMode) && (
-              <div className="border-t border-border pt-1">
+              <div className="border-t border-pg-line-2">
                 <SettingsToggleRow
                   icon="stylus"
                   label={train.romajiHint}

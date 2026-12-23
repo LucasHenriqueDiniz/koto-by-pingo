@@ -7,16 +7,13 @@ import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
 import type { Strings } from '../strings';
-import { LANDING_ASSETS } from '../constants/landingAssets';
-import type { Tone } from '../constants/tones';
+import { BoardScene } from '../components/notebook/HeaderScenes';
 
 const features: { id: keyof Strings['app']['signIn']['features']; icon: MaterialIconName }[] = [
   { id: 'adaptive', icon: 'bolt' },
   { id: 'progress', icon: 'emoji_events' },
   { id: 'listening', icon: 'hearing' },
 ];
-
-const FEATURE_TONES: Tone[] = ['beak', 'green', 'sky'];
 
 export function LoginPage() {
   const [, setLocation] = useLocation();
@@ -36,9 +33,9 @@ export function LoginPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* No app shell here: a bar with the way back and the brand, as on the family's sign-in. */}
-      <div className="border-b-2 border-pg-line bg-[var(--pg-bar)]">
-        <div className="max-w-6xl mx-auto h-16 px-5 lg:px-10 flex items-center justify-between gap-4">
-          <Link href="/" className="rounded-[14px]" aria-label={strings.common.nav.logoLabel(APP_NAME)}>
+      <div className="border-b border-pg-line-2 bg-[var(--pg-bar)]">
+        <div className="max-w-6xl mx-auto h-16 px-[var(--pg-gutter)] lg:px-10 flex items-center justify-between gap-4">
+          <Link href="/" className="rounded-xl" aria-label={strings.common.nav.logoLabel(APP_NAME)}>
             <BrandLogo />
           </Link>
           <Link href="/" className="pg-lesson-close" aria-label={t.back}>
@@ -47,34 +44,32 @@ export function LoginPage() {
         </div>
       </div>
 
-      <div className="flex-1 max-w-6xl w-full mx-auto px-5 lg:px-10 py-8 lg:py-14 grid lg:grid-cols-[minmax(0,1fr)_440px] gap-8 lg:gap-14 items-center">
-        {/* Pingo on his stage, and what an account adds. */}
-        <div className="grid gap-6 justify-items-center lg:justify-items-start text-center lg:text-left">
-          <div className="flex items-end gap-3">
-            <img src={LANDING_ASSETS.showing} alt="" width={640} height={640} className="w-28 lg:w-44 h-auto" />
-            <p className="relative mb-10 rounded-[20px] border-2 border-pg-line-2 bg-(--pg-surface) px-4 py-3 text-[16px] lg:text-[18px] font-black text-foreground shadow-[0_4px_0_var(--pg-line-2)] text-left">
+      <div className="flex-1 max-w-6xl w-full mx-auto px-[var(--pg-gutter)] lg:px-10 py-8 lg:py-14 grid lg:grid-cols-[minmax(0,1fr)_440px] gap-8 lg:gap-16 items-center">
+        {/* Pingo at his board, and what an account adds. */}
+        <div>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 border-b border-pg-line-2">
+            <p className="pb-5 text-[clamp(26px,4vw,46px)] font-black leading-[1.1] tracking-tight text-balance">
               {t.heroLine1}
               <br />
               {t.heroLine2}
             </p>
+            <BoardScene className="w-28 lg:w-52" />
           </div>
-          <p className="pg-lead max-w-[40ch]">{t.heroSubtitle}</p>
-          <ul className="grid gap-2.5 w-full max-w-md max-lg:hidden">
-            {features.map((f, i) => (
-              <li key={f.id} className="pg-card flex items-center gap-3 px-4 py-3" data-tone={FEATURE_TONES[i]}>
-                <span className="pg-icon-box size-10 rounded-xl">
-                  <MaterialIcon name={f.icon} filled size={22} />
-                </span>
-                <span className="text-[15px] font-extrabold text-foreground">{t.features[f.id]}</span>
+          <p className="pg-lead pt-5 max-w-[44ch]">{t.heroSubtitle}</p>
+          <ul className="mt-6 max-w-md max-lg:hidden">
+            {features.map(f => (
+              <li key={f.id} className="flex items-center gap-4 py-3 text-[17px]">
+                <MaterialIcon name={f.icon} size={26} className="text-pg-red-ink" />
+                {t.features[f.id]}
               </li>
             ))}
           </ul>
         </div>
 
-        {/* The account's form (Clerk on the web), in the family's card. */}
+        {/* The account's form (Clerk on the web). */}
         <div className="w-full max-w-md mx-auto grid gap-4 justify-items-center">
           <accounts.SignInForm />
-          <p className="text-[13px] font-semibold text-(--color-text-secondary) text-center max-w-xs">{t.optionalNote}</p>
+          <p className="text-[15px] text-(--color-text-secondary) text-center max-w-xs">{t.optionalNote}</p>
         </div>
       </div>
     </div>

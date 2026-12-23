@@ -1,14 +1,15 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { allKana } from '../data/kana';
 import type { KanaItem } from '../types/kana';
 import { getMasteredKana, getNeverSeenKana, getWeakKana, getKanaCharacterStats } from '../services/progress/progress.local';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import { KanaCharacterCard } from '../components/kana/KanaCharacterCard';
+import { KanaSquare } from '../components/notebook/KanaTable';
+import { useKanaMarks, type KanaMarks } from '../hooks/useKanaMarks';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdSlot } from '../components/ads/AdSlot';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
 
@@ -34,6 +35,8 @@ export function KanaReviewPage() {
   const neverSeenItems = useMemo(() => resolveItems(getNeverSeenKana(allIds)), [allIds]);
   const masteredItems = useMemo(() => resolveItems(getMasteredKana(allIds)), [allIds]);
 
+  const marks = useKanaMarks(allKana);
+
   const handlePracticeWeak = () => {
     setOnlyWeak(true);
     setLocation('/kana/treinar');
@@ -53,99 +56,60 @@ export function KanaReviewPage() {
 
       <KanaSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
 
-        <AdSlot slot="banner" />
-
-        <section className="pg-panel">
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div>
-              <h2 className="pg-panel-title">
-                {review.weakTitle}<span className="text-(--color-text-secondary) font-bold text-base"> ({weakItems.length})</span>
-              </h2>
-              <p className="text-[14px] font-semibold text-(--color-text-secondary) mt-1">
-                {review.weakRule}
-              </p>
-            </div>
-            {weakItems.length > 0 && (
-              <button
-                onClick={handlePracticeWeak}
-                className="pg-btn pg-btn-primary pg-btn-small flex-shrink-0"
-                data-testid="kana-review-practice-weak-btn"
-              >
-                <MaterialIcon name="bolt" filled size={16} />
-                {review.practiceNow}
-              </button>
-            )}
-          </div>
-          {weakItems.length === 0 ? (
-            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{review.weakEmpty}</p>
-          ) : (
-            <div className="flex flex-wrap gap-2.5">
-              {weakItems.slice(0, DISPLAY_LIMIT).map(item => {
-                const charStats = getKanaCharacterStats(item.id);
-                return (
-                  <div key={item.id} className="flex flex-col items-center gap-1">
-                    <KanaCharacterCard character={item.character} romaji={item.romaji} showRomaji size="xs" />
-                    <p className="text-[13px] font-black text-pg-red-ink tabular-nums">{charStats.accuracy}%</p>
-                  </div>
-                );
-              })}
-              {weakItems.length > DISPLAY_LIMIT && (
-                <div className="flex items-center justify-center text-[14px] font-extrabold text-(--color-text-secondary) px-3">
-                  +{weakItems.length - DISPLAY_LIMIT}{review.moreSuffix}
-                </div>
-              )}
-            </div>
-          )}
-        </section>
-
-        <section className="pg-panel">
-          <div>
-            <h2 className="pg-panel-title">
-              {review.neverSeenTitle}<span className="text-(--color-text-secondary) font-bold text-base"> ({neverSeenItems.length})</span>
-            </h2>
-            <p className="text-[14px] font-semibold text-(--color-text-secondary) mt-1">{review.neverSeenRule}</p>
-          </div>
-          {neverSeenItems.length === 0 ? (
-            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{review.neverSeenEmpty}</p>
-          ) : (
-            <div className="flex flex-wrap gap-2.5">
-              {neverSeenItems.slice(0, DISPLAY_LIMIT).map(item => (
-                <KanaCharacterCard key={item.id} character={item.character} romaji={item.romaji} showRomaji size="xs" />
-              ))}
-              {neverSeenItems.length > DISPLAY_LIMIT && (
-                <div className="flex items-center justify-center text-[14px] font-extrabold text-(--color-text-secondary) px-3">
-                  +{neverSeenItems.length - DISPLAY_LIMIT}{review.moreSuffix}
-                </div>
-              )}
-            </div>
-          )}
-        </section>
-
-        <section className="pg-panel">
-          <div>
-            <h2 className="pg-panel-title">
-              {review.masteredTitle}<span className="text-(--color-text-secondary) font-bold text-base"> ({masteredItems.length})</span>
-            </h2>
-            <p className="text-[14px] font-semibold text-(--color-text-secondary) mt-1">{review.masteredRule}</p>
-          </div>
-          {masteredItems.length === 0 ? (
-            <p className="text-[15px] font-semibold text-(--color-text-secondary)">{review.masteredEmpty}</p>
-          ) : (
-            <div className="flex flex-wrap gap-2.5">
-              {masteredItems.slice(0, DISPLAY_LIMIT).map(item => (
-                <KanaCharacterCard key={item.id} character={item.character} romaji={item.romaji} showRomaji size="xs" />
-              ))}
-              {masteredItems.length > DISPLAY_LIMIT && (
-                <div className="flex items-center justify-center text-[14px] font-extrabold text-(--color-text-secondary) px-3">
-                  +{masteredItems.length - DISPLAY_LIMIT}{review.moreSuffix}
-                </div>
-              )}
-            </div>
-          )}
-        </section>
+        <Section title={review.weakTitle} rule={review.weakRule} empty={review.weakEmpty} items={weakItems} marks={marks} accuracy>
+          <button onClick={handlePracticeWeak} type="button" className="pg-btn pg-btn-primary justify-self-start" data-testid="kana-review-practice-weak-btn">
+            {review.practiceNow}
+            <MaterialIcon name="arrow_forward" size={20} />
+          </button>
+        </Section>
+        <Section title={review.neverSeenTitle} rule={review.neverSeenRule} empty={review.neverSeenEmpty} items={neverSeenItems} marks={marks} />
+        <Section title={review.masteredTitle} rule={review.masteredRule} empty={review.masteredEmpty} items={masteredItems} marks={marks} />
+        <EndOfPageAd />
       </div>
     </div>
+  );
+}
+
+interface SectionProps {
+  title: string;
+  rule: string;
+  empty: string;
+  items: KanaItem[];
+  marks: KanaMarks;
+  /** How often each one was right, in the place of the reading. */
+  accuracy?: boolean;
+  /** What to do with them, when there are any. */
+  children?: ReactNode;
+}
+
+/** The kana in one state, as squares of the notebook. */
+function Section({ title, rule, empty, items, marks, accuracy = false, children }: SectionProps) {
+  const more = useStrings().kana.review.moreSuffix;
+  return (
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-4">
+      <div>
+        <h2 className="pg-section-title">
+          {title}<span className="font-hand text-pg-red-ink">({items.length})</span>
+        </h2>
+        <p className="text-(--color-text-secondary)">{rule}</p>
+      </div>
+      {items.length === 0 ? (
+        <p>{empty}</p>
+      ) : (
+        <ul className="nb-strip">
+          {items.slice(0, DISPLAY_LIMIT).map(item => (
+            <li key={item.id}>
+              <span className="nb-cell" data-state={marks[item.id].state} data-wide={[...item.character].length > 1 || undefined}>
+                <KanaSquare kana={item} mark={marks[item.id]} margin={accuracy ? <b className="text-pg-red-ink">{getKanaCharacterStats(item.id).accuracy}%</b> : undefined} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {items.length > DISPLAY_LIMIT && <p>+{items.length - DISPLAY_LIMIT}{more}</p>}
+      {items.length > 0 && children}
+    </section>
   );
 }

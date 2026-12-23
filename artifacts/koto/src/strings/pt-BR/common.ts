@@ -1,5 +1,7 @@
 /** The app shell: navigation, footer, the 404 page and messages shared by several pages. */
 export const common = {
+  /** The X of a dialog. */
+  close: 'Fechar',
   confirmLeaveSession:
     'Você tem um treino em andamento. Sair agora vai descartar o progresso desta sessão. Deseja continuar?',
   /** The same question when the session is stored as it goes: a mock exam. */
@@ -18,13 +20,9 @@ export const common = {
     settings: 'Configurações',
     signIn: 'Entrar',
     myAccount: 'Minha conta',
-    sidebarLabel: 'Navegação lateral',
-    expandMenu: 'Expandir menu',
-    collapseMenu: 'Recolher menu',
+    mainLabel: 'Navegação principal',
     /** The logo's link: "Pingo Japonês: página inicial". */
     logoLabel: (name: string) => `${name}: página inicial`,
-    /** The links to the other Pingo apps in the header. */
-    familyLabel: 'Outros apps Pingo',
     breadcrumbLabel: 'Você está aqui',
   },
   bottomNav: {

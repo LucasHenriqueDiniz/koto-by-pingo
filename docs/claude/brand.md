@@ -3,30 +3,39 @@
 - **Name:** "Pingo Japonês", one of the Pingo apps (`pingoestudos.com`). It was "Koto" until 2026-12-13 (D12).
   The name and the links to Pingo ENEM and Pingo CNH live in `src/constants/brand.ts`; a page title reads
   "<topic> · Pingo Japonês" (`utils/seo.ts`). The copyright line names "Pingo Estudos", as the family site does.
-- **Look:** the Pingo family's, as pingoestudos.com draws it (its `site.css` and `BRAND_GUIDELINES.md` in
-  `concursos-app`), since 2026-12-15. Light by default; dark is a choice in the settings, on the family app's
-  dark tokens. Below 1024px the site behaves like an app (brand bar, tab bar, one column); from 1024px like a
-  site (top bar, side navigation, several columns, footer).
-- **Logo:** Pingo's head on the brand red, the red word "Pingo" and the product in a black tag, "JAPONÊS"
-  (`<BrandLogo>`; `BRAND_WORD` and `BRAND_TAG` in `constants/brand.ts`), like "Pingo ENEM" and "Pingo CNH".
-  `<BrandMark>` is the head alone. The words are text, not part of the image, so a rename touches no artwork.
-- **Colours:** the family palette in `src/index.css`: red `#E11D2A` (the primary) and four tones, sky, green,
-  beak and grape, each with an edge, a wash, a line and an ink (`bg-pg-sky-wash`, `text-pg-green-ink`...; inside
-  `data-tone="…"` they are `var(--tone)`, `var(--tone-wash)`...). Use the tokens, not the hex.
-- **Building blocks:** the family's, as classes in `src/index.css`: `pg-btn` (chunky, with `pg-btn-primary`,
-  `-sky`, `-success`, `-danger`, `-ghost`, `-small`, `-xl`, `-block`), `pg-panel`, `pg-card`, `pg-card-link`, `pg-tile`, `pg-chip`,
-  `pg-icon-box`, `pg-progress`, `pg-ring`, `pg-hero`, `pg-crumbs`, and the type `pg-h1`, `pg-h2`, `pg-lead`,
-  `pg-eyebrow`. A page's top is `<PageHeader>` (breadcrumbs, title, lead, sticker). The page bodies are
-  `pg-hub` (with its rail), `pg-page` and `pg-legal` (via `<EditorialPage>`); section tabs are `pg-dashnav`,
-  long text `pg-prose`, an empty page `pg-empty` (`docs/claude/patterns.md`, "Pages").
-- **Practice screens:** the family's question page, ported from pingoestudos.com: `pg-qlayout` (the question
-  and, from 1024px, a 320px rail), `pg-statement`, `pg-option` (a key letter, the text and a mark: `data-mark`
-  selected, correct, wrong or faded), `pg-answer-bar` (the bar at the bottom, green or red with `data-state`),
-  `pg-feedback`, `pg-explain`, `pg-tip` ("Dica do Pingo"), `pg-lessonbar` (a phone session's bar) and
-  `pg-progress-card`. Build a screen from `components/practice/`, not from the classes by hand
-  (`docs/claude/patterns.md`, "Practice screens").
-- **Fonts:** `Nunito` for everything, served from `public/fonts/` like the family serves it (variable, 200 to
-  1000; body 500, titles 900), and `Noto Sans JP` for Japanese text (`font-japanese`).
+- **Look:** a Japanese school notebook (December 2026): off-white paper, black ink, rose ruling and one red, the
+  stamp's. Every kana sits in its square with a dotted cross and its reading in the margin; Pingo's stamp marks
+  what is mastered, a folded red corner what is to review, and the footer is the notebook's red cover. Green is
+  only for a right answer. Light by default; dark is a choice in the settings. Below 1024px the site behaves like
+  an app (brand bar, tab bar, one column); from 1024px like a site (navigation on top, several columns, footer).
+- **Logo:** Pingo's head on the brand red, the red word "Pingo" in the family's Nunito (a 1 KB font with those five
+  letters) and "Japonês" in the notebook's hand (`<BrandLogo>`; `BRAND_WORD` and `BRAND_TAG` in
+  `constants/brand.ts`). `<BrandMark>` is the head alone. The words are text, so a rename touches no artwork.
+- **Colours:** in `src/index.css`: red `#E11D2A`, ink, paper, the ruling (`--pg-line-2`) and green. The family's
+  other tones (sky, beak, grape) still exist as tokens, all of them ink here, so a page with an old `data-tone`
+  brings no second colour in. Use the tokens, not the hex.
+- **Building blocks**, as classes in `src/index.css`:
+  - the page: `pg-btn` (a key with a thick edge: `pg-btn-primary`, `-success`, `-small`, `-xl`, `-block`), `pg-link`,
+    `pg-key` (one icon), `pg-ruled` (a list ruled like the page), `pg-chip`, `pg-fold`, `pg-skeleton`, and the type
+    `pg-h1`, `pg-h2`, `pg-section-title`, `pg-lead`. There is no card: a section is open on the page, with a line
+    over or under it, and its numbers go in a `<Figures>`;
+  - the notebook, `nb-*`: `nb-cell` and `nb-square` (a kana in its square, `data-state` new, learning, weak or
+    mastered), `nb-table`, `nb-strip`, `nb-card` (the path's stamp card), `nb-paper` (the square to write in), `nb-sheet`
+    (the reading sheet), `nb-word`, `nb-stamp`, `nb-index` (a list of places beside a text), `nb-choice` (one way to
+    choose), `nb-cover` (a guide's cover). Their components are in `components/notebook/`. The stamp goes in the
+    margin of a square, never over the kana;
+  - what moves by itself (the squares that write themselves, the board and the answer sheet in a header, the kana
+    leaving the footer's notebook) goes through `hooks/usePassiveLoop.ts`: only on screen, a set number of times and
+    never with reduced motion. One to a page.
+- **Practice screens:** `nb-ask` (the kana or the word on squared paper, its reading to fill in, and the answers
+  beside it: `components/practice/Ask.tsx`), `nb-flip` (a study card), `nb-canvas` (a square to draw in), `pg-qlayout` (the question and, from 1024px, a 320px rail), `pg-statement`, `pg-option` (a key
+  letter, the text and a mark: `data-mark` selected, correct, wrong or faded), `pg-answer-bar` (green or red with
+  `data-state`), `pg-feedback`, `pg-explain`, `pg-tip`, `pg-lessonbar` and `pg-progress-card`. Build a screen from
+  `components/practice/`, not from the classes by hand (`docs/claude/patterns.md`, "Practice screens").
+- **Fonts**, all under the OFL: `Zen Kaku Gothic New` (500, 700, 900) for the interface and `Klee One`, the hand of
+  Japanese school books, for every kana and kanji (`font-japanese`) and the labels written on the page
+  (`font-hand`). They are served from `public/fonts/`, cut to what the site draws; the kanji come from
+  `src/fonts.kanji.css`, a file per slice, fetched when a page has one of its characters.
 - **Mascot:** Pingo, the sticker penguin that every Pingo app uses since 2026-12-15. The canonical drawings are
   in the `concursos-app` repo, `public/site/art/`, live on pingoestudos.com: a navy body (about `#2D2F48`), a
   rounded tuft of 3 or 4 locks, a white face mask, pink cheeks, an orange beak and feet, a thick navy line and a
@@ -38,6 +47,7 @@
 |---|---|
 | `public/pingo-{laptop,hiragana,celebrate,showing,writing}.webp` | The poses (`constants/landingAssets.ts`): `celebrate` on the landing's hero, `laptop` on the home, `hiragana` on the path, `writing` on the footer's hill |
 | `public/pingo-{celebrate,crying,happy}-360.webp` | The family's small stickers (`constants/stickers.ts`, `<Sticker>`): `celebrate` after a right answer and a finished round, `crying` after a wrong one, `happy` beside "Dica do Pingo". Copied from `concursos-app`, `public/site/` |
+| `public/pingo-stamp.webp` | The red stamp of a mastered kana, a finished step and a day of practice (`<Stamp>`) |
 | `public/pingo-logo-96.webp` | The head in the logo of the top bar and the footer: the family header's own file (`concursos-app`, `public/site/pingo-icon-96.webp`), so the logo is the same as on pingoestudos.com |
 | `public/pingo-icon-128.webp` | The mark alone (`<BrandMark>`) on the About and sign-in pages, drawn for the favicon in PR #46 on the old red |
 | `public/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | The browser and home-screen icons |

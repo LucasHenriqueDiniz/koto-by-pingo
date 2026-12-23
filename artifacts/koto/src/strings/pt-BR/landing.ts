@@ -30,6 +30,36 @@ export const landing = {
       exams: 'Simulados JLPT',
     },
   },
+  /** The hero's invitation: hear, read and write あ before anything else. */
+  invite: {
+    question: 'Qual é o som dele?',
+    /** After a wrong pick, which is the sound of another kana: "“i” é o som do い. Tente outro." */
+    wrong: (romaji: string, kana: string) => `“${romaji}” é o som do ${kana}. Tente outro.`,
+    right: 'Isso! あ se lê “a”.',
+    write: 'Agora escreva o あ',
+    wrote: 'Você leu e escreveu seu primeiro hiragana. O caderno guardou a sua letra.',
+    goOn: 'Continuar com o い',
+    toLesson: 'Ir para a lição',
+    replay: 'Ver os traços de novo',
+  },
+  pathStart: {
+    title: 'A trilha começa aqui',
+    text: (steps: number) => `O nível 0 ensina a ler hiragana e katakana em ${steps} passos. Siga na ordem ou pule para onde quiser.`,
+    start: 'Começar pelo あ',
+    kana: (count: number) => `${count} kana`,
+    all: (steps: number) => `Ver os ${steps} passos da trilha`,
+  },
+  levels: {
+    title: 'Do zero ao JLPT N1',
+    text: 'Já sabe um pouco de japonês?',
+    placement: 'Faça o teste de nivelamento',
+    steps: (count: number) => `${count} passos`,
+  },
+  words: {
+    title: 'Depois do kana, as palavras',
+    text: 'A leitura vai na margem ao lado, no kana que você acabou de treinar. Toque para ouvir.',
+    open: 'Abrir o vocabulário',
+  },
   howItWorks: {
     title: 'Como funciona',
     subtitle: 'Três passos simples para começar sua jornada no japonês',
@@ -49,13 +79,6 @@ export const landing = {
     },
   },
   lessonDemo: {
-    title: 'Assim funciona uma lição',
-    subtitle: 'Interface limpa pensada para você aprender de verdade',
-    questionCount: 'Pergunta 1 / 10',
-    prompt: 'Qual é o som?',
-    hint: 'Pressione a resposta correta',
-    score: '5 certas de 6',
-    accuracy: '83% de precisão',
     modes: {
       quiz: { title: 'Quiz Rápido', description: '4 opções de resposta' },
       typing: { title: 'Typing', description: 'Digite o romaji' },
@@ -63,9 +86,6 @@ export const landing = {
     },
   },
   learningPath: {
-    title: 'Comece pelo essencial',
-    subtitle: 'Aprenda os fundamentos do japonês',
-    imageAlt: 'Pingo estudando com cartão de hiragana',
     kana: {
       title: 'Hiragana & Katakana',
       description: 'Os dois scripts fundamentais do japonês',
@@ -97,10 +117,7 @@ export const landing = {
   },
   gamification: {
     title: 'Progresso visível para você continuar voltando',
-    hiraganaMastered: '71% de hiragana dominado',
     reviewTitle: 'Para revisar: os caracteres que você mais erra',
-    imageAlt: 'Pingo celebrando com medalha e confete',
-    closing: 'Seu progresso te espera. Comece hoje mesmo.',
   },
   features: {
     title: 'Por que escolher o Pingo Japonês',

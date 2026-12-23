@@ -5,6 +5,7 @@ import { readingOptions } from '../../utils/words';
 import { recordWordAttempt } from '../../services/progress/progress.local';
 import { ChoiceList } from '../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../practice/AnswerBar';
+import { Ask } from '../practice/Ask';
 import { SessionStats } from '../practice/SessionStats';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { meaningIn } from '../../strings/locale';
@@ -58,24 +59,24 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
 
   return (
     <div className="grid gap-[18px]">
-      <div className="pg-statement grid justify-items-center gap-2 py-6 lg:py-8 text-center" data-testid="word-selection-question">
-        <span key={current.id} lang="ja" className="font-japanese text-6xl leading-tight animate-in fade-in zoom-in-95 duration-200">
-          {current.japanese}
-        </span>
-        {showTranslationHint && (
-          <span className="pg-chip">{meaningIn(current, locale)}</span>
-        )}
-      </div>
-
-      <ChoiceList
-        legend={t.session.readingQuestion}
-        choices={options.map(option => ({ id: option, label: option, 'data-testid': `word-selection-option-${option}` }))}
-        selectedId={selected}
-        correctId={current.romaji}
-        onPick={handleSelect}
-        bodyClassName="font-mono text-lg"
-        compact
-      />
+      <Ask
+        text={current.japanese}
+        note={showTranslationHint ? meaningIn(current, locale) : undefined}
+        answer={showTranslationHint ? `${current.romaji} · ${meaningIn(current, locale)}` : current.romaji}
+        outcome={outcome}
+        data-testid="word-selection-question"
+      >
+        {showTranslationHint && <span className="sr-only">{meaningIn(current, locale)}</span>}
+        <ChoiceList
+          legend={t.session.readingQuestion}
+          choices={options.map(option => ({ id: option, label: option, 'data-testid': `word-selection-option-${option}` }))}
+          selectedId={selected}
+          correctId={current.romaji}
+          onPick={handleSelect}
+          bodyClassName="font-hand text-[22px]"
+          compact
+        />
+      </Ask>
 
       <AnswerBar
         outcome={outcome}
@@ -84,7 +85,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
         message={
           outcome === 'wrong' ? (
             <>
-              {t.session.correctReadingWas} <span className="font-mono">{current.romaji}</span> (<span lang="ja" className="font-japanese">{current.kana}</span>).
+              {t.session.correctReadingWas} {current.romaji} (<span lang="ja" className="font-japanese">{current.kana}</span>).
             </>
           ) : (
             p.correctMessage

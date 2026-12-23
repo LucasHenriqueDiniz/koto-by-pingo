@@ -1,17 +1,8 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { PageHeader } from './PageHeader';
+import type { PoseName } from './Pose';
 import { useStrings } from '../../contexts/LocaleContext';
-
-/** The anchor of a section, from its title: "3. Conta opcional (Clerk)" → "conta-opcional-clerk". */
-function sectionId(title: string): string {
-  return title
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/^\d+\.\s*/, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
+import { sectionId } from '../../utils/sectionId';
 
 interface EditorialSectionProps {
   title: string;
@@ -31,7 +22,7 @@ export function EditorialSection({ title, children }: EditorialSectionProps) {
 interface EditorialPageProps {
   title: string;
   description?: string;
-  art?: string;
+  art?: PoseName;
   /** The `EditorialSection`s; any other child goes between them as it is, without a TOC entry. */
   children: ReactNode;
 }
@@ -51,7 +42,7 @@ export function EditorialPage({ title, description, art, children }: EditorialPa
   return (
     <div>
       <PageHeader title={title} description={description} art={art} crumbs={[{ label: t.nav.home, href: '/' }, { label: title }]} />
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
         {withToc ? (
           <div className="pg-legal">
             <nav className="pg-toc" aria-label={t.editorial.tocLabel}>

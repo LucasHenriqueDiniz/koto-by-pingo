@@ -1,37 +1,32 @@
 import { useState } from 'react';
-import { Link } from 'wouter';
 import { kanji } from '../data/kanji';
-import { vocabulary } from '../data/vocabulary';
-import type { KanjiExampleWord, KanjiItem } from '../types/kanji';
+import { exampleOf } from '../data/kanjiExamples';
+import type { KanjiItem } from '../types/kanji';
+import { KanjiDialog } from '../components/kanji/KanjiDialog';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
-import { KanaStrokeViewer } from '../components/kana/KanaStrokeViewer';
+import { tiltOf } from '../components/notebook/KanaTable';
+import { Stamp } from '../components/notebook/Stamp';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdSlot } from '../components/ads/AdSlot';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
+import { useKanjiMarks } from '../hooks/useKanjiMarks';
 import { HubGuide } from '../components/content/HubGuide';
 import { JlptListLinks } from '../components/content/JlptListLinks';
 import { HUB_GUIDES } from '../data/hubGuides';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { meaningIn } from '../strings/locale';
 
-function resolveExample(item: KanjiItem): KanjiExampleWord | undefined {
-  if (item.exampleWordIds?.length) {
-    const word = vocabulary.find(w => w.id === item.exampleWordIds![0]);
-    if (word) return { japanese: word.japanese, reading: word.kana, meaningPt: word.meaningPt, meaningEn: word.meaningEn };
-  }
-  return item.examples?.[0];
-}
+const LEVELS = Array.from(new Set(kanji.map(k => k.jlptLevel))).map(level => ({ level, items: kanji.filter(k => k.jlptLevel === level) }));
 
+/** The first kanji as a dictionary: the square at the left, the meaning, the reading and a word at its side. A tap opens it, to write. */
 export function KanjiLearnPage() {
-  const [strokeItem, setStrokeItem] = useState<KanjiItem | null>(null);
+  const [picked, setPicked] = useState<KanjiItem | null>(null);
   const strings = useStrings();
   const learn = strings.kanji.learn;
   const { locale } = useLocale();
+  const marks = useKanjiMarks(kanji);
 
   usePageSEO(learn.seoTitle, learn.seoDescription);
-
-  const levels = Array.from(new Set(kanji.map(k => k.jlptLevel)));
 
   return (
     <div>
@@ -47,76 +42,51 @@ export function KanjiLearnPage() {
 
       <KanjiSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
-
-        <AdSlot slot="banner" />
-
-        {levels.map(level => (
-          <section key={level} className="pg-panel">
-            <h2 className="pg-panel-title">{level}</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-              {kanji.filter(item => item.jlptLevel === level).map(item => {
-                const example = resolveExample(item);
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
+        {LEVELS.map(({ level, items }) => (
+          <section key={level} className="grid grid-cols-[minmax(0,1fr)] gap-4">
+            <h2 className="pg-section-title">{level}</h2>
+            <ul className="nb-entries">
+              {items.map(item => {
+                const example = exampleOf(item);
+                const state = marks[item.id].state;
                 return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setStrokeItem(item)}
-                    className="pg-card-link flex flex-col items-center gap-1 p-3 mb-1"
-                    data-testid={`kanji-learn-card-${item.id}`}
-                    title={learn.cardTitle}
-                  >
-                    <span className="text-4xl font-medium font-japanese">
-                      {item.character}
-                    </span>
-                    <span className="text-[14px] font-black text-foreground text-center">{meaningIn(item, locale)}</span>
-                    <span className="text-[12px] font-bold text-pg-sky-ink font-japanese text-center">
-                      {item.onyomi[0] ?? item.kunyomi[0] ?? ''}
-                    </span>
-                    {example && (
-                      <p className="text-[12px] font-semibold text-(--color-text-secondary) text-center leading-tight">
-                        <span className="font-japanese">{example.japanese}</span>
-                        {' · '}{meaningIn(example, locale)}
-                      </p>
-                    )}
-                  </button>
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => setPicked(item)}
+                      className="nb-entry"
+                      data-state={state}
+                      data-testid={`kanji-learn-card-${item.id}`}
+                      title={learn.cardTitle}
+                    >
+                      <span lang="ja" className="nb-square">{item.character}</span>
+                      <span className="nb-entry-text">
+                        <strong>{meaningIn(item, locale)}</strong>
+                        <span lang="ja" className="font-japanese text-[15.5px] text-pg-red-ink">{item.onyomi[0] ?? item.kunyomi[0] ?? ''}</span>
+                        {example && (
+                          <span className="text-[15px] text-(--color-text-secondary)">
+                            <span lang="ja" className="font-japanese text-foreground">{example.japanese}</span>
+                            {' · '}{meaningIn(example, locale)}
+                          </span>
+                        )}
+                      </span>
+                      {state === 'mastered' && <Stamp tilt={tiltOf(item.character)} className="w-8 h-auto mr-2.5" />}
+                    </button>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </section>
         ))}
 
         <JlptListLinks />
 
         <HubGuide guide={HUB_GUIDES.kanjiLearn} />
+        <EndOfPageAd />
       </div>
 
-      <Dialog open={!!strokeItem} onOpenChange={open => { if (!open) setStrokeItem(null); }}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }} className="text-2xl">
-                {strokeItem?.character}
-              </span>
-              {learn.strokeOrder}
-            </DialogTitle>
-            <DialogDescription>
-              {strokeItem
-                ? `${meaningIn(strokeItem, locale)} — on: ${strokeItem.onyomi.join(', ') || '—'} · kun: ${strokeItem.kunyomi.join(', ') || '—'}`
-                : learn.strokeOrderHint}
-            </DialogDescription>
-          </DialogHeader>
-          {strokeItem && <KanaStrokeViewer character={strokeItem.character} />}
-          {strokeItem && (
-            <Link
-              href="/kanji/treinar"
-              className="pg-btn pg-btn-sky pg-btn-small pg-btn-block mt-1"
-            >
-              {learn.practiceThis}
-            </Link>
-          )}
-        </DialogContent>
-      </Dialog>
+      <KanjiDialog kanji={picked} onClose={() => setPicked(null)} />
     </div>
   );
 }

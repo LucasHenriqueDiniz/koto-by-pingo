@@ -1,23 +1,24 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useParams } from 'wouter';
 import { PageHeader } from '../components/ui/PageHeader';
+import { Figures } from '../components/ui/Figures';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
 import { SessionBar } from '../components/practice/SessionBar';
 import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
+import { Ask, AskSheet, Squares } from '../components/practice/Ask';
 import { ChoiceList } from '../components/practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../components/practice/AnswerBar';
 import { Sticker } from '../components/practice/Sticker';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useJlptList } from '../hooks/useJlptList';
-import type { Tone } from '../constants/tones';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { useSpeak } from '../hooks/useSpeak';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
 import { meaningIn, type Locale } from '../strings/locale';
 import { shuffle } from '../utils/scoring';
-import { answerCard, dateKey, deckStats, dueCards, newCard, unseenCards, type ReviewCard } from '../services/review/leitner';
+import { INTERVAL_DAYS, answerCard, boxCounts, dateKey, deckStats, dueCards, newCard, unseenCards, type ReviewCard } from '../services/review/leitner';
 import { getReviewCards, kanjiCardId, saveReviewCards, wordCardId } from '../services/review/review.local';
 import { saveSession } from '../services/progress/progress.local';
 import type { JlptListData } from '../types/jlpt';
@@ -79,23 +80,26 @@ function SpeakButton({ text, label }: { text: string; label: string }) {
     <button
       type="button"
       onClick={() => speak(text, 0.85)}
-      className="w-11 h-11 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:brightness-95 transition"
+      className="pg-key"
       aria-label={label}
     >
-      <MaterialIcon name="volume_up" size={22} />
+      <MaterialIcon name="volume_up" size={26} />
     </button>
   );
 }
 
 function CardFace({ item }: { item: StudyItem }) {
   const t = useStrings().jlpt.study;
+  const count = Array.from(item.front).length;
   return (
-    <div className="grid justify-items-center gap-1.5 text-center">
-      <p lang="ja" className="font-japanese text-6xl leading-tight text-foreground">{item.front}</p>
-      {item.reading && <p lang="ja" className="font-japanese text-lg font-bold text-(--color-text-secondary)">{item.reading}</p>}
-      {item.romaji && <p className="text-sm font-bold font-mono text-(--color-text-secondary)">{item.romaji}</p>}
-      <p className="text-xl font-black text-pg-sky-ink">{item.meaning}</p>
-      <div className="pt-1">
+    <div className="nb-ask" data-card data-long={count > 2 || undefined}>
+      <AskSheet count={count} outcome={null} answer={null} note={item.reading ? <span lang="ja">{item.reading}</span> : item.romaji}>
+        <Squares text={item.front} />
+      </AskSheet>
+      <div className="grid gap-1 content-center justify-items-center text-center md:justify-items-start md:text-left">
+        {item.reading && <p lang="ja" className="sr-only">{item.reading}</p>}
+        <p className="text-[28px] lg:text-[38px] font-black leading-tight text-balance">{item.meaning}</p>
+        {item.romaji && <p className="font-hand text-[24px] text-(--color-text-secondary)">{item.romaji}</p>}
         <SpeakButton text={item.speak} label={t.listen(item.front)} />
       </div>
     </div>
@@ -132,7 +136,7 @@ function StudyFrame({
         aside={
           <>
             <SessionCard heading={title} label={t.count(progress.current, progress.total)} progress={progress}>
-              <button type="button" onClick={onQuit} className="pg-btn pg-btn-ghost" data-testid="study-quit">
+              <button type="button" onClick={onQuit} className="pg-btn" data-testid="study-quit">
                 <MaterialIcon name="close" size={18} />
                 {t.quit}
               </button>
@@ -156,9 +160,7 @@ function ShowCards({ title, items, onDone, onQuit }: { title: string; items: Stu
   return (
     <StudyFrame title={title} topic={t.showTitle} progress={{ current: index + 1, total: items.length }} onQuit={onQuit}>
       <div className="grid gap-[18px]" data-testid="study-show">
-        <div key={items[index].id} className="pg-statement py-8 animate-in fade-in duration-200">
-          <CardFace item={items[index]} />
-        </div>
+        <CardFace key={items[index].id} item={items[index]} />
         <AnswerBar outcome={null} hint={t.count(index + 1, items.length)}>
           <button
             type="button"
@@ -237,24 +239,29 @@ function QuizRound({
   return (
     <StudyFrame title={title} topic={t.decks[deck]} progress={{ current: done, total: items.length }} onQuit={onQuit}>
       <div className="grid gap-[18px]" data-testid="study-quiz">
-        <div className="pg-statement py-6 lg:py-8">
-          {selected === null ? (
-            <p key={`${item.id}-${index}`} lang="ja" className="font-japanese text-6xl leading-tight text-foreground text-center animate-in fade-in zoom-in-95 duration-200">
-              {item.front}
-            </p>
-          ) : (
-            <CardFace item={item} />
-          )}
-        </div>
-
-        <ChoiceList
+        <Ask
           key={`${item.id}-${index}`}
-          legend={deck === 'words' ? t.questionWord : t.questionKanji}
-          choices={options.map(option => ({ id: option, label: option, 'data-testid': 'study-option' }))}
-          selectedId={selected}
-          correctId={item.meaning}
-          onPick={choose}
-        />
+          text={item.front}
+          answer={item.reading ? <span lang="ja">{item.reading}</span> : item.romaji}
+          outcome={outcome}
+        >
+          <div className="grid gap-2">
+            <ChoiceList
+              legend={deck === 'words' ? t.questionWord : t.questionKanji}
+              choices={options.map(option => ({ id: option, label: option, 'data-testid': 'study-option' }))}
+              selectedId={selected}
+              correctId={item.meaning}
+              onPick={choose}
+            />
+            {selected !== null && (
+              <div className="flex items-center gap-2">
+                <SpeakButton text={item.speak} label={t.listen(item.front)} />
+                {item.reading && <span lang="ja" className="font-japanese text-xl">{item.reading}</span>}
+                {item.romaji && <span className="font-hand text-[21px] text-(--color-text-secondary)">{item.romaji}</span>}
+              </div>
+            )}
+          </div>
+        </Ask>
 
         <AnswerBar
           outcome={outcome}
@@ -305,7 +312,7 @@ export function JlptStudyPage() {
 
   if (!level || !summary) {
     return (
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center grid gap-3 justify-items-center">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 py-16 text-center grid gap-3 justify-items-center">
         <h1 className="pg-h2">{strings.list.notFoundTitle}</h1>
         <p className="pg-lead">{strings.list.notFoundBody}</p>
       </div>
@@ -336,13 +343,16 @@ export function JlptStudyPage() {
   if (!data) {
     body = failed ? (
       <div className="py-12 text-center grid gap-3 justify-items-center">
-        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{strings.list.loadError}</p>
-        <button type="button" onClick={retry} className="pg-btn pg-btn-sky pg-btn-small">
+        <p className="text-(--color-text-secondary)">{strings.list.loadError}</p>
+        <button type="button" onClick={retry} className="pg-btn">
           {strings.list.retry}
         </button>
       </div>
     ) : (
-      <p className="py-12 text-center text-[15px] font-semibold text-(--color-text-secondary)" role="status">{strings.list.loading}</p>
+      <div role="status" aria-label={strings.list.loading} className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-5"><span className="pg-skeleton h-9 w-1/2" /><span className="pg-skeleton h-9" /><span className="pg-skeleton h-14 w-3/5" /></div>
+        <span className="pg-skeleton h-48" />
+      </div>
     );
   } else if (phase.kind === 'show') {
     return (
@@ -367,90 +377,97 @@ export function JlptStudyPage() {
     );
   } else if (phase.kind === 'done') {
     body = (
-      <section className="pg-panel justify-items-center text-center" data-testid="study-done">
-        <Sticker pose="celebrate" className="w-24 h-auto" />
-        <h2 className="pg-panel-title">{t.doneTitle}</h2>
-        <p className="text-lg font-black text-pg-green-ink">{t.doneScore(phase.right, phase.total)}</p>
-        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{phase.learning ? t.doneNextLearn : t.doneNext}</p>
-        <button
-          type="button"
-          onClick={() => setPhase({ kind: 'overview' })}
-          className="pg-btn pg-btn-primary"
-          data-testid="study-again"
-        >
-          {t.again}
-        </button>
+      <section className="grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-9 items-center" data-testid="study-done">
+        <Sticker pose="celebrate" className="w-36 lg:w-48 h-auto max-sm:mx-auto" />
+        <div className="grid gap-3 justify-items-start">
+          <h2 className="pg-h2">{t.doneTitle}</h2>
+          <p className="nb-score" aria-hidden="true">{phase.right}<small>/{phase.total}</small></p>
+          <p className="font-bold">{t.doneScore(phase.right, phase.total)}</p>
+          <p className="text-(--color-text-secondary)">{phase.learning ? t.doneNextLearn : t.doneNext}</p>
+          <button type="button" onClick={() => setPhase({ kind: 'overview' })} className="pg-btn pg-btn-primary mt-1" data-testid="study-again">
+            {t.again}
+          </button>
+        </div>
       </section>
     );
   } else {
-    const statItems: [string, number, Tone | undefined][] = [
-      [t.stats.learned, stats.learned, 'green'],
-      [t.stats.started, stats.started, 'sky'],
-      [t.stats.due, stats.due, 'beak'],
-      [t.stats.unseen, stats.total - stats.started, undefined],
-    ];
+    const boxes = boxCounts(cards, ids);
+    const fullest = Math.max(1, ...boxes);
     body = (
-      <section className="pg-panel" aria-labelledby="study-deck-title">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="study-deck-title" className="pg-panel-title">
-            <MaterialIcon name="style" filled size={26} className="text-pg-grape" />
-            {t.decks[deck]}
-          </h2>
-        <div role="tablist" className="flex gap-2">
-          {(['words', 'kanji'] as const).map(id => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={deck === id}
-              onClick={() => setDeck(id)}
-              className="pg-chip whitespace-nowrap"
-              data-testid={`study-deck-${id}`}
-            >
-              {t.decks[id]}
-            </button>
-          ))}
-        </div>
-        </div>
-
-        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          {statItems.map(([name, value, tone]) => (
-            <div key={name} className="pg-tile" data-tone={tone}>
-              <dd className="order-1 text-[24px] font-black leading-tight tabular-nums text-(--tone-ink,inherit)">{value}</dd>
-              <dt className="order-2 text-[12px] font-extrabold text-(--color-text-secondary)">{name}</dt>
+      <div className="grid gap-11 lg:grid-cols-2 lg:gap-16 items-start">
+        <section className="grid gap-6" aria-labelledby="study-deck-title">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="study-deck-title" className="pg-section-title">{t.decks[deck]}</h2>
+            <div role="tablist" className="flex gap-2">
+              {(['words', 'kanji'] as const).map(id => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={deck === id}
+                  onClick={() => setDeck(id)}
+                  className="pg-chip whitespace-nowrap"
+                  data-testid={`study-deck-${id}`}
+                >
+                  {t.decks[id]}
+                </button>
+              ))}
             </div>
-          ))}
-        </dl>
+          </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            type="button"
-            disabled={due.length === 0}
-            onClick={() => setPhase({ kind: 'quiz', items: pick(due), startedAt: new Date().toISOString(), learning: false })}
-            className="pg-btn pg-btn-primary"
-            data-testid="study-review"
-          >
-            {t.review(due.length)}
-          </button>
-          {fresh.length > 0 ? (
+          <Figures
+            items={[
+              { value: stats.learned, label: t.stats.learned },
+              { value: stats.started, label: t.stats.started },
+              { value: stats.due, label: t.stats.due },
+              { value: stats.total - stats.started, label: t.stats.unseen },
+            ]}
+          />
+
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
               type="button"
-              onClick={() => setPhase({ kind: 'show', items: pick(fresh) })}
-              className="pg-btn pg-btn-sky"
-              data-testid="study-learn"
+              disabled={due.length === 0}
+              onClick={() => setPhase({ kind: 'quiz', items: pick(due), startedAt: new Date().toISOString(), learning: false })}
+              className={`pg-btn ${due.length > 0 ? 'pg-btn-primary' : ''}`}
+              data-testid="study-review"
             >
-              {t.learnNew(fresh.length)}
+              {t.review(due.length)}
             </button>
-          ) : (
-            <p className="text-[15px] font-semibold text-(--color-text-secondary) self-center">{t.allStarted}</p>
-          )}
-        </div>
+            {fresh.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setPhase({ kind: 'show', items: pick(fresh) })}
+                className={`pg-btn ${due.length > 0 ? '' : 'pg-btn-primary'}`}
+                data-testid="study-learn"
+              >
+                {t.learnNew(fresh.length)}
+              </button>
+            ) : (
+              <p className="text-(--color-text-secondary) self-center">{t.allStarted}</p>
+            )}
+          </div>
+        </section>
 
-        <div className="grid gap-2 rounded-[18px] border-2 border-pg-line bg-pg-ice p-4 text-[15px] font-medium text-(--color-text-secondary) leading-relaxed">
-          <p>{t.howItWorks}</p>
-          <p>{t.localOnly}</p>
-        </div>
-      </section>
+        <section className="grid gap-4" aria-labelledby="study-boxes">
+          <h2 id="study-boxes" className="pg-section-title">{t.boxesTitle}</h2>
+          <ol className="nb-table" style={{ '--cols': boxes.length } as CSSProperties}>
+            {boxes.map((count, i) => (
+              <li key={i}>
+                <span className="nb-cell" aria-label={t.boxLabel(count, INTERVAL_DAYS[i + 1])} role="img">
+                  <span className="nb-square nb-square-plain overflow-hidden">
+                    <span className="absolute inset-x-0 bottom-0 bg-pg-red-wash border-t border-pg-red-line transition-[height] duration-500" style={{ height: count > 0 ? `${20 + (count / fullest) * 80}%` : 0 }} hidden={count === 0} />
+                    <span className={`relative font-hand text-[clamp(20px,5vw,30px)] leading-none ${count > 0 ? 'text-pg-red-ink' : 'text-(--color-text-secondary)'}`}>{count}</span>
+                  </span>
+                  <span className="nb-reading">{t.days(INTERVAL_DAYS[i + 1])}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="leading-relaxed">{t.howItWorks}</p>
+          <p className="text-(--color-text-secondary)">{t.localOnly}</p>
+        </section>
+      </div>
     );
   }
 
@@ -466,12 +483,9 @@ export function JlptStudyPage() {
           { label: strings.list.studyLink },
         ]}
       />
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page pg-page-narrow">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
         {body}
-        <Link href={`/vocabulario/jlpt/${level}`} className="pg-chip hover:border-pg-sky-line w-fit">
-          <MaterialIcon name="list_alt" size={16} />
-          {t.backToList(label)}
-        </Link>
+        <Link href={`/vocabulario/jlpt/${level}`} className="pg-link justify-self-start">{t.backToList(label)}</Link>
         <JlptDataCredit />
       </div>
     </div>

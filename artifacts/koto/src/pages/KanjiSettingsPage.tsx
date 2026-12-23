@@ -34,10 +34,10 @@ export function KanjiSettingsPage() {
 
       <KanjiSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page pg-page-narrow">
-
-        <section className="pg-panel">
-          <h2 className="pg-panel-title">{settings.levelAndFilters}</h2>
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-11 lg:grid-cols-2 lg:gap-16 items-start">
+        <section className="nb-column grid gap-5">
+          <h2 className="pg-section-title">{settings.levelAndFilters}</h2>
           <div>
             <p className="pg-label mb-2">{filters.jlptLevel}</p>
             <div className="flex flex-wrap gap-2">
@@ -55,22 +55,23 @@ export function KanjiSettingsPage() {
               ))}
             </div>
           </div>
-          <label className="flex items-center gap-2.5 text-[15px] font-extrabold text-foreground cursor-pointer w-fit">
+          <label className="flex items-center gap-3 min-h-11 font-bold cursor-pointer w-fit">
             <input
               type="checkbox"
               checked={onlyWeak}
               onChange={e => setOnlyWeak(e.target.checked)}
-              className="size-5 rounded accent-(--pg-sky)"
+              className="size-6 accent-(--pg-red)"
               data-testid="kanji-settings-only-weak-checkbox"
             />
             {filters.onlyWeak}
           </label>
         </section>
 
-        <section className="pg-panel">
-          <h2 className="pg-panel-title">{settings.defaultMode}</h2>
+        <section className="nb-column grid gap-5">
+          <h2 className="pg-section-title">{settings.defaultMode}</h2>
           <KanjiModeSelector value={trainMode} onChange={setTrainMode} />
         </section>
+        </div>
       </div>
     </div>
   );

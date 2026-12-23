@@ -3,7 +3,30 @@ const BASE = 'https://cdn.jsdelivr.net/gh/KanjiVG/kanjivg@master/kanji/';
 /** What is known for good: a character's strokes, or that KanjiVG has no file for it. */
 const cache = new Map<string, string[] | 'not-found'>();
 
+/** The kana ship with the app (kanaStrokes.json, made by scripts/kana-strokes.mjs) and load with the first one asked. */
+let kana: Promise<Record<string, string[]>> | undefined;
+let kanaAtHand: Record<string, string[]> | undefined;
+
+/** Fetches the strokes of the kana ahead, so a page that opens on one has them in its first render. */
+export function loadKana(): Promise<Record<string, string[]>> {
+  kana ??= import('./kanaStrokes.json').then(
+    file => (kanaAtHand = file.default as Record<string, string[]>),
+    () => {
+      kana = undefined;
+      return {};
+    },
+  );
+  return kana;
+}
+
+const isKana = (character: string) => /[\u3041-\u30ff]/.test(character);
+
 async function fetchCharacter(character: string): Promise<string[]> {
+  if (isKana(character)) {
+    const strokes = (await loadKana())[character];
+    if (strokes) return strokes;
+  }
+
   const hex = character.codePointAt(0)!.toString(16).padStart(5, '0');
   const cached = cache.get(hex);
   if (cached !== undefined) return cached === 'not-found' ? [] : cached;
@@ -31,6 +54,12 @@ async function fetchCharacter(character: string): Promise<string[]> {
   } catch {
     return [];
   }
+}
+
+/** The strokes of a text of kana without waiting, once they are loaded; null when they have to be fetched. */
+export function strokesAtHand(text: string): string[][] | null {
+  const glyphs = [...text].map(character => kanaAtHand?.[character]);
+  return glyphs.length > 0 && glyphs.every(strokes => strokes !== undefined) ? glyphs : null;
 }
 
 /**

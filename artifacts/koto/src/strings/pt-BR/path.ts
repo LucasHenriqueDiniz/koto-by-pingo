@@ -19,12 +19,15 @@ export const path = {
     allDone: 'Você concluiu todos os passos disponíveis. Continue revisando nas ferramentas de cada nível.',
     levelProgress: (done: number, total: number) => `${done} de ${total} passos`,
     toolsHeading: 'Ferramentas deste nível',
-    /** Over the next step's circle on the path. */
-    startHere: 'Comece aqui',
-    progressTitle: 'Sua trilha',
+    again: 'Rever',
+    /** On the platform board of the train line, and the stop after it. */
+    nextStop: 'Próxima parada',
+    after: 'Depois',
     stepsDone: 'passos feitos',
     levelsDone: 'níveis completos',
-    /** The eyebrow of a level's banner: "Nível N5". */
+    /** Two drawings of the path, one of them to be kept. */
+    ideas: { label: 'Duas ideias:', 1: '1. Carimbos', 2: '2. Linha de trem' },
+    /** Before a level's title, for a screen reader: "Nível N5". */
     levelLabel: (badge: string) => `Nível ${badge}`,
     lessonLanguageNote: '',
   },
@@ -64,6 +67,9 @@ export const path = {
     doneTitle: 'Passo concluído!',
     doneText: 'Muito bem. Siga para o próximo passo quando quiser, e volte a este quando precisar relembrar.',
     nextStep: 'Próximo passo',
+    previousStep: 'Passo anterior',
+    /** Names the links to the steps before and after. */
+    turnPage: 'Outros passos',
     backToPath: 'Ver a trilha',
     furtherReading: 'Para ir além',
   },

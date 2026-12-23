@@ -13,10 +13,9 @@ export default function NotFound() {
   }, [notFound]);
 
   return (
-    <div className="max-w-6xl mx-auto px-5 lg:px-10">
+    <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10">
       <div className="pg-empty">
-        <Sticker pose="crying" eager className="w-40 h-auto" />
-        <p className="pg-eyebrow">404</p>
+        <p aria-hidden="true" className="nb-lost"><span>4</span><span><Sticker pose="crying" eager className="w-full h-auto" /></span><span>4</span></p>
         <h1 className="pg-h2">{notFound.seoTitle}</h1>
         <p className="pg-lead">{notFound.message}</p>
         <Link href="/" className="pg-btn pg-btn-primary">

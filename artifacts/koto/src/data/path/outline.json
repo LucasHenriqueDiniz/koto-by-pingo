@@ -1,0 +1,1530 @@
+[
+ {
+  "id": "nivel-0",
+  "badge": "0",
+  "title": {
+   "pt-BR": "Kana: ler do zero",
+   "en": "Kana: reading from zero"
+  },
+  "summary": {
+   "pt-BR": "Hiragana e katakana em grupos pequenos, com macetes, ordem dos traços, sinais, combinações, っ e vogais longas.",
+   "en": "Hiragana and katakana in small groups, with memory aids, stroke order, marks, combinations, っ and long vowels."
+  },
+  "steps": [
+   {
+    "id": "como-se-escreve",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Como o japonês se escreve",
+     "en": "How Japanese is written"
+    },
+    "summary": {
+     "pt-BR": "Três escritas ao mesmo tempo, e por que começar pelo hiragana.",
+     "en": "Three scripts at once, and why hiragana comes first."
+    }
+   },
+   {
+    "id": "hiragana-1",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: vogais e K",
+     "en": "Hiragana: vowels and K"
+    },
+    "summary": {
+     "pt-BR": "あ い う え お · か き く け こ",
+     "en": "あ い う え お · か き く け こ"
+    },
+    "kanaIds": [
+     "h-a",
+     "h-i",
+     "h-u",
+     "h-e",
+     "h-o",
+     "h-ka",
+     "h-ki",
+     "h-ku",
+     "h-ke",
+     "h-ko"
+    ]
+   },
+   {
+    "id": "hiragana-2",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: S e T",
+     "en": "Hiragana: S and T"
+    },
+    "summary": {
+     "pt-BR": "さ し す せ そ · た ち つ て と",
+     "en": "さ し す せ そ · た ち つ て と"
+    },
+    "kanaIds": [
+     "h-sa",
+     "h-shi",
+     "h-su",
+     "h-se",
+     "h-so",
+     "h-ta",
+     "h-chi",
+     "h-tsu",
+     "h-te",
+     "h-to"
+    ]
+   },
+   {
+    "id": "hiragana-3",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: N e H",
+     "en": "Hiragana: N and H"
+    },
+    "summary": {
+     "pt-BR": "な に ぬ ね の · は ひ ふ へ ほ",
+     "en": "な に ぬ ね の · は ひ ふ へ ほ"
+    },
+    "kanaIds": [
+     "h-na",
+     "h-ni",
+     "h-nu",
+     "h-ne",
+     "h-no",
+     "h-ha",
+     "h-hi",
+     "h-fu",
+     "h-he",
+     "h-ho"
+    ]
+   },
+   {
+    "id": "hiragana-4",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: M e Y",
+     "en": "Hiragana: M and Y"
+    },
+    "summary": {
+     "pt-BR": "ま み む め も · や ゆ よ",
+     "en": "ま み む め も · や ゆ よ"
+    },
+    "kanaIds": [
+     "h-ma",
+     "h-mi",
+     "h-mu",
+     "h-me",
+     "h-mo",
+     "h-ya",
+     "h-yu",
+     "h-yo"
+    ]
+   },
+   {
+    "id": "hiragana-5",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: R, W e N",
+     "en": "Hiragana: R, W and N"
+    },
+    "summary": {
+     "pt-BR": "ら り る れ ろ · わ を ん",
+     "en": "ら り る れ ろ · わ を ん"
+    },
+    "kanaIds": [
+     "h-ra",
+     "h-ri",
+     "h-ru",
+     "h-re",
+     "h-ro",
+     "h-wa",
+     "h-wo",
+     "h-n"
+    ]
+   },
+   {
+    "id": "hiragana-sinais",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: ゛ e ゜",
+     "en": "Hiragana: ゛ and ゜"
+    },
+    "summary": {
+     "pt-BR": "が ざ だ ば ぱ e as fileiras inteiras",
+     "en": "が ざ だ ば ぱ and their whole rows"
+    },
+    "kanaIds": [
+     "h-ga",
+     "h-gi",
+     "h-gu",
+     "h-ge",
+     "h-go",
+     "h-za",
+     "h-ji",
+     "h-zu",
+     "h-ze",
+     "h-zo",
+     "h-da",
+     "h-di",
+     "h-du",
+     "h-de",
+     "h-do",
+     "h-ba",
+     "h-bi",
+     "h-bu",
+     "h-be",
+     "h-bo",
+     "h-pa",
+     "h-pi",
+     "h-pu",
+     "h-pe",
+     "h-po"
+    ]
+   },
+   {
+    "id": "hiragana-combinacoes",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: combinações",
+     "en": "Hiragana: combinations"
+    },
+    "summary": {
+     "pt-BR": "きゃ しゅ ちょ e as outras",
+     "en": "きゃ しゅ ちょ and the rest"
+    },
+    "kanaIds": [
+     "h-kya",
+     "h-kyu",
+     "h-kyo",
+     "h-sha",
+     "h-shu",
+     "h-sho",
+     "h-cha",
+     "h-chu",
+     "h-cho",
+     "h-nya",
+     "h-nyu",
+     "h-nyo",
+     "h-hya",
+     "h-hyu",
+     "h-hyo",
+     "h-mya",
+     "h-myu",
+     "h-myo",
+     "h-rya",
+     "h-ryu",
+     "h-ryo",
+     "h-gya",
+     "h-gyu",
+     "h-gyo",
+     "h-ja",
+     "h-ju",
+     "h-jo",
+     "h-bya",
+     "h-byu",
+     "h-byo",
+     "h-pya",
+     "h-pyu",
+     "h-pyo"
+    ]
+   },
+   {
+    "id": "pausa-e-vogais-longas",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "O っ pequeno e as vogais longas",
+     "en": "Small っ and long vowels"
+    },
+    "summary": {
+     "pt-BR": "Uma pausa e um som esticado: os dois mudam o significado.",
+     "en": "A pause and a stretched sound: both change the meaning."
+    }
+   },
+   {
+    "id": "katakana-1",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: de ア a ト",
+     "en": "Katakana: ア to ト"
+    },
+    "summary": {
+     "pt-BR": "ア イ ウ エ オ · カ キ ク ケ コ · サ シ ス セ ソ · タ チ ツ テ ト",
+     "en": "ア イ ウ エ オ · カ キ ク ケ コ · サ シ ス セ ソ · タ チ ツ テ ト"
+    },
+    "kanaIds": [
+     "k-a",
+     "k-i",
+     "k-u",
+     "k-e",
+     "k-o",
+     "k-ka",
+     "k-ki",
+     "k-ku",
+     "k-ke",
+     "k-ko",
+     "k-sa",
+     "k-shi",
+     "k-su",
+     "k-se",
+     "k-so",
+     "k-ta",
+     "k-chi",
+     "k-tsu",
+     "k-te",
+     "k-to"
+    ]
+   },
+   {
+    "id": "katakana-2",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: de ナ a ン",
+     "en": "Katakana: ナ to ン"
+    },
+    "summary": {
+     "pt-BR": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ · マ ミ ム メ モ · ヤ ユ ヨ · ラ リ ル レ ロ · ワ ヲ ン",
+     "en": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ · マ ミ ム メ モ · ヤ ユ ヨ · ラ リ ル レ ロ · ワ ヲ ン"
+    },
+    "kanaIds": [
+     "k-na",
+     "k-ni",
+     "k-nu",
+     "k-ne",
+     "k-no",
+     "k-ha",
+     "k-hi",
+     "k-fu",
+     "k-he",
+     "k-ho",
+     "k-ma",
+     "k-mi",
+     "k-mu",
+     "k-me",
+     "k-mo",
+     "k-ya",
+     "k-yu",
+     "k-yo",
+     "k-ra",
+     "k-ri",
+     "k-ru",
+     "k-re",
+     "k-ro",
+     "k-wa",
+     "k-wo",
+     "k-n"
+    ]
+   },
+   {
+    "id": "katakana-sinais",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: ゛ e ゜",
+     "en": "Katakana: ゛ and ゜"
+    },
+    "summary": {
+     "pt-BR": "ガ ザ ダ バ パ e as fileiras inteiras",
+     "en": "ガ ザ ダ バ パ and their whole rows"
+    },
+    "kanaIds": [
+     "k-ga",
+     "k-gi",
+     "k-gu",
+     "k-ge",
+     "k-go",
+     "k-za",
+     "k-ji",
+     "k-zu",
+     "k-ze",
+     "k-zo",
+     "k-da",
+     "k-di",
+     "k-du",
+     "k-de",
+     "k-do",
+     "k-ba",
+     "k-bi",
+     "k-bu",
+     "k-be",
+     "k-bo",
+     "k-pa",
+     "k-pi",
+     "k-pu",
+     "k-pe",
+     "k-po"
+    ]
+   },
+   {
+    "id": "katakana-combinacoes",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: combinações",
+     "en": "Katakana: combinations"
+    },
+    "summary": {
+     "pt-BR": "キャ シュ チョ e as outras",
+     "en": "キャ シュ チョ and the rest"
+    },
+    "kanaIds": [
+     "k-kya",
+     "k-kyu",
+     "k-kyo",
+     "k-sha",
+     "k-shu",
+     "k-sho",
+     "k-cha",
+     "k-chu",
+     "k-cho",
+     "k-nya",
+     "k-nyu",
+     "k-nyo",
+     "k-hya",
+     "k-hyu",
+     "k-hyo",
+     "k-mya",
+     "k-myu",
+     "k-myo",
+     "k-rya",
+     "k-ryu",
+     "k-ryo",
+     "k-gya",
+     "k-gyu",
+     "k-gyo",
+     "k-ja",
+     "k-ju",
+     "k-jo",
+     "k-bya",
+     "k-byu",
+     "k-byo",
+     "k-pya",
+     "k-pyu",
+     "k-pyo"
+    ]
+   },
+   {
+    "id": "katakana-palavras-de-fora",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Katakana: palavras de fora e o traço ー",
+     "en": "Katakana: foreign words and the ー mark"
+    },
+    "summary": {
+     "pt-BR": "Como o japonês adapta palavras estrangeiras, e as combinações que só o katakana tem.",
+     "en": "How Japanese adapts foreign words, and the combinations only katakana has."
+    }
+   }
+  ]
+ },
+ {
+  "id": "nivel-1",
+  "badge": "1",
+  "title": {
+   "pt-BR": "Primeiras frases",
+   "en": "First sentences"
+  },
+  "summary": {
+   "pt-BR": "Cumprimentos, a frase “X は Y です”, perguntas, これ/それ/あれ e as partículas の, も, を, に, へ, で, と e が.",
+   "en": "Greetings, the “X は Y です” sentence, questions, これ/それ/あれ and the particles の, も, を, に, へ, で, と and が."
+  },
+  "steps": [
+   {
+    "id": "primeiras-palavras",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Cumprimentos e primeiras palavras",
+     "en": "Greetings and first words"
+    },
+    "summary": {
+     "pt-BR": "Bom dia, obrigado, com licença, sim e não: frases prontas para usar hoje.",
+     "en": "Good morning, thank you, excuse me, yes and no: set phrases to use today."
+    }
+   },
+   {
+    "id": "x-wa-y-desu",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "X は Y です: a primeira frase",
+     "en": "X は Y です: the first sentence"
+    },
+    "summary": {
+     "pt-BR": "O tópico com は e o “é / sou” educado com です.",
+     "en": "The topic with は and the polite “is / am” with です."
+    }
+   },
+   {
+    "id": "perguntas-e-negacao",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Perguntar com か e dizer “não é”",
+     "en": "Asking with か and saying “is not”"
+    },
+    "summary": {
+     "pt-BR": "Uma partícula no fim faz a pergunta; じゃないです nega.",
+     "en": "One particle at the end makes a question; じゃないです negates."
+    }
+   },
+   {
+    "id": "kore-sore-are",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "これ, それ, あれ: isto, isso, aquilo",
+     "en": "これ, それ, あれ: this, that, that over there"
+    },
+    "summary": {
+     "pt-BR": "Quatro prefixos que mostram onde as coisas estão: こ, そ, あ e ど.",
+     "en": "Four prefixes that say where things are: こ, そ, あ and ど."
+    }
+   },
+   {
+    "id": "particula-no",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "の: “de”, ligando substantivos",
+     "en": "の: linking nouns"
+    },
+    "summary": {
+     "pt-BR": "Meu livro, a bolsa do Tanaka, professor de japonês.",
+     "en": "My book, Tanaka’s bag, a teacher of Japanese."
+    }
+   },
+   {
+    "id": "particula-mo",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "も: “também”",
+     "en": "も: “also”"
+    },
+    "summary": {
+     "pt-BR": "Eu também, este também, eu também não.",
+     "en": "Me too, this one too, me neither."
+    }
+   },
+   {
+    "id": "verbos-e-wo",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Verbos em ます e o objeto com を",
+     "en": "ます verbs and the object with を"
+    },
+    "summary": {
+     "pt-BR": "Como, não como, comi, não comi; e a partícula を.",
+     "en": "I eat, I don’t eat, I ate, I didn’t eat; and the particle を."
+    }
+   },
+   {
+    "id": "particulas-ni-e",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "に e へ: para onde e quando",
+     "en": "に and へ: where to and when"
+    },
+    "summary": {
+     "pt-BR": "O destino de quem vai, vem ou volta, e a hora em que algo acontece.",
+     "en": "The destination of going, coming and returning, and the time something happens."
+    }
+   },
+   {
+    "id": "particula-de",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "で: onde a ação acontece, e com quê",
+     "en": "で: where an action happens, and by what means"
+    },
+    "summary": {
+     "pt-BR": "Estudo na biblioteca, vou de ônibus, como com hashi.",
+     "en": "I study at the library, I go by bus, I eat with chopsticks."
+    }
+   },
+   {
+    "id": "particula-to",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "と: “e” e “com”",
+     "en": "と: “and” and “with”"
+    },
+    "summary": {
+     "pt-BR": "Pão e ovo; um filme com um amigo.",
+     "en": "Bread and eggs; a film with a friend."
+    }
+   },
+   {
+    "id": "particula-ga",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "が: o sujeito, “há” e “gostar”",
+     "en": "が: the subject, “there is” and “to like”"
+    },
+    "summary": {
+     "pt-BR": "あります e います, すき, e as perguntas com だれ e なに.",
+     "en": "あります and います, すき, and questions with だれ and なに."
+    }
+   }
+  ]
+ },
+ {
+  "id": "n5",
+  "badge": "N5",
+  "title": {
+   "pt-BR": "JLPT N5",
+   "en": "JLPT N5"
+  },
+  "summary": {
+   "pt-BR": "A gramática do primeiro nível do JLPT: adjetivos, as formas dos verbos, pedidos, desejos, convites, motivos, contadores e comparações.",
+   "en": "The grammar of the first JLPT level: adjectives, verb forms, requests, wishes, invitations, reasons, counters and comparisons."
+  },
+  "steps": [
+   {
+    "id": "adjetivos-i",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Adjetivos em い",
+     "en": "い-adjectives"
+    },
+    "summary": {
+     "pt-BR": "Caro, não é caro, foi caro: os adjetivos que mudam de forma sozinhos.",
+     "en": "Expensive, not expensive, was expensive: adjectives that change form on their own."
+    }
+   },
+   {
+    "id": "adjetivos-na",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Adjetivos em な",
+     "en": "な-adjectives"
+    },
+    "summary": {
+     "pt-BR": "Silencioso, famoso, bonito: os adjetivos que se comportam como substantivos.",
+     "en": "Quiet, famous, pretty: adjectives that behave like nouns."
+    }
+   },
+   {
+    "id": "grupos-de-verbos",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Os três grupos de verbos",
+     "en": "The three verb groups"
+    },
+    "summary": {
+     "pt-BR": "A forma de dicionário, e como chegar ao ます a partir dela.",
+     "en": "The dictionary form, and how to get to ます from it."
+    }
+   },
+   {
+    "id": "forma-nai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "A forma ない: “não” na fala informal",
+     "en": "The ない form: “not” in casual speech"
+    },
+    "summary": {
+     "pt-BR": "Não como, não vou, não tenho: a negativa sem ます.",
+     "en": "I don’t eat, I’m not going, I don’t have: the negative without ます."
+    }
+   },
+   {
+    "id": "forma-te",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "A forma て e o pedido com てください",
+     "en": "The て form and requests with てください"
+    },
+    "summary": {
+     "pt-BR": "Espere, por favor; escreva aqui; fale devagar.",
+     "en": "Please wait; write here; speak slowly."
+    }
+   },
+   {
+    "id": "te-imasu",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ています: o que está acontecendo, e estados",
+     "en": "ています: what is happening, and states"
+    },
+    "summary": {
+     "pt-BR": "Estou comendo, está chovendo, moro em Tóquio, sou casado.",
+     "en": "I am eating, it is raining, I live in Tokyo, I am married."
+    }
+   },
+   {
+    "id": "forma-ta",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "A forma た: o passado informal",
+     "en": "The た form: the casual past"
+    },
+    "summary": {
+     "pt-BR": "Vi, comi, fui: igual à forma て, trocando て por た.",
+     "en": "I saw, I ate, I went: like the て form, with た for て."
+    }
+   },
+   {
+    "id": "querer-tai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "たい: querer fazer",
+     "en": "たい: wanting to do"
+    },
+    "summary": {
+     "pt-BR": "Quero ir ao Japão; hoje não quero fazer nada.",
+     "en": "I want to go to Japan; today I don’t want to do anything."
+    }
+   },
+   {
+    "id": "convites",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Convites: ましょう e ませんか",
+     "en": "Invitations: ましょう and ませんか"
+    },
+    "summary": {
+     "pt-BR": "Vamos juntos; não quer ver um filme?; quer que eu abra a janela?",
+     "en": "Let’s go together; would you like to see a film?; shall I open the window?"
+    }
+   },
+   {
+    "id": "motivo-kara",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "から: o motivo (e o “desde”)",
+     "en": "から: the reason (and “from”)"
+    },
+    "summary": {
+     "pt-BR": "Como não tenho tempo, vou de táxi; trabalho das 9 às 5.",
+     "en": "I have no time, so I’ll take a taxi; I work from 9 to 5."
+    }
+   },
+   {
+    "id": "contadores",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Contadores: つ, 人, 枚 e 本",
+     "en": "Counters: つ, 人, 枚 and 本"
+    },
+    "summary": {
+     "pt-BR": "Dois cafés, três pessoas, duas passagens, uma caneta.",
+     "en": "Two coffees, three people, two tickets, one pen."
+    }
+   },
+   {
+    "id": "comparacao",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Comparar: より, のほうが e いちばん",
+     "en": "Comparing: より, のほうが and いちばん"
+    },
+    "summary": {
+     "pt-BR": "Maior que, qual dos dois, o mais de todos.",
+     "en": "Bigger than, which of the two, the most of all."
+    }
+   },
+   {
+    "id": "amari-zenzen",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "あまり e ぜんぜん: “não muito” e “nada”",
+     "en": "あまり and ぜんぜん: “not much” and “not at all”"
+    },
+    "summary": {
+     "pt-BR": "Advérbios que pedem a frase negativa.",
+     "en": "Adverbs that call for a negative sentence."
+    }
+   },
+   {
+    "id": "mou-mada",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "もう e まだ: “já” e “ainda”",
+     "en": "もう and まだ: “already” and “still / not yet”"
+    },
+    "summary": {
+     "pt-BR": "Já almocei; ainda não; não sou mais estudante.",
+     "en": "I’ve already had lunch; not yet; I’m no longer a student."
+    }
+   }
+  ]
+ },
+ {
+  "id": "n4",
+  "badge": "N4",
+  "title": {
+   "pt-BR": "JLPT N4",
+   "en": "JLPT N4"
+  },
+  "summary": {
+   "pt-BR": "A gramática do segundo nível: as formas potencial, volitiva, passiva e causativa, as condições, dar e receber, e como dizer “parece”, “deve” e “mesmo assim”.",
+   "en": "The grammar of the second level: the potential, volitional, passive and causative forms, conditions, giving and receiving, and how to say “seems”, “should” and “even though”."
+  },
+  "steps": [
+   {
+    "id": "forma-potencial",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Forma potencial: conseguir, poder",
+     "en": "The potential form: can, be able to"
+    },
+    "summary": {
+     "pt-BR": "Consigo falar um pouco, amanhã não posso vir: o que você é capaz de fazer.",
+     "en": "I can speak a little, I cannot come tomorrow: what you are able to do."
+    }
+   },
+   {
+    "id": "forma-volitiva",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Forma volitiva e つもり: vamos!, pretendo",
+     "en": "The volitional form and つもり: let’s!, I plan to"
+    },
+    "summary": {
+     "pt-BR": "Vamos voltar juntos, estou pensando em ir, pretendo voltar: convites e planos.",
+     "en": "Let’s go home together, I am thinking of going, I plan to go back: invitations and plans."
+    }
+   },
+   {
+    "id": "condicional-to-ba",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Condições com と e ば",
+     "en": "Conditions with と and ば"
+    },
+    "summary": {
+     "pt-BR": "Quando chega a primavera, as cerejeiras florescem; se for barato, eu compro.",
+     "en": "When spring comes, the cherry trees bloom; if it is cheap, I will buy it."
+    }
+   },
+   {
+    "id": "condicional-tara-nara",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Condições com たら e なら",
+     "en": "Conditions with たら and なら"
+    },
+    "summary": {
+     "pt-BR": "Quando chegar, me ligue; se é para Kyoto, vá no outono.",
+     "en": "Call me when you arrive; if it is Kyoto, go in autumn."
+    }
+   },
+   {
+    "id": "dar-e-receber",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Dar e receber: あげる, くれる, もらう",
+     "en": "Giving and receiving: あげる, くれる, もらう"
+    },
+    "summary": {
+     "pt-BR": "Dei flores, ele me deu um livro, ganhei um presente: quem dá para quem.",
+     "en": "I gave flowers, he gave me a book, I got a present: who gives to whom."
+    }
+   },
+   {
+    "id": "favores",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Favores: てあげる, てくれる, てもらう",
+     "en": "Favours: てあげる, てくれる, てもらう"
+    },
+    "summary": {
+     "pt-BR": "Um amigo me ajudou, li para a minha irmã, pode abrir a janela?: ações feitas para alguém.",
+     "en": "A friend helped me, I read to my sister, could you open the window?: things done for someone."
+    }
+   },
+   {
+    "id": "forma-passiva",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "A voz passiva",
+     "en": "The passive"
+    },
+    "summary": {
+     "pt-BR": "Fui elogiado, roubaram minha carteira, este templo foi construído há 600 anos.",
+     "en": "I was praised, my wallet was stolen, this temple was built 600 years ago."
+    }
+   },
+   {
+    "id": "forma-causativa",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "A forma causativa: fazer e deixar fazer",
+     "en": "The causative: making and letting someone do"
+    },
+    "summary": {
+     "pt-BR": "A mãe fez o filho comer verduras; deixe-me pensar; desculpe a demora.",
+     "en": "The mother made her son eat vegetables; let me think; sorry to keep you waiting."
+    }
+   },
+   {
+    "id": "shimau-oku",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "てしまう e ておく: acabar e deixar pronto",
+     "en": "てしまう and ておく: finishing and getting ready"
+    },
+    "summary": {
+     "pt-BR": "Esqueci o guarda-chuva (que pena), vou reservar antes: o que deu errado e o que fica preparado.",
+     "en": "I left my umbrella behind (oh no), I will book it beforehand: what went wrong and what gets prepared."
+    }
+   },
+   {
+    "id": "miru-koto-ga-aru",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "てみる e たことがある: experimentar e já ter feito",
+     "en": "てみる and たことがある: trying and having done"
+    },
+    "summary": {
+     "pt-BR": "Experimentei chá japonês; já comi sushi; nunca fui ao Japão.",
+     "en": "I tried Japanese tea; I have eaten sushi; I have never been to Japan."
+    }
+   },
+   {
+    "id": "souda",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Os dois そうだ: parece e dizem que",
+     "en": "The two そうだ: looks like and I hear that"
+    },
+    "summary": {
+     "pt-BR": "Parece gostoso, parece que vai chover, dizem que amanhã chove.",
+     "en": "It looks tasty, it looks like rain, I hear it will rain tomorrow."
+    }
+   },
+   {
+    "id": "youda-mitai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ようだ e みたい: parece que, como se",
+     "en": "ようだ and みたい: it seems, just like"
+    },
+    "summary": {
+     "pt-BR": "Parece que não tem ninguém; parece um sonho; fala como uma japonesa.",
+     "en": "It seems nobody is in; it is like a dream; she speaks like a Japanese person."
+    }
+   },
+   {
+    "id": "hazu-noni",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "はずだ e のに: o esperado e o que aconteceu",
+     "en": "はずだ and のに: what should be and what happened"
+    },
+    "summary": {
+     "pt-BR": "Ele já deve ter chegado; estudei muito e mesmo assim não passei.",
+     "en": "He should be home by now; I studied hard and still failed."
+    }
+   },
+   {
+    "id": "nagara-shi",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ながら e し: ao mesmo tempo, e além disso",
+     "en": "ながら and し: at the same time, and what is more"
+    },
+    "summary": {
+     "pt-BR": "Estudo ouvindo música; é barato, é gostoso, então venho sempre.",
+     "en": "I study while listening to music; it is cheap, it is tasty, so I come often."
+    }
+   }
+  ]
+ },
+ {
+  "id": "n3",
+  "badge": "N3",
+  "title": {
+   "pt-BR": "JLPT N3",
+   "en": "JLPT N3"
+  },
+  "summary": {
+   "pt-BR": "A gramática do terceiro nível: mudanças e hábitos, finalidade, decisões, わけ, causa e efeito, a causativa-passiva, o keigo básico, e como dizer “mesmo que”, “quanto mais” e “em vez de”.",
+   "en": "The grammar of the third level: change and habits, purpose, decisions, わけ, cause and effect, the causative-passive, basic keigo, and how to say “even if”, “the more…” and “instead of”."
+  },
+  "steps": [
+   {
+    "id": "youni-naru-suru",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ようになる e ようにする: mudar aos poucos, fazer questão",
+     "en": "ようになる and ようにする: gradual change, making a point of it"
+    },
+    "summary": {
+     "pt-BR": "Passei a conseguir ler jornal, procuro comer verduras, cuido para não me atrasar.",
+     "en": "I have become able to read the paper, I make a point of eating vegetables, I take care not to be late."
+    }
+   },
+   {
+    "id": "tame-youni",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ために e ように: para quê",
+     "en": "ために and ように: what for"
+    },
+    "summary": {
+     "pt-BR": "Economizo para comprar uma casa, falo alto para todos ouvirem: dois jeitos de dizer “para”.",
+     "en": "I save to buy a house, I speak up so everyone can hear: two ways of saying “so that”."
+    }
+   },
+   {
+    "id": "tokoro-bakari",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ところ e ばかり: antes, durante e logo depois",
+     "en": "ところ and ばかり: before, during and just after"
+    },
+    "summary": {
+     "pt-BR": "Estou de saída, estou fazendo o jantar, acabei de chegar: em que ponto a ação está.",
+     "en": "I am about to go out, I am making dinner, I have just arrived: where an action stands."
+    }
+   },
+   {
+    "id": "koto-ni-suru-naru",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ことにする e ことになる: decidi, ficou decidido",
+     "en": "ことにする and ことになる: I decided, it has been decided"
+    },
+    "summary": {
+     "pt-BR": "Decidi parar de fumar, vou trabalhar em Osaka, tenho o hábito de escrever um diário.",
+     "en": "I have decided to quit smoking, I will be working in Osaka, I make a habit of keeping a diary."
+    }
+   },
+   {
+    "id": "wake",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "わけ: então é por isso, não é que, não dá para",
+     "en": "わけ: no wonder, it is not that, I cannot very well"
+    },
+    "summary": {
+     "pt-BR": "Morou dez anos no Japão, então é por isso que fala bem; não é que eu não goste; vim de carro, não posso beber.",
+     "en": "He lived in Japan for ten years, no wonder he is fluent; it is not that I dislike it; I came by car, so I cannot drink."
+    }
+   },
+   {
+    "id": "rashii-ppoi",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "らしい e っぽい: pelo visto, típico de, meio",
+     "en": "らしい and っぽい: apparently, typical of, -ish"
+    },
+    "summary": {
+     "pt-BR": "Pelo visto ele já foi embora; um dia bem de primavera; ando meio esquecido.",
+     "en": "Apparently he has already left; a real spring day; I have been a bit forgetful."
+    }
+   },
+   {
+    "id": "okage-sei",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "おかげで e せいで: graças a, por culpa de",
+     "en": "おかげで and せいで: thanks to, because of"
+    },
+    "summary": {
+     "pt-BR": "Graças ao professor, passei; por causa da chuva, o jogo foi cancelado; a culpa é minha.",
+     "en": "Thanks to my teacher, I passed; because of the rain, the game was called off; it is my fault."
+    }
+   },
+   {
+    "id": "ni-tsuite-yotte",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "について, にたいして, によって e によると",
+     "en": "について, にたいして, によって and によると"
+    },
+    "summary": {
+     "pt-BR": "Um relatório sobre o Japão, rígido com os alunos, muda de pessoa para pessoa, segundo a previsão.",
+     "en": "A report on Japan, strict with the students, varies from person to person, according to the forecast."
+    }
+   },
+   {
+    "id": "uchi-ni-aida",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "うちに e あいだ: enquanto dá, durante",
+     "en": "うちに and あいだ: while you still can, during"
+    },
+    "summary": {
+     "pt-BR": "Coma enquanto está quente, vamos voltar antes que escureça, li enquanto esperava.",
+     "en": "Eat it while it is hot, let’s go back before it gets dark, I read while I waited."
+    }
+   },
+   {
+    "id": "te-hoshii",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "てほしい: quero que você faça",
+     "en": "てほしい: wanting someone else to do it"
+    },
+    "summary": {
+     "pt-BR": "Quero que o Tanaka venha, quero que meu pai pare de fumar, não quero que você conte a ninguém.",
+     "en": "I want Tanaka to come, I want my father to quit smoking, I do not want you to tell anyone."
+    }
+   },
+   {
+    "id": "causativa-passiva",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "A causativa-passiva: ser obrigado a fazer",
+     "en": "The causative-passive: being made to do something"
+    },
+    "summary": {
+     "pt-BR": "Me fizeram beber, me deixaram esperando uma hora, me obrigaram a dar opinião: o que você fez contra a vontade.",
+     "en": "I was made to drink, I was kept waiting an hour, I was made to give my opinion: things you did against your will."
+    }
+   },
+   {
+    "id": "keigo-basico",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Keigo básico: respeito e modéstia",
+     "en": "Basic keigo: respect and modesty"
+    },
+    "summary": {
+     "pt-BR": "O professor vem a que horas?, sirva-se, eu me chamo Ana: a linguagem de lojas, do trabalho e da sala de aula.",
+     "en": "What time is the teacher coming?, please help yourself, my name is Ana: the language of shops, offices and classrooms."
+    }
+   },
+   {
+    "id": "temo-tatoe",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ても: mesmo que, por mais que",
+     "en": "ても: even if, no matter how"
+    },
+    "summary": {
+     "pt-BR": "Mesmo que chova, o jogo acontece; por mais que eu treine, não melhoro; pergunte a quem for, a resposta é a mesma.",
+     "en": "Even if it rains, the game goes ahead; however much I practise, I do not improve; whoever you ask, the answer is the same."
+    }
+   },
+   {
+    "id": "ba-hodo",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ば〜ほど, ほど e くらい: quanto mais, a ponto de",
+     "en": "ば〜ほど, ほど and くらい: the more…, so much that"
+    },
+    "summary": {
+     "pt-BR": "Quanto mais estudo, mais interessante fica; estou tão cansado que não consigo andar; não está tão quente quanto no ano passado.",
+     "en": "The more I study, the more interesting it gets; I am so tired I cannot walk; it is not as hot as last year."
+    }
+   },
+   {
+    "id": "kawari-ni-kekka",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "かわりに e けっか: em vez de, como resultado",
+     "en": "かわりに and けっか: instead of, as a result"
+    },
+    "summary": {
+     "pt-BR": "Fui no lugar do meu pai; ensino português e, em troca, aprendo japonês; depois de pensar bem, decidi.",
+     "en": "I went in my father’s place; I teach Portuguese and learn Japanese in exchange; after thinking it over, I decided."
+    }
+   }
+  ]
+ },
+ {
+  "id": "n2",
+  "badge": "N2",
+  "title": {
+   "pt-BR": "JLPT N2",
+   "en": "JLPT N2"
+  },
+  "summary": {
+   "pt-BR": "A gramática do segundo nível, muito presente em textos e na fala formal: certeza e impossibilidade, “não só… mas também”, condições e limites, concessão, ものだ e ことだ, mudança gradual, recusas educadas e as expressões de notícias e relatórios.",
+   "en": "The grammar of the second level, common in writing and formal speech: certainty and impossibility, “not only… but also”, conditions and limits, concession, ものだ and ことだ, gradual change, polite refusals and the expressions of news and reports."
+  },
+  "steps": [
+   {
+    "id": "wake-ga-nai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "わけがない, はずがない e ないことはない: não tem como, até dá",
+     "en": "わけがない, はずがない and ないことはない: no way, it is not impossible"
+    },
+    "summary": {
+     "pt-BR": "Depois de tanto treino, não tem como perder; a porta não pode estar aberta; é longe, mas até dá para ir a pé.",
+     "en": "After all that practice, there is no way we will lose; the door cannot be open; it is far, but you could walk it."
+    }
+   },
+   {
+    "id": "ni-chigainai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "にちがいない, にきまっている e おそれがある: certeza e risco",
+     "en": "にちがいない, にきまっている and おそれがある: certainty and risk"
+    },
+    "summary": {
+     "pt-BR": "A luz está acesa, então com certeza ele está em casa; claro que é mentira; há risco de o rio transbordar.",
+     "en": "The light is on, so he must be home; of course it is a lie; there is a risk the river will overflow."
+    }
+   },
+   {
+    "id": "bakari-ka",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "だけでなく, ばかりでなく, ばかりか e のみならず: não só… mas também",
+     "en": "だけでなく, ばかりでなく, ばかりか and のみならず: not only… but also"
+    },
+    "summary": {
+     "pt-BR": "Ele fala inglês e também chinês; não pediu desculpas e ainda reclamou; um problema do mundo inteiro.",
+     "en": "He speaks English and Chinese too; he did not apologise and even complained; a problem for the whole world."
+    }
+   },
+   {
+    "id": "ue-ni-ue-de",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "うえに, たうえで e うえで: além disso, depois de, quando se trata de",
+     "en": "うえに, たうえで and うえで: on top of that, after, when it comes to"
+    },
+    "summary": {
+     "pt-BR": "O apartamento é pequeno e, além disso, longe; decido depois de conversar com a família; para trabalhar no Japão, o keigo é importante.",
+     "en": "The flat is small and far away too; I will decide after talking with my family; when working in Japan, keigo matters."
+    }
+   },
+   {
+    "id": "kagiri",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "かぎり, ないかぎり e かぎりでは: enquanto, a menos que, pelo que sei",
+     "en": "かぎり, ないかぎり and かぎりでは: as long as, unless, as far as I know"
+    },
+    "summary": {
+     "pt-BR": "Enquanto tiver saúde, quero trabalhar; a menos que chova, o jogo acontece; pelo que sei, ele é solteiro.",
+     "en": "As long as I am healthy, I want to work; unless it rains, the game goes ahead; as far as I know, he is single."
+    }
+   },
+   {
+    "id": "ni-totte-to-shite",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "にとって, として e としては: para quem, em que papel",
+     "en": "にとって, として and としては: for whom, in what role"
+    },
+    "summary": {
+     "pt-BR": "Para mim, a família vem em primeiro lugar; ela trabalha como intérprete; da minha parte, sou contra.",
+     "en": "For me, family comes first; she works as an interpreter; for my part, I am against it."
+    }
+   },
+   {
+    "id": "ni-shite-wa-wari-ni",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "にしては, わりに e にしても: para quem é, mesmo que",
+     "en": "にしては, わりに and にしても: considering, even if"
+    },
+    "summary": {
+     "pt-BR": "Para a primeira vez, ficou ótimo; gostoso para o preço; mesmo ocupado, dá para ligar.",
+     "en": "Very good for a first try; tasty for the price; even if you are busy, you can call."
+    }
+   },
+   {
+    "id": "kuse-ni-monono",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "くせに, ものの e にもかかわらず: três jeitos de dizer “embora”",
+     "en": "くせに, ものの and にもかかわらず: three ways to say “although”"
+    },
+    "summary": {
+     "pt-BR": "Ele sabe e não conta; entrei na academia, mas quase não vou; apesar da chuva, muita gente veio.",
+     "en": "He knows and will not tell; I joined the gym but hardly go; despite the rain, lots of people came."
+    }
+   },
+   {
+    "id": "mono-da",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ものだ e もので: é assim mesmo, eu costumava, foi por isso",
+     "en": "ものだ and もので: that is how it is, I used to, that is why"
+    },
+    "summary": {
+     "pt-BR": "O tempo passa rápido; eu nadava neste rio quando criança; não se fala mal dos outros; desculpe, o trem atrasou.",
+     "en": "Time flies; I used to swim in this river as a child; you should not speak ill of others; sorry, the train was late."
+    }
+   },
+   {
+    "id": "koto-da",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ことだ, ことはない e ことに: o jeito é, não precisa, para minha surpresa",
+     "en": "ことだ, ことはない and ことに: the thing to do, no need, to my surprise"
+    },
+    "summary": {
+     "pt-BR": "Para melhorar, o jeito é falar todo dia; não precisa se preocupar; infelizmente, choveu.",
+     "en": "To get better, the thing to do is speak every day; there is no need to worry; unfortunately, it rained."
+    }
+   },
+   {
+    "id": "ni-kakawarazu",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "にかかわらず, をとわず e にかぎらず: sem importar, não só",
+     "en": "にかかわらず, をとわず and にかぎらず: regardless, not only"
+    },
+    "summary": {
+     "pt-BR": "O jogo acontece faça sol ou chuva; vaga aberta para qualquer idade; não são só as crianças que gostam.",
+     "en": "The game goes ahead rain or shine; the job is open to any age; it is not only children who like it."
+    }
+   },
+   {
+    "id": "tsutsu-hanmen",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "つつ, つつも, いっぽうで e はんめん: ao mesmo tempo, por outro lado",
+     "en": "つつ, つつも, いっぽうで and はんめん: at the same time, on the other hand"
+    },
+    "summary": {
+     "pt-BR": "Caminhei apreciando a paisagem; sei que faz mal, mas continuo; a cidade é prática, mas cara; o salário é bom, mas há poucas folgas.",
+     "en": "I walked taking in the view; I know it is bad for me but I keep at it; the city is convenient but expensive; the pay is good but the days off are few."
+    }
+   },
+   {
+    "id": "sae",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "さえ, でさえ e さえ〜ば: até, nem, basta",
+     "en": "さえ, でさえ and さえ〜ば: even, not even, as long as"
+    },
+    "summary": {
+     "pt-BR": "Não tenho nem tempo de almoçar; nem o professor sabia; se ao menos eu tivesse tempo, viajaria mais.",
+     "en": "I do not even have time for lunch; even the teacher did not know; if only I had time, I would travel more."
+    }
+   },
+   {
+    "id": "ni-tsurete",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "につれて, にしたがって, とともに e にともなって: à medida que",
+     "en": "につれて, にしたがって, とともに and にともなって: as one thing changes"
+    },
+    "summary": {
+     "pt-BR": "Com o tempo, a tristeza passou; quanto mais alto, mais frio; o modo de pensar muda com a época; com mais gente, falta moradia.",
+     "en": "With time, the sadness faded; the higher you climb, the colder it gets; ways of thinking change with the times; as the population grows, housing runs short."
+    }
+   },
+   {
+    "id": "kaneru-kanenai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "かねる, かねない, がたい e ようがない: não posso, pode acontecer, não há como",
+     "en": "かねる, かねない, がたい and ようがない: cannot, could well, no way to"
+    },
+    "summary": {
+     "pt-BR": "Não sei informar; desse jeito, pode dar acidente; é difícil de acreditar; não há como avisar.",
+     "en": "I am unable to say; at this rate, there could be an accident; it is hard to believe; there is no way to get in touch."
+    }
+   },
+   {
+    "id": "ni-kanshite-oite",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "において, にかんして, をめぐって e にもとづいて: a língua dos textos formais",
+     "en": "において, にかんして, をめぐって and にもとづいて: the language of formal writing"
+    },
+    "summary": {
+     "pt-BR": "A formatura será no ginásio; um livro sobre a economia japonesa; a polêmica em torno da nova estação; um filme baseado em fatos reais.",
+     "en": "The graduation will be held in the gym; a book on the Japanese economy; the dispute over the new station; a film based on a true story."
+    }
+   }
+  ]
+ },
+ {
+  "id": "n1",
+  "badge": "N1",
+  "title": {
+   "pt-BR": "JLPT N1",
+   "en": "JLPT N1"
+  },
+  "summary": {
+   "pt-BR": "A gramática do último nível, quase toda da escrita e da fala muito formal: “assim que”, “uma vez que”, concessões formais, sentimentos que não se contêm, extremos, finalidade e proibição, contrastes, tendências, causa e as expressões de discursos, avisos e notícias. Boa parte dela você vai mais ler do que dizer.",
+   "en": "The grammar of the last level, nearly all of it written or very formal: “as soon as”, “once…”, formal concession, feelings that cannot be held back, extremes, purpose and prohibition, contrast, tendencies, cause, and the expressions of speeches, notices and news. You will read much of it more often than you say it."
+  },
+  "steps": [
+   {
+    "id": "nari-ya-inaya",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "なり, やいなや e がはやいか: assim que",
+     "en": "なり, やいなや and がはやいか: as soon as"
+    },
+    "summary": {
+     "pt-BR": "Assim que me viu, minha filha começou a chorar; mal o sinal tocou, os alunos saíram correndo; mal se deitou, ele já roncava.",
+     "en": "The moment she saw me, my daughter burst into tears; the bell had barely rung when the pupils rushed out; no sooner had he lain down than he was snoring."
+    }
+   },
+   {
+    "id": "ga-saigo",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "がさいご, たらさいご e をさかいに: depois disso, não tem volta",
+     "en": "がさいご, たらさいご and をさかいに: once it happens, there is no going back"
+    },
+    "summary": {
+     "pt-BR": "Quem se perde nesta floresta não sai mais; quando meu pai começa a falar de pesca, não para; depois daquele dia, ela passou a correr toda manhã.",
+     "en": "Once you get lost in this forest, you never get out; once my father starts talking about fishing, he does not stop; from that day on, she started running every morning."
+    }
+   },
+   {
+    "id": "made-mo-nai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "までもない, ないまでも e までだ: nem precisa, pelo menos, é só",
+     "en": "までもない, ないまでも and までだ: no need, at least, simply"
+    },
+    "summary": {
+     "pt-BR": "Nem é preciso dizer que a saúde vem primeiro; não precisa ser todo dia, mas pelo menos uma vez por semana; se o trem não andar, é só voltar a pé.",
+     "en": "Needless to say, health comes first; not every day, but at least once a week; if the trains are not running, I will simply walk home."
+    }
+   },
+   {
+    "id": "to-ie-domo",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "といえども, とはいえ e たところで: mesmo sendo, ainda assim, não adianta",
+     "en": "といえども, とはいえ and たところで: even, that said, it would be no use"
+    },
+    "summary": {
+     "pt-BR": "Mesmo criança tem que seguir as regras; já é primavera, mas ainda faz frio; mesmo correndo agora, não dá tempo.",
+     "en": "Even children must follow the rules; it is spring, but still cold; even if you hurried now, you would not make it."
+    }
+   },
+   {
+    "id": "te-yamanai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "てやまない, をきんじえない e ずにはおかない: sentimentos que não se contêm",
+     "en": "てやまない, をきんじえない and ずにはおかない: feelings that cannot be held back"
+    },
+    "summary": {
+     "pt-BR": "Desejo de coração o sucesso de todos; não pude conter a compaixão; este filme vai emocionar quem o assistir.",
+     "en": "I sincerely wish you all success; I could not help feeling for them; this film is bound to move anyone who sees it."
+    }
+   },
+   {
+    "id": "kiwamari-nai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "きわまりない, のきわみ e のいたり: ao extremo",
+     "en": "きわまりない, のきわみ and のいたり: to the extreme"
+    },
+    "summary": {
+     "pt-BR": "Música alta de madrugada é um incômodo sem tamanho; sushi feito na sua frente é o máximo do luxo; receber este prêmio é uma enorme honra.",
+     "en": "Loud music in the middle of the night is a nuisance in the extreme; sushi made right in front of you is the height of luxury; receiving this award is a great honour."
+    }
+   },
+   {
+    "id": "beku-bekarazu",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "べく, べからず e べくもない: para, proibido, nem pensar",
+     "en": "べく, べからず and べくもない: in order to, must not, out of the question"
+    },
+    "summary": {
+     "pt-BR": "O repórter foi ao local para checar os fatos; proibida a entrada de pessoas não autorizadas; um carro desses nem dá para sonhar.",
+     "en": "The reporter went to the scene to check the facts; no entry for unauthorised persons; a car like that is out of the question."
+    }
+   },
+   {
+    "id": "to-atte",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "とあって, とあれば e ともなると: por ser, se for por, quando se chega a",
+     "en": "とあって, とあれば and ともなると: since it is, if it is for, once it gets to"
+    },
+    "summary": {
+     "pt-BR": "Por ser feriado prolongado, os pontos turísticos lotaram; pelos filhos, não meço esforços; quando se chega à faculdade, é preciso decidir sozinho.",
+     "en": "It being a long holiday, the tourist spots were packed; for my children, I would spare no effort; once you are at university, you have to decide for yourself."
+    }
+   },
+   {
+    "id": "ni-hikikae",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "にひきかえ, にもまして, をよそに e をものともせず: contraste, mais ainda, sem se importar",
+     "en": "にひきかえ, にもまして, をよそに and をものともせず: contrast, even more, regardless"
+    },
+    "summary": {
+     "pt-BR": "A irmã mais velha é extrovertida, a mais nova não; este ano está ainda mais quente; ele viajou sem ligar para a preocupação dos pais; ela correu até o fim apesar da lesão.",
+     "en": "The older sister is outgoing, the younger one is not; this year is even hotter; he set off regardless of his parents’ worries; she ran to the end despite her injury."
+    }
+   },
+   {
+    "id": "sura-dani",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "すら e だに: nem, nem sequer",
+     "en": "すら and だに: even, not even"
+    },
+    "summary": {
+     "pt-BR": "Ele não tinha força nem para se levantar; nem os especialistas sabem a resposta; nunca nem imaginei um tempo assim; só de pensar, dá medo.",
+     "en": "He did not even have the strength to stand; even the experts do not know the answer; I never even imagined times like these; just thinking about it is frightening."
+    }
+   },
+   {
+    "id": "nari-nari",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "なり〜なり, であれ〜であれ e といい〜といい: ou… ou, seja… seja, tanto… quanto",
+     "en": "なり〜なり, であれ〜であれ and といい〜といい: either… or, whether… or, both… and"
+    },
+    "summary": {
+     "pt-BR": "Ligue ou mande um e-mail; seja homem ou mulher, contratamos quem for capaz; pelo sabor e pelo preço, este restaurante é perfeito.",
+     "en": "Call or send an email; man or woman, we hire whoever is capable; in taste and in price alike, this restaurant is perfect."
+    }
+   },
+   {
+    "id": "kirai-ga-aru",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "きらいがある, めく e じみる: tendências e aparências",
+     "en": "きらいがある, めく and じみる: tendencies and appearances"
+    },
+    "summary": {
+     "pt-BR": "Ele tem a mania de exagerar; o tempo já está com cara de primavera; uma atitude infantil; uma camisa manchada de suor.",
+     "en": "He tends to exaggerate; the weather is turning spring-like; childish behaviour; a sweat-stained shirt."
+    }
+   },
+   {
+    "id": "yogi-naku",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "をよぎなくされる e をもって: forçado pelas circunstâncias, por meio de, a partir de",
+     "en": "をよぎなくされる and をもって: forced by circumstances, by means of, as of"
+    },
+    "summary": {
+     "pt-BR": "Com a chuva forte, o jogo teve de ser cancelado; uma doença o obrigou a se aposentar; o resultado sai por escrito; hoje é o último dia da loja.",
+     "en": "The heavy rain forced the game to be cancelled; an illness forced him to retire; results will be sent in writing; the shop closes as of today."
+    }
+   },
+   {
+    "id": "shimatsu-da",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "しまつだ, ずじまい, にいたっては e にいたるまで: acabou assim, acabou sem",
+     "en": "しまつだ, ずじまい, にいたっては and にいたるまで: how it ended up, never got to"
+    },
+    "summary": {
+     "pt-BR": "De atraso em atraso, ele passou a faltar sem avisar; fui a Kyoto e acabei não vendo o Kinkakuji; em matemática, então, zero toda vez; regras para tudo, da roupa ao cabelo.",
+     "en": "Late time after time, he started skipping work without notice; I went to Kyoto and never got to see Kinkakuji; as for maths, zero every time; rules for everything, from clothes to hairstyles."
+    }
+   },
+   {
+    "id": "yue-ni",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ゆえに, ばこそ e こととて: “porque” em estilo escrito",
+     "en": "ゆえに, ばこそ and こととて: “because” in written style"
+    },
+    "summary": {
+     "pt-BR": "Erros da juventude; por ser honesto, ele sai perdendo; digo isso justamente porque penso em você; por falta de prática, causei transtorno.",
+     "en": "Mistakes of youth; because he is honest, he often loses out; I say it precisely because I care about you; being new to this, I caused you trouble."
+    }
+   },
+   {
+    "id": "ni-taru",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "にたる, にたえる e にあたらない: vale, não dá para ver, não há por quê",
+     "en": "にたる, にたえる and にあたらない: worthy of, unbearable to see, no reason to"
+    },
+    "summary": {
+     "pt-BR": "Uma pessoa digna de confiança; um detalhe sem importância; uma cena insuportável de ver; não há por que se surpreender.",
+     "en": "A person worthy of trust; a trivial detail; a scene too terrible to look at; nothing to be surprised about."
+    }
+   }
+  ]
+ }
+]

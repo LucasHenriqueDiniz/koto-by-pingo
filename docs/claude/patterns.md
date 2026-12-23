@@ -4,7 +4,7 @@
 
 A page opens with `<PageHeader title description crumbs art />` (the family's page top: breadcrumbs, a big
 title, a lead and a sticker; buttons or chips go in as children). Below it, one of three bodies, each in
-`max-w-6xl mx-auto px-5 lg:px-10`, the same gutter as the header:
+`max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10`, the same gutter as the header:
 
 - **A hub** (`/kana`, `/kanji`, `/simulados`, `/progresso`, a guide): `pg-hub`, with the page's work in
   `pg-hub-main` and, from 1024px, a sticky 320px `pg-hub-rail` beside it (on a phone the rail comes after).
@@ -14,11 +14,11 @@ title, a lead and a sticker; buttons or chips go in as children). Below it, one 
   children. From three sections on it adds a table of contents at the left.
 
 A section with sub-pages (kana, kanji) puts `<SectionTabs>` (`components/ui/SectionTabs.tsx`, the family's
-`pg-dashnav`) right after the header, outside the container. Content goes in `pg-panel` (with a
-`pg-panel-title`) or `pg-card`; numbers in `pg-tile`s; a choice of filter in `pg-chip`s with `aria-pressed`.
-A thing's colour is a tone, `data-tone="red|sky|green|beak|grape"` (`Tone` in `constants/tones.ts`;
-`accuracyTone(pct)` gives green, beak or red for a score), not a colour class. (`PageHeader`'s `color` prop
-is deprecated and ignored.)
+`pg-dashnav`) right after the header, outside the container. Content is open on the page, in sections with a
+`pg-section-title`; lists in `pg-ruled`; numbers in a `<Figures>`; a choice of filter in `pg-chip`s with `aria-pressed`.
+`PageHeader` takes one of Pingo's poses (`art`) or a small scene that moves (`scene`, `components/notebook/HeaderScenes.tsx`).
+The rules of the look are in `docs/claude/brand.md`. The bar of a score takes its colour from
+`accuracyTone(pct)` (`constants/tones.ts`), as `data-tone`.
 
 The title and description for search engines come from `usePageSEO(title, description)`
 (`hooks/usePageSEO.ts`), called during render. A page listed in `public/sitemap.xml` must use it: the
@@ -27,7 +27,7 @@ Some pages outside the sitemap still call `updatePageSEO` in a `useEffect`, whic
 invisible to the prerender.
 
 **A new page** touches `src/pages/`, the route in `App.tsx`, its strings in both catalogues, and the nav:
-`SideNav.tsx` for every section, `MobileBottomNav.tsx` only for the five main ones. If search engines
+`TopBar.tsx` for every section, `MobileBottomNav.tsx` only for the five main ones. If search engines
 should index it, add it to `public/sitemap.xml`, which also gets it prerendered.
 
 **A new guide** (`/guias/:slug`) is `src/data/guides/<slug>.ts` exporting a `Guide` (`src/types/guides.ts`), an entry in
@@ -39,12 +39,19 @@ Vocabulary, kanji and mock-exam questions: use the `learning-content` skill.
 ## Responsive layout
 
 `AppLayout` → `ResponsiveAppShell` handles all of it, as on pingoestudos.com. `TopBar` is on top everywhere
-(64px, 76px from 1024px: `--app-header-h`, which a sticky bar below it uses as its `top`). From 1024px (`lg`)
-there is the fixed `SideNav` under it; below that, `MobileBottomNav`, the tab bar, on tablets too. The footer is
-on every size. `/` uses the shell without the side navigation (`<AppLayout sideNav={false}>`); `/entrar` renders
-outside it.
+(56px, 64px from 1024px: `--app-header-h`, which a sticky bar below it uses as its `top`) and holds the navigation
+from 1024px (`lg`); below that, `MobileBottomNav`, the tab bar, on tablets too. The footer is on every size.
+`/entrar` renders outside the shell.
 
-While a session is active (`useRegisterActiveSession`), the sidebar collapses, the footer hides and the nav asks
+`/` is the invitation (`LandingPage`) for a newcomer and the study home (`HomePage`) for whoever already studied in
+this browser (`hasStudied`). The prerendered file is the invitation; the script in `index.html` hides it before the
+first paint for a returning learner (`data-studied`), and `main.tsx` takes the mark away.
+
+The lessons of the path are half a megabyte: only `/trilha` imports `data/path`. Any other page reads
+`data/path/outline.ts`, the levels and steps without their lessons; after editing a step's id, title, summary or
+kana, run `node scripts/path-outline.mjs` (a test compares the two).
+
+While a session is active (`useRegisterActiveSession`), the footer hides and the nav asks
 before leaving. A session that is stored as it goes registers with `{ kept: true }`, as the mock exam does: the
 question then says that the answers are kept, and closing the tab asks nothing.
 
@@ -113,8 +120,10 @@ its wrong options from the whole vocabulary.
 Every screen that asks something is built from `components/practice/`, so they all look like a question of
 pingoestudos.com:
 
-- `PracticeLayout` (the column and the rail), `PracticeHead` (crumbs, chips, title), `SessionCard` and
+- `PracticeLayout` (the column and the rail), `PracticeHead` (crumbs, title, topic), `SessionCard` and
   `PingoTip` for the rail, `SessionBar` for a focused session on a phone.
+- `Ask` for a question about a kana or a word: the squared paper with the band of the reading, and the answers
+  beside it. `FlipCard` is a study card, and `ModeSwitch` the list of the other modes in the rail.
 - `ChoiceList` for the options: one tap answers (drills stay fast; the family's "select, then Verificar" is
   not used here), A–F or 1–6 pick from the keyboard, and the marks come from `selectedId` and `correctId`.
   `PairBoard` is the two columns of a matching mode.

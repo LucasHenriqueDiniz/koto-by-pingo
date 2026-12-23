@@ -48,11 +48,11 @@ function Router() {
 
   return (
     <Switch>
-      {/* The front door: the top bar, the tab bar and the footer, without the side navigation.
+      {/* The front door: the landing for a newcomer, the study home for whoever studied in this browser.
           The Android app has no landing page; its "/" is the study home (AppShellRoutes). */}
       {hasLanding && (
         <Route path="/">
-          <AppLayout sideNav={false}>
+          <AppLayout>
             <LandingPage />
           </AppLayout>
         </Route>

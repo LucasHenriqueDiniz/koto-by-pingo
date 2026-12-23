@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
 import { getRowLabel } from '../data/kana';
 import type { KanaGroup, KanaItem } from '../types/kana';
+import { useKanaMarks } from '../hooks/useKanaMarks';
 import { useKanaFilters } from '../hooks/useKanaFilters';
-import { KanaCharacterCard } from '../components/kana/KanaCharacterCard';
-import { KanaStrokeViewer } from '../components/kana/KanaStrokeViewer';
+import { KanaDialog } from '../components/kana/KanaDialog';
+import { KanaLegend, KanaTable } from '../components/notebook/KanaTable';
+import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { KanaGroupFilter } from '../components/kana/KanaGroupFilter';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { PageHeader } from '../components/ui/PageHeader';
-import { AdSlot } from '../components/ads/AdSlot';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
@@ -28,19 +29,15 @@ function groupByRow(items: KanaItem[]): { row: string; items: KanaItem[] }[] {
   return order.map(row => ({ row, items: map.get(row)! }));
 }
 
-/** With both scripts in the chart, each starts on its own line: あ to お, then ア to オ. */
-function byScript(items: KanaItem[]): KanaItem[][] {
-  return (['hiragana', 'katakana'] as const)
-    .map(script => items.filter(item => item.script === script))
-    .filter(ofScript => ofScript.length > 0);
-}
-
 export function KanaLearnPage() {
   const {
     script, setScript, groupPrefs, setGroupPrefs, onlyWeak, setOnlyWeak, filteredItems,
   } = useKanaFilters('mixed');
 
-  const [strokeItem, setStrokeItem] = useState<KanaItem | null>(null);
+  const [picked, setPicked] = useState<KanaItem | null>(null);
+  /** Counts the kana written in the dialog, so the tables follow. */
+  const [revision, setRevision] = useState(0);
+  const marks = useKanaMarks(filteredItems, revision);
 
   const strings = useStrings();
   const t = strings.kana;
@@ -58,7 +55,13 @@ export function KanaLearnPage() {
       }
       map.get(item.group)!.push(item);
     }
-    return order.map(group => ({ group, rows: groupByRow(map.get(group)!) }));
+    return order.map(group => ({
+      group,
+      // With both scripts in the chart, each has a table of its own: あ to お, then ア to オ.
+      tables: (['hiragana', 'katakana'] as const)
+        .map(script => ({ script, items: map.get(group)!.filter(item => item.script === script) }))
+        .filter(({ items }) => items.length > 0),
+    }));
   }, [filteredItems]);
 
   return (
@@ -75,9 +78,9 @@ export function KanaLearnPage() {
 
       <KanaSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
 
-        <div className="pg-panel">
+        <div>
           <KanaGroupFilter
             script={script}
             onScriptChange={setScript}
@@ -88,70 +91,50 @@ export function KanaLearnPage() {
           />
         </div>
 
-        <AdSlot slot="banner" />
-
         {sections.length === 0 && (
-          <p className="text-center text-[15px] font-semibold text-(--color-text-secondary) py-8">{learn.noItems}</p>
+          <p className="text-center text-(--color-text-secondary) py-8">{learn.noItems}</p>
         )}
 
-        {sections.map(({ group, rows }) => (
-          <section key={group} className="pg-panel">
-            <h2 className="pg-panel-title">{t.groups[group]}</h2>
-            <div className="space-y-4">
-              {rows.map(({ row, items }) => (
-                <div key={row}>
-                  <p className="pg-label mb-2">{getRowLabel(row)}</p>
-                  <div className="space-y-2">
-                    {byScript(items).map(ofScript => (
-                      <div key={ofScript[0].id} className="flex flex-wrap gap-2">
-                        {ofScript.map(item => (
-                          <div key={item.id} className="flex flex-col items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={() => setStrokeItem(item)}
-                              className="rounded-[20px] mb-1 hover:[&>div]:border-pg-sky-line"
-                              title={learn.viewStrokeOrder}
-                              data-testid={`kana-learn-card-${item.id}`}
-                            >
-                              <KanaCharacterCard character={item.character} romaji={item.romaji} showRomaji size="sm" />
-                            </button>
-                            {item.examples?.[0] && (
-                              <p className="text-[12px] font-semibold text-(--color-text-secondary) text-center max-w-24 sm:max-w-28 leading-tight">
-                                <span className="font-japanese">{item.examples[0].word}</span>
-                                {' · '}
-                                {meaningIn(item.examples[0], locale)}
-                              </p>
-                            )}
-                          </div>
-                        ))}
+        {sections.length > 0 && <KanaLegend sample={filteredItems[0]} />}
+
+        {sections.map(({ group, tables }) => (
+          <section key={group} className="grid grid-cols-[minmax(0,1fr)] gap-6">
+            <h2 className="pg-section-title">{t.groups[group]}</h2>
+            {tables.map(({ script: ofScript, items }) => (
+              <div key={ofScript} className="grid grid-cols-[minmax(0,1fr)] gap-4">
+                {tables.length > 1 && <h3 className="text-lg">{t.scripts[ofScript]}</h3>}
+                <KanaTable items={items} marks={marks} onPick={setPicked} layout="flow" label={`${t.groups[group]}, ${t.scripts[ofScript]}`} testIdPrefix="kana-learn-card" />
+                <details className="pg-fold border-t border-pg-line-2">
+                  <summary>
+                    {learn.examples}
+                    <MaterialIcon name="expand_more" size={24} />
+                  </summary>
+                  <dl className="grid lg:grid-cols-2 gap-x-14 pb-4">
+                    {groupByRow(items).map(({ row, items: ofRow }) => (
+                      <div key={row} className="grid grid-cols-[84px_minmax(0,1fr)] gap-x-3 py-2">
+                        <dt className="font-hand text-pg-red-ink">{getRowLabel(row)}</dt>
+                        <dd className="flex flex-wrap gap-x-5 gap-y-1">
+                          {ofRow.filter(item => item.examples?.[0]).map(item => (
+                            <span key={item.id}>
+                              <span lang="ja" className="text-lg">{item.examples![0].word}</span>{' '}
+                              <span className="text-(--color-text-secondary)">{meaningIn(item.examples![0], locale)}</span>
+                            </span>
+                          ))}
+                        </dd>
                       </div>
                     ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+                  </dl>
+                </details>
+              </div>
+            ))}
           </section>
         ))}
 
         <HubGuide guide={HUB_GUIDES.kanaLearn} />
+        <EndOfPageAd />
       </div>
 
-      <Dialog open={!!strokeItem} onOpenChange={open => { if (!open) setStrokeItem(null); }}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }} className="text-2xl">
-                {strokeItem?.character}
-              </span>
-              {learn.strokeOrder}
-            </DialogTitle>
-            <DialogDescription>
-              {strokeItem?.romaji ? learn.romaji(strokeItem.romaji) : learn.strokeHint}
-            </DialogDescription>
-          </DialogHeader>
-          {strokeItem && <KanaStrokeViewer character={strokeItem.character} />}
-        </DialogContent>
-      </Dialog>
+      <KanaDialog kana={picked} marks={marks} onClose={() => setPicked(null)} onWritten={() => setRevision(n => n + 1)} />
     </div>
   );
 }

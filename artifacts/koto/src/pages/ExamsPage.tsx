@@ -1,9 +1,11 @@
 import { Link } from 'wouter';
 import { countQuestions, mockExams } from '../data/mockExams';
 import type { Section } from '../types/exams';
+import { AnswerSheetScene } from '../components/notebook/HeaderScenes';
+import { Figures } from '../components/ui/Figures';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
-import { AdSlot } from '../components/ads/AdSlot';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
@@ -14,13 +16,14 @@ import { accuracyTone } from '../constants/tones';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 
 const ALL_LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'] as const;
-const SECTION_ICONS: Record<Section['type'], MaterialIconName> = {
+export const SECTION_ICONS: Record<Section['type'], MaterialIconName> = {
   vocabulary: 'menu_book',
   grammar: 'rule',
   reading: 'article',
   listening: 'hearing',
 };
 
+/** The mock exams, a ruled line per level: what is in it, how long it takes and the way in. */
 export function ExamsPage() {
   const t = useStrings();
   const { locale } = useLocale();
@@ -35,7 +38,7 @@ export function ExamsPage() {
     ? Math.round(attempts.reduce((sum, a) => sum + scoreAttempt(a).percent, 0) / attempts.length)
     : 0;
 
-  // One card per level that has an exam, easiest first. Levels without one are not shown.
+  // One line per level that has an exam, easiest first. Levels without one are not shown.
   const examLevels = ALL_LEVELS.flatMap(level => mockExams.filter(exam => exam.level === level).slice(0, 1));
   const currentLevel = examLevels[0]?.level ?? 'N5';
 
@@ -45,130 +48,101 @@ export function ExamsPage() {
         title={hub.title}
         description={hub.description}
         crumbs={[{ label: t.common.nav.home, href: '/' }, { label: hub.title }]}
-        art="/pingo-happy-360.webp"
+        scene={<AnswerSheetScene />}
       >
         <span className="pg-chip" data-tone="red">{t.exams.unofficial}</span>
         <span className="pg-chip">{hub.inspired}</span>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
-        <div className="pg-hub-main">
-          <section aria-labelledby="exams-choose">
-            <h2 id="exams-choose" className="pg-section-title mb-4">{hub.chooseTitle}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {examLevels.map(exam => {
-                const recommended = exam.level === 'N5';
-                const questionCount = countQuestions(exam);
-
-                return (
-                  <div
-                    key={exam.id}
-                    className={`pg-panel content-start ${recommended ? 'border-pg-sky-line shadow-[0_5px_0_var(--pg-sky-line)]' : ''}`}
-                    data-testid={`exam-level-${exam.level}`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="text-[34px] font-black leading-none block text-pg-red">{exam.level}</span>
-                        <span className="text-[14px] font-extrabold text-(--color-text-secondary)">{t.exams.levelNames[exam.level]}</span>
-                      </div>
-                      <span className="pg-icon-box" data-tone={recommended ? 'sky' : undefined}>
-                        <MaterialIcon name="assignment" filled size={24} />
-                      </span>
-                    </div>
-
-                    <ul className="grid gap-2">
-                      {exam.sections.map(sec => (
-                        <li key={sec.id} className="flex items-center justify-between gap-3 text-[14px]">
-                          <span className="flex items-center gap-2 font-bold text-foreground">
-                            <MaterialIcon name={SECTION_ICONS[sec.type]} size={18} className="text-pg-sky-ink" />
-                            {sec.title[locale]}
-                          </span>
-                          <span className="font-bold text-(--color-text-secondary) tabular-nums">{sec.timeLimitMinutes ?? '—'}{hub.minutesUnit}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-[14px] border-2 border-pg-line bg-pg-ice text-[13px] font-bold text-(--color-text-secondary)">
-                      <MaterialIcon name="schedule" size={18} />
-                      <span className="font-black text-foreground">{exam.estimatedMinutes}{hub.totalMinutesUnit}</span>
-                      <span className="ml-auto">{questionCount}{t.exams.questionsUnit(questionCount)}</span>
-                    </div>
-                    <Link
-                      href={`/simulados/${exam.slug}`}
-                      className={`pg-btn pg-btn-block ${recommended ? 'pg-btn-primary' : 'pg-btn-sky'}`}
-                    >
-                      {hub.startNow}
-                      <MaterialIcon name="arrow_forward" size={20} />
-                    </Link>
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-6 lg:pt-9 pb-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:gap-16">
+        <section aria-labelledby="exams-choose" className="grid gap-4">
+          <h2 id="exams-choose" className="pg-section-title">{hub.chooseTitle}</h2>
+          <ul className="pg-ruled">
+            {examLevels.map(exam => {
+              const questionCount = countQuestions(exam);
+              return (
+                <li key={exam.id} className="nb-exam" data-testid={`exam-level-${exam.level}`}>
+                  <div className="nb-exam-level">
+                    <span className="font-hand text-[44px] lg:text-[52px] leading-none text-pg-red-ink">{exam.level}</span>
+                    <span className="text-(--color-text-secondary)">{t.exams.levelNames[exam.level]}</span>
                   </div>
-                );
-              })}
-            </div>
-          </section>
+                  <ul className="nb-exam-sections">
+                    {exam.sections.map(section => (
+                      <li key={section.id}>
+                        <MaterialIcon name={SECTION_ICONS[section.type]} size={20} />
+                        <span>{section.title[locale]}</span>
+                        <span className="text-(--color-text-secondary) tabular-nums whitespace-nowrap">{section.timeLimitMinutes ?? '—'}{hub.minutesUnit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="nb-exam-total">
+                    <strong>{exam.estimatedMinutes}{hub.totalMinutesUnit}</strong>
+                    <span className="text-(--color-text-secondary)">{questionCount}{t.exams.questionsUnit(questionCount)}</span>
+                  </p>
+                  <Link href={`/simulados/${exam.slug}`} className={`pg-btn ${exam.level === currentLevel ? 'pg-btn-primary' : ''}`} aria-label={`${hub.startNow}: ${exam.title[locale]}`}>
+                    {hub.startNow}
+                    <MaterialIcon name="arrow_forward" size={20} />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
 
-          <AdSlot slot="banner" />
+        <section className="grid gap-4 lg:grid-cols-2 lg:gap-16 lg:items-center" aria-labelledby="exams-progress">
+          <div className="grid gap-4">
+            <h2 id="exams-progress" className="pg-section-title">{hub.heroTitle}</h2>
+            <Figures
+              items={[
+                { value: attempts.length, label: hub.examsTaken },
+                { value: `${avgScore}%`, label: hub.averageScore },
+                { value: currentLevel, label: hub.currentLevel },
+              ]}
+            />
+          </div>
+          <p className="text-(--color-text-secondary) leading-relaxed">{hub.heroText}</p>
+        </section>
 
-        {/* History */}
         {sorted.length > 0 && (
-          <section aria-labelledby="exams-history" className="min-w-0">
-            <h2 id="exams-history" className="pg-section-title mb-4">{hub.historyTitle}</h2>
-            <div className="pg-card overflow-x-auto">
-              <div className="min-w-[480px]">
-              <div className="grid grid-cols-[1fr_1fr_1.4fr_64px] gap-2 px-5 py-3 border-b-2 border-pg-line bg-pg-ice pg-label text-[11px]">
-                <span>{hub.historyColumns.exam}</span><span>{hub.historyColumns.date}</span><span>{hub.historyColumns.score}</span><span>{hub.historyColumns.correct}</span>
-              </div>
-              {sorted.slice(0, 8).map(a => {
-                const exam = mockExams.find(e => e.id === a.examId);
-                const date = a.completedAt ? new Date(a.completedAt).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
-                const { percent: score, basis } = scoreAttempt(a);
-                return (
-                  <div key={a.id} className="grid grid-cols-[1fr_1fr_1.4fr_64px] gap-2 px-5 py-3.5 border-b-2 border-pg-line last:border-b-0 items-center">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-[16px] font-black text-pg-red">{exam?.level ?? '—'}</span>
-                      <span className="text-[14px] font-bold text-foreground">{hub.historyExam}</span>
-                    </div>
-                    <span className="text-[14px] font-semibold text-(--color-text-secondary)">{date}</span>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <ProgressBar value={score} tone={accuracyTone(score)} className="w-16" />
-                        <span className="text-[14px] font-black text-foreground tabular-nums">{score}%</span>
-                      </div>
-                      <p className="mt-1 text-[12px] font-semibold leading-tight text-(--color-text-secondary)">{t.exams.results.scoreBasis[basis]}</p>
-                    </div>
-                    <span className="text-[14px] font-bold text-(--color-text-secondary) tabular-nums">{a.correctAnswers}/{a.totalQuestions}</span>
-                  </div>
-                );
-              })}
-              </div>
+          <section aria-labelledby="exams-history" className="grid grid-cols-[minmax(0,1fr)] gap-4">
+            <h2 id="exams-history" className="pg-section-title">{hub.historyTitle}</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[520px] text-left">
+                <thead>
+                  <tr className="border-y border-pg-line-2 font-hand text-pg-red-ink">
+                    {[hub.historyColumns.exam, hub.historyColumns.date, hub.historyColumns.score, hub.historyColumns.correct].map(column => (
+                      <th key={column} scope="col" className="py-2.5 pr-4 font-medium">{column}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sorted.slice(0, 8).map(a => {
+                    const exam = mockExams.find(e => e.id === a.examId);
+                    const date = a.completedAt ? new Date(a.completedAt).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+                    const { percent: score, basis } = scoreAttempt(a);
+                    return (
+                      <tr key={a.id} className="border-b border-pg-line-2">
+                        <td className="py-3 pr-4 whitespace-nowrap"><strong className="font-hand text-[22px] text-pg-red-ink">{exam?.level ?? '—'}</strong> {hub.historyExam}</td>
+                        <td className="py-3 pr-4 text-(--color-text-secondary) whitespace-nowrap">{date}</td>
+                        <td className="py-3 pr-4">
+                          <span className="flex items-center gap-2.5">
+                            <ProgressBar value={score} tone={accuracyTone(score)} className="w-24 lg:w-40" />
+                            <strong className="tabular-nums">{score}%</strong>
+                          </span>
+                          <span className="block mt-0.5 text-[15px] leading-tight text-(--color-text-secondary)">{t.exams.results.scoreBasis[basis]}</span>
+                        </td>
+                        <td className="py-3 tabular-nums">{a.correctAnswers}/{a.totalQuestions}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </section>
         )}
 
         <HubGuide guide={HUB_GUIDES.exams} />
-        </div>
-
-        <aside className="pg-hub-rail">
-          <section className="pg-panel" aria-labelledby="exams-progress">
-            <h2 id="exams-progress" className="pg-panel-title text-[17px]">
-              <MaterialIcon name="bar_chart" size={24} className="text-pg-red" />
-              {hub.heroTitle}
-            </h2>
-            <div className="grid grid-cols-3 gap-2">
-              <div className="pg-tile" data-tone="sky">
-                <strong>{attempts.length}</strong>
-                <span>{hub.examsTaken}</span>
-              </div>
-              <div className="pg-tile" data-tone="green">
-                <strong>{avgScore}%</strong>
-                <span>{hub.averageScore}</span>
-              </div>
-              <div className="pg-tile" data-tone="beak">
-                <strong>{currentLevel}</strong>
-                <span>{hub.currentLevel}</span>
-              </div>
-            </div>
-            <p className="text-[14px] font-semibold text-(--color-text-secondary) leading-relaxed">{hub.heroText}</p>
-          </section>
-        </aside>
+        <EndOfPageAd />
       </div>
     </div>
   );
