@@ -82,8 +82,7 @@ export function KanaTrainPage() {
     <div>
       <SessionBar
         exit={{ href: '/kana' }}
-        title={modeLabel}
-        subtitle={`${t.scripts[script]} · ${groupsLabel}`}
+        title={`${t.scripts[script]} · ${groupsLabel}`}
         action={
           <button type="button" onClick={openSettings} aria-label={train.configure} className="pg-lesson-close" data-testid="kana-train-configure-phone">
             <MaterialIcon name="tune" size={24} />

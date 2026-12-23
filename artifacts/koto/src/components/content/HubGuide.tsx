@@ -30,9 +30,9 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
 
       <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-x-12 gap-y-4 lg:border-t lg:border-pg-line-2 lg:pt-7">
         <h2 className="pg-section-title">{guide.tips.heading}</h2>
-        <dl className="grid sm:grid-cols-2 gap-x-12 max-lg:border-t border-pg-line-2 lg:-mt-4">
+        <dl className="grid sm:grid-cols-2 gap-x-12 max-lg:border-t border-pg-line-2 lg:gap-y-6">
           {guide.tips.items.map(tip => (
-            <div key={tip.term} className="border-b border-pg-line-2 py-4">
+            <div key={tip.term} className="max-lg:border-b border-pg-line-2 max-lg:py-4">
               <dt className="text-[17px] font-bold mb-0.5">{tip.term}</dt>
               <dd className="text-(--color-text-secondary) leading-relaxed">{tip.text}</dd>
             </div>
@@ -42,9 +42,9 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
 
       <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-x-12 gap-y-4 lg:border-t lg:border-pg-line-2 lg:pt-7">
         <h2 className="pg-section-title">Perguntas frequentes</h2>
-        <dl className="grid sm:grid-cols-2 gap-x-12 max-lg:border-t border-pg-line-2 lg:-mt-4">
+        <dl className="grid sm:grid-cols-2 gap-x-12 max-lg:border-t border-pg-line-2 lg:gap-y-6">
           {guide.faq.map(item => (
-            <div key={item.question} className="border-b border-pg-line-2 py-4">
+            <div key={item.question} className="max-lg:border-b border-pg-line-2 max-lg:py-4">
               <dt><h3 className="text-[17px] mb-0.5">{item.question}</h3></dt>
               <dd className="text-(--color-text-secondary) leading-relaxed">{item.answer}</dd>
             </div>

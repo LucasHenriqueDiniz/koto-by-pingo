@@ -179,8 +179,8 @@ export function VocabularyPage() {
       <div>
         <SessionBar
           exit={{ onClick: () => setInMode(false) }}
-          title={modeTitle}
-          subtitle={`${scopeLabel} · ${scoreLabel}`}
+          title={scopeLabel}
+          subtitle={scoreLabel}
           action={
             <button type="button" onClick={openConfig} aria-label={train.settings} className="pg-lesson-close" data-testid="vocab-configure-phone">
               <MaterialIcon name="tune" size={24} />
@@ -215,7 +215,6 @@ export function VocabularyPage() {
               { label: t.library.title, href: '/vocabulario' },
               { label: modeTitle },
             ]}
-            topic={train.wordCount(words.length)}
             title={modeTitle}
           />
           {isTooFew ? (

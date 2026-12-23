@@ -34,8 +34,8 @@ export function PageHeader({ title, description, crumbs, art, scene, children }:
 
   return (
     <header className="pg-hero">
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 flex items-end gap-4 lg:gap-14">
-        <div className="min-w-0 flex-1 grid gap-3 lg:gap-3.5 justify-items-start pt-6 pb-8 lg:pt-9 lg:pb-10">
+      <div className={`max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 grid gap-x-4 lg:gap-x-14 ${side ? 'grid-cols-[minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)]'}`}>
+        <div className={`min-w-0 grid gap-3 lg:gap-3.5 justify-items-start content-start pt-6 lg:pt-9 ${children ? '' : 'pb-8 lg:pb-10'}`}>
           {crumbs && crumbs.length > 0 && (
             <nav aria-label={t.common.nav.breadcrumbLabel}>
               <ol className="pg-crumbs">
@@ -52,9 +52,10 @@ export function PageHeader({ title, description, crumbs, art, scene, children }:
           )}
           <h1 className="pg-h1 text-foreground">{title}</h1>
           {description && <p className="pg-lead max-w-[62ch]">{description}</p>}
-          {children && <div className="flex flex-wrap items-center gap-3 pt-1">{children}</div>}
         </div>
-        {side && <div className="shrink-0 self-start pt-14 lg:self-end lg:pt-6">{side}</div>}
+        {side && <div className={`self-start pt-14 lg:self-end lg:pt-6 ${children ? 'lg:row-span-2' : ''}`}>{side}</div>}
+        {/* Under both on a phone, where the title's column has no room for two buttons side by side. */}
+        {children && <div className={`flex flex-wrap items-center gap-3 pt-4 pb-8 lg:pb-10 ${side ? 'max-lg:col-span-2' : ''}`}>{children}</div>}
       </div>
     </header>
   );

@@ -102,9 +102,9 @@ function Section({ title, rule, empty, items, marks, accuracy = false, children 
             marks={marks}
             extra={accuracy ? kanji => <b className="text-pg-red-ink">{getKanjiCharacterStats(kanji.id).accuracy}%</b> : undefined}
           />
-          {items.length > DISPLAY_LIMIT && <li className="self-center px-3 whitespace-nowrap">+{items.length - DISPLAY_LIMIT}{more}</li>}
         </ul>
       )}
+      {items.length > DISPLAY_LIMIT && <p>+{items.length - DISPLAY_LIMIT}{more}</p>}
       {items.length > 0 && children}
     </section>
   );

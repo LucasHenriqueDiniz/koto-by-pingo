@@ -11,6 +11,7 @@ import { markPathTestedOut } from '../services/progress/progress.local';
 import type { PathLevel } from '../types/path';
 import { SessionBar } from '../components/practice/SessionBar';
 import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
+import { Ask } from '../components/practice/Ask';
 import { ChoiceList } from '../components/practice/ChoiceList';
 import { AnswerBar } from '../components/practice/AnswerBar';
 import { Sticker } from '../components/practice/Sticker';
@@ -67,6 +68,21 @@ function BlockRun({
 
   const progress = { current: index, total: block.questions.length };
 
+  const choices = (legend: string) => (
+    <ChoiceList
+      key={question.id}
+      legend={legend}
+      choices={question.options.map((option, i) => ({
+        id: String(i),
+        label: option[locale],
+        'data-testid': `placement-option-${i}`,
+      }))}
+      selectedId={null}
+      onPick={id => answer(Number(id))}
+      bodyClassName="font-japanese"
+    />
+  );
+
   return (
     <div data-testid="placement-block">
       <SessionBar exit={{ href: '/trilha' }} progress={progress} />
@@ -89,32 +105,24 @@ function BlockRun({
             { label: strings.path.page.title, href: '/trilha' },
             { label: t.title },
           ]}
-          notes={[blockLabel]}
           title={t.title}
-          topic={t.question(index + 1, block.questions.length)}
+          topic={blockLabel}
+          notes={[t.question(index + 1, block.questions.length)]}
         />
 
-        <div className={`pg-statement grid gap-2 ${question.prompt ? '' : 'justify-items-center text-center'}`}>
-          <p className="text-lg font-bold">{question.prompt ? question.prompt[locale] : t.kanaPrompt}</p>
-          {question.japanese && (
-            <p key={question.id} lang="ja" className={`font-japanese ${question.prompt ? 'text-3xl' : 'text-7xl py-2'}`}>
-              {question.japanese}
-            </p>
-          )}
-        </div>
-
-        <ChoiceList
-          key={question.id}
-          legend={blockLabel}
-          choices={question.options.map((option, i) => ({
-            id: String(i),
-            label: option[locale],
-            'data-testid': `placement-option-${i}`,
-          }))}
-          selectedId={null}
-          onPick={id => answer(Number(id))}
-          bodyClassName="font-japanese"
-        />
+        {question.prompt ? (
+          <>
+            <div key={question.id} className="pg-statement grid gap-2">
+              <p className="font-bold">{question.prompt[locale]}</p>
+              {question.japanese && <p lang="ja" className="font-japanese text-3xl">{question.japanese}</p>}
+            </div>
+            {choices(strings.path.quiz.pick)}
+          </>
+        ) : (
+          <Ask text={question.japanese ?? ''} answer={null} outcome={null}>
+            {choices(t.kanaPrompt)}
+          </Ask>
+        )}
 
         {/* No verdict here: the test only looks for where to start. */}
         <AnswerBar outcome={null} hint={practice.pickHint}>

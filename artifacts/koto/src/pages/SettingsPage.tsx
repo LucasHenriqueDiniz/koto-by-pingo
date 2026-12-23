@@ -119,7 +119,7 @@ export function SettingsPage() {
               <span className="pg-chip" data-tone="red">{t.profile.levelBadge}</span>
               <span className="pg-chip">{t.profile.localBadge}</span>
             </p>
-            <p className="text-(--color-text-secondary) truncate">{isAuthenticated && user?.email ? user.email : t.profile.localOnly}</p>
+            <p className={`text-(--color-text-secondary) ${isAuthenticated ? 'truncate' : ''}`}>{isAuthenticated && user?.email ? user.email : t.profile.localOnly}</p>
           </div>
 
           {accounts.available && !isAuthenticated && (

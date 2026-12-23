@@ -711,7 +711,7 @@ html[data-ad-band] body::after {
   /* From 1024px a chart lies on its side, as Japanese kana charts do: each row of the data is a column. */
   @media (min-width: 1024px) {
     .nb-table[data-layout='flow'],
-    .nb-table[data-layout='side'] { grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(var(--cols), auto); grid-auto-columns: minmax(0, var(--sq, 96px)); justify-content: start; }
+    .nb-table[data-layout='side'] { grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(var(--cols), auto); grid-auto-columns: minmax(0, var(--sq, 106px)); justify-content: start; }
     .nb-table[data-layout='side'] { --sq: 82px; }
   }
 
@@ -1237,6 +1237,7 @@ html[data-ad-band] body::after {
   /* A question of a drill: squared paper with the band of the reading to fill in, and the answers beside it. */
   .nb-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .nb-ask-sheet { --side: 196px; justify-self: center; width: min(100%, calc(var(--n, 1) * var(--side) + 4px)); overflow: hidden; border: 2px solid var(--pg-line-2); border-radius: 12px; background: var(--pg-surface); transition: border-color 0.2s ease; }
+  .nb-ask-sheet[data-count='2'] { --side: 148px; }
   .nb-ask[data-long] .nb-ask-sheet, .nb-build .nb-ask-sheet { --side: 104px; }
   .nb-ask-band { display: grid; place-items: center; min-height: 48px; padding: 4px 10px; border-top: 1px solid var(--pg-line-2); color: hsl(var(--text-secondary)); font-family: var(--app-font-hand); font-size: 22px; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; transition: background-color 0.2s ease; }
   .nb-ask-sheet[data-mark='correct'] { border-color: var(--pg-green); }
@@ -1252,7 +1253,10 @@ html[data-ad-band] body::after {
   .nb-band-button { align-self: stretch; min-height: 44px; width: 100%; color: hsl(var(--foreground)); cursor: pointer; font-family: var(--app-font-sans); font-size: 15.5px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--pg-red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
   /* The word a drill builds: its meaning, the squares to fill and the kana to fill them with. */
-  .nb-build { display: grid; gap: 20px; }
+  .nb-build { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 36px; }
+  .nb-build > :first-child { flex: 0 0 100%; }
+  .nb-build > :last-child { flex: 1 1 280px; }
+  .nb-build [data-wide] > b { font-size: 46cqw; white-space: nowrap; }
 
   /* The square of the listening drill: all of it plays the sound. */
   .nb-play { display: grid; place-items: center; width: 100%; height: 100%; color: var(--pg-red-ink); cursor: pointer; }
@@ -1267,7 +1271,7 @@ html[data-ad-band] body::after {
 
   @media (min-width: 768px) {
     .nb-ask { grid-template-columns: minmax(0, 264px) minmax(0, 1fr); gap: 36px; align-items: start; }
-    .nb-ask-sheet { --side: 264px; }
+    .nb-ask-sheet, .nb-ask-sheet[data-count='2'] { --side: 264px; }
     .nb-ask[data-long] { grid-template-columns: minmax(0, 1fr); gap: 26px; }
     .nb-ask[data-long] .nb-ask-sheet, .nb-build .nb-ask-sheet { --side: 132px; justify-self: start; }
     .nb-ask[data-draw] { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 20px 40px; }
@@ -1847,12 +1851,13 @@ html[data-ad-band] body::after {
    */
   .pg-hub {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     padding-top: 24px;
     padding-bottom: 48px;
   }
 
-  .pg-hub-main { display: grid; gap: 32px; align-content: start; min-width: 0; }
+  .pg-hub-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-content: start; min-width: 0; }
   .pg-hub-rail { display: grid; gap: 16px; align-content: start; min-width: 0; }
 
   @media (min-width: 1024px) {
@@ -1870,6 +1875,7 @@ html[data-ad-band] body::after {
   /* A page of one column under its header: settings, a list, a text. */
   .pg-page {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     align-content: start;
     padding-top: 24px;

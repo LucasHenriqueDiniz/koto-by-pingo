@@ -336,7 +336,7 @@ function ExamView({ exam }: { exam: Exam }) {
             {question.japaneseText && (
               <p
                 lang="ja"
-                className={`font-japanese font-bold ${isLongJapaneseText(question.japaneseText) ? 'text-lg leading-loose' : 'text-5xl text-center py-2'}`}
+                className={`font-japanese ${isLongJapaneseText(question.japaneseText) ? 'text-lg leading-loose' : 'text-5xl pt-2 pb-1'}`}
               >
                 {question.japaneseText}
               </p>

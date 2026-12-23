@@ -115,6 +115,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
                   onClick={() => block && handleRemoveSelected(block)}
                   disabled={!block || feedback !== 'idle'}
                   lang="ja"
+                  data-wide={(block && block.character.length > 1) || undefined}
                   data-testid={`kana-word-builder-slot-${i}`}
                 >
                   <b>{block?.character ?? ''}</b>
@@ -146,7 +147,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
               onClick={() => handleBlockClick(block)}
               disabled={feedback !== 'idle'}
               lang="ja"
-              className="pg-option size-[60px]! p-0! justify-center font-japanese text-[32px]!"
+              className="pg-option w-auto! min-w-[60px] h-[60px] px-2.5! py-0! justify-center whitespace-nowrap font-japanese text-[32px]!"
               data-testid={`kana-word-builder-block-${block.uid}`}
             >
               {block.character}

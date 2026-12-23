@@ -64,8 +64,7 @@ export function KanjiTrainPage() {
     <div>
       <SessionBar
         exit={{ href: '/kanji' }}
-        title={modeLabel}
-        subtitle={level}
+        title={`${t.kanji.hub.title} ${level}`}
         action={
           <button type="button" onClick={openSettings} aria-label={train.settings} className="pg-lesson-close" data-testid="kanji-train-configure-phone">
             <MaterialIcon name="tune" size={24} />

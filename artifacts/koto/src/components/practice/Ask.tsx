@@ -53,7 +53,7 @@ interface AskSheetProps extends Pick<AskProps, 'note' | 'answer' | 'outcome' | '
 /** The sheet itself: whatever is in the square, and the band under it. */
 export function AskSheet({ count, note, answer, outcome, children }: AskSheetProps) {
   return (
-    <div className="nb-ask-sheet" data-mark={outcome ?? undefined} style={{ '--n': count } as CSSProperties}>
+    <div className="nb-ask-sheet" data-count={count} data-mark={outcome ?? undefined} style={{ '--n': count } as CSSProperties}>
       {children}
       <p className="nb-ask-band" aria-hidden="true">{outcome ? answer : note ?? '?'}</p>
     </div>

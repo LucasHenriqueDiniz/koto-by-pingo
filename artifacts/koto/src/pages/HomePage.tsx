@@ -96,7 +96,7 @@ export function HomePage() {
 
   return (
     <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-5 lg:pt-9 pb-12 grid grid-cols-[minmax(0,1fr)] gap-11 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10">
-      <header className="grid gap-1.5 content-start lg:col-span-8">
+      <header className="grid gap-1.5 content-start lg:col-start-1 lg:col-span-8 lg:row-start-1">
         <h1 className="pg-h1">{home.greeting}</h1>
         <p className="pg-lead">{home.lead}</p>
       </header>
@@ -110,7 +110,7 @@ export function HomePage() {
         )}
       </section>
 
-      <section aria-labelledby="home-week" className="grid gap-3 content-end lg:col-span-4 lg:row-span-2 lg:row-start-1">
+      <section aria-labelledby="home-week" className="grid gap-3 content-end lg:col-start-9 lg:col-span-4 lg:row-start-1 lg:row-span-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <h2 id="home-week" className="pg-section-title lg:text-xl!">{home.weekTitle}</h2>
           <strong className="font-hand text-[23px] leading-tight text-pg-red-ink" data-testid="home-streak">{home.streak(streak)}</strong>
@@ -135,7 +135,7 @@ export function HomePage() {
         <p className="text-(--color-text-secondary) leading-snug">{todayCount > 0 ? home.streakToday : home.streakPending}</p>
       </section>
 
-      <section aria-labelledby="home-progress" className="lg:col-span-8 lg:row-start-2 lg:self-end max-lg:order-1">
+      <section aria-labelledby="home-progress" className="lg:col-start-1 lg:col-span-8 lg:row-start-2 lg:self-end max-lg:order-1">
         <h2 id="home-progress" className="pg-section-title max-lg:mb-3 lg:sr-only">{home.progressTitle}</h2>
         <Figures
           items={[

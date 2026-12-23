@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useParams } from 'wouter';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Figures } from '../components/ui/Figures';
@@ -6,6 +6,7 @@ import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
 import { SessionBar } from '../components/practice/SessionBar';
 import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
+import { Ask, AskSheet, Squares } from '../components/practice/Ask';
 import { ChoiceList } from '../components/practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../components/practice/AnswerBar';
 import { Sticker } from '../components/practice/Sticker';
@@ -89,13 +90,16 @@ function SpeakButton({ text, label }: { text: string; label: string }) {
 
 function CardFace({ item }: { item: StudyItem }) {
   const t = useStrings().jlpt.study;
+  const count = Array.from(item.front).length;
   return (
-    <div className="grid justify-items-center gap-1.5 text-center">
-      <p lang="ja" className="font-japanese text-6xl leading-tight text-foreground">{item.front}</p>
-      {item.reading && <p lang="ja" className="font-japanese text-xl text-pg-red-ink">{item.reading}</p>}
-      {item.romaji && <p className="text-(--color-text-secondary)">{item.romaji}</p>}
-      <p className="text-2xl font-black">{item.meaning}</p>
-      <div className="pt-1">
+    <div className="nb-ask" data-long={count > 2 || undefined}>
+      <AskSheet count={count} outcome={null} answer={null} note={item.reading ? <span lang="ja">{item.reading}</span> : item.romaji}>
+        <Squares text={item.front} />
+      </AskSheet>
+      <div className="grid gap-1 content-center justify-items-center text-center md:justify-items-start md:text-left">
+        {item.reading && <p lang="ja" className="sr-only">{item.reading}</p>}
+        <p className="text-[28px] lg:text-[38px] font-black leading-tight text-balance">{item.meaning}</p>
+        {item.romaji && <p className="font-hand text-[24px] text-(--color-text-secondary)">{item.romaji}</p>}
         <SpeakButton text={item.speak} label={t.listen(item.front)} />
       </div>
     </div>
@@ -156,9 +160,7 @@ function ShowCards({ title, items, onDone, onQuit }: { title: string; items: Stu
   return (
     <StudyFrame title={title} topic={t.showTitle} progress={{ current: index + 1, total: items.length }} onQuit={onQuit}>
       <div className="grid gap-[18px]" data-testid="study-show">
-        <div key={items[index].id} className="pg-statement py-8 animate-in fade-in duration-200">
-          <CardFace item={items[index]} />
-        </div>
+        <CardFace key={items[index].id} item={items[index]} />
         <AnswerBar outcome={null} hint={t.count(index + 1, items.length)}>
           <button
             type="button"
@@ -237,24 +239,29 @@ function QuizRound({
   return (
     <StudyFrame title={title} topic={t.decks[deck]} progress={{ current: done, total: items.length }} onQuit={onQuit}>
       <div className="grid gap-[18px]" data-testid="study-quiz">
-        <div className="pg-statement py-6 lg:py-8">
-          {selected === null ? (
-            <p key={`${item.id}-${index}`} lang="ja" className="font-japanese text-6xl leading-tight text-foreground text-center animate-in fade-in zoom-in-95 duration-200">
-              {item.front}
-            </p>
-          ) : (
-            <CardFace item={item} />
-          )}
-        </div>
-
-        <ChoiceList
+        <Ask
           key={`${item.id}-${index}`}
-          legend={deck === 'words' ? t.questionWord : t.questionKanji}
-          choices={options.map(option => ({ id: option, label: option, 'data-testid': 'study-option' }))}
-          selectedId={selected}
-          correctId={item.meaning}
-          onPick={choose}
-        />
+          text={item.front}
+          answer={item.reading ? <span lang="ja">{item.reading}</span> : item.romaji}
+          outcome={outcome}
+        >
+          <div className="grid gap-2">
+            <ChoiceList
+              legend={deck === 'words' ? t.questionWord : t.questionKanji}
+              choices={options.map(option => ({ id: option, label: option, 'data-testid': 'study-option' }))}
+              selectedId={selected}
+              correctId={item.meaning}
+              onPick={choose}
+            />
+            {selected !== null && (
+              <div className="flex items-center gap-2">
+                <SpeakButton text={item.speak} label={t.listen(item.front)} />
+                {item.reading && <span lang="ja" className="font-japanese text-xl">{item.reading}</span>}
+                {item.romaji && <span className="font-hand text-[21px] text-(--color-text-secondary)">{item.romaji}</span>}
+              </div>
+            )}
+          </div>
+        </Ask>
 
         <AnswerBar
           outcome={outcome}
@@ -444,7 +451,7 @@ export function JlptStudyPage() {
 
         <section className="grid gap-4" aria-labelledby="study-boxes">
           <h2 id="study-boxes" className="pg-section-title">{t.boxesTitle}</h2>
-          <ol className="grid grid-cols-6 pr-px">
+          <ol className="nb-table" style={{ '--cols': boxes.length } as CSSProperties}>
             {boxes.map((count, i) => (
               <li key={i}>
                 <span className="nb-cell" aria-label={t.boxLabel(count, INTERVAL_DAYS[i + 1])} role="img">

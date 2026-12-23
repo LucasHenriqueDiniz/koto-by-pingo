@@ -52,10 +52,7 @@ function Block({ block }: { block: GuideBlock }) {
         <aside className="pg-tip">
           <Sticker pose="happy" />
           <div>
-            <p className="pg-tip-title">
-              <MaterialIcon name="lightbulb" filled size={16} />
-              {block.title}
-            </p>
+            <p className="pg-tip-title">{block.title}</p>
             <p className="pg-tip-text">{block.text}</p>
           </div>
         </aside>
@@ -98,7 +95,7 @@ export function GuidePage() {
 
       <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-hub">
         <article className="pg-hub-main">
-          <div className="pg-prose max-w-[74ch]">
+          <div className="pg-prose lg:text-[18.5px] max-w-[74ch]">
             {guide.intro.map(paragraph => (
               <p key={paragraph}>{paragraph}</p>
             ))}

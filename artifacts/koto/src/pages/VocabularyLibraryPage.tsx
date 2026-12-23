@@ -100,7 +100,7 @@ export function VocabularyLibraryPage() {
         {/* The word bank of the level: its numbers and the search. */}
         <section className="grid gap-5 lg:grid-cols-2 lg:gap-16 lg:items-end" aria-labelledby="vocab-bank">
           <div className="grid gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <h2 id="vocab-bank" className="pg-section-title">{lib.wordBank}</h2>
               <div className="flex gap-2" role="group" aria-label={lib.levelLabel}>
                 {levels.map(lv => (
