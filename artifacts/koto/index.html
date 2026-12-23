@@ -25,9 +25,22 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/zen-kaku-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/zen-kaku-latin-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/klee-kana.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script>
+      // Before the first paint: the dark theme, if chosen, and whether / should wait for the study home instead of
+      // showing the invitation to someone who already studied here (LandingPage.tsx; main.tsx takes the mark away).
+      (function (page) {
+        try {
+          var theme = (JSON.parse(localStorage.getItem('koto:app_settings')) || {}).theme;
+          if (theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) page.classList.add('dark');
+          if (location.pathname === '/' && (localStorage.getItem('koto:study_days') || localStorage.getItem('koto:kana_progress') || localStorage.getItem('koto:path_progress'))) page.dataset.studied = '';
+        } catch (error) {}
+      })(document.documentElement);
+    </script>
   </head>
   <body>
     <div id="root"></div>

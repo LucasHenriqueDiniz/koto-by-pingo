@@ -36,9 +36,9 @@ export function LoginPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* No app shell here: a bar with the way back and the brand, as on the family's sign-in. */}
-      <div className="border-b-2 border-pg-line bg-[var(--pg-bar)]">
-        <div className="max-w-6xl mx-auto h-16 px-5 lg:px-10 flex items-center justify-between gap-4">
-          <Link href="/" className="rounded-[14px]" aria-label={strings.common.nav.logoLabel(APP_NAME)}>
+      <div className="border-b border-pg-line-2 bg-[var(--pg-bar)]">
+        <div className="max-w-6xl mx-auto h-16 px-[var(--pg-gutter)] lg:px-10 flex items-center justify-between gap-4">
+          <Link href="/" className="rounded-xl" aria-label={strings.common.nav.logoLabel(APP_NAME)}>
             <BrandLogo />
           </Link>
           <Link href="/" className="pg-lesson-close" aria-label={t.back}>
@@ -47,12 +47,12 @@ export function LoginPage() {
         </div>
       </div>
 
-      <div className="flex-1 max-w-6xl w-full mx-auto px-5 lg:px-10 py-8 lg:py-14 grid lg:grid-cols-[minmax(0,1fr)_440px] gap-8 lg:gap-14 items-center">
+      <div className="flex-1 max-w-6xl w-full mx-auto px-[var(--pg-gutter)] lg:px-10 py-8 lg:py-14 grid lg:grid-cols-[minmax(0,1fr)_440px] gap-8 lg:gap-14 items-center">
         {/* Pingo on his stage, and what an account adds. */}
         <div className="grid gap-6 justify-items-center lg:justify-items-start text-center lg:text-left">
           <div className="flex items-end gap-3">
             <img src={LANDING_ASSETS.showing} alt="" width={640} height={640} className="w-28 lg:w-44 h-auto" />
-            <p className="relative mb-10 rounded-[20px] border-2 border-pg-line-2 bg-(--pg-surface) px-4 py-3 text-[16px] lg:text-[18px] font-black text-foreground shadow-[0_4px_0_var(--pg-line-2)] text-left">
+            <p className="relative mb-10 rounded-xl border border-pg-line-2 bg-(--pg-surface) px-4 py-3 text-[16px] lg:text-[18px] font-black text-foreground text-left">
               {t.heroLine1}
               <br />
               {t.heroLine2}

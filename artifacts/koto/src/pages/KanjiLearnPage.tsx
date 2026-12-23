@@ -47,7 +47,7 @@ export function KanjiLearnPage() {
 
       <KanjiSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
 
         <AdSlot slot="banner" />
 
@@ -70,11 +70,11 @@ export function KanjiLearnPage() {
                       {item.character}
                     </span>
                     <span className="text-[14px] font-black text-foreground text-center">{meaningIn(item, locale)}</span>
-                    <span className="text-[12px] font-bold text-pg-sky-ink font-japanese text-center">
+                    <span className="text-[13px] font-bold text-pg-sky-ink font-japanese text-center">
                       {item.onyomi[0] ?? item.kunyomi[0] ?? ''}
                     </span>
                     {example && (
-                      <p className="text-[12px] font-semibold text-(--color-text-secondary) text-center leading-tight">
+                      <p className="text-[13px] font-semibold text-(--color-text-secondary) text-center leading-tight">
                         <span className="font-japanese">{example.japanese}</span>
                         {' · '}{meaningIn(example, locale)}
                       </p>
@@ -95,7 +95,7 @@ export function KanjiLearnPage() {
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <span style={{ fontFamily: "'Noto Sans JP', sans-serif" }} className="text-2xl">
+              <span style={{ fontFamily: "var(--app-font-japanese)" }} className="text-2xl">
                 {strokeItem?.character}
               </span>
               {learn.strokeOrder}

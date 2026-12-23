@@ -29,7 +29,7 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
         <h2 className="pg-section-title mb-4">{guide.tips.heading}</h2>
         <dl className="grid gap-4 sm:grid-cols-2">
           {guide.tips.items.map(tip => (
-            <div key={tip.term} className="rounded-[18px] border-2 border-pg-line bg-pg-ice p-4">
+            <div key={tip.term} className="rounded-xl border border-pg-line-2 bg-pg-ice p-4">
               <dt className="text-[16px] font-black text-foreground mb-1">{tip.term}</dt>
               <dd className="text-[15px] font-medium text-(--color-text-secondary) leading-relaxed">{tip.text}</dd>
             </div>
@@ -39,7 +39,7 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
 
       <div>
         <h2 className="pg-section-title mb-2">Perguntas frequentes</h2>
-        <div className="divide-y-2 divide-pg-line">
+        <div className="divide-y divide-pg-line">
           {guide.faq.map(item => (
             <div key={item.question} className="py-4 last:pb-0">
               <h3 className="text-[16px] font-black text-foreground mb-1">{item.question}</h3>

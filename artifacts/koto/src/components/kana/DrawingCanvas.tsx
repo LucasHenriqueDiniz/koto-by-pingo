@@ -105,7 +105,7 @@ export function DrawingCanvas({ guide }: DrawingCanvasProps) {
   return (
     <div className="flex flex-col items-center gap-3 w-full">
       <div
-        className="relative rounded-[20px] overflow-hidden border-2 border-pg-line-2 bg-white"
+        className="relative rounded-xl overflow-hidden border border-pg-line-2 bg-white"
         style={{ touchAction: 'none', lineHeight: 0 }}
       >
         <svg

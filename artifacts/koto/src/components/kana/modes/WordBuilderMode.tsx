@@ -128,7 +128,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
                 onClick={() => block && handleRemoveSelected(block)}
                 disabled={!block || feedback !== 'idle'}
                 lang="ja"
-                className={`size-14 grid place-items-center rounded-[14px] border-2 font-japanese text-3xl transition-colors ${
+                className={`size-14 grid place-items-center rounded-xl border font-japanese text-3xl transition-colors ${
                   outcome === 'correct'
                     ? 'border-pg-green-line bg-pg-green-wash text-pg-green-ink'
                     : outcome === 'wrong'

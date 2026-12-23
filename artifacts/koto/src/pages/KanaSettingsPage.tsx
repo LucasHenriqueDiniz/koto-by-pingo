@@ -35,7 +35,7 @@ export function KanaSettingsPage() {
 
       <KanaSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page pg-page-narrow">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page pg-page-narrow">
 
         <section className="pg-panel">
           <h2 className="pg-panel-title">{settings.groupsTitle}</h2>

@@ -10,6 +10,10 @@ export const app: typeof source = {
     lead: 'One step of the path and one quick drill a day add up.',
     continuePath: 'Continue the path',
     practiceKana: 'Practice kana',
+    stepKana: 'The kana of this step',
+    reviewTitle: 'To review',
+    reviewText: 'The kana you missed the most.',
+    review: 'Review',
     resumeEyebrow: 'Pick up where you left off',
     resume: 'Continue',
     levelOf: (level: string, progress: string) => `${level} · ${progress}`,
@@ -129,10 +133,6 @@ export const app: typeof source = {
     study: {
       title: 'Study',
       dailyGoal: 'Daily goal',
-      collapseSidebar: {
-        label: 'Collapse menu during practice',
-        description: 'Hides the sidebar automatically when you start a practice session or mock exam.',
-      },
       reminder: {
         label: 'Daily reminder',
         description: 'One notification a day, at the time you choose, that opens the kana practice.',

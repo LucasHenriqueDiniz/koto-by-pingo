@@ -16,7 +16,7 @@ export function WeeklyActivityChart({ data }: WeeklyActivityChartProps) {
         const heightPct = Math.round((day.count / max) * 100);
         return (
           <div key={day.date} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-            <span className="text-[12px] font-black text-(--color-text-secondary) tabular-nums">{day.count}</span>
+            <span className="text-[13px] font-black text-(--color-text-secondary) tabular-nums">{day.count}</span>
             <div className="w-full bg-pg-ice rounded-[10px] relative flex-1 flex items-end overflow-hidden">
               <div
                 className={`w-full rounded-[10px] transition-all duration-700 ${
@@ -25,7 +25,7 @@ export function WeeklyActivityChart({ data }: WeeklyActivityChartProps) {
                 style={{ height: `${day.count === 0 ? 2 : heightPct}%` }}
               />
             </div>
-            <span className={`text-[12px] font-black ${day.isToday ? 'text-pg-red' : 'text-(--color-text-secondary)'}`}>
+            <span className={`text-[13px] font-black ${day.isToday ? 'text-pg-red' : 'text-(--color-text-secondary)'}`}>
               {day.isToday ? chart.today : chart.weekdays[day.weekday]}
             </span>
           </div>

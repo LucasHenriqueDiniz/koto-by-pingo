@@ -103,7 +103,7 @@ export function DashboardPage() {
     return (
       <div>
         {header}
-        <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+        <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
           <section className="pg-panel justify-items-center text-center py-10 max-w-2xl w-full mx-auto" data-testid="progress-empty">
             <Sticker pose="happy" className="w-28 h-auto" />
             <h2 className="pg-section-title">{t.empty.title}</h2>
@@ -122,7 +122,7 @@ export function DashboardPage() {
     <div>
       {header}
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-hub">
         <div className="pg-hub-main">
           <SyncProgressBanner hasLocalProgress={hasProgressToSync()} />
 
@@ -256,9 +256,9 @@ export function DashboardPage() {
                 <p className="text-[14px] font-semibold text-(--color-text-secondary) mt-1">{t.calendar.lastWeeks(heatmap.length)}</p>
               </div>
               <div className="flex items-center gap-1">
-                <span className="text-[12px] font-bold text-(--color-text-secondary) mr-0.5">{t.calendar.less}</span>
+                <span className="text-[13px] font-bold text-(--color-text-secondary) mr-0.5">{t.calendar.less}</span>
                 {HEATMAP_COLORS.map(c => <span key={c} className={`size-3.5 rounded-[4px] ${c}`} />)}
-                <span className="text-[12px] font-bold text-(--color-text-secondary) ml-0.5">{t.calendar.more}</span>
+                <span className="text-[13px] font-bold text-(--color-text-secondary) ml-0.5">{t.calendar.more}</span>
               </div>
             </div>
             <div className="flex gap-1 overflow-x-auto pb-1">
@@ -341,7 +341,7 @@ export function DashboardPage() {
                 <MaterialIcon name="replay" size={24} className="text-pg-red" />
                 {t.reviews.title}
               </h2>
-              <Link href="/kana/revisar" className="text-[13px] font-black uppercase tracking-wide text-pg-sky-ink hover:underline">
+              <Link href="/kana/revisar" className="text-[13px] font-black text-pg-sky-ink hover:underline">
                 {t.reviews.seeAll}
               </Link>
             </div>
@@ -353,10 +353,10 @@ export function DashboardPage() {
                   const s = statsMap[k.id];
                   const acc = s && s.attempts > 0 ? Math.round((s.correct / s.attempts) * 100) : 0;
                   return (
-                    <li key={k.id} className="flex items-center gap-3 px-3 py-2 rounded-[14px] border-2 border-pg-line">
+                    <li key={k.id} className="flex items-center gap-3 px-3 py-2 rounded-xl border border-pg-line-2">
                       <span className="font-japanese text-[22px] font-bold text-foreground w-7 text-center flex-shrink-0">{k.character}</span>
-                      <span className="flex-1 min-w-0 text-[14px] font-black uppercase text-foreground">{k.romaji}</span>
-                      <span className="pg-chip text-[12px] px-2 py-0.5" data-tone={accuracyTone(acc)}>{acc}%</span>
+                      <span className="flex-1 min-w-0 text-[14px] font-black text-foreground">{k.romaji}</span>
+                      <span className="pg-chip text-[13px] px-2 py-0.5" data-tone={accuracyTone(acc)}>{acc}%</span>
                     </li>
                   );
                 })}
@@ -381,7 +381,7 @@ function ProgressStat({ tone, icon, value, of, label, note }: { tone: Tone; icon
         <span className="text-[13px] font-bold text-(--color-text-secondary)">{of}</span>
       </p>
       <p className="text-[13px] font-extrabold text-foreground">{label}</p>
-      <p className="text-[12px] font-bold text-(--tone-ink)">{note}</p>
+      <p className="text-[13px] font-bold text-(--tone-ink)">{note}</p>
     </div>
   );
 }
@@ -395,29 +395,29 @@ function MasteryCell({ state, label, title, children }: { state: Mastery; label:
     <div
       data-tone={tone}
       title={title}
-      className={`rounded-[12px] border-2 py-2 flex flex-col items-center gap-0.5 ${
-        tone ? 'border-(--tone-line) bg-(--tone-wash) text-(--tone-ink)' : 'border-pg-line bg-(--pg-surface) text-foreground/35'
+      className={`rounded-xl border py-2 flex flex-col items-center gap-0.5 ${
+        tone ? 'border-(--tone-line) bg-(--tone-wash) text-(--tone-ink)' : 'border-pg-line-2 bg-(--pg-surface) text-foreground/35'
       }`}
     >
       <span className="font-japanese text-lg font-bold leading-none">{children}</span>
-      <span className="text-[9px] font-black opacity-70 tracking-wide uppercase">{label}</span>
+      <span className="text-[9px] font-black opacity-70">{label}</span>
     </div>
   );
 }
 
 function MasteryLegend({ mastered, learning, fresh }: { mastered: string; learning: string; fresh: string }) {
   return (
-    <div className="flex items-center gap-5 pt-3 border-t-2 border-pg-line flex-wrap text-[13px] font-bold text-(--color-text-secondary)">
+    <div className="flex items-center gap-5 pt-3 border-t border-pg-line-2 flex-wrap text-[13px] font-bold text-(--color-text-secondary)">
       <span className="flex items-center gap-1.5">
-        <span className="size-3.5 rounded-[4px] border-2 border-pg-green-line bg-pg-green-wash" />
+        <span className="size-3.5 rounded-[4px] border border-pg-green-line bg-pg-green-wash" />
         {mastered}
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="size-3.5 rounded-[4px] border-2 border-pg-sky-line bg-pg-sky-wash" />
+        <span className="size-3.5 rounded-[4px] border border-pg-sky-line bg-pg-sky-wash" />
         {learning}
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="size-3.5 rounded-[4px] border-2 border-pg-line bg-(--pg-surface)" />
+        <span className="size-3.5 rounded-[4px] border border-pg-line-2 bg-(--pg-surface)" />
         {fresh}
       </span>
     </div>

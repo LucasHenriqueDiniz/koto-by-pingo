@@ -47,7 +47,7 @@ export function KanaStatsPage() {
 
       <KanaSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <StatCard label={page.total} value={stats.total} icon="menu_book" tone="sky" />

@@ -35,9 +35,6 @@ export const kana = {
     groups: 'Grupos',
     onlyWeak: 'Apenas problemáticos',
   },
-  grid: {
-    neverSeen: 'nunca visto',
-  },
   input: {
     placeholder: 'Digite o romaji...',
   },
@@ -155,7 +152,8 @@ export const kana = {
     title: 'Tabela de hiragana e katakana',
     description: 'Consulte a tabela de hiragana e katakana organizada por grupos e linhas.',
     noItems: 'Nenhum caractere disponível para este filtro.',
-    viewStrokeOrder: 'Ver ordem dos traços',
+    /** Folded under each chart: a word for each kana. */
+    examples: 'Uma palavra para cada kana',
     strokeOrder: 'Ordem dos traços',
     romaji: (romaji: string) => `Romaji: ${romaji}`,
     strokeHint: 'Acompanhe a animação e depois pratique em Treinar > Traçado.',

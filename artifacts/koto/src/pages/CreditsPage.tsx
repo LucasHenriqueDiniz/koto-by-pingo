@@ -22,7 +22,7 @@ export function CreditsPage() {
   return (
     <EditorialPage title={t.title} description={t.intro}>
       <EditorialSection title={t.sourcesTitle}>
-        <ul className="list-none! pl-0! grid divide-y-2 divide-pg-line">
+        <ul className="list-none! pl-0! grid divide-y divide-pg-line">
           {CREDITED_SOURCES.map((source) => (
             <li key={source.id} className="grid gap-1 py-3 first:pt-0" data-testid={`credit-${source.id}`}>
               <p className="font-extrabold">
@@ -44,7 +44,7 @@ export function CreditsPage() {
             </li>
           ))}
         </ul>
-        <p className="rounded-[16px] bg-pg-ice px-4 py-3 text-[15px]!" data-testid="credit-edrdg-statement">
+        <p className="rounded-xl bg-pg-ice px-4 py-3 text-[15px]!" data-testid="credit-edrdg-statement">
           {t.edrdg.before}
           <ExternalLink href={EDRDG_LINKS.jmdict}>JMdict/EDICT</ExternalLink>
           {t.edrdg.between}

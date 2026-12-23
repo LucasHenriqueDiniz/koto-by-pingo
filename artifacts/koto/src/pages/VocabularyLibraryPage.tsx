@@ -114,7 +114,7 @@ export function VocabularyLibraryPage() {
         </Link>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
         {/* The word bank of the level: its numbers and the search. */}
         <section className="pg-panel" aria-labelledby="vocab-bank">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
@@ -239,14 +239,14 @@ export function VocabularyLibraryPage() {
 
         {/* Filter status strip */}
         {hasActiveFilter && (
-          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-[16px] border-2 border-pg-sky-line bg-pg-sky-wash" data-tone="sky">
+          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-pg-sky-line bg-pg-sky-wash" data-tone="sky">
             <MaterialIcon name="filter_list" filled size={20} className="text-pg-sky-ink" />
             <span className="text-[14px] font-extrabold text-pg-sky-ink flex-1">
               {lib.filteredCount(filtered.length)}
               {category !== 'todas' && ` · ${labelOf(category)}`}
               {query.trim() && ` · "${query.trim()}"`}
             </span>
-            <button type="button" onClick={clearFilters} className="flex items-center gap-1 text-[13px] font-black uppercase tracking-wide text-pg-sky-ink hover:underline">
+            <button type="button" onClick={clearFilters} className="flex items-center gap-1 text-[13px] font-black text-pg-sky-ink hover:underline">
               <MaterialIcon name="close" size={16} />
               {lib.clearFilter}
             </button>
@@ -275,18 +275,18 @@ export function VocabularyLibraryPage() {
                   <div className="p-4">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <span className="font-japanese text-3xl font-bold text-foreground leading-none">{word.japanese}</span>
-                      <span className="pg-chip text-[11px] px-2 py-0.5 whitespace-nowrap flex-shrink-0">{lib.status[status]}</span>
+                      <span className="pg-chip text-[13px] px-2 py-0.5 whitespace-nowrap flex-shrink-0">{lib.status[status]}</span>
                     </div>
                     <p className="font-japanese text-[13px] font-bold text-pg-sky-ink mb-1.5">{word.kana}</p>
                     <p className="text-[15px] font-extrabold text-foreground leading-snug">{meaningIn(word, locale)}</p>
                     <div className="flex items-center justify-between mt-3">
-                      <span className="text-[12px] font-bold text-(--color-text-secondary) whitespace-nowrap truncate">
+                      <span className="text-[13px] font-bold text-(--color-text-secondary) whitespace-nowrap truncate">
                         {emoji} {labelOf(word.category)}
                       </span>
                       <button
                         onClick={() => speak(word.kana, 0.85)}
                         aria-label={t.wordList.listen(word.kana)}
-                        className="size-9 flex-shrink-0 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:bg-pg-sky hover:text-white transition-colors"
+                        className="size-9 flex-shrink-0 rounded-full border border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:bg-pg-sky hover:text-white transition-colors"
                       >
                         <MaterialIcon name="volume_up" size={18} />
                       </button>

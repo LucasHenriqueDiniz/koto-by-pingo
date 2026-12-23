@@ -79,7 +79,7 @@ function SpeakButton({ text, label }: { text: string; label: string }) {
     <button
       type="button"
       onClick={() => speak(text, 0.85)}
-      className="w-11 h-11 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:brightness-95 transition"
+      className="w-11 h-11 rounded-full border border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:brightness-95 transition"
       aria-label={label}
     >
       <MaterialIcon name="volume_up" size={22} />
@@ -305,7 +305,7 @@ export function JlptStudyPage() {
 
   if (!level || !summary) {
     return (
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center grid gap-3 justify-items-center">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 py-16 text-center grid gap-3 justify-items-center">
         <h1 className="pg-h2">{strings.list.notFoundTitle}</h1>
         <p className="pg-lead">{strings.list.notFoundBody}</p>
       </div>
@@ -417,7 +417,7 @@ export function JlptStudyPage() {
           {statItems.map(([name, value, tone]) => (
             <div key={name} className="pg-tile" data-tone={tone}>
               <dd className="order-1 text-[24px] font-black leading-tight tabular-nums text-(--tone-ink,inherit)">{value}</dd>
-              <dt className="order-2 text-[12px] font-extrabold text-(--color-text-secondary)">{name}</dt>
+              <dt className="order-2 text-[13px] font-extrabold text-(--color-text-secondary)">{name}</dt>
             </div>
           ))}
         </dl>
@@ -446,7 +446,7 @@ export function JlptStudyPage() {
           )}
         </div>
 
-        <div className="grid gap-2 rounded-[18px] border-2 border-pg-line bg-pg-ice p-4 text-[15px] font-medium text-(--color-text-secondary) leading-relaxed">
+        <div className="grid gap-2 rounded-xl border border-pg-line-2 bg-pg-ice p-4 text-[15px] font-medium text-(--color-text-secondary) leading-relaxed">
           <p>{t.howItWorks}</p>
           <p>{t.localOnly}</p>
         </div>
@@ -466,7 +466,7 @@ export function JlptStudyPage() {
           { label: strings.list.studyLink },
         ]}
       />
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page pg-page-narrow">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page pg-page-narrow">
         {body}
         <Link href={`/vocabulario/jlpt/${level}`} className="pg-chip hover:border-pg-sky-line w-fit">
           <MaterialIcon name="list_alt" size={16} />

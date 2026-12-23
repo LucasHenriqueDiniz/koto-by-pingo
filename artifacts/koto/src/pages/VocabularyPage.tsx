@@ -263,7 +263,7 @@ export function VocabularyPage() {
         </button>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
         {/* The words in play, in the family's tone tiles. */}
         <section className="grid grid-cols-3 gap-2.5">
           <div className="pg-tile" data-tone="sky">
@@ -298,13 +298,13 @@ export function VocabularyPage() {
                   <span className="pg-icon-box">
                     <MaterialIcon name={mc.icon} filled size={24} />
                   </span>
-                  <span className="pg-chip text-[11px] px-2.5 py-0.5 max-sm:hidden">{train.modes[mc.value].tag}</span>
+                  <span className="pg-chip text-[13px] px-2.5 py-0.5 max-sm:hidden">{train.modes[mc.value].tag}</span>
                 </div>
                 <div>
                   <h3 className="text-[17px] sm:text-[18px] font-black text-foreground leading-tight">{train.modes[mc.value].title}</h3>
                   <p className="text-[14px] font-semibold text-(--color-text-secondary) leading-snug mt-0.5">{train.modes[mc.value].desc}</p>
                 </div>
-                <span className="sm:mt-auto flex items-center gap-1 text-[14px] font-black uppercase tracking-wide text-pg-sky-ink">
+                <span className="sm:mt-auto flex items-center gap-1 text-[14px] font-black text-pg-sky-ink">
                   <span className="max-sm:hidden">{train.practice}</span>
                   <MaterialIcon name="arrow_forward" size={20} />
                 </span>

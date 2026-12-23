@@ -25,15 +25,15 @@ export function createWebAccounts(): Accounts {
         appearance={{
           variables: {
             colorPrimary: '#e11d2a',
-            fontFamily: "'Nunito', ui-rounded, system-ui, sans-serif",
-            borderRadius: '1rem',
+            fontFamily: "'Zen Kaku Gothic New', system-ui, sans-serif",
+            borderRadius: '0.625rem',
           },
           elements: {
             rootBox: 'w-full',
             cardBox: 'w-full shadow-none',
-            card: 'shadow-none border-2 border-pg-line-2 rounded-[24px] bg-card',
+            card: 'shadow-none border border-pg-line-2 rounded-xl bg-card',
             headerTitle: 'font-black',
-            formButtonPrimary: 'font-black uppercase tracking-wide',
+            formButtonPrimary: 'font-black',
           },
         }}
       />

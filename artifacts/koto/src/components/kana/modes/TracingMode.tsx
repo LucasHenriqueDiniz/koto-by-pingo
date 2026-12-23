@@ -78,7 +78,7 @@ export function TracingMode({ items }: TracingModeProps) {
               onChange={e => setFreeChar(e.target.value.slice(-1))}
               placeholder="漢"
               lang="ja"
-              className="size-16 text-3xl text-center font-japanese border-2 border-pg-line-2 rounded-[16px] bg-[var(--pg-surface)] text-foreground focus:outline-none focus:border-pg-sky"
+              className="size-16 text-3xl text-center font-japanese border border-pg-line-2 rounded-xl bg-[var(--pg-surface)] text-foreground focus:outline-none focus:border-pg-sky"
             />
             <p className="text-sm font-bold text-(--color-text-secondary) flex-1">{t.tracing.freeHint}</p>
           </div>

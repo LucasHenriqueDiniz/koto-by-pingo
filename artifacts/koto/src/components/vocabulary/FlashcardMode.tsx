@@ -15,7 +15,7 @@ interface FlashcardModeProps {
 }
 
 /** A face of the card: the family's statement card, with a flat shadow so it reads as something to tap. */
-const FACE = 'w-full h-60 sm:h-64 flex flex-col items-center justify-center rounded-[24px] border-2 px-6 text-center';
+const FACE = 'w-full h-60 sm:h-64 flex flex-col items-center justify-center rounded-xl border px-6 text-center';
 
 export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
   const t = useStrings().vocabulary;
@@ -58,7 +58,7 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
           style={{ transformStyle: 'preserve-3d', position: 'relative' }}
         >
           <div
-            className={`${FACE} border-pg-line-2 bg-[var(--pg-surface)] shadow-[0_5px_0_var(--pg-line-2)]`}
+            className={`${FACE} border-pg-line-2 bg-[var(--pg-surface)]`}
             style={{ backfaceVisibility: 'hidden' }}
           >
             <span lang="ja" className="font-japanese text-6xl select-none leading-tight" data-testid="flashcard-japanese">
@@ -73,7 +73,7 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
           </div>
 
           <div
-            className={`${FACE} gap-1.5 border-pg-sky-line bg-pg-sky-wash shadow-[0_5px_0_var(--pg-sky-line)] absolute inset-0`}
+            className={`${FACE} gap-1.5 border-pg-sky-line bg-pg-sky-wash absolute inset-0`}
             style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
             <span className="text-3xl font-black text-pg-sky-ink" data-testid="flashcard-meaning">

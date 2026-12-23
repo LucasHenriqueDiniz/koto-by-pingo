@@ -1,124 +1,174 @@
+import { useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'wouter';
-import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { LANDING_ASSETS } from '@/constants/landingAssets';
+import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { WritingBoard, type WritingBoardHandle } from '@/components/notebook/WritingBoard';
 import { useStrings } from '@/contexts/LocaleContext';
-import type { Strings } from '@/strings';
+import { FIRST_KANA_STROKES } from '@/data/firstKana';
+import { useSpeak } from '@/hooks/useSpeak';
+import { saveHandwriting } from '@/services/progress/handwriting.local';
+import { recordTracingPractice } from '@/services/progress/progress.local';
 
-type StripId = keyof Strings['landing']['hero']['strip'];
-type Tone = 'sky' | 'grape' | 'green' | 'beak' | 'red';
+const FIRST_LESSON = '/trilha/nivel-0/hiragana-1';
 
-/** What the app trains, under the hero: a glyph in its tone and a link to the area. */
-const STRIP: { id: StripId; glyph: string; tone: Tone; href: string }[] = [
-  { id: 'hiragana', glyph: 'あ', tone: 'sky', href: '/kana' },
-  { id: 'katakana', glyph: 'ア', tone: 'grape', href: '/kana' },
-  { id: 'kanji', glyph: '字', tone: 'green', href: '/kanji' },
-  { id: 'vocabulary', glyph: '語', tone: 'beak', href: '/vocabulario' },
-  { id: 'exams', glyph: 'N5', tone: 'red', href: '/simulados' },
+/** The sounds on offer, each with the kana that has it. The right one is あ's. */
+const SOUNDS = [
+  { romaji: 'i', kana: 'い' },
+  { romaji: 'a', kana: 'あ' },
+  { romaji: 'o', kana: 'お' },
+  { romaji: 'u', kana: 'う' },
 ];
 
-/** A kana on a chunky tile, floating around Pingo. Decoration only. */
-function FloatingTile({ glyph, tone, className }: { glyph: string; tone: Tone; className: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      data-tone={tone}
-      className={`absolute grid place-items-center rounded-[22px] border-2 border-[var(--tone-edge)] bg-[var(--tone)] font-japanese font-bold text-white shadow-[0_6px_0_var(--tone-edge)] ${className}`}
-    >
-      {glyph}
-    </span>
-  );
-}
+type Phase = 'ask' | 'right' | 'write' | 'wrote';
 
 /**
- * The front door, as the family's home (pingoestudos.com): Pingo in a circle of ice with kana
- * around him, the promise and two chunky buttons; then the strip of what the app trains.
+ * The landing's invitation: あ written stroke by stroke, Pingo beside it and one question, "what sound does it
+ * make?". Whoever answers is asked to write it on the same square, and leaves for the first lesson having read
+ * and written a kana. Nothing here counts as progress; the handwriting is kept for the notebook.
  */
 export function LandingHero() {
-  const hero = useStrings().landing.hero;
+  const strings = useStrings();
+  const copy = strings.landing.hero;
+  const t = strings.landing.invite;
+  const board = strings.notebook.board;
+  const speak = useSpeak();
+  const [phase, setPhase] = useState<Phase>('ask');
+  const [wrong, setWrong] = useState<string[]>([]);
+  const [said, setSaid] = useState('');
+  /** Replays the drawing of あ. */
+  const [take, setTake] = useState(0);
+  const boardRef = useRef<WritingBoardHandle>(null);
+  const strokes = FIRST_KANA_STROKES[0];
+
+  const pick = (romaji: string, kana: string) => {
+    speak(kana, 0.85);
+    if (kana === 'あ') {
+      setSaid(t.right);
+      setPhase('right');
+      return;
+    }
+    setWrong(prev => [...prev, romaji]);
+    setSaid(t.wrong(romaji, kana));
+  };
+
+  const startWriting = () => {
+    setPhase('write');
+    setSaid(board.start);
+    window.setTimeout(() => boardRef.current?.showStroke(), 350);
+  };
+
+  const handleFinish = ({ strokes: own }: { strokes: string[] }) => {
+    saveHandwriting('h-a', own);
+    recordTracingPractice('h-a');
+    setPhase('wrote');
+    setSaid(t.wrote);
+    speak('あ', 0.85);
+  };
+
+  const writing = phase === 'write' || phase === 'wrote';
 
   return (
-    <>
-      <section className="max-w-6xl mx-auto px-5 lg:px-10 pt-8 pb-12 lg:pt-14 lg:pb-20 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        {/* Art */}
-        <div className="relative mx-auto aspect-square w-full max-w-[260px] sm:max-w-[400px] lg:max-w-[480px]">
-          <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-pg-ice" />
-          <img
-            src={LANDING_ASSETS.celebrate}
-            alt={hero.imageAlt}
-            width={640}
-            height={640}
-            className="relative w-full h-auto select-none"
-            fetchPriority="high"
-          />
-          <FloatingTile glyph="あ" tone="sky" className="left-[2%] top-[6%] size-16 sm:size-20 text-3xl sm:text-4xl -rotate-12" />
-          <FloatingTile glyph="カ" tone="grape" className="right-[4%] top-[2%] size-14 sm:size-[72px] text-2xl sm:text-3xl rotate-6" />
-          <FloatingTile glyph="日" tone="green" className="left-[0%] bottom-[16%] size-14 sm:size-[72px] text-2xl sm:text-3xl rotate-6" />
-          <span
-            aria-hidden="true"
-            className="absolute right-[2%] bottom-[14%] grid place-items-center size-14 sm:size-[72px] rounded-full border-2 border-pg-green-edge bg-pg-green text-white shadow-[0_6px_0_var(--pg-green-edge)]"
-          >
-            <MaterialIcon name="check" size={40} weight={700} />
-          </span>
+    <section className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-4 lg:pt-10 grid gap-x-16 gap-y-4 lg:gap-y-5 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr]">
+      <h1 className="text-[27px] sm:text-4xl lg:text-[46px] leading-[1.14] tracking-[-0.03em] text-balance lg:col-start-2 lg:row-start-1 lg:pt-6">
+        {copy.title}
+      </h1>
+
+      {/* あ and Pingo, who stands on the line of the page. */}
+      <div className="lg:col-start-1 lg:row-start-1 lg:row-span-3 grid grid-cols-[minmax(0,1fr)_auto] items-end">
+        <div className="relative w-full max-lg:max-w-[min(100%,34svh)] min-w-[200px]">
+          {writing ? (
+            <WritingBoard
+              ref={boardRef}
+              text="あ"
+              glyphs={FIRST_KANA_STROKES}
+              mark="flower"
+              label={(done, total) => (done >= total ? board.labelDone('あ') : board.label('あ', done + 1, total))}
+              onProgress={(done, total) => { if (done < total) setSaid(board.next(done + 1)); }}
+              onMiss={miss => setSaid(board.misses[miss])}
+              onFinish={handleFinish}
+            />
+          ) : (
+            <div className="nb-paper">
+              <svg viewBox="0 0 109 109" role="img" aria-label="あ">
+                <path className="nb-cross" d="M54.5 0V109M0 54.5H109" />
+                <g className="nb-model">{strokes.map(d => <path key={d} d={d} />)}</g>
+                <g className="nb-ink nb-draw" key={take}>
+                  {strokes.map((d, i) => <path key={d} d={d} pathLength={1} style={{ '--n': i } as CSSProperties} />)}
+                </g>
+                {phase === 'right' && (
+                  <path className="nb-pen" pathLength={1} d="M66 6C34 0 6 24 5 55c-1 29 21 49 50 49 28 0 49-21 49-50C104 27 84 7 55 7" />
+                )}
+              </svg>
+              <button type="button" className="pg-key absolute right-1 top-1" onClick={() => setTake(n => n + 1)} aria-label={t.replay} title={t.replay}>
+                <MaterialIcon name="replay" size={22} />
+              </button>
+            </div>
+          )}
+        </div>
+        <img
+          src={LANDING_ASSETS.celebrate}
+          alt={copy.imageAlt}
+          width={640}
+          height={640}
+          fetchPriority="high"
+          className="w-[132px] sm:w-44 lg:w-[200px] -ml-5 lg:-ml-24 -mr-3 lg:mr-0 -mb-2 relative pointer-events-none select-none"
+        />
+      </div>
+
+      <p className="pg-lead lg:col-start-2 lg:row-start-2 max-lg:hidden">{copy.subtitle}</p>
+
+      <div className="lg:col-start-2 lg:row-start-3 grid gap-3 lg:pt-3">
+        <div className="min-h-[58px] lg:min-h-[64px] flex flex-col justify-end">
+          {phase === 'ask' && <h2 id="invite-question" className="text-[21px] lg:text-2xl leading-tight">{t.question}</h2>}
+          <p role="status" className={`leading-snug ${phase === 'ask' ? 'text-pg-red-ink font-bold' : 'text-[19px] font-bold'}`}>{said}</p>
         </div>
 
-        {/* Copy */}
-        <div className="grid justify-items-center gap-5 text-center">
-          <ul className="flex flex-wrap justify-center gap-2">
-            <li className="pg-chip" data-tone="green">
-              <MaterialIcon name="check" size={16} weight={700} />
-              {hero.badges.free}
-            </li>
-            <li className="pg-chip" data-tone="sky">
-              <MaterialIcon name="check" size={16} weight={700} />
-              {hero.badges.noSignUp}
-            </li>
-            <li className="pg-chip" data-tone="beak">
-              <MaterialIcon name="public" size={16} />
-              {hero.badges.webApp}
-            </li>
-          </ul>
-          <h1 className="pg-h1 max-w-[14ch] text-foreground">{hero.title}</h1>
-          <p className="pg-lead max-w-[46ch]">{hero.subtitle}</p>
-          <div className="grid w-full max-w-[340px] gap-3 pt-2">
-            <Link href="/trilha" className="pg-btn pg-btn-primary pg-btn-block pg-btn-xl" data-testid="landing-start">
-              {hero.start}
-            </Link>
-            <a
-              href="#how-works"
-              className="pg-btn pg-btn-block pg-btn-xl"
-              onClick={e => {
-                e.preventDefault();
-                document.getElementById('how-works')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              {hero.seeHowItWorks}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* The strip of what the app trains, between two lines, like the family's product strip. */}
-      <nav aria-label={hero.stripLabel} className="border-y-2 border-pg-line">
-        <ul className="max-w-6xl mx-auto px-3 lg:px-10 py-3 flex gap-1 overflow-x-auto lg:justify-center lg:gap-6 [scrollbar-width:none]">
-          {STRIP.map(item => (
-            <li key={item.id} className="flex-shrink-0">
-              <Link
-                href={item.href}
-                className="flex items-center gap-3 rounded-2xl px-3 py-2 text-[15px] font-black uppercase tracking-[0.06em] text-[hsl(var(--text-secondary))] hover:bg-pg-ice hover:text-foreground transition-colors"
+        {phase === 'ask' && (
+          <div className="grid grid-cols-4 gap-2.5" role="group" aria-labelledby="invite-question">
+            {SOUNDS.map(({ romaji, kana }) => (
+              <button
+                key={romaji}
+                type="button"
+                className="pg-btn pg-btn-xl px-0! font-hand text-[25px]!"
+                disabled={wrong.includes(romaji)}
+                onClick={() => pick(romaji, kana)}
+                data-testid={`invite-${romaji}`}
               >
-                <span
-                  data-tone={item.tone}
-                  aria-hidden="true"
-                  className="grid place-items-center size-11 rounded-[14px] border-2 border-[var(--tone-line)] bg-[var(--tone-wash)] font-japanese text-xl font-bold text-[var(--tone-ink)]"
-                >
-                  {item.glyph}
-                </span>
-                {hero.strip[item.id]}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </>
+                {romaji}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {phase === 'right' && (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <button type="button" className="pg-btn pg-btn-primary pg-btn-xl max-sm:w-full" onClick={startWriting} autoFocus data-testid="invite-write">
+              <MaterialIcon name="edit" size={22} />
+              {t.write}
+            </button>
+            <Link href={FIRST_LESSON} className="pg-link">{t.toLesson}</Link>
+          </div>
+        )}
+
+        {phase === 'write' && (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 min-h-[62px]">
+            <button type="button" className="pg-btn" onClick={() => boardRef.current?.showStroke()}>
+              <MaterialIcon name="play_arrow" size={22} />
+              {board.show}
+            </button>
+            <Link href={FIRST_LESSON} className="pg-link">{t.toLesson}</Link>
+          </div>
+        )}
+
+        {phase === 'wrote' && (
+          <Link href={`${FIRST_LESSON}#h-i`} className="pg-btn pg-btn-primary pg-btn-xl sm:justify-self-start" data-testid="invite-go-on">
+            {t.goOn}
+            <MaterialIcon name="arrow_forward" size={22} />
+          </Link>
+        )}
+      </div>
+
+      <p className="text-(--color-text-secondary) leading-relaxed lg:hidden">{copy.subtitle}</p>
+    </section>
   );
 }

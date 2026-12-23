@@ -3,7 +3,28 @@ const BASE = 'https://cdn.jsdelivr.net/gh/KanjiVG/kanjivg@master/kanji/';
 /** What is known for good: a character's strokes, or that KanjiVG has no file for it. */
 const cache = new Map<string, string[] | 'not-found'>();
 
+/** The kana ship with the app (kanaStrokes.json, made by scripts/kana-strokes.mjs) and load with the first one asked. */
+let kana: Promise<Record<string, string[]>> | undefined;
+
+function loadKana(): Promise<Record<string, string[]>> {
+  kana ??= import('./kanaStrokes.json').then(
+    file => file.default as Record<string, string[]>,
+    () => {
+      kana = undefined;
+      return {};
+    },
+  );
+  return kana;
+}
+
+const isKana = (character: string) => /[\u3041-\u30ff]/.test(character);
+
 async function fetchCharacter(character: string): Promise<string[]> {
+  if (isKana(character)) {
+    const strokes = (await loadKana())[character];
+    if (strokes) return strokes;
+  }
+
   const hex = character.codePointAt(0)!.toString(16).padStart(5, '0');
   const cached = cache.get(hex);
   if (cached !== undefined) return cached === 'not-found' ? [] : cached;

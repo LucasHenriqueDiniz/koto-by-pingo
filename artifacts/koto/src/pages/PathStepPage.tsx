@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useParams } from 'wouter';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
-import { Sticker } from '../components/practice/Sticker';
+import { Stamp } from '../components/notebook/Stamp';
 import { AdSlot } from '../components/ads/AdSlot';
 import { LessonBlocks } from '../components/path/LessonBlocks';
 import { LessonQuiz } from '../components/path/LessonQuiz';
@@ -57,11 +57,12 @@ export function PathStepPage() {
     refresh();
   };
 
-  // One column that may be narrower than its content: a wide table then scrolls inside its card
-  // instead of making the whole page scroll sideways on a phone.
+  const isKana = step.kind === 'kana';
+  const previous = steps[position - 1];
+
   return (
-    <article className="max-w-3xl mx-auto px-[var(--pg-gutter)] py-8 grid grid-cols-[minmax(0,1fr)] gap-8">
-      <header className="grid gap-3">
+    <article className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-5 lg:pt-7 pb-6 grid grid-cols-[minmax(0,1fr)] gap-5 lg:gap-6">
+      <header className={`grid gap-2 ${isKana ? '' : 'max-w-3xl'}`}>
         <nav aria-label={strings.common.nav.breadcrumbLabel}>
           <ol className="pg-crumbs">
             <li>
@@ -71,26 +72,22 @@ export function PathStepPage() {
             <li>{level.title[locale]}</li>
           </ol>
         </nav>
-        <div className="flex flex-wrap gap-2">
-          <span className="pg-chip" data-tone="red">{level.badge}.{index + 1}</span>
-          <span className="pg-chip">{t.kinds[step.kind]}</span>
-          {status && step.kind === 'kana' && (
-            <span className="pg-chip" data-tone="green" data-testid="path-step-kana-progress">
-              {t.status.kanaProgress(status.mastered, status.total)}
-            </span>
-          )}
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+          <h1 className="pg-h2">{step.title[locale]}</h1>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-(--color-text-secondary)">
+            <span className="font-hand text-xl text-pg-red-ink">{level.badge}.{index + 1}</span>
+            <span>{t.kinds[step.kind]}</span>
+            {status && isKana && <span data-testid="path-step-kana-progress">{t.status.kanaProgress(status.mastered, status.total)}</span>}
+            {status?.bestScore !== undefined && <span>{t.status.bestScore(status.bestScore)}</span>}
+          </p>
         </div>
-        <h1 className="pg-h2">{step.title[locale]}</h1>
-        <p className="pg-lead">{step.summary[locale]}</p>
+        {isKana ? <p className="sr-only">{step.summary[locale]}</p> : <p className="pg-lead">{step.summary[locale]}</p>}
         {t.page.lessonLanguageNote && (
-          <p className="pg-card px-4 py-3 text-sm font-semibold text-(--color-text-secondary)">{t.page.lessonLanguageNote}</p>
+          <p className="pg-card px-4 py-3 text-[15px] text-(--color-text-secondary)">{t.page.lessonLanguageNote}</p>
         )}
       </header>
 
-      {/* Above the lesson and the practice, never beside their buttons (CLAUDE.md §4). */}
-      <AdSlot slot="banner" />
-
-      {step.kind === 'kana' ? (
+      {isKana ? (
         // The key closes a running practice when the step changes: its queue keeps the kana it opened with.
         <KanaStepContent
           key={step.id}
@@ -98,22 +95,18 @@ export function PathStepPage() {
           mode={practiceMode}
           onModeChange={setPracticeMode}
           onProgress={refresh}
+          revision={revision}
         />
       ) : (
-        <>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 max-w-3xl">
           <LessonBlocks blocks={step.blocks} />
           {step.furtherReading && step.furtherReading.length > 0 && (
-            <div className="grid gap-2">
-              <p className="pg-explain-title text-(--color-text-secondary)">{t.step.furtherReading}</p>
-              <ul className="grid gap-1">
+            <div className="grid">
+              <p className="pg-explain-title">{t.step.furtherReading}</p>
+              <ul className="grid">
                 {step.furtherReading.map(link => (
                   <li key={link.href}>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[15px] font-extrabold text-pg-sky-ink inline-flex items-center gap-1 hover:underline"
-                    >
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="pg-link">
                       {link.label}
                       <MaterialIcon name="open_in_new" size={16} />
                     </a>
@@ -123,38 +116,49 @@ export function PathStepPage() {
             </div>
           )}
           <section className="grid gap-4" aria-labelledby="path-quiz-heading">
-            <h2 id="path-quiz-heading" className="pg-panel-title">
-              {t.quiz.heading}
-            </h2>
+            <h2 id="path-quiz-heading" className="pg-section-title">{t.quiz.heading}</h2>
             <LessonQuiz key={step.id} questions={step.quiz} onFinish={score => handleQuizFinish(score, step.quiz.length)} />
           </section>
-        </>
+        </div>
       )}
 
       {status?.done && (
-        <section
-          className="pg-panel grid-cols-[64px_minmax(0,1fr)] sm:grid-cols-[88px_minmax(0,1fr)] items-center border-pg-green-line bg-pg-green-wash shadow-[0_5px_0_var(--pg-green-line)]"
-          data-testid="path-step-done"
-        >
-          <Sticker pose="celebrate" className="w-full h-auto" />
+        <section className="relative mt-8 pg-panel grid-cols-[84px_minmax(0,1fr)] sm:grid-cols-[120px_minmax(0,1fr)] items-center max-w-3xl" data-testid="path-step-done">
+          <Stamp className="w-full h-auto -rotate-12" />
           <div className="grid gap-1">
-            <p className="text-xl font-black text-pg-green-ink">{t.step.doneTitle}</p>
-            <p className="text-[15px] font-semibold text-foreground">{t.step.doneText}</p>
-          </div>
-          <div className="col-span-full flex flex-wrap gap-2">
-            {next && (
-              <Link href={stepHref(next.level.id, next.step.id)} className="pg-btn pg-btn-success" data-testid="path-step-next">
-                {t.step.nextStep}: {next.step.title[locale]}
-                <MaterialIcon name="arrow_forward" size={18} />
-              </Link>
-            )}
-            <Link href="/trilha" className="pg-btn pg-btn-ghost">
-              {t.step.backToPath}
-            </Link>
+            <p className="text-2xl font-black tracking-tight">{t.step.doneTitle}</p>
+            <p className="text-(--color-text-secondary)">{t.step.doneText}</p>
           </div>
         </section>
       )}
 
+      {/* Turning the page: the step before, the path and the step after. */}
+      <nav className="mt-8 pg-ruled grid sm:grid-cols-2 sm:gap-x-12 [&>*:nth-child(2)]:sm:border-t [&>*:nth-child(2)]:sm:border-t-pg-line-2 [&>*:nth-child(2)]:sm:-mt-px" aria-label={t.step.turnPage}>
+        {next && (
+          <Link href={stepHref(next.level.id, next.step.id)} className="group flex items-center gap-4 min-h-[76px] py-3 sm:order-2 hover:bg-pg-ice" data-testid="path-step-next">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] text-(--color-text-secondary)">{t.step.nextStep}</span>
+              <strong className="block leading-snug">{next.step.title[locale]}</strong>
+            </span>
+            <MaterialIcon name="arrow_forward" size={24} className="text-pg-red-ink" />
+          </Link>
+        )}
+        {previous && (
+          <Link href={stepHref(previous.level.id, previous.step.id)} className="group flex items-center gap-4 min-h-[76px] py-3 sm:order-1 hover:bg-pg-ice" data-testid="path-step-previous">
+            <MaterialIcon name="arrow_back" size={24} className="text-pg-red-ink" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] text-(--color-text-secondary)">{t.step.previousStep}</span>
+              <strong className="block leading-snug">{previous.step.title[locale]}</strong>
+            </span>
+          </Link>
+        )}
+      </nav>
+      <Link href="/trilha" className="pg-link justify-self-start">{t.step.backToPath}</Link>
+
+      {/* At the end of the page, a hand away from the last link (CLAUDE.md §4). */}
+      <div className="mt-[150px] max-lg:mt-[160px]">
+        <AdSlot slot="banner" />
+      </div>
     </article>
   );
 }

@@ -27,8 +27,7 @@ interface MobileBottomNavProps {
 }
 
 /**
- * The tab bar below 1024px, as in the family's app and site: an icon over a short label, the
- * current tab in a sky pill.
+ * The tab bar below 1024px, as in an app: an icon over a short label, the current tab under a red line.
  */
 export function MobileBottomNav({ guardNav }: MobileBottomNavProps) {
   const [location] = useLocation();
@@ -37,10 +36,10 @@ export function MobileBottomNav({ guardNav }: MobileBottomNavProps) {
 
   return (
     <nav
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t-2 border-pg-line bg-background px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))]"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-pg-line-2 bg-background px-1 pb-[env(safe-area-inset-bottom,0px)]"
       aria-label={labels.label}
     >
-      <div className="flex justify-around gap-1">
+      <div className="flex justify-around">
         {tabs.map(tab => {
           const isActive = tab.exact ? location === '/' || location === '/home' : location.startsWith(tab.href);
           return (
@@ -48,10 +47,8 @@ export function MobileBottomNav({ guardNav }: MobileBottomNavProps) {
               key={tab.href}
               href={tab.href}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex flex-1 basis-0 max-w-[120px] min-h-[54px] flex-col items-center justify-center gap-0.5 p-1 rounded-2xl border-2 text-xs font-black tracking-[0.02em] ${
-                isActive
-                  ? 'border-pg-sky-line bg-pg-sky-wash text-pg-sky-ink'
-                  : 'border-transparent text-muted-foreground'
+              className={`flex flex-1 basis-0 max-w-[120px] min-h-[65px] flex-col items-center justify-center gap-1 border-t-3 -mt-px pb-[3px] text-[13px] ${
+                isActive ? 'border-pg-red text-foreground font-bold' : 'border-transparent text-(--color-text-secondary)'
               }`}
               data-testid={`bottom-nav-${tab.testId}`}
               onClick={guardNav}

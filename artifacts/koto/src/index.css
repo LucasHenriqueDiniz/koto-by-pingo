@@ -8,57 +8,97 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Nunito, the Pingo family's typeface (pingoestudos.com), served from /fonts like the family site
- * serves it, so the Android shell has it offline too. One variable file per subset covers every
- * weight from 200 to 1000. Licence: public/fonts/nunito-OFL.txt.
+ * The notebook's two hands (docs/claude/brand.md), served from /fonts so the Android shell has them
+ * offline too. Zen Kaku Gothic New is the interface; Klee One, the handwriting of Japanese school
+ * books, is every kana and kanji and the labels written on the page. The kana are one 26 KB file; the
+ * kanji come in slices, on demand (fonts.kanji.css). Both under the OFL: public/fonts/*-OFL.txt.
  */
 @font-face {
-  font-family: 'Nunito';
-  font-style: normal;
-  font-weight: 200 1000;
+  font-family: 'Zen Kaku Gothic New';
+  font-weight: 500;
   font-display: swap;
-  src: url(/fonts/nunito-latin-wght-normal.woff2) format('woff2');
+  src: url(/fonts/zen-kaku-latin-500.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Nunito';
-  font-style: italic;
-  font-weight: 200 1000;
+  font-family: 'Zen Kaku Gothic New';
+  font-weight: 500;
   font-display: swap;
-  src: url(/fonts/nunito-latin-wght-italic.woff2) format('woff2');
+  src: url(/fonts/zen-kaku-latin-ext-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/zen-kaku-latin-700.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Nunito';
-  font-style: normal;
-  font-weight: 200 1000;
+  font-family: 'Zen Kaku Gothic New';
+  font-weight: 700;
   font-display: swap;
-  src: url(/fonts/nunito-latin-ext-wght-normal.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
-    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url(/fonts/zen-kaku-latin-ext-700.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Nunito';
-  font-style: italic;
-  font-weight: 200 1000;
+  font-family: 'Zen Kaku Gothic New';
+  font-weight: 900;
   font-display: swap;
-  src: url(/fonts/nunito-latin-ext-wght-italic.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
-    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url(/fonts/zen-kaku-latin-900.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Arial resized to Nunito's width, so the swap to the web font does not reflow the page. */
 @font-face {
-  font-family: 'Nunito Fallback';
+  font-family: 'Zen Kaku Gothic New';
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/zen-kaku-latin-ext-900.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Klee Kana';
+  font-weight: 500 900;
+  font-display: swap;
+  src: url(/fonts/klee-kana.woff2) format('woff2');
+  unicode-range: U+3000-3003, U+3005, U+300C-300F, U+3041-3096, U+3099-309C, U+30A1-30FE, U+FF01, U+FF1F, U+FF3F, U+FF5E;
+}
+
+@font-face {
+  font-family: 'Klee Latin';
+  font-weight: 500 900;
+  font-display: swap;
+  src: url(/fonts/klee-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* The word "Pingo" of the logo, in the family's Nunito: these five letters and nothing else (1 KB). */
+@font-face {
+  font-family: 'Pingo Word';
+  font-weight: 900;
+  font-display: block;
+  src: url(/fonts/pingo-word.woff2) format('woff2');
+}
+
+/* Arial resized to Zen Kaku's width, so the swap to the web font does not reflow the page. */
+@font-face {
+  font-family: 'Zen Fallback';
   src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
-  size-adjust: 99%;
-  ascent-override: 100%;
-  descent-override: 35%;
+  size-adjust: 98%;
+  ascent-override: 118%;
+  descent-override: 29%;
   line-gap-override: 0%;
 }
 
@@ -108,17 +148,6 @@
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
 
-  --color-sidebar: hsl(var(--sidebar));
-  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-  --color-sidebar-border: hsl(var(--sidebar-border));
-  --color-sidebar-primary: hsl(var(--sidebar-primary));
-  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-  --color-sidebar-primary-border: var(--sidebar-primary-border);
-  --color-sidebar-accent: hsl(var(--sidebar-accent));
-  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-  --color-sidebar-accent-border: var(--sidebar-accent-border);
-  --color-sidebar-ring: hsl(var(--sidebar-ring));
-
   /*
    * The Pingo family palette (pingoestudos.com): five tones, each with a solid colour, the darker
    * edge under a chunky button, a wash for tiles, a line for their border and an ink for text on
@@ -163,11 +192,23 @@
   --font-mono: var(--app-font-mono);
   --font-japanese: var(--app-font-japanese);
 
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --font-hand: var(--app-font-hand);
+
+  /* The notebook's corners: small, and the same everywhere. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 14px;
   --radius-full: 9999px;
+
+  /* Zen Kaku comes in three weights: text, strong and title. */
+  --font-weight-medium: 500;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 900;
 }
 
 /* LIGHT MODE, the default (docs/claude/brand.md) */
@@ -178,47 +219,47 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* The family palette, as on pingoestudos.com (BRAND_GUIDELINES.md in concursos-app). */
+  /*
+   * Paper, ink, a rose ruling and one red, the stamp's. Green is only for a right answer. The other
+   * tones of the family (sky, beak, grape) are ink here, so no page brings a second colour in.
+   */
   --pg-red: #e11d2a;
-  --pg-red-edge: #b0141f;
-  --pg-red-wash: #fce4e5;
-  --pg-red-line: #f5b3b7;
-  --pg-red-ink: #b0141f;
-  --pg-sky: #2563eb;
-  --pg-sky-edge: #1e40af;
-  --pg-sky-wash: #dbeafe;
-  --pg-sky-line: #9cc0fa;
-  --pg-sky-ink: #1d4ed8;
-  --pg-green: #15843f;
-  --pg-green-edge: #0e6530;
-  --pg-green-wash: #dcfce7;
-  --pg-green-line: #8fdcab;
-  --pg-green-ink: #166534;
-  --pg-beak: #ff9b21;
-  --pg-beak-edge: #d97706;
-  --pg-beak-wash: #fff1de;
-  --pg-beak-line: #ffcf94;
-  --pg-beak-ink: #a3530a;
-  --pg-grape: #7c3aed;
-  --pg-grape-edge: #5b21b6;
-  --pg-grape-wash: #ede9fe;
-  --pg-grape-line: #c4b1fa;
-  --pg-grape-ink: #6025c9;
-  --pg-ink: #0f1115;
-  --pg-line: #e4e9f0;
-  --pg-line-2: #d3dbe6;
-  --pg-ice: #f1f7fd;
-  --pg-ice-2: #e3effb;
-  --pg-ice-3: #cfe3f7;
+  --pg-red-edge: #a50f1a;
+  --pg-red-wash: #fdefee;
+  --pg-red-line: #e6aaa8;
+  --pg-red-ink: #c01420;
+  --pg-sky: #17171b;
+  --pg-sky-edge: #000000;
+  --pg-sky-wash: #f5f1ee;
+  --pg-sky-line: #cfc8c3;
+  --pg-sky-ink: #17171b;
+  --pg-green: #1c7a45;
+  --pg-green-edge: #115a31;
+  --pg-green-wash: #eef6f0;
+  --pg-green-line: #a5cfb4;
+  --pg-green-ink: #14623a;
+  --pg-beak: #17171b;
+  --pg-beak-edge: #000000;
+  --pg-beak-wash: #f8f4f1;
+  --pg-beak-line: #e6aaa8;
+  --pg-beak-ink: #17171b;
+  --pg-grape: #17171b;
+  --pg-grape-edge: #000000;
+  --pg-grape-wash: #f5f1ee;
+  --pg-grape-line: #cfc8c3;
+  --pg-grape-ink: #17171b;
+  --pg-ink: #17171b;
+  --pg-line: #f1d5d3;
+  --pg-line-2: #e6aaa8;
+  --pg-ice: #f8f4f1;
+  --pg-ice-2: #f1ebe7;
+  --pg-ice-3: #e7dfda;
   /* A card's own colour, for what sits on it (the hole of a ring, a white button). */
-  --pg-surface: #ffffff;
-  --pg-bar: rgba(255, 255, 255, 0.94);
-  --pg-focus: #1d4ed8;
+  --pg-surface: #fcfcfa;
+  --pg-bar: rgba(252, 252, 250, 0.96);
+  --pg-focus: #17171b;
   /* The top bar's height (TopBar.tsx); a sticky bar below it starts here. */
-  --app-header-h: 64px;
-  /* The side navigation's width from 1024px (SideNav.tsx), open and collapsed. */
-  --app-sidenav-w: 264px;
-  --app-sidenav-w-collapsed: 96px;
+  --app-header-h: 56px;
   /* A page's side padding below 1024px; the answer bar of a question pulls out to the edges by it. */
   --pg-gutter: 16px;
   /* The tab bar's height below 1024px (MobileBottomNav.tsx), 0 where there is none; a bar stuck
@@ -226,77 +267,54 @@
      thing on the screen. */
   --app-tabbar-h: 0px;
   --app-answer-safe: env(safe-area-inset-bottom, 0px);
+  --background: 60 25% 98%;
+  --foreground: 240 8% 10%;
+  --border: 4 52% 89%;
+  --input: 2 55% 78%;
+  --ring: 240 8% 10%;
+  --card: 60 25% 98%;
+  --card-foreground: 240 8% 10%;
+  --card-border: 4 52% 89%;
 
-  /* bg: #FFFFFF */
-  --background: 0 0% 100%;
-  /* text: #0F1115 (pg-ink) */
-  --foreground: 220 17% 7%;
-  /* border: #E4E9F0 (pg-line) */
-  --border: 215 29% 92%;
-  /* input: #D3DBE6 (pg-line-2) */
-  --input: 215 28% 86%;
-  /* ring: #1D4ED8 (pg-focus) */
-  --ring: 224 76% 48%;
-
-  /* surface: #FFFFFF */
-  --card: 0 0% 100%;
-  --card-foreground: 220 17% 7%;
-  --card-border: 215 29% 92%;
-
-  --sidebar: 0 0% 100%;
-  --sidebar-foreground: 220 17% 7%;
-  --sidebar-border: 215 29% 92%;
-  --sidebar-primary: 356 77% 50%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 358 80% 94%;
-  --sidebar-accent-foreground: 356 80% 38%;
-  --sidebar-ring: 224 76% 48%;
-
-  --popover: 0 0% 100%;
-  --popover-foreground: 220 17% 7%;
-  --popover-border: 215 29% 92%;
-
-  /* primary: #E11D2A (pg-red) */
+  --popover: 60 25% 98%;
+  --popover-foreground: 240 8% 10%;
+  --popover-border: 2 55% 78%;
   --primary: 356 77% 50%;
   --primary-foreground: 0 0% 100%;
-
-  /* secondary: #F1F7FD (pg-ice), kept distinct from text-secondary below */
-  --secondary: 210 75% 97%;
-  --secondary-foreground: 220 17% 7%;
-
-  /* muted: pg-ice; muted-foreground: #5F6875 (pg-text-3) */
-  --muted: 210 75% 97%;
-  --muted-foreground: 215 10% 42%;
-
-  /* accent: #FCE4E5 (pg-red-wash), its text #B0141F (pg-red-ink) */
-  --accent: 358 80% 94%;
-  --accent-foreground: 356 80% 38%;
-
-  /* destructive: #ba1a1a */
+  --secondary: 26 33% 96%;
+  --secondary-foreground: 240 8% 10%;
+  --muted: 26 33% 96%;
+  --muted-foreground: 240 5% 40%;
+  --accent: 4 78% 96%;
+  --accent-foreground: 356 81% 41%;
   --destructive: 0 75% 42%;
   --destructive-foreground: 0 0% 100%;
-
-  /* tertiary: #15843F (pg-green: accuracy, success) */
-  --tertiary: 143 73% 30%;
+  --tertiary: 146 63% 29%;
   --tertiary-foreground: 0 0% 100%;
-  /* cherry-blossom-light: pg-red-wash, under its old design name */
-  --cherry-blossom-light: 358 80% 94%;
-  /* text-secondary: #4F5866 (pg-text-2), distinct from shadcn's --secondary */
-  --text-secondary: 217 13% 35%;
-
-  /* charts: red, grape, sky, beak, green */
+  --cherry-blossom-light: 4 78% 96%;
+  --text-secondary: 240 5% 35%;
   --chart-1: 356 77% 50%;
-  --chart-2: 262 83% 58%;
-  --chart-3: 221 83% 53%;
-  --chart-4: 33 100% 56%;
-  --chart-5: 143 73% 30%;
+  --chart-2: 240 8% 10%;
+  --chart-3: 240 4% 55%;
+  --chart-4: 2 55% 78%;
+  --chart-5: 146 63% 29%;
 
-  --app-font-sans: 'Nunito', 'Nunito Fallback', ui-rounded, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --app-font-sans: 'Zen Kaku Gothic New', 'Klee Kana', 'Klee One', 'Zen Fallback', ui-sans-serif, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --app-font-heading: var(--app-font-sans);
   --app-font-serif: Georgia, serif;
-  --app-font-mono: Menlo, monospace;
-  --app-font-japanese: 'Noto Sans JP', system-ui, sans-serif;
-  --radius: 1rem;
+  --app-font-mono: var(--app-font-sans);
+  --app-font-japanese: 'Klee Kana', 'Klee One', 'YuKyokasho', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
+  --app-font-hand: 'Klee Latin', 'Klee Kana', 'Klee One', 'YuKyokasho', 'Zen Fallback', sans-serif;
+  /* The pencil of a kana not written yet, and the grey model under the learner's ink. */
+  --pg-pencil: #85858e;
+  --pg-model: #dcdce0;
+  /* The dotted cross inside a square of the notebook. */
+  --pg-rule-faint: #f3d3d1;
+  /* The footer, the notebook's red cover. */
+  --pg-cover: #d31a26;
+  /* How Pingo's stamp sits on the paper: the ink under it shows through. */
+  --pg-stamp-blend: multiply;
+  --radius: 0.625rem;
 
   --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0,0.05);
   --shadow-xs: 0px 1px 3px 0px rgba(0,0,0,0.07);
@@ -308,9 +326,6 @@
   --shadow-2xl: 0px 25px 50px -12px rgba(0,0,0,0.12);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
-
-  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
@@ -326,86 +341,80 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --pg-red-wash: #3a1517;
-  --pg-red-line: #6b2026;
-  --pg-red-ink: #fca5ab;
-  --pg-sky-wash: #14223f;
-  --pg-sky-line: #27447e;
-  --pg-sky-ink: #9cc0fa;
-  --pg-green-wash: #10291b;
-  --pg-green-line: #1f5a36;
-  --pg-green-ink: #8fdcab;
-  --pg-beak-wash: #33230f;
-  --pg-beak-line: #6b4614;
-  --pg-beak-ink: #ffcf94;
-  --pg-grape-wash: #24193f;
-  --pg-grape-line: #4a2f85;
-  --pg-grape-ink: #c4b1fa;
-  --pg-ink: #f5f7fa;
-  --pg-line: #2b313b;
-  --pg-line-2: #363d49;
-  --pg-ice: #161a21;
-  --pg-ice-2: #1d2430;
-  --pg-ice-3: #26324a;
-  --pg-surface: #1b1f26;
-  --pg-bar: rgba(15, 17, 21, 0.92);
-  --pg-focus: #9cc0fa;
+  --pg-pencil: #8c8b90;
+  --pg-model: #38383d;
+  --pg-rule-faint: #33202a;
+  --pg-cover: #8d101a;
+  --pg-stamp-blend: normal;
 
-  /* #0F1115 */
-  --background: 220 17% 7%;
-  /* #F5F7FA */
-  --foreground: 216 33% 97%;
-  /* #2B313B */
-  --border: 218 16% 20%;
-  --input: 218 15% 25%;
-  --ring: 217 88% 80%;
+  /* Ink is light on dark paper: what is filled with ink takes the paper's colour for its text. */
+  --pg-sky: #f4f1ea;
+  --pg-sky-edge: #b6b3ad;
+  --pg-beak: #f4f1ea;
+  --pg-beak-edge: #b6b3ad;
+  --pg-grape: #f4f1ea;
+  --pg-grape-edge: #b6b3ad;
+  --pg-green: #2b9a5b;
+  --pg-green-edge: #1c6d3f;
+  --pg-red-wash: #33191c;
+  --pg-red-line: #6e3438;
+  --pg-red-ink: #ff858c;
+  --pg-sky-wash: #232326;
+  --pg-sky-line: #4a4a50;
+  --pg-sky-ink: #f4f1ea;
+  --pg-green-wash: #15261b;
+  --pg-green-line: #2f5e40;
+  --pg-green-ink: #8fd4a8;
+  --pg-beak-wash: #1f1e21;
+  --pg-beak-line: #6e3438;
+  --pg-beak-ink: #f4f1ea;
+  --pg-grape-wash: #232326;
+  --pg-grape-line: #4a4a50;
+  --pg-grape-ink: #f4f1ea;
+  --pg-ink: #f4f1ea;
+  --pg-line: #3c2225;
+  --pg-line-2: #6e3438;
+  --pg-ice: #1d1c1f;
+  --pg-ice-2: #262529;
+  --pg-ice-3: #312f34;
+  --pg-surface: #151517;
+  --pg-bar: rgba(21, 21, 23, 0.96);
+  --pg-focus: #f4f1ea;
+  --background: 240 5% 9%;
+  --foreground: 42 31% 94%;
+  --border: 353 28% 18%;
+  --input: 356 36% 32%;
+  --ring: 42 31% 94%;
+  --card: 240 5% 9%;
+  --card-foreground: 42 31% 94%;
+  --card-border: 353 28% 18%;
 
-  /* #1B1F26 */
-  --card: 218 17% 13%;
-  --card-foreground: 216 33% 97%;
-  --card-border: 218 16% 20%;
-
-  --sidebar: 218 17% 13%;
-  --sidebar-foreground: 216 33% 97%;
-  --sidebar-border: 218 16% 20%;
-  --sidebar-primary: 356 77% 50%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 357 47% 16%;
-  --sidebar-accent-foreground: 356 94% 82%;
-  --sidebar-ring: 217 88% 80%;
-
-  --popover: 218 17% 13%;
-  --popover-foreground: 216 33% 97%;
-  --popover-border: 218 16% 20%;
+  --popover: 240 5% 11%;
+  --popover-foreground: 42 31% 94%;
+  --popover-border: 356 36% 32%;
 
   --primary: 356 77% 50%;
   --primary-foreground: 0 0% 100%;
+  --secondary: 260 5% 12%;
+  --secondary-foreground: 42 31% 94%;
 
-  /* #161A21 */
-  --secondary: 218 20% 11%;
-  --secondary-foreground: 216 33% 97%;
-
-  --muted: 218 20% 11%;
-  /* #8B94A3 */
-  --muted-foreground: 217 12% 59%;
-
-  /* #3A1517, its text #FCA5AB */
-  --accent: 357 47% 16%;
-  --accent-foreground: 356 94% 82%;
+  --muted: 260 5% 12%;
+  --muted-foreground: 36 5% 61%;
+  --accent: 353 34% 15%;
+  --accent-foreground: 357 100% 76%;
 
   --destructive: 0 70% 55%;
   --destructive-foreground: 0 0% 100%;
 
   --tertiary: 142 55% 50%;
   --tertiary-foreground: 0 0% 100%;
-  --cherry-blossom-light: 357 47% 16%;
-  /* #A4AEBC */
-  --text-secondary: 215 15% 69%;
+  --cherry-blossom-light: 353 34% 15%;
+  --text-secondary: 36 6% 70%;
 
   --chart-1: 356 80% 60%;
-  --chart-2: 262 83% 70%;
-  --chart-3: 221 83% 65%;
-  --chart-4: 33 100% 60%;
+  --chart-2: 42 31% 94%;
+  --chart-3: 240 4% 60%;
+  --chart-4: 356 36% 45%;
   --chart-5: 142 55% 50%;
 
   --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0,0.20);
@@ -423,12 +432,12 @@
 }
 
 @media (min-width: 1024px) {
-  :root { --app-header-h: 76px; }
+  :root { --app-header-h: 64px; }
 }
 
 @media (max-width: 1023.98px) {
   :root {
-    --app-tabbar-h: calc(76px + env(safe-area-inset-bottom, 0px));
+    --app-tabbar-h: calc(66px + env(safe-area-inset-bottom, 0px));
     --app-answer-safe: 0px;
   }
 
@@ -480,7 +489,7 @@ html[data-ad-band] body::after {
 
   h1, h2, h3, h4 {
     @apply font-heading font-black;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
@@ -490,9 +499,9 @@ html[data-ad-band] body::after {
 }
 
 /*
- * The family's building blocks (site.css in concursos-app), so a page reads like pingoestudos.com:
- * chunky buttons with an edge under them, panels with a flat shadow, tone tiles and chips. They sit
- * in the components layer, so a utility class on the same element still wins.
+ * The notebook's building blocks (docs/claude/brand.md): ruled lines instead of boxes, keys with a
+ * thick edge under them, squares to write in, and Pingo's stamp. They sit in the components layer, so
+ * a utility class on the same element still wins.
  */
 @layer components {
   /* A tone for what is inside: tiles, chips, icons. */
@@ -502,142 +511,175 @@ html[data-ad-band] body::after {
   [data-tone='beak'] { --tone: var(--pg-beak); --tone-edge: var(--pg-beak-edge); --tone-wash: var(--pg-beak-wash); --tone-line: var(--pg-beak-line); --tone-ink: var(--pg-beak-ink); }
   [data-tone='grape'] { --tone: var(--pg-grape); --tone-edge: var(--pg-grape-edge); --tone-wash: var(--pg-grape-wash); --tone-line: var(--pg-grape-line); --tone-ink: var(--pg-grape-ink); }
 
+  /* ---------- Keys ---------- */
+
   .pg-btn {
     --btn-bg: var(--pg-surface);
-    --btn-fg: var(--pg-sky-ink);
-    --btn-border: var(--pg-line-2);
-    --btn-edge: var(--pg-line-2);
+    --btn-fg: hsl(var(--foreground));
+    --btn-border: hsl(var(--foreground));
+    --btn-edge: hsl(var(--foreground));
+    --btn-hover: var(--pg-ice);
     --btn-press: 4px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-height: 52px;
+    gap: 9px;
+    min-height: 50px;
     margin-bottom: var(--btn-press);
-    padding: 12px 24px;
-    border: 2px solid var(--btn-border);
-    border-radius: 16px;
+    padding: 10px 20px;
+    border: 1.5px solid var(--btn-border);
+    border-radius: 10px;
     background: var(--btn-bg);
     box-shadow: 0 var(--btn-press) 0 var(--btn-edge);
     color: var(--btn-fg);
     cursor: pointer;
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: 0.07em;
-    line-height: 1.1;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.15;
     text-align: center;
     text-decoration: none;
-    text-transform: uppercase;
-    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease, background-color 0.15s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
     user-select: none;
   }
 
-  .pg-btn:hover { filter: brightness(1.06); }
+  .pg-btn:hover { background: var(--btn-hover); }
 
   .pg-btn:active {
     transform: translateY(var(--btn-press));
     box-shadow: 0 0 0 var(--btn-edge);
   }
 
-  .pg-btn-primary { --btn-bg: var(--pg-red); --btn-border: var(--pg-red); --btn-edge: var(--pg-red-edge); --btn-fg: #fff; }
-  .pg-btn-sky { --btn-bg: var(--pg-sky); --btn-border: var(--pg-sky); --btn-edge: var(--pg-sky-edge); --btn-fg: #fff; }
-  .pg-btn-success { --btn-bg: var(--pg-green); --btn-border: var(--pg-green); --btn-edge: var(--pg-green-edge); --btn-fg: #fff; }
-  .pg-btn-on-color { --btn-bg: #fff; --btn-border: #fff; --btn-edge: rgba(15, 17, 21, 0.25); --btn-fg: var(--pg-red-edge); }
+  .pg-btn-primary,
+  .pg-btn-danger { --btn-bg: var(--pg-red); --btn-hover: #cf1824; --btn-border: var(--pg-red); --btn-edge: var(--pg-red-edge); --btn-fg: #fff; }
+  .pg-btn-sky { --btn-bg: hsl(var(--foreground)); --btn-hover: color-mix(in srgb, hsl(var(--foreground)) 86%, hsl(var(--background))); --btn-edge: var(--pg-pencil); --btn-fg: hsl(var(--background)); }
+  .pg-btn-success { --btn-bg: #1c7a45; --btn-hover: #176a3b; --btn-border: #1c7a45; --btn-edge: #115a31; --btn-fg: #fff; }
+  .pg-btn-on-color { --btn-bg: #fcfcfa; --btn-hover: #fff; --btn-border: #fcfcfa; --btn-edge: rgba(23, 23, 27, 0.35); --btn-fg: #a50f1a; }
   .pg-btn-block { width: 100%; }
-  .pg-btn-small { min-height: 44px; padding: 8px 18px; font-size: 14px; }
-  .pg-btn-xl { min-height: 64px; padding: 16px 28px; font-size: 17px; border-radius: 18px; }
+  .pg-btn-small { --btn-press: 3px; min-height: 44px; padding: 7px 15px; font-size: 15px; }
+  .pg-btn-xl { min-height: 58px; padding: 12px 26px; font-size: 18px; }
 
   .pg-btn:disabled,
   .pg-btn[aria-disabled='true'] {
-    --btn-bg: var(--pg-line);
-    --btn-border: var(--pg-line);
-    --btn-edge: var(--pg-line-2);
+    --btn-bg: var(--pg-ice);
+    --btn-hover: var(--pg-ice);
+    --btn-border: var(--pg-ice-3);
+    --btn-edge: var(--pg-ice-3);
     --btn-fg: hsl(var(--muted-foreground));
     cursor: not-allowed;
-    filter: none;
     transform: none;
   }
 
-  /* A white panel with a flat shadow, the family's dashboard card. */
+  /* A link written on the page: ink, with a red line under it. */
+  .pg-link {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 10px;
+    color: hsl(var(--foreground));
+    font-weight: 700;
+    line-height: 24px;
+    text-decoration: underline;
+    text-decoration-color: var(--pg-red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .pg-link:hover { color: var(--pg-red-ink); }
+  /* An inline block takes no underline of its own. */
+  .pg-link > .material-symbols-outlined { margin-left: 6px; vertical-align: -5px; }
+
+  /* A square button with one icon: play, erase, listen. */
+  .pg-key {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--pg-red-ink);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .pg-key:hover { background: var(--pg-ice); }
+  .pg-key[data-speaking] .material-symbols-outlined { animation: pg-speak 0.5s ease-in-out infinite; }
+
+  /* ---------- Sheets ---------- */
+
+  /* A block of the page: a ruled frame, flat on the paper. */
   .pg-panel {
     display: grid;
     gap: 16px;
     min-width: 0;
     padding: 18px;
-    border: 2px solid var(--pg-line-2);
-    border-radius: 24px;
+    border: 1px solid var(--pg-line-2);
+    border-radius: 12px;
     background: var(--pg-surface);
-    box-shadow: 0 5px 0 var(--pg-line-2);
   }
 
   @media (min-width: 1024px) {
-    .pg-panel { gap: 20px; padding: 24px; }
+    .pg-panel { gap: 18px; padding: 24px; }
   }
 
   .pg-panel-title {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 20px;
+    gap: 9px;
+    font-size: 21px;
     font-weight: 900;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     line-height: 1.2;
   }
 
-  /* A card with no shadow: a list row, a lighter block. */
   .pg-card {
-    border: 2px solid var(--pg-line);
-    border-radius: 24px;
+    border: 1px solid var(--pg-line-2);
+    border-radius: 12px;
     background: var(--pg-surface);
   }
 
-  /* A link card that lifts a little on hover, the family's year and module cards. */
+  /* A frame that is a link or a button. */
   .pg-card-link {
-    border: 2px solid var(--pg-line-2);
-    border-radius: 20px;
+    border: 1px solid var(--pg-line-2);
+    border-radius: 12px;
     background: var(--pg-surface);
-    box-shadow: 0 4px 0 var(--pg-line-2);
-    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
-  .pg-card-link:hover {
-    border-color: var(--pg-sky-line);
-    box-shadow: 0 4px 0 var(--pg-sky-line);
-  }
+  .pg-card-link:hover { border-color: hsl(var(--foreground)); background: var(--pg-ice); }
+  .pg-card-link:active { background: var(--pg-ice-2); }
 
-  .pg-card-link:active {
-    transform: translateY(4px);
-    box-shadow: 0 0 0 var(--pg-line-2);
-  }
+  /* A list ruled like the page: no frame, a line under each row. */
+  .pg-ruled { border-top: 1px solid var(--pg-line-2); }
+  .pg-ruled > * { border-bottom: 1px solid var(--pg-line-2); }
 
-  /* A tile in a tone: a number over its label. */
+  /* A number over its label, the number in the notebook's hand. */
   .pg-tile {
     display: grid;
-    gap: 2px;
+    gap: 1px;
     align-content: start;
     min-width: 0;
-    padding: 12px 6px;
-    border: 2px solid var(--tone-line, var(--pg-line-2));
-    border-radius: 18px;
-    background: var(--tone-wash, var(--pg-surface));
+    padding: 10px 8px 9px;
+    border: 1px solid var(--pg-line-2);
+    border-radius: 10px;
     text-align: center;
   }
 
   .pg-tile > strong {
-    color: var(--tone-ink, inherit);
-    font-size: 24px;
-    font-weight: 900;
+    color: hsl(var(--foreground));
+    font-family: var(--app-font-hand);
+    font-size: 27px;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    line-height: 1.2;
   }
+
+  .pg-tile[data-tone='red'] > strong { color: var(--pg-red-ink); }
 
   /* The label wraps rather than being cut: the Portuguese ones run long on a phone. */
   .pg-tile > span {
     color: hsl(var(--text-secondary));
-    font-size: 12px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 500;
     line-height: 1.3;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -647,65 +689,64 @@ html[data-ad-band] body::after {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 12px;
-    border: 2px solid var(--tone-line, var(--pg-line-2));
-    border-radius: 999px;
-    background: var(--tone-wash, var(--pg-surface));
-    color: var(--tone-ink, hsl(var(--text-secondary)));
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border: 1px solid var(--tone-line, var(--pg-line-2));
+    border-radius: 6px;
+    background: var(--pg-surface);
+    color: var(--tone-ink, hsl(var(--foreground)));
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
     text-decoration: none;
   }
 
-  /* An icon in a rounded square of its tone. */
+  a.pg-chip { min-height: 44px; padding: 4px 13px; }
+  a.pg-chip:hover { background: var(--pg-ice); }
+
+  .pg-chip[data-tone='red'],
+  .pg-chip[data-tone='green'] { background: var(--tone-wash); }
+
+  /* A selectable chip: a button with aria-pressed or a tab, filled with ink when on. */
+  .pg-chip[aria-pressed],
+  .pg-chip[role='tab'] { min-height: 44px; padding: 5px 15px; border-radius: 8px; cursor: pointer; font-size: 15px; transition: background-color 0.15s ease; }
+  .pg-chip[aria-pressed]:hover,
+  .pg-chip[role='tab']:hover { background: var(--pg-ice); }
+  .pg-chip[aria-pressed='true'],
+  .pg-chip[aria-selected='true'] {
+    border-color: hsl(var(--foreground));
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
   .pg-icon-box {
     display: grid;
     place-items: center;
     flex: none;
     width: 48px;
     height: 48px;
-    border: 2px solid var(--tone-line, var(--pg-line-2));
-    border-radius: 14px;
-    background: var(--tone-wash, var(--pg-ice));
-    color: var(--tone-ink, var(--pg-sky-ink));
+    border: 1px solid var(--pg-line-2);
+    border-radius: 10px;
+    background: var(--pg-surface);
+    color: hsl(var(--foreground));
   }
 
-  .pg-eyebrow {
-    color: var(--pg-red);
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
+  .pg-icon-box[data-tone='red'] { color: var(--pg-red-ink); }
 
-  .pg-h1 {
-    font-size: clamp(34px, 5.2vw, 56px);
-    font-weight: 900;
-    letter-spacing: -0.025em;
-    line-height: 1.06;
-    text-wrap: balance;
-  }
+  .pg-eyebrow { color: var(--pg-red-ink); font-family: var(--app-font-hand); font-size: 17px; font-weight: 600; }
 
-  .pg-h2 {
-    font-size: clamp(26px, 3.4vw, 40px);
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
-    text-wrap: balance;
-  }
+  .pg-h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 900; letter-spacing: -0.028em; line-height: 1.12; text-wrap: balance; }
+  .pg-h2 { font-size: clamp(25px, 3vw, 36px); font-weight: 900; letter-spacing: -0.025em; line-height: 1.16; text-wrap: balance; }
 
   .pg-lead {
     color: hsl(var(--text-secondary));
-    font-size: clamp(17px, 1.5vw, 20px);
-    font-weight: 600;
+    font-size: clamp(16.5px, 1.4vw, 19px);
+    font-weight: 500;
     line-height: 1.55;
+    text-wrap: pretty;
   }
 
-  /* The top of a page: the breadcrumbs, the title and the lead on a wash of ice. */
-  .pg-hero {
-    background: linear-gradient(180deg, var(--pg-ice) 0%, hsl(var(--background)) 100%);
-  }
+  /* The top of a page, ruled off from what follows. */
+  .pg-hero { border-bottom: 1px solid var(--pg-line-2); }
 
   .pg-crumbs {
     display: flex;
@@ -713,44 +754,35 @@ html[data-ad-band] body::after {
     align-items: center;
     gap: 6px;
     color: hsl(var(--text-secondary));
-    font-size: 14px;
-    font-weight: 800;
+    font-size: 15px;
+    font-weight: 500;
   }
 
-  .pg-crumbs a { color: var(--pg-sky-ink); text-decoration: none; }
-  .pg-crumbs a:hover { text-decoration: underline; }
+  .pg-crumbs a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -11px; color: hsl(var(--foreground)); text-decoration: underline; text-decoration-color: var(--pg-line-2); text-underline-offset: 4px; }
+  .pg-crumbs a:hover { text-decoration-color: var(--pg-red); }
 
-  /* A thick progress bar with a highlight, as in a lesson of the app. */
+  /* ---------- Measures ---------- */
+
   .pg-progress {
     position: relative;
-    height: 16px;
+    height: 12px;
     overflow: hidden;
-    border-radius: 999px;
-    background: var(--pg-line);
+    border: 1px solid var(--pg-line-2);
+    border-radius: 6px;
+    background: var(--pg-surface);
   }
 
   .pg-progress > span {
-    position: relative;
     display: block;
     height: 100%;
-    min-width: 16px;
-    border-radius: inherit;
-    background: var(--tone, var(--pg-red));
+    background: var(--pg-red);
     transition: width 0.4s ease;
   }
 
-  .pg-progress > span::after {
-    content: '';
-    position: absolute;
-    top: 4px;
-    left: 8px;
-    right: 8px;
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.35);
-  }
+  .pg-progress[data-tone='green'] > span,
+  [data-tone='green'] > .pg-progress > span { background: var(--pg-green); }
+  .pg-progress-thin { height: 8px; }
 
-  /* A ring that fills to --pct, a number in its hole. */
   .pg-ring {
     --pct: 0%;
     display: grid;
@@ -759,26 +791,287 @@ html[data-ad-band] body::after {
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background: conic-gradient(var(--tone, var(--pg-beak)) var(--pct), var(--pg-line) 0);
+    background: conic-gradient(var(--pg-red) var(--pct), var(--pg-line) 0);
   }
 
   .pg-ring > span {
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: var(--pg-surface);
-    color: var(--tone-ink, var(--pg-beak-ink));
-    font-size: 20px;
-    font-weight: 900;
+    color: hsl(var(--foreground));
+    font-family: var(--app-font-hand);
+    font-size: 21px;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
 
-  /* ---------- Practice: the family's question page (site.css, "Question page") ---------- */
+  /* ---------- The notebook: squares to write in, with the reading in the margin under them ---------- */
 
-  .pg-btn-danger { --btn-bg: var(--pg-red); --btn-border: var(--pg-red); --btn-edge: var(--pg-red-edge); --btn-fg: #fff; }
-  .pg-btn-ghost:hover { filter: none; background: var(--pg-ice); }
+  /*
+   * A table of squares, five to a row. The rules are shared: each square draws its own frame and the
+   * next one sits a pixel over it. --sq is a square's side, --rd the margin's height.
+   */
+  .nb-table {
+    --rd: 24px;
+    --cols: 5;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    padding: 0 1px 1px 0;
+  }
+
+  /* From 1024px a chart lies on its side, as Japanese kana charts do: each row of the data is a column. */
+  @media (min-width: 1024px) {
+    .nb-table[data-layout='flow'],
+    .nb-table[data-layout='side'] { grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(var(--cols), auto); grid-auto-columns: minmax(0, var(--sq, 96px)); justify-content: start; }
+    .nb-table[data-layout='side'] { --sq: 82px; }
+  }
+
+  .nb-cell {
+    position: relative;
+    display: block;
+    width: calc(100% + 1px);
+    margin-bottom: -1px;
+    border: 1px solid var(--pg-line-2);
+    background: var(--pg-surface);
+    color: hsl(var(--foreground));
+    text-align: center;
+    text-decoration: none;
+    container-type: inline-size;
+  }
+
+  button.nb-cell, a.nb-cell { cursor: pointer; transition: background-color 0.15s ease; }
+  button.nb-cell:hover, a.nb-cell:hover { background: var(--pg-ice); }
+  .nb-cell:focus-visible { z-index: 4; outline-offset: 1px; }
+
+  /* The cross that guides the hand. */
+  .nb-square {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background:
+      linear-gradient(var(--pg-rule-faint), var(--pg-rule-faint)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--pg-rule-faint), var(--pg-rule-faint)) 0 50% / 100% 1px no-repeat;
+  }
+
+  .nb-glyph { position: relative; color: var(--pg-pencil); font-family: var(--app-font-japanese); font-size: 62cqw; font-weight: 600; line-height: 1; }
+  .nb-cell[data-wide] .nb-glyph { font-size: 44cqw; }
+  .nb-cell[data-state='learning'] .nb-glyph,
+  .nb-cell[data-state='weak'] .nb-glyph,
+  .nb-cell[data-state='mastered'] .nb-glyph { color: hsl(var(--foreground)); }
+
+  /* The learner's own handwriting, in the place of the printed kana. */
+  .nb-hand { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nb-hand path { fill: none; stroke: hsl(var(--foreground)); stroke-width: 6.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  .nb-reading { display: block; height: var(--rd); border-top: 1px solid var(--pg-line-2); overflow: hidden; color: hsl(var(--text-secondary)); font-size: 14.5px; font-weight: 500; line-height: calc(var(--rd) - 1px); white-space: nowrap; }
+
+  .nb-cell[aria-current='true'], .nb-cell[aria-current='step'], .nb-cell[data-current] { z-index: 3; outline: 3px solid var(--pg-red); outline-offset: -2px; }
+  .nb-cell[aria-current] .nb-glyph, .nb-cell[data-current] .nb-glyph { color: hsl(var(--foreground)); }
+
+  /* Missed more than got right: a corner folded in red, the page to go back to. */
+  .nb-cell[data-state='weak']::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    border: 8px solid var(--pg-red);
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+  }
+
+  /* Pingo's stamp: a thing done. */
+  .nb-stamp { pointer-events: none; mix-blend-mode: var(--pg-stamp-blend); user-select: none; }
+  .nb-stamp[data-fresh] { animation: nb-stamp 0.3s cubic-bezier(0.5, 0, 0.7, 0.4) both; }
+  .nb-cell .nb-stamp { position: absolute; z-index: 2; right: 0; bottom: -7%; width: 45%; height: auto; rotate: var(--tilt, -8deg); }
+
+  /* A square alone, with the frame of a page. */
+  .nb-cell-framed { width: 100%; margin: 0; border-width: 2px; border-radius: 12px; }
+  .nb-cell-framed .nb-square { border-radius: 10px; }
+
+  /* The stamp card of a level of the path: a square per step, its number in the corner. */
+  .nb-card { --rd: 24px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 1px 1px 0; }
+  .nb-card .nb-reading { font-size: 13.5px; }
+  .nb-number { position: absolute; top: 3px; left: 5px; color: hsl(var(--text-secondary)); font-size: 13px; font-weight: 500; line-height: 1.2; }
+  .nb-card .nb-glyph { translate: 0 6%; white-space: nowrap; }
+  .nb-card .nb-cell[aria-expanded='true'] { z-index: 2; background: var(--pg-ice); }
+  .nb-card-note { --at: var(--at-narrow); --cols: 5; position: relative; order: var(--after-narrow); grid-column: 1 / -1; display: grid; gap: 14px; margin: 9px -1px 12px 0; padding: 15px 16px 13px; border: 1.5px solid hsl(var(--foreground)); border-radius: 10px; background: var(--pg-surface); animation: pg-rise 0.2s ease both; }
+  .nb-card-note::before { content: ''; position: absolute; top: -8.5px; left: calc((var(--at) + 0.5) * 100% / var(--cols) - 7px); width: 14px; height: 14px; border: solid hsl(var(--foreground)); border-width: 1.5px 0 0 1.5px; background: var(--pg-surface); rotate: 45deg; }
+
+  @media (min-width: 640px) {
+    .nb-card-note { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 28px; padding: 18px 22px; }
+  }
+
+  @media (min-width: 1024px) {
+    .nb-card { --rd: 27px; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .nb-card .nb-reading { font-size: 14.5px; }
+    .nb-card-note { --at: var(--at-wide); --cols: 10; order: var(--after-wide); }
+  }
+
+  /* The board on the platform: the stop, and on the red band its number, between the one before and the one after. */
+  .nb-station { display: grid; justify-items: center; gap: 3px; padding: 14px 0 12px; border: 2px solid hsl(var(--foreground)); border-radius: 12px; background: var(--pg-surface); text-align: center; overflow: hidden; }
+  .nb-station > * { padding-inline: 16px; }
+  .nb-station-glyph { display: grid; place-items: center; height: 104px; font-family: var(--app-font-japanese); font-weight: 600; line-height: 1; }
+  .nb-station-band { position: relative; display: grid; place-items: center; width: 100%; margin-top: 12px; }
+  .nb-station-band::before { content: ''; position: absolute; inset: 50% 0 auto; height: 18px; background: var(--pg-red); translate: 0 -50%; }
+  .nb-station-number { position: relative; display: grid; width: 56px; padding: 5px 0 6px; border: 3px solid var(--pg-red); border-radius: 12px; outline: 3px solid var(--pg-surface); background: var(--pg-surface); font-weight: 900; font-size: 15px; line-height: 1.1; text-align: center; }
+  .nb-station-number > :last-child { font-size: 21px; }
+  .nb-station-ends { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; padding-top: 7px; color: hsl(var(--text-secondary)); font-size: 15px; line-height: 1.3; }
+  .nb-station-ends > :first-child { text-align: left; }
+  .nb-station-ends > :last-child { text-align: right; }
+
+  /* The line: a rail down the left, solid where the learner has been, and a stop per step. */
+  .nb-stretch { --rail: 10px; --at: 30px; position: relative; }
+  .nb-stretch > summary { position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 92px; padding: 12px 4px 12px 0; cursor: pointer; list-style: none; }
+  .nb-stretch > summary::-webkit-details-marker { display: none; }
+  .nb-stretch > summary > .material-symbols-outlined { color: var(--pg-red-ink); transition: rotate 0.2s ease; }
+  .nb-stretch[open] > summary > .material-symbols-outlined { rotate: 180deg; }
+  .nb-stretch > summary:hover h2 { text-decoration: underline; text-decoration-color: var(--pg-red); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .nb-stretch::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--at) - var(--rail) / 2); width: var(--rail); border: solid var(--pg-line-2); border-width: 0 2px; background: var(--pg-surface); }
+  .nb-stretch[data-complete]::before { border-color: var(--pg-red); background: var(--pg-red); }
+  section:first-child > .nb-stretch::before { top: 46px; }
+  section:last-child > .nb-stretch:not([open])::before { bottom: 46px; }
+  .nb-terminal { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border: 3px solid var(--pg-red); border-radius: 14px; background: var(--pg-surface); font-size: 24px; font-weight: 900; line-height: 1; }
+  .nb-stretch[data-complete] .nb-terminal { background: var(--pg-red); color: #fff; }
+  .nb-stop { position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 66px; padding: 7px 8px 7px 0; border-radius: 10px; }
+  .nb-stop:hover { background: color-mix(in srgb, var(--pg-ice) 70%, transparent); }
+  .nb-stop[data-done]::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--at) - var(--rail) / 2); width: var(--rail); background: var(--pg-red); }
+  .nb-stop-mark { position: relative; display: grid; place-items: center; }
+  .nb-stop-mark > span { width: 20px; height: 20px; border: 3px solid var(--pg-line-2); border-radius: 50%; background: var(--pg-surface); }
+  .nb-stop-mark > .nb-stamp { width: 40px; height: auto; border-radius: 50%; background: var(--pg-surface); mix-blend-mode: normal; }
+  .nb-stop[aria-current] { min-height: 84px; }
+  .nb-stop[aria-current] strong, .nb-stop[aria-current] .font-bold { font-weight: 900; }
+  .nb-stop-glyph { min-width: 1.4em; color: var(--pg-pencil); font-family: var(--app-font-japanese); font-size: 24px; font-weight: 600; text-align: right; white-space: nowrap; }
+  .nb-stop[data-done] .nb-stop-glyph, .nb-stop[aria-current] .nb-stop-glyph { color: hsl(var(--foreground)); }
+
+  /* A square without the cross: a day of the week, stamped when there was practice. */
+  .nb-square-plain { background: none; }
+  .nb-cell .nb-stamp-day { position: static; width: 92%; }
+
+  /* Squares in a row that wraps: the kana of a list. */
+  .nb-strip { --rd: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); padding: 0 1px 1px 0; }
+
+  @media (min-width: 1024px) {
+    .nb-strip { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  }
+
+  .nb-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; color: hsl(var(--text-secondary)); font-size: 15px; }
+  .nb-legend > li { display: inline-flex; align-items: center; gap: 8px; }
+  .nb-legend .nb-cell { width: 28px; margin: 0; }
+
+  /* The big square: where a kana is written by hand. */
+  .nb-board { position: relative; }
+  .nb-paper { position: relative; border: 2px solid var(--pg-line-2); border-radius: 12px 12px 0 0; background: var(--pg-surface); user-select: none; -webkit-user-select: none; }
+  .nb-paper:last-child { border-radius: 12px; }
+  .nb-paper > svg { display: block; width: 100%; height: auto; -webkit-tap-highlight-color: transparent; }
+  .nb-paper > svg:focus-visible { border-radius: 10px; }
+  .nb-paper[data-writable] > svg { cursor: crosshair; touch-action: manipulation; }
+  .nb-paper path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .nb-paper .nb-cross { stroke: var(--pg-line-2); stroke-width: 0.45; stroke-dasharray: 1.6 1.9; }
+  .nb-paper .nb-model { stroke: var(--pg-model); stroke-width: 7.4; transition: opacity 0.3s ease; }
+  .nb-paper .nb-ink { stroke: hsl(var(--foreground)); stroke-width: 6.6; }
+  .nb-paper .nb-live { stroke: hsl(var(--foreground)); stroke-width: 6.6; }
+  .nb-paper .nb-live[data-miss] { stroke: var(--pg-red); stroke-width: 3; opacity: 0; transition: opacity 0.55s ease, stroke-width 0.15s ease; }
+  .nb-paper .nb-demo { stroke: var(--pg-red); stroke-width: 2.6; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+  .nb-paper .nb-start circle { fill: var(--pg-red); }
+  .nb-paper .nb-start text { fill: #fff; font: 700 6.4px var(--app-font-sans); text-anchor: middle; }
+  .nb-paper .nb-pen { stroke: var(--pg-red); stroke-width: 1.7; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nb-pen 0.75s 0.1s ease-out forwards; }
+  .nb-paper[data-shake] { animation: pg-shake 0.36s ease; }
+
+  /* A kana that writes itself, stroke after stroke. */
+  .nb-paper .nb-draw path { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nb-pen 0.62s calc(0.25s + var(--n) * 0.72s) ease-in-out forwards; }
+
+  .nb-tray { display: flex; align-items: center; min-height: 50px; border: 2px solid var(--pg-line-2); border-top: 0; border-radius: 0 0 12px 12px; overflow: hidden; }
+  .nb-tray button { display: grid; place-items: center; align-self: stretch; min-width: 50px; min-height: 48px; border-left: 1px solid var(--pg-line-2); color: hsl(var(--text-secondary)); cursor: pointer; }
+  .nb-tray button:first-child { display: flex; align-items: center; gap: 8px; padding: 0 14px; border-left: 0; color: hsl(var(--foreground)); font-family: var(--app-font-hand); font-size: 25px; font-weight: 600; line-height: 1; }
+  .nb-tray button:first-child .material-symbols-outlined { color: var(--pg-red-ink); }
+  .nb-tray button:hover { background: var(--pg-ice); color: hsl(var(--foreground)); }
+  .nb-tray button:focus-visible { outline-offset: -3px; }
+  .nb-tray button:disabled { color: var(--pg-ice-3); cursor: default; background: none; }
+  .nb-tray > span { margin-left: auto; padding-right: 10px; color: hsl(var(--text-secondary)); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .nb-tray button[data-speaking] .material-symbols-outlined { animation: pg-speak 0.5s ease-in-out infinite; }
+
+  /* One kana being studied: what Pingo says, the board, and the notes at its side from 1024px. */
+  .nb-study { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .nb-said { display: flex; align-items: center; min-height: 48px; padding-bottom: 4px; color: hsl(var(--text-secondary)); font-size: 16.5px; line-height: 1.35; }
+  .nb-said[data-tone] { color: hsl(var(--foreground)); font-weight: 700; }
+  .nb-said[data-tone='wrong'] { color: var(--pg-red-ink); }
+  .nb-notes { display: grid; gap: 14px; align-content: start; padding-top: 16px; }
+  .nb-mnemonic { min-height: 3.1em; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+  .nb-example { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 62px; padding: 8px 16px; border: 1px solid var(--pg-line-2); border-radius: 10px; color: hsl(var(--text-secondary)); cursor: pointer; line-height: 1.35; text-align: left; transition: background-color 0.15s ease; }
+  .nb-example:hover { background: var(--pg-ice); }
+  .nb-example > span:first-child { color: hsl(var(--foreground)); font-size: 29px; line-height: 1.1; }
+  .nb-example strong { display: block; color: hsl(var(--foreground)); }
+  .nb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .nb-actions > * { flex: 1 1 150px; padding-inline: 12px; }
+
+  @media (min-width: 1024px) {
+    .nb-study { grid-template-columns: minmax(0, 520px) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 48px; }
+    .nb-said { grid-column: 1; }
+    .nb-board { grid-area: 2 / 1; }
+    .nb-notes { grid-area: 2 / 2; grid-template-rows: auto 1fr auto; padding-top: 0; }
+    .nb-notes > .nb-actions { grid-row: 3; }
+    .nb-mnemonic { font-size: 21px; line-height: 1.5; }
+    .nb-example { grid-template-columns: auto auto auto; align-self: stretch; justify-content: center; gap: 28px; max-height: 260px; }
+    .nb-example > span:first-child { font-size: 66px; letter-spacing: 0.04em; line-height: 1; writing-mode: vertical-rl; }
+    .nb-example strong { font-size: 21px; }
+    .nb-actions { flex-direction: column; }
+    .nb-actions > * { flex: none; }
+    /* In a dialog there is no room at the side. */
+    [role='dialog'] .nb-study { grid-template-columns: minmax(0, 1fr); }
+    [role='dialog'] .nb-board, [role='dialog'] .nb-notes { grid-area: auto; }
+    [role='dialog'] .nb-notes { padding-top: 14px; }
+    [role='dialog'] .nb-mnemonic { min-height: 0; font-size: 17px; }
+    [role='dialog'] .nb-example { grid-template-columns: auto minmax(0, 1fr) auto; }
+    [role='dialog'] .nb-example > span:first-child { font-size: 29px; writing-mode: horizontal-tb; }
+    [role='dialog'] .nb-actions { flex-direction: row; }
+    [role='dialog'] .nb-actions > * { flex: 1 1 150px; }
+  }
+
+  /* The reading sheet: a kana, a field under it, and the red pen over both once it is handed in. */
+  .nb-sheet { --cols: 5; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); row-gap: 14px; padding: 0 1px 1px 0; }
+  .nb-sheet > li { position: relative; container-type: inline-size; }
+  .nb-sheet .nb-square { width: calc(100% + 1px); border: 1px solid var(--pg-line-2); }
+  .nb-sheet .nb-glyph { color: hsl(var(--foreground)); }
+  .nb-sheet input { display: block; width: calc(100% + 1px); height: 50px; margin-top: -1px; border: 1px solid var(--pg-line-2); border-radius: 0; background: var(--pg-surface); color: hsl(var(--foreground)); font-family: var(--app-font-hand); font-size: 23px; font-weight: 600; text-align: center; }
+  .nb-sheet input:focus { position: relative; z-index: 2; outline: 3px solid hsl(var(--foreground)); outline-offset: -2px; }
+  .nb-sheet [data-mark='wrong'] input { color: hsl(var(--text-secondary)); text-decoration: line-through; text-decoration-color: var(--pg-red-ink); text-decoration-thickness: 2px; }
+  .nb-sheet .nb-pen { fill: none; stroke: var(--pg-red); stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nb-pen 0.32s calc(var(--n) * 80ms) ease-out forwards; }
+  .nb-sheet li > svg { position: absolute; inset: 0 0 auto; z-index: 3; width: 100%; aspect-ratio: 1; overflow: visible; pointer-events: none; }
+  .nb-sheet em { position: absolute; top: 2px; right: 1px; z-index: 4; padding: 0 3px; background: var(--pg-surface); color: var(--pg-red-ink); font-family: var(--app-font-hand); font-size: 21px; font-style: normal; font-weight: 600; line-height: 1.1; }
+  .nb-score { color: var(--pg-red-ink); font-family: var(--app-font-hand); font-size: 56px; font-weight: 600; line-height: 1; rotate: -5deg; }
+  .nb-score small { font-size: 26px; }
+
+  @media (min-width: 1024px) {
+    .nb-sheet { --cols: 10; }
+    .nb-sheet input { height: 56px; font-size: 26px; }
+    .nb-score { font-size: 76px; }
+  }
+
+  /* A word in its square, the reading running down the margin at its side, as in a school notebook. */
+  .nb-word { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--pg-line-2); }
+  .nb-word > span:first-child { display: grid; place-items: center; border-right: 1px solid var(--pg-line-2); font-family: var(--app-font-japanese); font-weight: 600; line-height: 1; }
+  .nb-word > span:last-child { display: grid; place-items: center; min-width: 1.8em; padding: 4px 0; font-family: var(--app-font-japanese); font-weight: 600; letter-spacing: 0.08em; line-height: 1; writing-mode: vertical-rl; }
+
+  /* A question that opens: the FAQ. */
+  .pg-fold { border-bottom: 1px solid var(--pg-line-2); }
+  .pg-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 8px 0; cursor: pointer; font-family: var(--app-font-hand); font-size: 18px; font-weight: 600; line-height: 1.35; list-style: none; }
+  .pg-fold > summary::-webkit-details-marker { display: none; }
+  .pg-fold > summary .material-symbols-outlined { color: var(--pg-red-ink); transition: rotate 0.2s ease; }
+  .pg-fold[open] > summary .material-symbols-outlined { rotate: 180deg; }
+
+  /* Someone who already studied here opens / : the prerendered invitation gives way to the study home (index.html). */
+  [data-studied] [data-landing] { position: relative; visibility: hidden; }
+  [data-studied] [data-landing]::before { content: ''; position: absolute; top: 28px; left: 50%; width: min(1072px, 100% - 32px); height: 420px; translate: -50% 0; border-radius: 12px; background: linear-gradient(100deg, var(--pg-ice) 30%, var(--pg-ice-2) 50%, var(--pg-ice) 70%) 0 0 / 220% 100%; animation: pg-shimmer 1.4s linear infinite; visibility: visible; }
+
+  /* What is coming, while it loads. */
+  .pg-skeleton { border-radius: 8px; background: linear-gradient(100deg, var(--pg-ice) 30%, var(--pg-ice-2) 50%, var(--pg-ice) 70%) 0 0 / 220% 100%; animation: pg-shimmer 1.4s linear infinite; }
+
+  /* ---------- Practice: the question page ---------- */
 
   /* The question and its rail. One column on a phone; from 1024px the rail sits on the right. */
   .pg-qlayout {
@@ -806,20 +1099,20 @@ html[data-ad-band] body::after {
   }
 
   .pg-qtitle {
-    font-size: clamp(28px, 4vw, 40px);
+    font-size: clamp(25px, 3.4vw, 36px);
     font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
   }
 
   .pg-qtitle-topic {
     display: block;
     margin-top: 6px;
     color: hsl(var(--text-secondary));
-    font-size: 0.45em;
-    font-weight: 800;
+    font-size: 17px;
+    font-weight: 500;
     letter-spacing: 0;
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
   .pg-aside {
@@ -838,12 +1131,12 @@ html[data-ad-band] body::after {
   /* What the question asks: the kana, the word, the sentence. */
   .pg-statement {
     padding: 20px;
-    border: 2px solid var(--pg-line);
-    border-radius: 24px;
+    border: 1px solid var(--pg-line-2);
+    border-radius: 12px;
     background: var(--pg-surface);
     font-size: 17px;
     font-weight: 500;
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
   @media (min-width: 1024px) {
@@ -867,16 +1160,16 @@ html[data-ad-band] body::after {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 10px;
-    font-size: 19px;
-    font-weight: 900;
+    font-size: 18px;
+    font-weight: 700;
     line-height: 1.3;
   }
 
   .pg-keys-hint {
     display: none;
     color: hsl(var(--muted-foreground));
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -884,64 +1177,65 @@ html[data-ad-band] body::after {
   }
 
   .pg-keys-hint kbd {
-    padding: 1px 6px;
-    border: 2px solid var(--pg-line-2);
-    border-bottom-width: 3px;
-    border-radius: 6px;
+    padding: 0 6px;
+    border: 1px solid var(--pg-sky-line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
     background: var(--pg-surface);
     color: hsl(var(--text-secondary));
     font-family: inherit;
-    font-size: 12px;
-    font-weight: 900;
+    font-size: 13px;
+    font-weight: 700;
   }
 
   /* An answer to pick: a letter key, the text, and a tick or a cross once checked. */
   .pg-option {
+    --edge: var(--pg-sky-line);
     position: relative;
     display: flex;
     align-items: center;
     gap: 14px;
     width: 100%;
+    min-height: 58px;
     margin-bottom: 4px;
-    padding: 12px 16px;
-    border: 2px solid var(--pg-line-2);
-    border-radius: 20px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--edge);
+    border-radius: 10px;
     background: var(--pg-surface);
-    box-shadow: 0 4px 0 var(--pg-line-2);
+    box-shadow: 0 4px 0 var(--edge);
     color: hsl(var(--foreground));
     cursor: pointer;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
-    line-height: 1.45;
+    line-height: 1.4;
     text-align: left;
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease, border-color 0.12s ease, opacity 0.2s ease;
     -webkit-tap-highlight-color: transparent;
   }
 
   @media (min-width: 1024px) {
-    .pg-option { padding: 14px 20px; font-size: 17px; }
+    .pg-option { padding: 11px 18px; }
   }
 
-  .pg-option:hover { background: var(--pg-ice); }
+  .pg-option:hover { --edge: hsl(var(--foreground)); background: var(--pg-ice); }
 
   .pg-option:active {
     transform: translateY(4px);
-    box-shadow: 0 0 0 var(--pg-line-2);
+    box-shadow: 0 0 0 var(--edge);
   }
 
   .pg-option-key {
     display: grid;
     place-items: center;
     flex: none;
-    width: 38px;
-    height: 38px;
-    border: 2px solid var(--pg-line-2);
-    border-radius: 12px;
-    background: var(--pg-surface);
-    box-shadow: 0 3px 0 var(--pg-line-2);
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--pg-line-2);
+    border-radius: 6px;
     color: hsl(var(--text-secondary));
-    font-size: 17px;
-    font-weight: 900;
+    font-family: var(--app-font-hand);
+    font-size: 18px;
+    font-weight: 600;
   }
 
   .pg-option-body {
@@ -975,9 +1269,8 @@ html[data-ad-band] body::after {
     left: 8px;
     width: 26px;
     height: 26px;
-    border-radius: 8px;
-    box-shadow: 0 2px 0 var(--pg-line-2);
-    font-size: 13px;
+    border-radius: 5px;
+    font-size: 15px;
   }
 
   .pg-option[data-variant='tile'] .pg-option-body { flex: none; }
@@ -1011,22 +1304,19 @@ html[data-ad-band] body::after {
   }
 
   .pg-option[data-mark='selected'] {
-    border-color: var(--pg-sky-line);
+    --edge: hsl(var(--foreground));
     background: var(--pg-sky-wash);
-    box-shadow: 0 4px 0 var(--pg-sky-line);
   }
 
   .pg-option[data-mark='selected'] .pg-option-key {
-    border-color: var(--pg-sky);
-    background: var(--pg-sky);
-    box-shadow: 0 3px 0 var(--pg-sky-edge);
-    color: #fff;
+    border-color: hsl(var(--foreground));
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
   }
 
   .pg-option[data-mark='correct'] {
-    border-color: var(--pg-green-line);
+    --edge: var(--pg-green);
     background: var(--pg-green-wash);
-    box-shadow: 0 4px 0 var(--pg-green-line);
     color: var(--pg-green-ink);
     cursor: default;
   }
@@ -1034,7 +1324,6 @@ html[data-ad-band] body::after {
   .pg-option[data-mark='correct'] .pg-option-key {
     border-color: var(--pg-green);
     background: var(--pg-green);
-    box-shadow: 0 3px 0 var(--pg-green-edge);
     color: #fff;
     animation: pg-pop 0.4s ease;
   }
@@ -1042,9 +1331,8 @@ html[data-ad-band] body::after {
   .pg-option[data-mark='correct'] .pg-option-status { display: grid; background: var(--pg-green); }
 
   .pg-option[data-mark='wrong'] {
-    border-color: var(--pg-red-line);
+    --edge: var(--pg-red);
     background: var(--pg-red-wash);
-    box-shadow: 0 4px 0 var(--pg-red-line);
     color: var(--pg-red-ink);
     cursor: default;
     animation: pg-shake 0.42s ease;
@@ -1053,43 +1341,39 @@ html[data-ad-band] body::after {
   .pg-option[data-mark='wrong'] .pg-option-key {
     border-color: var(--pg-red);
     background: var(--pg-red);
-    box-shadow: 0 3px 0 var(--pg-red-edge);
     color: #fff;
   }
 
   .pg-option[data-mark='wrong'] .pg-option-status { display: grid; background: var(--pg-red); }
 
   .pg-option[data-mark='faded'] { cursor: default; opacity: 0.6; }
-  .pg-option[data-mark='faded']:hover { background: var(--pg-surface); }
+  .pg-option[data-mark='faded']:hover { --edge: var(--pg-sky-line); background: var(--pg-surface); }
 
   .pg-option[data-mark='correct']:active,
   .pg-option[data-mark='wrong']:active,
-  .pg-option[data-mark='faded']:active { transform: none; }
-  .pg-option[data-mark='faded']:active { box-shadow: 0 4px 0 var(--pg-line-2); }
-  .pg-option[data-mark='correct']:active { box-shadow: 0 4px 0 var(--pg-green-line); }
-  .pg-option[data-mark='wrong']:active { box-shadow: 0 4px 0 var(--pg-red-line); }
+  .pg-option[data-mark='faded']:active { transform: none; box-shadow: 0 4px 0 var(--edge); }
 
   /* A field to type the answer into, the size of an option. */
   .pg-field {
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 60px;
-    padding: 6px 8px 6px 16px;
-    border: 2px solid var(--pg-line-2);
-    border-radius: 20px;
-    background: var(--pg-surface);
-    box-shadow: 0 4px 0 var(--pg-line-2);
+    min-height: 58px;
     margin-bottom: 4px;
-    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    padding: 5px 8px 5px 16px;
+    border: 1.5px solid hsl(var(--foreground));
+    border-radius: 10px;
+    background: var(--pg-surface);
+    box-shadow: 0 4px 0 hsl(var(--foreground));
+    transition: outline-color 0.12s ease;
   }
 
   .pg-field:focus-within {
-    border-color: var(--pg-sky);
-    box-shadow: 0 4px 0 var(--pg-sky-line);
+    outline: 3px solid var(--pg-red-line);
+    outline-offset: 2px;
   }
 
-  .pg-field input::placeholder { color: hsl(var(--muted-foreground)); font-weight: 700; }
+  .pg-field input::placeholder { color: hsl(var(--muted-foreground)); font-weight: 500; }
 
   .pg-field input {
     flex: 1 1 auto;
@@ -1098,8 +1382,9 @@ html[data-ad-band] body::after {
     outline: none;
     background: transparent;
     color: hsl(var(--foreground));
-    font-size: 20px;
-    font-weight: 800;
+    font-family: var(--app-font-hand);
+    font-size: 24px;
+    font-weight: 600;
   }
 
   /*
@@ -1112,10 +1397,8 @@ html[data-ad-band] body::after {
     z-index: 20;
     margin: 4px calc(var(--pg-gutter) * -1) 0;
     padding: 14px var(--pg-gutter) calc(14px + var(--app-answer-safe, 0px));
-    border-top: 2px solid var(--pg-line);
-    background: var(--pg-bar);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--pg-line-2);
+    background: var(--pg-surface);
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
@@ -1124,9 +1407,9 @@ html[data-ad-band] body::after {
       bottom: 16px;
       margin: 4px 0 0;
       padding: 16px 20px;
-      border: 2px solid var(--pg-line);
-      border-radius: 24px;
-      box-shadow: 0 12px 32px rgba(15, 17, 21, 0.1);
+      border: 1px solid var(--pg-line-2);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(23, 23, 27, 0.08);
     }
   }
 
@@ -1146,8 +1429,8 @@ html[data-ad-band] body::after {
     [data-focus] .pg-qlayout { padding-bottom: 220px; }
   }
 
-  .pg-answer-bar[data-state='correct'] { border-color: var(--pg-green-line); background: var(--pg-green-wash); }
-  .pg-answer-bar[data-state='wrong'] { border-color: var(--pg-red-line); background: var(--pg-red-wash); }
+  .pg-answer-bar[data-state='correct'] { border-color: var(--pg-green); background: var(--pg-green-wash); }
+  .pg-answer-bar[data-state='wrong'] { border-color: var(--pg-red); background: var(--pg-red-wash); }
 
   .pg-answer-inner {
     display: grid;
@@ -1168,7 +1451,7 @@ html[data-ad-band] body::after {
   .pg-answer-hint {
     color: hsl(var(--text-secondary));
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 500;
   }
 
   .pg-answer-actions {
@@ -1186,8 +1469,6 @@ html[data-ad-band] body::after {
     .pg-answer-actions .pg-btn { width: auto; min-width: 150px; }
   }
 
-  .pg-answer-bar[data-state='wrong'] .pg-btn-ghost { --btn-fg: var(--pg-red-ink); --btn-border: var(--pg-red-line); --btn-edge: var(--pg-red-line); }
-  .pg-answer-bar[data-state='correct'] .pg-btn-ghost { --btn-fg: var(--pg-green-ink); --btn-border: var(--pg-green-line); --btn-edge: var(--pg-green-line); }
 
   .pg-feedback {
     display: flex;
@@ -1244,58 +1525,55 @@ html[data-ad-band] body::after {
   /* An explanation after the check, the family's "Comentário". */
   .pg-explain {
     display: grid;
-    gap: 8px;
-    padding: 16px 20px;
-    border: 2px solid var(--pg-sky-line);
-    border-radius: 22px;
-    background: var(--pg-sky-wash);
+    gap: 6px;
+    padding: 14px 18px;
+    border: 1px solid var(--pg-line-2);
+    border-left: 4px solid var(--pg-red);
+    border-radius: 4px 12px 12px 4px;
+    background: var(--pg-ice);
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.6;
-    animation: pg-rise 0.34s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+    animation: pg-rise 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) both;
   }
 
   .pg-explain-title {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--pg-sky-ink);
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: hsl(var(--foreground));
+    font-size: 16px;
+    font-weight: 700;
   }
 
   /* "Dica do Pingo": the mascot beside a short tip, on the beak's wash. */
   .pg-tip {
     display: grid;
-    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-columns: 62px minmax(0, 1fr);
     gap: 14px;
     align-items: center;
-    padding: 16px 18px;
-    border: 2px solid var(--pg-beak-line);
-    border-radius: 24px;
-    background: var(--pg-beak-wash);
+    padding: 14px 16px;
+    border: 1px solid var(--pg-line-2);
+    border-radius: 12px;
   }
 
-  .pg-tip img { width: 68px; height: auto; }
+  .pg-tip img { width: 62px; height: auto; }
 
   .pg-tip-title {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 4px;
-    color: var(--pg-beak-ink);
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    margin-bottom: 2px;
+    color: var(--pg-red-ink);
+    font-family: var(--app-font-hand);
+    font-size: 17px;
+    font-weight: 600;
   }
 
   .pg-tip-text {
     color: hsl(var(--foreground));
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 15.5px;
+    font-weight: 500;
     line-height: 1.5;
   }
 
@@ -1307,12 +1585,10 @@ html[data-ad-band] body::after {
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 64px;
-    padding: 0 12px 0 8px;
-    border-bottom: 2px solid var(--pg-line);
-    background: var(--pg-bar);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    height: 60px;
+    padding: 0 12px 0 6px;
+    border-bottom: 1px solid var(--pg-line-2);
+    background: hsl(var(--background));
   }
 
   @media (min-width: 1024px) {
@@ -1327,8 +1603,8 @@ html[data-ad-band] body::after {
     width: 44px;
     height: 44px;
     flex: none;
-    border-radius: 14px;
-    color: hsl(var(--muted-foreground));
+    border-radius: 8px;
+    color: hsl(var(--foreground));
   }
 
   .pg-lesson-close:hover { background: var(--pg-ice); }
@@ -1370,10 +1646,9 @@ html[data-ad-band] body::after {
   .pg-progress-card {
     display: grid;
     gap: 14px;
-    padding: 20px;
-    border: 2px solid var(--pg-line);
-    border-radius: 24px;
-    background: var(--pg-surface);
+    padding: 18px;
+    border: 1px solid var(--pg-line-2);
+    border-radius: 12px;
   }
 
   .pg-progress-head {
@@ -1390,7 +1665,7 @@ html[data-ad-band] body::after {
     white-space: nowrap;
     color: hsl(var(--text-secondary));
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
 
@@ -1403,17 +1678,14 @@ html[data-ad-band] body::after {
     position: sticky;
     top: var(--app-header-h, 64px);
     z-index: 30;
-    border-bottom: 2px solid var(--pg-line);
-    background: color-mix(in srgb, var(--pg-surface) 96%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--pg-line-2);
+    background: hsl(var(--background));
   }
 
   .pg-dashnav ul {
     display: flex;
-    gap: 8px;
+    gap: 2px;
     overflow-x: auto;
-    padding: 10px 0;
     scrollbar-width: none;
   }
 
@@ -1424,15 +1696,12 @@ html[data-ad-band] body::after {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 40px;
-    padding: 6px 16px;
-    border: 2px solid var(--pg-line-2);
-    border-radius: 999px;
-    background: var(--pg-surface);
+    min-height: 48px;
+    padding: 0 13px;
+    border-bottom: 3px solid transparent;
     color: hsl(var(--text-secondary));
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 0.02em;
+    font-size: 16px;
+    font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -1440,36 +1709,17 @@ html[data-ad-band] body::after {
   .pg-dashnav a:hover { background: var(--pg-ice); color: hsl(var(--foreground)); }
 
   .pg-dashnav a[aria-current='page'] {
-    border-color: var(--pg-sky-line);
-    background: var(--pg-sky-wash);
-    color: var(--pg-sky-ink);
+    border-bottom-color: var(--pg-red);
+    color: hsl(var(--foreground));
+    font-weight: 700;
   }
 
+  .pg-dashnav li:first-child a { margin-left: -13px; }
+
   @media (min-width: 1024px) {
-    .pg-dashnav {
-      position: static;
-      background: transparent;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-
-    .pg-dashnav ul { gap: 4px; padding: 0; }
-
-    .pg-dashnav a {
-      min-height: 56px;
-      margin-bottom: -2px;
-      padding: 0 18px;
-      border: 0;
-      border-bottom: 4px solid transparent;
-      border-radius: 0;
-      background: transparent;
-      font-size: 15px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .pg-dashnav a:hover { background: transparent; border-bottom-color: var(--pg-line-2); }
-    .pg-dashnav a[aria-current='page'] { border-bottom-color: var(--pg-sky); background: transparent; }
+    .pg-dashnav { position: static; }
+    .pg-dashnav a { min-height: 54px; padding: 0 16px; }
+    .pg-dashnav li:first-child a { margin-left: -16px; }
   }
 
   /*
@@ -1517,38 +1767,19 @@ html[data-ad-band] body::after {
 
   /* The title of a section of a page, smaller than .pg-h2 (the family's .pg-dash-h2). */
   .pg-section-title {
-    font-size: clamp(22px, 2.4vw, 28px);
+    font-size: clamp(23px, 2.4vw, 30px);
     font-weight: 900;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
     text-wrap: balance;
   }
 
   /* A label over a group of fields or chips. */
   .pg-label {
     color: hsl(var(--text-secondary));
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 15px;
+    font-weight: 500;
   }
-
-  /* A selectable chip: a button with aria-pressed, sky when on. */
-  .pg-chip[aria-pressed],
-  .pg-chip[role='tab'] { cursor: pointer; min-height: 36px; }
-  .pg-chip[aria-pressed]:hover,
-  .pg-chip[role='tab']:hover { border-color: var(--pg-sky-line); }
-  .pg-chip[aria-pressed='true'],
-  .pg-chip[aria-selected='true'] {
-    border-color: var(--pg-sky-line);
-    background: var(--pg-sky-wash);
-    color: var(--pg-sky-ink);
-  }
-
-  /* A thinner progress bar, for a row of a table or a stat. */
-  .pg-progress-thin { height: 10px; }
-  .pg-progress-thin > span { min-width: 0; }
-  .pg-progress-thin > span::after { display: none; }
 
   /* A text written to be read: a guide, the about page, the terms. */
   .pg-prose {
@@ -1559,14 +1790,14 @@ html[data-ad-band] body::after {
   }
 
   .pg-prose > * + * { margin-top: 1em; }
-  .pg-prose h2 { margin-top: 1.8em; font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; letter-spacing: -0.015em; line-height: 1.2; }
+  .pg-prose h2 { margin-top: 1.8em; font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.22; }
   .pg-prose h3 { margin-top: 1.5em; font-size: 19px; font-weight: 900; line-height: 1.3; }
-  .pg-prose a { color: var(--pg-sky-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .pg-prose a { color: hsl(var(--foreground)); font-weight: 700; text-decoration: underline; text-decoration-color: var(--pg-red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .pg-prose ul { padding-left: 1.25em; list-style: disc; }
   .pg-prose ol { padding-left: 1.25em; list-style: decimal; }
   .pg-prose li + li { margin-top: 0.35em; }
-  .pg-prose li::marker { color: var(--pg-red); font-weight: 900; }
-  .pg-prose strong { font-weight: 800; }
+  .pg-prose li::marker { color: var(--pg-red-ink); font-weight: 700; }
+  .pg-prose strong { font-weight: 700; }
 
   /* About, privacy, terms, credits: the family's legal page. From 1024px a sticky table of contents
      at the left and the sections as cards at the right; on a phone the cards alone. */
@@ -1599,10 +1830,10 @@ html[data-ad-band] body::after {
   .pg-toc a {
     display: block;
     padding: 8px 12px;
-    border-radius: 12px;
+    border-radius: 6px;
     color: hsl(var(--text-secondary));
-    font-size: 15px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 500;
     text-decoration: none;
   }
 
@@ -1613,23 +1844,18 @@ html[data-ad-band] body::after {
 
   .pg-legal-body {
     display: grid;
-    gap: 16px;
     min-width: 0;
   }
 
   .pg-legal-section {
     display: grid;
     gap: 10px;
-    padding: 22px;
-    border: 2px solid var(--pg-line);
-    border-radius: 24px;
-    background: var(--pg-surface);
+    padding: 22px 0 26px;
+    border-bottom: 1px solid var(--pg-line-2);
     scroll-margin-top: calc(var(--app-header-h, 64px) + 16px);
   }
 
-  @media (min-width: 1024px) {
-    .pg-legal-section { padding: 28px 32px; }
-  }
+  .pg-legal-section:first-child { padding-top: 0; }
 
   .pg-legal-section h2 {
     font-size: 21px;
@@ -1646,13 +1872,15 @@ html[data-ad-band] body::after {
   }
 
   .pg-legal-section ul { padding-left: 1.25em; list-style: disc; }
-  .pg-legal-section li::marker { color: var(--pg-red); font-weight: 900; }
+  .pg-legal-section li::marker { color: var(--pg-red-ink); font-weight: 700; }
 
   .pg-legal-section a {
-    color: var(--pg-sky-ink);
-    font-weight: 800;
+    color: hsl(var(--foreground));
+    font-weight: 700;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--pg-red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 
   .pg-legal-section code {
@@ -1683,14 +1911,20 @@ html[data-ad-band] body::after {
 
   .pg-prevnext .pg-btn {
     min-width: 0;
-    padding: 10px 12px;
-    font-size: 13px;
-    letter-spacing: 0.05em;
+    padding: 8px 10px;
+    font-size: 15px;
   }
 }
 
-.font-japanese {
+.font-japanese,
+:where(span, p, strong, b, li, td, button, a):lang(ja) {
   font-family: var(--app-font-japanese);
+  font-weight: 600;
+}
+
+.font-hand {
+  font-family: var(--app-font-hand);
+  font-weight: 600;
 }
 
 @keyframes pg-rise {
@@ -1711,8 +1945,19 @@ html[data-ad-band] body::after {
   80% { transform: translateX(3px); }
 }
 
+@keyframes pg-speak { 50% { transform: scale(1.22); } }
+@keyframes pg-shimmer { to { background-position: -220% 0; } }
+@keyframes nb-pen { to { stroke-dashoffset: 0; } }
+
+/* The stamp comes down on the paper, sinks a little and lifts. */
+@keyframes nb-stamp {
+  0% { opacity: 0; transform: scale(2.1) rotate(14deg); }
+  55% { opacity: 1; transform: scale(0.93); }
+  100% { transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pg-option, .pg-option-key, .pg-feedback, .pg-explain { animation: none !important; transition: none !important; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
 @keyframes kana-wave {
@@ -1736,10 +1981,6 @@ html[data-ad-band] body::after {
   word-wrap: normal;
   direction: ltr;
   -webkit-font-smoothing: antialiased;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pg-btn, .pg-card-link, .pg-progress > span { transition: none; }
 }
 
 @layer utilities {

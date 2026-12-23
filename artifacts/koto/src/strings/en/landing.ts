@@ -26,6 +26,34 @@ export const landing: typeof source = {
       exams: 'JLPT mock exams',
     },
   },
+  invite: {
+    question: 'What sound does it make?',
+    wrong: (romaji: string, kana: string) => `“${romaji}” is the sound of ${kana}. Try another one.`,
+    right: 'Yes! あ reads “a”.',
+    write: 'Now write あ',
+    wrote: 'You have read and written your first hiragana. The notebook kept your handwriting.',
+    goOn: 'Go on with い',
+    toLesson: 'Go to the lesson',
+    replay: 'See the strokes again',
+  },
+  pathStart: {
+    title: 'The path starts here',
+    text: (steps: number) => `Level 0 teaches you to read hiragana and katakana in ${steps} steps. Follow the order or jump to where you like.`,
+    start: 'Start with あ',
+    kana: (count: number) => `${count} kana`,
+    all: (steps: number) => `See the ${steps} steps of the path`,
+  },
+  levels: {
+    title: 'From zero to JLPT N1',
+    text: 'Do you know some Japanese already?',
+    placement: 'Take the placement test',
+    steps: (count: number) => `${count} steps`,
+  },
+  words: {
+    title: 'After the kana, the words',
+    text: 'The reading goes in the margin at the side, in the kana you have just practised. Tap to listen.',
+    open: 'Open the vocabulary',
+  },
   howItWorks: {
     title: 'How it works',
     subtitle: 'Three simple steps to start your Japanese journey',
@@ -91,7 +119,6 @@ export const landing: typeof source = {
   },
   gamification: {
     title: 'Visible progress that keeps you coming back',
-    hiraganaMastered: '71% of hiragana mastered',
     reviewTitle: 'To review: the characters you miss most',
     imageAlt: 'Pingo celebrating with a medal and confetti',
     closing: 'Your progress is waiting. Start today.',

@@ -121,7 +121,7 @@ export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
         {glyphs.map((strokes, g) => {
           const before = glyphs.slice(0, g).flat().length;
           return (
-            <div key={g} className="rounded-2xl bg-muted/20 border border-border p-2 min-w-0">
+            <div key={g} className="rounded-xl bg-muted/20 border border-border p-2 min-w-0">
               <svg
                 viewBox="0 0 109 109"
                 width={192}

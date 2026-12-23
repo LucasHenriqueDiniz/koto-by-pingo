@@ -25,7 +25,7 @@ export function GuidesPage() {
         art={LANDING_ASSETS.writing}
       />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
         <p className="pg-lead max-w-2xl">
           Os treinos ensinam pela repetição; os guias explicam o porquê. Cada um parte de uma dúvida comum de quem fala
           português e aponta para o treino do Pingo Japonês que pratica aquele ponto.
@@ -40,14 +40,14 @@ export function GuidesPage() {
               data-tone={GUIDE_TONES[i % GUIDE_TONES.length]}
               data-testid={`guide-card-${guide.slug}`}
             >
-              <span className="pg-icon-box size-12 rounded-2xl">
+              <span className="pg-icon-box size-12 rounded-xl">
                 <MaterialIcon name="menu_book" filled size={26} />
               </span>
               <h2 className="text-[20px] font-black text-foreground leading-snug">{guide.title}</h2>
               <p className="text-[15px] font-semibold text-(--color-text-secondary) leading-relaxed">{guide.summary}</p>
-              <div className="flex items-center justify-between gap-3 pt-3 mt-auto border-t-2 border-pg-line text-[13px] font-bold text-(--color-text-secondary)">
+              <div className="flex items-center justify-between gap-3 pt-3 mt-auto border-t border-pg-line-2 text-[13px] font-bold text-(--color-text-secondary)">
                 <span>Atualizado em {formatGuideDate(guide.updatedAt)}</span>
-                <span className="flex items-center gap-1 font-black uppercase tracking-wide text-(--tone-ink)">
+                <span className="flex items-center gap-1 font-black text-(--tone-ink)">
                   Ler <MaterialIcon name="arrow_forward" size={18} />
                 </span>
               </div>

@@ -13,7 +13,7 @@ export default function NotFound() {
   }, [notFound]);
 
   return (
-    <div className="max-w-6xl mx-auto px-5 lg:px-10">
+    <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10">
       <div className="pg-empty">
         <Sticker pose="crying" eager className="w-40 h-auto" />
         <p className="pg-eyebrow">404</p>

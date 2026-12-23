@@ -101,7 +101,7 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
     return (
       <div className="grid gap-4" data-testid="path-quiz-result">
         <div
-          className={`pg-panel grid-cols-[72px_minmax(0,1fr)] items-center ${passed ? 'border-pg-green-line bg-pg-green-wash shadow-[0_5px_0_var(--pg-green-line)]' : ''}`}
+          className={`pg-panel grid-cols-[72px_minmax(0,1fr)] items-center ${passed ? 'border-pg-green-line bg-pg-green-wash' : ''}`}
         >
           <Sticker pose={passed ? 'celebrate' : 'crying'} className="w-full h-auto" />
           <div className="grid gap-1">

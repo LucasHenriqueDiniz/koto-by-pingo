@@ -14,7 +14,8 @@
 | `exams_in_progress` | `Record<examId, ExamInProgress>`: the mock exams left halfway, one run each: `{ id, mode, savedAt, seconds, position, answers }`, with `position` and the keys of `answers` as `<section id>/<question id>`. The attempt it becomes keeps its `id`, so an exam finished in two tabs is one attempt. Stored on every answer and change of question, and `seconds` when the page goes away. It goes when the result is stored in `exam_attempts`, or when a new start of the same exam has its first answer. Read and written by `services/exams/inProgress.local.ts` only. Not synced to the account |
 | `sessions` | `StudySessionRecord[]`, the latest 2,000. One row per session, told apart by `module` + `startedAt`: a drill writes its row again on every answer |
 | `study_days` | `Record<YYYY-MM-DD, number>`, local days: answers of the lesson quizzes and the JLPT lists, which keep no dated answer. Read it through `getStudyDays()`, which adds the attempts and the mock exams by their own dates; the streak, the week and the calendar come from there |
-| `tracing_practice` | `Record<kanaId, number>`: times "mark as practised" was hit |
+| `tracing_practice` | `Record<kanaId, number>`: times "mark as practised" was hit, and times the kana was written on the notebook's board |
+| `kana_handwriting` | `Record<kanaId, string[]>`: the learner's own last writing of a kana, an SVG path per stroke on KanjiVG's 109 × 109 square. Decoration of the kana tables: no metric reads it. Read and written by `services/progress/handwriting.local.ts` only. Not synced to the account |
 | `remote_sync` | the id of the user whose account this browser last sent a copy to. `true` in browsers that sent one before December 2026: nobody knows to which account |
 | `review_cards` | `Record<cardId, ReviewCard>`: spaced review of the JLPT lists (`services/review/`). Ids are `w:<level>:<word id>` (a few JMdict entries are on two levels) and `k:<kanji>`; a card is `{ box, due, seen, lapses }`, `due` a local `YYYY-MM-DD`. Not synced to the account |
 | `path_progress` | `Record<stepId, PathStepRecord>`: best quiz score, first completion and tested-out flag per step of the path (`/trilha`). Kana steps store nothing here unless tested out; their state comes from `kana_progress`. Not synced to the account |
@@ -34,7 +35,7 @@ Writing progress:
 
 | Key | Content |
 |-----|---------|
-| `app_settings` | `AppSettings`: theme, sounds, romaji, daily goal, sidebar collapse, `language` (`'auto' \| 'pt-BR' \| 'en'`), and the daily reminder: `dailyReminders` (on or off) and `dailyReminderTime` (`{ hour, minute }`, 19:00 until chosen). The default language is `'pt-BR'`, never `'auto'`: a crawler with an English device has to get the pt-BR page it indexes. The reminder is only offered in the Android app, and what is saved here is the wish: the alarm itself lives in Android, so `resetAllProgress()` callers cancel it too (`hooks/useStudyProgress.ts`). Android only, too: `adsAgeGroup` (`'under-18' \| 'adult' \| null`), the answer to the one age question, which only picks whether ads are personalised, and `adsAgeAsked`, so the question is put once |
+| `app_settings` | `AppSettings`: theme, sounds, romaji, daily goal, `autoCollapseSidebarInTraining` (kept in the format, unused since the side menu went away), `language` (`'auto' \| 'pt-BR' \| 'en'`), and the daily reminder: `dailyReminders` (on or off) and `dailyReminderTime` (`{ hour, minute }`, 19:00 until chosen). The default language is `'pt-BR'`, never `'auto'`: a crawler with an English device has to get the pt-BR page it indexes. The reminder is only offered in the Android app, and what is saved here is the wish: the alarm itself lives in Android, so `resetAllProgress()` callers cancel it too (`hooks/useStudyProgress.ts`). Android only, too: `adsAgeGroup` (`'under-18' \| 'adult' \| null`), the answer to the one age question, which only picks whether ads are personalised, and `adsAgeAsked`, so the question is put once |
 
 **UI preferences** (`useLocalStorage`)
 
@@ -50,4 +51,3 @@ Writing progress:
 | `kanji_train_mode` | `KanjiTrainingMode` |
 | `vocab_mode` | `VocabularyTrainingMode` |
 | `vocab_hint` | `boolean`: show the translation as a hint |
-| `sidebar_collapsed` | `boolean` |

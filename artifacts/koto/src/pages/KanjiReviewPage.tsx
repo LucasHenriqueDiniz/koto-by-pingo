@@ -22,9 +22,9 @@ function resolveItems(ids: string[]): KanjiItem[] {
 function MiniCard({ item }: { item: KanjiItem }) {
   const { locale } = useLocale();
   return (
-    <div className="flex flex-col items-center justify-center w-20 h-20 rounded-[18px] border-2 border-pg-line-2 bg-(--pg-surface) shadow-[0_3px_0_var(--pg-line-2)]" data-testid="kanji-character-card">
+    <div className="flex flex-col items-center justify-center w-20 h-20 rounded-xl border border-pg-line-2 bg-(--pg-surface)" data-testid="kanji-character-card">
       <span className="text-3xl font-medium font-japanese">{item.character}</span>
-      <span className="text-[11px] font-bold text-(--color-text-secondary) mt-0.5 text-center px-1 truncate w-full">{meaningIn(item, locale)}</span>
+      <span className="text-[13px] font-bold text-(--color-text-secondary) mt-0.5 text-center px-1 truncate w-full">{meaningIn(item, locale)}</span>
     </div>
   );
 }
@@ -63,7 +63,7 @@ export function KanjiReviewPage() {
 
       <KanjiSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
 
         <AdSlot slot="banner" />
 

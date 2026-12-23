@@ -32,7 +32,7 @@ export function PageHeader({ title, description, crumbs, art, children }: PageHe
 
   return (
     <header className="pg-hero">
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pt-6 pb-8 lg:pt-10 lg:pb-12 flex items-center gap-4 lg:gap-12">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-6 pb-8 lg:pt-10 lg:pb-12 flex items-center gap-4 lg:gap-12">
         <div className="min-w-0 flex-1 grid gap-3 lg:gap-4 justify-items-start">
           {crumbs && crumbs.length > 0 && (
             <nav aria-label={t.common.nav.breadcrumbLabel}>

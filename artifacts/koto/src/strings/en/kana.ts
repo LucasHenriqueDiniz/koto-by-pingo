@@ -35,9 +35,6 @@ export const kana: typeof source = {
     groups: 'Groups',
     onlyWeak: 'Tricky ones only',
   },
-  grid: {
-    neverSeen: 'never seen',
-  },
   input: {
     placeholder: 'Type the romaji...',
   },
@@ -139,7 +136,7 @@ export const kana: typeof source = {
     title: 'Hiragana and katakana chart',
     description: 'Browse the hiragana and katakana chart, organized by group and row.',
     noItems: 'No characters available for this filter.',
-    viewStrokeOrder: 'See stroke order',
+    examples: 'A word for each kana',
     strokeOrder: 'Stroke order',
     romaji: (romaji: string) => `Romaji: ${romaji}`,
     strokeHint: 'Watch the animation, then practice it in Practice > Tracing.',

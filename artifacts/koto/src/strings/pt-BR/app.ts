@@ -10,6 +10,11 @@ export const app = {
     lead: 'Um passo da trilha e um treino rápido por dia já fazem diferença.',
     continuePath: 'Continuar a trilha',
     practiceKana: 'Treinar kana',
+    /** Under the squares of the next step. */
+    stepKana: 'Os kana deste passo',
+    reviewTitle: 'Para revisar',
+    reviewText: 'Os kana que você mais errou.',
+    review: 'Revisar',
     resumeEyebrow: 'Continue de onde parou',
     resume: 'Continuar',
     /** Over the progress bar of the next step's level: "Kana: ler do zero · 3 de 12 passos". */
@@ -144,10 +149,6 @@ export const app = {
     study: {
       title: 'Estudo',
       dailyGoal: 'Meta diária',
-      collapseSidebar: {
-        label: 'Recolher menu durante o treino',
-        description: 'Esconde a barra lateral automaticamente ao iniciar um treino ou simulado.',
-      },
       /** Only where the platform has a reminder: the Android app. */
       reminder: {
         label: 'Lembrete diário',

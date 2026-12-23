@@ -32,7 +32,7 @@ function WordRow({ word }: { word: JlptWord }) {
       <button
         type="button"
         onClick={() => speak(word.kana, 0.85)}
-        className="flex-shrink-0 size-10 rounded-full border-2 border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:bg-pg-sky hover:text-white transition-colors"
+        className="flex-shrink-0 size-10 rounded-full border border-pg-sky-line bg-pg-sky-wash flex items-center justify-center text-pg-sky-ink hover:bg-pg-sky hover:text-white transition-colors"
         aria-label={t.listen(word.written)}
       >
         <MaterialIcon name="volume_up" size={18} />
@@ -43,7 +43,7 @@ function WordRow({ word }: { word: JlptWord }) {
           {word.written !== word.kana && (
             <span lang="ja" className="font-japanese text-sm font-bold text-pg-sky-ink ml-2">{word.kana}</span>
           )}
-          <span className="block text-[12px] font-semibold text-(--color-text-secondary)">{word.romaji}</span>
+          <span className="block text-[13px] font-semibold text-(--color-text-secondary)">{word.romaji}</span>
         </div>
         <p className="text-[15px] font-semibold text-foreground">{meaningIn(word, locale)}</p>
       </div>
@@ -56,9 +56,9 @@ function KanjiCard({ kanji, words }: { kanji: JlptKanji; words: JlptWord[] }) {
   const t = useStrings().jlpt.list;
   return (
     <li className="pg-card p-4 flex gap-4 [content-visibility:auto] [contain-intrinsic-size:auto_160px]">
-      <div className="flex flex-col items-center justify-center flex-shrink-0 w-20 h-24 rounded-[18px] border-2 border-pg-line bg-pg-ice">
+      <div className="flex flex-col items-center justify-center flex-shrink-0 w-20 h-24 rounded-xl border border-pg-line-2 bg-pg-ice">
         <span lang="ja" className="font-japanese text-5xl font-bold text-foreground leading-none">{kanji.character}</span>
-        <span className="mt-1.5 text-[11px] font-bold text-(--color-text-secondary)">{t.strokes(kanji.strokes)}</span>
+        <span className="mt-1.5 text-[13px] font-bold text-(--color-text-secondary)">{t.strokes(kanji.strokes)}</span>
       </div>
       <div className="min-w-0 flex-1 space-y-1.5">
         <p className="text-[16px] font-black text-foreground">{meaningIn(kanji, locale)}</p>
@@ -76,7 +76,7 @@ function KanjiCard({ kanji, words }: { kanji: JlptKanji; words: JlptWord[] }) {
         )}
         {words.length > 0 && (
           <div className="pt-1">
-            <p className="pg-label text-[11px]">{t.wordsWithKanji}</p>
+            <p className="pg-label text-[13px]">{t.wordsWithKanji}</p>
             <ul className="text-sm text-foreground">
               {words.map((word) => (
                 <li key={word.id}>
@@ -172,7 +172,7 @@ function ListBody({ data }: { data: JlptListData }) {
       {shown === 0 ? (
         <p className="py-12 text-center text-[15px] font-semibold text-(--color-text-secondary)">{t.empty}</p>
       ) : tab === 'words' ? (
-        <ul className="pg-card divide-y-2 divide-pg-line overflow-hidden">
+        <ul className="pg-card divide-y divide-pg-line overflow-hidden">
           {listedWords.map((word) => (
             <WordRow key={word.id} word={word} />
           ))}
@@ -211,7 +211,7 @@ export function JlptListPage() {
 
   if (!level || !summary) {
     return (
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-16 text-center grid gap-3 justify-items-center">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 py-16 text-center grid gap-3 justify-items-center">
         <h1 className="pg-h2">{t.notFoundTitle}</h1>
         <p className="pg-lead">{t.notFoundBody}</p>
         <div className="flex flex-wrap justify-center gap-2 pt-2">
@@ -244,7 +244,7 @@ export function JlptListPage() {
         </Link>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
         <section className="pg-card p-5 sm:p-6 grid gap-3 max-w-4xl text-[16px] font-medium text-(--color-text-secondary) leading-relaxed">
           <p>{t.intro}</p>
           <p>{t.howToUse}</p>

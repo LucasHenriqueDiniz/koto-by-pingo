@@ -93,7 +93,7 @@ decides where a slot goes; these rules decide where it may.
 No implicit `any`; the build must pass with no errors.
 
 ### 6. Navigation belongs to `AppLayout`
-It already handles the sidebar, the top bar and the bottom nav. Do not rebuild nav inside a page.
+It already handles the top bar, the bottom nav and the footer. Do not rebuild nav inside a page.
 
 ## Todoist
 

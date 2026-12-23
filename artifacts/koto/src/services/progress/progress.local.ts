@@ -35,7 +35,7 @@ import type {
 import type { WordAttemptInput, WeakReason } from '../../types/vocabulary';
 import type { KanaGroup, KanaTrainingMode } from '../../types/kana';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../../types/kanji';
-import type { PathStep, PathStepRecord } from '../../types/path';
+import type { PathOutlineStep, PathStepRecord } from '../../types/path';
 import { PASS_SCORE } from '../../data/path/score';
 
 export { getSessions };
@@ -669,7 +669,7 @@ export interface PathStepStatus {
  * criterion: ≥ 5 attempts, ≥ 85%); a lesson step when its best quiz score reaches PASS_SCORE. A step the placement
  * test marked as tested out is done either way. Reads storage once for the whole list.
  */
-export function getPathStepStatuses(steps: PathStep[]): Record<string, PathStepStatus> {
+export function getPathStepStatuses(steps: PathOutlineStep[]): Record<string, PathStepStatus> {
   const records = getPathProgress();
   const kanaStats = getKanaStatsMap();
   const isMastered = (id: string) => {
@@ -681,8 +681,9 @@ export function getPathStepStatuses(steps: PathStep[]): Record<string, PathStepS
     const record = records[step.id] ?? {};
     const testedOut = record.testedOut === true;
     if (step.kind === 'kana') {
-      const mastered = step.kanaIds.filter(isMastered).length;
-      const total = step.kanaIds.length;
+      const kanaIds = step.kanaIds ?? [];
+      const mastered = kanaIds.filter(isMastered).length;
+      const total = kanaIds.length;
       statuses[step.id] = { done: testedOut || mastered === total, mastered, total, testedOut };
     } else {
       const bestScore = record.bestScore;
@@ -690,6 +691,11 @@ export function getPathStepStatuses(steps: PathStep[]): Record<string, PathStepS
     }
   }
   return statuses;
+}
+
+/** Whether anything was studied in this browser: the front door then opens on what to continue, not on the invitation. */
+export function hasStudied(): boolean {
+  return Object.keys(getStudyDays()).length > 0 || Object.keys(getPathProgress()).length > 0;
 }
 
 // ---------- RESET ----------

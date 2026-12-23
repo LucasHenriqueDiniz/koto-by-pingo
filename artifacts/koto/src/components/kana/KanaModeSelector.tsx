@@ -40,7 +40,7 @@ export function KanaModeSelector({ value, onChange }: KanaModeSelectorProps) {
             type="button"
             onClick={() => onChange(mode)}
             aria-pressed={active}
-            className={`rounded-[18px] border-2 px-3.5 py-3 text-left transition-colors ${
+            className={`rounded-xl border px-3.5 py-3 text-left transition-colors ${
               active ? 'border-pg-sky-line bg-pg-sky-wash' : 'border-pg-line-2 bg-(--pg-surface) hover:border-pg-sky-line'
             }`}
             data-testid={`kana-mode-${mode}`}

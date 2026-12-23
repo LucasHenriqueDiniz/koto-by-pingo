@@ -24,7 +24,7 @@ function Block({ block }: { block: GuideBlock }) {
     }
     case 'table':
       return (
-        <div className="overflow-x-auto border-2 border-pg-line rounded-[18px]">
+        <div className="overflow-x-auto border border-pg-line-2 rounded-xl">
           <table className="w-full text-[15px] leading-normal text-left">
             {block.caption && <caption className="caption-top text-[13px] font-bold text-(--color-text-secondary) px-4 pt-3 text-left">{block.caption}</caption>}
             <thead className="bg-pg-ice">
@@ -36,7 +36,7 @@ function Block({ block }: { block: GuideBlock }) {
             </thead>
             <tbody>
               {block.rows.map(row => (
-                <tr key={row.join('|')} className="border-t-2 border-pg-line">
+                <tr key={row.join('|')} className="border-t border-pg-line-2">
                   {row.map((cell, index) => (
                     <td key={index} className="px-4 py-2.5 text-foreground align-top">{cell}</td>
                   ))}
@@ -71,7 +71,7 @@ export function GuidePage() {
 
   if (!guide) {
     return (
-      <div className="max-w-6xl mx-auto px-5 lg:px-10">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10">
         <div className="pg-empty">
           <Sticker pose="crying" eager className="w-36 h-auto" />
           <h1 className="pg-h2">Guia não encontrado</h1>
@@ -95,7 +95,7 @@ export function GuidePage() {
       {/* TODO(audit B1): author byline. /sobre names who makes the site, but a byline says who wrote
           or checked this guide, so no name goes here until the owner has read it and signs it. */}
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-hub">
         <article className="pg-hub-main">
           <div className="pg-panel pg-prose block!">
             {guide.intro.map(paragraph => (

@@ -51,7 +51,7 @@ export function ExamsPage() {
         <span className="pg-chip">{hub.inspired}</span>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-hub">
         <div className="pg-hub-main">
           <section aria-labelledby="exams-choose">
             <h2 id="exams-choose" className="pg-section-title mb-4">{hub.chooseTitle}</h2>
@@ -63,7 +63,7 @@ export function ExamsPage() {
                 return (
                   <div
                     key={exam.id}
-                    className={`pg-panel content-start ${recommended ? 'border-pg-sky-line shadow-[0_5px_0_var(--pg-sky-line)]' : ''}`}
+                    className={`pg-panel content-start ${recommended ? 'border-pg-sky-line' : ''}`}
                     data-testid={`exam-level-${exam.level}`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -87,7 +87,7 @@ export function ExamsPage() {
                         </li>
                       ))}
                     </ul>
-                    <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-[14px] border-2 border-pg-line bg-pg-ice text-[13px] font-bold text-(--color-text-secondary)">
+                    <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-pg-line-2 bg-pg-ice text-[13px] font-bold text-(--color-text-secondary)">
                       <MaterialIcon name="schedule" size={18} />
                       <span className="font-black text-foreground">{exam.estimatedMinutes}{hub.totalMinutesUnit}</span>
                       <span className="ml-auto">{questionCount}{t.exams.questionsUnit(questionCount)}</span>
@@ -113,7 +113,7 @@ export function ExamsPage() {
             <h2 id="exams-history" className="pg-section-title mb-4">{hub.historyTitle}</h2>
             <div className="pg-card overflow-x-auto">
               <div className="min-w-[480px]">
-              <div className="grid grid-cols-[1fr_1fr_1.4fr_64px] gap-2 px-5 py-3 border-b-2 border-pg-line bg-pg-ice pg-label text-[11px]">
+              <div className="grid grid-cols-[1fr_1fr_1.4fr_64px] gap-2 px-5 py-3 border-b border-pg-line-2 bg-pg-ice pg-label text-[13px]">
                 <span>{hub.historyColumns.exam}</span><span>{hub.historyColumns.date}</span><span>{hub.historyColumns.score}</span><span>{hub.historyColumns.correct}</span>
               </div>
               {sorted.slice(0, 8).map(a => {
@@ -121,7 +121,7 @@ export function ExamsPage() {
                 const date = a.completedAt ? new Date(a.completedAt).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
                 const { percent: score, basis } = scoreAttempt(a);
                 return (
-                  <div key={a.id} className="grid grid-cols-[1fr_1fr_1.4fr_64px] gap-2 px-5 py-3.5 border-b-2 border-pg-line last:border-b-0 items-center">
+                  <div key={a.id} className="grid grid-cols-[1fr_1fr_1.4fr_64px] gap-2 px-5 py-3.5 border-b border-pg-line-2 last:border-b-0 items-center">
                     <div className="flex items-center gap-2.5">
                       <span className="text-[16px] font-black text-pg-red">{exam?.level ?? '—'}</span>
                       <span className="text-[14px] font-bold text-foreground">{hub.historyExam}</span>
@@ -132,7 +132,7 @@ export function ExamsPage() {
                         <ProgressBar value={score} tone={accuracyTone(score)} className="w-16" />
                         <span className="text-[14px] font-black text-foreground tabular-nums">{score}%</span>
                       </div>
-                      <p className="mt-1 text-[12px] font-semibold leading-tight text-(--color-text-secondary)">{t.exams.results.scoreBasis[basis]}</p>
+                      <p className="mt-1 text-[13px] font-semibold leading-tight text-(--color-text-secondary)">{t.exams.results.scoreBasis[basis]}</p>
                     </div>
                     <span className="text-[14px] font-bold text-(--color-text-secondary) tabular-nums">{a.correctAnswers}/{a.totalQuestions}</span>
                   </div>

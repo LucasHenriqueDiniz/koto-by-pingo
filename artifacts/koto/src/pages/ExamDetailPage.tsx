@@ -65,12 +65,12 @@ function ExamIntro({ exam, inProgress, onStart, onResume }: ExamIntroProps) {
         <span className="pg-chip">{intro.inspiredByLevel}{exam.level}</span>
       </PageHeader>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-hub">
         <div className="pg-hub-main">
           <section className="pg-panel" aria-labelledby="exam-intro-start">
             <h2 id="exam-intro-start" className="sr-only">{exam.title[locale]}</h2>
             {inProgress && (
-              <div className="grid gap-3 rounded-[18px] border-2 border-pg-sky-line bg-pg-sky-wash p-4" data-testid="exam-in-progress">
+              <div className="grid gap-3 rounded-xl border border-pg-sky-line bg-pg-sky-wash p-4" data-testid="exam-in-progress">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-[17px] font-black text-foreground">{intro.inProgressTitle}</h3>
                   <div className="flex gap-2">
@@ -158,7 +158,7 @@ function ExamIntro({ exam, inProgress, onStart, onResume }: ExamIntroProps) {
               <MaterialIcon name="assignment" filled size={24} className="text-pg-red" />
               {intro.coverageTitle}
             </h2>
-            <ul className="divide-y-2 divide-pg-line">
+            <ul className="divide-y divide-pg-line">
               {exam.sections.map(section => (
                 <li key={section.id} className="py-2.5 first:pt-0 last:pb-0">
                   <p className="text-[15px] font-black text-foreground">{section.title[locale]}</p>
@@ -199,7 +199,7 @@ export function ExamDetailPage() {
         description={t.exams.notFound.description}
         crumbs={[{ label: t.common.nav.home, href: '/' }, { label: t.common.nav.exams, href: '/simulados' }]}
       />
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page justify-items-start">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page justify-items-start">
         <p className="text-[16px] font-semibold text-(--color-text-secondary)">{t.exams.notFound.hint}</p>
         <Link href="/simulados" className="pg-btn pg-btn-primary">
           <MaterialIcon name="arrow_back" size={18} />
@@ -303,8 +303,8 @@ function ExamView({ exam }: { exam: Exam }) {
                           type="button"
                           onClick={() => moveTo(inSection[0].key)}
                           aria-current={current ? 'step' : undefined}
-                          className={`w-full flex items-center gap-2 rounded-[14px] border-2 px-3 py-2 text-left text-[14px] font-extrabold transition-colors ${
-                            current ? 'border-pg-sky-line bg-pg-sky-wash text-pg-sky-ink' : 'border-pg-line bg-(--pg-surface) text-foreground hover:border-pg-sky-line'
+                          className={`w-full flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-[14px] font-extrabold transition-colors ${
+                            current ? 'border-pg-sky-line bg-pg-sky-wash text-pg-sky-ink' : 'border-pg-line-2 bg-(--pg-surface) text-foreground hover:border-pg-sky-line'
                           }`}
                         >
                           <span className="flex-1 min-w-0 truncate">{sec.title[locale]}</span>
@@ -435,7 +435,7 @@ function ExamView({ exam }: { exam: Exam }) {
           { label: results.title },
         ]}
       />
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-hub">
         <div className="pg-hub-main">
           {/* The score, with Pingo glad or sad. */}
           <section className="pg-panel justify-items-center text-center" data-testid="exam-score">
@@ -461,7 +461,7 @@ function ExamView({ exam }: { exam: Exam }) {
               </div>
             </div>
             {!isSaved && (
-              <div className="grid gap-3 w-full rounded-[18px] border-2 border-pg-red-line bg-pg-red-wash p-4" role="alert" data-testid="exam-not-saved">
+              <div className="grid gap-3 w-full rounded-xl border border-pg-red-line bg-pg-red-wash p-4" role="alert" data-testid="exam-not-saved">
                 <p className="text-[15px] font-semibold text-foreground">{results.notSaved}</p>
                 <button type="button" onClick={retrySave} className="pg-btn pg-btn-primary">
                   {results.retrySave}
@@ -510,7 +510,7 @@ function ExamView({ exam }: { exam: Exam }) {
                           <p className="text-[15px] font-extrabold text-foreground">{question.prompt[locale]}</p>
                         </div>
                         {question.japaneseText && (
-                          <p className="font-japanese text-[15px] text-foreground rounded-[12px] bg-pg-ice px-3 py-2" lang="ja">{question.japaneseText}</p>
+                          <p className="font-japanese text-[15px] text-foreground rounded-xl bg-pg-ice px-3 py-2" lang="ja">{question.japaneseText}</p>
                         )}
                         <p className="text-[14px] font-semibold text-(--color-text-secondary)">
                           {results.yourAnswer}

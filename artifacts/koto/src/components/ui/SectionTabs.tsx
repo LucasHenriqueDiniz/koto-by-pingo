@@ -23,7 +23,7 @@ export function SectionTabs({ tabs, label, testId }: SectionTabsProps) {
 
   return (
     <nav className="pg-dashnav" aria-label={label} data-testid={testId}>
-      <ul className="max-w-6xl mx-auto px-5 lg:px-10">
+      <ul className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10">
         {tabs.map(tab => (
           <li key={tab.href}>
             <Link href={tab.href} aria-current={location === tab.href ? 'page' : undefined} data-testid={tab.testId}>

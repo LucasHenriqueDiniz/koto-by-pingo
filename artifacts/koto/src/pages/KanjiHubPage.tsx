@@ -56,7 +56,7 @@ export function KanjiHubPage() {
 
       <KanjiSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-hub">
         <div className="pg-hub-main">
           <section className="pg-panel" aria-labelledby="kanji-hub-progress">
             <h2 id="kanji-hub-progress" className="pg-panel-title">
@@ -108,13 +108,13 @@ export function KanjiHubPage() {
                       <span className="pg-icon-box">
                         <MaterialIcon name={KANJI_MODE_ICONS[mode]} filled size={24} />
                       </span>
-                      <span className="pg-chip text-[11px] px-2.5 py-0.5 max-sm:hidden">{copy.tag}</span>
+                      <span className="pg-chip text-[13px] px-2.5 py-0.5 max-sm:hidden">{copy.tag}</span>
                     </div>
                     <div>
                       <h3 className="text-[17px] sm:text-[18px] font-black text-foreground leading-tight">{copy.label}</h3>
                       <p className="text-[14px] font-semibold text-(--color-text-secondary) leading-snug mt-0.5">{copy.description}</p>
                     </div>
-                    <span className="sm:mt-auto flex items-center gap-1 text-[14px] font-black uppercase tracking-wide text-pg-sky-ink">
+                    <span className="sm:mt-auto flex items-center gap-1 text-[14px] font-black text-pg-sky-ink">
                       <span className="max-sm:hidden">{hub.practice}</span>
                       <MaterialIcon name="arrow_forward" size={20} />
                     </span>

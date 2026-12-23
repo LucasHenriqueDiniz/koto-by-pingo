@@ -6,8 +6,8 @@ import { LANDING_ASSETS } from '@/constants/landingAssets';
 import { useStrings } from '../../contexts/LocaleContext';
 
 /**
- * The family's footer (pingoestudos.com): dark, under a hill with Pingo sitting on it, the logo and
- * a line about the app, then the columns of links.
+ * The footer is the notebook's red cover, with the paper label on it and Pingo sitting on its edge writing, then
+ * the columns of links.
  */
 export function Footer() {
   const t = useStrings();
@@ -19,7 +19,9 @@ export function Footer() {
     { href: '/kana', label: nav.kana, testId: 'kana' },
     { href: '/kanji', label: nav.kanji, testId: 'kanji' },
     { href: '/vocabulario', label: nav.vocabulary, testId: 'vocabulario' },
+    { href: '/vocabulario/treinar', label: nav.vocabularyTraining, testId: 'treino vocab' },
     { href: '/simulados', label: nav.exams, testId: 'simulados' },
+    { href: '/progresso', label: nav.progress, testId: 'progresso' },
   ];
   const siteLinks = [
     { href: '/guias', label: footer.guides, testId: 'guias' },
@@ -30,79 +32,76 @@ export function Footer() {
     { href: '/creditos', label: footer.credits, testId: 'creditos' },
   ];
 
-  const linkClass = 'text-[15px] font-bold text-[#c9d0da] hover:text-white hover:underline transition-colors';
-  const headingClass = 'mb-3 text-[13px] font-black uppercase tracking-[0.12em] text-white';
+  const linkClass = 'inline-flex items-center gap-1.5 min-h-10 text-white hover:underline underline-offset-4';
+  const headingClass = 'mb-1 font-hand text-[19px] tracking-normal text-white';
 
   return (
-    <footer className="relative mt-36 lg:mt-48 bg-[#0f1115] text-[#c9d0da]">
-      <img
-        src={LANDING_ASSETS.writing}
-        alt=""
-        width={640}
-        height={640}
-        loading="lazy"
-        className="absolute bottom-[calc(100%+8px)] right-[8%] w-32 lg:w-44 pointer-events-none select-none"
-      />
-      <svg
-        aria-hidden="true"
-        className="absolute left-0 bottom-[calc(100%-1px)] block w-full h-9 text-[#0f1115]"
-        preserveAspectRatio="none"
-        viewBox="0 0 1440 36"
-      >
-        <path d="M0 36V22C120 8 240 2 360 10s240 22 360 18 240-26 360-26 240 16 360 20v14z" fill="currentColor" />
-      </svg>
+    <footer className="relative mt-40 lg:mt-52 bg-(--pg-cover) text-white [&_:focus-visible]:outline-white">
+      <div className="absolute inset-x-0 bottom-full max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pointer-events-none">
+        <img
+          src={LANDING_ASSETS.writing}
+          alt=""
+          width={640}
+          height={640}
+          loading="lazy"
+          className="ml-auto mr-2 lg:mr-16 -mb-[13px] lg:-mb-[17px] w-32 lg:w-44 select-none"
+        />
+      </div>
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pt-12 pb-8 lg:pt-16">
-        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-11">
-          <div>
-            <Link href="/" aria-label={nav.logoLabel(APP_NAME)} className="inline-flex rounded-[14px]">
-              <BrandLogo onDark />
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-9 pb-10 lg:pt-14 lg:pb-12">
+        <div className="grid gap-9 lg:grid-cols-[340px_1fr] lg:gap-20 items-start">
+          {/* The label on the cover. */}
+          <div className="max-w-[340px] rounded-xl bg-[#fcfcfa] dark:bg-[#f4f1ea] px-5 pt-4 pb-4 text-[#17171b] [&_.text-pg-red-ink]:text-[#c01420]">
+            <Link href="/" aria-label={nav.logoLabel(APP_NAME)} className="inline-flex items-center min-h-11 rounded-lg focus-visible:outline-[#17171b]!">
+              <BrandLogo />
             </Link>
-            <p className="mt-4 text-base font-bold leading-relaxed text-[#e6eaf0]">{footer.blurb}</p>
+            <p className="mt-2 border-t border-[#e6aaa8] pt-3 leading-snug">{footer.blurb}</p>
           </div>
 
-          <nav aria-label={footer.trainHeading}>
-            <h2 className={headingClass}>{footer.trainHeading}</h2>
-            <ul className="space-y-2.5">
-              {trainLinks.map(link => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass} data-testid={`footer-link-${link.testId}`}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-8">
+            <nav aria-label={footer.trainHeading}>
+              <h2 className={headingClass}>{footer.trainHeading}</h2>
+              <ul>
+                {trainLinks.map(link => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={linkClass} data-testid={`footer-link-${link.testId}`}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <nav aria-label={footer.linksLabel}>
-            <h2 className={headingClass}>{footer.siteHeading}</h2>
-            <ul className="space-y-2.5">
-              {siteLinks.map(link => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass} data-testid={`footer-link-${link.testId}`}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav aria-label={footer.linksLabel}>
+              <h2 className={headingClass}>{footer.siteHeading}</h2>
+              <ul>
+                {siteLinks.map(link => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={linkClass} data-testid={`footer-link-${link.testId}`}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <nav aria-label={footer.familyHeading} data-testid="footer-family">
-            <h2 className={headingClass}>{footer.familyHeading}</h2>
-            <ul className="space-y-2.5">
-              {PINGO_FAMILY.map(app => (
-                <li key={app.href}>
-                  <a href={app.href} target="_blank" rel="noopener" className={`${linkClass} inline-flex items-center gap-1.5`}>
-                    {app.name}
-                    <MaterialIcon name="open_in_new" size={16} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav aria-label={footer.familyHeading} data-testid="footer-family">
+              <h2 className={headingClass}>{footer.familyHeading}</h2>
+              <ul>
+                {PINGO_FAMILY.map(app => (
+                  <li key={app.href}>
+                    <a href={app.href} target="_blank" rel="noopener" className={linkClass}>
+                      {app.name}
+                      <MaterialIcon name="open_in_new" size={16} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
 
-        <p className="mt-12 border-t border-white/10 pt-6 text-sm text-[#aab3c0]">
+        <p className="mt-9 lg:mt-12 text-[15px]">
           &copy; {new Date().getFullYear()}{footer.rights}
         </p>
       </div>

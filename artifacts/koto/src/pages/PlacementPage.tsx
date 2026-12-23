@@ -215,7 +215,7 @@ export function PlacementPage() {
 
         <div className="grid gap-2">
           <p className="pg-explain-title text-(--color-text-secondary)">{t.scoresHeading}</p>
-          <ul className="pg-card divide-y-2 divide-[var(--pg-line)] px-4">
+          <ul className="pg-card divide-y divide-[var(--pg-line-2)] px-4">
             {phase.blocks.map((block, i) => {
               const score = phase.scores[i];
               const passed = score && blockPassed(score.right, score.total);

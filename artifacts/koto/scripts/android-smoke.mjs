@@ -29,8 +29,8 @@ check('a cold start with no network opens the study home', (await page('location
 // Not navigator.onLine: without the ACCESS_NETWORK_STATE permission a WebView always says it is online.
 check('the app cannot reach the network', await page(`fetch('https://cdn.jsdelivr.net/', { mode: 'no-cors' }).then(() => false, () => true)`));
 check('nothing links to the sign-in', (await page(`document.querySelectorAll('a[href="/entrar"]').length`)) === 0);
-for (const font of ['Nunito', 'Noto Sans JP', 'Material Symbols Outlined']) {
-  const faces = await page(`document.fonts.load("24px '${font}'", 'あa').then(faces => faces.filter(f => f.status === 'loaded').length)`);
+for (const font of ['Zen Kaku Gothic New', 'Klee Kana', 'Klee One', 'Material Symbols Outlined']) {
+  const faces = await page(`document.fonts.load("24px '${font}'", 'あa字').then(faces => faces.filter(f => f.status === 'loaded').length)`);
   check(`the font "${font}" is in the app`, faces > 0);
 }
 await sleep(2000);

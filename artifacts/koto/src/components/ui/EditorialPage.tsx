@@ -51,7 +51,7 @@ export function EditorialPage({ title, description, art, children }: EditorialPa
   return (
     <div>
       <PageHeader title={title} description={description} art={art} crumbs={[{ label: t.nav.home, href: '/' }, { label: title }]} />
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
         {withToc ? (
           <div className="pg-legal">
             <nav className="pg-toc" aria-label={t.editorial.tocLabel}>

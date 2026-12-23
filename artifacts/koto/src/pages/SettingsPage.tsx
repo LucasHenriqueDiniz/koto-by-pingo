@@ -57,16 +57,6 @@ export function SettingsPage() {
     setPreference(language);
     setSettings(getSettings());
   };
-  const collapseSidebarRow = (
-    <SettingsToggleRow
-      icon="chevron_left"
-      label={t.study.collapseSidebar.label}
-      description={t.study.collapseSidebar.description}
-      checked={settings.autoCollapseSidebarInTraining}
-      onCheckedChange={v => patch({ autoCollapseSidebarInTraining: v })}
-      data-testid="setting-auto-collapse-sidebar"
-    />
-  );
   const accountSection = (
     <section className="pg-panel content-start">
       <SectionHeader icon="manage_accounts" title={t.account.title} tone="green" />
@@ -108,7 +98,7 @@ export function SettingsPage() {
         crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: t.title }]}
       />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
         {/* Profile */}
         <section className="pg-panel flex flex-col sm:flex-row items-center gap-6">
           <accounts.SignedIn>
@@ -171,36 +161,31 @@ export function SettingsPage() {
                 ))}
               </div>
             </div>
-            <div className="border-t-2 border-pg-line divide-y-2 divide-pg-line">
-              {/* The site has no reminder, and there this list is the first row alone, as it was
-                  before the reminder existed: an empty slot beside it would renumber the ids React
-                  gives the row, and the site's HTML is checked to be the same as before. */}
-              {reminder.available ? (
-                <>
-                  {collapseSidebarRow}
-                  <div>
-                    <SettingsToggleRow
-                      icon="notifications"
-                      label={t.study.reminder.label}
-                      description={t.study.reminder.description}
-                      checked={reminder.enabled}
-                      onCheckedChange={on => void reminder.toggle(on)}
-                      data-testid="setting-reminder"
-                    />
-                    {reminder.enabled && (
-                      <label className="flex items-center justify-between gap-4 pb-3 text-[15px] font-extrabold text-foreground">
-                        {t.study.reminder.time}
-                        <input
-                          type="time"
-                          value={toTimeInputValue(reminder.time)}
-                          onChange={event => {
-                            const time = fromTimeInputValue(event.target.value);
-                            if (time) reminder.changeTime(time);
-                          }}
-                          className="pg-chip min-h-11 px-3 text-[15px] font-black"
-                          data-testid="setting-reminder-time"
-                        />
-                      </label>
+            <div className="border-t border-pg-line-2 divide-y divide-pg-line">
+              {reminder.available && (
+                <div>
+                  <SettingsToggleRow
+                    icon="notifications"
+                    label={t.study.reminder.label}
+                    description={t.study.reminder.description}
+                    checked={reminder.enabled}
+                    onCheckedChange={on => void reminder.toggle(on)}
+                    data-testid="setting-reminder"
+                  />
+                  {reminder.enabled && (
+                    <label className="flex items-center justify-between gap-4 pb-3 text-[15px] font-extrabold text-foreground">
+                      {t.study.reminder.time}
+                      <input
+                        type="time"
+                        value={toTimeInputValue(reminder.time)}
+                        onChange={event => {
+                          const time = fromTimeInputValue(event.target.value);
+                          if (time) reminder.changeTime(time);
+                        }}
+                        className="pg-chip min-h-11 px-3 text-[15px] font-black"
+                        data-testid="setting-reminder-time"
+                      />
+                    </label>
                     )}
                     {reminder.blocked && (
                       <p
@@ -212,9 +197,6 @@ export function SettingsPage() {
                       </p>
                     )}
                   </div>
-                </>
-              ) : (
-                collapseSidebarRow
               )}
             </div>
           </section>
@@ -243,7 +225,7 @@ export function SettingsPage() {
                 })}
               </div>
             </div>
-            <div className="border-t-2 border-pg-line divide-y-2 divide-pg-line">
+            <div className="border-t border-pg-line-2 divide-y divide-pg-line">
               <SettingsToggleRow
                 icon="translate"
                 label={t.appearance.romaji.label}

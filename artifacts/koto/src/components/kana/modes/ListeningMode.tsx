@@ -78,7 +78,7 @@ export function ListeningMode({ items }: ListeningModeProps) {
           onClick={speak}
           disabled={speaking}
           aria-label={t.trainer.playSound}
-          className="grid place-items-center size-24 rounded-full bg-pg-sky text-white shadow-[0_6px_0_var(--pg-sky-edge)] active:translate-y-[6px] active:shadow-none transition-transform disabled:opacity-80"
+          className="grid place-items-center size-24 rounded-full bg-pg-sky text-white active:translate-y-[6px] active:shadow-none transition-transform disabled:opacity-80"
           data-testid="kana-listening-play-btn"
         >
           <MaterialIcon name="volume_up" filled size={44} />

@@ -1,6 +1,7 @@
 import type { common as source } from '../pt-BR/common';
 
 export const common: typeof source = {
+  close: 'Close',
   confirmLeaveSession:
     'You have a training session in progress. Leaving now discards this session\'s progress. Do you want to continue?',
   confirmLeaveKeptSession:
@@ -18,11 +19,8 @@ export const common: typeof source = {
     settings: 'Settings',
     signIn: 'Sign in',
     myAccount: 'My account',
-    sidebarLabel: 'Side navigation',
-    expandMenu: 'Expand menu',
-    collapseMenu: 'Collapse menu',
+    mainLabel: 'Main navigation',
     logoLabel: (name: string) => `${name}: home page`,
-    familyLabel: 'Other Pingo apps',
     breadcrumbLabel: 'You are here',
   },
   bottomNav: {
