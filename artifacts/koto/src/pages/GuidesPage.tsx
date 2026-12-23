@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
 import { PageHeader } from '../components/ui/PageHeader';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
+import { BoardScene } from '../components/notebook/HeaderScenes';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { formatGuideDate, guides } from '../data/guides';
 import { useStrings } from '../contexts/LocaleContext';
@@ -11,6 +12,9 @@ const COVERS: Record<string, string> = {
   'katakana-palavras-do-portugues': 'カ',
   'jlpt-n5-como-funciona': 'N5',
 };
+
+/** "To read", and what two of the guides are about. */
+const BOARD = ['よむ', 'ら', 'カ'];
 
 export function GuidesPage() {
   const t = useStrings();
@@ -25,7 +29,7 @@ export function GuidesPage() {
         title="Guias"
         description="Leituras curtas para entender o que você treina no Pingo Japonês."
         crumbs={[{ label: t.common.nav.home, href: '/' }, { label: 'Guias' }]}
-        art="showing"
+        scene={<BoardScene words={BOARD} />}
       />
 
       <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">

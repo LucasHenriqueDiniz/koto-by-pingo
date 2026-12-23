@@ -7,7 +7,7 @@ import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
 import type { Strings } from '../strings';
-import { Pose } from '../components/ui/Pose';
+import { BoardScene } from '../components/notebook/HeaderScenes';
 
 const features: { id: keyof Strings['app']['signIn']['features']; icon: MaterialIconName }[] = [
   { id: 'adaptive', icon: 'bolt' },
@@ -53,7 +53,7 @@ export function LoginPage() {
               <br />
               {t.heroLine2}
             </p>
-            <Pose pose="showing" className="w-28 lg:w-52" />
+            <BoardScene className="w-28 lg:w-52" />
           </div>
           <p className="pg-lead pt-5 max-w-[44ch]">{t.heroSubtitle}</p>
           <ul className="mt-6 max-w-md max-lg:hidden">

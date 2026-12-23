@@ -22,13 +22,19 @@ export function WritingScene({ word }: { word: 'kana' | 'kanji' }) {
 
 const BOARD_WORDS = ['ねこ', 'みず', 'はな', 'ほん', 'そら', 'いぬ'];
 
+interface BoardSceneProps {
+  words?: readonly string[];
+  /** The width: everything on the board is measured from it. */
+  className?: string;
+}
+
 /** Pingo at the board, a word at a time. */
-export function BoardScene() {
+export function BoardScene({ words = BOARD_WORDS, className = 'w-28 sm:w-44 lg:w-[290px]' }: BoardSceneProps) {
   const ref = useRef<HTMLDivElement>(null);
   const turn = usePassiveLoop(ref, { period: 3600, turns: 18 });
-  const word = BOARD_WORDS[turn % BOARD_WORDS.length];
+  const word = words[turn % words.length];
   return (
-    <div ref={ref} className="relative [container-type:inline-size] w-28 sm:w-44 lg:w-[290px]" aria-hidden="true">
+    <div ref={ref} className={`relative [container-type:inline-size] ${className}`} aria-hidden="true">
       <Pose pose="showing" className="w-full" />
       <span key={turn} lang="ja" className="nb-chalk absolute left-[57%] top-[21%] w-[36%] h-[45%] grid place-items-center font-japanese text-[15cqw] leading-none text-[#17171b]">{word}</span>
     </div>
