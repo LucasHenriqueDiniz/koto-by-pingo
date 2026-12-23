@@ -662,6 +662,8 @@ export interface PathStepStatus {
   total: number;
   bestScore?: number;
   testedOut: boolean;
+  /** Something of it was answered, done or not: a kana of the step, or its quiz. */
+  started: boolean;
 }
 
 /**
@@ -684,13 +686,19 @@ export function getPathStepStatuses(steps: PathOutlineStep[]): Record<string, Pa
       const kanaIds = step.kanaIds ?? [];
       const mastered = kanaIds.filter(isMastered).length;
       const total = kanaIds.length;
-      statuses[step.id] = { done: testedOut || mastered === total, mastered, total, testedOut };
+      statuses[step.id] = { done: testedOut || mastered === total, mastered, total, testedOut, started: kanaIds.some(id => (kanaStats[id]?.attempts ?? 0) > 0) };
     } else {
       const bestScore = record.bestScore;
-      statuses[step.id] = { done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut };
+      statuses[step.id] = { done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut, started: bestScore !== undefined };
     }
   }
   return statuses;
+}
+
+/** The index of the step to go on with: the first one left halfway, else the first not done. -1 at the end of the path. */
+export function nextStepIndex(steps: PathOutlineStep[], statuses: Record<string, PathStepStatus>): number {
+  const halfway = steps.findIndex(step => statuses[step.id]?.started && !statuses[step.id].done);
+  return halfway >= 0 ? halfway : steps.findIndex(step => !statuses[step.id]?.done);
 }
 
 /** Whether anything was studied in this browser: the front door then opens on what to continue, not on the invitation. */

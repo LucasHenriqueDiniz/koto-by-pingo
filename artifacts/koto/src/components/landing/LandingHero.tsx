@@ -111,7 +111,7 @@ export function LandingHero() {
           width={640}
           height={640}
           fetchPriority="high"
-          className="w-[132px] sm:w-44 lg:w-[200px] -ml-5 lg:-ml-24 -mr-3 lg:mr-0 -mb-2 relative pointer-events-none select-none"
+          className="w-[152px] sm:w-48 lg:w-[200px] -ml-8 lg:-ml-24 -mr-4 lg:mr-0 -mb-2 relative pointer-events-none select-none"
         />
       </div>
 

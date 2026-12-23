@@ -15,6 +15,7 @@ import {
   getStudyStreak,
   getWeakKana,
   getWeeklyActivity,
+  nextStepIndex,
 } from '../services/progress/progress.local';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { meaningIn } from '../strings/locale';
@@ -73,7 +74,7 @@ export function HomePage() {
 
   const steps = useMemo(() => outlineSteps(), []);
   const statuses = useMemo(() => getPathStepStatuses(steps.map(s => s.step)), [steps]);
-  const next = steps.find(({ step }) => !statuses[step.id]?.done);
+  const next = steps[nextStepIndex(steps.map(s => s.step), statuses)];
   const levelDone = next ? next.level.steps.filter(step => statuses[step.id]?.done).length : 0;
 
   const startQuick = (mode: KanaTrainingMode) => {
@@ -232,15 +233,15 @@ function NextStep({ level, step, marks, levelDone }: { level: PathOutlineLevel; 
           <p className="text-(--color-text-secondary) leading-snug">{step.summary[locale]}</p>
         </div>
         <div className={`grid gap-4 ${rows ? '' : 'max-sm:col-span-2 sm:col-start-2'}`}>
-        <Link href={href} className="pg-btn pg-btn-primary pg-btn-xl sm:justify-self-start sm:min-w-56" data-testid="home-continue">
-          {home.resume}
-          <MaterialIcon name="arrow_forward" size={22} />
-        </Link>
-        <div className="grid gap-1.5">
-          <div className="pg-progress" role="presentation"><span style={{ width: `${Math.round((levelDone / level.steps.length) * 100)}%` }} /></div>
-          <p className="text-[15px] text-(--color-text-secondary)">{home.levelOf(level.title[locale], t.path.page.levelProgress(levelDone, level.steps.length))}</p>
-          <Link href="/trilha" className="pg-link justify-self-start">{t.path.step.backToPath}</Link>
-        </div>
+          <Link href={href} className="pg-btn pg-btn-primary pg-btn-xl sm:justify-self-start sm:min-w-56" data-testid="home-continue">
+            {home.resume}
+            <MaterialIcon name="arrow_forward" size={22} />
+          </Link>
+          <div className="grid gap-1.5">
+            <div className="pg-progress" role="presentation"><span style={{ width: `${Math.round((levelDone / level.steps.length) * 100)}%` }} /></div>
+            <p className="text-[15px] text-(--color-text-secondary)">{home.levelOf(level.title[locale], t.path.page.levelProgress(levelDone, level.steps.length))}</p>
+            <Link href="/trilha" className="pg-link justify-self-start">{t.path.step.backToPath}</Link>
+          </div>
         </div>
       </div>
     </div>

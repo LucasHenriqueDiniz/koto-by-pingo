@@ -966,8 +966,8 @@ html[data-ad-band] body::after {
   .nb-board { position: relative; }
   .nb-paper { position: relative; border: 2px solid var(--pg-line-2); border-radius: 12px 12px 0 0; background: var(--pg-surface); user-select: none; -webkit-user-select: none; }
   .nb-paper:last-child { border-radius: 12px; }
-  .nb-paper > svg { display: block; width: 100%; height: auto; -webkit-tap-highlight-color: transparent; }
-  .nb-paper > svg:focus-visible { border-radius: 10px; }
+  .nb-paper > svg { display: block; width: 100%; height: auto; overflow: visible; outline: none; -webkit-tap-highlight-color: transparent; }
+  .nb-paper > svg:focus-visible { border-radius: 10px; outline: 3px solid var(--pg-focus); }
   .nb-paper[data-writable] > svg { cursor: crosshair; touch-action: manipulation; }
   .nb-paper path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .nb-paper .nb-cross { stroke: var(--pg-line-2); stroke-width: 0.45; stroke-dasharray: 1.6 1.9; }
