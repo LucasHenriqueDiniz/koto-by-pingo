@@ -85,5 +85,6 @@ function lazyPathPage(pick: (pages: PathPages) => ComponentType): ComponentType 
 }
 
 export const PathPage = lazyPathPage((pages) => pages.PathPage);
+export const PathLevelPage = lazyPathPage((pages) => pages.PathLevelPage);
 export const PathStepPage = lazyPathPage((pages) => pages.PathStepPage);
 export const PlacementPage = lazyPathPage((pages) => pages.PlacementPage);

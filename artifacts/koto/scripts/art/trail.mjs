@@ -63,12 +63,12 @@ export const LANTERNS = {
   },
   /** A neon sign. */
   city(c, lit) {
-    const tube = lit ? '#FF6BB5' : '#5A4F96';
+    const tube = lit ? '#FF6BB5' : '#8F7BE0';
     return step(lit, '#FF5FA8',
       inked('M56 112H72V146H56Z', '#4A3D8F') + inked('M40 138H88V146H40Z', '#352B70')
-      + inked('M22 18H106Q116 18 116 28V104Q116 114 106 114H22Q12 114 12 104V28Q12 18 22 18Z', lit ? '#2B1A63' : '#2A2560')
+      + inked('M22 18H106Q116 18 116 28V104Q116 114 106 114H22Q12 114 12 104V28Q12 18 22 18Z', lit ? '#2B1A63' : '#33296F')
       + `<rect x="21" y="27" width="86" height="78" rx="7" fill="none" stroke="${tube}" stroke-width="5"/>` + (lit ? '<rect x="21" y="27" width="86" height="78" rx="7" fill="none" stroke="#fff" stroke-width="1.6"/>' : '')
-      + range(5, i => circle(28 + i * 18, 11, 4.4, lit ? ['#FFD23F', '#5CE1FF'][i % 2] : '#4B4289', ` stroke="${INK}" stroke-width="2.5"`)));
+      + range(5, i => circle(28 + i * 18, 11, 4.4, lit ? ['#FFD23F', '#5CE1FF'][i % 2] : '#8F7BE0', ` stroke="${INK}" stroke-width="2.5"`)));
   },
   /** A snow hut with a light in it. */
   summit(c, lit) {
@@ -82,9 +82,9 @@ export const LANTERNS = {
 };
 
 /** A maple leaf and a ginkgo leaf around (0, 0). */
-const mapleLeaf = tone => path('M0 14L-2 6L-10 9L-8 3L-15 0L-10 -3L-12 -9L-5 -7L0 -16L5 -7L12 -9L10 -3L15 0L8 3L10 9L2 6Z', tone);
-const ginkgoLeaf = tone => path('M0 14C-1 6 -4 2 -14 -3C-10 -13 -3 -13 0 -8C3 -13 10 -13 14 -3C4 2 1 6 0 14Z', tone);
-const koi = (c, flip) => `<g transform="scale(${flip} 1)">${path('M-30 0C-20 -13 10 -13 26 -2C34 -8 42 -12 46 -10C42 -2 42 4 46 12C40 12 32 8 26 3C10 13 -20 13 -30 0Z', c.cream)}${path('M-22 -7C-14 -12 -4 -11 2 -9C-2 -2 -10 2 -18 0ZM8 -8C14 -7 20 -5 25 -2C20 2 12 3 6 0Z', c.red)}${circle(-22, -2, 2, INK)}</g>`;
+export const mapleLeaf = tone => path('M0 14L-2 6L-10 9L-8 3L-15 0L-10 -3L-12 -9L-5 -7L0 -16L5 -7L12 -9L10 -3L15 0L8 3L10 9L2 6Z', tone);
+export const ginkgoLeaf = tone => path('M0 14C-1 6 -4 2 -14 -3C-10 -13 -3 -13 0 -8C3 -13 10 -13 14 -3C4 2 1 6 0 14Z', tone);
+export const koi = (c, flip) => `<g transform="scale(${flip} 1)">${path('M-30 0C-20 -13 10 -13 26 -2C34 -8 42 -12 46 -10C42 -2 42 4 46 12C40 12 32 8 26 3C10 13 -20 13 -30 0Z', c.cream)}${path('M-22 -7C-14 -12 -4 -11 2 -9C-2 -2 -10 2 -18 0ZM8 -8C14 -7 20 -5 25 -2C20 2 12 3 6 0Z', c.red)}${circle(-22, -2, 2, INK)}</g>`;
 
 /** What lies on the ground, 640 × 560, to repeat: on nothing, so the ground's own colour shows. */
 export const GROUNDS = {

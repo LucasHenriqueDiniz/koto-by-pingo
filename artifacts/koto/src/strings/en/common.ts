@@ -6,6 +6,8 @@ export const common: typeof source = {
     'You have a training session in progress. Leaving now discards this session\'s progress. Do you want to continue?',
   confirmLeaveKeptSession:
     'Leave now? Your answers are kept in this browser, and you can continue where you left off.',
+  /** The button that stops what moves by itself on a scene. */
+  motion: { stop: "Stop the scenery's movement", start: 'Move the scenery again' },
   nav: {
     home: 'Home',
     path: 'Path',

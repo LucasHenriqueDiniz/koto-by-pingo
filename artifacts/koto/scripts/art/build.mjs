@@ -14,7 +14,10 @@ import * as home from './home.mjs';
 import { g, svg } from './kit.mjs';
 import * as nature from './nature.mjs';
 import { DAY, NIGHT } from './palette.mjs';
-import { PLACES } from './places.mjs';
+import { PLACES, planeOf } from './places.mjs';
+import { ORDER, island, mark } from './map.mjs';
+import { SPRITES } from './sprites.mjs';
+import { trip } from './trip.mjs';
 import * as words from './words.mjs';
 import { GROUNDS, LANTERNS, SIDES, arrival } from './trail.mjs';
 
@@ -52,6 +55,20 @@ for (const [name, draw] of Object.entries(LANTERNS)) {
 }
 for (const [name, [width, height, draw]] of Object.entries(SIDES)) pictures[`side-${name}`] = (c, night) => svg(width, height, draw(c, night));
 
+for (const name of ORDER) {
+  pictures[`far-${name}`] = (c, night) => planeOf(name, 'far', c, night);
+  pictures[`near-${name}`] = (c, night) => planeOf(name, 'near', c, night);
+  pictures[`mark-${name}`] = (c, night) => mark(name, c, night);
+}
+for (const [name, draw] of Object.entries(SPRITES)) pictures[`fly-${name}`] = draw;
+
+// The big ones, with where things stand on them, which the page needs to put its links there.
+const spots = { map: {} };
+for (const view of ['wide', 'narrow']) {
+  pictures[`map-${view}`] = (c, night) => { const made = island(view, c, night); spots.map[view] = made.spots; return made.picture; };
+  for (const name of ORDER) pictures[`trip-${name}-${view}`] = (c, night) => { const made = trip(name, view, c, night); (spots[name] ??= {})[view] = made.spots; return made.picture; };
+}
+
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 let total = 0;
@@ -61,7 +78,8 @@ for (const [name, draw] of Object.entries(pictures)) {
     writeFileSync(`${OUT}${name}${suffix}.svg`, picture);
     const packed = gzipSync(picture).length;
     total += packed;
-    if (!suffix && packed > 4000) console.log(name.padEnd(18), `${(picture.length / 1024).toFixed(0)} KB,`, `${(packed / 1024).toFixed(1)} KB packed`);
+    if (!suffix && packed > 9000) console.log(name.padEnd(18), `${(picture.length / 1024).toFixed(0)} KB,`, `${(packed / 1024).toFixed(1)} KB packed`);
   }
 }
+writeFileSync(fileURLToPath(new URL('../../src/components/path/scenes.json', import.meta.url)), `${JSON.stringify(spots)}\n`);
 console.log(Object.keys(pictures).length, 'pictures,', (total / 1024).toFixed(0), 'KB packed, day and night');

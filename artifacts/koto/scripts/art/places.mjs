@@ -8,7 +8,14 @@ import * as B from './built.mjs';
 
 const W = 2000;
 const H = 460;
-const scene = (sky, body, defs = '') => svg(W, H, rect(0, 0, W, H, 'url(#sky)') + body, fade('sky', sky) + defs);
+/** Where a panorama is cut in two planes, for a page that moves one behind the other. */
+const CUT = '<!--cut-->';
+let plane = 'whole';
+const scene = (sky, body, defs = '') => {
+  const [far, near] = body.split(CUT);
+  if (plane === 'near') return svg(W, H, near, defs);
+  return svg(W, H, rect(0, 0, W, H, 'url(#sky)') + far + (plane === 'far' ? '' : near), fade('sky', sky) + defs);
+};
 /** The near edge of the ground, inked, where the steps begin. */
 const shore = (points, tone) => inked(smooth(points, `V${H + 20}H-10Z`), tone, 4.5);
 const many = (list, make) => list.map(([x, y, s, k]) => g(x, y, s, make(k))).join('');
@@ -29,7 +36,7 @@ function village(c, night) {
     circle(1240, 96, 58, c.sun) + g(548, -20, 1.18, N.fuji(c)) + N.mist(330, 226, 300, c.mist) + N.mist(1180, 200, 340, c.mist, 1.05) + N.mist(120, 70, 240, c.mist, 0.9) + N.mist(1560, 60, 260, c.mistWarm, 0.9)
     + path(smooth([[-10, 300], [200, 250], [420, 288], [640, 310], [1000, 326], [1300, 306], [1560, 258], [1800, 290], [2010, 250]], `V${H}H-10Z`), c.hillFar)
     + many([[60, 292, 0.7], [120, 276, 0.8], [186, 262, 0.7], [1500, 280, 0.7], [1560, 268, 0.84], [1626, 276, 0.7], [1930, 280, 0.8]], () => N.cedar(c, c.hillFarTree, c.hillFarTreeShade))
-    + path(paddies, c.grass)
+    + CUT + path(paddies, c.grass)
     // Rice fields: flooded steps that mirror the sky.
     + [[120, 372, 300], [470, 392, 260], [1240, 390, 280], [1580, 370, 330]].map(([x, y, w]) => path(`M${x} ${y}q${w / 2} -26 ${w} 0q-20 22 ${-w / 2} 22t${-w / 2} -22Z`, c.paddy, ` stroke="${c.grassDeep}" stroke-width="5"`) + line(range(6, i => `M${x + 46 + i * (w - 90) / 5} ${y + 6}v-13`), 4, c.leaf)).join('')
     + many([[700, 372, 1.02], [1310, 366, 0.98], [390, 362, 0.86], [1560, 356, 0.8]], () => B.farmhouse(c, night, 4))
@@ -45,7 +52,7 @@ function gates(c, night) {
   return scene(night ? [[0, '#0E1B3E'], [0.7, '#274070']] : [[0, '#FFD27A'], [0.4, '#FFE7A8'], [0.9, '#FFF6D8']],
     circle(1000, 120, 74, night ? c.sun : '#FFFDF0') + (night ? '' : range(7, i => `<path d="M1000 120L${560 + i * 146} 460h70Z" fill="#fff" opacity=".28"/>`))
     + wall(250, 2.1, c.woodFar, c.woodFarShade, 15, 3) + wall(320, 1.9, c.woodMid, c.woodMidShade, 13, 8)
-    + path(smooth([[-10, 340], [420, 330], [800, 296], [1000, 286], [1200, 296], [1580, 330], [2010, 336]], `V${H}H-10Z`), c.grassShade)
+    + CUT + path(smooth([[-10, 340], [420, 330], [800, 296], [1000, 286], [1200, 296], [1580, 330], [2010, 336]], `V${H}H-10Z`), c.grassShade)
     // The stair climbs through the gates, small far away and big near by.
     + path('M978 292H1022L1130 462H870Z', c.stoneLight) + line('M974 304H1026M966 322H1034M956 342H1044M944 366H1056M928 394H1072M908 428H1092', 4, c.stoneShade)
     + gate(1000, 300, 0.36) + gate(1000, 318, 0.5) + gate(1000, 342, 0.7) + gate(1000, 378, 1) + gate(1000, 438, 1.5)
@@ -71,7 +78,7 @@ function bamboos(c, night) {
   return scene(night ? [[0, '#0F2A3F'], [1, '#1E4B50']] : [[0, '#E9F8B8'], [0.6, '#CDEE9A'], [1, '#A9DB7C']],
     circle(1000, 190, 210, night ? '#2F6A66' : '#FBFFE0', ' opacity=".8"') + far + spray(16, 10, 1.3, [c.bambooFar[1], c.bambooFar[0]], 5)
     + (night ? '' : range(5, i => `<path d="M${520 + i * 210} -10h90L${330 + i * 210} 460h-150Z" fill="#fff" opacity=".22"/>`))
-    + mid + spray(14, 6, 1.7, [c.bambooMid[0], c.bambooMid[1]], 6)
+    + CUT + mid + spray(14, 6, 1.7, [c.bambooMid[0], c.bambooMid[1]], 6)
     + path(smooth([[-10, 384], [500, 372], [1000, 380], [1500, 370], [2010, 386]], `V${H}H-10Z`), c.grassShade)
     + g(1000, 404, 1.12, B.farmhouse(c, true, 4))
     + row(13, 42, c.bamboo, 4, 21, 250) + many([[520, 30, 2.4], [610, 80, -2], [1440, 40, 2.4], [1360, 96, -2.1], [180, 40, 2.3], [1800, 60, -2.3], [320, 120, 1.9]], k => N.bambooLeaves(c.bamboo[2], c.bamboo[0]) + (k ?? ''))
@@ -87,7 +94,7 @@ function lake(c, night) {
     + path(smooth([[-10, 300], [300, 250], [640, 290], [1000, 300], [1340, 280], [1700, 244], [2010, 290]], `V${H}H-10Z`), c.sakuraDeep, ' opacity=".55"')
     + many([[120, 296, 0.8], [230, 286, 0.95], [350, 290, 0.8], [470, 300, 0.7], [1520, 292, 0.8], [1630, 280, 0.95], [1750, 280, 0.9], [1880, 296, 0.8]], () => blossomTree(c))
     + g(1330, 312, 1.18, B.pagoda(c, 5, night))
-    + rect(0, 312, W, 150, c.lake) + path(`M0 312H${W}V330Q1500 340 1000 332T0 336Z`, c.lakeLight)
+    + CUT + rect(0, 312, W, 150, c.lake) + path(`M0 312H${W}V330Q1500 340 1000 332T0 336Z`, c.lakeLight)
     + line(range(26, i => `M${40 + (i * 379) % 1940} ${344 + (i * 17) % 72}h${30 + (i % 5) * 12}`), 4, c.lakeLight)
     + g(1000, 372, 1, B.bridge(c, 620, 78, 4.5))
     + g(500, 372, 1.7, blossomTree(c, 2.8)) + g(1560, 372, 1.7, blossomTree(c, 2.8)) + g(250, 390, 1.5, blossomTree(c, 3)) + g(1800, 392, 1.6, blossomTree(c, 3))
@@ -109,7 +116,7 @@ function castleHill(c, night) {
   return scene(night ? [[0, '#1A1B4B'], [0.7, '#6A4478']] : [[0, '#FF9A56'], [0.45, '#FFC67A'], [0.85, '#FFE9B8']],
     circle(640, 150, 84, night ? c.sun : '#FFF3C4') + N.mist(180, 60, 300, c.mistWarm, 1) + N.mist(1380, 90, 330, c.mistWarm, 1.05) + N.mist(1180, 30, 180, c.mistWarm, 0.8)
     + path(smooth([[-10, 280], [260, 190], [520, 250], [800, 210], [1200, 240], [1500, 170], [1760, 236], [2010, 190]], `V${H}H-10Z`), c.autumnFar)
-    + path(smooth([[-10, 340], [300, 300], [600, 330], [820, 296], [1000, 286], [1180, 296], [1400, 326], [1700, 292], [2010, 330]], `V${H}H-10Z`), c.autumnMid)
+    + CUT + path(smooth([[-10, 340], [300, 300], [600, 330], [820, 296], [1000, 286], [1180, 296], [1400, 326], [1700, 292], [2010, 330]], `V${H}H-10Z`), c.autumnMid)
     + many([[60, 330, 0.9, 'red'], [150, 316, 1, 'orange'], [250, 308, 0.9, 'gold'], [360, 316, 1, 'red'], [470, 326, 0.9, 'orange'], [570, 334, 0.9, 'gold'], [1440, 326, 0.9, 'orange'], [1540, 314, 1, 'red'], [1650, 302, 0.94, 'gold'], [1760, 306, 1, 'orange'], [1880, 320, 1, 'red']], tree)
     + g(1000, 402, 0.93, B.castle(c, night, 4.4))
     + many([[770, 410, 1.1, 'red'], [690, 418, 0.9, 'gold'], [1236, 410, 1.1, 'orange'], [1320, 418, 0.95, 'red'], [560, 414, 1.25, 'orange'], [1450, 414, 1.3, 'gold'], [420, 420, 1.1, 'red'], [1600, 420, 1.2, 'red'], [250, 418, 1.3, 'gold'], [1780, 418, 1.3, 'orange'], [90, 420, 1.2, 'red'], [1930, 424, 1.1, 'gold']], near)
@@ -141,7 +148,7 @@ function city(c) {
     + block(330, 160, 200, '#33237A', '#281B62', '#FFD66B', 27) + block(1430, 140, 210, '#2B1D63', '#211650', '#FFE08A', 26) + block(150, 150, 250, '#2B1D63', '#211650', '#FFE08A', 26) + block(1600, 170, 240, '#3A2880', '#2C1E66', '#FFD66B', 28) + block(1800, 150, 190, '#2F2070', '#241858', '#FFE08A', 26)
     + sign(606, 196, 40, 118, '#FF5FA8', 'ラーメン', 27) + sign(1206, 230, 38, 92, '#5CE1FF', '本屋', 32) + sign(1370, 190, 40, 120, '#FFD23F', 'カフェ', 32) + sign(440, 250, 38, 92, '#7CFFB2', '花屋', 32) + sign(1540, 240, 38, 92, '#FF8A3D', '寿司', 32)
     // The street: shops with their curtains and a string of lanterns.
-    + [[700, 118], [880, 108], [1130, 112], [1290, 120], [520, 116], [1470, 116], [350, 110], [1650, 118], [180, 112], [1830, 116], [20, 110]].map(([x, w], i) => {
+    + CUT + [[700, 118], [880, 108], [1130, 112], [1290, 120], [520, 116], [1470, 116], [350, 110], [1650, 118], [180, 112], [1830, 116], [20, 110]].map(([x, w], i) => {
       const tones = [[c.red, c.redShade], ['#2C6BD6', '#1F4FA6'], ['#1E9E77', '#157558'], ['#E8862E', '#B8641A']][i % 4];
       return inked(`M${x - w / 2} 424V336H${x + w / 2}V424Z`, '#FFE3A3', 4) + inked(`M${x - w / 2 - 10} 336H${x + w / 2 + 10}L${x + w / 2 + 2} 314H${x - w / 2 - 2}Z`, tones[1], 4)
         + range(4, k => inked(`M${n(x - w / 2 + 4 + k * ((w - 8) / 4))} 338h${n((w - 8) / 4)}v26q${n(-(w - 8) / 8)} 8 ${n(-(w - 8) / 4)} 0Z`, tones[0], 3));
@@ -162,10 +169,17 @@ function summit(c, night) {
     + path('M880 168C904 136 920 112 940 104C960 112 976 98 1000 100C1026 98 1038 112 1062 104C1082 114 1100 140 1122 170C1160 224 1204 280 1250 326C1210 318 1196 292 1170 280C1166 316 1176 350 1150 378C1120 350 1120 306 1096 284C1082 322 1092 372 1062 404C1030 366 1036 312 1010 284C990 318 1000 366 974 392C944 358 950 312 926 286C908 312 912 350 890 370C866 344 868 304 846 290C826 304 800 318 758 330C804 284 842 220 880 168Z', c.snow)
     + path('M1000 100C1026 98 1038 112 1062 104C1082 114 1100 140 1122 170C1160 224 1204 280 1250 326C1210 318 1196 292 1170 280C1166 316 1176 350 1150 378C1120 350 1120 306 1096 284C1082 322 1092 372 1062 404C1044 384 1038 354 1032 326C1030 250 1020 170 1000 100Z', c.snowShade)
     // The gate at the top, and the flag.
-    + g(1000, 122, 0.44, B.torii(c, 7))
+    + CUT + g(1000, 122, 0.44, B.torii(c, 7))
     + cloud(700, 400, 1.3, c.cloud, c.cloudShade) + cloud(1300, 404, 1.36, c.cloud, c.cloudShade) + cloud(120, 390, 1.5, c.cloud, c.cloudShade) + cloud(1880, 396, 1.5, c.cloud, c.cloudShade) + cloud(1000, 430, 1.5, c.cloud, c.cloudShade) + cloud(380, 424, 1.3, c.cloud, c.cloudShade) + cloud(1620, 428, 1.3, c.cloud, c.cloudShade)
     + shore([[-10, 430], [260, 420], [620, 434], [1000, 424], [1400, 436], [1740, 420], [2010, 432]], c.snowGround));
 }
 
 export const PLACES = { village, gates, bamboos, lake, castle: castleHill, city, summit };
+/** One plane of a panorama: `far` with its sky, or `near` on nothing. */
+export const planeOf = (name, which, c, night) => {
+  plane = which;
+  const picture = PLACES[name](c, night);
+  plane = 'whole';
+  return picture;
+};
 export { blossomTree, maple };

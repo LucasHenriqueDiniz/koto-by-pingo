@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AppLayout } from './components/layout/AppLayout';
 import { HomePage } from './pages/HomePage';
-import { PathPage, PathStepPage, PlacementPage } from './pages/PathRoutes';
+import { PathLevelPage, PathPage, PathStepPage, PlacementPage } from './pages/PathRoutes';
 import LandingPage from './pages/LandingPage';
 import { KanaHubPage } from './pages/KanaHubPage';
 import { KanaLearnPage } from './pages/KanaLearnPage';
@@ -36,6 +36,7 @@ import { LoginPage } from './pages/LoginPage';
 import { SettingsPage } from './pages/SettingsPage';
 import NotFound from '@/pages/not-found';
 import { useEffect } from 'react';
+import { travel } from './components/scene/travel';
 import { applyTheme } from './services/settings/settings.local';
 import { ActiveSessionProvider } from './contexts/ActiveSessionContext';
 import { usePlatform } from './contexts/PlatformContext';
@@ -77,6 +78,7 @@ function AppShellRoutes() {
         <Route path="/home" component={HomePage} />
         <Route path="/trilha" component={PathPage} />
         <Route path="/trilha/nivelamento" component={PlacementPage} />
+        <Route path="/trilha/:level" component={PathLevelPage} />
         <Route path="/trilha/:level/:step" component={PathStepPage} />
         <Route path="/kana" component={KanaHubPage} />
         <Route path="/kana/aprender" component={KanaLearnPage} />
@@ -128,7 +130,7 @@ function App({ ssrPath }: AppProps = {}) {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ActiveSessionProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath}>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath} aroundNav={travel}>
             <Router />
           </WouterRouter>
           <Toaster />

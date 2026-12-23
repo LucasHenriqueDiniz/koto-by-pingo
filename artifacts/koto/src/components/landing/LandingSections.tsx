@@ -30,7 +30,7 @@ export function LevelsSection() {
         <ol className="bk-places">
           {PATH_OUTLINE.map(level => (
             <li key={level.id}>
-              <Link href={`/trilha#path-level-${level.id}`} className="sk bk-place">
+              <Link href={`/trilha/${level.id}`} className="sk bk-place">
                 <Art name={`place-${PLACES[level.id].art}`} className="bk-place-view" />
                 <span className="bk-place-name">
                   <b className="pn" data-place={PLACES[level.id].art}>{level.badge}</b>

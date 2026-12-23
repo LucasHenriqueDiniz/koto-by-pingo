@@ -113,7 +113,7 @@ function LessonResume({ idea, entry, ahead, levelDone, untouched }: ResumeStageP
                 {ahead.map(({ level: ofLevel, step: later }) => (
                   <li key={later.id}>
                     <Link href={outlineHref(ofLevel.id, later.id)}>
-                      <span className="jr-object art" style={artOf(`step-${PLACES[ofLevel.id].art}-off`)}><span className="jr-glyph"><StepGlyph step={later} /></span></span>
+                      <span className="jr-object art" data-object={PLACES[ofLevel.id].art} style={artOf(`step-${PLACES[ofLevel.id].art}-off`)}><span className="jr-glyph"><StepGlyph step={later} /></span></span>
                       <span>{later.title[locale]}</span>
                     </Link>
                   </li>

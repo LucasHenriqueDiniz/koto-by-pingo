@@ -42,7 +42,7 @@ export function TopBar({ guardNav, hideOnPhone = false }: TopBarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-pg-line-2 bg-background ${hideOnPhone ? 'max-lg:hidden' : ''}`}
+      className={`app-topbar sticky top-0 z-40 border-b border-pg-line-2 bg-background ${hideOnPhone ? 'max-lg:hidden' : ''}`}
       data-testid="top-bar"
     >
       <div className="max-w-6xl mx-auto h-[var(--app-header-h)] px-[var(--pg-gutter)] lg:px-10 flex items-center">

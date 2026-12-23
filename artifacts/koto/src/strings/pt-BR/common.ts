@@ -7,6 +7,8 @@ export const common = {
   /** The same question when the session is stored as it goes: a mock exam. */
   confirmLeaveKeptSession:
     'Quer sair agora? Suas respostas ficam guardadas neste navegador, e você pode continuar de onde parou.',
+  /** The button that stops what moves by itself on a scene. */
+  motion: { stop: 'Parar o movimento do cenário', start: 'Voltar a mover o cenário' },
   nav: {
     home: 'Início',
     path: 'Trilha',

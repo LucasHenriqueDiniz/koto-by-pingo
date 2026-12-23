@@ -18,6 +18,8 @@ export const path: typeof source = {
     continue: 'Continue',
     start: 'Start',
     allDone: 'You have finished every step available. Keep reviewing with each level’s tools.',
+    /** Over the list of every step, by level. */
+    index: 'Every step',
     levelProgress: (done: number, total: number) => `${done} of ${total} steps`,
     toolsHeading: 'Tools for this level',
     again: 'Review',
@@ -33,6 +35,22 @@ export const path: typeof source = {
     levelLabel: (badge: string) => `Level ${badge}`,
     lessonLanguageNote:
       'Lesson texts and memory aids are written in Portuguese for now. The drills, examples and quizzes are in English.',
+  },
+  level: {
+    seoTitle: {
+      'nivel-0': 'Hiragana and katakana from zero: 14 steps',
+      'nivel-1': 'First sentences in Japanese: 11 lessons',
+      n5: 'JLPT N5 grammar: 14 lessons in order',
+      n4: 'JLPT N4 grammar: 14 lessons in order',
+      n3: 'JLPT N3 grammar: 15 lessons in order',
+      n2: 'JLPT N2 grammar: 16 lessons in order',
+      n1: 'JLPT N1 grammar: 16 lessons in order',
+    },
+    notFoundTitle: 'Level not found',
+    map: 'Map of the path',
+    others: 'Other places',
+    next: 'Next place',
+    previous: 'Previous place',
   },
   status: {
     done: 'Done',

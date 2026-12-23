@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "./styles/stage.css";
 @import "./styles/blocks.css";
-@import "./styles/journey.css";
+@import "./styles/trip.css";
 @plugin "@tailwindcss/typography";
 
 /* Tailwind scans every file here for class names; the Android project holds none. */
