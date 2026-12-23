@@ -92,8 +92,8 @@ export function GuidePage() {
         description={`Atualizado em ${formatGuideDate(guide.updatedAt)}`}
         crumbs={[{ label: t.common.nav.home, href: '/' }, { label: 'Guias', href: '/guias' }, { label: guide.title }]}
       />
-      {/* TODO(audit B1): author byline. The owner has not decided which identity to publish
-          (a person or a registered company), so no name goes here until that is settled. */}
+      {/* TODO(audit B1): author byline. /sobre names who makes the site, but a byline says who wrote
+          or checked this guide, so no name goes here until the owner has read it and signs it. */}
 
       <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
         <article className="pg-hub-main">
