@@ -262,7 +262,11 @@ export function LastCallSection() {
         <h2 id="landing-cta" className="pg-h2">{copy.title}</h2>
         <p className="pg-lead">{copy.subtitle}</p>
       </div>
-      <img src={LANDING_ASSETS.showing} alt={copy.imageAlt} width={640} height={640} loading="lazy" className="w-28 sm:w-40 lg:w-60 lg:row-span-2" />
+      <div className="relative [container-type:inline-size] w-28 sm:w-40 lg:w-60 lg:row-span-2">
+        <img src={LANDING_ASSETS.showing} alt={copy.imageAlt} width={640} height={640} loading="lazy" className="w-full h-auto" />
+        {/* The first step, on his board. */}
+        <span lang="ja" aria-hidden="true" className="absolute left-[55.6%] top-[33%] w-[28.8%] h-[25.6%] grid place-items-center font-japanese font-semibold text-[21cqw] leading-none text-[#17171b]">あ</span>
+      </div>
       <div className="max-lg:col-span-2 max-lg:mt-5 grid gap-3 justify-items-start">
         <Link href="/trilha" className="pg-btn pg-btn-primary pg-btn-xl max-sm:w-full">
           {copy.start}
