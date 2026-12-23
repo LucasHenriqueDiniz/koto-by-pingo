@@ -166,7 +166,7 @@ export function HomePage() {
       <section aria-labelledby="home-quick" className={`nb-column grid gap-4 content-start ${column}`}>
         <div className="flex flex-wrap items-baseline justify-between gap-x-6">
           <h2 id="home-quick" className="pg-section-title">{home.quickAccess}</h2>
-          <Link href="/kana" className="pg-link py-0! min-h-0!">{home.practiceKana}</Link>
+          <Link href="/kana" className="pg-link -my-2.5">{home.practiceKana}</Link>
         </div>
         <div className="grid grid-cols-2 gap-3">
           {QUICK_MODES.map(q => (

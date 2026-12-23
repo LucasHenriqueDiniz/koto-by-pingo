@@ -198,7 +198,7 @@ export function VocabularyLibraryPage() {
                   <li key={word.id} className="min-w-0 grid content-start gap-2" data-status={status}>
                     <span lang="ja" className="nb-word">
                       <span className="nb-word-glyph" style={{ '--chars': [...word.japanese].length } as CSSProperties}>{word.japanese}</span>
-                      <span className="text-[15px] lg:text-lg">{word.kana}</span>
+                      {word.kana !== word.japanese && <span className="text-[15px] lg:text-lg">{word.kana}</span>}
                     </span>
                     <span className="flex items-start justify-between gap-1">
                       <span className="min-w-0 pt-1">

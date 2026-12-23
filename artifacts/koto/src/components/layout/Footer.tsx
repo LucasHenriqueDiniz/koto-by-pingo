@@ -33,7 +33,7 @@ export function Footer() {
     { href: '/creditos', label: footer.credits, testId: 'creditos' },
   ];
 
-  const linkClass = 'inline-flex items-center gap-1.5 min-h-10 text-white hover:underline underline-offset-4';
+  const linkClass = 'inline-flex items-center gap-1.5 min-h-11 text-white hover:underline underline-offset-4';
   const headingClass = 'mb-1 font-hand text-[19px] tracking-normal text-white';
 
   return (

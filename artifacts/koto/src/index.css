@@ -1074,8 +1074,8 @@ html[data-ad-band] body::after {
 
   /* A word in its square, the reading running down the margin at its side, as in a school notebook. */
   .nb-word { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--pg-line-2); }
-  .nb-word > span:first-child { display: grid; place-items: center; border-right: 1px solid var(--pg-line-2); font-family: var(--app-font-japanese); font-weight: 600; line-height: 1; }
-  .nb-word > span:last-child { display: grid; place-items: center; min-width: 1.8em; padding: 4px 0; font-family: var(--app-font-japanese); font-weight: 600; letter-spacing: 0.08em; line-height: 1; writing-mode: vertical-rl; }
+  .nb-word > span:first-child { display: grid; place-items: center; font-family: var(--app-font-japanese); font-weight: 600; line-height: 1; }
+  .nb-word > span:nth-child(2) { display: grid; place-items: center; min-width: 1.8em; padding: 4px 0; border-left: 1px solid var(--pg-line-2); font-family: var(--app-font-japanese); font-weight: 600; letter-spacing: 0.08em; line-height: 1; writing-mode: vertical-rl; }
 
   /* In a grid of words: each as big as its square takes. */
   .nb-word-glyph { min-height: 104px; container-type: inline-size; font-size: 30px; }
@@ -1538,6 +1538,8 @@ html[data-ad-band] body::after {
 
   .pg-field input {
     flex: 1 1 auto;
+    align-self: stretch;
+    min-height: 44px;
     min-width: 0;
     border: 0;
     outline: none;

@@ -457,7 +457,7 @@ export function JlptStudyPage() {
                 <span className="nb-cell" aria-label={t.boxLabel(count, INTERVAL_DAYS[i + 1])} role="img">
                   <span className="nb-square nb-square-plain overflow-hidden">
                     <span className="absolute inset-x-0 bottom-0 bg-pg-red-wash border-t border-pg-red-line transition-[height] duration-500" style={{ height: count > 0 ? `${20 + (count / fullest) * 80}%` : 0 }} hidden={count === 0} />
-                    <span className={`relative font-hand text-[clamp(20px,5vw,30px)] leading-none ${count > 0 ? 'text-pg-red-ink' : 'text-(--pg-pencil)'}`}>{count}</span>
+                    <span className={`relative font-hand text-[clamp(20px,5vw,30px)] leading-none ${count > 0 ? 'text-pg-red-ink' : 'text-(--color-text-secondary)'}`}>{count}</span>
                   </span>
                   <span className="nb-reading">{t.days(INTERVAL_DAYS[i + 1])}</span>
                 </span>

@@ -139,10 +139,10 @@ export function GuidePage() {
           {guide.sources.length > 0 && (
             <section className="grid gap-3" aria-labelledby="guide-sources">
               <h2 id="guide-sources" className="text-[17px]! tracking-normal!">Fontes</h2>
-              <ul className="grid gap-2 text-[15px] leading-snug">
+              <ul className="grid text-[15px] leading-snug">
                 {guide.sources.map(source => (
                   <li key={source.href}>
-                    <a href={source.href} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-(--color-text-secondary) underline decoration-pg-line-2 underline-offset-4 hover:text-foreground hover:decoration-pg-red">
+                    <a href={source.href} target="_blank" rel="noopener noreferrer" className="inline-block py-3 text-(--color-text-secondary) underline decoration-pg-line-2 underline-offset-4 hover:text-foreground hover:decoration-pg-red">
                       {source.label}
                     </a>
                   </li>
