@@ -111,4 +111,5 @@ nothing else.
 
 In `scripts/art/`, with `kit.mjs` (`inked`, `path`, `line`) and the palette, never a file from outside. `node
 scripts/art/build.mjs` writes day and night to `public/art/` and lists what is over 9 KB packed: a tile stays under 2, a
-thing under 4, a scene under 30.
+thing under 4, a scene under 30. The desk and the wall go to `src/styles/tiles.css` instead, inside
+the stylesheet, because every page opens on them; nothing else should.

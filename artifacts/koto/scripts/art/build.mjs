@@ -67,17 +67,34 @@ for (const view of ['wide', 'narrow']) {
   for (const name of ORDER) pictures[`trip-${name}-${view}`] = (c, night) => { const made = trip(name, view, c, night); (spots[name] ??= {})[view] = made.spots; return made.picture; };
 }
 
+/**
+ * The desk and the wall are the first thing on every page: they go inside the stylesheet, so that no page waits for
+ * them on a plain colour.
+ */
+const INLINE = { 'desk-wood': '--k-wood', 'tile-wall': '--k-wall' };
+const inlined = { '': [], '-night': [] };
+const dataUri = picture => `url("data:image/svg+xml,${picture.replaceAll('"', "'").replace(/[%#<>\n]/g, encodeURIComponent)}")`;
+
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 let total = 0;
 for (const [name, draw] of Object.entries(pictures)) {
   for (const [suffix, colours] of [['', DAY], ['-night', NIGHT]]) {
     const picture = draw(colours, colours === NIGHT);
-    writeFileSync(`${OUT}${name}${suffix}.svg`, picture);
+    if (INLINE[name]) inlined[suffix].push(`  ${INLINE[name]}: ${dataUri(picture)};`);
+    else writeFileSync(`${OUT}${name}${suffix}.svg`, picture);
     const packed = gzipSync(picture).length;
     total += packed;
     if (!suffix && packed > 9000) console.log(name.padEnd(18), `${(picture.length / 1024).toFixed(0)} KB,`, `${(packed / 1024).toFixed(1)} KB packed`);
   }
 }
+writeFileSync(fileURLToPath(new URL('../../src/styles/tiles.css', import.meta.url)), `/* Written by scripts/art/build.mjs. Do not edit. */
+:root {
+${inlined[''].join('\n')}
+}
+.dark {
+${inlined['-night'].join('\n')}
+}
+`);
 writeFileSync(fileURLToPath(new URL('../../src/components/path/scenes.json', import.meta.url)), `${JSON.stringify(spots)}\n`);
 console.log(Object.keys(pictures).length, 'pictures,', (total / 1024).toFixed(0), 'KB packed, day and night');

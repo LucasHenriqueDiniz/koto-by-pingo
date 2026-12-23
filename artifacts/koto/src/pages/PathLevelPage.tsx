@@ -7,7 +7,8 @@ import { PlaceRoad } from '../components/path/PlaceRoad';
 import { GoOn, LEVELS, PlacesBar } from '../components/path/PlacesBar';
 import { PLACES } from '../components/path/places';
 import { usePathView } from '../components/path/usePathView';
-import { Art, artOf } from '../components/scene/Art';
+import { NARROW, WIDE } from '../components/path/scenes';
+import { Art, artOf, askFirst } from '../components/scene/Art';
 import { Drift, StillButton } from '../components/scene/Life';
 import { prepareOnApproach } from '../components/scene/travel';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
@@ -48,6 +49,9 @@ function Place({ level }: { level: PathLevel }) {
   useEffect(prepareOnApproach, []);
   const { art, falls } = PLACES[level.id];
   const at = LEVELS.indexOf(level);
+  askFirst([`far-${art}`, `near-${art}`]);
+  askFirst([`trip-${art}-narrow`], NARROW);
+  askFirst([`trip-${art}-wide`], WIDE);
   const done = view.doneIn(level);
 
   return (

@@ -22,10 +22,8 @@
 
   /* The materials: a colour while the picture comes, and the picture. */
   --k-wood-base: #df9d56;
-  --k-wood: url(/art/desk-wood.svg);
   --k-wood-edge: #f0b878;
   --k-wall-base: #17716b;
-  --k-wall: url(/art/tile-wall.svg);
   --k-cloth-base: #2a4797;
   --k-cloth: url(/art/tile-hemp.svg);
   --k-floor-base: #ddd396;
@@ -51,10 +49,8 @@
   --sc-wood: #8a5c3c;
   --sc-wood-dark: #63402f;
   --k-wood-base: #7c5444;
-  --k-wood: url(/art/desk-wood-night.svg);
   --k-wood-edge: #926653;
   --k-wall-base: #23406b;
-  --k-wall: url(/art/tile-wall-night.svg);
   --k-cloth-base: #1b2a5e;
   --k-cloth: url(/art/tile-hemp-night.svg);
   --k-floor-base: #575c58;

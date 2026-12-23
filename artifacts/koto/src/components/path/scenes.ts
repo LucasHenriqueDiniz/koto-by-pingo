@@ -28,3 +28,4 @@ export const sceneOf = (level: PathLevelId) => (scenes as unknown as Record<Plac
 
 /** The window from which the drawings for a computer are used (trip.css). */
 export const WIDE = '(min-width: 1180px)';
+export const NARROW = '(max-width: 1179.98px)';

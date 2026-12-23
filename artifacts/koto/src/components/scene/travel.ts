@@ -19,12 +19,15 @@ export function tripBetween(from: string, to: string): Trip | undefined {
   return undefined;
 }
 
+/** The window from which the drawings for a computer are used, as in path/scenes.ts, which brings too much to be read here. */
+const WIDE = '(min-width: 1180px)';
+
 const drawings = new Map<string, Promise<unknown>>();
 
 /** Fetches the drawings a place opens with, once each: without them the page would arrive as a plain field. */
 function prepare(index: number) {
   const { art } = PLACES[ORDER[index]];
-  const size = window.matchMedia('(min-width: 1180px)').matches ? 'wide' : 'narrow';
+  const size = window.matchMedia(WIDE).matches ? 'wide' : 'narrow';
   const night = document.documentElement.classList.contains('dark') ? '-night' : '';
   return Promise.all([`far-${art}`, `near-${art}`, `trip-${art}-${size}`, `step-${art}-on`, `step-${art}-off`].map(name => {
     const src = `/art/${name}${night}.svg`;

@@ -7,6 +7,8 @@ import { EndOfPageAd } from '../components/ads/AdSlot';
 import { GoOn, LEVELS } from '../components/path/PlacesBar';
 import { TripMap } from '../components/path/TripMap';
 import { usePathView } from '../components/path/usePathView';
+import { NARROW, WIDE } from '../components/path/scenes';
+import { askFirst } from '../components/scene/Art';
 import { prepareOnApproach } from '../components/scene/travel';
 import { levelHref, stepHref } from '../data/path';
 import { usePageSEO } from '../hooks/usePageSEO';
@@ -20,6 +22,8 @@ export function PathPage() {
   usePageSEO(t.page.seoTitle, t.page.seoDescription);
   const view = usePathView();
   useEffect(prepareOnApproach, []);
+  askFirst(['map-narrow'], NARROW);
+  askFirst(['map-wide'], WIDE);
 
   // /trilha#path-level-n5, from when the whole path was one page: that level has its own now.
   const [, navigate] = useLocation();
