@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, useCallback } from 'react';
 import type { Tone } from '../constants/tones';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { vocabulary, categories, categoryLabel } from '../data/vocabulary';
-import type { VocabularyTrainingMode, VocabularyWord } from '../types/vocabulary';
+import type { VocabularyTrainingMode } from '../types/vocabulary';
 import { FlashcardMode } from '../components/vocabulary/FlashcardMode';
 import { WordSelectionMode } from '../components/vocabulary/WordSelectionMode';
 import { MatchingPairsMode } from '../components/vocabulary/MatchingPairsMode';
@@ -13,18 +13,11 @@ import { SessionBar } from '../components/practice/SessionBar';
 import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '../components/ui/sheet';
 import { updatePageSEO } from '../utils/seo';
-import { shuffle } from '../utils/scoring';
-import {
-  getWeakWords,
-  getNeverSeenWords,
-  getMasteredWords,
-  getVocabStats,
-} from '../services/progress/progress.local';
+import { wordsInScope, type WordScope } from '../utils/words';
+import { getVocabStats } from '../services/progress/progress.local';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { useStrings } from '../contexts/LocaleContext';
-
-type FilterType = 'todos' | 'neverSeen' | 'weak' | 'mastered';
 
 /** The copy for each mode lives in the vocabulary catalogue, under train.modes[value]. */
 interface ModeMeta {
@@ -42,29 +35,12 @@ const MODE_CARDS: ModeMeta[] = [
   { value: 'word_selection', icon: 'spellcheck' },
 ];
 
-function getFilteredWords(filter: FilterType, category: string): VocabularyWord[] {
-  const weakIds = new Set(getWeakWords(100));
-  const neverIds = new Set(getNeverSeenWords());
-  const masteredIds = new Set(getMasteredWords());
-
-  let base = [...vocabulary];
-  if (category !== 'todos') base = base.filter(w => w.category === category);
-  if (filter === 'weak') base = base.filter(w => weakIds.has(w.id));
-  else if (filter === 'neverSeen') base = base.filter(w => neverIds.has(w.id));
-  else if (filter === 'mastered') base = base.filter(w => masteredIds.has(w.id));
-
-  if (base.length < 4 && filter !== 'todos') {
-    return shuffle([...vocabulary]).slice(0, Math.max(base.length, 8));
-  }
-  return base.length > 0 ? base : vocabulary;
-}
-
 export function VocabularyPage() {
   const t = useStrings().vocabulary;
   const train = t.train;
   const [mode, setMode] = useLocalStorage<VocabularyTrainingMode>('vocab_mode', 'flashcards');
   const [category, setCategory] = useState('todos');
-  const [filter, setFilter] = useState<FilterType>('todos');
+  const [filter, setFilter] = useState<WordScope>('todos');
   const [showTranslationHint, setShowTranslationHint] = useLocalStorage('vocab_hint', true);
   const [sessionCorrect, setSessionCorrect] = useState(0);
   const [sessionTotal, setSessionTotal] = useState(0);
@@ -79,9 +55,9 @@ export function VocabularyPage() {
     updatePageSEO(train.seoTitle, train.seoDescription);
   }, [train]);
 
-  // Kept while the scope stays the same: a new array on every render made the quiz modes reset the
-  // question the moment it was answered (their options are rebuilt when `words` changes).
-  const words = useMemo(() => getFilteredWords(filter, category), [filter, category]);
+  // Read when the scope changes and when a drill starts or ends, not on every answer: a word that stops
+  // being difficult stays in the drill that is running and is gone from the next one.
+  const words = useMemo(() => wordsInScope(filter, category), [filter, category, renderKey, inMode]);
   const stats = getVocabStats();
 
   const startMode = useCallback((m: VocabularyTrainingMode) => {
@@ -97,7 +73,7 @@ export function VocabularyPage() {
     setRenderKey(k => k + 1);
   }, []);
 
-  const handleFilterChange = useCallback((f: FilterType) => {
+  const handleFilterChange = useCallback((f: WordScope) => {
     setFilter(f);
     setRenderKey(k => k + 1);
   }, []);
@@ -122,8 +98,10 @@ export function VocabularyPage() {
   };
 
   const activeMeta = MODE_CARDS.find(m => m.value === mode);
+  // One pair alone cannot be matched wrong, so its answer would mean nothing.
+  const isTooFew = words.length < (mode === 'matching_pairs' ? 2 : 1);
 
-  const scopeOptions: { value: FilterType; label: string }[] = [
+  const scopeOptions: { value: WordScope; label: string }[] = [
     { value: 'todos', label: train.config.scopeAll(vocabulary.length) },
     { value: 'neverSeen', label: train.config.scopeNew(stats.neverSeen) },
     { value: 'weak', label: train.config.scopeWeak(stats.weak) },
@@ -246,8 +224,14 @@ export function VocabularyPage() {
             chips={[{ label: scopeLabel, tone: 'green' }, { label: train.wordCount(words.length) }]}
             title={modeTitle}
           />
-          {words.length === 0 ? (
-            <p className="pg-statement text-center text-(--color-text-secondary)">{train.noWords}</p>
+          {isTooFew ? (
+            <div className="pg-statement grid justify-items-center gap-4 text-center" data-testid="vocab-no-words">
+              <p className="font-bold text-(--color-text-secondary)">{words.length === 0 ? train.noWords : train.onlyOneWord}</p>
+              <button type="button" onClick={openConfig} className="pg-btn pg-btn-sky" data-testid="vocab-no-words-configure">
+                <MaterialIcon name="tune" size={18} />
+                {train.settings}
+              </button>
+            </div>
           ) : (
             renderMode()
           )}

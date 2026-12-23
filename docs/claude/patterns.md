@@ -95,12 +95,18 @@ Every kana mode takes `{ items, showRomajiHint? }`, every kanji mode `{ items }`
 `'kanji'`); it does not check answers. `registerResult` also saves the session, so a mode has nothing to do on
 the way out. `useKanaTrainer(items)` wraps it for the typing mode. Both take items, not a script name, and
 restart with a new list through `reset(newItems)` / `resetQueue(newItems)`.
+What a mode clears between rounds depends on `currentIndex`, not on the item: a queue of one brings the same item back.
 
 **A new kana mode** needs the `KanaTrainingMode` type, a component in the registry, an icon in `KANA_MODE_ICONS`, its copy
 under `kana.modes` in both catalogues, and an entry in the `KANA_MODES` array of `KanaModeSelector.tsx`. The compiler
 catches all of them except the last, which just leaves the mode out of the selector.
 
+Things on one screen that would read or sound the same (two "zu" tiles, お and を by ear) are two right answers with only one
+accepted. `pickDistinct` (`utils/rounds.ts`) picks a round or the wrong options without them.
+
 Vocabulary modes are the four in `VocabularyTrainingMode`, one component each in `components/vocabulary/`.
+They practise exactly the words of the filter (`wordsInScope`, `utils/words.ts`), which can be one or none, so a quiz takes
+its wrong options from the whole vocabulary.
 
 ### Practice screens
 

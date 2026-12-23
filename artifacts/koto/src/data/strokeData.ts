@@ -1,22 +1,18 @@
 const BASE = 'https://cdn.jsdelivr.net/gh/KanjiVG/kanjivg@master/kanji/';
 
+/** What is known for good: a character's strokes, or that KanjiVG has no file for it. */
 const cache = new Map<string, string[] | 'not-found'>();
 
-function toHex(character: string): string | null {
-  const cp = character.codePointAt(0);
-  return cp !== undefined ? cp.toString(16).padStart(5, '0') : null;
-}
-
-export async function fetchStrokes(character: string): Promise<string[]> {
-  const hex = toHex(character);
-  if (!hex) return [];
-
+async function fetchCharacter(character: string): Promise<string[]> {
+  const hex = character.codePointAt(0)!.toString(16).padStart(5, '0');
   const cached = cache.get(hex);
   if (cached !== undefined) return cached === 'not-found' ? [] : cached;
 
   try {
     const res = await fetch(`${BASE}${hex}.svg`);
-    if (!res.ok) { cache.set(hex, 'not-found'); return []; }
+    if (res.status === 404) cache.set(hex, 'not-found');
+    // Any other failure (no network, a server error) is of the moment: the next time asks again.
+    if (!res.ok) return [];
 
     const text = await res.text();
     const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
@@ -30,11 +26,18 @@ export async function fetchStrokes(character: string): Promise<string[]> {
       .map(p => p.getAttribute('d') ?? '')
       .filter(d => d.length > 0);
 
-    if (strokes.length === 0) { cache.set(hex, 'not-found'); return []; }
-    cache.set(hex, strokes);
+    if (strokes.length > 0) cache.set(hex, strokes);
     return strokes;
   } catch {
-    cache.set(hex, 'not-found');
     return [];
   }
+}
+
+/**
+ * The strokes of each character of the text, in writing order: one list for あ, two for きゃ, whose small
+ * ゃ has a file of its own. Empty when any of them is missing, because part of a kana is not the kana.
+ */
+export async function fetchStrokes(text: string): Promise<string[][]> {
+  const glyphs = await Promise.all([...text].map(fetchCharacter));
+  return glyphs.every(strokes => strokes.length > 0) ? glyphs : [];
 }

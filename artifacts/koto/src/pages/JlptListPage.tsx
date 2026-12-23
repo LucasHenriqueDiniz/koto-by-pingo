@@ -10,6 +10,7 @@ import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
 import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
 import { useJlptList } from '../hooks/useJlptList';
 import { meaningIn } from '../strings/locale';
+import { searchKey } from '../utils/search';
 import type { JlptKanji, JlptListData, JlptWord } from '../types/jlpt';
 
 type Tab = 'words' | 'kanji';
@@ -21,10 +22,6 @@ const MAX_WORDS_PER_KANJI = 3;
  * the list before its first render (main.tsx), so the visitor sees every word, never a loading line.
  */
 const PRERENDERED_WORDS = 200;
-
-function normalise(text: string): string {
-  return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-}
 
 function WordRow({ word }: { word: JlptWord }) {
   const speak = useSpeak();
@@ -102,12 +99,12 @@ function ListBody({ data }: { data: JlptListData }) {
   const [tab, setTab] = useState<Tab>('words');
   const [query, setQuery] = useState('');
 
-  const q = normalise(query.trim());
+  const q = searchKey(query.trim());
   const words = useMemo(
     () =>
       q
         ? data.words.filter((word) =>
-            [word.written, word.kana, word.romaji, meaningIn(word, locale)].some((field) => normalise(field).includes(q)),
+            [word.written, word.kana, word.romaji, meaningIn(word, locale)].some((field) => searchKey(field).includes(q)),
           )
         : data.words,
     [data.words, q, locale],
@@ -116,7 +113,7 @@ function ListBody({ data }: { data: JlptListData }) {
     () =>
       q
         ? data.kanji.filter((item) =>
-            [item.character, meaningIn(item, locale), ...item.onyomi, ...item.kunyomi].some((field) => normalise(field).includes(q)),
+            [item.character, meaningIn(item, locale), ...item.onyomi, ...item.kunyomi].some((field) => searchKey(field).includes(q)),
           )
         : data.kanji,
     [data.kanji, q, locale],

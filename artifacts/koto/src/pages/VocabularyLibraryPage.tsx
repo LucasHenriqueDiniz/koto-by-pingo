@@ -14,6 +14,7 @@ import type { WordProgressRecord } from '../services/progress/progress.types';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { useSpeak } from '../hooks/useSpeak';
 import { meaningIn } from '../strings/locale';
+import { searchKey } from '../utils/search';
 import { JLPT_LISTS } from '../data/jlptLists';
 import { LANDING_ASSETS } from '../constants/landingAssets';
 import type { Tone } from '../constants/tones';
@@ -83,16 +84,11 @@ export function VocabularyLibraryPage() {
   const newCount = levelWords.filter(w => statusOf(w, progressMap) === 'new').length;
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = searchKey(query.trim());
     return levelWords.filter(w => {
       if (category !== 'todas' && w.category !== category) return false;
       if (!q) return true;
-      return (
-        w.japanese.toLowerCase().includes(q) ||
-        w.kana.toLowerCase().includes(q) ||
-        w.romaji.toLowerCase().includes(q) ||
-        meaningIn(w, locale).toLowerCase().includes(q)
-      );
+      return [w.japanese, w.kana, w.romaji, meaningIn(w, locale)].some(field => searchKey(field).includes(q));
     });
   }, [levelWords, query, category, locale]);
 

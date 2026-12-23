@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
+import { meaningOptions } from '../../utils/words';
 import { recordWordAttempt } from '../../services/progress/progress.local';
 import { ChoiceList } from '../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../practice/AnswerBar';
@@ -13,12 +14,6 @@ interface TranslationQuizModeProps {
   onAttempt?: (correct: boolean) => void;
 }
 
-/** The answer plus three distractors; each option shows its meaning in the current locale and is checked by id. */
-function buildMeaningOptions(correct: VocabularyWord, pool: VocabularyWord[]): VocabularyWord[] {
-  const distractors = shuffle(pool.filter(w => w.id !== correct.id)).slice(0, 3);
-  return shuffle([correct, ...distractors]);
-}
-
 export function TranslationQuizMode({ words, onAttempt }: TranslationQuizModeProps) {
   const strings = useStrings();
   const t = strings.vocabulary;
@@ -26,9 +21,7 @@ export function TranslationQuizMode({ words, onAttempt }: TranslationQuizModePro
   const { locale } = useLocale();
   const [queue] = useState(() => shuffle([...words]));
   const [index, setIndex] = useState(0);
-  const [options, setOptions] = useState<VocabularyWord[]>(() =>
-    buildMeaningOptions(queue[0], words)
-  );
+  const [options, setOptions] = useState<VocabularyWord[]>(() => meaningOptions(queue[0], locale));
   const [selected, setSelected] = useState<string | null>(null);
   const [correct, setCorrect] = useState(0);
   const [total, setTotal] = useState(0);
@@ -37,9 +30,9 @@ export function TranslationQuizMode({ words, onAttempt }: TranslationQuizModePro
   const title = useFeedbackTitle(selected === null ? null : selected === current.id ? 'correct' : 'wrong', total);
 
   useEffect(() => {
-    setOptions(buildMeaningOptions(current, words));
+    setOptions(meaningOptions(current, locale));
     setSelected(null);
-  }, [index, current, words]);
+  }, [index, current]);
 
   const handleSelect = useCallback((optionId: string) => {
     if (selected) return;

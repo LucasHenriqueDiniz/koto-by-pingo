@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
+import { readingOptions } from '../../utils/words';
 import { recordWordAttempt } from '../../services/progress/progress.local';
 import { ChoiceList } from '../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../practice/AnswerBar';
@@ -14,13 +15,6 @@ interface WordSelectionModeProps {
   onAttempt?: (correct: boolean) => void;
 }
 
-function buildReadingOptions(correct: VocabularyWord, pool: VocabularyWord[]): string[] {
-  const distractors = shuffle(pool.filter(w => w.id !== correct.id))
-    .slice(0, 3)
-    .map(w => w.romaji);
-  return shuffle([correct.romaji, ...distractors]);
-}
-
 export function WordSelectionMode({ words, showTranslationHint, onAttempt }: WordSelectionModeProps) {
   const strings = useStrings();
   const t = strings.vocabulary;
@@ -28,7 +22,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
   const { locale } = useLocale();
   const [queue] = useState(() => shuffle([...words]));
   const [index, setIndex] = useState(0);
-  const [options, setOptions] = useState<string[]>(() => buildReadingOptions(queue[0], words));
+  const [options, setOptions] = useState<string[]>(() => readingOptions(queue[0]));
   const [selected, setSelected] = useState<string | null>(null);
   const [correct, setCorrect] = useState(0);
   const [total, setTotal] = useState(0);
@@ -37,9 +31,9 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
   const title = useFeedbackTitle(selected === null ? null : selected === current.romaji ? 'correct' : 'wrong', total);
 
   useEffect(() => {
-    setOptions(buildReadingOptions(current, words));
+    setOptions(readingOptions(current));
     setSelected(null);
-  }, [index, current, words]);
+  }, [index, current]);
 
   const handleSelect = useCallback((option: string) => {
     if (selected) return;
