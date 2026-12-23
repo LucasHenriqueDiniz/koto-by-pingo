@@ -25,7 +25,7 @@ export function GuidesPage() {
         title="Guias"
         description="Leituras curtas para entender o que você treina no Pingo Japonês."
         crumbs={[{ label: t.common.nav.home, href: '/' }, { label: 'Guias' }]}
-        art="writing"
+        art="showing"
       />
 
       <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">

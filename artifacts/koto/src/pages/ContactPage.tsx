@@ -9,7 +9,7 @@ export function ContactPage() {
   usePageSEO(contact.seoTitle, contact.seoDescription);
 
   return (
-    <EditorialPage title={contact.title} description={contact.intro} art="writing">
+    <EditorialPage title={contact.title} description={contact.intro} art="happy">
       <section className="pg-legal-section">
         <a href={`mailto:${CONTACT_EMAIL}`} className="pg-btn pg-btn-primary w-fit max-w-full no-underline! text-white!" data-testid="contact-email">
           <MaterialIcon name="mail" size={22} />
