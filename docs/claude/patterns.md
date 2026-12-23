@@ -32,7 +32,7 @@ should index it, add it to `public/sitemap.xml`, which also gets it prerendered.
 
 **A new guide** (`/guias/:slug`) is `src/data/guides/<slug>.ts` exporting a `Guide` (`src/types/guides.ts`), an entry in
 the `guides` array of `src/data/guides/index.ts`, and a sitemap line. Guides are pt-BR only. The author byline
-stays a TODO in `GuidePage.tsx` until the owner decides which identity to publish.
+stays a TODO in `GuidePage.tsx` until the owner reads the guide and signs it (`/sobre` already says who makes the site).
 
 Vocabulary, kanji and mock-exam questions: use the `learning-content` skill.
 

@@ -39,8 +39,8 @@ export function TermsPage() {
 
       <EditorialSection title="5. Propriedade intelectual">
         <p>
-          Todo o conteúdo, design, marca e mascote do Pingo Japonês são propriedade da Pingo Estudos.
-          Os caracteres japoneses e o sistema de escrita japonês são patrimônio cultural e não sujeitos
+          Todo o conteúdo, design, marca e mascote do Pingo Japonês são de Lucas Henrique Diniz
+          Ostroski, responsável pelo Pingo Estudos. Os caracteres japoneses e o sistema de escrita japonês são patrimônio cultural e não sujeitos
           a direitos exclusivos. O conteúdo pedagógico, questões e explanações são de autoria própria.
         </p>
       </EditorialSection>
