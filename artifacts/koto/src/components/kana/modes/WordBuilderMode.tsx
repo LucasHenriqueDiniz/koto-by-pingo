@@ -45,7 +45,7 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
     return filtered.length > 0 ? filtered : kanaWords;
   }, [ids]);
 
-  const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue<KanaWord>(availableWords);
+  const { current, currentIndex, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue<KanaWord>(availableWords);
 
   const [blocks, setBlocks] = useState<BlockItem[]>([]);
   const [selected, setSelected] = useState<BlockItem[]>([]);
@@ -64,7 +64,8 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
       setFeedback('idle');
       setHintShown(false);
     }
-  }, [current]);
+    // By the round, not the word: with one word in the queue the next round has the same one.
+  }, [current, currentIndex]);
 
   const handleBlockClick = useCallback((block: BlockItem) => {
     if (feedback !== 'idle') return;

@@ -3,25 +3,39 @@ import { allKana } from '../data/kana';
 import { pickDistinct } from './rounds';
 import { shuffle } from './scoring';
 
-export function normalizeRomaji(input: string): string {
-  return input.trim().toLowerCase();
+/**
+ * The other spellings the typing mode takes, besides the Hepburn romaji it shows: Kunrei-shiki and
+ * Nihon-shiki where they differ from it, and the ways to type ん. By the kana's id without its script,
+ * because じ and ぢ share a romaji but not a spelling: `di` is only ぢ.
+ */
+const OTHER_SPELLINGS: Record<string, string[]> = {
+  shi: ['si'],
+  chi: ['ti'],
+  tsu: ['tu'],
+  fu: ['hu'],
+  wo: ['o'],
+  n: ['nn', "n'"],
+  ji: ['zi'],
+  di: ['zi', 'di'],
+  du: ['du'],
+  sha: ['sya'],
+  shu: ['syu'],
+  sho: ['syo'],
+  cha: ['tya'],
+  chu: ['tyu'],
+  cho: ['tyo'],
+  ja: ['zya'],
+  ju: ['zyu'],
+  jo: ['zyo'],
+};
+
+/** Every spelling that is right for a kana, the one it shows first. */
+export function spellingsOf(kana: KanaItem): string[] {
+  return [kana.romaji, ...(OTHER_SPELLINGS[kana.id.replace(/^[hk]-/, '')] ?? [])];
 }
 
-export function checkAnswer(input: string, correctRomaji: string): boolean {
-  const normalized = normalizeRomaji(input);
-  const correct = normalizeRomaji(correctRomaji);
-  // Accept alternate spellings
-  const alternatives: Record<string, string[]> = {
-    'shi': ['si'],
-    'chi': ['ti'],
-    'tsu': ['tu'],
-    'fu': ['hu'],
-    'wo': ['o'],
-    'n': ['nn', 'n\''],
-  };
-  if (normalized === correct) return true;
-  const alts = alternatives[correct] || [];
-  return alts.includes(normalized);
+export function checkAnswer(input: string, kana: KanaItem): boolean {
+  return spellingsOf(kana).includes(input.trim().toLowerCase());
 }
 
 /** What a kana sounds like: its romaji, except that を is said just like お. */

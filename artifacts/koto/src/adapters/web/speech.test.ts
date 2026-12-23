@@ -13,9 +13,15 @@ class FakeUtterance {
 /** The browser's engine, with a voice list that can change after the page has loaded. */
 class FakeSynth {
   spoken: FakeUtterance[] = [];
+  speaking = false;
+  pending = false;
+  cancel = vi.fn();
   constructor(public langs: string[]) {}
   getVoices = () => this.langs.map(lang => ({ lang }));
-  speak = (utterance: FakeUtterance) => { this.spoken.push(utterance); };
+  speak = (utterance: FakeUtterance) => {
+    this.spoken.push(utterance);
+    this.speaking = true;
+  };
 }
 
 const speechWith = (synth: FakeSynth | undefined) => createWebSpeech(synth as unknown as SpeechSynthesis | undefined);
@@ -62,5 +68,38 @@ describe('speech on the site', () => {
     synth.langs = ['pt-BR'];
     expect(speak(speech)).toEqual(['unavailable', 'end']);
     expect(synth.spoken).toHaveLength(1);
+  });
+
+  it('stops the audio that is playing to play a new one', () => {
+    const synth = new FakeSynth(['ja-JP']);
+    const speech = speechWith(synth);
+    const first = speak(speech, 'あ');
+    expect(synth.cancel).not.toHaveBeenCalled();
+    const second = speak(speech, 'い');
+    expect(synth.cancel).toHaveBeenCalledTimes(1);
+    expect(synth.spoken.map(u => u.text)).toEqual(['あ', 'い']);
+    expect(first).toEqual(['start', 'end']);
+
+    // Chrome tells the cancelled one of its error, and others of its end, after the new one has started.
+    synth.spoken[0].onerror!();
+    synth.spoken[0].onend!();
+    expect(first).toEqual(['start', 'end']);
+    expect(second).toEqual(['start']);
+
+    synth.spoken[1].onend!();
+    expect(second).toEqual(['start', 'end']);
+  });
+
+  it('turns the old indicator off before the new one goes on', () => {
+    const synth = new FakeSynth(['ja-JP']);
+    const speech = speechWith(synth);
+    let speaking = false;
+    const callbacks = { onStart: () => { speaking = true; }, onEnd: () => { speaking = false; } };
+    speech.speak('あ', 1, callbacks);
+    speech.speak('い', 1, callbacks);
+    synth.spoken[0].onerror!();
+    expect(speaking).toBe(true);
+    synth.spoken[1].onend!();
+    expect(speaking).toBe(false);
   });
 });

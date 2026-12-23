@@ -26,7 +26,8 @@ export function TracingMode({ items }: TracingModeProps) {
 
   useEffect(() => {
     setHintRevealed(false);
-  }, [current]);
+    // By the round, not the character: with one in the queue the next round has the same one.
+  }, [currentIndex]);
 
   const handleRevealHint = useCallback(() => setHintRevealed(true), []);
 

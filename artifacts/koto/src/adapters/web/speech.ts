@@ -18,6 +18,9 @@ export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
     return voices.length === 0 || voices.some(isJapanese);
   };
 
+  /** Ends the audio of the last `speak`, for whoever asked for it. Does nothing once that audio is over. */
+  let endLast = () => {};
+
   return {
     isAvailable,
 
@@ -33,8 +36,20 @@ export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
       // With no Japanese voice listed yet, the browser picks one from `lang`.
       const voice = synth.getVoices().find(isJapanese);
       if (voice) utterance.voice = voice;
-      utterance.onend = () => onEnd?.();
-      utterance.onerror = () => onEnd?.();
+      let ended = false;
+      const end = () => {
+        if (ended) return;
+        ended = true;
+        onEnd?.();
+      };
+      utterance.onend = end;
+      utterance.onerror = end;
+
+      // A new audio takes the place of the one playing. The browser reports the cancelled one a moment
+      // later, when the new one has already started, so the old one ends here and that report is ignored.
+      endLast();
+      endLast = end;
+      if (synth.speaking || synth.pending) synth.cancel();
       onStart?.();
       synth.speak(utterance);
     },

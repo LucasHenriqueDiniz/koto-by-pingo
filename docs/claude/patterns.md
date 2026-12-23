@@ -95,6 +95,7 @@ Every kana mode takes `{ items, showRomajiHint? }`, every kanji mode `{ items }`
 `'kanji'`); it does not check answers. `registerResult` also saves the session, so a mode has nothing to do on
 the way out. `useKanaTrainer(items)` wraps it for the typing mode. Both take items, not a script name, and
 restart with a new list through `reset(newItems)` / `resetQueue(newItems)`.
+What a mode clears between rounds depends on `currentIndex`, not on the item: a queue of one brings the same item back.
 
 **A new kana mode** needs the `KanaTrainingMode` type, a component in the registry, an icon in `KANA_MODE_ICONS`, its copy
 under `kana.modes` in both catalogues, and an entry in the `KANA_MODES` array of `KanaModeSelector.tsx`. The compiler
