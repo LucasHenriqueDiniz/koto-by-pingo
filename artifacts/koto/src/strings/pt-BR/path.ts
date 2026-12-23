@@ -43,7 +43,7 @@ export const path = {
   step: {
     notFoundTitle: 'Passo não encontrado',
     notFoundText: 'Este passo não existe ou mudou de lugar.',
-    seoTitle: (title: string) => `${title} — Trilha`,
+    seoTitle: (title: string) => title,
     characters: 'Os kana deste passo',
     strokes: 'Ordem dos traços',
     strokesOf: (character: string) => `Ordem dos traços de ${character}`,

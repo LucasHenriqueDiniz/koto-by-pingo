@@ -15,7 +15,7 @@ export const vocabulary: typeof source = {
     adjetivos: 'Adjectives',
   },
   library: {
-    seoTitle: 'Vocabulary — Library',
+    seoTitle: 'Japanese vocabulary from N5 to N1',
     seoDescription:
       'Explore N5 Japanese vocabulary: search, filter by category and hear how each word is pronounced.',
     title: 'Vocabulary',

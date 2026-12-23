@@ -43,7 +43,7 @@ export const path: typeof source = {
   step: {
     notFoundTitle: 'Step not found',
     notFoundText: 'This step does not exist or has moved.',
-    seoTitle: (title: string) => `${title} — Path`,
+    seoTitle: (title: string) => title,
     characters: 'The kana in this step',
     strokes: 'Stroke order',
     strokesOf: (character: string) => `Stroke order of ${character}`,

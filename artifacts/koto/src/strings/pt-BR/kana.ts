@@ -125,8 +125,9 @@ export const kana = {
     nextWord: 'Próxima palavra',
   },
   hub: {
-    seoTitle: 'Kana',
-    seoDescription: 'Aprenda, treine e acompanhe seu progresso em hiragana e katakana.',
+    seoTitle: 'Hiragana e katakana: aprender e treinar',
+    seoDescription:
+      'Aprenda o hiragana e o katakana com a tabela completa, a ordem dos traços e 7 modos de treino. Grátis e sem conta.',
     title: 'Kana',
     description: 'Hiragana e katakana: aprenda, treine e acompanhe seu progresso.',
     configure: 'Configurar',
@@ -148,10 +149,10 @@ export const kana = {
     review: 'Revisar',
   },
   learn: {
-    seoTitle: 'Aprender Kana',
+    seoTitle: 'Tabela de hiragana e katakana com romaji',
     seoDescription:
-      'Tabela de referência de hiragana e katakana organizada por grupos e linhas, com exemplos de palavras.',
-    title: 'Aprender Kana',
+      'Tabela de hiragana e katakana por grupos e linhas, com romaji, ordem dos traços e exemplos de palavras.',
+    title: 'Tabela de hiragana e katakana',
     description: 'Consulte a tabela de hiragana e katakana organizada por grupos e linhas.',
     noItems: 'Nenhum caractere disponível para este filtro.',
     viewStrokeOrder: 'Ver ordem dos traços',

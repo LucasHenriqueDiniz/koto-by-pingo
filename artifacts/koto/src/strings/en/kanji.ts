@@ -21,6 +21,7 @@ export const kanji: typeof source = {
     onlyWeak: 'Tricky kanji only',
   },
   hub: {
+    seoTitle: 'JLPT N5 and N4 kanji: learn and practice',
     title: 'Kanji',
     description: 'Learn, practice and track your progress with N5 and N4 kanji.',
     settings: 'Settings',
@@ -40,7 +41,7 @@ export const kanji: typeof source = {
     review: 'Review',
   },
   learn: {
-    seoTitle: 'Learn kanji',
+    seoTitle: 'N5 and N4 kanji chart with meanings',
     seoDescription: 'Reference table of N5 and N4 kanji with readings, meanings and example words.',
     title: 'Learn kanji',
     description: 'Browse the kanji table by JLPT level, with readings, meanings and examples.',

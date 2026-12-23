@@ -24,9 +24,9 @@ export const vocabulary = {
     adjetivos: 'Adjetivos',
   },
   library: {
-    seoTitle: 'Vocabulário — Biblioteca',
+    seoTitle: 'Vocabulário japonês do N5 ao N1',
     seoDescription:
-      'Explore o vocabulário japonês N5: busque, filtre por categoria e ouça a pronúncia de cada palavra.',
+      'Palavras japonesas com leitura, significado em português e pronúncia, e as listas completas do JLPT, do N5 ao N1.',
     title: 'Vocabulário',
     description: 'Explore e ouça as palavras do seu caminho.',
     practiceCta: 'Treinar',

@@ -114,7 +114,7 @@ export const kana: typeof source = {
     nextWord: 'Next word',
   },
   hub: {
-    seoTitle: 'Kana',
+    seoTitle: 'Hiragana and katakana: learn and practice',
     seoDescription: 'Learn, practice and track your progress in hiragana and katakana.',
     title: 'Kana',
     description: 'Hiragana and katakana: learn, practice and track your progress.',
@@ -134,7 +134,7 @@ export const kana: typeof source = {
     review: 'Review',
   },
   learn: {
-    seoTitle: 'Learn kana',
+    seoTitle: 'Hiragana and katakana chart with romaji',
     seoDescription: 'A hiragana and katakana reference chart, organized by group and row, with example words.',
     title: 'Learn kana',
     description: 'Browse the hiragana and katakana chart, organized by group and row.',
