@@ -74,6 +74,7 @@ export function HomePage() {
   const statuses = useMemo(() => getPathStepStatuses(steps.map(s => s.step)), [steps]);
   const nextIndex = nextStepIndex(steps.map(s => s.step), statuses);
   const next = steps[nextIndex];
+  const untouched = steps.every(({ step }) => !statuses[step.id]?.done);
   const levelDone = next ? next.level.steps.filter(step => statuses[step.id]?.done).length : 0;
 
   const startQuick = (mode: KanaTrainingMode) => {
@@ -86,7 +87,7 @@ export function HomePage() {
   return (
     <>
       {next ? (
-        <ResumeStage idea={idea} entry={next} levelDone={levelDone} ahead={steps.slice(nextIndex + 1, nextIndex + 1 + STEPS_AHEAD)} />
+        <ResumeStage idea={idea} entry={next} levelDone={levelDone} untouched={untouched} ahead={steps.slice(nextIndex + 1, nextIndex + 1 + STEPS_AHEAD)} />
       ) : (
         <header className="bk-in pb-0!">
           <h1 className="pn text-4xl lg:text-5xl">{home.greeting}</h1>

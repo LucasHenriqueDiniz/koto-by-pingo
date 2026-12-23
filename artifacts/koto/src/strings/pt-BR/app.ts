@@ -16,6 +16,7 @@ export const app = {
     reviewTitle: 'Para revisar',
     reviewText: 'Os kana que você mais errou.',
     review: 'Revisar',
+    startEyebrow: 'Primeiro passo da trilha',
     resumeEyebrow: 'Continue de onde parou',
     resume: 'Continuar',
     /** Over the progress bar of the next step's level: "Kana: ler do zero · 3 de 12 passos". */

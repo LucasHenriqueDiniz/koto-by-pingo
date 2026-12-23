@@ -15,6 +15,7 @@ export const app: typeof source = {
     reviewTitle: 'To review',
     reviewText: 'The kana you missed the most.',
     review: 'Review',
+    startEyebrow: 'First step of the path',
     resumeEyebrow: 'Pick up where you left off',
     resume: 'Continue',
     levelOf: (level: string, progress: string) => `${level} · ${progress}`,
