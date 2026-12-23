@@ -97,7 +97,8 @@ export default function SamplesPage() {
           <div className="pg-statement"><p lang="ja" className="font-japanese text-4xl">学生</p></div>
           <ChoiceList legend="Qual é a leitura?" choices={[{ id: '1', label: 'gakusei' }, { id: '2', label: 'sensei' }, { id: '3', label: 'tomodachi' }, { id: '4', label: 'gakkou' }]} selectedId="2" correctId="1" onPick={() => undefined} />
           <div className="pg-explain"><p className="pg-explain-title">Explicação</p><p>学生 é estudante; 先生 é professor.</p></div>
-          <AnswerBar outcome="wrong" title="Quase!" message="A certa é gakusei."><button type="button" className="pg-btn pg-btn-danger">Próxima</button></AnswerBar>
+          {/* In its own box, or the bar would follow the bottom of the screen as it does in a drill. */}
+          <div><AnswerBar outcome="wrong" title="Quase!" message="A certa é gakusei."><button type="button" className="pg-btn pg-btn-danger">Próxima</button></AnswerBar></div>
           <div className="pg-tip"><Sticker pose="happy" /><div><p className="pg-tip-title">Dica do Pingo</p><p className="pg-tip-text">Um bilhete amarelo, com ele em pé na borda de baixo.</p></div></div>
         </Sheet>
       </Surface>

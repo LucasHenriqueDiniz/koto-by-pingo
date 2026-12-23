@@ -137,6 +137,8 @@
   .k-in > .pg-btn { width: auto; }
   .k-head h2 { font-size: clamp(28px, 3.7vw, 44px); line-height: 1.06; text-wrap: balance; }
   .k-head p { max-width: 60ch; margin-top: 7px; font-size: 18px; font-weight: 500; line-height: 1.4; }
+  /* Between two planks there is a dark line, and it may not cross the words. */
+  .k-on[data-on='wood'] .k-head:not(.k-sheet *) p { width: fit-content; background: var(--k-wood-base); box-shadow: 0 0 7px 5px var(--k-wood-base); }
   /* The last block of a page goes down to the footer, whose Pingo sits on its edge. */
   .k-on[data-last] > .k-in { padding-bottom: 150px; }
   main:has(.k-on[data-last]) + footer { margin-top: 0 !important; border-top: 5px solid var(--sc-ink); }
@@ -160,8 +162,24 @@
   .k-top-pingo > b { position: absolute; top: 21.5%; left: 57%; display: grid; place-items: center; width: 36%; height: 45%; color: #17171b; font-family: var(--app-font-japanese); font-size: 26cqw; font-weight: 600; line-height: 1; }
 
   /* The place where a lesson happens, with its name on the sign. */
-  .k-place { position: relative; z-index: 2; }
-  .k-place-view { height: clamp(178px, 21vw, 300px); background-position: 50% 64%; background-size: cover; }
+  .k-place { position: relative; z-index: 2; display: flow-root; }
+  .k-place::before { content: ''; display: block; height: clamp(178px, 21vw, 300px); }
+  /* The picture ends in one flat colour, and that ground goes on behind the sign down to the desk. */
+  .k-place-view { position: absolute; inset: 0; background-color: var(--land); background-position: 50% 0; background-size: max(100%, 780px) auto; }
+  .k-place[data-place='village'] { --land: #8fd05a; }
+  .k-place[data-place='gates'] { --land: #62b24a; }
+  .k-place[data-place='bamboos'] { --land: #b7dd74; }
+  .k-place[data-place='lake'] { --land: #3fa7e0; }
+  .k-place[data-place='castle'] { --land: #f0b44a; }
+  .k-place[data-place='city'] { --land: #2a2466; }
+  .k-place[data-place='summit'] { --land: #f3f8ff; }
+  .dark .k-place[data-place='village'] { --land: #2f6e57; }
+  .dark .k-place[data-place='gates'] { --land: #235649; }
+  .dark .k-place[data-place='bamboos'] { --land: #2a6150; }
+  .dark .k-place[data-place='lake'] { --land: #22508f; }
+  .dark .k-place[data-place='castle'] { --land: #6f4a56; }
+  .dark .k-place[data-place='city'] { --land: #2a2466; }
+  .dark .k-place[data-place='summit'] { --land: #5e72ae; }
   .k-place-crumbs { position: absolute; z-index: 2; top: 10px; left: max(12px, 50% - 35rem); max-width: calc(100% - 24px); padding: 3px 13px; border: 3px solid var(--sc-ink); border-radius: 12px; background: #fffdf6; color: #141829; }
   .k-place-crumbs :is(.pg-crumbs, .pg-crumbs a) { color: inherit; }
   .k-place > .k-place-sign { position: relative; bottom: auto; left: auto; width: min(100% - 24px, 70rem); margin: -52px auto -32px; }

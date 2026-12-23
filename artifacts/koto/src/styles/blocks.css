@@ -12,7 +12,7 @@
   .bk-in > * { width: 100%; }
 
   /* The start of the road. */
-  .bk-road-view { border-top: 5px solid var(--sc-ink); height: clamp(170px, 23vw, 420px); background-size: auto 100%; background-repeat: repeat-x; }
+  .bk-road-view { border-top: 5px solid var(--sc-ink); height: clamp(170px, 23vw, 420px); background-position: 50% 100%; background-size: cover; }
   .bk-road-ground { background-color: #8fd05a; background-size: 640px 560px; background-repeat: repeat; border-bottom: 5px solid var(--sc-ink); }
   .dark .bk-road-ground { background-color: #2f6e57; }
   .bk-road .bk-in { padding-top: 0; }
