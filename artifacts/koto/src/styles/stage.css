@@ -34,6 +34,10 @@
   .st-board .nb-tray > span { margin: 0 auto; padding: 0 2px; font-size: clamp(13px, 3.8vw, 15px); }
   .st-board .nb-tray button:first-child { gap: 5px; padding: 0 4px 0 9px; }
   .st-board .nb-tray button { min-width: 48px; min-height: 44px; color: hsl(var(--foreground)); }
+  @media (max-width: 380px) {
+    .st-board .nb-tray button { min-width: 44px; }
+    .st-board .nb-tray button:first-child { gap: 3px; padding: 0 2px 0 6px; font-size: 22px; }
+  }
   .st-go { display: flex; gap: 8px; min-height: 48px; margin-top: 8px; }
   .st-go .pg-btn { flex: 1; min-height: 44px; padding: 6px 12px; animation: st-pop 0.35s 0.35s both; }
   .st-go .pg-btn:not(.pg-btn-primary) { flex: none; }

@@ -379,6 +379,8 @@
     /* Between him and the desk there are the dividers, on the other side. */
     .k-top:has(+ .pg-dashnav) { z-index: 1; }
     .k-top:has(+ .pg-dashnav) .k-top-pingo { margin-bottom: -60px; }
+    /* Six dividers and his board fit side by side from here on. */
+    @media (max-width: 1199px) { .k-top:has(+ .pg-dashnav) .k-top-pingo[data-pose='showing'] { width: 210px; } }
     .k-place-pingo { right: 54px; width: 124px; }
     .k-place > .jr-sign { padding: 18px 24px 20px; }
     .k-place > .jr-sign h1 { font-size: clamp(30px, 2.9vw, 42px); }
