@@ -27,6 +27,14 @@ export function AboutPage() {
           para o exame JLPT, com sessões curtas e feedback imediato.
         </p>
       </EditorialSection>
+      <EditorialSection title="Quem faz">
+        <p>
+          O Pingo Japonês é feito e mantido por Lucas Henrique Diniz Ostroski, desenvolvedor, no Brasil. É um projeto
+          independente, sem escola de idiomas nem empresa por trás, e sem vínculo com os organizadores do JLPT. Os
+          outros projetos dele estão em <a href="https://lucashdo.com/">lucashdo.com</a>. As lições partem de
+          dicionários e listas abertas, com a origem de cada um em <Link href="/creditos">Créditos e licenças</Link>.
+        </p>
+      </EditorialSection>
       <EditorialSection title="A família Pingo">
         <p>
           O Pingo Japonês faz parte do <a href="https://pingoestudos.com/">Pingo</a>,

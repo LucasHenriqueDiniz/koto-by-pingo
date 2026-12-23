@@ -21,7 +21,8 @@ export function PrivacyPage() {
           Você usa o Pingo Japonês sem criar conta. Nesse caso, o seu progresso de estudo fica só no seu
           navegador. Se você decidir entrar com uma conta, pode enviar uma cópia do progresso para os nossos
           servidores. O site é hospedado na Cloudflare, carrega fontes do Google e pode exibir anúncios do
-          Google AdSense. Cada um desses serviços está descrito abaixo.
+          Google AdSense. Cada um desses serviços está descrito abaixo. O responsável pelos dados desta política
+          (o controlador, na LGPD) é Lucas Henrique Diniz Ostroski, que mantém o site.
         </p>
       </EditorialSection>
 
