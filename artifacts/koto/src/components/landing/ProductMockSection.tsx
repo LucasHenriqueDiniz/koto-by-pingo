@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
-import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { useStrings } from '@/contexts/LocaleContext';
 import type { Strings } from '@/strings';
 
 type DemoModeId = keyof Strings['landing']['lessonDemo']['modes'];
 
-const demoModes: { id: DemoModeId; icon: string }[] = [
+const demoModes: { id: DemoModeId; icon: MaterialIconName }[] = [
   { id: 'quiz', icon: 'quiz' },
   { id: 'typing', icon: 'edit' },
   { id: 'listening', icon: 'headphones' },

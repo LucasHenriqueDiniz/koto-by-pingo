@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { useStudyProgress } from '../hooks/useStudyProgress';
 import { PageHeader } from '../components/ui/PageHeader';
-import { MaterialIcon } from '../components/ui/MaterialIcon';
+import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { WeeklyActivityChart } from '../components/progress/WeeklyActivityChart';
 import { AdSlot } from '../components/ads/AdSlot';
 import { SyncProgressBanner } from '../components/ui/SyncProgressBanner';
@@ -370,7 +370,7 @@ export function DashboardPage() {
 }
 
 /** A number of the progress page: an icon in its tone, the value, what it counts and a note. */
-function ProgressStat({ tone, icon, value, of, label, note }: { tone: Tone; icon: string; value: number; of: string; label: string; note: string }) {
+function ProgressStat({ tone, icon, value, of, label, note }: { tone: Tone; icon: MaterialIconName; value: number; of: string; label: string; note: string }) {
   return (
     <div className="pg-card p-4 grid gap-1 content-start" data-tone={tone}>
       <span className="pg-icon-box size-10 rounded-xl">

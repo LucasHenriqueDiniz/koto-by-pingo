@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
-import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { useStrings } from '@/contexts/LocaleContext';
 import type { Strings } from '@/strings';
 
 type StepId = keyof Strings['landing']['howItWorks']['steps'];
 
-const steps: { id: StepId; number: string; icon: string }[] = [
+const steps: { id: StepId; number: string; icon: MaterialIconName }[] = [
   { id: 'choosePath', number: '1', icon: 'checklist' },
   { id: 'practice', number: '2', icon: 'flash_on' },
   { id: 'comeBack', number: '3', icon: 'trending_up' },

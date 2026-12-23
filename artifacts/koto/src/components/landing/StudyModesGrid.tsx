@@ -1,11 +1,11 @@
-import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { Card, CardContent } from '@/components/ui/card';
 import { useStrings } from '@/contexts/LocaleContext';
 import type { Strings } from '@/strings';
 
 export interface StudyMode {
   id: keyof Strings['landing']['studyModes'];
-  icon: string;
+  icon: MaterialIconName;
 }
 
 const modes: StudyMode[] = [
