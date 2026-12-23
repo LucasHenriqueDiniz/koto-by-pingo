@@ -190,6 +190,9 @@
   /* The red notebook, open on the tool of the page. */
   .k-notebook { position: relative; padding: 14px 12px 18px; border: 3px solid var(--sc-ink); border-radius: 9px; background: var(--sc-paper); box-shadow: 0 0 0 5px var(--pg-cover), 0 0 0 8px var(--sc-ink), 7px 12px 0 7px rgb(20 24 41 / 0.2); }
 
+  /* What opens over the page is the notebook too, brought closer. */
+  .k-dialog.k-dialog { border: 3px solid var(--sc-ink) !important; border-radius: 9px; background: var(--sc-paper) !important; box-shadow: 0 0 0 5px var(--pg-cover), 0 0 0 8px var(--sc-ink), 0 22px 50px rgb(20 24 41 / 0.45) !important; }
+
   /* ---------- what is pressed ---------- */
   /* Every button of a page in the standard: ink around it, and an edge that sinks. */
   :is(.k-on, .k-page) .pg-btn { border: 3px solid var(--sc-ink); border-radius: 14px; --btn-edge: var(--sc-ink); }

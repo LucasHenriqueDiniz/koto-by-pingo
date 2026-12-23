@@ -8,8 +8,8 @@ interface PageTopProps {
   crumbs: Crumb[];
   title: string;
   lead?: string;
-  /** Pingo standing on the edge of the desk, in the pose of what the page is for. */
-  pose: PoseName;
+  /** Pingo standing on the edge of the desk, in the pose of what the page is for; none when the page below shows him. */
+  pose?: PoseName;
   /** What he shows on his board (the `showing` pose). */
   board?: string;
   /** The buttons or labels under the title. */
@@ -27,10 +27,12 @@ export function PageTop({ crumbs, title, lead, pose, board, children }: PageTopP
           {lead && <p>{lead}</p>}
           {children && <div className="k-top-actions">{children}</div>}
         </div>
-        <span className="k-top-pingo" aria-hidden="true" data-pose={pose}>
-          <Pose pose={pose} className="w-full" />
-          {board && <b lang="ja">{board}</b>}
-        </span>
+        {pose && (
+          <span className="k-top-pingo" aria-hidden="true" data-pose={pose}>
+            <Pose pose={pose} className="w-full" />
+            {board && <b lang="ja">{board}</b>}
+          </span>
+        )}
       </div>
     </header>
   );

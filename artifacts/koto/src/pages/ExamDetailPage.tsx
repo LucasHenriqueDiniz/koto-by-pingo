@@ -18,6 +18,7 @@ import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../componen
 import { ChoiceList } from '../components/practice/ChoiceList';
 import { AnswerBar, NextButton, type AnswerOutcome } from '../components/practice/AnswerBar';
 import { Sticker } from '../components/practice/Sticker';
+import { Pose } from '../components/ui/Pose';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { accuracyTone } from '../constants/tones';
 import type { Locale } from '../strings/locale';
@@ -419,14 +420,15 @@ function ExamView({ exam }: { exam: Exam }) {
           { label: exam.level, href: `/simulados/${exam.slug}`, onClick: closeResult },
           { label: results.title },
         ]}
-        pose="writing"
       />
       <Surface on="wood" last>
         <div className="k-lesson">
           <div className="k-lesson-main">
-            {/* The score in red pen, with Pingo glad or sad. */}
+            {/* The score in red pen, with Pingo glad or back to studying. */}
             <Sheet as="section" tape="red" className="grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-9 items-center" data-testid="exam-score">
-              <Sticker pose={accuracy >= 60 ? 'celebrate' : 'crying'} eager className="w-36 lg:w-52 h-auto max-sm:mx-auto" />
+              {accuracy >= 60
+                ? <Sticker pose="celebrate" eager className="w-36 lg:w-52 h-auto max-sm:mx-auto" />
+                : <span aria-hidden="true" className="w-36 lg:w-52 max-sm:mx-auto"><Pose pose="writing" className="w-full" /></span>}
               <div className="grid gap-4">
                 <div>
                   <p className="text-(--color-text-secondary)">{results.scoreLabel(exam.level)}</p>

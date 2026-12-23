@@ -25,7 +25,7 @@ export function KanaDialog({ kana, onClose, onWritten, marks }: KanaDialogProps)
   const [strokes, setStrokes] = useState(false);
   return (
     <Dialog open={!!kana} onOpenChange={open => { if (!open) { setStrokes(false); onClose(); } }}>
-      <DialogContent className="max-w-md gap-1" data-testid="kana-dialog">
+      <DialogContent className="k-dialog sc-paper max-w-md gap-1" data-testid="kana-dialog">
         <DialogHeader className="pr-12 text-left space-y-0">
           <DialogTitle className="flex items-baseline gap-2.5 text-[17px]">
             <span lang="ja" className="font-japanese text-[34px] leading-none">{kana?.character}</span>

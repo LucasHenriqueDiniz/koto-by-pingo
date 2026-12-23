@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
+import { Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { Stamp } from '../components/notebook/Stamp';
 import { EndOfPageAd } from '../components/ads/AdSlot';
@@ -48,11 +49,13 @@ export function PathPage() {
       </TripMap>
       <GoOn view={view} place="foot" />
 
-      <section className="mp-index" aria-labelledby="path-index">
-        <h2 id="path-index" className="pn">{t.page.index}</h2>
-        <p>{t.page.intro}</p>
-        {t.page.lessonLanguageNote && <p>{t.page.lessonLanguageNote}</p>}
-        <div>
+      <Surface on="wood" labelledBy="path-index" last className="mp-index">
+        <Sheet className="mp-index-note" tape="gold">
+          <h2 id="path-index" className="pn">{t.page.index}</h2>
+          <p>{t.page.intro}</p>
+          {t.page.lessonLanguageNote && <p>{t.page.lessonLanguageNote}</p>}
+        </Sheet>
+        <div className="mp-levels">
           {LEVELS.map(level => (
             <details key={level.id} open={view.next?.level.id === level.id || undefined}>
               <summary>
@@ -77,7 +80,7 @@ export function PathPage() {
           ))}
         </div>
         <EndOfPageAd />
-      </section>
+      </Surface>
     </>
   );
 }

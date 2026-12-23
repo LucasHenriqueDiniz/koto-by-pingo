@@ -91,11 +91,11 @@
   .mp-boat + .mp-boat { top: calc(1260 * var(--u)); left: calc(330 * var(--u)); animation-delay: -2s; }
   .mp-still { position: absolute; z-index: 6; top: 12px; right: 14px; }
 
-  .mp-index { max-width: 72rem; margin: 0 auto; padding: 34px var(--pg-gutter) 48px; }
-  .mp-index > h2 { font-size: clamp(27px, 7vw, 38px); }
-  .mp-index > p { max-width: 68ch; margin-top: 6px; color: hsl(var(--text-secondary)); }
-  .mp-index > div:not(:empty) { display: grid; align-items: start; gap: 14px; margin-top: 20px; }
-  .mp-index details { border: 3px solid var(--sc-ink); border-radius: 16px; background: var(--sc-paper); color: #141829; overflow: hidden; }
+  .mp-index-note { max-width: 640px; }
+  .mp-index-note h2 { font-size: clamp(27px, 3.4vw, 40px); line-height: 1.06; }
+  .mp-index-note p { margin-top: 6px; font-size: 17px; line-height: 1.4; }
+  .mp-levels { display: grid; align-items: start; gap: 16px 14px; }
+  .mp-index details { border: 3px solid var(--sc-ink); border-radius: 14px; background: var(--sc-paper); box-shadow: 0 5px 0 var(--sc-ink); color: #141829; overflow: hidden; }
   .mp-index summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 9px 12px 9px 9px; cursor: pointer; list-style: none; }
   .mp-index summary::-webkit-details-marker { display: none; }
   .mp-index summary .jr-badge { min-width: 46px; height: 46px; border-width: 3px; border-radius: 13px; font-size: 20px; }
@@ -127,7 +127,7 @@
   .jr-bar > p b { font-size: 20px; }
   .jr-bar > p span { display: none; }
 
-  .pl { --soil: #a7de6e; }
+  .pl { --soil: #a7de6e; isolation: isolate; }
   .pl[data-place='gates'] { --soil: #7cc25c; }
   .pl[data-place='bamboos'] { --soil: #cbea86; }
   .pl[data-place='lake'] { --soil: #6cc4f0; }
@@ -189,8 +189,8 @@
   .pl-party i:nth-child(3n) { background: #ffc83a; }
   .pl-party i:nth-child(3n + 1) { background: #6db6f0; }
 
-  .pl-after { position: relative; z-index: 6; padding: 26px var(--pg-gutter) 48px; background: hsl(var(--background)); border-top: 5px solid var(--sc-ink); }
-  .pl-after > * { max-width: 66rem; margin-inline: auto; }
+  /* Over the leaves in the air. */
+  .pl-after { z-index: 6; }
   .pl-others { display: grid; gap: 14px; }
   .pl-other { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border: 4px solid var(--sc-ink); border-radius: 18px; background: var(--sc-paper); box-shadow: 0 5px 0 var(--sc-ink); color: #141829; }
   .pl-other-mark { width: 100%; aspect-ratio: 300 / 236; }
@@ -200,15 +200,17 @@
   .pl-other:active { translate: 0 3px; box-shadow: 0 2px 0 var(--sc-ink); }
   .pl-other[data-way='previous'] { grid-template-columns: 76px minmax(0, 1fr) auto; }
   .pl-other[data-way='previous'] strong { font-size: 18px; }
-  .pl-tools { margin-top: 26px; }
+  .pl-tools { width: fit-content !important; padding-right: 34px; }
 
   /* ---------- the button that is always there ---------- */
   .jr-go .pg-btn { justify-content: space-between; border: 3px solid var(--sc-ink); --btn-edge: var(--sc-ink); text-align: left; }
   .jr-go .pg-btn > span:first-child { display: grid; min-width: 0; }
   .jr-go small { overflow: hidden; font-size: 14.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
   .jr-go-bar { display: none; }
-  .jr-go-foot { position: sticky; z-index: 15; bottom: calc(var(--app-tabbar-h) + 10px); height: 0; }
-  .jr-go-foot .pg-btn { position: absolute; right: 12px; bottom: 0; left: 12px; min-height: 60px; padding: 7px 18px; border-radius: 18px; font-size: 19px; }
+  /* It follows the road and then stays behind on the desk, over nothing. */
+  .jr-go-foot { position: sticky; z-index: 15; bottom: calc(var(--app-tabbar-h) + 10px); height: 94px; margin-bottom: -94px; pointer-events: none; }
+  .jr-go-foot + .k-on > .k-in { padding-top: 124px; }
+  .jr-go-foot .pg-btn { position: absolute; pointer-events: auto; right: 12px; bottom: 0; left: 12px; min-height: 60px; padding: 7px 18px; border-radius: 18px; font-size: 19px; }
 
   /* ---------- what moves by itself: always a transform or an opacity ---------- */
   .life-drift { position: sticky; z-index: 5; top: 0; height: 0; pointer-events: none; }
@@ -247,11 +249,14 @@
     .jr-bar > p b { font-size: 26px; }
     .jr-bar > p span { display: block; }
     .jr-go-foot { display: none; }
+    .jr-go-foot + .k-on > .k-in { padding-top: 72px; }
     .jr-go-bar { display: block; flex: none; }
     .jr-go-bar .pg-btn { width: 290px; min-height: 54px; padding: 5px 16px; border-radius: 14px; font-size: 17px; }
     .mp-head .jr-go { display: block; width: min(100%, 400px); margin: 8px 0 6px; }
     .mp-head .jr-go .pg-btn { width: 100%; min-height: 66px; padding: 8px 20px; border-radius: 18px; font-size: 21px; }
-    .mp-index > div:not(:empty) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mp-levels { display: block; columns: 2; column-gap: 14px; }
+    /* The edge is a border here: a shadow would spill from one column into the next. */
+    .mp-levels details { display: inline-block; width: 100%; margin-bottom: 14px; border-bottom-width: 8px; box-shadow: none; vertical-align: top; }
   }
 
   @media (min-width: 1180px) {
@@ -296,7 +301,7 @@
 
     .pl-lamp { width: calc(104 * var(--u)); }
     .pl-step[data-state='current'] .pl-lamp { width: calc(120 * var(--u)); }
-    .pl-name, .pl-step[data-side='right'] .pl-name { top: calc(32 * var(--u)); right: auto; left: 0; width: calc(214 * var(--u)); font-size: max(14.5px, calc(15.5 * var(--u))); text-align: center; translate: -50%; }
+    .pl-name, .pl-step[data-side='right'] .pl-name { top: calc(100% + 38 * var(--u)); right: auto; left: 50%; width: calc(214 * var(--u)); font-size: max(14.5px, calc(15.5 * var(--u))); text-align: center; translate: -50%; }
     .pl-name .jr-here { justify-self: center; margin: -22px 0 2px; }
     .pl-gate { width: calc(290 * var(--u)); }
     .life-koi { width: calc(84 * var(--u)); }

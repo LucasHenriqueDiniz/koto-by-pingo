@@ -1,5 +1,6 @@
 import { Link, useParams } from 'wouter';
 import { EndOfPageAd } from '../components/ads/AdSlot';
+import { Sheet, Surface } from '../components/kit';
 import { LevelTools } from '../components/path/LevelTools';
 import { PlaceRoad } from '../components/path/PlaceRoad';
 import { GoOn, LEVELS, PlacesBar } from '../components/path/PlacesBar';
@@ -76,15 +77,15 @@ function Place({ level }: { level: PathLevel }) {
       <PlaceRoad level={level} view={view} />
       <GoOn view={view} place="foot" />
 
-      <section className="pl-after">
+      <Surface on="wood" last className="pl-after">
         <nav aria-label={t.level.others} className="pl-others">
           {LEVELS[at + 1] && <Neighbour level={LEVELS[at + 1]} way="next" ready={done === level.steps.length} />}
           {LEVELS[at - 1] && <Neighbour level={LEVELS[at - 1]} way="previous" />}
         </nav>
-        {level.tools.length > 0 && <div className="pl-tools"><LevelTools level={level} /></div>}
-        {t.page.lessonLanguageNote && <p className="max-w-[68ch] mt-6">{t.page.lessonLanguageNote}</p>}
+        {level.tools.length > 0 && <Sheet className="pl-tools"><LevelTools level={level} /></Sheet>}
+        {t.page.lessonLanguageNote && <Sheet className="max-w-[68ch]"><p>{t.page.lessonLanguageNote}</p></Sheet>}
         <EndOfPageAd />
-      </section>
+      </Surface>
     </div>
   );
 }

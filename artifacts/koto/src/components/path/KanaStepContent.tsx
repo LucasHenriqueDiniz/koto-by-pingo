@@ -185,7 +185,7 @@ export function KanaStepContent({ step, mode, onModeChange, onProgress, revision
       )}
 
       <Dialog open={!!strokeItem} onOpenChange={open => !open && setStrokeItem(null)}>
-        <DialogContent>
+        <DialogContent className="k-dialog sc-paper">
           <DialogHeader>
             <DialogTitle>{strokeItem ? t.strokesOf(strokeItem.character) : t.strokes}</DialogTitle>
             <DialogDescription>{t.strokesHint}</DialogDescription>
