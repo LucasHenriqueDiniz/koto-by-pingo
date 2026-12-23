@@ -61,7 +61,7 @@
   .st-title { grid-column: 1 / -1; padding: 0 4px; color: var(--sc-ink); font-size: clamp(25px, 7.1vw, 44px); line-height: 1.06; text-wrap: balance; }
   .dark .st-title { color: #fff; }
 
-  .st-board { grid-area: 2 / 1 / 4 / 2; position: relative; margin-top: 40px; padding: 8px; border: 3px solid var(--sc-ink); border-radius: 6px 6px 12px 12px; background: linear-gradient(var(--sc-wood), var(--sc-wood) 60%, var(--sc-wood-dark)); }
+  .st-board { grid-area: 2 / 1 / 4 / 2; position: relative; align-self: start; margin-top: calc(15.6% + 3px); padding: 8px; border: 3px solid var(--sc-ink); border-radius: 6px 6px 12px 12px; background: linear-gradient(var(--sc-wood), var(--sc-wood) 60%, var(--sc-wood-dark)); }
   .st-board::before, .st-board::after { content: ''; position: absolute; z-index: -1; top: 100%; width: 16px; height: 26px; margin-top: -4px; border: 3px solid var(--sc-ink); background: var(--sc-wood-dark); }
   .st-board::before { left: 14px; }
   .st-board::after { right: 14px; }
@@ -111,7 +111,7 @@
   .st-book { display: flex; flex-direction: column; }
   /* On a phone the notebook opens on its first rows; the rest is one tap away. */
   .st-fold { container-type: inline-size; }
-  .st-fold:not([data-whole]) > div { max-height: calc(var(--rows) * (20cqw + 24px) + 2px); overflow: hidden; }
+  .st-fold:not([data-whole]) > div { max-height: calc(var(--rows) * (20cqw + 24px) - 1px); overflow: hidden; }
   .st-fold > button { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 46px; border: 1px solid var(--pg-line-2); border-top: 0; background: var(--pg-ice); color: hsl(var(--foreground)); font-weight: 700; cursor: pointer; }
   .st-fold[data-whole] > button { display: none; }
   .st-book-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-top: 14px; }
@@ -194,7 +194,11 @@
     .st-roof { right: calc(var(--u) * -42); bottom: calc(100% - var(--u) * 12); left: calc(var(--u) * -42); }
     .st-board .nb-paper, .st-board .nb-tray { border-width: calc(var(--u) * 4); }
     .st-board .nb-tray, .st-go { min-height: calc(var(--u) * 56); margin-top: calc(var(--u) * 12); }
-    .st-go .pg-btn { font-size: 18px; }
+    .st .pg-btn { min-height: max(46px, calc(var(--u) * 50)); font-size: max(16px, calc(var(--u) * 17)); }
+    .st-go .pg-btn { min-height: calc(var(--u) * 52); }
+    .st-book-head > p, .st-book-foot ul, .st-board .nb-tray > span { font-size: max(14px, calc(var(--u) * 15)); }
+    .st-book-foot > .pg-link { font-size: max(16px, calc(var(--u) * 16)); }
+    .st-board .nb-tray button:first-child { font-size: calc(var(--u) * 26); }
 
     .st-pingo { bottom: calc(var(--u) * 48); left: calc(var(--u) * 460); width: calc(var(--u) * 352); }
     .st-say { top: calc(var(--u) * 106); left: calc(var(--u) * 492); display: grid; place-content: center; width: calc(var(--u) * 288); min-height: calc(var(--u) * 108); padding: calc(var(--u) * 12) calc(var(--u) * 18); border-width: 4px; border-radius: calc(var(--u) * 26); font-size: max(16px, calc(var(--u) * 20)); text-align: center; }

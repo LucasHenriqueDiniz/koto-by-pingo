@@ -16,6 +16,8 @@
   .dark .bk[data-tone='sun'] { background: #4a3413; }
   .dark .bk[data-tone='leaf'] { background: #1b3d33; }
   .dark .bk[data-tone='blossom'] { background: #45233a; }
+  /* Off the screen, a block waits: its drawings are only fetched when it comes near. */
+  .bk, .bk-road, .bk-last { content-visibility: auto; contain-intrinsic-size: auto 720px; }
   .bk-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; justify-items: start; max-width: 72rem; margin: 0 auto; padding: 44px var(--pg-gutter) 52px; }
   .bk-in > * { width: 100%; }
   .bk-in > .pg-btn { width: auto; }

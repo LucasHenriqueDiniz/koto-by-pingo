@@ -85,6 +85,7 @@
   .jr-glyph .nb-glyph[style] { scale: 1.05; }
   [data-place='city'] .jr-glyph .nb-glyph { color: #fff; }
   [data-place='castle'] .jr-glyph { top: 25.5%; }
+  [data-place='summit'] .jr-glyph { top: 32%; }
   .jr-step[data-state='ahead'] .jr-glyph { opacity: 0.78; }
   .jr-tick { position: absolute; right: -4px; bottom: 6px; display: grid; place-items: center; width: 32px; height: 32px; border: 3px solid var(--sc-ink); border-radius: 50%; background: #1c7a45; color: #fff; }
 
@@ -131,6 +132,7 @@
   @media (min-width: 700px) {
     .jr-name { width: 250px; }
     .jr-step[data-state='current'] .jr-name { width: 270px; }
+    .jr-go-foot .pg-btn { right: 18px; left: auto; width: 380px; }
   }
 
   @media (min-width: 1024px) {
