@@ -190,7 +190,7 @@ export function VocabularyPage() {
         <PracticeLayout
           aside={
             <>
-              <SessionCard heading={scopeLabel} label={scoreLabel}>
+              <SessionCard heading={scopeLabel} label={train.wordCount(words.length)}>
                 <button type="button" onClick={() => setInMode(false)} className="pg-btn" data-testid="vocab-back-to-modes">
                   <MaterialIcon name="arrow_back" size={18} />
                   {train.exit}

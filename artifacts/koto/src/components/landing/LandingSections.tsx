@@ -177,7 +177,7 @@ export function HowSection() {
   const copy = useStrings().landing;
   const states = useStrings().notebook.table.states;
   return (
-    <section id="how-works" aria-labelledby="landing-how" className="grid gap-7">
+    <section id="how-works" aria-labelledby="landing-how" className="grid gap-7 scroll-mt-20">
       <div className="grid gap-1.5">
         <h2 id="landing-how" className="pg-h2">{copy.howItWorks.title}</h2>
         <p className="text-(--color-text-secondary)">{copy.howItWorks.subtitle}</p>

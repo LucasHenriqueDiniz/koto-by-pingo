@@ -15,6 +15,7 @@ export const landing: typeof source = {
     subtitle:
       'Start with hiragana, katakana and N5 vocabulary through quick lessons, visual progress and Pingo by your side.',
     start: 'Start now',
+    seeHowItWorks: 'See how it works',
     imageAlt: 'Pingo cheering with open wings',
     stripLabel: 'What you practise',
     strip: {

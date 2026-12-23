@@ -176,6 +176,7 @@ export function LandingHero() {
             {copy.start}
             <MaterialIcon name="arrow_forward" size={19} />
           </Link>
+          <a href="#how-works" className="pg-link">{copy.seeHowItWorks}</a>
           <ul className="flex flex-wrap gap-x-4 text-[15.5px] text-(--color-text-secondary)">
             {[copy.badges.free, copy.badges.noSignUp, copy.badges.webApp].map(badge => <li key={badge}>{badge}</li>)}
           </ul>

@@ -18,6 +18,7 @@ export const landing = {
     subtitle:
       'Comece por hiragana, katakana e vocabulário N5 com lições rápidas, progresso visual e o Pingo te acompanhando.',
     start: 'Começar agora',
+    seeHowItWorks: 'Ver como funciona',
     imageAlt: 'Pingo comemorando de braços abertos',
     /** The strip under the hero: what the app trains, each a link to its area. */
     stripLabel: 'O que você treina',

@@ -55,13 +55,15 @@ export function TranslationQuizMode({ words, onAttempt }: TranslationQuizModePro
   }, []);
 
   const outcome = selected === null ? null : selected === current.id ? 'correct' : 'wrong';
+  /** Stays after the answer: it is what the learner takes along with the meaning. */
+  const reading = current.japanese !== current.kana ? <span lang="ja">{current.kana}</span> : undefined;
 
   return (
     <div className="grid gap-[18px]">
       <Ask
         text={current.japanese}
-        note={current.japanese !== current.kana ? <span lang="ja">{current.kana}</span> : undefined}
-        answer={meaningIn(current, locale)}
+        note={reading}
+        answer={<span>{reading}{reading && ' · '}{meaningIn(current, locale)}</span>}
         outcome={outcome}
         data-testid="translation-quiz-question"
       >

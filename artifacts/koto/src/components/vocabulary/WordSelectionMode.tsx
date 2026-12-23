@@ -62,7 +62,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
       <Ask
         text={current.japanese}
         note={showTranslationHint ? meaningIn(current, locale) : undefined}
-        answer={<span className="font-hand">{current.romaji}</span>}
+        answer={showTranslationHint ? `${current.romaji} · ${meaningIn(current, locale)}` : current.romaji}
         outcome={outcome}
         data-testid="word-selection-question"
       >
