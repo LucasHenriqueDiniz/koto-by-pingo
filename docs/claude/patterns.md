@@ -14,11 +14,11 @@ title, a lead and a sticker; buttons or chips go in as children). Below it, one 
   children. From three sections on it adds a table of contents at the left.
 
 A section with sub-pages (kana, kanji) puts `<SectionTabs>` (`components/ui/SectionTabs.tsx`, the family's
-`pg-dashnav`) right after the header, outside the container. Content goes in `pg-panel` (with a
-`pg-panel-title`) or `pg-card`; numbers in `pg-tile`s; a choice of filter in `pg-chip`s with `aria-pressed`.
-The notebook look prefers ruled lines and squares to panels (`docs/claude/brand.md`). A thing's colour is a tone, `data-tone="red|sky|green|beak|grape"` (`Tone` in `constants/tones.ts`;
-`accuracyTone(pct)` gives green, beak or red for a score), not a colour class. (`PageHeader`'s `color` prop
-is deprecated and ignored.)
+`pg-dashnav`) right after the header, outside the container. Content is open on the page, in sections with a
+`pg-section-title`; lists in `pg-ruled`; numbers in a `<Figures>`; a choice of filter in `pg-chip`s with `aria-pressed`.
+`PageHeader` takes one of Pingo's poses (`art`) or a small scene that moves (`scene`, `components/notebook/HeaderScenes.tsx`).
+The rules of the look are in `docs/claude/brand.md`. The bar of a score takes its colour from
+`accuracyTone(pct)` (`constants/tones.ts`), as `data-tone`.
 
 The title and description for search engines come from `usePageSEO(title, description)`
 (`hooks/usePageSEO.ts`), called during render. A page listed in `public/sitemap.xml` must use it: the
@@ -120,8 +120,10 @@ its wrong options from the whole vocabulary.
 Every screen that asks something is built from `components/practice/`, so they all look like a question of
 pingoestudos.com:
 
-- `PracticeLayout` (the column and the rail), `PracticeHead` (crumbs, chips, title), `SessionCard` and
+- `PracticeLayout` (the column and the rail), `PracticeHead` (crumbs, title, topic), `SessionCard` and
   `PingoTip` for the rail, `SessionBar` for a focused session on a phone.
+- `Ask` for a question about a kana or a word: the squared paper with the band of the reading, and the answers
+  beside it. `FlipCard` is a study card, and `ModeSwitch` the list of the other modes in the rail.
 - `ChoiceList` for the options: one tap answers (drills stay fast; the family's "select, then Verificar" is
   not used here), A–F or 1–6 pick from the keyboard, and the marks come from `selectedId` and `correctId`.
   `PairBoard` is the two columns of a matching mode.

@@ -16,12 +16,19 @@
   brings no second colour in. Use the tokens, not the hex.
 - **Building blocks**, as classes in `src/index.css`:
   - the page: `pg-btn` (a key with a thick edge: `pg-btn-primary`, `-success`, `-small`, `-xl`, `-block`), `pg-link`,
-    `pg-key` (one icon), `pg-ruled` (a list ruled like the page), `pg-panel`, `pg-chip`, `pg-fold`, `pg-skeleton`, and
-    the type `pg-h1`, `pg-h2`, `pg-section-title`, `pg-lead`. Prefer ruled lines to boxes;
+    `pg-key` (one icon), `pg-ruled` (a list ruled like the page), `pg-chip`, `pg-fold`, `pg-skeleton`, and the type
+    `pg-h1`, `pg-h2`, `pg-section-title`, `pg-lead`. There is no card: a section is open on the page, with a line
+    over or under it, and its numbers go in a `<Figures>`;
   - the notebook, `nb-*`: `nb-cell` and `nb-square` (a kana in its square, `data-state` new, learning, weak or
     mastered), `nb-table`, `nb-strip`, `nb-card` (the path's stamp card), `nb-paper` (the square to write in), `nb-sheet`
-    (the reading sheet), `nb-word`, `nb-stamp`. Their components are in `components/notebook/`.
-- **Practice screens:** `pg-qlayout` (the question and, from 1024px, a 320px rail), `pg-statement`, `pg-option` (a key
+    (the reading sheet), `nb-word`, `nb-stamp`, `nb-index` (a list of places beside a text), `nb-choice` (one way to
+    choose), `nb-cover` (a guide's cover). Their components are in `components/notebook/`. The stamp goes in the
+    margin of a square, never over the kana;
+  - what moves by itself (the squares that write themselves, the board and the answer sheet in a header, the kana
+    leaving the footer's notebook) goes through `hooks/usePassiveLoop.ts`: only on screen, a set number of times and
+    never with reduced motion. One to a page.
+- **Practice screens:** `nb-ask` (the kana or the word on squared paper, its reading to fill in, and the answers
+  beside it: `components/practice/Ask.tsx`), `nb-flip` (a study card), `nb-canvas` (a square to draw in), `pg-qlayout` (the question and, from 1024px, a 320px rail), `pg-statement`, `pg-option` (a key
   letter, the text and a mark: `data-mark` selected, correct, wrong or faded), `pg-answer-bar` (green or red with
   `data-state`), `pg-feedback`, `pg-explain`, `pg-tip`, `pg-lessonbar` and `pg-progress-card`. Build a screen from
   `components/practice/`, not from the classes by hand (`docs/claude/patterns.md`, "Practice screens").
