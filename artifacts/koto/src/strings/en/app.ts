@@ -8,7 +8,6 @@ export const app: typeof source = {
     seoDescription: 'Pick up where you left off: practice kana, vocabulary and mock exams with real progress, at your own pace.',
     greeting: 'Ready to practise some Japanese?',
     lead: 'One step of the path and one quick drill a day add up.',
-    continuePath: 'Continue the path',
     practiceKana: 'Practice kana',
     stepKana: 'The kana of this step',
     reviewTitle: 'To review',

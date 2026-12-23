@@ -4,6 +4,7 @@ import { MaterialIcon } from '../ui/MaterialIcon';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../ui/dialog';
 import { KanaStrokeViewer } from './KanaStrokeViewer';
 import { useStrings } from '../../contexts/LocaleContext';
+import type { KanaMarks } from '../../hooks/useKanaMarks';
 import type { KanaItem } from '../../types/kana';
 
 interface KanaDialogProps {
@@ -12,11 +13,15 @@ interface KanaDialogProps {
   onClose: () => void;
   /** Called when the kana was written, so the page reads the progress again. */
   onWritten: () => void;
+  /** How well each kana is known. */
+  marks: KanaMarks;
 }
 
 /** A kana picked from a chart: hear it, write it, its mnemonic and a word, and its strokes one by one. */
-export function KanaDialog({ kana, onClose, onWritten }: KanaDialogProps) {
+export function KanaDialog({ kana, onClose, onWritten, marks }: KanaDialogProps) {
   const t = useStrings().kana.learn;
+  const table = useStrings().notebook.table;
+  const mark = kana && marks[kana.id];
   const [strokes, setStrokes] = useState(false);
   return (
     <Dialog open={!!kana} onOpenChange={open => { if (!open) { setStrokes(false); onClose(); } }}>
@@ -28,6 +33,12 @@ export function KanaDialog({ kana, onClose, onWritten }: KanaDialogProps) {
           </DialogTitle>
           <DialogDescription className="sr-only">{t.strokeHint}</DialogDescription>
         </DialogHeader>
+        {mark && (
+          <p className="text-[15px] text-(--color-text-secondary)" data-testid="kana-dialog-record">
+            {table.states[mark.state]}
+            {mark.attempts > 0 && ` · ${table.record(Math.round((mark.correct / mark.attempts) * 100), mark.attempts)}`}
+          </p>
+        )}
         {kana && <KanaStudy key={kana.id} kana={kana} onWritten={onWritten} />}
         {kana && (
           <div>

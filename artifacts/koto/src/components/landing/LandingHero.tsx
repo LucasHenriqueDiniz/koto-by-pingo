@@ -68,13 +68,13 @@ export function LandingHero() {
   const writing = phase === 'write' || phase === 'wrote';
 
   return (
-    <section className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-4 lg:pt-10 grid gap-x-16 gap-y-4 lg:gap-y-5 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr]">
+    <section className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-4 lg:pt-10 grid gap-x-16 gap-y-4 lg:gap-y-5 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr]">
       <h1 className="text-[27px] sm:text-4xl lg:text-[46px] leading-[1.14] tracking-[-0.03em] text-balance lg:col-start-2 lg:row-start-1 lg:pt-6">
         {copy.title}
       </h1>
 
       {/* あ and Pingo, who stands on the line of the page. */}
-      <div className="lg:col-start-1 lg:row-start-1 lg:row-span-3 grid grid-cols-[minmax(0,1fr)_auto] items-end">
+      <div className="lg:col-start-1 lg:row-start-1 lg:row-span-4 grid grid-cols-[minmax(0,1fr)_auto] items-end">
         <div className="relative w-full max-lg:max-w-[min(100%,34svh)] min-w-[200px]">
           {writing ? (
             <WritingBoard
@@ -168,7 +168,19 @@ export function LandingHero() {
         )}
       </div>
 
-      <p className="text-(--color-text-secondary) leading-relaxed lg:hidden">{copy.subtitle}</p>
+      <div className="lg:col-start-2 grid gap-1.5">
+        <p className="text-(--color-text-secondary) leading-relaxed lg:hidden">{copy.subtitle}</p>
+        {/* For whoever would rather go straight in. */}
+        <div className="flex flex-wrap items-center gap-x-6">
+          <Link href="/trilha" className="pg-link" data-testid="landing-start">
+            {copy.start}
+            <MaterialIcon name="arrow_forward" size={19} />
+          </Link>
+          <ul className="flex flex-wrap gap-x-4 text-[15.5px] text-(--color-text-secondary)">
+            {[copy.badges.free, copy.badges.noSignUp, copy.badges.webApp].map(badge => <li key={badge}>{badge}</li>)}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }

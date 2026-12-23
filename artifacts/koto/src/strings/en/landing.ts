@@ -15,7 +15,6 @@ export const landing: typeof source = {
     subtitle:
       'Start with hiragana, katakana and N5 vocabulary through quick lessons, visual progress and Pingo by your side.',
     start: 'Start now',
-    seeHowItWorks: 'See how it works',
     imageAlt: 'Pingo cheering with open wings',
     stripLabel: 'What you practise',
     strip: {
@@ -73,13 +72,6 @@ export const landing: typeof source = {
     },
   },
   lessonDemo: {
-    title: "Here's how a lesson works",
-    subtitle: 'A clean interface designed to help you really learn',
-    questionCount: 'Question 1 / 10',
-    prompt: 'What sound is this?',
-    hint: 'Pick the correct answer',
-    score: '5 of 6 right',
-    accuracy: '83% accuracy',
     modes: {
       quiz: { title: 'Quick quiz', description: '4 answer choices' },
       typing: { title: 'Typing', description: 'Type the romaji' },
@@ -87,9 +79,6 @@ export const landing: typeof source = {
     },
   },
   learningPath: {
-    title: 'Start with the essentials',
-    subtitle: 'Learn the basics of Japanese',
-    imageAlt: 'Pingo studying with a hiragana card',
     kana: {
       title: 'Hiragana & katakana',
       description: 'The two core Japanese scripts',
@@ -120,8 +109,6 @@ export const landing: typeof source = {
   gamification: {
     title: 'Visible progress that keeps you coming back',
     reviewTitle: 'To review: the characters you miss most',
-    imageAlt: 'Pingo celebrating with a medal and confetti',
-    closing: 'Your progress is waiting. Start today.',
   },
   features: {
     title: 'Why choose Pingo Japonês',

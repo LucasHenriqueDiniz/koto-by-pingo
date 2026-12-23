@@ -134,7 +134,7 @@ export function KanaLearnPage() {
         <EndOfPageAd />
       </div>
 
-      <KanaDialog kana={picked} onClose={() => setPicked(null)} onWritten={() => setRevision(n => n + 1)} />
+      <KanaDialog kana={picked} marks={marks} onClose={() => setPicked(null)} onWritten={() => setRevision(n => n + 1)} />
     </div>
   );
 }

@@ -11,15 +11,15 @@ export const kana = {
     handakuten: 'Handakuten (゜)',
     yoon: 'Yōon (ゃゅょ)',
   },
-  /** One entry per KanaTrainingMode: the card title, its one-line description and the tag chip. */
+  /** One entry per KanaTrainingMode: the card title, and its one-line description. */
   modes: {
-    typing: { label: 'Digitação', description: 'Digite o romaji do kana', tag: 'Escrita' },
-    flashcards: { label: 'Flashcards', description: 'Vire a carta e avalie', tag: 'Clássico' },
-    multiple_choice: { label: 'Escolha rápida', description: 'Escolha o romaji certo', tag: 'Rápido' },
-    matching_pairs: { label: 'Combinar pares', description: 'Combine kana e romaji', tag: 'Memória' },
-    listening: { label: 'Escuta', description: 'Ouça e responda', tag: 'Áudio' },
-    word_builder: { label: 'Montar palavra', description: 'Monte palavras com kana', tag: 'Vocabulário' },
-    tracing: { label: 'Traçado', description: 'Veja e pratique o desenho', tag: 'Traçado' },
+    typing: { label: 'Digitação', description: 'Digite o romaji do kana' },
+    flashcards: { label: 'Flashcards', description: 'Vire a carta e avalie' },
+    multiple_choice: { label: 'Escolha rápida', description: 'Escolha o romaji certo' },
+    matching_pairs: { label: 'Combinar pares', description: 'Combine kana e romaji' },
+    listening: { label: 'Escuta', description: 'Ouça e responda' },
+    word_builder: { label: 'Montar palavra', description: 'Monte palavras com kana' },
+    tracing: { label: 'Traçado', description: 'Veja e pratique o desenho' },
   },
   subNav: {
     label: 'Navegação de Kana',

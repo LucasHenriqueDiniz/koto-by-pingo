@@ -18,7 +18,6 @@ export const landing = {
     subtitle:
       'Comece por hiragana, katakana e vocabulário N5 com lições rápidas, progresso visual e o Pingo te acompanhando.',
     start: 'Começar agora',
-    seeHowItWorks: 'Ver como funciona',
     imageAlt: 'Pingo comemorando de braços abertos',
     /** The strip under the hero: what the app trains, each a link to its area. */
     stripLabel: 'O que você treina',
@@ -79,13 +78,6 @@ export const landing = {
     },
   },
   lessonDemo: {
-    title: 'Assim funciona uma lição',
-    subtitle: 'Interface limpa pensada para você aprender de verdade',
-    questionCount: 'Pergunta 1 / 10',
-    prompt: 'Qual é o som?',
-    hint: 'Pressione a resposta correta',
-    score: '5 certas de 6',
-    accuracy: '83% de precisão',
     modes: {
       quiz: { title: 'Quiz Rápido', description: '4 opções de resposta' },
       typing: { title: 'Typing', description: 'Digite o romaji' },
@@ -93,9 +85,6 @@ export const landing = {
     },
   },
   learningPath: {
-    title: 'Comece pelo essencial',
-    subtitle: 'Aprenda os fundamentos do japonês',
-    imageAlt: 'Pingo estudando com cartão de hiragana',
     kana: {
       title: 'Hiragana & Katakana',
       description: 'Os dois scripts fundamentais do japonês',
@@ -128,8 +117,6 @@ export const landing = {
   gamification: {
     title: 'Progresso visível para você continuar voltando',
     reviewTitle: 'Para revisar: os caracteres que você mais erra',
-    imageAlt: 'Pingo celebrando com medalha e confete',
-    closing: 'Seu progresso te espera. Comece hoje mesmo.',
   },
   features: {
     title: 'Por que escolher o Pingo Japonês',

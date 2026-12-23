@@ -8,7 +8,6 @@ export const app = {
     seoDescription: 'Continue de onde parou: treine kana, vocabulário e simulados com progresso real, no seu ritmo.',
     greeting: 'Bora treinar japonês hoje?',
     lead: 'Um passo da trilha e um treino rápido por dia já fazem diferença.',
-    continuePath: 'Continuar a trilha',
     practiceKana: 'Treinar kana',
     /** Under the squares of the next step. */
     stepKana: 'Os kana deste passo',
