@@ -69,7 +69,7 @@
   .bk-road li > a { position: relative; display: grid; justify-items: center; gap: 4px; color: #141829; }
   .bk-road .jr-object { width: min(96px, 90%); transition: transform 0.15s ease; }
   .bk-road li > a:hover .jr-object { transform: translateY(-5px); }
-  .bk-road li strong { padding: 4px 8px 5px; border: 3px solid var(--sc-ink); border-radius: 12px; background: #fffdf6; font-size: 14.5px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+  .bk-road li strong { text-wrap: balance; padding: 4px 8px 5px; border: 3px solid var(--sc-ink); border-radius: 12px; background: #fffdf6; font-size: 14.5px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
 
   .bk-road-go { display: flex; flex-wrap: wrap; gap: 10px 14px; }
 

@@ -24,7 +24,7 @@ export function Journey({ view, target }: { view: PathView; /** The place the ad
   // Whoever is already on the way arrives where they stopped, not at the start of the road.
   const [resuming] = useState(() => view.started && !target);
   useEffect(() => {
-    if (resuming) here.current?.querySelector('[aria-current="step"]')?.scrollIntoView({ block: 'center' });
+    if (resuming) here.current?.querySelector('[aria-current="step"] .jr-lamp')?.scrollIntoView({ block: 'center' });
   }, [resuming]);
 
   return (

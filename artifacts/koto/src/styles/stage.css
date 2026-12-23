@@ -201,6 +201,7 @@
     .st-board .nb-tray button:first-child { font-size: calc(var(--u) * 26); }
 
     .st-pingo { bottom: calc(var(--u) * 48); left: calc(var(--u) * 460); width: calc(var(--u) * 352); }
+    .st-petals i { width: calc(var(--u) * 26); height: calc(var(--u) * 22); --far: calc(var(--u) * 270); }
     .st-say { top: calc(var(--u) * 106); left: calc(var(--u) * 492); display: grid; place-content: center; width: calc(var(--u) * 288); min-height: calc(var(--u) * 108); padding: calc(var(--u) * 12) calc(var(--u) * 18); border-width: 4px; border-radius: calc(var(--u) * 26); font-size: max(16px, calc(var(--u) * 20)); text-align: center; }
     .st-say::after { width: 20px; height: 20px; top: calc(100% - 9px); border-width: 0 4px 4px 0; }
 
@@ -265,8 +266,8 @@
 @keyframes st-petal {
   0% { opacity: 0; transform: rotate(var(--a)) translateX(10px) scale(0.3); }
   20% { opacity: 1; }
-  60% { opacity: 1; transform: rotate(var(--a)) translateX(150px) rotate(120deg); }
-  100% { opacity: 0; transform: rotate(var(--a)) translateX(175px) translateY(30px) rotate(260deg); }
+  60% { opacity: 1; transform: rotate(var(--a)) translateX(var(--far, 120px)) rotate(120deg); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--far, 120px) * 1.15)) translateY(30px) rotate(260deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
