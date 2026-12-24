@@ -65,7 +65,8 @@ nothing but Pingo and a way out. `k-dialog sc-paper` on a `DialogContent` for wh
 ## Titles and labels
 
 - Titles in `pn` (Nunito 900), one `h1` in `PageTop` or `PlaceTop`. Text in Zen Kaku Gothic New, Japanese in Klee One.
-- A Japanese word is never cut at the end of a line (`word-break` on `body` and `[lang='ja']`). The name of a step goes
+- A Japanese word is never cut at the end of a line (`word-break` on the body); a
+  sentence goes through `Japanese`. The name of a step goes
   through `StepTitle`, which also keeps the "e" with the expression after it, and the piece of Japanese on its lantern is
   cut where `data/path/glyph.ts` says.
 - `PageTop` for a tool: the wall, Pingo at the desk (no `pose` when the page below already shows him). `PlaceTop` for a

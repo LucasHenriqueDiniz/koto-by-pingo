@@ -498,8 +498,7 @@ html[data-ad-band] body::after {
     overflow-wrap: break-word;
   }
 
-  /* Whole sentences have no spaces: the browser finds the phrases where it knows how (auto-phrase). */
-  [lang='ja'] { word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; }
+  [lang='ja'] { overflow-wrap: anywhere; }
 
   h1, h2, h3, h4 {
     @apply font-heading font-black;
@@ -752,7 +751,7 @@ html[data-ad-band] body::after {
       linear-gradient(var(--pg-rule-faint), var(--pg-rule-faint)) 0 50% / 100% 1px no-repeat;
   }
 
-  .nb-glyph { position: relative; color: var(--pg-pencil); font-family: var(--app-font-japanese); font-size: 62cqw; font-weight: 600; line-height: 1; }
+  .nb-glyph { position: relative; white-space: nowrap; color: var(--pg-pencil); font-family: var(--app-font-japanese); font-size: 62cqw; font-weight: 600; line-height: 1; }
   .nb-cell[data-wide] .nb-glyph { font-size: 44cqw; }
   .nb-cell[data-state='learning'] .nb-glyph,
   .nb-cell[data-state='weak'] .nb-glyph,
@@ -1000,6 +999,9 @@ html[data-ad-band] body::after {
     .nb-sheet input { height: 56px; font-size: 26px; }
     .nb-score { font-size: 76px; }
   }
+
+  /* A long piece of a sentence (components/ui/Japanese.tsx) breaks between phrases where the browser knows how. */
+  .nb-phrases { word-break: normal; word-break: auto-phrase; line-break: strict; }
 
   /* A word in its square, the reading running down the margin at its side, as in a school notebook. */
   .nb-word { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--pg-line-2); }

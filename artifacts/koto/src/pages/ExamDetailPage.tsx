@@ -1,6 +1,7 @@
 import { Link, useParams } from 'wouter';
 import { Head, PageTop, Postcard, Sheet, Surface, Tag } from '../components/kit';
 import { PLACES } from '../components/path/places';
+import { Japanese } from '../components/ui/Japanese';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { Figures } from '../components/ui/Figures';
@@ -351,7 +352,7 @@ function ExamView({ exam }: { exam: Exam }) {
                 lang="ja"
                 className={`font-japanese ${isLongJapaneseText(question.japaneseText) ? 'text-lg leading-loose' : 'text-5xl pt-2 pb-1'}`}
               >
-                {question.japaneseText}
+                <Japanese text={question.japaneseText} />
               </p>
             )}
           </div>
@@ -504,7 +505,7 @@ function ExamView({ exam }: { exam: Exam }) {
                             <p className="font-bold">{question.prompt[locale]}</p>
                           </div>
                           {question.japaneseText && (
-                            <p className="font-japanese text-lg border-l-2 border-pg-line-2 pl-4 py-0.5" lang="ja">{question.japaneseText}</p>
+                            <p className="font-japanese text-lg border-l-2 border-pg-line-2 pl-4 py-0.5" lang="ja"><Japanese text={question.japaneseText} /></p>
                           )}
                           <p className="text-(--color-text-secondary)">
                             {results.yourAnswer}
