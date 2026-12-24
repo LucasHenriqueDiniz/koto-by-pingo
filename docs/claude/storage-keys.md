@@ -41,7 +41,7 @@ Writing progress:
 
 | Key | Content |
 |-----|---------|
-| `ad_free_until` | an ISO 8601 date: until then this browser asks for no ad, because the account signed in here has none. Read by the script before the AdSense tag in `index.html` too. Goes when the person signs out. Never written while `VITE_PINGO_ACCOUNT_API_URL` is not set (`docs/deploy.md`) |
+| `ad_free` | `{ until, account }`, an ISO 8601 date and the id of the account it belongs to: until then this browser asks for no ad, because the account signed in here has none. Read by the script before the AdSense tag in `index.html` too. Goes when the person signs out or changes account. Never written while `VITE_PINGO_ACCOUNT_API_URL` is not set (`docs/deploy.md`) |
 
 **UI preferences** (`useLocalStorage`)
 

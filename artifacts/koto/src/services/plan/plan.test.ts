@@ -4,6 +4,7 @@ import { FakeStorage } from '../../test/fakeStorage';
 
 const DAY = 864e5;
 const inDays = (days: number) => new Date(Date.now() + days * DAY).toISOString();
+const month = () => ({ until: inDays(30), account: 'a' });
 const page = () => (window.adsbygoogle as { pauseAdRequests?: number } | undefined)?.pauseAdRequests;
 
 beforeEach(() => {
@@ -12,50 +13,65 @@ beforeEach(() => {
   vi.stubGlobal('window', {});
 });
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
 describe('the date kept in this browser', () => {
   it('holds the ads until it passes, and only then', async () => {
-    const { isAdFree, saveAdFreeUntil } = await import('./plan.local');
+    const { isAdFree, saveAdFree } = await import('./plan.local');
     expect(isAdFree()).toBe(false);
-    saveAdFreeUntil(inDays(30));
+    saveAdFree(month());
     expect(isAdFree()).toBe(true);
     expect(page()).toBe(1);
     expect(isAdFree(Date.now() + 31 * DAY)).toBe(false);
   });
 
-  it('goes away with the account', async () => {
-    const { isAdFree, saveAdFreeUntil } = await import('./plan.local');
-    saveAdFreeUntil(inDays(30));
-    saveAdFreeUntil(null);
+  it('goes away with the account, signed out or changed for another', async () => {
+    const { isAdFree, keepAdFreeOnlyFor, saveAdFree } = await import('./plan.local');
+    saveAdFree(month());
+    saveAdFree(null);
+    expect(isAdFree()).toBe(false);
+    expect(page()).toBe(0);
+    saveAdFree(month());
+    keepAdFreeOnlyFor('a');
+    expect(isAdFree()).toBe(true);
+    keepAdFreeOnlyFor('b');
     expect(isAdFree()).toBe(false);
     expect(page()).toBe(0);
   });
 
+  it('gives the ads back when it passes with the page open', async () => {
+    const { saveAdFree } = await import('./plan.local');
+    saveAdFree(month());
+    vi.useFakeTimers({ now: Date.now() + 31 * DAY });
+    saveAdFree(null);
+    expect(page()).toBe(0);
+  });
+
   it('leaves AdSense alone for who never had a plan', async () => {
-    const { saveAdFreeUntil } = await import('./plan.local');
-    saveAdFreeUntil(null);
+    const { saveAdFree } = await import('./plan.local');
+    saveAdFree(null);
     expect(page()).toBeUndefined();
   });
 });
 
 describe('the script of index.html', () => {
   const html = readFileSync(new URL('../../../index.html', import.meta.url), 'utf8');
-  const script = html.match(/<script>([^<]*ad_free_until[^<]*)<\/script>/)![1];
+  const script = html.match(/<script>([^<]*koto:ad_free[^<]*)<\/script>/)![1];
   const run = () => { new Function(script)(); return page(); };
 
   it('comes before the AdSense tag', () => {
-    expect(html.indexOf('ad_free_until')).toBeLessThan(html.indexOf('adsbygoogle.js'));
+    expect(html.indexOf('koto:ad_free')).toBeLessThan(html.indexOf('adsbygoogle.js'));
   });
 
   it('asks for no ad only while the date saved by the app has not passed', async () => {
-    const { saveAdFreeUntil } = await import('./plan.local');
+    const { saveAdFree } = await import('./plan.local');
     expect(run()).toBeUndefined();
-    saveAdFreeUntil(inDays(-1));
+    saveAdFree({ ...month(), until: inDays(-1) });
     expect(run()).toBeUndefined();
-    saveAdFreeUntil(inDays(1));
+    saveAdFree(month());
     vi.stubGlobal('window', {});
     expect(run()).toBe(1);
   });
