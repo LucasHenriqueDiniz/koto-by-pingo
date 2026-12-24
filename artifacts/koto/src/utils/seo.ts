@@ -26,9 +26,9 @@ function updateCanonicalUrl(): void {
 }
 
 /**
- * `noindex` is for a page that answers a URL the app does not have. Cloudflare serves index.html
- * with a 200 for any path (public/_redirects), so without it every mistyped link is a page a search
- * engine can index as a copy of the 404. Every other page resets it, so it never outlives the 404.
+ * `noindex` is for a page that answers a URL the app does not have. Such a URL already comes with a 404
+ * (scripts/prerender.mjs), but one that passes a rule with a parameter in public/_redirects, or one reached
+ * inside the app, does not. Every other page resets it, so it never outlives the 404.
  */
 export function updatePageSEO(title?: string, description?: string, options: { noindex?: boolean } = {}): void {
   document.title = pageTitle(title);
