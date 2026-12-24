@@ -105,9 +105,12 @@
   .k-sheet[data-tint='blossom'] { background-color: var(--k-blossom); }
   /* On a tint, grey text would be too faint. */
   .k-sheet[data-tint] { --text-secondary: 229 34% 17%; --color-text-secondary: hsl(229 34% 17%); }
-  /* A page of a school notebook: rules in pencil blue and the red margin. */
-  .k-sheet[data-ruled] { padding-left: 40px; background-image: linear-gradient(90deg, transparent 25px, #f0a59c 25px 27px, transparent 27px), linear-gradient(transparent 31px, #cfe0f2 31px); background-size: 100% 100%, 100% 32px; background-position: 0 0, 0 8px; }
-  .dark .k-sheet[data-ruled] { background-image: linear-gradient(90deg, transparent 25px, #cd8478 25px 27px, transparent 27px), linear-gradient(transparent 31px, #c3c4c0 31px); }
+  /*
+   * A page of a school notebook: rules in pencil blue and the red margin. Two stops at most in a gradient of the page:
+   * one with more takes the Android emulator of the checks down, and costs any phone more to paint.
+   */
+  .k-sheet[data-ruled] { --margin: 25px; padding-left: 40px; background-image: linear-gradient(#f0a59c, #f0a59c), linear-gradient(transparent 31px, #cfe0f2 31px); background-repeat: repeat-y, repeat; background-size: 2px 100%, 100% 32px; background-position: var(--margin) 0, 0 8px; }
+  .dark .k-sheet[data-ruled] { background-image: linear-gradient(#cd8478, #cd8478), linear-gradient(transparent 31px, #c3c4c0 31px); }
   .k-tape { position: absolute; z-index: 1; top: -18px; left: 50%; width: 104px; height: 30px; translate: -50%; rotate: -3deg; pointer-events: none; }
   .k-tape[data-at='left'] { left: 22px; translate: -30%; rotate: -24deg; }
   .k-tape[data-at='right'] { right: 22px; left: auto; translate: 30%; rotate: 21deg; }
@@ -115,7 +118,7 @@
   /* ---------- what a page lies on ---------- */
   .k-on { position: relative; border-top: 5px solid var(--sc-ink); background: var(--k-base) 50% 0 repeat; color: var(--sc-ink); }
   .k-on::before { content: ''; position: absolute; inset: 0 0 auto; pointer-events: none; }
-  .k-on[data-on='wood'] { --k-base: var(--k-wood-base); background-image: var(--k-wood); background-size: 1500px 675px; }
+  .k-on[data-on='wood'] { --k-base: var(--k-wood-base); background-image: var(--k-wood); background-size: var(--k-wood-size); }
   .k-on[data-on='wood']::before { height: 14px; border-bottom: 3px solid var(--sc-ink); background: var(--k-wood-edge); }
   .k-on[data-on='wall'] { --k-base: var(--k-wall-base); background-image: var(--k-wall); background-size: 80px 80px; color: #fff; }
   .k-on[data-on='wall']::before { height: 14px; border-bottom: 3px solid var(--sc-ink); background: var(--sc-wood); }
@@ -297,7 +300,7 @@
   .k-turn[data-way='previous'] .jr-object { width: 50px; }
   .k-page .k-turn strong { font-size: 19.5px; }
   /* A question open: nothing but the desk around it. */
-  .k-session { min-height: calc(100svh - var(--app-header-h)); background: var(--k-wood) 50% 0 / 1500px 675px var(--k-wood-base); }
+  .k-session { min-height: calc(100svh - var(--app-header-h)); background: var(--k-wood) 50% 0 / var(--k-wood-size) var(--k-wood-base); }
   .k-session .pg-lessonbar { border-bottom: 3px solid var(--sc-ink); }
 
   /* ---------- the tools of a page, in the standard ---------- */
@@ -392,8 +395,7 @@
     .k-on[data-last] > .k-in { padding-bottom: 190px; }
     .k-on[data-on='wood'] { background-size: 2000px 900px; }
     .k-sheet:not(.k-note) { padding: 22px 24px 24px; }
-    .k-sheet[data-ruled] { padding-left: 56px; background-image: linear-gradient(90deg, transparent 37px, #f0a59c 37px 39px, transparent 39px), linear-gradient(transparent 31px, #cfe0f2 31px); }
-    .dark .k-sheet[data-ruled] { background-image: linear-gradient(90deg, transparent 37px, #cd8478 37px 39px, transparent 39px), linear-gradient(transparent 31px, #c3c4c0 31px); }
+    .k-sheet[data-ruled] { --margin: 37px; padding-left: 56px; }
     .k-top-in { column-gap: 40px; padding: 22px 40px 0; }
     .k-top-text { gap: 12px; padding-bottom: 34px; }
     .k-top-pingo { width: 176px; }

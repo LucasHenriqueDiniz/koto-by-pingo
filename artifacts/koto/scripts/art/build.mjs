@@ -29,6 +29,7 @@ const pictures = {
   'word-cat': c => words.cat(c),
   'word-book': c => words.book(c),
   'desk-wood': c => desk.planks(c),
+  'desk-wood-narrow': c => desk.planks(c, 700),
   'desk-tea': c => desk.piece(210, 212, desk.tea(c), 98, 98),
   'desk-dango': c => desk.piece(250, 252, desk.dango(c), 118, 118),
   'desk-ink': c => desk.piece(170, 172, desk.inkPad(c), 78, 78),
@@ -73,8 +74,8 @@ for (const view of ['wide', 'narrow']) {
  * The desk and the wall are the first thing on every page: they go inside the stylesheet, so that no page waits for
  * them on a plain colour.
  */
-const INLINE = { 'desk-wood': '--k-wood', 'tile-wall': '--k-wall' };
-const inlined = { '': [], '-night': [] };
+const INLINE = { 'desk-wood': '--k-wood', 'tile-wall': '--k-wall', 'desk-wood-narrow': '--k-wood' };
+const inlined = { '': [], '-night': [], '-narrow': [], '-narrow-night': [] };
 const dataUri = picture => `url("data:image/svg+xml,${picture.replaceAll('"', "'").replace(/[%#<>\n]/g, encodeURIComponent)}")`;
 
 rmSync(OUT, { recursive: true, force: true });
@@ -85,7 +86,7 @@ for (const [name, draw] of Object.entries(pictures)) {
     const picture = inkOnTop(draw(colours, colours === NIGHT));
     // A picture that stands on its own is whole inside its frame. The scenes run off theirs on purpose.
     if (!suffix && /^(step|mark|side|fly|arrival|word|desk-(?!wood))/.test(name)) { const [far, what] = past(picture); if (far > 0.6) console.log(`${name} is cut by ${far.toFixed(1)}: ${what}`); }
-    if (INLINE[name]) inlined[suffix].push(`  ${INLINE[name]}: ${dataUri(picture)};`);
+    if (INLINE[name]) inlined[(name.endsWith('-narrow') ? '-narrow' : '') + suffix].push(`  ${INLINE[name]}: ${dataUri(picture)};`);
     else writeFileSync(`${OUT}${name}${suffix}.svg`, picture);
     const packed = gzipSync(picture).length;
     total += packed;
@@ -95,9 +96,19 @@ for (const [name, draw] of Object.entries(pictures)) {
 writeFileSync(fileURLToPath(new URL('../../src/styles/tiles.css', import.meta.url)), `/* Written by scripts/art/build.mjs. Do not edit. */
 :root {
 ${inlined[''].join('\n')}
+  --k-wood-size: 1500px 675px;
 }
 .dark {
 ${inlined['-night'].join('\n')}
+}
+@media (max-width: 767px) {
+  :root {
+${inlined['-narrow'].join('\n')}
+  --k-wood-size: 525px 675px;
+  }
+  .dark {
+${inlined['-narrow-night'].join('\n')}
+  }
 }
 /* The ground each place's panorama ends in. */
 ${Object.entries(DAY.soil).map(([place, [front]]) => `[data-place='${place}'] { --land: ${front}; }`).join('\n')}

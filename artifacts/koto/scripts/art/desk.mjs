@@ -47,19 +47,23 @@ export const stamp = c =>
   + path('M30 -22C52 -30 74 -26 82 -14C70 -20 50 -20 32 -14Z', c.tileLight) + inked('M-46 -36H-30V36H-46Z', c.gold) + rect(-44, 12, 12, 22, c.goldShade)
   + inked('M-72 -36H-46V36H-72Z', c.wood) + `<ellipse cx="-72" cy="0" rx="17" ry="36" fill="${c.red}" stroke="${INK}" stroke-width="4"/><ellipse cx="-73" cy="0" rx="9" ry="24" fill="none" stroke="${c.cream}" stroke-width="3.5"/>`;
 
-/** The desk's wood: planks across, 2000 × 900. */
-export function planks(c) {
+/**
+ * The desk's wood: planks across, 2000 × 900. A phone gets a narrower piece: the browser paints a whole tile, seen or
+ * not, and the wide one takes 28 MB on a sharp little screen.
+ */
+export function planks(c, wide = 2000) {
+  const part = wide / 2000;
   const roll = dice(21);
   const h = 150;
-  return svg(2000, 900,
-    rect(0, 0, 2000, 900, c.desk)
+  return svg(wide, 900,
+    rect(0, 0, wide, 900, c.desk)
     + range(6, row => {
       const y = row * h;
-      const seam = 260 + roll() * 1400;
-      return rect(0, y, 2000, h, row % 2 ? c.desk : c.deskAlt)
-        + range(5, i => { const yy = y + 20 + i * 27 + roll() * 8; const x = roll() * 1500; const w = 260 + roll() * 700; return line(`M${n(x)} ${n(yy)}C${n(x + w * 0.3)} ${n(yy - 7)} ${n(x + w * 0.6)} ${n(yy + 8)} ${n(x + w)} ${n(yy)}`, 3.5, c.deskGrain); })
-        + g(300 + roll() * 1500, y + 74, 1, `<ellipse rx="34" ry="11" fill="none" stroke="${c.deskGrain}" stroke-width="3.5"/><ellipse rx="15" ry="4.5" fill="${c.deskGrain}"/>`)
-        + rect(0, y + h - 4, 2000, 4, c.deskSeam) + rect(0, y, 2000, 5, c.deskLight) + rect(seam, y, 4, h, c.deskSeam) + circle(seam - 16, y + 26, 5, c.deskSeam) + circle(seam + 20, y + h - 26, 5, c.deskSeam);
+      const seam = (260 + roll() * 1400) * part;
+      return rect(0, y, wide, h, row % 2 ? c.desk : c.deskAlt)
+        + range(5, i => { const yy = y + 20 + i * 27 + roll() * 8; const x = roll() * 1500 * part; const w = Math.min(260 + roll() * 700, wide - x - 20); return line(`M${n(x)} ${n(yy)}C${n(x + w * 0.3)} ${n(yy - 7)} ${n(x + w * 0.6)} ${n(yy + 8)} ${n(x + w)} ${n(yy)}`, 3.5, c.deskGrain); })
+        + g((300 + roll() * 1500) * part, y + 74, 1, `<ellipse rx="34" ry="11" fill="none" stroke="${c.deskGrain}" stroke-width="3.5"/><ellipse rx="15" ry="4.5" fill="${c.deskGrain}"/>`)
+        + rect(0, y + h - 4, wide, 4, c.deskSeam) + rect(0, y, wide, 5, c.deskLight) + rect(seam, y, 4, h, c.deskSeam) + circle(seam - 16, y + 26, 5, c.deskSeam) + circle(seam + 20, y + h - 26, 5, c.deskSeam);
     }));
 }
 

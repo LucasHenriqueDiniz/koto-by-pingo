@@ -84,7 +84,7 @@
   .bk-last-note.bk-last-note { margin: 0; padding: 3px 13px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #fffdf6; color: #141829; font-size: 15px; }
   .bk-last-desk { position: relative; height: 330px; isolation: isolate; }
   /* The table runs from side to side of the window. */
-  .bk-last-desk::before { content: ''; position: absolute; z-index: -1; bottom: 0; left: 50%; width: 300vw; height: 108px; translate: -50%; border-top: 5px solid var(--sc-ink); background: linear-gradient(var(--k-wood-edge) 11px, var(--sc-ink) 11px 14px, transparent 14px), var(--k-wood) 50% 0 / 1500px 675px var(--k-wood-base); }
+  .bk-last-desk::before { content: ''; position: absolute; z-index: -1; bottom: 0; left: 50%; width: 300vw; height: 108px; translate: -50%; border-top: 5px solid var(--sc-ink); background: linear-gradient(var(--k-wood-edge) 11px, var(--sc-ink) 11px 14px, transparent 14px), var(--k-wood) 50% 0 / var(--k-wood-size) var(--k-wood-base); }
   .bk-last-window { position: absolute; z-index: -2; top: 0; right: calc(50% - 20px); width: 250px; height: 250px; }
   .bk-last .lp { --gx: -0.4; --gy: 0.2; position: absolute; bottom: 22px; left: calc(50% - 62px); width: 176px; }
 

@@ -1066,7 +1066,7 @@ html[data-ad-band] body::after {
   .dark[data-studied] [data-landing]::before { background: linear-gradient(#121a45, #28377a 46%, #5a4b8e 76%); }
 
   /* What is coming, while it loads. */
-  .pg-skeleton { border-radius: 8px; background: linear-gradient(100deg, var(--pg-ice) 30%, var(--pg-ice-2) 50%, var(--pg-ice) 70%) 0 0 / 220% 100%; animation: pg-shimmer 1.4s linear infinite; }
+  .pg-skeleton { border-radius: 8px; background: var(--pg-ice-2); animation: pg-shimmer 0.8s ease-in-out infinite alternate; }
 
   /* ---------- Practice: the question page ---------- */
 
@@ -1917,7 +1917,7 @@ html[data-ad-band] body::after {
 }
 
 @keyframes pg-speak { 50% { transform: scale(1.22); } }
-@keyframes pg-shimmer { to { background-position: -220% 0; } }
+@keyframes pg-shimmer { to { opacity: 0.45; } }
 @keyframes nb-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes nb-pen { to { stroke-dashoffset: 0; } }
 

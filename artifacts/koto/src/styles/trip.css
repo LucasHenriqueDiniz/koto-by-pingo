@@ -201,7 +201,7 @@
   .pe-roads { display: grid; justify-items: center; gap: 30px; width: 100%; }
   .pe-post { position: relative; z-index: 1; width: min(100%, 620px); margin-top: -26px; padding-bottom: 34px; }
   /* The two posts the sign is nailed to. */
-  .pe-post::before { content: ''; position: absolute; z-index: -1; top: 40px; bottom: 0; left: 14%; width: 72%; border: 4px solid var(--sc-ink); border-block: 0; background: linear-gradient(90deg, #a9713f 11px, var(--sc-ink) 11px 15px, transparent 15px calc(100% - 15px), var(--sc-ink) calc(100% - 15px) calc(100% - 11px), #a9713f calc(100% - 11px)); }
+  .pe-post::before { content: ''; position: absolute; z-index: -1; top: 40px; bottom: 0; left: 14%; width: 72%; border: 4px solid var(--sc-ink); border-block: 0; --post: linear-gradient(#a9713f, #a9713f); --edge: linear-gradient(var(--sc-ink), var(--sc-ink)); background: var(--post) 0 0 / 11px 100% no-repeat, var(--post) 100% 0 / 11px 100% no-repeat, var(--edge) 11px 0 / 4px 100% no-repeat, var(--edge) calc(100% - 11px) 0 / 4px 100% no-repeat; }
   /* Their shadow on the ground. */
   .pe-post::after { content: ''; position: absolute; z-index: -2; bottom: -6px; left: calc(14% - 12px); width: calc(72% + 24px); height: 13px; background: radial-gradient(closest-side, #14182947 96%, transparent) 0 0 / 46px 100% no-repeat, radial-gradient(closest-side, #14182947 96%, transparent) 100% 0 / 46px 100% no-repeat; }
   .pe-pingo { position: absolute; z-index: 2; right: 8%; bottom: calc(100% - 7px); width: 92px; }

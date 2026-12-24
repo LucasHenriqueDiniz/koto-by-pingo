@@ -19,7 +19,7 @@
   .st-say::after { content: ''; position: absolute; top: calc(100% - 7px); right: clamp(58px, 16vw, 104px); width: 14px; height: 14px; border: solid var(--sc-ink); border-width: 0 3px 3px 0; background: inherit; rotate: 45deg; }
   .st-say > span { display: block; animation: st-pop 0.3s both; }
 
-  .st-desk { grid-area: 3 / 1 / 5 / -1; position: relative; margin: 34px calc(50% - 50vw) -22px; border-top: 4px solid var(--sc-ink); background: var(--k-wood) 50% 0 / 1500px 675px var(--k-wood-base); overflow: hidden; }
+  .st-desk { grid-area: 3 / 1 / 5 / -1; position: relative; margin: 34px calc(50% - 50vw) -22px; border-top: 4px solid var(--sc-ink); background: var(--k-wood) 50% 0 / var(--k-wood-size) var(--k-wood-base); overflow: hidden; }
   .st-desk::after { content: ''; position: absolute; inset: 0 0 auto; height: 11px; border-bottom: 3px solid var(--sc-ink); background: var(--k-wood-edge); }
   .st-desk > * { display: none; }
 

@@ -128,6 +128,9 @@ nothing else.
   (`sc-paper` puts the day's tokens back), and what is on a material turns white.
 - Design at 390px first, check at 360 and 320. One column, two for books and postcards. On a phone Pingo gives way to the
   text, never the text to him.
+- A CSS gradient has two stops at most; a stripe is a one-colour gradient with a size. One with more stops takes the
+  Android emulator of the checks down, and costs any phone more to paint. A phone gets the narrow piece of the wood
+  (`--k-wood`, `--k-wood-size`): the browser paints a whole tile, seen or not.
 
 ## Drawing something new
 
