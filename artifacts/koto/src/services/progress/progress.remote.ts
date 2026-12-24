@@ -29,11 +29,10 @@ async function authedFetch(path: string, getToken: GetToken, init: RequestInit =
 
   const response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
 
-  // A wrong API_BASE_URL does not fail the way a broken request does, and that is the whole reason
-  // this check exists. When the value is empty the request goes to this app's own origin, where the
-  // SPA catch-all answers `200 text/html` for any unmatched path — so `response.ok` is true, every
-  // status check downstream passes, and the failure only surfaces as `Unexpected token '<'` out of
-  // `response.json()`. Naming the cause here costs one header read and saves that hunt.
+  // A wrong API_BASE_URL can answer like a good one: when the value is empty the request goes to this
+  // app's own origin, which on a local server gives `200 text/html` for any path. `response.ok` is true
+  // then, and the failure only surfaces as `Unexpected token '<'` out of `response.json()`. Naming the
+  // cause here costs one header read and saves that hunt.
   const contentType = response.headers.get('Content-Type') ?? '';
   if (!contentType.includes('application/json')) {
     throw new Error(
