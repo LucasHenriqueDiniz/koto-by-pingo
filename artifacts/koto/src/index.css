@@ -1041,7 +1041,12 @@ html[data-ad-band] body::after {
 
   /* A long list of words: hear, read, understand; two to a line from 1024px. */
   .nb-word-rows { display: grid; column-gap: 56px; border-top: 1px solid var(--pg-line-2); }
-  .nb-word-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0 12px; min-height: 66px; padding: 7px 0; border-bottom: 1px solid var(--pg-line-2); content-visibility: auto; contain-intrinsic-size: auto 66px; }
+  .nb-word-row { display: grid; grid-template-columns: 44px minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 0 12px; min-height: 66px; padding: 7px 0; border-bottom: 1px solid var(--pg-line-2); content-visibility: auto; contain-intrinsic-size: auto 66px; }
+  /* Side by side on a phone, a word of six katakana would be cut in two. */
+  @media (max-width: 639px) {
+    .nb-word-row { grid-template-columns: 44px minmax(0, 1fr); padding: 9px 0; contain-intrinsic-size: auto 86px; }
+    .nb-word-row > p:last-child { grid-column: 2; }
+  }
 
   @media (min-width: 1024px) {
     .nb-word-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
