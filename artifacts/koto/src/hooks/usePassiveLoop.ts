@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
+import { wantsStillness } from '../utils/motion';
 
 interface PassiveLoopOptions {
   /** Milliseconds from one turn to the next. */
@@ -16,7 +17,7 @@ export function usePassiveLoop(ref: RefObject<Element | null>, { period, turns =
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!element || wantsStillness()) return;
     let timer = 0;
     const stop = () => window.clearInterval(timer);
     const watcher = new IntersectionObserver(([entry]) => {

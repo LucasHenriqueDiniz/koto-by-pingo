@@ -59,7 +59,8 @@ export function PlaceRoad({ level, view }: { level: PathLevel; view: PathView })
 
   const point = (n: number[], w: number[]) => ({ '--xn': n[0], '--yn': n[1], '--xw': w[0], '--yw': w[1], '--side': n[0] < 195 ? -1 : 1 }) as CSSProperties;
   const stand = at === undefined ? undefined : point(narrow.steps[at] ?? narrow.gate, wide.steps[at] ?? wide.gate);
-  const reached = complete ? count + 1 : current >= 0 ? current + 1 : 0;
+  // Nothing is lit before the first step is done.
+  const reached = complete ? count + 1 : current > 0 ? current + 1 : 0;
   const files = { '--dn': `url(/art/trip-${art}-narrow.svg)`, '--nn': `url(/art/trip-${art}-narrow-night.svg)`, '--dw': `url(/art/trip-${art}-wide.svg)`, '--nw': `url(/art/trip-${art}-wide-night.svg)` } as CSSProperties;
 
   return (

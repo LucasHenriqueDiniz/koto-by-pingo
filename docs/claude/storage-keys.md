@@ -50,6 +50,6 @@ Writing progress:
 | `kanji_only_weak` | `boolean` |
 | `kanji_train_mode` | `KanjiTrainingMode` |
 | `path_pingo` | where Pingo was last seen on the path: `"<level>/<step>"`, `"<level>/gate"` or `"<level>/"` (`components/path/usePingoWalk.ts`). Decoration: he walks from there to the learner's step |
-| `scene_still` | `boolean`: the pause button of the scenes; `html[data-still]` while it is on |
+| `scene_still` | `boolean`: the pause button of the scenes; `html[data-still]` while it is on, set by `index.html` before the first paint |
 | `vocab_mode` | `VocabularyTrainingMode` |
 | `vocab_hint` | `boolean`: show the translation as a hint |

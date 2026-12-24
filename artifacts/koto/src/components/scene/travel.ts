@@ -1,5 +1,6 @@
 import { flushSync } from 'react-dom';
 import type { AroundNavHandler } from 'wouter';
+import { wantsStillness } from '@/utils/motion';
 import { PLACES } from '../path/places';
 
 /** The places of the path, in the order they are visited: /trilha/<id>. */
@@ -54,8 +55,6 @@ export function prepareOnApproach() {
 
 /** The longest a tap waits for the drawings, in ms: after it the page opens as it is. */
 const PATIENCE = 350;
-
-export const wantsStillness = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
  * Wraps every navigation of the router. A new page opens at its top, which nothing else does for a link inside the app;

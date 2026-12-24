@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { wantsStillness } from '@/components/scene/travel';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { wantsStillness } from '@/utils/motion';
 import { WIDE, type Views } from './scenes';
 
 interface Walk {
@@ -25,7 +25,7 @@ export function usePingoWalk({ roads, to, nameOf, stopOf, follow }: Walk) {
   const [seen, setSeen] = useLocalStorage('path_pingo', '');
   const [from] = useState(() => {
     const stop = to === undefined || seen === '' ? undefined : stopOf(seen);
-    return stop !== undefined && to !== undefined && stop < to ? stop : undefined;
+    return stop !== undefined && to !== undefined && stop < to && !wantsStillness() ? stop : undefined;
   });
   const [walking, setWalking] = useState(from !== undefined);
 
@@ -37,7 +37,7 @@ export function usePingoWalk({ roads, to, nameOf, stopOf, follow }: Walk) {
 
   useEffect(() => {
     const el = pingo.current;
-    if (from === undefined || to === undefined || !el || wantsStillness()) {
+    if (from === undefined || to === undefined || !el) {
       setWalking(false);
       return;
     }

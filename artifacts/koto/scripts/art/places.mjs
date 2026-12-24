@@ -54,7 +54,7 @@ function gates(c, night) {
   const gate = (x, y, s) => g(x, y, s, B.torii(c, 4 / Math.sqrt(s)));
   return scene(night ? [[0, '#0E1B3E'], [0.7, '#274070']] : [[0, '#FFD27A'], [0.4, '#FFE7A8'], [0.9, '#FFF6D8']],
     circle(1000, 120, 74, night ? c.sun : '#FFFDF0') + (night ? '' : range(7, i => `<path d="M1000 120L${560 + i * 146} 460h70Z" fill="#fff" opacity=".28"/>`))
-    + wall(250, 2.1, c.woodFar, c.woodFarShade, 15, 3) + wall(320, 1.9, c.woodMid, c.woodMidShade, 13, 8)
+    + wall(362, 2.7, c.woodFar, c.woodFarShade, 13, 3) + wall(364, 2.05, c.woodMid, c.woodMidShade, 13, 8)
     + CUT + path(smooth([[-10, 340], [420, 330], [800, 296], [1000, 286], [1200, 296], [1580, 330], [2010, 336]], `V${H}H-10Z`), c.grassShade)
     // The stair climbs through the gates, small far away and big near by.
     + path('M978 292H1022L1130 462H870Z', c.stoneLight) + line('M974 304H1026M966 322H1034M956 342H1044M944 366H1056M928 394H1072M908 428H1092', 4, c.stoneShade)

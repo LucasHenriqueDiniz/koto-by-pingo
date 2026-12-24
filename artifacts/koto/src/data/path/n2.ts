@@ -12,8 +12,8 @@ export const n2: PathLevel = {
   badge: 'N2',
   title: { 'pt-BR': 'JLPT N2', en: 'JLPT N2' },
   summary: {
-    'pt-BR': 'A gramática do segundo nível, muito presente em textos e na fala formal: certeza e impossibilidade, “não só… mas também”, condições e limites, concessão, ものだ e ことだ, mudança gradual, recusas educadas e as expressões de notícias e relatórios.',
-    en: 'The grammar of the second level, common in writing and formal speech: certainty and impossibility, “not only… but also”, conditions and limits, concession, ものだ and ことだ, gradual change, polite refusals and the expressions of news and reports.',
+    'pt-BR': 'A gramática do quarto nível, muito presente em textos e na fala formal: certeza e impossibilidade, “não só… mas também”, condições e limites, concessão, ものだ e ことだ, mudança gradual, recusas educadas e as expressões de notícias e relatórios.',
+    en: 'The grammar of the fourth level, common in writing and formal speech: certainty and impossibility, “not only… but also”, conditions and limits, concession, ものだ and ことだ, gradual change, polite refusals and the expressions of news and reports.',
   },
   tools: [
     { href: '/vocabulario/jlpt/n2', label: { 'pt-BR': 'Estude o vocabulário do N2', en: 'Study the N2 vocabulary' } },

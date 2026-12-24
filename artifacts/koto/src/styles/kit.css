@@ -53,7 +53,7 @@
   --k-wall-base: #23406b;
   --k-cloth-base: #1b2a5e;
   --k-cloth: url(/art/tile-hemp-night.svg);
-  --k-floor-base: #575c58;
+  --k-floor-base: #4d6b52;
   --k-floor: url(/art/tile-tatami-night.svg);
   --k-print-base: #42233c;
   --k-print: url(/art/tile-cherry-night.svg);
@@ -211,7 +211,11 @@
   /* A few numbers, each on its note. */
   .k-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .k-numbers[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .k-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 11px 11px 13px 13px; font-size: 15.5px; line-height: 1.2; }
+  .k-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; padding: 11px 8px 13px 13px; font-size: 15.5px; line-height: 1.2; }
+  @media (max-width: 479px) {
+    .k-numbers[data-count='3'] { gap: 9px; }
+    .k-numbers[data-count='3'] > div { padding-inline: 9px 4px; font-size: clamp(12.5px, 3.75vw, 15.5px); }
+  }
   .k-numbers dt { font-weight: 700; }
   .k-numbers dt > span { display: block; margin-top: 2px; font-weight: 500; }
   .k-numbers strong { font-size: 35px; line-height: 1.08; }
@@ -327,7 +331,7 @@
   .k-page :is(.k-mnemonics, .nb-word-row, [data-status]) .pg-key { border-color: #cbbda3; background: #fff; color: var(--pg-red-ink); }
   .k-page :is(.k-mnemonics, .nb-word-row, [data-status]) .pg-key:hover { border-color: var(--sc-ink); background: #ffe9a8; }
   .k-mnemonics .-ml-2\.5 { margin: 8px 0 0; }
-  .k-page .nb-tray, .k-page .nb-board .nb-paper { border: 3px solid var(--sc-ink); }
+  .k-page .nb-tray, .k-page :is(.nb-board, .nb-canvas) .nb-paper { border: 3px solid var(--sc-ink); }
   .k-page .nb-board .nb-paper { background: #fffefb; }
   .dark .k-page .nb-board .nb-paper { background: var(--sc-paper); }
   .k-page .nb-tray { border-top: 0; }

@@ -47,7 +47,7 @@ export const NIGHT = {
   hillFar: '#26546B', hillFarTree: '#1D455C', hillFarTreeShade: '#173A50',
   china: '#C3CCE6', chinaShade: '#97A3C8', chinaInk: '#294A97', tea: '#6E8E48', teaShade: '#4E6A35', teaLight: '#94B067', cream: '#D9D3DC', creamShade: '#A8A0B4', mochi: '#6E9A5C', mochiShade: '#527A48',
   desk: '#7C5444', deskAlt: '#744D3F', deskGrain: '#633F35', deskSeam: '#472B29', deskLight: '#926653', plaster: '#23406B', plasterLine: '#35568A', windowSky: '#1B2A63',
-  indigo: '#1B2A5E', indigoLine: '#30437F', rush: '#575C58', rushShade: '#50554F', rushLine: '#454A47', hem: '#1C4438', hemDeep: '#123029', hemMark: '#A58D49', blushCloth: '#42233C', blush: '#5A3151', blushDeep: '#7A4469',
+  indigo: '#1B2A5E', indigoLine: '#30437F', rush: '#4D6B52', rushShade: '#46624B', rushLine: '#3C5541', hem: '#1C4438', hemDeep: '#123029', hemMark: '#A58D49', blushCloth: '#42233C', blush: '#5A3151', blushDeep: '#7A4469',
   paddy: '#3F5F9A', woodFar: '#22406A', woodFarShade: '#1C3659', woodMid: '#1D4B58', woodMidShade: '#173F4C', bambooGround: '#2A6150', lake: '#22508F', lakeLight: '#4A7CB8', lakeHill: '#5A4386',
   maple: '#9C3546', mapleShade: '#74263A', mapleLight: '#C2585C', ginkgo: '#B98A44', ginkgoShade: '#8F6635', ginkgoLight: '#DBB06A', amber: '#A85A3C', amberShade: '#7E4031', amberLight: '#CB7E55', autumn: '#6F4A56', autumnFar: '#57386B', autumnMid: '#623C58',
   cloud: '#5F72B4', cloudShade: '#485A9A', snowGround: '#5E72AE',

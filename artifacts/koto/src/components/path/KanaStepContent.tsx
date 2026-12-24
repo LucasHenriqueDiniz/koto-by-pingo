@@ -16,6 +16,7 @@ import { useRegisterActiveSession } from '../../contexts/ActiveSessionContext';
 import { useKanaMarks } from '../../hooks/useKanaMarks';
 import type { KanaItem, KanaTrainingMode } from '../../types/kana';
 import type { KanaStep } from '../../types/path';
+import { wantsStillness } from '../../utils/motion';
 
 const PRACTICE_MODES = ['multiple_choice', 'typing', 'listening'] as const satisfies readonly KanaTrainingMode[];
 export type PracticeMode = (typeof PRACTICE_MODES)[number];
@@ -24,6 +25,8 @@ export type PracticeMode = (typeof PRACTICE_MODES)[number];
 const REFRESH_MS = 2000;
 /** Up to this many kana the table fits at the side of the board; more than that, it goes under it. */
 const SIDE_TABLE_MAX = 10;
+
+const glide = (): ScrollBehavior => (wantsStillness() ? 'instant' : 'smooth');
 
 interface KanaStepContentProps {
   step: KanaStep;
@@ -77,7 +80,7 @@ export function KanaStepContent({ step, mode, onModeChange, onProgress, revision
     setCurrent(kana);
     const box = studyRef.current?.getBoundingClientRect();
     if (box && (box.top < 0 || box.top > window.innerHeight * 0.5)) {
-      studyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      studyRef.current?.scrollIntoView({ behavior: glide(), block: 'start' });
     }
   }, []);
 
@@ -99,7 +102,7 @@ export function KanaStepContent({ step, mode, onModeChange, onProgress, revision
               onNext={openKana}
               onWritten={onProgress}
               after={
-                <button type="button" className="pg-btn pg-btn-primary" onClick={() => readRef.current?.scrollIntoView({ behavior: 'smooth' })}>
+                <button type="button" className="pg-btn pg-btn-primary" onClick={() => readRef.current?.scrollIntoView({ behavior: glide() })}>
                   {nb.sheet.title}
                   <MaterialIcon name="arrow_forward" size={20} />
                 </button>

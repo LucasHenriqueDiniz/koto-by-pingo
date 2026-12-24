@@ -49,7 +49,7 @@ export function Stage({ title, writing, said, pingoAlt, board, book, ref }: Stag
 export function KanaBoard({ writing, after }: { writing: Writing; /** After the last kana of a row: where to go instead of the next kana. */ after?: ReactNode }) {
   const strings = useStrings();
   const board = strings.notebook.board;
-  const { kana, next, glyphs, finished, progress, handle, start, speak } = writing;
+  const { kana, round, next, glyphs, finished, progress, handle, start, speak } = writing;
   const total = glyphs.flat().length;
   const go = useRef<HTMLDivElement>(null);
 
@@ -61,7 +61,7 @@ export function KanaBoard({ writing, after }: { writing: Writing; /** After the 
   return (
     <>
       <WritingBoard
-        key={kana.id}
+        key={round}
         ref={handle}
         text={kana.character}
         glyphs={glyphs}
@@ -109,13 +109,23 @@ interface KanaBookProps {
 /** On a phone the notebook opens this many rows, or as many as reach the kana on the board. */
 const ROWS_ON_PHONE = 3;
 
+/** Out of the rows in sight, or brought into them by the browser to show what has the focus. */
+const isBelow = (cell: Element, box: Element) => box.scrollTop > 0 || cell.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom + 2;
+
 /** The learner's notebook: every kana on its square, in pencil until it is written. A tap puts one on the board. */
 export function KanaBook({ items, marks, writing, title, count, children }: KanaBookProps) {
   const t = useStrings().landing.stage;
   const [whole, setWhole] = useState(false);
+  const fold = useRef<HTMLDivElement>(null);
   const calling = (writing.finished && writing.next) || writing.kana;
   const rows = [...new Set(items.map(item => item.row))];
   const shown = Math.max(ROWS_ON_PHONE, rows.indexOf(calling.row) + 1);
+  /** This button goes away: whoever pressed it goes on from the first kana it brought. */
+  const openRest = () => {
+    const box = fold.current!;
+    [...box.querySelectorAll('button')].find(cell => isBelow(cell, box))?.focus();
+    setWhole(true);
+  };
   return (
     <>
       <div className="st-book-head">
@@ -123,10 +133,11 @@ export function KanaBook({ items, marks, writing, title, count, children }: Kana
         <p>{count}</p>
       </div>
       <div className="st-fold" data-whole={whole || shown >= rows.length || undefined} style={{ '--rows': shown } as CSSProperties}>
-        <div>
+        {/* The keyboard that goes past the last row in sight opens the rest. */}
+        <div ref={fold} onFocus={event => { if (isBelow(event.target, event.currentTarget)) setWhole(true); }}>
           <KanaTable items={items} marks={marks} currentId={calling.id} onPick={writing.start} layout="side" label={title} testIdPrefix="book" />
         </div>
-        <button type="button" onClick={() => setWhole(true)}>
+        <button type="button" onClick={openRest}>
           {t.whole}
           <MaterialIcon name="expand_more" size={24} />
         </button>

@@ -27,6 +27,8 @@ export function useWriting(items: KanaItem[], first: KanaItem, stage: RefObject<
   const speak = useSpeak();
   const handle = useRef<WritingBoardHandle>(null);
   const [kana, setKana] = useState(first);
+  /** Changes at every start: the board begins again even when the kana is the same. */
+  const [round, setRound] = useState(0);
   const [finished, setFinished] = useState(false);
   const [said, setSaid] = useState<string>(board.start);
   const [mood, setMood] = useState<'calm' | 'party' | 'oops'>('calm');
@@ -53,6 +55,7 @@ export function useWriting(items: KanaItem[], first: KanaItem, stage: RefObject<
 
   const start = useCallback((item: KanaItem) => {
     setKana(item);
+    setRound(n => n + 1);
     setFinished(false);
     setMood('calm');
     setSaid(board.start);
@@ -90,7 +93,7 @@ export function useWriting(items: KanaItem[], first: KanaItem, stage: RefObject<
     }, ADMIRE_MS);
   };
 
-  return { kana, next, glyphs, finished, said, mood, beat, revision, progress, handle, start, handleProgress, handleMiss, handleFinish, speak };
+  return { kana, round, next, glyphs, finished, said, mood, beat, revision, progress, handle, start, handleProgress, handleMiss, handleFinish, speak };
 }
 
 export type Writing = ReturnType<typeof useWriting>;

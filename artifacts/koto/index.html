@@ -31,13 +31,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script>
-      // Before the first paint: the dark theme, if chosen, and whether / should wait for the study home instead of
-      // showing the invitation to someone who already studied here (LandingPage.tsx; main.tsx takes the mark away).
+      // Before the first paint: the dark theme and the pause of the scenes (StillButton), if chosen, and whether /
+      // should wait for the study home instead of showing the invitation to someone who already studied here
+      // (LandingPage.tsx; hasStudied() in progress.local.ts). main.tsx takes the mark away; if it never runs, the
+      // invitation comes back by itself.
       (function (page) {
         try {
           var theme = (JSON.parse(localStorage.getItem('koto:app_settings')) || {}).theme;
           if (theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) page.classList.add('dark');
-          if (location.pathname === '/' && (localStorage.getItem('koto:study_days') || localStorage.getItem('koto:kana_progress') || localStorage.getItem('koto:path_progress'))) page.dataset.studied = '';
+          if (localStorage.getItem('koto:scene_still') === 'true') page.dataset.still = '';
+          var studied = [['study_days', '":'], ['path_progress', '":'], ['kana_progress', '"attempts":[{'], ['kanji_progress', '"attempts":[{'], ['vocab_progress', '"attempts":[{'], ['exam_attempts', '[{']].some(function (kept) {
+            return (localStorage.getItem('koto:' + kept[0]) || '').indexOf(kept[1]) !== -1;
+          });
+          if (location.pathname === '/' && studied) {
+            page.dataset.studied = '';
+            setTimeout(function () { delete page.dataset.studied; }, 8000);
+          }
         } catch (error) {}
       })(document.documentElement);
     </script>

@@ -174,5 +174,5 @@ export const planter = () => inked('M-28 0L-31 -17H31L28 0Z', '#8C84DA', 3) + pa
 /** A bench under the lights, with the cat of the street on it. */
 export const bench = cat => line('M-36 0V-22M36 0V-22', 6) + inked('M-44 -26H44V-18H-44Z', '#C98545', 3) + inked('M-44 -44H44V-35H-44Z', '#C98545', 3) + line('M-36 -35V-26M36 -35V-26', 5) + g(-8, -26, 0.74, cat);
 /** What is left of the rain, with a sign in it. */
-export const puddle = tone => `<ellipse cy="-10" rx="52" ry="10" fill="#4A3FA0"/><ellipse cx="-4" cy="-11" rx="34" ry="5.6" fill="${tone}" opacity=".55"/><ellipse cx="-10" cy="-12" rx="15" ry="2.4" fill="#fff" opacity=".6"/>`;
+export const puddle = tone => `<ellipse cy="-11" rx="52" ry="11" fill="#3E3592"/>` + line('M-24 -16H8M-36 -11H-12M2 -11H34M-14 -6H20', 3, tone);
 export { NEON };

@@ -119,7 +119,7 @@
   .jr-bar li:last-child { flex: none; }
   /* The road between one place and the next, filled as far as the level goes. */
   .jr-bar li:not(:last-child)::after { content: ''; position: absolute; z-index: 0; top: 50%; right: 0; left: 42px; height: 6px; margin-top: -3px; background: linear-gradient(90deg, #ffc83a var(--done), #4b5a8f var(--done)); }
-  .jr-bar ol a { position: relative; z-index: 1; display: grid; place-items: center; width: clamp(40px, 11.2vw, 44px); aspect-ratio: 1; }
+  .jr-bar ol a { position: relative; z-index: 1; display: grid; place-items: center; width: clamp(35px, 11.2vw, 44px); aspect-ratio: 1; }
   .jr-bar ol a::before { content: ''; position: absolute; z-index: 1; inset: 0; border: 3px solid #8391c4; border-radius: 50%; }
   .jr-bar ol a .art { position: absolute; inset: 1px; border-radius: 50%; background-position: 50% 60%; background-size: auto 150%; }
   .jr-bar ol a b { position: relative; z-index: 2; min-width: 26px; padding: 1px 4px; border-radius: 99px; background: #17224a; font-size: 13.5px; line-height: 1.35; text-align: center; }
@@ -127,7 +127,7 @@
   .jr-bar ol a[aria-current]::before { border-color: #ffc83a; outline: 3px solid #fff; }
   .jr-bar ol a[aria-current] b { background: #ffc83a; color: #141829; }
   .jr-bar a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 50%; }
-  .jr-bar > p { flex: none; font-size: 14px; white-space: nowrap; }
+  .jr-bar > p { display: grid; flex: none; font-size: 14px; line-height: 1; text-align: center; white-space: nowrap; }
   .jr-bar > p b { font-size: 20px; }
   .jr-bar > p span { display: none; }
 
@@ -187,13 +187,17 @@
   main:has(.pe) + footer { margin-top: 0 !important; }
   main:has(.pe) + footer > div:first-child { display: none; }
   /* Over the ground, and over the leaves in the air. */
-  .pe { position: relative; z-index: 6; border-block: 5px solid var(--sc-ink); background: var(--land); }
-  .pe-view { --high: clamp(230px, 27cqw, 640px); position: relative; height: var(--high); overflow: hidden; content-visibility: auto; contain-intrinsic-height: var(--high); }
+  .pe { --high: clamp(230px, 27cqw, 640px); position: relative; z-index: 6; border-block: 5px solid var(--sc-ink); background: var(--land); }
+  /* The sign of the lake is on its bank, not in the water. */
+  .pe[data-place='lake']::before { content: ''; position: absolute; inset: calc(var(--high) + 92px) 0 0; border-top: 5px solid var(--sc-ink); border-radius: 50% 50% 0 0 / 34px 34px 0 0; background: var(--bank, #8fd05a); box-shadow: 0 -11px 0 #a5dcf8; }
+  .pe-view { position: relative; height: var(--high); overflow: hidden; content-visibility: auto; contain-intrinsic-height: var(--high); }
   .pe-view > .art { position: absolute; inset: 0; background-size: auto 100%; background-position: 50% 0; }
   /* The whole island in the window, and its sea from side to side: 760 of the drawing's units from top to bottom. */
-  .pe[data-top] .pe-view { --high: clamp(29.3cqw, 55.7cqw, 620px); --u: calc(var(--high) / 760); border-bottom: 5px solid var(--sc-ink); }
+  .dark .pe[data-place='lake']::before { --bank: #2f6e57; box-shadow: 0 -11px 0 #4a7cb8; }
+  .pe[data-top] { --high: clamp(29.3cqw, 55.7cqw, 620px); }
+  .pe[data-top] .pe-view { --u: calc(var(--high) / 760); border-bottom: 5px solid var(--sc-ink); }
   .pe-view > .art.pe-mark { inset: auto; top: calc((var(--y) - 200) * var(--u)); left: calc(50% + (var(--x) - 814) * var(--u)); width: calc(262 * var(--u)); height: calc(206 * var(--u)); background-size: 100% 100%; }
-  .pe-land { display: grid; justify-items: center; gap: 26px; max-width: 1180px; margin: 0 auto; padding: 0 var(--pg-gutter) 54px; }
+  .pe-land { position: relative; display: grid; justify-items: center; gap: 26px; max-width: 1180px; margin: 0 auto; padding: 0 var(--pg-gutter) 54px; }
   .pe-roads { display: grid; justify-items: center; gap: 30px; width: 100%; }
   .pe-post { position: relative; z-index: 1; width: min(100%, 620px); margin-top: -26px; padding-bottom: 34px; }
   /* The two posts the sign is nailed to. */
@@ -267,7 +271,7 @@
     .jr-bar ol a { width: 56px; }
     .jr-bar li:not(:last-child)::after { left: 54px; }
     .jr-bar ol a b { font-size: 15px; }
-    .jr-bar > p { margin-left: auto; font-size: 15px; line-height: 1.1; text-align: center; }
+    .jr-bar > p { display: block; margin-left: auto; font-size: 15px; line-height: 1.1; text-align: center; }
     .jr-bar > p b { font-size: 26px; }
     .jr-bar > p span { display: block; }
     .jr-go-foot { display: none; }
@@ -335,6 +339,7 @@
     .life-smoke { width: calc(30 * var(--u)); margin-left: calc(-15 * var(--u)); }
     .pe-post { width: 720px; margin-top: -46px; padding-bottom: 44px; }
     .pe-pingo { right: auto; bottom: 26px; left: -132px; width: 176px; }
+    .pe-pingo::before { content: ''; position: absolute; z-index: -1; right: 8%; bottom: -4px; left: 8%; height: 19px; border-radius: 50%; background: #14182947; }
     .pe-sign { padding: 20px 24px 22px 66px; }
     .pe-sign strong { font-size: 38px; }
   }
