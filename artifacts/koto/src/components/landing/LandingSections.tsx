@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'wouter';
 import { Head, LivePingo, ModeNotes, Postcard, Seal, SewnBook, Sheet, Strip, Surface } from '@/components/kit';
+import { KANA_MODE_ICONS } from '@/components/kana/KanaModeSelector';
 import { KanaSquare } from '@/components/notebook/KanaTable';
 import { PLACES } from '@/components/path/places';
 import { Art } from '@/components/scene/Art';
@@ -69,24 +70,14 @@ export function WordsSection() {
   );
 }
 
-const DEMO_MODES: { id: keyof Strings['landing']['lessonDemo']['modes']; mode: KanaTrainingMode; icon: MaterialIconName }[] = [
-  { id: 'quiz', mode: 'multiple_choice', icon: 'quiz' },
-  { id: 'typing', mode: 'typing', icon: 'keyboard' },
-  { id: 'listening', mode: 'listening', icon: 'hearing' },
-];
-
-const MORE_MODES: { id: keyof Strings['landing']['studyModes']; mode: KanaTrainingMode }[] = [
-  { id: 'flashcards', mode: 'flashcards' },
-  { id: 'matching', mode: 'matching_pairs' },
-  { id: 'wordBuilder', mode: 'word_builder' },
-  { id: 'tracing', mode: 'tracing' },
-];
+/** The first ones to try come first. */
+const MODES: KanaTrainingMode[] = ['multiple_choice', 'typing', 'listening', 'flashcards', 'matching_pairs', 'word_builder', 'tracing'];
 
 /** What can be trained, on the same desk as the first screen: a sewn book for each area, a note for each way to practise. */
 export function TrainingSection() {
   const [, navigate] = useLocation();
   const [, setKanaMode] = useLocalStorage<KanaTrainingMode>('kana_train_mode', 'typing');
-  const copy = useStrings().landing;
+  const { landing: copy, kana: { modes } } = useStrings();
   const start = (mode: KanaTrainingMode) => {
     setKanaMode(mode);
     navigate('/kana/treinar');
@@ -108,12 +99,7 @@ export function TrainingSection() {
           <h3 className="pn">{copy.learningPath.studyModes.title}</h3>
           <p>{copy.learningPath.studyModes.description}</p>
         </div>
-        <ModeNotes modes={DEMO_MODES.map(({ id, mode, icon }) => ({ id: mode, icon, ...copy.lessonDemo.modes[id] }))} onStart={start} testIdPrefix="landing-mode" />
-        <ul className="bk-more">
-          {MORE_MODES.map(({ id, mode }) => (
-            <li key={id}><button type="button" className="pg-btn pg-btn-small" onClick={() => start(mode)}>{copy.studyModes[id]}</button></li>
-          ))}
-        </ul>
+        <ModeNotes modes={MODES.map(mode => ({ id: mode, icon: KANA_MODE_ICONS[mode], title: modes[mode].label, description: modes[mode].description }))} onStart={start} testIdPrefix="landing-mode" />
       </div>
     </Surface>
   );
@@ -225,7 +211,6 @@ export function LastCallSection() {
       <div className="bk-last-desk">
         <Art name="kit-window" className="bk-last-window" />
         <LivePingo alt={copy.imageAlt} sizes="(min-width: 1024px) 300px, 210px" />
-        <Art name="desk-tea" className="bk-last-tea" />
       </div>
     </Surface>
   );

@@ -79,13 +79,6 @@ export const landing = {
       },
     },
   },
-  lessonDemo: {
-    modes: {
-      quiz: { title: 'Quiz Rápido', description: '4 opções de resposta' },
-      typing: { title: 'Typing', description: 'Digite o romaji' },
-      listening: { title: 'Listening', description: 'Ouça e responda' },
-    },
-  },
   learningPath: {
     kana: {
       title: 'Hiragana & Katakana',
@@ -99,16 +92,6 @@ export const landing = {
       title: 'Modos de Estudo',
       description: 'Escolha o jeito que funciona para você',
     },
-  },
-  /** The labels of StudyModesGrid, by mode id. */
-  studyModes: {
-    typing: 'Typing',
-    flashcards: 'Flashcards',
-    quiz: 'Quiz',
-    listening: 'Listening',
-    matching: 'Matching',
-    wordBuilder: 'Word Builder',
-    tracing: 'Tracing',
   },
   /** The meanings VocabCardPreview shows under each word, by romaji. The Japanese stays. */
   vocabPreview: {

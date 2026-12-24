@@ -5,16 +5,14 @@
 
   .bk-modes { display: grid; gap: 14px; padding-top: 14px; }
   .bk-modes h3 { font-size: 25px; line-height: 1.1; }
-  .bk-modes .bk-more { display: flex; flex-wrap: wrap; gap: 12px 10px; padding-top: 14px; }
 
   .bk-road { content-visibility: auto; contain-intrinsic-size: auto 720px; }
   .bk-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; justify-items: start; max-width: 72rem; margin: 0 auto; padding: 44px var(--pg-gutter) 52px; }
   .bk-in > * { width: 100%; }
 
   /* The start of the road. */
-  .bk-road-view { border-top: 5px solid var(--sc-ink); height: clamp(170px, 23vw, 420px); background-position: 50% 100%; background-size: cover; }
-  .bk-road-ground { background-color: #8fd05a; background-size: 640px 560px; background-repeat: repeat; border-bottom: 5px solid var(--sc-ink); }
-  .dark .bk-road-ground { background-color: #2f6e57; }
+  .bk-road-view { background-color: var(--land); border-top: 5px solid var(--sc-ink); height: clamp(170px, 23vw, 420px); background-position: 50% 100%; background-size: cover; }
+  .bk-road-ground { background-color: var(--land); background-size: 1280px 560px; background-repeat: repeat; border-bottom: 5px solid var(--sc-ink); }
   .bk-road .bk-in { padding-top: 0; }
   .bk-road-sign { max-width: 640px; margin-top: -30px; }
   .bk-road-sign h2 { font-size: clamp(27px, 3.4vw, 40px); line-height: 1.06; }
@@ -28,8 +26,7 @@
   .bk-road li:nth-child(3n + 1)::before { left: -100vw; }
   .bk-road li:nth-child(3n)::before { right: -100vw; }
   .bk-road li > a { position: relative; display: grid; justify-items: center; gap: 4px; color: #141829; }
-  .bk-road .jr-object { width: min(96px, 90%); transition: transform 0.15s ease; }
-  .bk-road li > a:hover .jr-object { transform: translateY(-5px); }
+  .bk-road .jr-object { width: min(96px, 90%); }
   .bk-road li strong { text-wrap: balance; padding: 4px 8px 5px; border: 3px solid var(--sc-ink); border-radius: 12px; background: #fffdf6; font-size: 14.5px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
 
   .bk-road-go { display: flex; flex-wrap: wrap; gap: 10px 14px; }
@@ -38,6 +35,10 @@
   /* The postcards. */
   .bk-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bk-places > li:first-child { grid-column: 1 / -1; }
+  /* The string goes on to the walls: nobody sees where it ends. */
+  .k-on:has(.bk-places) { overflow-x: clip; }
+  .bk-places > li:nth-child(even)::before, .bk-places > li:first-child::before { left: -100vw; }
+  .bk-places > li:nth-child(odd)::before { right: -100vw; }
   .bk-places .jr-badge { min-width: 44px; height: 42px; padding: 0 6px; border-width: 3px; border-radius: 11px; font-size: 20px; }
 
   .bk-words-head { width: auto; max-width: 620px; }
@@ -75,7 +76,7 @@
   /* The end: the desk again, and nothing between it and the footer, whose own Pingo stays home. */
   main:has(.bk-last) + footer { margin-top: 0 !important; }
   main:has(.bk-last) + footer > div:first-child { display: none; }
-  .bk-last { overflow: hidden; }
+  .bk-last { overflow: hidden; border-bottom: 5px solid var(--sc-ink); }
   .bk-last > .k-in { padding-bottom: 0; }
   .bk-last .k-head { display: grid; gap: 13px; justify-items: start; }
   .bk-last h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.02; }
@@ -86,13 +87,15 @@
   .bk-last-desk::before { content: ''; position: absolute; z-index: -1; bottom: 0; left: 50%; width: 300vw; height: 108px; translate: -50%; border-top: 5px solid var(--sc-ink); background: linear-gradient(var(--k-wood-edge) 11px, var(--sc-ink) 11px 14px, transparent 14px), var(--k-wood) 50% 0 / 1500px 675px var(--k-wood-base); }
   .bk-last-window { position: absolute; z-index: -2; top: 0; right: calc(50% - 20px); width: 250px; height: 250px; }
   .bk-last .lp { --gx: -0.4; --gy: 0.2; position: absolute; bottom: 22px; left: calc(50% - 62px); width: 176px; }
-  .bk-last-tea { position: absolute; bottom: 14px; left: calc(50% + 126px); width: 78px; height: 79px; }
 
   @media (min-width: 700px) {
     .bk-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .bk-places { grid-template-columns: repeat(12, minmax(0, 1fr)); }
     .bk-places > li, .bk-places > li:first-child { grid-column: span 4; }
     .bk-places > li:nth-child(n + 4) { grid-column: span 3; }
+    .bk-places > li::before { right: calc(var(--gap) / -2 - 1px) !important; left: calc(var(--gap) / -2 - 1px) !important; }
+    .bk-places > li:is(:nth-child(1), :nth-child(4))::before { left: -100vw !important; }
+    .bk-places > li:is(:nth-child(3), :nth-child(7))::before { right: -100vw !important; }
     .bk-words, .bk-how { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .bk-word { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; padding: 22px 16px; text-align: center; }
     .bk-word-art { grid-row: auto; width: min(190px, 80%); }
@@ -107,6 +110,10 @@
   @media (min-width: 1024px) {
     .bk-in { gap: 30px; padding: 72px 40px 80px; }
     .bk-areas { grid-template-columns: 1.25fr 1.25fr 1fr 1fr; gap: 30px; }
+    /* Seven notes, four and three, the second row in the middle of the first. */
+    .bk-modes .k-notes { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .bk-modes .k-notes > li { grid-column: span 2; }
+    .bk-modes .k-notes > li:nth-child(5) { grid-column: 2 / span 2; }
     .bk-modes { padding-top: 22px; }
     .bk-road-view { height: 23vw; }
     .bk-road-sign { margin-top: -44px; }
@@ -128,7 +135,6 @@
     .bk-last-desk::before { height: 158px; }
     .bk-last-window { top: 14px; right: 210px; width: 372px; height: 372px; }
     .bk-last .lp { left: 230px; width: 286px; }
-    .bk-last-tea { bottom: 22px; left: 70px; width: 128px; height: 130px; }
   }
 }
 

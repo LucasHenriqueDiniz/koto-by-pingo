@@ -4,7 +4,8 @@ import { PlaceTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { Stamp } from '../components/notebook/Stamp';
 import { EndOfPageAd } from '../components/ads/AdSlot';
-import { Art, artOf } from '../components/scene/Art';
+import { Art } from '../components/scene/Art';
+import { Lantern } from '../components/path/Lantern';
 import { StepGlyph } from '../components/path/StepGlyph';
 import { PLACES } from '../components/path/places';
 import { LessonBlocks } from '../components/path/LessonBlocks';
@@ -161,7 +162,7 @@ function StepLink({ way, label, entry: { level, step }, ready }: { way: 'next' |
   const { art } = PLACES[level.id];
   return (
     <Link href={stepHref(level.id, step.id)} className="pl-other k-turn" data-way={way} data-ready={ready || undefined} data-testid={`path-step-${way}`}>
-      <span className="jr-object art" data-object={art} style={artOf(`step-${art}-${ready ? 'on' : 'off'}`)}><span className="jr-glyph"><StepGlyph step={step} /></span></span>
+      <Lantern place={art} on={Boolean(ready)}><StepGlyph step={step} /></Lantern>
       <span className="min-w-0">
         <small>{label}</small>
         <strong>{step.title[locale]}</strong>

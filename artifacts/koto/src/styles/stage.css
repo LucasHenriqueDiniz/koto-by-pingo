@@ -21,7 +21,7 @@
 
   .st-desk { grid-area: 3 / 1 / 5 / -1; position: relative; margin: 34px calc(50% - 50vw) -22px; border-top: 4px solid var(--sc-ink); background: var(--k-wood) 50% 0 / 1500px 675px var(--k-wood-base); overflow: hidden; }
   .st-desk::after { content: ''; position: absolute; inset: 0 0 auto; height: 11px; border-bottom: 3px solid var(--sc-ink); background: var(--k-wood-edge); }
-  .st-desk > *, .st-tea { display: none; }
+  .st-desk > * { display: none; }
 
   .st-pingo { --gx: -0.7; --gy: 0.35; grid-area: 3 / 2; z-index: 2; align-self: end; width: calc(100% + 16px); margin: 0 -6px -4px -10px; }
 
@@ -30,6 +30,7 @@
   .st-board .nb-model { stroke-width: 8.4; }
   .st-board :is(.nb-ink, .nb-live) { stroke-width: 7.4; }
   .st-board .nb-start circle { r: 6px; }
+  .nb-corner-stamp { position: absolute; top: -7%; right: -7%; width: 30%; height: auto; rotate: 12deg; }
   .st-board .nb-tray { min-height: 48px; margin-top: 8px; border: 3px solid var(--sc-ink); border-radius: 6px; background: var(--sc-paper); }
   .st-board .nb-tray > span { margin: 0 auto; padding: 0 2px; font-size: clamp(13px, 3.8vw, 15px); }
   .st-board .nb-tray button:first-child { gap: 5px; padding: 0 4px 0 9px; }
@@ -104,7 +105,6 @@
     .st-desk > * { display: block; left: 50%; }
     .st-cover { top: calc(var(--u) * 18); width: calc(var(--u) * 956); height: calc(var(--u) * 480); margin-left: calc(var(--u) * -280); }
     .st-pencil { top: calc(var(--u) * 238); width: calc(var(--u) * 268); height: calc(var(--u) * 39); margin-left: calc(var(--u) * -360); rotate: -83deg; }
-    .st-tea { display: block; z-index: 3; bottom: calc(var(--u) * 8); left: calc(var(--u) * -58); width: calc(var(--u) * 140); height: calc(var(--u) * 141); }
 
     .st-pingo { --gx: 0.8; --gy: 0.3; bottom: calc(var(--u) * 22); left: calc(var(--u) * 18); width: calc(var(--u) * 366); }
 

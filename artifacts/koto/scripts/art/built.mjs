@@ -23,7 +23,7 @@ export function farmhouse(c, lit = false, ink = 4) {
   return (
     inked('M-66 0V-58H66V0Z', c.wall, ink)
     + path('M40 -2V-56H64V-2Z', c.wallShade)
-    + line('M-66 -22H-34M34 -22H66', 5, c.woodShade)
+    + line('M-63 -22H-34M34 -22H63', 5, c.woodShade)
     // Sliding doors.
     + inked('M-30 0V-46H30V0Z', glow, ink) + line('M0 -44V-2M-15 -44V-2M15 -44V-2M-28 -30H28M-28 -16H28', 2.5, c.woodShade)
     + rect(-58, -46, 18, 18, glow, 2, ` stroke="${c.woodShade}" stroke-width="3"`) + rect(42, -46, 18, 18, glow, 2, ` stroke="${c.woodShade}" stroke-width="3"`)

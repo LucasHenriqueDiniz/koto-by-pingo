@@ -1,5 +1,6 @@
 import { Link } from 'wouter';
 import { Sheet } from '@/components/kit';
+import { Lantern } from '@/components/path/Lantern';
 import { StepGlyph } from '@/components/path/StepGlyph';
 import { Art, artOf } from '@/components/scene/Art';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
@@ -20,7 +21,7 @@ export function PathStart() {
   const statuses = getPathStepStatuses(ALL_STEPS);
 
   return (
-    <section aria-labelledby="path-start" className="bk-road">
+    <section aria-labelledby="path-start" className="bk-road" data-place="village">
       <Art name="place-village" className="bk-road-view" />
       <div className="bk-road-ground art" style={artOf('ground-village')}>
         <div className="bk-in">
@@ -32,7 +33,7 @@ export function PathStart() {
             {SHOWN.map((step, i) => (
               <li key={step.id}>
                 <Link href={outlineHref(LEVEL_0.id, step.id)}>
-                  <span className="jr-object art" style={artOf(`step-village-${i === 0 || statuses[step.id]?.done ? 'on' : 'off'}`)}><span className="jr-glyph"><StepGlyph step={step} /></span></span>
+                  <Lantern place="village" on={i === 0 || Boolean(statuses[step.id]?.done)}><StepGlyph step={step} /></Lantern>
                   <strong>{LEVEL_0.badge}.{i + 1} {step.title[locale]}</strong>
                 </Link>
               </li>

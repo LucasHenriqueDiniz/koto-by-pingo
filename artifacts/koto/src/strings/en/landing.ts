@@ -72,13 +72,6 @@ export const landing: typeof source = {
       },
     },
   },
-  lessonDemo: {
-    modes: {
-      quiz: { title: 'Quick quiz', description: '4 answer choices' },
-      typing: { title: 'Typing', description: 'Type the romaji' },
-      listening: { title: 'Listening', description: 'Listen and answer' },
-    },
-  },
   learningPath: {
     kana: {
       title: 'Hiragana & katakana',
@@ -92,15 +85,6 @@ export const landing: typeof source = {
       title: 'Study modes',
       description: 'Pick the way that works for you',
     },
-  },
-  studyModes: {
-    typing: 'Typing',
-    flashcards: 'Flashcards',
-    quiz: 'Quiz',
-    listening: 'Listening',
-    matching: 'Matching',
-    wordBuilder: 'Word builder',
-    tracing: 'Tracing',
   },
   vocabPreview: {
     inu: 'dog',

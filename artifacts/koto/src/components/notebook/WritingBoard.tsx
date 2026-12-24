@@ -26,8 +26,8 @@ export interface WritingBoardProps {
   written?: boolean;
   /** A picture, not a place to write: the home shows あ this way before it asks for it. */
   still?: boolean;
-  /** The teacher's red pen over the finished kana: a circle for right, a flower for right from memory. */
-  mark?: 'circle' | 'flower';
+  /** What goes over the finished kana: the circle of a teacher's red pen, or Pingo's stamp on the corner of the page. */
+  mark?: 'circle' | 'stamp';
   /** Pingo's stamp over the top edge, off the drawing: the kana is mastered. */
   stamped?: boolean;
   label: (done: number, total: number) => string;
@@ -241,31 +241,18 @@ export function WritingBoard({
             <text y={2.3}>{at + 1}</text>
           </g>
         )}
-        {finished && mark && <PenMark kind={mark} width={width} />}
+        {finished && mark === 'circle' && (
+          // In a Japanese school a circle is "right".
+          <path
+            className="nb-pen"
+            pathLength={1}
+            d="M66 6C34 0 6 24 5 55c-1 29 21 49 50 49 28 0 49-21 49-50C104 27 84 7 55 7"
+            transform={`translate(${(width - GLYPH) / 2} 0)`}
+          />
+        )}
       </svg>
+      {finished && mark === 'stamp' && <Stamp fresh className="nb-corner-stamp" />}
       {finished && stamped && <Stamp fresh className="absolute right-1 -top-[46px] w-[58px] h-auto rotate-12" />}
     </div>
-  );
-}
-
-/** In a Japanese school a circle is "right", and a flower "very well done". */
-function PenMark({ kind, width }: { kind: 'circle' | 'flower'; width: number }) {
-  if (kind === 'circle') {
-    return (
-      <path
-        className="nb-pen"
-        pathLength={1}
-        d="M66 6C34 0 6 24 5 55c-1 29 21 49 50 49 28 0 49-21 49-50C104 27 84 7 55 7"
-        transform={`translate(${(width - GLYPH) / 2} 0)`}
-      />
-    );
-  }
-  return (
-    <path
-      className="nb-pen"
-      pathLength={1}
-      transform={`translate(${width - 39} 3) scale(.36)`}
-      d="M50 52c-2-5 6-8 9-2 4 8-5 16-14 13-12-4-13-20-2-27 14-9 33 0 34 17 1 18-17 30-35 25-20-5-29-26-20-44 9-19 32-26 50-16M71 17c4-15 27-13 25 5 16-3 22 18 7 25 13 8 6 28-10 26 2 16-20 22-28 9-7 14-29 9-28-7-15 4-24-16-11-26-14-7-8-28 8-26-3-16 18-23 27-10 2-3 6-3 10 4"
-    />
   );
 }

@@ -24,11 +24,11 @@ export const DAY = {
   bamboo: ['#6FBF4B', '#4A9A3E', '#B4E27C'], bambooFar: ['#9AD37E', '#84C26C', '#B7E39C'], bambooMid: ['#83C95F', '#63B04C', '#ABDD84'],
   earth: '#F3DCA8', earthLight: '#FBEBC4', earthShade: '#DDBC7E', earthDeep: '#C79F5E', stonePale: '#EEF1F7', stoneDeep: '#7D869E', gravel: '#FBF0D6', gravelShade: '#E3CC9F', plank: '#D99A58', lakeDeep: '#1F6FB0',
   bankFace: '#B98352', bankShade: '#94623A', bankLight: '#D3A06C', grassTop: '#A9E06C', autumnShade: '#C98A2E', snowDeep: '#C3D8F5', iceShade: '#9DBDEB', trail: '#D3E3F8', trailShade: '#A9C6EC',
-  soil: { village: ['#A7DE6E', '#8FD05A', '#74BE4C'], gates: ['#7CC25C', '#5DAE4A', '#3F9143'], bamboos: ['#CBEA86', '#B2DA6E', '#8FC458'], lake: ['#6CC4F0', '#3FA7E0', '#2A86C8'], castle: ['#F9CB6C', '#F0B44A', '#DE9836'], city: ['#40348C', '#2E2570', '#231B5C'], summit: ['#FFFFFF', '#F1F7FF', '#DCE9FB'] },
+  // From the front of the panorama, whose last colour is the first of these: there the two pictures meet.
+  soil: { village: ['#8FD05A', '#8FD05A', '#74BE4C'], gates: ['#62B24A', '#5DAE4A', '#3F9143'], bamboos: ['#B7DD74', '#B2DA6E', '#8FC458'], lake: ['#3FA7E0', '#3FA7E0', '#2A86C8'], castle: ['#F0B44A', '#F0B44A', '#DE9836'], city: ['#2A2466', '#2E2570', '#231B5C'], summit: ['#F3F8FF', '#F1F7FF', '#DCE9FB'] },
   patches: { village: ['#9BD964', '#83C652'], gates: ['#6BB852', '#52A244'], bamboos: ['#C0E37A', '#A4CF62'], lake: ['#54B4E8', '#369BD6'], castle: ['#F6C05A', '#E6A63F'], city: ['#352B7C', '#28205F'], summit: ['#FFFFFF', '#E4EEFC'] },
   sea: '#58BDEB', seaDeep: '#2B8FD6', seaLight: '#8FD8F5', sand: '#F7E3AE', townGround: '#7C6AD0',
   back: { village: ['#84C955', '#66B451', '#54A34A'], gates: ['#4FA045', '#3D8E44', '#31803D'], bamboos: ['#A5D264', '#8AC258', '#77B14F'], castle: ['#EBAC48', '#DC8F3D', '#C97A33'], summit: ['#E4EEFC', '#BCD0EE', '#A6BFE5'] },
-  air: { village: '#FFF6D6', gates: '#FFF0BE', bamboos: '#FBFFDC', lake: '#FFE6EC', castle: '#FFE3AE', city: '#D9548F', summit: '#FFE3C8' },
 };
 
 export const NIGHT = {
@@ -56,9 +56,8 @@ export const NIGHT = {
   bamboo: ['#2F7A55', '#205C47', '#58A274'], bambooFar: ['#234F56', '#1D454D', '#2F6167'], bambooMid: ['#286553', '#1F5148', '#3C8066'],
   earth: '#7C7698', earthLight: '#8E88AA', earthShade: '#625D80', earthDeep: '#524D70', stonePale: '#8791AE', stoneDeep: '#3C4566', gravel: '#8B84A4', gravelShade: '#6D6788', plank: '#7A5038', lakeDeep: '#12305F',
   bankFace: '#5A4650', bankShade: '#443540', bankLight: '#6F5862', grassTop: '#3F8265', autumnShade: '#4F3444', snowDeep: '#465A98', iceShade: '#35487F', trail: '#8497CC', trailShade: '#6579B4',
-  soil: { village: ['#397A60', '#2F6E57', '#24574A'], gates: ['#2C6654', '#235649', '#193F3B'], bamboos: ['#34705A', '#2A6150', '#1F4C42'], lake: ['#2F65A6', '#22508F', '#173C74'], castle: ['#7F5560', '#6F4A56', '#573A48'], city: ['#40348C', '#2E2570', '#231B5C'], summit: ['#7085C2', '#5E72AE', '#4A5D97'] },
+  soil: { village: ['#2F6E57', '#2F6E57', '#24574A'], gates: ['#235649', '#235649', '#193F3B'], bamboos: ['#2A6150', '#2A6150', '#1F4C42'], lake: ['#22508F', '#22508F', '#173C74'], castle: ['#6F4A56', '#6F4A56', '#573A48'], city: ['#2A2466', '#2E2570', '#231B5C'], summit: ['#5E72AE', '#5E72AE', '#4A5D97'] },
   patches: { village: ['#357660', '#296350'], gates: ['#286050', '#1E4D43'], bamboos: ['#306956', '#245648'], lake: ['#2A5B9B', '#1D4782'], castle: ['#7A515D', '#65434F'], city: ['#352B7C', '#28205F'], summit: ['#6B80BC', '#5367A2'] },
   sea: '#1C3E7C', seaDeep: '#142C61', seaLight: '#3765A8', sand: '#8F8AA6', townGround: '#40348C',
   back: { village: ['#2B6650', '#255B4C', '#1F4F45'], gates: ['#1F4F45', '#1A463F', '#163C38'], bamboos: ['#285D4D', '#225246', '#1C473E'], castle: ['#684551', '#5E3E4D', '#523546'], summit: ['#5669A6', '#47599A', '#3C4D8B'] },
-  air: { village: '#5A5F9E', gates: '#35528A', bamboos: '#2F6A66', lake: '#5F559C', castle: '#7A5488', city: '#D9548F', summit: '#8A76B4' },
 };

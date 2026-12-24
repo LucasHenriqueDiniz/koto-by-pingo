@@ -23,6 +23,10 @@
   .jr-tick { position: absolute; display: grid; place-items: center; width: 32px; height: 32px; border: 3px solid var(--sc-ink); border-radius: 50%; background: #1c7a45; color: #fff; }
   .jr-here { padding: 1px 9px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #e11d2a; color: #fff; font-size: 13.5px; line-height: 1.4; white-space: nowrap; }
   .jr-object { position: relative; display: block; width: 100%; aspect-ratio: 128 / 150; }
+  .jr-object > .art { position: absolute; inset: 0; }
+  /* Out until someone comes near: then it catches, as a wick does. */
+  .jr-light { opacity: 0; transition: opacity 0.25s ease; }
+  a:is(:hover, :focus-visible) > .jr-object > .jr-light, a:is(:hover, :focus-visible) > .pl-lamp .jr-light { opacity: 1; animation: jr-light 0.42s linear; }
   /* The free square of every drawing: 66 of its 128, around (64, 66). */
   .jr-glyph { position: absolute; top: 22%; left: 24.2%; display: grid; place-items: center; width: 51.6%; aspect-ratio: 1; container-type: inline-size; }
   .jr-glyph .nb-glyph { color: #141829; font-size: 62cqw; font-weight: 600; text-align: center; }
@@ -127,24 +131,11 @@
   .jr-bar > p b { font-size: 20px; }
   .jr-bar > p span { display: none; }
 
-  .pl { --soil: #a7de6e; isolation: isolate; }
-  .pl[data-place='gates'] { --soil: #7cc25c; }
-  .pl[data-place='bamboos'] { --soil: #cbea86; }
-  .pl[data-place='lake'] { --soil: #6cc4f0; }
-  .pl[data-place='castle'] { --soil: #f9cb6c; }
-  .pl[data-place='city'] { --soil: #40348c; }
-  .pl[data-place='summit'] { --soil: #ffffff; }
-  .dark .pl { --soil: #397a60; }
-  .dark .pl[data-place='gates'] { --soil: #2c6654; }
-  .dark .pl[data-place='bamboos'] { --soil: #34705a; }
-  .dark .pl[data-place='lake'] { --soil: #2f65a6; }
-  .dark .pl[data-place='castle'] { --soil: #7f5560; }
-  .dark .pl[data-place='city'] { --soil: #40348c; }
-  .dark .pl[data-place='summit'] { --soil: #7085c2; }
 
-  .pl-view { --high: clamp(214px, 58cqw, 330px); position: relative; padding-bottom: 14px; background: var(--soil); }
+  .pl { isolation: isolate; }
+  .pl-view { --high: clamp(214px, 58cqw, 330px); position: relative; padding-bottom: 14px; background: var(--land); }
   .pl-vista { position: relative; height: var(--high); overflow: hidden; }
-  .pl-far, .pl-near { position: absolute; inset: 0; background-size: auto 100%; background-repeat: repeat-x; background-position: calc(50cqw - var(--high) * 2.174) 0; }
+  .pl-far, .pl-near { position: absolute; inset: 0; background-size: auto 100%; background-position: calc(50cqw - var(--high) * 2.174) 0; }
   .pl-cloud { position: absolute; top: 9%; left: 0; width: 190px; height: 61px; animation: mp-cloud 80s linear infinite; animation-delay: -22s; }
   .pl-cloud + .pl-cloud { top: 26%; width: 130px; height: 42px; animation-duration: 115s; animation-delay: -84s; }
   .pl-back { position: absolute; z-index: 4; top: 12px; left: 12px; }
@@ -160,12 +151,12 @@
   .jr-sign h1 + p { margin-top: 4px; color: #474c62; font-size: 15px; line-height: 1.32; }
   .jr-count { position: absolute; right: 16px; bottom: calc(100% - 13px); padding: 2px 12px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #ffc83a; font-size: 14.5px; font-weight: 700; }
 
-  .pl-ground { position: relative; overflow: clip; background: var(--soil); }
-  .pl-step { z-index: 1; }
+  /* On a phone the road comes out from under the sign: the ground starts behind it. */
+  .pl-ground { position: relative; overflow: clip; margin-top: -24px; background: var(--land); }
+  .pl-step, .pl-gate { z-index: 2; }
   /* The link has the size of the object, so that a finger, a reader and a keyboard all find it. */
   .pl-step a { position: absolute; bottom: calc(6 * var(--u)); left: calc(-46 * var(--u)); width: calc(92 * var(--u)); height: calc(108 * var(--u)); color: #141829; }
   .pl-lamp { position: absolute; bottom: 0; left: 50%; width: calc(92 * var(--u)); translate: -50%; transform-origin: 50% 100%; transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1); }
-  .pl-step a:hover .pl-lamp { transform: scale(1.07); }
   .pl-step a:active .pl-lamp { transform: scale(0.97); }
   .pl-step a:focus-visible { outline: none; }
   .pl-step a:focus-visible .pl-name { outline: 4px solid var(--sc-ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
@@ -176,7 +167,7 @@
   .pl-name strong { overflow-wrap: break-word; word-break: keep-all; text-wrap: pretty; }
   .pl-name small { color: #474c62; font-size: 14px; font-weight: 700; }
   .pl-number { color: #b3141f; }
-  .pl-step[data-state='current'] { z-index: 2; }
+  .pl-step[data-state='current'] { z-index: 3; }
   .pl-step[data-state='current'] .pl-lamp { width: calc(104 * var(--u)); }
   .pl-step[data-state='current'] .pl-name { background: #ffe48a; }
   .pl-name .jr-here { justify-self: start; margin: -20px 0 2px -2px; }
@@ -189,7 +180,7 @@
   .pl-party i:nth-child(3n) { background: #ffc83a; }
   .pl-party i:nth-child(3n + 1) { background: #6db6f0; }
 
-  /* Over the leaves in the air. */
+  /* Over the ground, and over the leaves in the air. */
   .pl-after { z-index: 6; }
   .pl-others { display: grid; gap: 14px; }
   .pl-other { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border: 4px solid var(--sc-ink); border-radius: 18px; background: var(--sc-paper); box-shadow: 0 5px 0 var(--sc-ink); color: #141829; }
@@ -213,7 +204,8 @@
   .jr-go-foot .pg-btn { position: absolute; pointer-events: auto; right: 12px; bottom: 0; left: 12px; min-height: 60px; padding: 7px 18px; border-radius: 18px; font-size: 19px; }
 
   /* ---------- what moves by itself: always a transform or an opacity ---------- */
-  .life-drift { position: sticky; z-index: 5; top: 0; height: 0; pointer-events: none; }
+  /* Over the ground and behind every step, sign and word. */
+  .life-drift { position: sticky; z-index: 1; top: 0; height: 0; pointer-events: none; }
   .life-drift > div { position: absolute; top: 0; right: 0; left: 0; height: 100vh; overflow: hidden; }
   .life-drift i { position: absolute; top: -40px; left: var(--x); animation: life-fall var(--time) var(--wait) linear infinite; }
   .life-drift i:nth-child(n + 8) { display: none; }
@@ -290,8 +282,9 @@
     .mp-boat { top: calc(126 * var(--u)); left: calc(640 * var(--u)); width: calc(120 * var(--u)); }
     .mp-boat + .mp-boat { top: calc(690 * var(--u)); left: calc(20 * var(--u)); width: calc(96 * var(--u)); }
 
-    .pl-view { --high: clamp(340px, 30cqw, 520px); padding: 0; }
-    .pl-far, .pl-near { background-position-x: calc(70cqw - var(--high) * 2.174); }
+    .pl-view { --high: clamp(340px, 30cqw, max(520px, 23.1cqw)); padding: 0; }
+    /* As far to the right of the sign as the drawing lets, never past its left end. */
+    .pl-far, .pl-near { background-position-x: min(0px, 70cqw - var(--high) * 2.174); }
     .pl-back { top: 18px; left: max(28px, calc(50% - 655px)); }
     .pl-still { top: 18px; right: 28px; }
     .jr-sign { position: absolute; bottom: 22px; left: max(28px, calc(50% - 655px)); width: min(600px, 46cqw); margin: 0; padding: 16px 22px 18px; }
@@ -299,6 +292,7 @@
     .jr-sign h1 { font-size: 34px; }
     .jr-sign h1 + p { font-size: 16px; }
 
+    .pl-ground { margin-top: 0; }
     .pl-lamp { width: calc(104 * var(--u)); }
     .pl-step[data-state='current'] .pl-lamp { width: calc(120 * var(--u)); }
     .pl-name, .pl-step[data-side='right'] .pl-name { top: calc(100% + 38 * var(--u)); right: auto; left: 50%; width: calc(214 * var(--u)); font-size: max(14.5px, calc(15.5 * var(--u))); text-align: center; translate: -50%; }
@@ -320,6 +314,7 @@
   }
 }
 
+@keyframes jr-light { 0% { opacity: 0; } 22% { opacity: 0.85; } 40% { opacity: 0.25; } 62% { opacity: 1; } 76% { opacity: 0.7; } 100% { opacity: 1; } }
 @keyframes pl-far { to { transform: translateY(74px); } }
 @keyframes pl-hop { 0%, 55%, 100% { transform: scale(1.02, 0.98); } 25% { transform: translateY(-7%) scale(0.98, 1.03); } }
 @keyframes pl-waddle { 0%, 100% { transform: rotate(-8deg) translateY(0); } 25%, 75% { transform: rotate(0) translateY(-6%); } 50% { transform: rotate(8deg) translateY(0); } }
@@ -353,4 +348,5 @@ html[data-still] :is(.life, .life *, .life-drift *, .pl-pingo img) { animation-p
   .life, .life *, .pl-pingo img, .pl-party i { animation: none !important; }
   .life-drift, .life-glint, .life-smoke, .life-button, .pl-party { display: none !important; }
   .pl-pingo, .pl-lamp, .mp-mark { transition: none !important; }
+  .jr-light { animation: none !important; transition: none !important; }
 }

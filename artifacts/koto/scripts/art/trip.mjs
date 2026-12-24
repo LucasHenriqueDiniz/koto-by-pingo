@@ -9,6 +9,7 @@ import { INK, circle, dice, fade, g, inked, line, n, path, puff, range, rect, sm
 import { blossomTree, lily, maple } from './places.mjs';
 import * as P from './props.mjs';
 import { along, beside, cornered, draw, stretches, winding } from './road.mjs';
+import { flatten } from './ink.mjs';
 import { SIDES, ginkgoLeaf, mapleLeaf } from './trail.mjs';
 
 const { N, B } = P;
@@ -164,7 +165,7 @@ const ROADS = {
   lake(c, road, w) {
     const d = draw(road);
     // A pier of planks on posts, and its shadow in the water.
-    const posts = along(road, 74, 30);
+    const posts = along(road, 74, 30).filter(p => Math.abs(Math.sin(p.a)) < 0.6);
     return stroke(d, w + 6, c.lakeDeep, ' opacity=".55" transform="translate(7 20)"')
       + posts.map(p => [-1, 1].map(s => { const q = beside(p, s * w * 0.5); return rect(q.x - 5, q.y - 2, 10, 27, c.woodShade, 3, ` stroke="${INK}" stroke-width="3"`) + `<ellipse cx="${n(q.x)}" cy="${n(q.y + 26)}" rx="11" ry="3.6" fill="none" stroke="${c.lakeLight}" stroke-width="2.6"/>`; }).join('')).join('')
       + stroke(d, w + 8, INK) + stroke(d, w, c.woodShade)
@@ -195,18 +196,42 @@ const across = (y, seed, core, total, sway = 13) => { const roll = dice(seed); c
 const lower = (points, by) => points.map(([x, y]) => [x, y + by]);
 const band = (top, bottom) => `${smooth(top)}L${smooth(bottom.slice().reverse()).slice(1)}Z`;
 
+/** How high an edge is at any x. */
+const heightOn = top => {
+  const [edge] = flatten(smooth(top));
+  return x => { const at = edge.findIndex(p => p[0] >= x); const i = at < 0 ? edge.length - 1 : Math.max(1, at); const [a, b] = [edge[i - 1], edge[i]]; return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0] || 1); };
+};
+
+/** The grass of a terrace where it hangs over the edge: round locks of every length, in one line of ink. */
+function fringe(c, top, heightAt, k, seed) {
+  const roll = dice(seed);
+  let locks = '';
+  for (let x = top.at(-1)[0]; x > top[0][0];) {
+    // The longer a lock, the deeper it hangs; a short one next to a long one, never two teeth in a row.
+    const long = (locks.length % 2 ? 20 + roll() * 12 : 34 + roll() * 18) * k;
+    const to = Math.max(top[0][0], x - long);
+    const low = heightAt((x + to) / 2) + long * (0.42 + roll() * 0.2);
+    locks += `C${n(x - long * 0.06)} ${n(low)} ${n(to + long * 0.06)} ${n(low)} ${n(to)} ${n(heightAt(to) + 2 * k)}`;
+    x = to;
+  }
+  const shape = `${smooth(lower(top, -9 * k))}L${n(top.at(-1)[0])} ${n(top.at(-1)[1] + 3 * k)}${locks}Z`;
+  return path(shape, INK, ` opacity=".2" transform="translate(0 ${n(7 * k)})"`) + inked(shape, c.grassTop, 3.6);
+}
+
 const GAPS = {
   /** The end of a terrace: earth or mossy stone, with the grass hanging over and a shadow under it. */
   bank(c, y, k, seed, view, place) {
     const top = across(y, seed, view.core, view.total);
     const deep = 36 * k;
     const roll = dice(seed + 3);
+    const heightAt = heightOn(top);
     const [face, shade, light] = place === 'gates' ? [c.stone, c.stoneShade, c.stoneLight] : [c.bankFace, c.bankShade, c.bankLight];
     return path(band(lower(top, deep - 4), lower(top, deep + 30 * k)), INK, ' opacity=".13"') + inked(band(top, lower(top, deep)), face, 4)
       + path(band(lower(top, deep * 0.62), lower(top, deep - 2)), shade)
-      + top.flatMap(([x, at]) => [0, 1, 2].map(i => { const px = x + i * 50 + roll() * 20; const py = at + deep * (0.3 + roll() * 0.3); return `<ellipse cx="${n(px)}" cy="${n(py)}" rx="${n((9 + roll() * 9) * k)}" ry="${n((5 + roll() * 3) * k)}" fill="${roll() < 0.5 ? light : shade}"/>`; })).join('')
-      + stroke(smooth(lower(top, -4)), 11 * k, c.grassTop) + stroke(smooth(lower(top, 2)), 3.6, INK)
-      + top.flatMap(([x, at], i) => [0, 1, 2, 3].map(j => put(x + j * 37 + roll() * 16, at + 7 + (i % 2) * 2, [(0.34 + roll() * 0.26) * k, -0.5 * k], N.tuft(j % 2 ? c.grassTop : c.grassShade)))).join('');
+      + top.flatMap(([x]) => [0, 1, 2].map(i => { const px = x + i * 50 + roll() * 20; const py = heightAt(px) + deep * (0.42 + roll() * 0.26); return `<ellipse cx="${n(px)}" cy="${n(py)}" rx="${n((9 + roll() * 9) * k)}" ry="${n((5 + roll() * 3) * k)}" fill="${roll() < 0.5 ? light : shade}"/>`; })).join('')
+      // Grass that grows on the edge stands behind its line.
+      + top.flatMap(([x]) => [0, 1].map(j => { const px = x + 20 + j * 74 + roll() * 34; return put(px, heightAt(px) - 4 * k, (0.44 + roll() * 0.26) * k, N.tuft(c.grassShade)); })).join('')
+      + fringe(c, top, heightAt, k, seed + 9);
   },
   /** A creek, with a bridge where the road goes over it. */
   creek(c, y, k, seed, view, place, road) {
@@ -233,7 +258,7 @@ const GAPS = {
     // One stretch of stones, laid again and again.
     const reach = 660;
     let stretch = '';
-    [0, 1, 2].forEach(r => { let x = 0; while (x < reach - 1) { let w = (30 + roll() * 34) * k; if (reach - x - w < 24 * k) w = reach - x; stretch += rect(x + 1.5, 3 + (r * deep) / 3, w - 3, deep / 3 - 3, roll() < 0.3 ? c.stoneLight : roll() < 0.4 ? c.stoneShade : c.stone, 5 * k); x += w; } });
+    [0, 1, 2].forEach(r => { let x = 0; while (x < reach - 1) { let w = (30 + roll() * 34) * k; if (reach - x - w < 24 * k) w = reach - x; stretch += rect(x + 1.5, 4 + (r * (deep - 6)) / 3, w - 3, (deep - 6) / 3 - 2.4, roll() < 0.3 ? c.stoneLight : roll() < 0.4 ? c.stoneShade : c.stone, 5 * k); x += w; } });
     const stones = range(Math.ceil((view.total + 20) / reach), i => put(from + i * reach, y, 1, stretch));
     let walls = '';
     for (let x = from + roll() * 80; x < from + view.total; x += (330 + roll() * 260) * k) walls += g(x, y + 2, k * 0.86, P.wall(c, Math.round(150 + roll() * 90)));
@@ -263,14 +288,15 @@ const GAPS = {
     const top = across(y, seed, view.core, view.total, 17);
     const deep = 38 * k;
     const roll = dice(seed + 1);
+    const heightAt = heightOn(top);
     return path(band(lower(top, deep - 2), lower(top, deep + 26 * k)), c.snowShade, ' opacity=".8"') + inked(band(top, lower(top, deep)), c.snowDeep, 3.6) + path(band(lower(top, deep * 0.55), lower(top, deep - 2)), c.iceShade)
-      + top.flatMap(([x, at]) => [0, 1, 2].map(i => { const px = x + i * 48 + roll() * 22; const long = (12 + roll() * 18) * k; return path(`M${n(px - 6 * k)} ${n(at + 2)}H${n(px + 6 * k)}L${n(px)} ${n(at + long)}Z`, c.snow); })).join('')
+      + top.flatMap(([x]) => [0, 1, 2].map(i => { const px = x + i * 48 + roll() * 22; const at = heightAt(px); const long = (12 + roll() * 18) * k; return path(`M${n(px - 6 * k)} ${n(at + 2)}H${n(px + 6 * k)}L${n(px)} ${n(at + long)}Z`, c.snow); })).join('')
       + stroke(smooth(lower(top, -3)), 13 * k, c.snow) + stroke(smooth(lower(top, 4)), 2.6, c.iceShade);
   },
 };
 
 /** The plane behind: a low rise with woods on it, in the ground's own colours and with no line around. */
-function behind(c, place, y, high, seed, view, k) {
+function behind(c, place, y, high, seed, view, k, fields) {
   if (!c.back[place]) return '';
   const [hill, tone, shade] = c.back[place];
   const roll = dice(seed);
@@ -281,6 +307,8 @@ function behind(c, place, y, high, seed, view, k) {
   for (let x = from + roll() * 40; x < from + view.total; x += (roll() < 0.24 ? 90 + roll() * 120 : 26 + roll() * 34) * k) {
     const s = (0.62 + roll() * 0.4) * k;
     const kind = place === 'gates' ? N.cedar(c, tone, shade) : place === 'summit' ? N.cedar(c, tone, shade) : place === 'bamboos' ? `<g transform="translate(0 -60)">${N.bambooLeaves(tone, shade)}</g>${N.bamboo(0, -96, 4, 11, c, [tone, shade, tone], 0, 3)}` : N.tree(c, tone, shade, tone);
+    // Nothing grows at the edge of a flooded field.
+    if (fields.some(f => x > f.x0 - 34 * k && x < f.x1 + 34 * k && at(x) + 14 > f.y0 && at(x) - 130 * s < f.y1)) continue;
     woods += put(x, at(x) + 8, s, kind);
   }
   return woods + path(smooth(rise, `V${n(y + 6)}H${n(from)}Z`), hill);
@@ -355,9 +383,11 @@ export function trip(place, view, c, night) {
   const roll = dice(place.length * 31 + (phone ? 7 : 1));
   const props = [];
   const k = phone ? 0.62 : 1;
+  const isField = ({ kind }) => kind.flat && kind.h > 60;
 
+  const seedOf = i => 40 + i * 13 + place.length;
   const gaps = plan.gapsAt.map(({ kind, y }, i) => {
-    const made = GAPS[kind](c, y, phone ? 0.8 : 1, 40 + i * 13 + place.length, size, place, segments, box => free(box, 2) && offRoad(box, w * 0.62));
+    const made = GAPS[kind](c, y, phone ? 0.8 : 1, seedOf(i), size, place, segments, box => free(box, 2) && offRoad(box, w * 0.62));
     const deep = kind === 'shops' ? 122 : kind === 'rampart' ? 58 : 52;
     if (kind !== 'shoal') taken.push({ x0: left, x1: left + total, y0: y - (kind === 'rampart' ? 46 : 14) * k, y1: y + deep * k, gap: true });
     return typeof made === 'string' ? { under: made, over: '' } : made;
@@ -379,18 +409,20 @@ export function trip(place, view, c, night) {
       // Whole or not at all at the edges of the smallest window: nothing looks cut by accident.
       const cut = (box.x0 < 0 && box.x1 > 0) || (box.x0 < core && box.x1 > core);
       if (cut && (kind.w * s < 90 * k || kind.flat)) continue;
-      if (box.y0 < (kind.flat ? 24 : -50 * k) || y > H - 8 || !free(box, slack) || !offRoad(box, w * 0.62)) continue;
-      taken.push({ x0: box.x0 + 8 * k, x1: box.x1 - 8 * k, y0: box.y0 + kind.h * s * 0.3, y1: box.y1 });
+      if (box.y0 < (kind.flat ? 24 : -50 * k) || y > H - 8 || !free(box, isField({ kind }) ? 22 * k : slack) || !offRoad(box, w * 0.62)) continue;
+      taken.push(isField({ kind }) ? { x0: box.x0 - 16 * k, x1: box.x1 + 16 * k, y0: box.y0 - 6, y1: box.y1 + 10 } : { x0: box.x0 + 8 * k, x1: box.x1 - 8 * k, y0: box.y0 + kind.h * s * 0.12, y1: box.y1 });
       props.push({ x, y, s, kind, flip: roll() < 0.5 && !kind.keep });
       last = pick;
       done++;
     }
   };
   // At the edge of each terrace, a line of houses and trees with clearings of its own.
-  plan.gapsAt.forEach(({ kind, y, top }) => {
+  plan.gapsAt.forEach(({ kind, y, top }, i) => {
     if (kind === 'shops') return;
     let x = left + roll() * 60;
     let last = -1;
+    // On the ground above the edge, wherever the edge is at that point; behind the castle's wall, which is straight.
+    const edge = kind === 'bank' || kind === 'creek' || kind === 'snowbank' ? heightOn(across(y, seedOf(i), core, total, kind === 'creek' ? 12 : kind === 'snowbank' ? 17 : 13)) : () => y - (kind === 'rampart' ? 44 * k : 0);
     while (x < left + total) {
       let pick = Math.floor(roll() * PLANTS[place].big.length);
       if (pick === last) pick = (pick + 1) % PLANTS[place].big.length;
@@ -398,15 +430,17 @@ export function trip(place, view, c, night) {
       const deep = kind === 'shoal' ? 60 : 0;
       const s = Math.min(phone ? 0.84 : 1.34, (y + deep - top + 26) / plantKind.h) * (0.84 + roll() * 0.16);
       const wide = plantKind.w * s;
-      const at = { x: x + wide / 2, y: y + deep - 8 - roll() * (plantKind.flat ? 14 : 22) };
+      const at = { x: x + wide / 2, y: edge(x + wide / 2) + deep - (kind === 'shoal' ? 8 : 18 * k) - roll() * (plantKind.flat ? 8 : 14) * k };
       const box = { x0: x, x1: x + wide, y0: at.y - plantKind.h * s, y1: at.y + 4 };
-      const open = !taken.some(t => !t.gap && box.x0 < t.x1 + 4 && box.x1 > t.x0 - 4 && box.y0 < t.y1 + 4 && box.y1 > t.y0 - 4);
+      const field = isField({ kind: plantKind });
+      const apart = field ? 22 * k : 4;
+      const open = !taken.some(t => !t.gap && box.x0 < t.x1 + apart && box.x1 > t.x0 - apart && box.y0 < t.y1 + 4 && box.y1 > t.y0 - 4);
       const cut = (box.x0 < 4 && box.x1 > (phone ? wide * 0.5 : -4)) || (box.x0 < core + 4 && box.x1 > core - 4 && !(phone && core - box.x0 > wide * 0.55));
       if (open && !cut && offRoad(box, w * 0.62)) {
         props.push({ ...at, s, kind: plantKind, flip: roll() < 0.5 });
-        taken.push({ x0: box.x0 + 6, x1: box.x1 - 6, y0: box.y0 + 14, y1: box.y1 });
+        taken.push(field ? { x0: box.x0 - 16 * k, x1: box.x1 + 16 * k, y0: box.y0 - 6, y1: box.y1 } : { x0: box.x0 + 6, x1: box.x1 - 6, y0: box.y0 + 14, y1: box.y1 });
         last = pick;
-        x += wide * (0.7 + roll() * 0.22) + (roll() < 0.26 ? (40 + roll() * 100) * k : 0);
+        x += (field ? wide + 26 * k : wide * (0.7 + roll() * 0.22)) + (roll() < 0.26 ? (40 + roll() * 100) * k : 0);
       } else x += phone ? 6 : 14;
     }
   });
@@ -414,26 +448,30 @@ export function trip(place, view, c, night) {
   const area = phone ? (H * total) / (1100 * 2600) : 1;
   plant(PLANTS[place].big, Math.round(bigs * (phone ? area * 2.4 : 1)), phone ? 0.62 : 1, 4, false);
   plant(PLANTS[place].mid, Math.round(mids * (phone ? area * 3 : 1)), phone ? 0.66 : 1, 4, true);
-  plant(PLANTS[place].small, Math.round(smalls * (phone ? area * 3 : 1.2)), phone ? 0.72 : 0.94, 2, true);
+  plant(PLANTS[place].small, Math.round(smalls * (phone ? area * 3 : 1.2)), phone ? 0.72 : 0.94, 9 * k, true);
 
-  const [light, base, deep] = c.soil[place];
+  // What would lose its top where the panorama ends does not grow there.
+  const whole = props.filter(prop => prop.y - prop.kind.h * prop.s > 4);
+  const fields = whole.filter(isField).map(({ x, y, s, kind }) => ({ x0: x - (kind.w * s) / 2, x1: x + (kind.w * s) / 2, y0: y - kind.h * s, y1: y }));
+  const [front, base, deep] = c.soil[place];
   const patchTones = c.patches[place];
   const patches = range(phone ? 16 : 30, i => { const x = left + roll() * total; const y = roll() * H; const rx = (70 + roll() * 150) * (phone ? 0.6 : 1); return path(puff(x, y, rx, rx * (0.2 + roll() * 0.12), 9, 0.1, i), patchTones[i % patchTones.length]); });
-  const standing = props.sort((a, b) => a.y - b.y).map(({ x, y, s, kind, flip }) => {
+  const standing = whole.sort((a, b) => a.y - b.y).map(({ x, y, s, kind, flip }) => {
     return (kind.flat ? '' : `<ellipse cx="${n(x + 7 * s)}" cy="${n(y)}" rx="${n(kind.w * s * 0.42)}" ry="${n(Math.max(4, kind.w * s * 0.07))}" fill="${place === 'lake' ? c.lakeDeep : INK}" opacity="${place === 'lake' ? 0.4 : 0.17}"/>`)
       + put(x, y, flip && !kind.words ? [-s, s] : s, kind.draw(c, night));
   }).join('');
 
   const light_ = {
-    gates: night ? '' : range(phone ? 3 : 7, i => `<path d="M${left + 300 + i * 370} 0h110L${left + 60 + i * 370} ${H}h-230Z" fill="#FFF3B8" opacity=".09"/>`),
-    bamboos: night ? '' : range(phone ? 3 : 7, i => `<path d="M${left + 260 + i * 360} 0h${90 + (i % 3) * 50}L${left + i * 360 - 60} ${H}h${-150 - (i % 2) * 60}Z" fill="#FDFFE0" opacity=".17"/>`),
+    gates: night ? '' : range(phone ? 3 : 7, i => `<path d="M${left + 300 + i * 370} 0h110L${left + 60 + i * 370} ${H}h-230Z" fill="url(#beam)"/>`),
+    bamboos: night ? '' : range(phone ? 3 : 7, i => `<path d="M${left + 260 + i * 360} 0h${90 + (i % 3) * 50}L${left + i * 360 - 60} ${H}h${-150 - (i % 2) * 60}Z" fill="url(#beam)"/>`),
   }[place] ?? '';
   const glows = place === 'city' || night ? stops.map(s => `<ellipse cx="${n(s.x)}" cy="${n(s.y + 2)}" rx="${phone ? 74 : 110}" ry="${phone ? 24 : 34}" fill="url(#pool)"/>`).join('') : '';
 
-  const body = rect(left, 0, total, H, 'url(#soil)') + patches + plan.gapsAt.map(({ kind, y, top }, i) => (kind === 'shops' || kind === 'shoal' ? '' : behind(c, place, y, phone ? 70 : (y - top) * 0.9, 70 + i, size, phone ? 0.66 : 1))).join('') + gaps.map(gap => gap.under).join('') + ROADS[place](c, segments, w, stops) + gaps.map(gap => gap.over).join('') + glows + standing + light_
-    // Air near the horizon, and a little shade at the sides.
-    + rect(left, 0, total, 150 * k, 'url(#air)');
-  const defs = fade('soil', [[0, light], [0.16, base], [1, deep]]) + fade('air', [[0, c.air[place], 0.62], [1, c.air[place], 0]]) + (glows ? `<radialGradient id="pool"><stop offset="0" stop-color="${place === 'city' ? '#FF8AC4' : c.gold}" stop-opacity=".5"/><stop offset="1" stop-color="${place === 'city' ? '#FF8AC4' : c.gold}" stop-opacity="0"/></radialGradient>` : '');
+  const body = rect(left, 0, total, H, 'url(#soil)') + patches
+    // The first stretch is the ground of the panorama above, plain: no patch and no ray of light may be cut where the two meet.
+    + rect(left, 0, total, 130 * k, 'url(#front)') + plan.gapsAt.map(({ kind, y, top }, i) => (kind === 'shops' || kind === 'shoal' ? '' : behind(c, place, y, phone ? 70 : (y - top) * 0.9, 70 + i, size, phone ? 0.66 : 1, fields))).join('') + gaps.map(gap => gap.under).join('') + ROADS[place](c, segments, w, stops) + gaps.map(gap => gap.over).join('') + glows + standing + light_;
+  const defs = fade('soil', [[0, front], [0.16, base], [1, deep]]) + fade('front', [[0, front, 1], [0.2, front, 1], [1, front, 0]])
+    + (light_ ? fade('beam', place === 'gates' ? [[0, '#FFF3B8', 0], [0.14, '#FFF3B8', 0.09], [1, '#FFF3B8', 0.09]] : [[0, '#FDFFE0', 0], [0.14, '#FDFFE0', 0.17], [1, '#FDFFE0', 0.17]]) : '') + (glows ? `<radialGradient id="pool"><stop offset="0" stop-color="${place === 'city' ? '#FF8AC4' : c.gold}" stop-opacity=".5"/><stop offset="1" stop-color="${place === 'city' ? '#FF8AC4' : c.gold}" stop-opacity="0"/></radialGradient>` : '');
   // What moves on the page: koi and butterflies where nothing else is, smoke over the roofs.
   const [kind, count] = LIVELY[place];
   const movers = [];
@@ -444,7 +482,7 @@ export function trip(place, view, c, night) {
     if (y > H - 60 || !free(box, 3) || (kind === 'koi' && !offRoad(box, w * 0.6))) continue;
     movers.push([kind, x, y]);
   }
-  for (const prop of props) {
+  for (const prop of whole) {
     const [dx, up, what] = SMOKING.get(prop.kind.name) ?? [];
     if (what && prop.x > 20 && prop.x < core - 20) movers.push([what, Math.round(prop.x + dx * prop.s * (prop.flip && !prop.kind.words ? -1 : 1)), Math.round(prop.y - up * prop.s)]);
   }

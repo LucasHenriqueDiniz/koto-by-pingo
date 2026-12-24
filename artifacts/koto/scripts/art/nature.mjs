@@ -99,11 +99,12 @@ export function sakuraBranch(c, seed = 5) {
 }
 
 /** Stalks of bamboo from the top to the bottom of the picture. */
-export function bamboo(x, top, bottom, width, c, tones, ink = 0, seed = 1) {
+export function bamboo(x, top, bottom, width, c, tones, ink = 0, seed = 1, planted = false) {
   const roll = dice(seed);
   const joint = width * 5.2;
   let out = '';
-  let y = bottom + roll() * joint * 0.5;
+  // A stalk that goes off the picture ends anywhere below it; one that stands on the ground ends there.
+  let y = bottom + (planted ? 0 : roll() * joint * 0.5);
   while (y > top - joint) {
     const h = joint * (0.92 + roll() * 0.16);
     const x0 = x - width / 2;

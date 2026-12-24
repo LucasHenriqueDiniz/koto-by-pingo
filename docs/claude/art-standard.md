@@ -33,6 +33,9 @@ the journey outside the window. If a page needs something new, ask what it would
 
 - The line is Pingo's ink (`--sc-ink`), even: 3px around a thing, 4px around a big one, 5px where two materials meet. In
   a drawing, 3.4 to 5 units at the size it is seen. Far planes have no line.
+- The line goes over everything inside it: shades and lights never cover it. `scripts/art/ink.mjs` puts it on top in every
+  picture `build.mjs` writes, so draw the shape first and its shades after it. Several rounds that make one crown are
+  `crown(...)`: one line around all of them.
 - Flat colour, one darker tone for the shade and one lighter for the light, which comes from the upper left. No blur.
 - **Two shadows, and they mean something.** Soft and to the right (`--k-lie`): it lies there. Hard and straight down
   (`--k-edge`): it can be pressed, and it sinks. Never the hard one on something that does nothing.
@@ -76,6 +79,13 @@ is about: one a page. `k-dialog sc-paper` on a `DialogContent` for what opens ov
 | N2 | `city`, at night | `#7C3AED` | violet | nothing: signs blink |
 | N1 | `summit` | `#1D4ED8` | snow | snow |
 
+Two drawings never meet in a line: a panorama ends in one flat colour (`soil[0]` of the palette, `--land` in the
+stylesheet) and whatever goes on under it starts in that colour. What falls stays behind signs, steps and words.
+
+What grows stands on its ground and right way up: grass that hangs from an edge is `fringe`, never a tuft upside down, and
+nothing is planted at the edge of water or in front of a wall. The lantern of a step still to do lights up under the
+pointer (`components/path/Lantern.tsx`); it does not move.
+
 The colours are in `scripts/art/palette.mjs`, the tones in `styles/trip.css`. A place's colour marks its level and
 nothing else.
 
@@ -91,6 +101,8 @@ nothing else.
 | A wrong answer | `crying`: only there |
 
 - **Do** stand him on something: the edge of the desk, a sign, the line of a note. Put his feet on it.
+- The mark of a kana well written is his stamp, never the red flower of a Japanese school: who starts does not know it.
+- **Avoid** a thing on the desk with no reason to be there (a cup, a toy), and anything of the desk over him.
 - **Avoid** two of him in one screen (the footer's does not count), stretching or recolouring him, a pose that is not in
   `public/`, and redrawing his face: `pingo-sit` has no eyes because `LivePingo` draws them.
 

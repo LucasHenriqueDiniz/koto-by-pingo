@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'wouter';
-import { Art, artOf } from '@/components/scene/Art';
+import { Art } from '@/components/scene/Art';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useLocale, useStrings } from '@/contexts/LocaleContext';
 import { stepHref } from '@/data/path';
@@ -8,6 +8,7 @@ import { useLocalStorage } from '@/hooks/useLocalStorage';
 import type { PathLevel } from '@/types/path';
 import { PLACES } from './places';
 import { sceneOf } from './scenes';
+import { Lantern } from './Lantern';
 import { StepGlyph } from './StepGlyph';
 import { LitRoad, PingoOnRoad } from './TripMap';
 import { usePingoWalk } from './usePingoWalk';
@@ -84,7 +85,7 @@ export function PlaceRoad({ level, view }: { level: PathLevel; view: PathView })
               <li key={step.id} className="pl-step" data-state={isCurrent ? 'current' : stepDone ? 'done' : 'ahead'} data-side={narrow.steps[i][0] < 195 ? 'left' : 'right'} style={point(narrow.steps[i], wide.steps[i])}>
                 <Link href={stepHref(level.id, step.id)} aria-current={isCurrent ? 'step' : undefined} data-testid={`path-step-${step.id}`}>
                   <span className="pl-lamp">
-                    <span className="jr-object art" data-object={art} style={artOf(`step-${art}-${stepDone || isCurrent ? 'on' : 'off'}`)}><span className="jr-glyph"><StepGlyph step={step} /></span></span>
+                    <Lantern place={art} on={stepDone || isCurrent}><StepGlyph step={step} /></Lantern>
                     {stepDone && <span className="jr-tick"><MaterialIcon name="check" size={18} /></span>}
                   </span>
                   <span className="pl-name">

@@ -2,9 +2,10 @@
  * The seven places of the path, one per level: what is seen on arriving (a panorama of 2000 × 460 whose landmark
  * stands in the middle 600, all that a phone shows), the ground under the steps, and the lantern of each step.
  */
-import { INK, circle, dice, fade, g, inked, line, n, path, puff, range, rect, smooth, svg } from './kit.mjs';
+import { INK, circle, crown, dice, fade, g, inked, line, n, path, puff, range, rect, smooth, svg } from './kit.mjs';
 import * as N from './nature.mjs';
 import * as B from './built.mjs';
+import { paddy } from './props.mjs';
 
 const W = 2000;
 const H = 460;
@@ -21,13 +22,13 @@ const shore = (points, tone) => inked(smooth(points, `V${H + 20}H-10Z`), tone, 4
 const many = (list, make) => list.map(([x, y, s, k]) => g(x, y, s, make(k))).join('');
 const blossomTree = (c, ink = 0) =>
   line('M0 0C4 -26 -6 -44 2 -70M0 -40C14 -52 22 -58 30 -70M0 -30C-14 -44 -22 -48 -30 -58', ink ? 15 : 10, ink ? INK : c.bark) + (ink ? line('M0 0C4 -26 -6 -44 2 -70M0 -40C14 -52 22 -58 30 -70M0 -30C-14 -44 -22 -48 -30 -58', 8, c.bark) : '')
-  + [[0, -98, 58, 40], [-44, -72, 34, 26], [46, -78, 36, 28]].map(([x, y, w, h], i) => (ink ? inked : path)(puff(x, y, w, h, 9 - (i ? 2 : 0), 0.16, i), c.sakuraDeep, ink || '')).join('')
-  + [[-4, -106, 50, 31], [-48, -78, 27, 18], [44, -85, 29, 20]].map(([x, y, w, h], i) => path(puff(x, y, w, h, 9 - (i ? 2 : 0), 0.16, i + 1), c.sakura)).join('')
-  + many([[-22, -112, 0.7], [16, -98, 0.8], [-50, -80, 0.62], [44, -88, 0.66], [2, -124, 0.6]], () => N.blossom(c, c.sakuraLight));
+  + crown([[0, -98, 58, 40], [-44, -72, 34, 26], [46, -78, 36, 28]].map(([x, y, w, h], i) => puff(x, y, w, h, 9 - (i ? 2 : 0), 0.16, i)), c.sakuraDeep, ink,
+    [[-4, -106, 50, 31], [-48, -78, 27, 18], [44, -85, 29, 20]].map(([x, y, w, h], i) => path(puff(x, y, w, h, 9 - (i ? 2 : 0), 0.16, i + 1), c.sakura)).join('')
+    + many([[-22, -112, 0.7], [16, -98, 0.8], [-50, -80, 0.62], [44, -88, 0.66], [2, -124, 0.6]], () => N.blossom(c, c.sakuraLight)));
 const maple = (c, tone, shade, light, ink = 0) =>
   (ink ? inked : path)('M-8 0C-6 -20 -6 -36 -7 -54H8C6 -36 8 -18 11 0Z', c.trunk, ink || '')
-  + [[0, -88, 54, 42], [-36, -66, 32, 26], [38, -70, 34, 28]].map(([x, y, w, h], i) => (ink ? inked : path)(puff(x, y, w, h, 10 - (i ? 2 : 0), 0.13, i), tone, ink || '')).join('')
-  + path(puff(14, -72, 44, 26, 8, 0.12, 2), shade) + path(puff(-12, -104, 32, 16, 7, 0.14, 1), light) + path(puff(-6, -84, 38, 22, 8, 0.12, 0.5), tone);
+  + crown([[0, -88, 54, 42], [-36, -66, 32, 26], [38, -70, 34, 28]].map(([x, y, w, h], i) => puff(x, y, w, h, 10 - (i ? 2 : 0), 0.13, i)), tone, ink,
+    path(puff(14, -72, 44, 26, 8, 0.12, 2), shade) + path(puff(-12, -104, 32, 16, 7, 0.14, 1), light) + path(puff(-6, -84, 38, 22, 8, 0.12, 0.5), tone));
 
 /** 0. A village at the foot of the mountain, in the morning. */
 function village(c, night) {
@@ -37,12 +38,12 @@ function village(c, night) {
     + path(smooth([[-10, 300], [200, 250], [420, 288], [640, 310], [1000, 326], [1300, 306], [1560, 258], [1800, 290], [2010, 250]], `V${H}H-10Z`), c.hillFar)
     + many([[60, 292, 0.7], [120, 276, 0.8], [186, 262, 0.7], [1500, 280, 0.7], [1560, 268, 0.84], [1626, 276, 0.7], [1930, 280, 0.8]], () => N.cedar(c, c.hillFarTree, c.hillFarTreeShade))
     + CUT + path(paddies, c.grass)
-    // Rice fields: flooded steps that mirror the sky.
-    + [[120, 372, 300], [470, 392, 260], [1240, 390, 280], [1580, 370, 330]].map(([x, y, w]) => path(`M${x} ${y}q${w / 2} -26 ${w} 0q-20 22 ${-w / 2} 22t${-w / 2} -22Z`, c.paddy, ` stroke="${c.grassDeep}" stroke-width="5"`) + line(range(6, i => `M${x + 46 + i * (w - 90) / 5} ${y + 6}v-13`), 4, c.leaf)).join('')
-    + many([[700, 372, 1.02], [1310, 366, 0.98], [390, 362, 0.86], [1560, 356, 0.8]], () => B.farmhouse(c, night, 4))
-    + g(1000, 378, 1.3, B.farmhouse(c, night, 3.6)) + many([[830, 386, 1], [1172, 384, 1.1], [1446, 372, 0.9], [270, 374, 1], [1700, 366, 1]], () => N.tree(c, c.leaf, c.leafShade, c.leafLight, 4))
-    + g(560, 384, 1, blossomTree(c, 4)) + g(1862, 372, 1.05, blossomTree(c, 4)) + g(100, 386, 1, N.cedar(c, c.cedar, c.cedarShade, 4))
-    + shore([[-10, 418], [300, 404], [700, 424], [1000, 412], [1400, 426], [2010, 408]], c.grass));
+    // The woods and the houses stand behind; in front of them, with nothing growing at their edges, the flooded fields.
+    + many([[700, 366, 1.02], [1310, 360, 0.98], [390, 356, 0.86], [1560, 350, 0.8]], () => B.farmhouse(c, night, 4))
+    + g(1000, 376, 1.3, B.farmhouse(c, night, 3.6)) + many([[830, 380, 1], [1172, 378, 1.1], [1446, 362, 0.9], [270, 360, 1], [1700, 356, 1]], () => N.tree(c, c.leaf, c.leafShade, c.leafLight, 4))
+    + g(560, 368, 1, blossomTree(c, 4)) + g(1862, 360, 1.05, blossomTree(c, 4)) + g(96, 368, 1, N.cedar(c, c.cedar, c.cedarShade, 4))
+    + [[130, 384, 290], [476, 388, 240], [1240, 384, 270], [1586, 380, 310]].map(([x, y, w]) => g(x, y, 1, paddy(c, w, 32))).join('')
+    + shore([[-10, 432], [300, 424], [700, 436], [1000, 426], [1400, 436], [2010, 424]], c.grass));
 }
 
 /** 1. The path of red gates up the wooded hill. */
@@ -93,16 +94,16 @@ function lake(c, night) {
     + path(smooth([[-10, 260], [240, 180], [480, 236], [760, 196], [1080, 256], [1400, 176], [1700, 240], [2010, 184]], `V${H}H-10Z`), c.lakeHill)
     + path(smooth([[-10, 300], [300, 250], [640, 290], [1000, 300], [1340, 280], [1700, 244], [2010, 290]], `V${H}H-10Z`), c.sakuraDeep, ' opacity=".55"')
     + many([[120, 296, 0.8], [230, 286, 0.95], [350, 290, 0.8], [470, 300, 0.7], [1520, 292, 0.8], [1630, 280, 0.95], [1750, 280, 0.9], [1880, 296, 0.8]], () => blossomTree(c))
-    + g(1330, 312, 1.18, B.pagoda(c, 5, night))
+    + `<ellipse cx="1236" cy="314" rx="150" ry="12" fill="${c.grassShade}"/>` + g(1236, 312, 0.92, B.pagoda(c, 5, night, 4))
     + CUT + rect(0, 312, W, 150, c.lake) + path(`M0 312H${W}V330Q1500 340 1000 332T0 336Z`, c.lakeLight)
     + line(range(26, i => `M${40 + (i * 379) % 1940} ${344 + (i * 17) % 72}h${30 + (i % 5) * 12}`), 4, c.lakeLight)
     + g(1000, 372, 1, B.bridge(c, 620, 78, 4.5))
     + g(500, 372, 1.7, blossomTree(c, 2.8)) + g(1560, 372, 1.7, blossomTree(c, 2.8)) + g(250, 390, 1.5, blossomTree(c, 3)) + g(1800, 392, 1.6, blossomTree(c, 3))
-    + inked(smooth([[-10, 360], [240, 356], [440, 366], [600, 372], [690, 392]], `L640 ${H + 20}H-10Z`), c.grass, 4.5) + inked(smooth([[1310, 392], [1400, 372], [1600, 364], [1800, 370], [2010, 356]], `V${H + 20}H1370Z`), c.grass, 4.5)
+    // The two banks end in the water, each a shape of its own with its line all around.
+    + inked(`${smooth([[-10, 360], [240, 356], [440, 366], [600, 372], [694, 392]])}C684 420 640 434 560 436L-10 440Z`, c.grass, 4.5) + inked(`${smooth([[1306, 392], [1400, 372], [1600, 364], [1800, 370], [2010, 356]])}V440L1440 436C1360 434 1316 420 1306 392Z`, c.grass, 4.5)
     + many([[660, 388, 0.9], [1346, 390, 0.9]], () => B.stoneLantern(c, true)) + g(560, 392, 1, N.tuft(c.grassDeep)) + g(1480, 392, 1, N.tuft(c.grassDeep))
-    + path(`M690 392C640 430 660 470 640 480H1370C1350 470 1360 430 1310 392C1200 424 800 424 690 392Z`, c.lake)
-    + g(860, 430, 1, lily(c)) + g(930, 444, 0.8, lily(c)) + g(1180, 436, 0.94, lily(c))
-    + rect(0, H - 26, W, 40, c.lake) + line(`M-10 ${H - 26}H640M1370 ${H - 26}H2010`, 4.5));
+    + line('M40 448h52M210 451h84M420 447h46M1560 449h70M1760 452h40M1890 447h60', 4, c.lakeLight)
+    + g(860, 430, 1, lily(c)) + g(930, 440, 0.8, lily(c)) + g(1180, 436, 0.94, lily(c)));
 }
 
 /** A water-lily leaf with its flower. */

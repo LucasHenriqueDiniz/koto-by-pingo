@@ -1,5 +1,5 @@
 /** What the levels' scenes have besides the trees and houses of nature.mjs and built.mjs. Each stands on (0, 0). */
-import { INK, circle, g, inked, line, n, path, puff, range, rect } from './kit.mjs';
+import { INK, circle, crown, g, inked, line, n, path, puff, range, rect } from './kit.mjs';
 import * as B from './built.mjs';
 import * as N from './nature.mjs';
 
@@ -17,7 +17,7 @@ export const paddy = (c, w, h) => {
 export const scarecrow = c => line('M0 0V-92M-34 -62H34', 9) + line('M0 0V-92M-34 -62H34', 4, c.wood)
   + inked('M-30 -70H30L24 -54H16L19 -20H-19L-16 -54H-24Z', c.wave) + path('M8 -68H28L23 -56H14L17 -22H6Z', c.waveDeep) + line('M-14 -30L-10 -22M-2 -30V-22M10 -30L8 -22', 3, c.cream)
   + inked(puff(0, -86, 17, 16, 12, 0.02), c.cream, 3.5) + circle(-6, -86, 2.4, INK) + circle(6, -86, 2.4, INK) + line('M-5 -79Q0 -75 5 -79', 2.5)
-  + inked('M-30 -92C-14 -100 -8 -116 0 -120C8 -116 14 -100 30 -92C14 -86 -14 -86 -30 -92Z', c.thatch, 3.5) + path('M4 -116C10 -108 16 -98 27 -92C18 -90 10 -89 6 -89Z', c.thatchShade);
+  + g(0, -5, 1, inked('M-30 -92C-14 -100 -8 -116 0 -120C8 -116 14 -100 30 -92C14 -86 -14 -86 -30 -92Z', c.thatch, 3.5) + path('M4 -116C10 -108 16 -98 27 -92C18 -90 10 -89 6 -89Z', c.thatchShade));
 export const haystack = c => inked('M-34 0C-36 -30 -20 -62 0 -66C20 -62 36 -30 34 0Z', c.gold) + path('M10 -62C26 -50 34 -26 32 -2H14C20 -24 18 -46 10 -62Z', c.goldShade) + line('M-22 -10L-14 -40M-8 -6L-6 -44M-26 -34H26', 3, c.goldShade) + inked('M-10 -62L0 -80L10 -62Z', c.gold);
 export const sunflower = c => line('M0 0C2 -20 -2 -34 0 -56', 5, c.leafShade) + path('M0 -18C-14 -30 -22 -26 -26 -18C-16 -10 -6 -12 0 -18ZM0 -28C12 -40 22 -36 24 -28C16 -20 6 -22 0 -28Z', c.leaf)
   + inked(puff(0, -64, 18, 18, 10, 0.24), c.gold, 3) + circle(0, -64, 9, c.barkShade);
@@ -34,7 +34,8 @@ export const shoot = c => inked('M-13 0C-11 -20 -5 -36 0 -46C5 -36 11 -20 13 0Z'
 /** The bamboo that fills, tips and knocks on its stone; the tube itself moves on the page (`tip`). */
 export const fountain = c => inked('M-44 0C-46 -18 -30 -26 -4 -26C24 -26 40 -16 38 0Z', c.stone) + `<ellipse cx="-4" cy="-24" rx="26" ry="7" fill="${c.lakeLight}" stroke="${INK}" stroke-width="3"/>` + line('M26 -4V-60M44 -4V-60', 8) + line('M26 -4V-60M44 -4V-60', 4, c.bamboo[0]) + line('M20 -44H50', 5, c.bamboo[1]) + inked('M60 0V-84H72V0Z', c.bamboo[0], 3.5) + inked('M38 -84H74V-74H38Z', c.bamboo[2], 3.5);
 /** Bamboo stalks from the ground up: a grove of its own. They end a joint or two above `tall`, or about there with `exact`. */
-export const grove = (c, tall, seed, exact = false) => [[-34, 0.94, 19], [-6, 1, 24], [26, 0.86, 21], [50, 0.7, 16]].map(([x, k, w], i) => N.bamboo(x, -tall * k + (exact ? w * 7.8 : 0), 0, w, c, c.bamboo, 3.4, seed + i)).join('')
+export const grove = (c, tall, seed, exact = false) => [[-34, 0.94, 19], [-6, 1, 24], [26, 0.86, 21], [50, 0.7, 16]].map(([x, k, w], i) => N.bamboo(x, -tall * k + (exact ? w * 7.8 : 0), -(i % 2) * 7, w, c, c.bamboo, 3.4, seed + i, true)).join('')
+  + g(-38, 3, 0.62, N.tuft(c.grassShade)) + g(6, 5, 0.72, N.tuft(c.grassShade)) + g(48, 2, 0.6, N.tuft(c.grassShade))
   + g(-30, -tall * 0.86, 1.3, N.bambooLeaves(c.bamboo[2], c.bamboo[0])) + g(24, -tall * 0.94, -1.4, N.bambooLeaves(c.bamboo[2], c.bamboo[0])) + g(48, -tall * 0.58, 1.1, N.bambooLeaves(c.bamboo[0], c.bamboo[1])) + g(-4, -tall * 1.02, 1.2, N.bambooLeaves(c.bamboo[2], c.bamboo[0]));
 /** A rock in the water with a leaning pine on it. */
 export const isle = (c, tree = true) => `<ellipse cx="0" cy="2" rx="78" ry="15" fill="${c.lakeLight}"/>` + inked('M-62 0C-64 -20 -44 -30 -22 -28C-6 -40 26 -36 34 -24C54 -24 66 -12 62 0C30 10 -30 10 -62 0Z', c.stone) + path('M20 -30C42 -26 62 -14 60 -2C40 4 20 5 6 5C30 -4 34 -18 20 -30Z', c.stoneShade) + path('M-48 -20C-34 -30 -10 -32 6 -30C-4 -22 -30 -20 -44 -12Z', c.grass)
@@ -43,7 +44,9 @@ export const reeds = c => line('M-14 2C-16 -20 -20 -34 -24 -46M-4 2C-4 -24 -6 -4
 /** A length of the castle's white wall under its tiles. */
 export const wall = (c, w) => inked(`M0 0V-34H${w}V0Z`, c.wall, 3.5) + rect(2, -8, w - 4, 6, c.stoneShade) + range(Math.floor(w / 46), i => (i % 2 ? circle(24 + i * 46, -20, 5, c.tileShade) : path(`M${17 + i * 46} -14l7 -13l7 13Z`, c.tileShade)))
   + inked(`M-7 -33L3 -47H${w - 3}L${w + 7} -33Z`, c.tile, 3.5) + line(range(Math.floor(w / 16), i => `M${8 + i * 16} -45V-35`), 2.4, c.tileShade) + line(`M4 -46H${w - 4}`, 3.6, c.tileLight);
-export const persimmon = c => inked('M-7 0C-5 -20 -6 -36 -8 -54H7C5 -36 7 -18 10 0Z', c.trunk) + line('M-4 -40L-26 -58M4 -44L26 -62', 6, c.trunk) + [[0, -82, 40, 28], [-28, -66, 24, 18], [30, -70, 24, 19]].map(([x, y, w, h], i) => inked(puff(x, y, w, h, 9, 0.15, i), i ? c.amberLight : c.leaf, 3.6)).join('') + [[-24, -62], [-4, -78], [14, -92], [30, -66], [8, -66], [-14, -94]].map(([x, y]) => circle(x, y, 6.5, c.amber, ` stroke="${INK}" stroke-width="2.6"`)).join('');
+export const persimmon = c => inked('M-7 0C-5 -20 -6 -36 -8 -54H7C5 -36 7 -18 10 0Z', c.trunk)
+  + crown([[0, -84, 40, 28], [-28, -68, 24, 19], [30, -70, 24, 19]].map(([x, y, w, h], i) => puff(x, y, w, h, 9, 0.15, i)), c.leaf, 3.8, path(puff(20, -58, 40, 16, 8, 0.12, 1), c.leafShade) + path(puff(-14, -100, 20, 9, 7, 0.14, 1), c.leafLight))
+  + [[-30, -66], [-8, -80], [16, -94], [32, -68], [8, -62], [-14, -98]].map(([x, y]) => circle(x, y, 7, c.amber, ` stroke="${INK}" stroke-width="2.6"`) + path(`M${x - 4} ${y - 6}h8l-4 4Z`, c.leafShade)).join('');
 export const drum = c => inked('M-30 0L-22 -16H22L30 0Z', c.wood) + inked('M-30 -20C-40 -34 -40 -52 -30 -66H30C40 -52 40 -34 30 -20Z', c.red) + path('M18 -64H28C37 -52 37 -34 28 -22H18C26 -36 26 -50 18 -64Z', c.redShade) + `<circle cy="-43" r="19" fill="${c.cream}" stroke="${INK}" stroke-width="3.5"/>` + path('M0 -43m-9 0a9 9 0 0 1 9 -9a5 5 0 0 1 0 9a5 5 0 0 0 0 9a9 9 0 0 1 -9 -9Z', c.wave);
 /** A shop of a covered street at night: its curtain says what it sells. */
 export const shop = (w, h, tone, shade, word, roof) => inked(`M0 0V${-h}H${w}V0Z`, '#473A93', 3.6) + rect(w - 12, -h + 2, 10, h - 4, '#352A74')

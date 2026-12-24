@@ -105,7 +105,7 @@ export function KanaStudy({ kana, next, onNext, onWritten, after }: KanaStudyPro
           text={kana.character}
           glyphs={glyphs}
           fromMemory={fromMemory}
-          mark={fromMemory ? 'flower' : 'circle'}
+          mark="circle"
           stamped={mastered}
           label={(stroke, all) => (all > 0 && stroke >= all ? t.labelDone(kana.character) : t.label(kana.character, stroke + 1, all))}
           onProgress={handleProgress}

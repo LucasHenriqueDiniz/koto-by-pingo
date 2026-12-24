@@ -15,7 +15,7 @@ export const dog = c => svg(200, 180, g(100, 96, 1,
   + inked('M-8 41C-8 56 8 56 8 41C5 43 2 41 0 38C-2 41 -5 43 -8 41Z', '#FF7C8E', 3)));
 
 /** A cat with a lucky bell. */
-export const cat = c => svg(200, 180, g(100, 94, 1,
+export const cat = c => svg(200, 180, g(100, 91, 1,
   inked('M-66 -4L-62 -72L-22 -48Z', c.cream) + inked('M66 -4L62 -72L22 -48Z', c.cream) + path('M-56 -22L-54 -56L-32 -42Z', c.sakura) + path('M56 -22L54 -56L32 -42Z', c.sakura)
   + inked('M0 -54C42 -54 72 -32 72 6C72 44 42 64 0 64S-72 44 -72 6C-72 -32 -42 -54 0 -54Z', c.cream)
   + path('M22 -49C44 -44 60 -30 66 -10C48 -8 30 -20 22 -49Z', c.amber) + path('M-20 -50C-8 -53 8 -53 20 -50C16 -36 8 -30 0 -30S-16 -36 -20 -50Z', '#5B5F7E')

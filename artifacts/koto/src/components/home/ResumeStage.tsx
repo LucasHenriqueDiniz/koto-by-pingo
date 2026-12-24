@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'wouter';
 import { PLACES } from '@/components/path/places';
+import { Lantern } from '@/components/path/Lantern';
 import { StepGlyph } from '@/components/path/StepGlyph';
-import { Art, artOf } from '@/components/scene/Art';
+import { Art } from '@/components/scene/Art';
 import { KanaBoard, KanaBook, Stage } from '@/components/scene/Stage';
 import { useWriting } from '@/components/scene/useWriting';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
@@ -108,7 +109,7 @@ function LessonResume({ entry, ahead, levelDone, untouched }: ResumeStageProps) 
                 {ahead.map(({ level: ofLevel, step: later }) => (
                   <li key={later.id}>
                     <Link href={outlineHref(ofLevel.id, later.id)}>
-                      <span className="jr-object art" data-object={PLACES[ofLevel.id].art} style={artOf(`step-${PLACES[ofLevel.id].art}-off`)}><span className="jr-glyph"><StepGlyph step={later} /></span></span>
+                      <Lantern place={PLACES[ofLevel.id].art} on={false}><StepGlyph step={later} /></Lantern>
                       <span>{later.title[locale]}</span>
                     </Link>
                   </li>

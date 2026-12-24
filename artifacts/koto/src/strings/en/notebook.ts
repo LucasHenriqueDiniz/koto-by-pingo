@@ -10,7 +10,7 @@ export const notebook: typeof source = {
     next: (stroke: number) => `Good. Now stroke ${stroke}.`,
     nextFromMemory: 'Good. Now the next one, from memory.',
     done: (kana: string, romaji: string) => `Right! ${kana} reads “${romaji}”.`,
-    doneFromMemory: 'From memory! In Japanese schools the red flower means “very well done”.',
+    doneFromMemory: 'From memory, without looking! Very well done.',
     doneWithHelp: 'Done, with some help. Try once more without looking at the stroke.',
     mastered: (kana: string) => `Stamped! You have mastered ${kana}.`,
     misses: {

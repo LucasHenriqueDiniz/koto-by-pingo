@@ -21,6 +21,9 @@ export function dice(seed) {
   };
 }
 
+/** A short name for a drawing, always the same for the same drawing. */
+export const hash = text => { let h = 5381; for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0; return h.toString(36); };
+
 export const range = (count, make) => Array.from({ length: count }, (_, i) => make(i)).join('');
 
 export const g = (x, y, scale, body, extra = '') =>
@@ -35,6 +38,14 @@ export const line = (d, width = 4, color = INK) =>
 /** A filled shape with the ink around it. */
 export const inked = (d, fill, width = 4) =>
   `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${n(width)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+/** Several rounds that make one crown: the ink goes around all of them together, and what shades it stays within. */
+export function crown(rounds, tone, ink, within) {
+  const all = rounds.join('');
+  if (!ink) return path(all, tone) + within;
+  const id = `c${hash(all)}`;
+  return line(all, ink * 2) + `<clipPath id="${id}"><path d="${all}"/></clipPath><g clip-path="url(#${id})">${path(all, tone)}${within}</g>`;
+}
 
 export const circle = (x, y, r, fill, extra = '') => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${fill}"${extra}/>`;
 

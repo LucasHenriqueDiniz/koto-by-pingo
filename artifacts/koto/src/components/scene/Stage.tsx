@@ -37,7 +37,6 @@ export function Stage({ title, writing, said, pingoAlt, board, book, ref }: Stag
           <Art name="desk-pencil" className="st-pencil" />
         </div>
         <LivePingo first className="st-pingo" mood={writing?.mood} beat={writing?.beat} alt={pingoAlt} sizes="(min-width: 1180px) 27vw, 170px" />
-        <Art name="desk-tea" className="st-tea" />
         <p role="status" className="st-say"><span key={said}>{said}</span></p>
         <div className="st-board">{board}</div>
         <div className="st-book">{book}</div>
@@ -66,7 +65,7 @@ export function KanaBoard({ writing, after }: { writing: Writing; /** After the 
         ref={handle}
         text={kana.character}
         glyphs={glyphs}
-        mark="flower"
+        mark="stamp"
         label={(done, of) => (done >= of ? board.labelDone(kana.character) : board.label(kana.character, done + 1, of))}
         onProgress={writing.handleProgress}
         onMiss={writing.handleMiss}

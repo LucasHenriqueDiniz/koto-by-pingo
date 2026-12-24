@@ -10,7 +10,7 @@ export const notebook = {
     next: (stroke: number) => `Isso. Agora o traço ${stroke}.`,
     nextFromMemory: 'Isso. Agora o próximo, de memória.',
     done: (kana: string, romaji: string) => `Certo! ${kana} se lê “${romaji}”.`,
-    doneFromMemory: 'De memória! Nas escolas do Japão, a flor vermelha quer dizer “muito bem”.',
+    doneFromMemory: 'De memória, sem olhar! Muito bem.',
     doneWithHelp: 'Saiu com ajuda. Tente mais uma vez sem ver o traço.',
     mastered: (kana: string) => `Carimbado! Você domina o ${kana}.`,
     misses: {

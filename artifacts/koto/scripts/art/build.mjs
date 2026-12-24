@@ -11,6 +11,7 @@ import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import * as cloth from './cloth.mjs';
 import * as desk from './desk.mjs';
+import { inkOnTop, past } from './ink.mjs';
 import { g, svg } from './kit.mjs';
 import { DAY, NIGHT } from './palette.mjs';
 import { PLACES, planeOf } from './places.mjs';
@@ -18,7 +19,7 @@ import { ORDER, island, mark } from './map.mjs';
 import { SPRITES } from './sprites.mjs';
 import { trip } from './trip.mjs';
 import * as words from './words.mjs';
-import { GROUNDS, LANTERNS, SIDES, arrival } from './trail.mjs';
+import { LANTERNS, SIDES, arrival, ground } from './trail.mjs';
 
 const OUT = fileURLToPath(new URL('../../public/art/', import.meta.url));
 
@@ -45,12 +46,13 @@ const pictures = {
   'arrival-off': c => arrival(c, false),
 };
 for (const [name, draw] of Object.entries(PLACES)) pictures[`place-${name}`] = draw;
-for (const [name, draw] of Object.entries(GROUNDS)) pictures[`ground-${name}`] = draw;
+pictures['ground-village'] = ground;
 for (const [name, draw] of Object.entries(LANTERNS)) {
   pictures[`step-${name}-on`] = c => draw(c, true);
   pictures[`step-${name}-off`] = c => draw(c, false);
 }
-for (const [name, [width, height, draw]] of Object.entries(SIDES)) pictures[`side-${name}`] = (c, night) => svg(width, height, draw(c, night));
+const [width, height, boat] = SIDES.boat;
+pictures['side-boat'] = c => svg(width, height, boat(c));
 
 for (const name of ORDER) {
   pictures[`far-${name}`] = (c, night) => planeOf(name, 'far', c, night);
@@ -80,7 +82,9 @@ mkdirSync(OUT, { recursive: true });
 let total = 0;
 for (const [name, draw] of Object.entries(pictures)) {
   for (const [suffix, colours] of [['', DAY], ['-night', NIGHT]]) {
-    const picture = draw(colours, colours === NIGHT);
+    const picture = inkOnTop(draw(colours, colours === NIGHT));
+    // A picture that stands on its own is whole inside its frame. The scenes run off theirs on purpose.
+    if (!suffix && /^(step|mark|side|fly|arrival|word|desk-(?!wood))/.test(name)) { const [far, what] = past(picture); if (far > 0.6) console.log(`${name} is cut by ${far.toFixed(1)}: ${what}`); }
     if (INLINE[name]) inlined[suffix].push(`  ${INLINE[name]}: ${dataUri(picture)};`);
     else writeFileSync(`${OUT}${name}${suffix}.svg`, picture);
     const packed = gzipSync(picture).length;
@@ -95,6 +99,9 @@ ${inlined[''].join('\n')}
 .dark {
 ${inlined['-night'].join('\n')}
 }
+/* The ground each place's panorama ends in. */
+${Object.entries(DAY.soil).map(([place, [front]]) => `[data-place='${place}'] { --land: ${front}; }`).join('\n')}
+${Object.entries(NIGHT.soil).map(([place, [front]]) => `.dark [data-place='${place}'] { --land: ${front}; }`).join('\n')}
 `);
 writeFileSync(fileURLToPath(new URL('../../src/components/path/scenes.json', import.meta.url)), `${JSON.stringify(spots)}\n`);
 console.log(Object.keys(pictures).length, 'pictures,', (total / 1024).toFixed(0), 'KB packed, day and night');
