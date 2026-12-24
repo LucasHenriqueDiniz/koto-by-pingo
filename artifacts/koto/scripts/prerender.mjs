@@ -9,12 +9,11 @@
 // /kana with a redirect to /kana/ (html_handling "auto-trailing-slash", the default), so every
 // URL in the sitemap would be a redirect. `vite preview` resolves /kana to kana.html the same way.
 //
-// index.html also answers the routes of the app that are not in the sitemap, like /kana/treinar: each has a
-// rule in public/_redirects, so it receives the landing page's markup. A one-line inline script clears #root
-// when the URL is not the one the file was rendered for, so that route shows nothing until React
-// mounts, as before, instead of flashing the landing page. A custom shell file for the fallback
-// is not an option: under `wrangler pages dev`, a rule `/* /shell 200` shadows every static
-// asset, robots.txt and ads.txt included.
+// The routes of the app that are not in the sitemap (scripts/browser-routes.mjs), like /kana/treinar,
+// get a copy of the landing page's file. A one-line inline script clears #root when the URL is not the
+// one the file was rendered for, so that route shows nothing until React mounts, instead of flashing the
+// landing page. They are files and not rules of public/_redirects because Cloudflare Pages answers
+// `/kana/treinar /index.html 200` with a redirect to the front page.
 //
 // Any other address gets 404.html, with that status. It is the app too, so it draws itself in the browser.
 //
@@ -23,6 +22,7 @@
 import { readFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { BROWSER_ROUTES } from './browser-routes.mjs';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(appRoot, 'dist/public');
@@ -128,6 +128,13 @@ for (const { href, pathname } of urls) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, fillTemplate(template, { url: href, pathname, ...page }));
   rows.push(`${pathname.padEnd(48)} -> ${file}`);
+}
+
+const frontPage = await readFile(path.join(distDir, 'index.html'));
+for (const route of BROWSER_ROUTES) {
+  const target = path.join(distDir, outputFile(route));
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, frontPage);
 }
 
 const lost = render('/404');

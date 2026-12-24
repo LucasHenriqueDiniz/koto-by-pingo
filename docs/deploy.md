@@ -70,10 +70,10 @@ checks the content type for exactly this reason and names the cause instead.
 
 ## Addresses, and the one header
 
-An address answers `200` when it has a file (every page in `public/sitemap.xml`
-is prerendered) or a rule in `public/_redirects` (the routes only the browser can
-draw, such as `/kana/treinar`). Any other gets `404.html` with a `404`. A new
-route needs one of the two: `src/routes.test.ts` fails without it.
+An address answers `200` when it has a file: every page in `public/sitemap.xml` is
+prerendered, and the routes only the browser can draw, such as `/kana/treinar`, are
+listed in `scripts/browser-routes.mjs`. Any other gets `404.html` with a `404`. A new
+route needs to be in one of the two: `src/routes.test.ts` fails without it.
 
 `public/_headers` sends `Strict-Transport-Security` for a year, without
 `includeSubDomains`: it binds the host that answered and no other. A browser that

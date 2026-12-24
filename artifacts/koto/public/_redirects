@@ -1,17 +1,1 @@
-# The routes of the app that have no file of their own (they are not in sitemap.xml). Any other address gets 404.html.
-# src/routes.test.ts fails when a route of App.tsx is in neither.
 /aulas /guias 301
-/entrar /index.html 200
-/home /index.html 200
-/kana/treinar /index.html 200
-/kana/revisar /index.html 200
-/kana/estatisticas /index.html 200
-/kana/configurar /index.html 200
-/kanji/treinar /index.html 200
-/kanji/revisar /index.html 200
-/kanji/estatisticas /index.html 200
-/kanji/configurar /index.html 200
-/vocabulario/treinar /index.html 200
-/vocabulario/jlpt/:level/estudar /index.html 200
-/progresso /index.html 200
-/configuracoes /index.html 200
