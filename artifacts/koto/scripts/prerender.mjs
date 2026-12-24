@@ -131,7 +131,9 @@ for (const { href, pathname } of urls) {
 }
 
 const frontPage = await readFile(path.join(distDir, 'index.html'));
-for (const route of BROWSER_ROUTES) {
+// The page of samples is only in the build of a preview (__SAMPLES__ in vite.config.ts).
+const samples = render('/amostra').notFound ? [] : ['/amostra'];
+for (const route of [...BROWSER_ROUTES, ...samples]) {
   const target = path.join(distDir, outputFile(route));
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, frontPage);
