@@ -68,16 +68,17 @@ does not recognise. `response.ok` is true, every status check passes, and the
 only symptom is `Unexpected token '<'` out of `response.json()`. `authedFetch`
 checks the content type for exactly this reason and names the cause instead.
 
-## The site's two build variables
+## The site's build variables
 
-Both live on the **Pages project**, not in a file, because Vite inlines
-`import.meta.env.VITE_*` at build time — so changing either requires a rebuild,
+They live on the **Pages project**, not in a file, because Vite inlines
+`import.meta.env.VITE_*` at build time — so changing one requires a rebuild,
 not a redeploy of the same artefact.
 
 | variable | value | what is missing without it |
 | --- | --- | --- |
 | `VITE_CLERK_PUBLISHABLE_KEY` | the `pk_live_…` of the family's production Clerk app "Pingo" | accounts: no "Entrar", no sync |
 | `VITE_API_BASE_URL` | the Worker's URL | progress sync only |
+| `VITE_PINGO_ACCOUNT_API_URL` | the URL of the Pingo account's API, another Worker | an account with no ads still gets them. **Not set yet**: that API has no `/api/me/plan` in production |
 
 A build without the Clerk key is the site with no accounts
 (`ACCOUNTS_ENABLED` in `src/services/auth/auth.clerk.ts`): Clerk is not mounted,
