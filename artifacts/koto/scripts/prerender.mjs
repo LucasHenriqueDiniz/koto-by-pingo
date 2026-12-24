@@ -9,18 +9,20 @@
 // /kana with a redirect to /kana/ (html_handling "auto-trailing-slash", the default), so every
 // URL in the sitemap would be a redirect. `vite preview` resolves /kana to kana.html the same way.
 //
-// index.html is also the SPA fallback (public/_redirects), so a route that is not prerendered,
-// like /kana/treinar, receives the landing page's markup. A one-line inline script clears #root
-// when the URL is not the one the file was rendered for, so that route shows nothing until React
-// mounts, as before, instead of flashing the landing page. A custom shell file for the fallback
-// is not an option: under `wrangler pages dev`, a rule `/* /shell 200` shadows every static
-// asset, robots.txt and ads.txt included, while `/* /index.html 200` does not.
+// The routes of the app that are not in the sitemap (scripts/browser-routes.mjs), like /kana/treinar,
+// get a copy of the landing page's file. A one-line inline script clears #root when the URL is not the
+// one the file was rendered for, so that route shows nothing until React mounts, instead of flashing the
+// landing page. They are files and not rules of public/_redirects because Cloudflare Pages answers
+// `/kana/treinar /index.html 200` with a redirect to the front page.
+//
+// Any other address gets 404.html, with that status. It is the app too, so it draws itself in the browser.
 //
 // The browser does not hydrate any of this; main.tsx mounts with createRoot, which replaces it.
 
 import { readFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { BROWSER_ROUTES } from './browser-routes.mjs';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(appRoot, 'dist/public');
@@ -52,7 +54,9 @@ function setMeta(html, attribute, name, value) {
   return replaceOnce(html, pattern, (_, open, close) => `${open}${value}${close}`, `meta ${name}`);
 }
 
+/** The 404 page is served for every address it was not rendered for, so it has no pathname and keeps its markup. */
 function clearIfServedForAnotherRoute(pathname) {
+  if (pathname === undefined) return '';
   // JSON.stringify keeps the path a valid JS string literal; "<" cannot occur in a sitemap path.
   return (
     '<script>(function(){var r=document.getElementById("root");' +
@@ -125,6 +129,20 @@ for (const { href, pathname } of urls) {
   await writeFile(target, fillTemplate(template, { url: href, pathname, ...page }));
   rows.push(`${pathname.padEnd(48)} -> ${file}`);
 }
+
+const frontPage = await readFile(path.join(distDir, 'index.html'));
+// The page of samples is only in the build of a preview (__SAMPLES__ in vite.config.ts).
+const samples = render('/amostra').notFound ? [] : ['/amostra'];
+for (const route of [...BROWSER_ROUTES, ...samples]) {
+  const target = path.join(distDir, outputFile(route));
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, frontPage);
+}
+
+const lost = render('/404');
+if (!lost.notFound || lost.title === null) throw new Error('prerender: /404 did not render the "not found" page');
+const lostPage = fillTemplate(template, { url: `${templateOrigin}/`, ...lost });
+await writeFile(path.join(distDir, '404.html'), setMeta(lostPage, 'name', 'robots', 'noindex'));
 
 await rm(serverDir, { recursive: true, force: true });
 console.log(`prerendered ${rows.length} routes from sitemap.xml:\n  ${rows.join('\n  ')}`);

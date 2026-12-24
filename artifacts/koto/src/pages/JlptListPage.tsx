@@ -34,8 +34,8 @@ function WordRow({ word }: { word: JlptWord }) {
         <MaterialIcon name="volume_up" size={22} />
       </button>
       <p className="min-w-0">
-        <span lang="ja" className="font-japanese text-[23px] leading-tight">{word.written}</span>
-        {word.written !== word.kana && <span lang="ja" className="font-japanese text-base text-pg-red-ink ml-2.5">{word.kana}</span>}
+        <span lang="ja" className="font-japanese text-[23px] leading-tight mr-2.5">{word.written}</span>
+        {word.written !== word.kana && <span lang="ja" className="inline-block font-japanese text-base text-pg-red-ink">{word.kana}</span>}
         <span className="block text-[15px] leading-tight text-(--color-text-secondary)">{word.romaji}</span>
       </p>
       <p className="leading-snug">{meaningIn(word, locale)}</p>

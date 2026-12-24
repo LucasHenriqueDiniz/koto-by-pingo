@@ -70,6 +70,8 @@ export const common = {
     seoDescription: 'A página que você procura não existe.',
     message: 'Esta página não existe ou foi movida.',
     backHome: 'Voltar ao início',
+    goToPath: 'Ir para a trilha',
+    whereTo: 'Para onde você quer ir?',
   },
   contact: {
     seoTitle: 'Contato',

@@ -354,7 +354,7 @@ const PLANTS = {
   summit: {
     big: [side('snow-cedar', 1.1), { ...own(176, 108, P.hut), name: 'hut' }, side('snow-cedar', 0.94), { ...own(204, 92, S.onsen), name: 'onsen' }, side('snow-cedar', 1.26)],
     mid: [side('snowman', 0.8), own(74, 78, S.yukimi), own(92, 98, S.crane), { ...own(140, 46, c => g(0, -14, 1, P.pond(c, 126))), name: 'pond' }, own(86, 56, S.jizo), side('snow-cedar', 0.7), own(74, 78, S.yukimi), own(150, 78, c => g(-66, 0, 1, P.flags(c, 132, [c.red, c.gold, c.wave, c.leaf, c.sakura]))), own(104, 44, S.sled), own(56, 48, P.cairn)],
-    small: [own(84, 24, c => P.drift(c, 80)), own(56, 18, c => P.drift(c, 52)), own(44, 26, c => N.stone(c, 38, 22, 3) + g(-2, -12, 0.42, P.drift(c, 60))), own(22, 22, c => line('M0 -20V0M-9 -15L9 -5M-9 -5L9 -15', 3, c.snowShade), true)],
+    small: [own(84, 24, c => P.drift(c, 80, 3)), own(56, 18, c => P.drift(c, 52, 3)), own(44, 26, c => N.stone(c, 38, 22, 3) + g(-2, -12, 0.42, P.drift(c, 60))), own(22, 22, c => line('M0 -20V0M-9 -15L9 -5M-9 -5L9 -15', 3, c.snowShade), true)],
   },
 };
 /** What moves on each ground and how much of it, on a computer; and what smokes, from where. */
@@ -387,6 +387,9 @@ export function trip(place, view, c, night) {
   const props = [];
   const k = phone ? 0.62 : 1;
   const isField = ({ kind }) => kind.flat && kind.h > 60;
+  // Where the usual windows end, from 1920 to 2560: a tree may go out of the picture there, a hut or a lantern may not.
+  const ends = phone ? [] : [-80, core + 80, -334, core + 334];
+  const halved = (box, { name = '' }) => !/cherry|tree|cedar|maple|ginkgo/.test(name) && ends.some(x => box.x0 < x && box.x1 > x);
 
   const seedOf = i => 40 + i * 13 + place.length;
   const gaps = plan.gapsAt.map(({ kind, y }, i) => {
@@ -411,7 +414,7 @@ export function trip(place, view, c, night) {
       const box = { x0: x - (kind.w * s) / 2, x1: x + (kind.w * s) / 2, y0: y - kind.h * s, y1: y + 5 };
       // Whole or not at all at the edges of the smallest window: nothing looks cut by accident.
       const cut = (box.x0 < 0 && box.x1 > 0) || (box.x0 < core && box.x1 > core);
-      if (cut && (kind.w * s < 90 * k || kind.flat)) continue;
+      if ((cut && (kind.w * s < 90 * k || kind.flat)) || halved(box, kind)) continue;
       if (box.y0 < (kind.flat ? 24 : -50 * k) || y > H - 8 || !free(box, isField({ kind }) ? 22 * k : slack) || !offRoad(box, w * 0.62)) continue;
       taken.push(isField({ kind }) ? { x0: box.x0 - 16 * k, x1: box.x1 + 16 * k, y0: box.y0 - 6, y1: box.y1 + 10 } : { x0: box.x0 + 8 * k, x1: box.x1 - 8 * k, y0: box.y0 + kind.h * s * 0.12, y1: box.y1 });
       props.push({ x, y, s, kind, flip: roll() < 0.5 && !kind.keep });
@@ -439,7 +442,7 @@ export function trip(place, view, c, night) {
       const apart = field ? 22 * k : 4;
       const open = !taken.some(t => !t.gap && box.x0 < t.x1 + apart && box.x1 > t.x0 - apart && box.y0 < t.y1 + 4 && box.y1 > t.y0 - 4);
       const cut = (box.x0 < 4 && box.x1 > (phone ? wide * 0.5 : -4)) || (box.x0 < core + 4 && box.x1 > core - 4 && !(phone && core - box.x0 > wide * 0.55));
-      if (open && !cut && offRoad(box, w * 0.62)) {
+      if (open && !cut && !halved(box, plantKind) && offRoad(box, w * 0.62)) {
         props.push({ ...at, s, kind: plantKind, flip: roll() < 0.5 });
         taken.push(field ? { x0: box.x0 - 16 * k, x1: box.x1 + 16 * k, y0: box.y0 - 6, y1: box.y1 } : { x0: box.x0 + 6, x1: box.x1 - 6, y0: box.y0 + 14, y1: box.y1 });
         last = pick;

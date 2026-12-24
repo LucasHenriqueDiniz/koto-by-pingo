@@ -50,11 +50,19 @@ function village(c, night) {
 
 /** 1. The path of red gates up the wooded hill. */
 function gates(c, night) {
-  const wall = (y, s, tone, shade, count, seed) => { const r = dice(seed); return range(count, i => g((i + 0.5) * (W / count) + r() * 30 - 15, y + r() * 26, s * (0.86 + r() * 0.34), N.cedar(c, tone, shade))); };
+  // A tree of a clearing still takes its throws of the dice, so that none of the others moves.
+  const wall = (y, s, tone, shade, count, seed, clearing = []) => {
+    const r = dice(seed);
+    return range(count, i => {
+      const tree = g((i + 0.5) * (W / count) + r() * 30 - 15, y + r() * 26, s * (0.86 + r() * 0.34), N.cedar(c, tone, shade));
+      return clearing.includes(i) ? '' : tree;
+    });
+  };
   const gate = (x, y, s) => g(x, y, s, B.torii(c, 4 / Math.sqrt(s)));
   return scene(night ? [[0, '#0E1B3E'], [0.7, '#274070']] : [[0, '#FFD27A'], [0.4, '#FFE7A8'], [0.9, '#FFF6D8']],
-    circle(1000, 120, 74, night ? c.sun : '#FFFDF0') + (night ? '' : range(7, i => `<path d="M1000 120L${560 + i * 146} 460h70Z" fill="#fff" opacity=".28"/>`))
-    + wall(362, 2.7, c.woodFar, c.woodFarShade, 13, 3) + wall(364, 2.05, c.woodMid, c.woodMidShade, 13, 8)
+    // The moon has a clearing of its own: behind the gates, all that was seen of it was a sliver.
+    (night ? circle(770, 92, 64, c.sun) : circle(1000, 120, 74, '#FFFDF0')) + (night ? '' : range(7, i => `<path d="M1000 120L${560 + i * 146} 460h70Z" fill="#fff" opacity=".28"/>`))
+    + wall(362, 2.7, c.woodFar, c.woodFarShade, 13, 3, night ? [4, 5] : []) + wall(364, 2.05, c.woodMid, c.woodMidShade, 13, 8)
     + CUT + path(smooth([[-10, 340], [420, 330], [800, 296], [1000, 286], [1200, 296], [1580, 330], [2010, 336]], `V${H}H-10Z`), c.grassShade)
     // The stair climbs through the gates, small far away and big near by.
     + path('M978 292H1022L1130 462H870Z', c.stoneLight) + line('M974 304H1026M966 322H1034M956 342H1044M944 366H1056M928 394H1072M908 428H1092', 4, c.stoneShade)
@@ -96,8 +104,8 @@ function lake(c, night) {
     + path(smooth([[-10, 260], [240, 180], [480, 236], [760, 196], [1080, 256], [1400, 176], [1700, 240], [2010, 184]], `V${H}H-10Z`), c.lakeHill)
     + path(smooth([[-10, 300], [300, 250], [640, 290], [1000, 300], [1340, 280], [1700, 244], [2010, 290]], `V${H}H-10Z`), c.sakuraDeep, ' opacity=".55"')
     + many([[120, 296, 0.8], [230, 286, 0.95], [350, 290, 0.8], [470, 300, 0.7], [1520, 292, 0.8], [1630, 280, 0.95], [1750, 280, 0.9], [1880, 296, 0.8]], () => blossomTree(c))
-    + `<ellipse cx="1236" cy="314" rx="150" ry="12" fill="${c.grassShade}"/>` + g(1236, 312, 0.92, B.pagoda(c, 5, night, 4))
-    + CUT + rect(0, 312, W, 150, c.lake) + path(`M0 312H${W}V330Q1500 340 1000 332T0 336Z`, c.lakeLight)
+    + CUT + `<ellipse cx="1236" cy="314" rx="150" ry="12" fill="${c.grassShade}"/>` + g(1236, 312, 0.92, B.pagoda(c, 5, night, 4))
+    + rect(0, 312, W, 150, c.lake) + path(`M0 312H${W}V330Q1500 340 1000 332T0 336Z`, c.lakeLight)
     + line(range(26, i => `M${40 + (i * 379) % 1940} ${344 + (i * 17) % 72}h${30 + (i % 5) * 12}`), 4, c.lakeLight)
     + g(1000, 372, 1, B.bridge(c, 620, 78, 4.5))
     + g(500, 372, 1.7, blossomTree(c, 2.8)) + g(1560, 372, 1.7, blossomTree(c, 2.8)) + g(250, 390, 1.5, blossomTree(c, 3)) + g(1800, 392, 1.6, blossomTree(c, 3))
@@ -176,7 +184,7 @@ function summit(c, night) {
     + CUT + g(1000, 122, 0.44, B.torii(c, 7))
     + [[380, 424, 1.3], [1620, 428, 1.3], [120, 390, 1.5], [1880, 396, 1.5], [700, 404, 1.3], [1300, 408, 1.36], [1000, 440, 1.5]].map(([x, y, k]) => cloud(x, y, k, c.cloud, c.cloudShade, 4)).join('')
     + shore([[-10, 430], [260, 420], [620, 434], [1000, 424], [1400, 436], [1740, 420], [2010, 432]], c.snowGround),
-    `<radialGradient id="glow"><stop offset="0.3" stop-color="${night ? '#C9D8FF' : '#FFE08A'}" stop-opacity=".75"/><stop offset="1" stop-color="${night ? '#C9D8FF' : '#FFE08A'}" stop-opacity="0"/></radialGradient>`);
+    `<radialGradient id="glow"><stop offset="0.3" stop-color="${night ? '#C9D8FF' : '#FFE08A'}" stop-opacity="${night ? 0.38 : 0.75}"/><stop offset="1" stop-color="${night ? '#C9D8FF' : '#FFE08A'}" stop-opacity="0"/></radialGradient>`);
 }
 
 export const PLACES = { village, gates, bamboos, lake, castle: castleHill, city, summit };

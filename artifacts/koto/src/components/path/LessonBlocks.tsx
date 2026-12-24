@@ -1,3 +1,4 @@
+import { Japanese } from '@/components/ui/Japanese';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { Sticker } from '../practice/Sticker';
 import { useSpeak } from '../../hooks/useSpeak';
@@ -23,8 +24,8 @@ function ExampleRow({ example }: { example: PathExample }) {
         data-testid="lesson-example-listen"
       >
         <span className="min-w-0 grid gap-0.5">
-          {example.reading && <span lang="ja" className="text-[15px] leading-tight text-(--color-text-secondary)">{example.reading}</span>}
-          <span lang="ja" className="nb-sentence text-[24px] lg:text-[28px] leading-snug">{example.japanese}</span>
+          {example.reading && <span lang="ja" className="text-[15px] leading-tight text-(--color-text-secondary)"><Japanese text={example.reading} /></span>}
+          <span lang="ja" className="text-[22px] sm:text-[24px] lg:text-[28px] leading-snug"><Japanese text={example.japanese} /></span>
           <span className="text-[15.5px] text-(--color-text-secondary)">{example.romaji}</span>
           <strong className="leading-snug">{example.translation[locale]}</strong>
         </span>

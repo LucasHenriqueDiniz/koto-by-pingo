@@ -2,6 +2,7 @@ import { Link } from 'wouter';
 import { Sheet } from '@/components/kit';
 import { Lantern } from '@/components/path/Lantern';
 import { StepGlyph } from '@/components/path/StepGlyph';
+import { StepTitle } from '@/components/path/StepTitle';
 import { Art, artOf } from '@/components/scene/Art';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useLocale, useStrings } from '@/contexts/LocaleContext';
@@ -34,7 +35,7 @@ export function PathStart() {
               <li key={step.id}>
                 <Link href={outlineHref(LEVEL_0.id, step.id)}>
                   <Lantern place="village" on={i === 0 || Boolean(statuses[step.id]?.done)}><StepGlyph step={step} /></Lantern>
-                  <strong>{LEVEL_0.badge}.{i + 1} {step.title[locale]}</strong>
+                  <strong>{LEVEL_0.badge}.{i + 1} <StepTitle text={step.title[locale]} /></strong>
                 </Link>
               </li>
             ))}

@@ -1,5 +1,6 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { PageTop, Sheet, Surface } from '../kit';
+import { Art } from '../scene/Art';
 import type { PoseName } from './Pose';
 import { useStrings } from '../../contexts/LocaleContext';
 import { sectionId } from '../../utils/sectionId';
@@ -23,6 +24,8 @@ interface EditorialPageProps {
   title: string;
   description?: string;
   art?: PoseName;
+  /** A thing drawn on the desk beside a short page, from 1024px. */
+  beside?: string;
   /** The `EditorialSection`s; any other child goes between them as it is, without a TOC entry. */
   children: ReactNode;
 }
@@ -32,7 +35,7 @@ interface EditorialPageProps {
  * crumbs, then, from 1024px, a table of contents beside the sections. The contents list the
  * `EditorialSection` children by title; a page with fewer than three has none.
  */
-export function EditorialPage({ title, description, art, children }: EditorialPageProps) {
+export function EditorialPage({ title, description, art, beside, children }: EditorialPageProps) {
   const t = useStrings().common;
   const sections = Children.toArray(children).filter(
     (child): child is ReactElement<EditorialSectionProps> => isValidElement(child) && child.type === EditorialSection,
@@ -58,7 +61,10 @@ export function EditorialPage({ title, description, art, children }: EditorialPa
             <Sheet className="pg-legal-body">{children}</Sheet>
           </div>
         ) : (
-          <Sheet className="pg-legal-body max-w-3xl">{children}</Sheet>
+          <div className="k-beside">
+            <Sheet className="pg-legal-body">{children}</Sheet>
+            {beside && <Art name={beside} />}
+          </div>
         )}
       </Surface>
     </div>

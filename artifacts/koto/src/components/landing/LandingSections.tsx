@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'wouter';
-import { Head, LivePingo, ModeNotes, Postcard, Seal, SewnBook, Sheet, Strip, Surface } from '@/components/kit';
+import { Head, LivePingo, ModeNotes, Postcard, Seal, Sheet, Strip, Surface } from '@/components/kit';
 import { KANA_MODE_ICONS } from '@/components/kana/KanaModeSelector';
 import { KanaSquare } from '@/components/notebook/KanaTable';
 import { PLACES } from '@/components/path/places';
@@ -13,6 +13,7 @@ import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { useSpeak } from '@/hooks/useSpeak';
 import type { Strings } from '@/strings';
 import type { KanaTrainingMode } from '@/types/kana';
+import { AreaShelf } from './AreaShelf';
 
 /** The seven places of the journey, a postcard for each level, on a string across the wall. */
 export function LevelsSection() {
@@ -82,18 +83,10 @@ export function TrainingSection() {
     setKanaMode(mode);
     navigate('/kana/treinar');
   };
-  const areas = [
-    { href: '/kana', cover: 'blue', slip: ['あ', 'ア'], title: copy.learningPath.kana.title, text: copy.learningPath.kana.description },
-    { href: '/vocabulario', cover: 'gold', slip: ['本'], title: copy.learningPath.vocabulary.title, text: copy.learningPath.vocabulary.description },
-    { href: '/kanji', cover: 'green', slip: ['字'], title: copy.hero.strip.kanji },
-    { href: '/simulados', cover: 'red', slip: ['問'], title: copy.hero.strip.exams },
-  ] as const;
   return (
     <Surface on="wood" labelledBy="landing-training" flush>
       <Head id="landing-training" title={copy.hero.stripLabel}>{copy.hero.subtitle}</Head>
-      <ul className="bk-areas">
-        {areas.map(({ slip, ...area }) => <li key={area.href}><SewnBook {...area} slip={[...slip]} /></li>)}
-      </ul>
+      <AreaShelf />
       <div className="bk-modes">
         <div className="k-head">
           <h3 className="pn">{copy.learningPath.studyModes.title}</h3>

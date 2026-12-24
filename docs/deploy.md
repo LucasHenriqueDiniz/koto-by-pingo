@@ -63,10 +63,22 @@ pingoestudos.com would be taken here too. A token with no `azp` passes, because 
 native app's may come without one.
 
 Leaving it empty is the failure worth knowing about. The request then goes to the
-app's own origin, where the SPA catch-all answers `200 text/html` for any path it
-does not recognise. `response.ok` is true, every status check passes, and the
+app's own origin, which answers with a page: `404.html` in production, and the
+app itself with a `200` on a local server. There `response.ok` is true, and the
 only symptom is `Unexpected token '<'` out of `response.json()`. `authedFetch`
 checks the content type for exactly this reason and names the cause instead.
+
+## Addresses, and the one header
+
+An address answers `200` when it has a file: every page in `public/sitemap.xml` is
+prerendered, and the routes only the browser can draw, such as `/kana/treinar`, are
+listed in `scripts/browser-routes.mjs`. Any other gets `404.html` with a `404`. A new
+route needs to be in one of the two: `src/routes.test.ts` fails without it.
+
+`public/_headers` sends `Strict-Transport-Security` for a year, without
+`includeSubDomains`: it binds the host that answered and no other. A browser that
+saw it refuses plain HTTP until then, so taking the line out is not enough to undo
+it: send `max-age=0` instead.
 
 ## The site's build variables
 

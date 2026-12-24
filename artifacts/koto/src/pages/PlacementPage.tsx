@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { PageTop, Sheet, Surface } from '../components/kit';
+import { Japanese } from '../components/ui/Japanese';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
@@ -116,7 +117,7 @@ function BlockRun({
           <>
             <div key={question.id} className="pg-statement grid gap-2">
               <p className="font-bold">{question.prompt[locale]}</p>
-              {question.japanese && <p lang="ja" className="font-japanese text-3xl">{question.japanese}</p>}
+              {question.japanese && <p lang="ja" className="font-japanese text-3xl"><Japanese text={question.japanese} /></p>}
             </div>
             {choices(strings.path.quiz.pick)}
           </>

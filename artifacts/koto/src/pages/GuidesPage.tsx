@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { PageTop, SewnBook, Surface } from '../components/kit';
+import { PageTop, SewnBook, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { formatGuideDate, guides } from '../data/guides';
@@ -33,12 +33,12 @@ export function GuidesPage() {
       />
 
       <Surface on="wood" last>
-        <div className="k-head">
+        <Sheet tape="blue" className="max-w-[720px]">
           <p>
             Os treinos ensinam pela repetição; os guias explicam o porquê. Cada um parte de uma dúvida comum de quem fala
             português e aponta para o treino do Pingo Japonês que pratica aquele ponto.
           </p>
-        </div>
+        </Sheet>
 
         <div className="k-shelf">
           {guides.map((guide, i) => (

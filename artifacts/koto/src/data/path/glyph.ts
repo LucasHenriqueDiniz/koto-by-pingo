@@ -1,7 +1,7 @@
 import type { PathOutlineStep } from '../../types/path';
 import { allKana } from '../kana';
 
-/** The steps whose title has no Japanese in it, by a piece of what they teach. */
+/** The steps whose title has no Japanese in it, or starts with a word too long for the square: a piece of what they teach. */
 const GLYPHS: Record<string, string> = {
   'como-se-escreve': '字',
   'primeiras-palavras': 'はい',
@@ -11,7 +11,18 @@ const GLYPHS: Record<string, string> = {
   'forma-causativa': 'させる',
   'causativa-passiva': 'させられる',
   'keigo-basico': '敬語',
+  'ni-chigainai': 'おそれがある',
+  'ni-kakawarazu': 'をとわず',
+  'to-ie-domo': 'とはいえ',
+  'kiwamari-nai': 'のきわみ',
+  'ni-hikikae': 'にもまして',
+  'yogi-naku': 'をもって',
 };
+
+/** Four characters or more go in two lines of the square, and the space says where: a word is never cut in the middle. */
+const IN_TWO_LINES = new Map(
+  ['させ られる', 'て います', 'ま しょう', 'て あげる', 'て しまう', 'ように なる', 'ことに する', 'おかげ で', 'に ついて', 'て ほしい', 'かわり に', 'わけが ない', 'おそれ がある', 'だけで なく', 'に とって', 'に しては', 'を とわず', 'に つれて', 'に おいて', 'が さいご', 'までも ない', 'とは いえ', 'てやま ない', 'の きわみ', 'と あって', 'にも まして', 'きらい がある', 'を もって', 'しまつ だ'].map(lines => [lines.replace(' ', ''), lines.split(' ')]),
+);
 
 const characterOf = new Map(allKana.map(kana => [kana.id, kana.character]));
 
@@ -22,4 +33,10 @@ const characterOf = new Map(allKana.map(kana => [kana.id, kana.character]));
 export function stepGlyph(step: PathOutlineStep): string {
   if (step.kanaIds?.length) return characterOf.get(step.kanaIds[0]) ?? '';
   return GLYPHS[step.id] ?? step.title['pt-BR'].match(/[\u3041-\u3096\u30a1-\u30fc\u4e00-\u9fff]+/)?.[0] ?? '';
+}
+
+/** The same, as the lines it is written in. */
+export function stepGlyphLines(step: PathOutlineStep): string[] {
+  const glyph = stepGlyph(step);
+  return IN_TWO_LINES.get(glyph) ?? [glyph];
 }
