@@ -109,6 +109,13 @@ jobs:
           node artifacts/koto/scripts/android-ads.mjs "$APK" "$RUNNER_TEMP/screens"
           cat "$RUNNER_TEMP/screens/ads-report.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # A closed DevTools socket is all a script sees when the app dies; the device's log says who killed it.
+      - name: Keep the device's log of a failure
+        if: ${{ failure() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/screens"
+          timeout 60 "$ANDROID_HOME/platform-tools/adb" logcat -d > "$RUNNER_TEMP/screens/logcat.txt" || true
+
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
