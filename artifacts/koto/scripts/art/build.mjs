@@ -33,6 +33,7 @@ const pictures = {
   'desk-tea': c => desk.piece(210, 212, desk.tea(c), 98, 98),
   'desk-dango': c => desk.piece(250, 252, desk.dango(c), 118, 118),
   'desk-ink': c => desk.piece(170, 172, desk.inkPad(c), 78, 78),
+  'desk-letter': c => desk.piece(372, 252, desk.letter(c), 6, 6),
   'desk-stamp': c => desk.piece(210, 104, desk.stamp(c), 94, 46),
   'desk-pencil': c => desk.piece(356, 52, desk.pencil(c), 14, 20),
   'desk-eraser': c => desk.piece(140, 84, desk.eraser(c), 64, 36),

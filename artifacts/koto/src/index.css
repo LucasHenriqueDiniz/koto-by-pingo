@@ -1838,6 +1838,7 @@ html[data-ad-band] body::after {
   }
 
   .pg-legal-section:first-child { padding-top: 0; }
+  .pg-legal-section:last-child { padding-bottom: 0; border-bottom: 0; }
 
   .pg-legal-section h2 {
     font-size: 21px;

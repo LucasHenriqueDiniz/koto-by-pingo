@@ -1,4 +1,5 @@
 /** Pingo's desk seen from above, and the things on it, drawn from above too. */
+import * as B from './built.mjs';
 import { INK, circle, dice, g, inked, line, n, path, range, rect, svg } from './kit.mjs';
 
 const ring = (r, fill, width = 4) => `<circle r="${n(r)}" fill="${fill}" stroke="${INK}" stroke-width="${width}"/>`;
@@ -81,3 +82,15 @@ export function book(c) {
 }
 
 export const piece = (width, height, body, x = width / 2, y = height / 2) => svg(width, height, g(x, y, 1, body));
+
+/** A letter ready to go, 360 × 240: the striped edge of air mail, a stamp with a gate and the postmark over it. */
+export const letter = c => under(rect(0, 0, 360, 240, INK, 8)) + letterItself(c);
+const letterItself = c => {
+  const stripe = (x, y, w, h, tone, lean) => `<path d="M${x} ${y}l${lean} 0h${w}l${-lean} ${h}h${-w}Z" fill="${tone}"/>`;
+  const edge = y => range(9, i => stripe(6 + i * 40, y, 18, 15, i % 2 ? c.wave : c.red, 10));
+  return inked('M3 10Q3 3 10 3H350Q357 3 357 10V230Q357 237 350 237H10Q3 237 3 230Z', c.cream, 5)
+    + `<clipPath id="e"><rect x="5.5" y="5.5" width="349" height="229" rx="5"/></clipPath><g clip-path="url(#e)">${edge(5)}${edge(220)}</g>`
+    + line('M44 122H186M44 150H214M44 178H150', 6, c.deskGrain)
+    + inked('M262 42H330V126H262Z', '#FFFFFF', 3.4) + path('M269 49H323V119H269Z', c.lakeLight) + path('M269 100Q296 88 323 100V119H269Z', c.grass) + g(296, 108, 0.24, B.torii(c, 14))
+    + `<circle cx="238" cy="78" r="29" fill="none" stroke="${c.red}" stroke-width="4" opacity=".75"/>` + `<g opacity=".75">${line('M212 70H264M210 80H266M214 90H262', 4, c.red)}</g>`;
+};

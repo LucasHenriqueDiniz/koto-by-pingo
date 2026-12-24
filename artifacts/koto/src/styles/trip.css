@@ -88,9 +88,9 @@
   .mp .pl-pingo { top: calc((var(--yn) + 58) * var(--u)); left: calc((var(--xn) + var(--side, 1) * 108) * var(--u)); width: calc(66 * var(--u)); }
   .mp .pl-pingo[data-walking] { top: calc(var(--y, var(--yn)) * var(--u)); left: calc(var(--x, var(--xn)) * var(--u)); }
   .mp-sky { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
-  .mp-cloud { position: absolute; top: 9%; left: 0; width: 260px; height: 83px; opacity: 0.8; animation: mp-cloud 95s linear infinite; }
-  .mp-cloud:nth-child(2) { top: 43%; width: 190px; height: 61px; animation-duration: 130s; animation-delay: -70s; }
-  .mp-cloud:nth-child(3) { top: 74%; width: 320px; height: 102px; animation-duration: 110s; animation-delay: -36s; }
+  /* They fly high: what they pass over is under their shadow. */
+  .mp-cloud { position: absolute; top: 4%; left: 0; width: 260px; height: 83px; opacity: 0.9; filter: drop-shadow(18px 54px 0 rgb(20 24 41 / 0.13)); animation: mp-cloud 95s linear infinite; }
+  .mp-cloud:nth-child(2) { top: 52%; width: 200px; height: 64px; animation-duration: 130s; animation-delay: -112s; }
   .mp-boat { position: absolute; top: calc(330 * var(--u)); left: calc(-34 * var(--u)); width: calc(76 * var(--u)); aspect-ratio: 170 / 120; transform-origin: 50% 80%; animation: life-bob 4.6s ease-in-out infinite alternate; }
   .mp-boat + .mp-boat { top: calc(1260 * var(--u)); left: calc(330 * var(--u)); animation-delay: -2s; }
   .mp-still { position: absolute; z-index: 6; top: 12px; right: 14px; }
@@ -311,7 +311,7 @@
     .mp-plate .jr-badge { min-width: calc(44 * var(--u)); height: calc(44 * var(--u)); font-size: calc(20 * var(--u)); }
     .mp-plate strong { font-size: calc(17 * var(--u)); }
     .mp-plate small { font-size: 13.5px; }
-    .mp .pl-pingo { top: calc((var(--yw) + 66) * var(--u)); left: calc((var(--xw) - 138) * var(--u)); width: calc(86 * var(--u)); }
+    .mp .pl-pingo { top: calc((var(--yw) + 66) * var(--u)); left: calc((var(--xw) + var(--by, -138)) * var(--u)); width: calc(86 * var(--u)); }
     .mp .pl-pingo[data-walking] { top: calc(var(--y, var(--yw)) * var(--u)); left: calc(var(--x, var(--xw)) * var(--u)); }
     .mp-boat { top: calc(126 * var(--u)); left: calc(640 * var(--u)); width: calc(120 * var(--u)); }
     .mp-boat + .mp-boat { top: calc(690 * var(--u)); left: calc(20 * var(--u)); width: calc(96 * var(--u)); }
