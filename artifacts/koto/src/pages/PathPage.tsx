@@ -5,6 +5,7 @@ import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { Stamp } from '../components/notebook/Stamp';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { GoOn, LEVELS } from '../components/path/PlacesBar';
+import { StepTitle } from '../components/path/StepTitle';
 import { TripMap } from '../components/path/TripMap';
 import { usePathView } from '../components/path/usePathView';
 import { NARROW, WIDE } from '../components/path/scenes';
@@ -76,7 +77,7 @@ export function PathPage() {
                   <li key={step.id}>
                     <Link href={stepHref(level.id, step.id)}>
                       <span className="pl-number">{level.badge}.{i + 1}</span>
-                      <span>{step.title[locale]}</span>
+                      <span><StepTitle text={step.title[locale]} /></span>
                       {view.isDone(step) && <><Stamp className="w-7 h-auto" /><span className="sr-only">{t.status.done}</span></>}
                     </Link>
                   </li>

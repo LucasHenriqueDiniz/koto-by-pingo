@@ -7,6 +7,7 @@ import { EndOfPageAd } from '../components/ads/AdSlot';
 import { Art } from '../components/scene/Art';
 import { Lantern } from '../components/path/Lantern';
 import { StepGlyph } from '../components/path/StepGlyph';
+import { StepTitle } from '../components/path/StepTitle';
 import { PLACES } from '../components/path/places';
 import { LessonBlocks } from '../components/path/LessonBlocks';
 import { LessonQuiz } from '../components/path/LessonQuiz';
@@ -100,7 +101,7 @@ export function PathStepPage() {
         crumbs={[{ label: t.page.title, href: '/trilha', testId: 'path-step-back' }, { label: level.title[locale], href: levelHref(level.id), testId: 'path-step-level' }]}
         place={art}
         badge={`${level.badge}.${index + 1}`}
-        title={step.title[locale]}
+        title={<StepTitle text={step.title[locale]} />}
         lead={<p className={isKana ? 'sr-only' : undefined}>{step.summary[locale]}</p>}
       >
         <span>{t.kinds[step.kind]}</span>
@@ -165,7 +166,7 @@ function StepLink({ way, label, entry: { level, step }, ready }: { way: 'next' |
       <Lantern place={art} on={Boolean(ready)}><StepGlyph step={step} /></Lantern>
       <span className="min-w-0">
         <small>{label}</small>
-        <strong>{step.title[locale]}</strong>
+        <strong><StepTitle text={step.title[locale]} /></strong>
       </span>
       <MaterialIcon name={way === 'next' ? 'arrow_forward' : 'arrow_back'} size={26} />
     </Link>
@@ -186,7 +187,7 @@ function LevelIndex({ level, place, currentId, revision }: { level: PathLevel; p
           <li key={step.id}>
             <Link href={stepHref(level.id, step.id)} aria-current={step.id === currentId ? 'page' : undefined}>
               <span className="font-hand text-pg-red-ink">{level.badge}.{i + 1}</span>
-              <span>{step.title[locale]}</span>
+              <span><StepTitle text={step.title[locale]} /></span>
               {statuses[step.id]?.done && <><Stamp className="w-7 h-auto" /><span className="sr-only">{t.status.done}</span></>}
             </Link>
           </li>

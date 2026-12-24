@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Japanese } from '@/components/ui/Japanese';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { ChoiceList } from '../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../practice/AnswerBar';
@@ -115,7 +116,7 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
               {missed.map(q => (
                 <li key={q.id} className="grid gap-1 py-4">
                   <p className="font-bold">{q.prompt[locale]}</p>
-                  {q.japanese && <p lang="ja" className="font-japanese text-xl">{q.japanese}</p>}
+                  {q.japanese && <p lang="ja" className="font-japanese text-xl"><Japanese text={q.japanese} /></p>}
                   <p>
                     <span className="text-(--color-text-secondary)">{t.answerWas} </span>
                     <strong className="text-pg-green-ink">{q.options[q.answer][locale]}</strong>
@@ -147,7 +148,7 @@ export function LessonQuiz({ questions, onFinish }: LessonQuizProps) {
 
       <div className="pg-statement grid gap-2">
         <p className="text-xl font-bold">{question.prompt[locale]}</p>
-        {question.japanese && <p lang="ja" className="font-japanese text-3xl">{question.japanese}</p>}
+        {question.japanese && <p lang="ja" className="font-japanese text-3xl"><Japanese text={question.japanese} /></p>}
       </div>
 
       <ChoiceList

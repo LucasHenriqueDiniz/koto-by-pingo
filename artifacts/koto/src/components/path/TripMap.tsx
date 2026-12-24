@@ -11,7 +11,7 @@ import { MAP } from './scenes';
 import { usePingoWalk } from './usePingoWalk';
 import type { PathView } from './usePathView';
 
-const spot = (i: number) => ({ '--xn': MAP.narrow.steps[i][0], '--yn': MAP.narrow.steps[i][1], '--xw': MAP.wide.steps[i][0], '--yw': MAP.wide.steps[i][1], '--side': MAP.narrow.steps[i][0] < 195 ? 1 : -1 }) as CSSProperties;
+const spot = (i: number) => ({ '--xn': MAP.narrow.steps[i][0], '--yn': MAP.narrow.steps[i][1], '--xw': MAP.wide.steps[i][0], '--yw': MAP.wide.steps[i][1], '--side': MAP.narrow.steps[i][0] < 195 ? 1 : -1, /* The village is on the shore: he stands on its road. */ ...(i === 0 && { '--by': 142 }) }) as CSSProperties;
 
 /** The whole journey on one island: seven places to open, how far each one is, and Pingo where the learner stopped. */
 export function TripMap({ view, children }: { view: PathView; /** The title and the way on, over the sea. */ children: ReactNode }) {
@@ -61,7 +61,7 @@ export function TripMap({ view, children }: { view: PathView; /** The title and 
         {now !== undefined && <PingoOnRoad ref={pingo} walking={walking} at={spot(now)} />}
       </div>
       <div aria-hidden="true" className="mp-sky">
-        {[0, 1, 2].map(i => <Art key={i} name="fly-cloud" className="life mp-cloud" />)}
+        {[0, 1].map(i => <Art key={i} name="fly-cloud" className="life mp-cloud" />)}
       </div>
       <StillButton className="mp-still" />
     </div>

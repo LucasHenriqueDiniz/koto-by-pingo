@@ -67,15 +67,16 @@ export function island(view, c, night) {
     const y = roll() * H;
     const place = placeAt(x, y);
     const s = (0.5 + roll() * 0.24) * (view === 'wide' ? 1 : 0.76);
-    if (!place || !inside(x, y + 10) || !inside(x - 22, y) || !inside(x + 22, y) || !inside(x, y - 50) || y - 150 * s < 6 || !clear(x, y, 24, 60 * s * 1.4) || growth.some(t => Math.hypot(t.x - x, (t.y - y) * 1.5) < (place === 'city' ? 92 : 64) * reach)) continue;
+    if (!place || !inside(x, y + 10) || !inside(x - 22, y) || !inside(x + 22, y) || !inside(x, y - 50) || y - 150 * s < 6 || !clear(x, y, 24, 150 * s) || growth.some(t => Math.hypot(t.x - x, (t.y - y) * 1.5) < (place === 'city' ? 92 : 64) * reach)) continue;
     growth.push({ x, y, s, place, kind: Math.floor(roll() * 3) });
   }
   const plant = { village: k => (k ? N.tree(c, c.leaf, c.leafShade, c.leafLight, 6) : blossomTree(c, 6)), gates: () => N.cedar(c, c.cedar, c.cedarShade, 6), bamboos: k => g(0, 0, 0.5, P.grove(c, 170, k + 2)), lake: k => (k === 1 ? N.tree(c, c.leaf, c.leafShade, c.leafLight, 6) : blossomTree(c, 6)), castle: k => maple(c, ...[[c.maple, c.mapleShade, c.mapleLight], [c.ginkgo, c.ginkgoShade, c.ginkgoLight], [c.amber, c.amberShade, c.amberLight]][k], 6), city: k => (k === 0 ? g(0, 0, 0.94, litTree()) : g(-38, 0, 0.72, building({ w: 104, h: [0, 152, 186][k], roof: k, ...[null, { wall: 'slate', front: 'always', word: '24時間' }, { wall: 'brick', front: 'tavern', word: 'おでん', side: '酒', neon: 'orange' }][k] }, k + 3))), summit: () => SIDES['snow-cedar'][2](c).replace('translate(54 144)', 'translate(0 0)') };
   const roadShape = draw(mapRoad(map));
   const thick = (d, w, tone, extra = '') => `<path d="${d}" fill="none" stroke="${tone}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
-  const isles = view === 'wide' ? [[-150, 250, 1.3], [-330, 560, 1.6], [1520, 420, 1.5], [1690, 150, 1.2], [1610, 690, 1.3], [-60, 716, 0.9]] : [[-70, 420, 0.8], [470, 300, 0.9], [-90, 980, 0.9], [480, 940, 0.8]];
+  // Out of sight at 1920px, where they would be cut by the edge of the window; whole on a wider one and at the end of N1.
+  const isles = view === 'wide' ? [[-215, 250, 1.1, P.gullRocks], [-330, 560, 1.6], [1585, 420, 1.15, P.seaGate], [1730, 150, 1.25, k => P.isle(k, false)], [1610, 700, 1.35], [-195, 716, 0.9, k => P.isle(k, false)]] : [[-70, 420, 0.8], [470, 300, 0.8, P.gullRocks], [-90, 980, 0.9], [480, 940, 0.8, P.gullRocks]];
   const body = `<rect x="${left}" width="${total}" height="${H}" fill="url(#sea)"/>` + waves
-    + isles.map(([x, y, s]) => g(x, y, s, P.isle(c))).join('')
+    + isles.map(([x, y, s, what = P.isle]) => g(x, y, s, what(c))).join('')
     // The island: foam, the cliff that gives it height, sand and grass.
     + thick(shape, 62, c.seaLight, ' opacity=".5" transform="translate(0 16)"') + thick(shape, 34, c.foam, ' opacity=".75" transform="translate(0 16)"')
     + `<g stroke="${INK}" stroke-width="5" stroke-linejoin="round">${drop(26, c.bankShade)}${drop(14, c.bankFace)}${path(shape, c.sand)}</g>`

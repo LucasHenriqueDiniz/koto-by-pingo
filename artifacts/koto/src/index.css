@@ -493,7 +493,12 @@ html[data-ad-band] body::after {
   body {
     @apply font-sans antialiased bg-background text-foreground;
     font-weight: 500;
+    /* A line ends between words in Japanese too, never inside one; only a run longer than the line is cut. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
+
+  [lang='ja'] { overflow-wrap: anywhere; }
 
   h1, h2, h3, h4 {
     @apply font-heading font-black;
@@ -746,7 +751,7 @@ html[data-ad-band] body::after {
       linear-gradient(var(--pg-rule-faint), var(--pg-rule-faint)) 0 50% / 100% 1px no-repeat;
   }
 
-  .nb-glyph { position: relative; color: var(--pg-pencil); font-family: var(--app-font-japanese); font-size: 62cqw; font-weight: 600; line-height: 1; }
+  .nb-glyph { position: relative; white-space: nowrap; color: var(--pg-pencil); font-family: var(--app-font-japanese); font-size: 62cqw; font-weight: 600; line-height: 1; }
   .nb-cell[data-wide] .nb-glyph { font-size: 44cqw; }
   .nb-cell[data-state='learning'] .nb-glyph,
   .nb-cell[data-state='weak'] .nb-glyph,
@@ -995,8 +1000,8 @@ html[data-ad-band] body::after {
     .nb-score { font-size: 76px; }
   }
 
-  /* A sentence in Japanese breaks between its phrases, never inside a word. */
-  .nb-sentence { word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; }
+  /* A long piece of a sentence (components/ui/Japanese.tsx) breaks between phrases where the browser knows how. */
+  .nb-phrases { word-break: normal; word-break: auto-phrase; line-break: strict; }
 
   /* A word in its square, the reading running down the margin at its side, as in a school notebook. */
   .nb-word { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--pg-line-2); }
@@ -1126,7 +1131,8 @@ html[data-ad-band] body::after {
   }
 
   /* What the question asks, in words: between two lines of the page. */
-  .pg-statement { padding: 16px 0 18px; border-block: 1px solid var(--pg-line-2); font-size: 18px; line-height: 1.6; }
+  /* Its text may quote a whole sentence in Japanese, longer than a phone is wide: the column never grows to hold it. */
+  .pg-statement { grid-template-columns: minmax(0, 1fr); padding: 16px 0 18px; border-block: 1px solid var(--pg-line-2); font-size: 18px; line-height: 1.6; }
 
   @media (min-width: 1024px) {
     .pg-statement { padding: 22px 0 24px; font-size: 20px; }
@@ -1197,11 +1203,6 @@ html[data-ad-band] body::after {
     .nb-flip-face { min-height: 320px; }
     .nb-flip-face .nb-squares { width: min(100%, calc(var(--n) * 210px)); }
   }
-
-  /* 404, with Pingo as the zero. */
-  .nb-lost { display: grid; grid-template-columns: repeat(3, minmax(0, 118px)); margin-bottom: 8px; border: 2px solid var(--pg-line-2); border-radius: 12px; background: var(--pg-surface); font-family: var(--app-font-hand); font-size: 88px; font-weight: 600; line-height: 1; }
-  .nb-lost > span { display: grid; place-items: center; aspect-ratio: 1; padding: 10px; background: linear-gradient(var(--pg-rule-faint), var(--pg-rule-faint)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--pg-rule-faint), var(--pg-rule-faint)) 0 50% / 100% 1px no-repeat; }
-  .nb-lost > span + span { border-left: 1px solid var(--pg-line-2); }
 
   .pg-options {
     display: grid;
@@ -1583,6 +1584,7 @@ html[data-ad-band] body::after {
   /* An explanation after the check, the family's "Comentário". */
   .pg-explain {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
     padding: 14px 18px;
     border: 1px solid var(--pg-line-2);
@@ -1838,6 +1840,7 @@ html[data-ad-band] body::after {
   }
 
   .pg-legal-section:first-child { padding-top: 0; }
+  .pg-legal-section:last-child { padding-bottom: 0; border-bottom: 0; }
 
   .pg-legal-section h2 {
     font-size: 21px;

@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { PLACES } from '@/components/path/places';
 import { Lantern } from '@/components/path/Lantern';
 import { StepGlyph } from '@/components/path/StepGlyph';
+import { StepTitle } from '@/components/path/StepTitle';
 import { Art } from '@/components/scene/Art';
 import { KanaBoard, KanaBook, Stage } from '@/components/scene/Stage';
 import { useWriting } from '@/components/scene/useWriting';
@@ -110,7 +111,7 @@ function LessonResume({ entry, ahead, levelDone, untouched }: ResumeStageProps) 
                   <li key={later.id}>
                     <Link href={outlineHref(ofLevel.id, later.id)}>
                       <Lantern place={PLACES[ofLevel.id].art} on={false}><StepGlyph step={later} /></Lantern>
-                      <span>{later.title[locale]}</span>
+                      <span><StepTitle text={later.title[locale]} /></span>
                     </Link>
                   </li>
                 ))}
@@ -132,7 +133,7 @@ function ResumeFoot({ entry: { level, step }, levelDone, untouched }: Pick<Resum
     <div className="st-resume">
       <div>
         <h2 id="home-resume">{untouched ? home.startEyebrow : home.resumeEyebrow}</h2>
-        <p><strong>{level.badge}.{level.steps.indexOf(step) + 1} {step.title[locale]}</strong></p>
+        <p><strong>{level.badge}.{level.steps.indexOf(step) + 1} <StepTitle text={step.title[locale]} /></strong></p>
         <div className="st-meter" role="presentation"><span style={{ width: `${Math.round((levelDone / level.steps.length) * 100)}%` }} /></div>
         <p className="st-resume-of">{home.levelOf(level.title[locale], strings.path.page.levelProgress(levelDone, level.steps.length))}</p>
       </div>

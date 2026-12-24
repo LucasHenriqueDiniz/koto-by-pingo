@@ -118,7 +118,7 @@ export function KanaLegend({ sample }: { sample: KanaItem }) {
       {LEGEND.map(state => (
         <li key={state}>
           {state === 'mastered' ? <Stamp className="w-7 h-auto" /> : (
-            <span className="nb-cell" data-state={state} aria-hidden="true">
+            <span className="nb-cell" data-state={state} data-wide={[...sample.character].length > 1 || undefined} aria-hidden="true">
               <KanaSquare kana={sample} mark={{ state, attempts: 0, correct: 0 }} margin={false} />
             </span>
           )}
