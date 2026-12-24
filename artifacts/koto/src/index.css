@@ -1129,7 +1129,8 @@ html[data-ad-band] body::after {
   }
 
   /* What the question asks, in words: between two lines of the page. */
-  .pg-statement { padding: 16px 0 18px; border-block: 1px solid var(--pg-line-2); font-size: 18px; line-height: 1.6; }
+  /* Its text may quote a whole sentence in Japanese, longer than a phone is wide: the column never grows to hold it. */
+  .pg-statement { grid-template-columns: minmax(0, 1fr); padding: 16px 0 18px; border-block: 1px solid var(--pg-line-2); font-size: 18px; line-height: 1.6; }
 
   @media (min-width: 1024px) {
     .pg-statement { padding: 22px 0 24px; font-size: 20px; }
@@ -1581,6 +1582,7 @@ html[data-ad-band] body::after {
   /* An explanation after the check, the family's "Comentário". */
   .pg-explain {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
     padding: 14px 18px;
     border: 1px solid var(--pg-line-2);
