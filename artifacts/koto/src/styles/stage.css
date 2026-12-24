@@ -34,7 +34,7 @@
   .st-board .nb-start circle { r: 6px; }
   .nb-corner-stamp { position: absolute; top: -7%; right: -7%; width: 30%; height: auto; rotate: 12deg; }
   .st-board .nb-tray { min-height: 48px; margin-top: 8px; border: 3px solid var(--sc-ink); border-radius: 6px; background: var(--sc-paper); }
-  .st-board .nb-tray > span { margin: 0 auto; padding: 0 2px; font-size: clamp(13px, 3.8vw, 15px); }
+  .st-board .nb-tray > span { margin: 0 auto; padding: 0 2px; font-size: clamp(12.5px, 3.4vw, 15px); }
   .st-board .nb-tray button:first-child { gap: 5px; padding: 0 4px 0 9px; }
   .st-board .nb-tray button { min-width: 48px; min-height: 44px; color: hsl(var(--foreground)); }
   @media (max-width: 380px) {

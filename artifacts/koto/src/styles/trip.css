@@ -198,6 +198,8 @@
   .pe-post { position: relative; z-index: 1; width: min(100%, 620px); margin-top: -26px; padding-bottom: 34px; }
   /* The two posts the sign is nailed to. */
   .pe-post::before { content: ''; position: absolute; z-index: -1; top: 40px; bottom: 0; left: 14%; width: 72%; border: 4px solid var(--sc-ink); border-block: 0; background: linear-gradient(90deg, #a9713f 11px, var(--sc-ink) 11px 15px, transparent 15px calc(100% - 15px), var(--sc-ink) calc(100% - 15px) calc(100% - 11px), #a9713f calc(100% - 11px)); }
+  /* Their shadow on the ground. */
+  .pe-post::after { content: ''; position: absolute; z-index: -2; bottom: -6px; left: calc(14% - 12px); width: calc(72% + 24px); height: 13px; background: radial-gradient(closest-side, #14182947 96%, transparent) 0 0 / 46px 100% no-repeat, radial-gradient(closest-side, #14182947 96%, transparent) 100% 0 / 46px 100% no-repeat; }
   .pe-pingo { position: absolute; z-index: 2; right: 8%; bottom: calc(100% - 7px); width: 92px; }
   .pe-sign { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px 16px 20px; border: 4px solid var(--sc-ink); border-radius: 18px; background: var(--sc-paper); box-shadow: 0 6px 0 var(--sc-ink); color: #141829; transition: translate 0.12s; }
   .pe-sign > span > * { display: block; }
@@ -205,7 +207,7 @@
   .pe-sign strong { font-size: 27px; line-height: 1.08; text-wrap: balance; }
   .pe-sign span > span { margin-top: 5px; color: #474c62; font-size: 15.5px; line-height: 1.32; }
   .pe-sign b { width: fit-content; margin-top: 9px; padding: 1px 12px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #ffc83a; font-size: 14.5px; }
-  .pe-sign > :last-child { display: grid; place-items: center; width: 58px; height: 58px; border: 3px solid var(--sc-ink); border-radius: 50%; background: #e5202c; color: #fff; }
+  .pe-sign > :last-child { width: 58px; height: 58px; padding: 11px; border: 3px solid var(--sc-ink); border-radius: 50%; background: #e5202c; color: #fff; }
   .pe-sign:hover, .pe-sign[data-ready] { background: #ffe48a; }
   .pe-sign:active { translate: 0 4px; box-shadow: 0 2px 0 var(--sc-ink); }
   .pe-back { display: grid; grid-template-columns: auto 84px minmax(0, auto); align-items: center; gap: 12px; padding: 6px 20px 6px 14px; border: 4px solid var(--sc-ink); border-radius: 18px; background: var(--sc-paper); box-shadow: 0 5px 0 var(--sc-ink); color: #141829; }
