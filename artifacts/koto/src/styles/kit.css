@@ -243,9 +243,6 @@
   .k-exams { display: grid; gap: 18px; }
   .k-exams > .nb-exam { padding: 18px; }
 
-  /* Nothing here but Pingo and a way out. */
-  .k-lost { display: grid; gap: 16px; justify-items: center; width: min(100%, 580px) !important; margin: 0 auto; padding: 34px 22px; text-align: center; }
-
   /* A postcard on a string, held by a peg. The row of them is a list (.k-string). */
   .k-string { --gap: 16px; display: grid; gap: 46px var(--gap); padding-top: 24px; }
   .k-string > li { position: relative; }

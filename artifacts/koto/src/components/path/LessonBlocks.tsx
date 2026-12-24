@@ -24,7 +24,7 @@ function ExampleRow({ example }: { example: PathExample }) {
       >
         <span className="min-w-0 grid gap-0.5">
           {example.reading && <span lang="ja" className="text-[15px] leading-tight text-(--color-text-secondary)">{example.reading}</span>}
-          <span lang="ja" className="nb-sentence text-[24px] lg:text-[28px] leading-snug">{example.japanese}</span>
+          <span lang="ja" className="text-[24px] lg:text-[28px] leading-snug">{example.japanese}</span>
           <span className="text-[15.5px] text-(--color-text-secondary)">{example.romaji}</span>
           <strong className="leading-snug">{example.translation[locale]}</strong>
         </span>

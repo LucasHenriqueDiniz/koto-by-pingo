@@ -10,6 +10,7 @@ import { KanaSquare } from '../components/notebook/KanaTable';
 import { useKanaMarks, type KanaMarks } from '../hooks/useKanaMarks';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { EndOfPageAd } from '../components/ads/AdSlot';
+import { NothingHere } from '../components/practice/NothingHere';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
 
@@ -97,7 +98,7 @@ function Section({ tape, title, rule, empty, items, marks, accuracy = false, chi
         <p className="text-(--color-text-secondary)">{rule}</p>
       </div>
       {items.length === 0 ? (
-        <p>{empty}</p>
+        <NothingHere pose={accuracy ? 'celebrate' : 'happy'}>{empty}</NothingHere>
       ) : (
         <ul className="nb-strip">
           {items.slice(0, DISPLAY_LIMIT).map(item => (

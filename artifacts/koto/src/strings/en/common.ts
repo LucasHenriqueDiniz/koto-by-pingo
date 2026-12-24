@@ -64,6 +64,8 @@ export const common: typeof source = {
     seoDescription: 'The page you are looking for does not exist.',
     message: 'This page does not exist or has moved.',
     backHome: 'Back to home',
+    goToPath: 'Go to the path',
+    whereTo: 'Where do you want to go?',
   },
   contact: {
     seoTitle: 'Contact',

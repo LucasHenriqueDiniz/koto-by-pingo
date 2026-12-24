@@ -10,6 +10,7 @@ import { PLACES } from './places';
 import { sceneOf } from './scenes';
 import { Lantern } from './Lantern';
 import { StepGlyph } from './StepGlyph';
+import { StepTitle } from './StepTitle';
 import { LitRoad, PingoOnRoad } from './TripMap';
 import { usePingoWalk } from './usePingoWalk';
 import type { PathView } from './usePathView';
@@ -91,7 +92,7 @@ export function PlaceRoad({ level, view }: { level: PathLevel; view: PathView })
                   </span>
                   <span className="pl-name">
                     {isCurrent && <b className="jr-here">{t.page.youAreHere}</b>}
-                    <strong><span className="pl-number">{level.badge}.{i + 1}</span> {step.title[locale]}</strong>
+                    <strong><span className="pl-number">{level.badge}.{i + 1}</span> <StepTitle text={step.title[locale]} /></strong>
                     {detail && <small>{detail}</small>}
                     <span className="sr-only">. {stepDone ? t.status.done : isCurrent ? t.status.next : t.status.todo}</span>
                   </span>

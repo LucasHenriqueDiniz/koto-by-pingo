@@ -1,11 +1,12 @@
 import { Link, useParams } from 'wouter';
-import { PageTop, Sheet, Surface, Tag } from '../components/kit';
+import { Head, PageTop, Postcard, Sheet, Surface, Tag } from '../components/kit';
+import { PLACES } from '../components/path/places';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { Figures } from '../components/ui/Figures';
 import { SECTION_ICONS } from './ExamsPage';
 import { usePageSEO } from '../hooks/usePageSEO';
-import { countQuestions, getExamBySlug } from '../data/mockExams';
+import { countQuestions, getExamBySlug, mockExams } from '../data/mockExams';
 import { useExamRun } from '../hooks/useExamRun';
 import { examSteps, scoreAttempt } from '../services/exams/examRun';
 import { getExamInProgress } from '../services/exams/inProgress.local';
@@ -23,6 +24,7 @@ import { ProgressBar } from '../components/ui/ProgressBar';
 import { accuracyTone } from '../constants/tones';
 import type { Locale } from '../strings/locale';
 import type { Exam, ExamMode, Question } from '../types/exams';
+import type { PathLevelId } from '../types/path';
 
 /** A word or two shows large; a sentence or a reading passage shows as text. */
 function isLongJapaneseText(text: string): boolean {
@@ -196,8 +198,15 @@ export function ExamDetailPage() {
         crumbs={[{ label: t.common.nav.home, href: '/' }, { label: t.common.nav.exams, href: '/simulados' }]}
         pose="writing"
       />
-      <Surface on="wood" last>
-        <Sheet>{t.exams.notFound.hint}</Sheet>
+      <Surface on="print" labelledBy="exam-others" last>
+        <Head id="exam-others" title={t.exams.hub.chooseTitle}>{t.exams.notFound.hint}</Head>
+        <ul className="k-string k-levels">
+          {mockExams.map(other => (
+            <li key={other.id}>
+              <Postcard href={`/simulados/${other.slug}`} place={PLACES[other.level.toLowerCase() as PathLevelId].art} badge={other.level} title={t.exams.levelNames[other.level]} />
+            </li>
+          ))}
+        </ul>
         <Link href="/simulados" className="pg-btn pg-btn-primary">
           <MaterialIcon name="arrow_back" size={18} />
           {t.exams.notFound.back}
@@ -495,7 +504,7 @@ function ExamView({ exam }: { exam: Exam }) {
                             <p className="font-bold">{question.prompt[locale]}</p>
                           </div>
                           {question.japaneseText && (
-                            <p className="nb-sentence font-japanese text-lg border-l-2 border-pg-line-2 pl-4 py-0.5" lang="ja">{question.japaneseText}</p>
+                            <p className="font-japanese text-lg border-l-2 border-pg-line-2 pl-4 py-0.5" lang="ja">{question.japaneseText}</p>
                           )}
                           <p className="text-(--color-text-secondary)">
                             {results.yourAnswer}

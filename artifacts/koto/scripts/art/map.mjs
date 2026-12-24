@@ -67,7 +67,7 @@ export function island(view, c, night) {
     const y = roll() * H;
     const place = placeAt(x, y);
     const s = (0.5 + roll() * 0.24) * (view === 'wide' ? 1 : 0.76);
-    if (!place || !inside(x, y + 10) || !inside(x - 22, y) || !inside(x + 22, y) || !inside(x, y - 50) || y - 150 * s < 6 || !clear(x, y, 24, 60 * s * 1.4) || growth.some(t => Math.hypot(t.x - x, (t.y - y) * 1.5) < (place === 'city' ? 92 : 64) * reach)) continue;
+    if (!place || !inside(x, y + 10) || !inside(x - 22, y) || !inside(x + 22, y) || !inside(x, y - 50) || y - 150 * s < 6 || !clear(x, y, 24, 150 * s) || growth.some(t => Math.hypot(t.x - x, (t.y - y) * 1.5) < (place === 'city' ? 92 : 64) * reach)) continue;
     growth.push({ x, y, s, place, kind: Math.floor(roll() * 3) });
   }
   const plant = { village: k => (k ? N.tree(c, c.leaf, c.leafShade, c.leafLight, 6) : blossomTree(c, 6)), gates: () => N.cedar(c, c.cedar, c.cedarShade, 6), bamboos: k => g(0, 0, 0.5, P.grove(c, 170, k + 2)), lake: k => (k === 1 ? N.tree(c, c.leaf, c.leafShade, c.leafLight, 6) : blossomTree(c, 6)), castle: k => maple(c, ...[[c.maple, c.mapleShade, c.mapleLight], [c.ginkgo, c.ginkgoShade, c.ginkgoLight], [c.amber, c.amberShade, c.amberLight]][k], 6), city: k => (k === 0 ? g(0, 0, 0.94, litTree()) : g(-38, 0, 0.72, building({ w: 104, h: [0, 152, 186][k], roof: k, ...[null, { wall: 'slate', front: 'always', word: '24時間' }, { wall: 'brick', front: 'tavern', word: 'おでん', side: '酒', neon: 'orange' }][k] }, k + 3))), summit: () => SIDES['snow-cedar'][2](c).replace('translate(54 144)', 'translate(0 0)') };
