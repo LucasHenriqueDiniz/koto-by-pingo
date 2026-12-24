@@ -20,6 +20,8 @@ export const practice = {
   exit: 'Sair do treino',
   settings: 'Configurar',
   next: 'Próximo',
+  /** Over the list of modes, in the rail beside a drill. */
+  modesTitle: 'Modos de treino',
   tipTitle: 'Dica do Pingo',
   /** The strip of tiles under a trainer. */
   stats: {

@@ -52,20 +52,6 @@ function setMeta(html, attribute, name, value) {
   return replaceOnce(html, pattern, (_, open, close) => `${open}${value}${close}`, `meta ${name}`);
 }
 
-/**
- * framer-motion renders each element's `initial` state on the server, and the landing page's
- * scroll-in sections start at opacity 0. Without JavaScript they would stay invisible, so the
- * hidden starting state is dropped from the static markup; React re-renders it on mount anyway.
- */
-function revealMotionInitialState(markup) {
-  return markup.replace(/ style="([^"]*)"/g, (attribute, declarations) => {
-    const parts = declarations.split(';').filter(Boolean);
-    if (!parts.includes('opacity:0')) return attribute;
-    const kept = parts.filter(part => !part.startsWith('opacity:') && !part.startsWith('transform:'));
-    return kept.length > 0 ? ` style="${kept.join(';')}"` : '';
-  });
-}
-
 function clearIfServedForAnotherRoute(pathname) {
   // JSON.stringify keeps the path a valid JS string literal; "<" cannot occur in a sitemap path.
   return (
@@ -87,10 +73,12 @@ function fillTemplate(template, { url, pathname, html, title, description }) {
   page = setMeta(page, 'property', 'og:description', safeDescription);
   page = setMeta(page, 'name', 'twitter:title', safeTitle);
   page = setMeta(page, 'name', 'twitter:description', safeDescription);
+  // A page whose h1 is in the round face (styles/stage.css) asks for that font first, in place of the interface's black.
+  if (/<h1 class="[^"]*\bpn\b/.test(html)) page = replaceOnce(page, /\/fonts\/zen-kaku-latin-900\.woff2/, () => '/fonts/nunito-black.woff2', 'the preload of zen-kaku-latin-900.woff2');
   page = replaceOnce(
     page,
     new RegExp(ROOT_DIV),
-    () => `<div id="root">${revealMotionInitialState(html)}</div>\n    ${clearIfServedForAnotherRoute(pathname)}`,
+    () => `<div id="root">${html}</div>\n    ${clearIfServedForAnotherRoute(pathname)}`,
     ROOT_DIV,
   );
   return page;

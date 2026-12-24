@@ -1,15 +1,28 @@
-import { Link } from 'wouter';
-import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
-import { APP_NAME, PINGO_FAMILY } from '@/constants/brand';
+import { Link, useLocation } from 'wouter';
+import { MaterialIcon } from '@/components/ui/MaterialIcon';
+import { APP_NAME } from '@/constants/brand';
 import { BrandLogo } from './BrandLogo';
 import { useStrings } from '../../contexts/LocaleContext';
 import { usePlatform } from '../../contexts/PlatformContext';
+import type { Strings } from '../../strings';
 
-/** The icon beside each family link, as the family header draws them. */
-const FAMILY_ICONS: Record<(typeof PINGO_FAMILY)[number]['short'], MaterialIconName> = {
-  ENEM: 'menu_book',
-  CNH: 'directions_car',
-};
+interface NavLink {
+  href: string;
+  /** A plain label of the catalogue's nav (not the logo's, which is a function). */
+  label: Exclude<keyof Strings['common']['nav'], 'logoLabel'>;
+  /** Fixed per link, so the test ids do not change with the language. */
+  testId: string;
+}
+
+const NAV_LINKS: NavLink[] = [
+  { href: '/trilha', label: 'path', testId: 'trilha' },
+  { href: '/kana', label: 'kana', testId: 'kana' },
+  { href: '/kanji', label: 'kanji', testId: 'kanji' },
+  { href: '/vocabulario', label: 'vocabulary', testId: 'vocabulário' },
+  { href: '/simulados', label: 'exams', testId: 'simulados' },
+  { href: '/guias', label: 'guides', testId: 'guias' },
+  { href: '/progresso', label: 'progress', testId: 'progresso' },
+];
 
 interface TopBarProps {
   /** Asks before leaving a training session (ResponsiveAppShell). */
@@ -19,65 +32,68 @@ interface TopBarProps {
 }
 
 /**
- * The bar on top of every page, as on pingoestudos.com: the logo with the JAPONÊS tag on the
- * left; from 1024px the other Pingo apps and the account on the right. Below 1024px it is the
- * app's brand bar, and the tab bar at the bottom does the navigating.
+ * The bar on top of every page: the logo, from 1024px the whole navigation, and the settings and the account at
+ * the right. Below 1024px the tab bar at the bottom does the navigating.
  */
 export function TopBar({ guardNav, hideOnPhone = false }: TopBarProps) {
-  const t = useStrings();
+  const [location] = useLocation();
   const { accounts } = usePlatform();
-  const nav = t.common.nav;
+  const nav = useStrings().common.nav;
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b-2 border-pg-line bg-[var(--pg-bar)] backdrop-blur-md backdrop-saturate-150 ${hideOnPhone ? 'max-lg:hidden' : ''}`}
+      className={`app-topbar sticky top-0 z-40 border-b border-pg-line-2 bg-background ${hideOnPhone ? 'max-lg:hidden' : ''}`}
       data-testid="top-bar"
     >
-      <div className="h-[var(--app-header-h)] px-5 lg:px-8 flex items-center gap-6">
-        <Link href="/" aria-label={nav.logoLabel(APP_NAME)} className="rounded-[14px]" onClick={guardNav}>
+      <div className="max-w-6xl mx-auto h-[var(--app-header-h)] px-[var(--pg-gutter)] lg:px-10 flex items-center">
+        <Link href="/" aria-label={nav.logoLabel(APP_NAME)} className="mr-auto inline-flex items-center min-h-11 rounded-lg" onClick={guardNav}>
           <BrandLogo />
         </Link>
 
-        <nav aria-label={nav.familyLabel} className="hidden lg:flex items-center gap-1.5 ml-auto">
-          {PINGO_FAMILY.map(app => (
-            <a
-              key={app.href}
-              href={app.href}
-              onClick={guardNav}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[14px] border-2 border-transparent text-[15px] font-black uppercase tracking-[0.06em] text-[hsl(var(--text-secondary))] hover:bg-pg-ice hover:text-foreground transition-colors"
-              data-testid={`top-bar-family-${app.short.toLowerCase()}`}
-            >
-              <MaterialIcon name={FAMILY_ICONS[app.short]} size={20} />
-              {app.short}
-            </a>
-          ))}
+        <nav aria-label={nav.mainLabel} className="hidden lg:flex self-stretch">
+          {NAV_LINKS.map(link => {
+            const active = location === link.href || location.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={guardNav}
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center px-2.5 xl:px-3.5 border-b-3 pt-[3px] transition-colors ${
+                  active ? 'border-pg-red font-bold' : 'border-transparent hover:bg-pg-ice'
+                }`}
+                data-testid={`nav-link-${link.testId}`}
+              >
+                {nav[link.label]}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="ml-auto lg:ml-2 flex items-center">
+        <div className="flex items-center gap-1 lg:ml-3">
+          <Link
+            href="/configuracoes"
+            aria-label={nav.settings}
+            title={nav.settings}
+            aria-current={location === '/configuracoes' ? 'page' : undefined}
+            className="pg-key text-foreground!"
+            onClick={guardNav}
+            data-testid="nav-link-configurações"
+          >
+            <MaterialIcon name="settings" size={24} />
+          </Link>
           {accounts.available && (
             <accounts.SignedOut>
-              <Link
-                href="/entrar"
-                className="pg-btn pg-btn-small hidden lg:inline-flex"
-                data-testid="top-bar-sign-in"
-                onClick={guardNav}
-              >
-                <MaterialIcon name="person" size={20} />
+              <Link href="/entrar" className="pg-btn pg-btn-small max-lg:hidden ml-1" data-testid="top-bar-sign-in" onClick={guardNav}>
                 {nav.signIn}
               </Link>
-              <Link
-                href="/entrar"
-                aria-label={nav.signIn}
-                className="lg:hidden grid place-items-center size-11 rounded-[14px] border-2 border-pg-line-2 text-pg-sky-ink shadow-[0_3px_0_var(--pg-line-2)]"
-                data-testid="mobile-sign-in"
-                onClick={guardNav}
-              >
-                <MaterialIcon name="person" size={24} />
+              <Link href="/entrar" aria-label={nav.signIn} title={nav.signIn} className="pg-key text-foreground! lg:hidden" data-testid="mobile-sign-in" onClick={guardNav}>
+                <MaterialIcon name="person" size={26} />
               </Link>
             </accounts.SignedOut>
           )}
           <accounts.SignedIn>
-            <div className="flex items-center" data-testid="top-bar-user-button">
+            <div className="flex items-center ml-1" data-testid="top-bar-user-button">
               <accounts.UserButton />
             </div>
           </accounts.SignedIn>

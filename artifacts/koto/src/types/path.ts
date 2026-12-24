@@ -87,6 +87,17 @@ export interface PathLevel {
   tools: PathTool[];
 }
 
+/** A step without its lesson (data/path/outline.ts): enough to name it, link it and tell whether it is done. */
+export interface PathOutlineStep extends PathStepBase {
+  kind: PathStep['kind'];
+  /** Kana steps only. */
+  kanaIds?: string[];
+}
+
+export interface PathOutlineLevel extends Pick<PathLevel, 'id' | 'badge' | 'title' | 'summary'> {
+  steps: PathOutlineStep[];
+}
+
 /** What `koto:path_progress` stores per step. */
 export interface PathStepRecord {
   /** Best quiz score, 0–100. Absent for kana steps, whose state comes from kana progress. */

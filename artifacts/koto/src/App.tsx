@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AppLayout } from './components/layout/AppLayout';
 import { HomePage } from './pages/HomePage';
-import { PathPage, PathStepPage, PlacementPage } from './pages/PathRoutes';
+import { PathLevelPage, PathPage, PathStepPage, PlacementPage } from './pages/PathRoutes';
 import LandingPage from './pages/LandingPage';
 import { KanaHubPage } from './pages/KanaHubPage';
 import { KanaLearnPage } from './pages/KanaLearnPage';
@@ -35,7 +35,8 @@ import { CreditsPage } from './pages/CreditsPage';
 import { LoginPage } from './pages/LoginPage';
 import { SettingsPage } from './pages/SettingsPage';
 import NotFound from '@/pages/not-found';
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
+import { travel } from './components/scene/travel';
 import { applyTheme } from './services/settings/settings.local';
 import { ActiveSessionProvider } from './contexts/ActiveSessionContext';
 import { usePlatform } from './contexts/PlatformContext';
@@ -43,16 +44,19 @@ import { useProgressNotSavedNotice } from './hooks/useProgressNotSavedNotice';
 
 const queryClient = new QueryClient();
 
+/** Only on a preview (vite.config.ts); elsewhere neither the route nor the page's file exists. */
+const SamplesPage = __SAMPLES__ ? lazy(() => import('./pages/SamplesPage')) : undefined;
+
 function Router() {
   const { accounts, hasLanding } = usePlatform();
 
   return (
     <Switch>
-      {/* The front door: the top bar, the tab bar and the footer, without the side navigation.
+      {/* The front door: the landing for a newcomer, the study home for whoever studied in this browser.
           The Android app has no landing page; its "/" is the study home (AppShellRoutes). */}
       {hasLanding && (
         <Route path="/">
-          <AppLayout sideNav={false}>
+          <AppLayout>
             <LandingPage />
           </AppLayout>
         </Route>
@@ -77,6 +81,7 @@ function AppShellRoutes() {
         <Route path="/home" component={HomePage} />
         <Route path="/trilha" component={PathPage} />
         <Route path="/trilha/nivelamento" component={PlacementPage} />
+        <Route path="/trilha/:level" component={PathLevelPage} />
         <Route path="/trilha/:level/:step" component={PathStepPage} />
         <Route path="/kana" component={KanaHubPage} />
         <Route path="/kana/aprender" component={KanaLearnPage} />
@@ -107,6 +112,7 @@ function AppShellRoutes() {
         <Route path="/termos" component={TermsPage} />
         <Route path="/contato" component={ContactPage} />
         <Route path="/creditos" component={CreditsPage} />
+        {SamplesPage && <Route path="/amostra"><Suspense fallback={null}><SamplesPage /></Suspense></Route>}
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
@@ -128,7 +134,7 @@ function App({ ssrPath }: AppProps = {}) {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ActiveSessionProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath}>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath} aroundNav={travel}>
             <Router />
           </WouterRouter>
           <Toaster />

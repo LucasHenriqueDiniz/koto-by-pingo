@@ -1,27 +1,31 @@
+import { useMemo, useState } from 'react';
 import { Link, useLocation } from 'wouter';
+import { Head, ModeNotes, Notebook, PageTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { KANJI_MODES, KANJI_MODE_ICONS, useKanjiModeCopy } from '../components/kanji/KanjiModeSelector';
+import { KanjiDialog } from '../components/kanji/KanjiDialog';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
-import { PageHeader } from '../components/ui/PageHeader';
-import { AdSlot } from '../components/ads/AdSlot';
+import { KanjiLegend, KanjiTable } from '../components/notebook/KanjiTable';
+import { Figures } from '../components/ui/Figures';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
+import { useKanjiMarks } from '../hooks/useKanjiMarks';
 import { HubGuide } from '../components/content/HubGuide';
 import { HUB_GUIDES } from '../data/hubGuides';
+import { getKanjiByLevel, KANJI_LEVELS_AVAILABLE } from '../data/kanji';
 import { getKanjiStats, getKanjiAccuracy } from '../services/progress/progress.local';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import { LANDING_ASSETS } from '../constants/landingAssets';
-import type { Tone } from '../constants/tones';
-import type { KanjiTrainingMode } from '../types/kanji';
-import { useStrings } from '../contexts/LocaleContext';
+import type { KanjiItem, KanjiJlptLevel, KanjiTrainingMode } from '../types/kanji';
+import { useLocale, useStrings } from '../contexts/LocaleContext';
 
-/** A tone per mode, so the cards read as a set, as the family's module cards do. */
-const MODE_TONES: Tone[] = ['sky', 'grape', 'beak', 'green'];
-
-/** Kanji's home, laid out like Kana's: header, sections as tabs, the page and its rail. */
+/** Kanji's home, laid out like Kana's: the table with how well each one is known, the ways to practise and what to review. */
 export function KanjiHubPage() {
   const [, navigate] = useLocation();
   const [, setKanjiMode] = useLocalStorage<KanjiTrainingMode>('kanji_train_mode', 'flashcards');
+  const [level, setLevel] = useState<KanjiJlptLevel>(KANJI_LEVELS_AVAILABLE[0]);
+  const [picked, setPicked] = useState<KanjiItem | null>(null);
   const strings = useStrings();
+  const { locale } = useLocale();
   const hub = strings.kanji.hub;
   const modeCopy = useKanjiModeCopy();
 
@@ -29,7 +33,8 @@ export function KanjiHubPage() {
 
   const stats = getKanjiStats();
   const accuracy = getKanjiAccuracy();
-  const masteryPct = stats.total > 0 ? Math.round((stats.mastered / stats.total) * 100) : 0;
+  const items = useMemo(() => getKanjiByLevel(level), [level]);
+  const marks = useKanjiMarks(items);
 
   const startMode = (mode: KanjiTrainingMode) => {
     setKanjiMode(mode);
@@ -37,12 +42,13 @@ export function KanjiHubPage() {
   };
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={hub.title}
-        description={hub.description}
+        lead={hub.description}
         crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: hub.title }]}
-        art={LANDING_ASSETS.writing}
+        pose="showing"
+        board="字"
       >
         <Link href="/kanji/treinar" className="pg-btn pg-btn-primary" data-testid="kanji-hub-start">
           {hub.start}
@@ -52,112 +58,74 @@ export function KanjiHubPage() {
           <MaterialIcon name="tune" size={20} />
           {hub.settings}
         </Link>
-      </PageHeader>
+      </PageTop>
 
       <KanjiSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-hub">
-        <div className="pg-hub-main">
-          <section className="pg-panel" aria-labelledby="kanji-hub-progress">
-            <h2 id="kanji-hub-progress" className="pg-panel-title">
-              <MaterialIcon name="bar_chart" size={26} className="text-pg-red" />
-              {hub.progressTitle}
-            </h2>
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="pg-tile" data-tone="sky">
-                <strong>
-                  {stats.mastered}
-                  <span className="text-[15px] opacity-60">/{stats.total}</span>
-                </strong>
-                <span>{hub.mastered}</span>
-              </div>
-              <div className="pg-tile" data-tone="green">
-                <strong>{accuracy}%</strong>
-                <span>{hub.accuracy}</span>
-              </div>
-              <div className="pg-tile" data-tone="beak">
-                <strong>
-                  {stats.seen}
-                  <span className="text-[15px] opacity-60">/{stats.total}</span>
-                </strong>
-                <span>{hub.seen}</span>
-              </div>
+      <Surface on="wood" labelledBy="kanji-hub-progress">
+        <Notebook className="grid grid-cols-[minmax(0,1fr)] gap-4">
+          <div className="flex items-center justify-between flex-wrap gap-x-8 gap-y-3">
+            <h2 id="kanji-hub-progress" className="pg-section-title">{hub.progressTitle}</h2>
+            <div className="flex gap-2">
+              {KANJI_LEVELS_AVAILABLE.map(option => (
+                <button key={option} type="button" onClick={() => setLevel(option)} aria-pressed={level === option} className="pg-chip" data-testid={`kanji-hub-level-${option}`}>
+                  {option}
+                </button>
+              ))}
             </div>
-            <div className="pg-progress" data-tone="sky" role="progressbar" aria-label={hub.mastered} aria-valuemin={0} aria-valuemax={100} aria-valuenow={masteryPct}>
-              <span style={{ width: `${masteryPct}%` }} />
-            </div>
-          </section>
+          </div>
+          <Figures
+            items={[
+              { value: stats.mastered, total: stats.total, label: hub.mastered },
+              { value: `${accuracy}%`, label: hub.accuracy },
+              { value: stats.seen, total: stats.total, label: hub.seen },
+            ]}
+          />
+          <KanjiTable items={items} marks={marks} onPick={setPicked} label={`Kanji ${level}`} />
+          <KanjiLegend sample={items[0]} />
+        </Notebook>
+      </Surface>
 
-          <AdSlot slot="banner" />
+      <Surface on="cloth" labelledBy="kanji-hub-modes">
+        <Head id="kanji-hub-modes" title={hub.modesTitle} />
+        <ModeNotes
+          modes={KANJI_MODES.map(mode => ({ id: mode, icon: KANJI_MODE_ICONS[mode], title: modeCopy(mode).label, description: modeCopy(mode).description }))}
+          onStart={startMode}
+          testIdPrefix="kanji-hub-mode"
+        />
+      </Surface>
 
-          <section aria-labelledby="kanji-hub-modes">
-            <h2 id="kanji-hub-modes" className="pg-section-title mb-4">{hub.modesTitle}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {KANJI_MODES.map((mode, i) => {
-                const copy = modeCopy(mode);
-                return (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => startMode(mode)}
-                    className="pg-card-link text-left p-4 sm:p-5 mb-1 grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-1 items-center sm:items-stretch gap-3"
-                    data-tone={MODE_TONES[i % MODE_TONES.length]}
-                    data-testid={`kanji-hub-mode-${mode}`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="pg-icon-box">
-                        <MaterialIcon name={KANJI_MODE_ICONS[mode]} filled size={24} />
-                      </span>
-                      <span className="pg-chip text-[11px] px-2.5 py-0.5 max-sm:hidden">{copy.tag}</span>
-                    </div>
-                    <div>
-                      <h3 className="text-[17px] sm:text-[18px] font-black text-foreground leading-tight">{copy.label}</h3>
-                      <p className="text-[14px] font-semibold text-(--color-text-secondary) leading-snug mt-0.5">{copy.description}</p>
-                    </div>
-                    <span className="sm:mt-auto flex items-center gap-1 text-[14px] font-black uppercase tracking-wide text-pg-sky-ink">
-                      <span className="max-sm:hidden">{hub.practice}</span>
-                      <MaterialIcon name="arrow_forward" size={20} />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          <HubGuide guide={HUB_GUIDES.kanji} />
-        </div>
-
-        <aside className="pg-hub-rail">
-          <section className="pg-panel" aria-labelledby="kanji-hub-review">
-            <h2 id="kanji-hub-review" className="pg-panel-title text-[17px]">
-              <MaterialIcon name="replay" size={24} className="text-pg-beak-ink" />
-              {hub.reviewTitle}
-            </h2>
+      <Surface on="floor">
+        <div className="k-pair">
+          <Sheet as="section" tint="blossom" tape="red" aria-labelledby="kanji-hub-review" className="grid gap-3 content-start justify-items-start">
+            <h2 id="kanji-hub-review" className="pg-section-title">{hub.reviewTitle}</h2>
             {stats.weak > 0 ? (
-              <p className="text-[15px] font-bold text-foreground">
-                <strong className="text-[28px] font-black text-pg-beak-ink tabular-nums">{stats.weak}</strong>
+              <p>
+                <strong className="font-hand text-[32px] leading-none text-pg-red-ink">{stats.weak}</strong>
                 {hub.weakToReview}
               </p>
             ) : (
-              <p className="text-[14px] font-semibold text-(--color-text-secondary)">{hub.reviewEmpty}</p>
+              <p>{hub.reviewEmpty}</p>
             )}
-            <Link href="/kanji/revisar" className="pg-btn pg-btn-small pg-btn-block" data-testid="kanji-hub-review">
-              {hub.review}
-            </Link>
-          </section>
+            <Link href="/kanji/revisar" className="pg-btn" data-testid="kanji-hub-review">{hub.review}</Link>
+          </Sheet>
 
-          <Link href="/vocabulario" className="pg-card-link flex items-center gap-3 p-4 mb-1" data-testid="kanji-hub-vocabulary">
-            <span className="pg-icon-box" data-tone="beak">
-              <MaterialIcon name="menu_book" filled size={24} />
+          <Link href="/vocabulario" className="k-book k-book-wide" data-cover="gold" data-testid="kanji-hub-vocabulary">
+            <span>
+              <strong className="pn">{hub.vocabularyTitle}</strong>
+              <span>{hub.vocabularyText}</span>
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[16px] font-black text-foreground leading-tight">{hub.vocabularyTitle}</span>
-              <span className="block text-[13px] font-semibold text-(--color-text-secondary) mt-0.5">{hub.vocabularyText}</span>
-            </span>
-            <MaterialIcon name="arrow_forward" size={20} className="text-pg-sky-ink flex-shrink-0" />
+            <span className="k-book-slip" aria-hidden="true" lang="ja">本</span>
           </Link>
-        </aside>
-      </div>
+        </div>
+      </Surface>
+
+      <Surface on="wood" last>
+        {locale === 'pt-BR' && <Sheet className="k-guide"><HubGuide guide={HUB_GUIDES.kanji} /></Sheet>}
+        <EndOfPageAd />
+      </Surface>
+
+      <KanjiDialog kanji={picked} onClose={() => setPicked(null)} />
     </div>
   );
 }

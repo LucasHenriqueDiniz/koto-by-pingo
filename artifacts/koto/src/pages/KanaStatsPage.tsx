@@ -1,19 +1,23 @@
-import { useEffect, useState } from 'react';
-import { MaterialIcon } from '../components/ui/MaterialIcon';
-import { getKanaStats, getKanaGroupStats, resetKanaProgress } from '../services/progress/progress.local';
+import { useEffect, useMemo, useState } from 'react';
+import { allKana } from '../data/kana';
+import { getKanaCharacterStats, getKanaStats, getKanaGroupStats, getWeakKana, resetKanaProgress } from '../services/progress/progress.local';
+import { useKanaMarks } from '../hooks/useKanaMarks';
+import { PageTop, Surface } from '../components/kit';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
-import { PageHeader } from '../components/ui/PageHeader';
-import { StatCard } from '../components/ui/StatCard';
-import { ProgressBar } from '../components/ui/ProgressBar';
-import { AdSlot } from '../components/ads/AdSlot';
+import { KanaSquare } from '../components/notebook/KanaTable';
+import { ResetRow, StatsBody } from '../components/progress/StatsBody';
+import { EndOfPageAd } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
-import { accuracyTone } from '../constants/tones';
 import { useStrings } from '../contexts/LocaleContext';
 
+/** The most missed kana shown beside the bars. */
+const WEAK_SHOWN = 10;
+
+const kanaById = new Map(allKana.map(kana => [kana.id, kana]));
+
 export function KanaStatsPage() {
-  const [stats, setStats] = useState(() => getKanaStats());
-  const [groupStats, setGroupStats] = useState(() => getKanaGroupStats());
-  const [confirmReset, setConfirmReset] = useState(false);
+  /** Counts the resets, so the numbers are read again. */
+  const [revision, setRevision] = useState(0);
   const strings = useStrings();
   const t = strings.kana;
   const page = t.stats;
@@ -22,89 +26,68 @@ export function KanaStatsPage() {
     updatePageSEO(page.seoTitle, page.seoDescription);
   }, [page]);
 
-  const handleReset = () => {
-    if (!confirmReset) {
-      setConfirmReset(true);
-      return;
-    }
-    resetKanaProgress();
-    setStats(getKanaStats());
-    setGroupStats(getKanaGroupStats());
-    setConfirmReset(false);
-  };
+  const { stats, groups, weak } = useMemo(() => ({
+    stats: getKanaStats(),
+    groups: getKanaGroupStats(),
+    weak: getWeakKana(allKana.map(kana => kana.id), WEAK_SHOWN).map(id => kanaById.get(id)!),
+  }), [revision]);
+  const marks = useKanaMarks(allKana, revision);
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={page.title}
-        description={page.description}
+        lead={page.description}
         crumbs={[
           { label: strings.common.nav.home, href: '/' },
           { label: strings.common.nav.kana, href: '/kana' },
           { label: strings.kana.subNav.stats },
         ]}
+        pose="laptop"
       />
 
       <KanaSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page">
+      <Surface on="cloth" last>
+        <StatsBody
+          figures={[
+            { value: stats.total, label: page.total },
+            { value: stats.seen, label: page.seen },
+            { value: stats.mastered, label: page.mastered },
+            { value: stats.weak, label: page.weak },
+          ]}
+          accuracy={{ title: page.byGroup, noData: page.noData, rows: groups.map(group => ({ ...group, id: group.group, label: t.groups[group.group] })) }}
+          weak={{
+            title: t.hub.reviewTitle,
+            empty: t.hub.reviewEmpty,
+            link: t.hub.review,
+            href: '/kana/revisar',
+            count: weak.length,
+            squares: (
+              <ul className="nb-table w-full max-w-[480px]">
+                {weak.map(kana => (
+                  <li key={kana.id}>
+                    <span className="nb-cell" data-state="weak">
+                      <KanaSquare kana={kana} mark={marks[kana.id]} margin={<b className="text-pg-red-ink">{getKanaCharacterStats(kana.id).accuracy}%</b>} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ),
+          }}
+        />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <StatCard label={page.total} value={stats.total} icon="menu_book" tone="sky" />
-          <StatCard label={page.seen} value={stats.seen} icon="visibility" tone="grape" />
-          <StatCard label={page.mastered} value={stats.mastered} icon="star" iconFilled tone="beak" />
-          <StatCard label={page.weak} value={stats.weak} icon="warning" tone="red" />
-        </div>
-
-        <section className="pg-panel">
-          <h2 className="pg-panel-title">
-            <MaterialIcon name="bar_chart" size={26} className="text-pg-red" />
-            {page.byGroup}</h2>
-          <div className="space-y-4">
-            {groupStats.map(g => (
-              <div key={g.group}>
-                <div className="flex justify-between gap-3 text-[14px] mb-1.5">
-                  <span className="font-extrabold text-foreground">{t.groups[g.group]}</span>
-                  <span className="font-bold text-(--color-text-secondary) tabular-nums">
-                    {g.attempts > 0 ? `${g.correct}/${g.attempts} — ${g.accuracy}%` : page.noData}
-                  </span>
-                </div>
-                <ProgressBar value={g.accuracy} tone={accuracyTone(g.accuracy)} label={t.groups[g.group]} />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <AdSlot slot="banner" />
-
-        <section className="pg-card p-5 sm:p-6">
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div>
-              <p className="text-[16px] font-black text-foreground">{page.resetTitle}</p>
-              <p className="text-[14px] font-semibold text-(--color-text-secondary) mt-0.5">{page.resetDescription}</p>
-            </div>
-            <div className="flex items-center gap-2">
-              {confirmReset && (
-                <button
-                  onClick={() => setConfirmReset(false)}
-                  className="pg-btn pg-btn-small pg-btn-ghost"
-                  data-testid="cancel-reset-kana-progress-btn"
-                >
-                  {page.cancel}
-                </button>
-              )}
-              <button
-                onClick={handleReset}
-                className={`pg-btn pg-btn-small ${confirmReset ? 'pg-btn-danger' : ''}`}
-                data-testid="reset-kana-progress-btn"
-              >
-                <MaterialIcon name="restart_alt" size={18} />
-                {confirmReset ? page.confirmReset : page.reset}
-              </button>
-            </div>
-          </div>
-        </section>
-      </div>
+        <ResetRow
+          title={page.resetTitle}
+          text={page.resetDescription}
+          reset={page.reset}
+          confirm={page.confirmReset}
+          cancel={page.cancel}
+          onReset={() => { resetKanaProgress(); setRevision(n => n + 1); }}
+          testIdPrefix="reset-kana-progress"
+        />
+        <EndOfPageAd />
+      </Surface>
     </div>
   );
 }

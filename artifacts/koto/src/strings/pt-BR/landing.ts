@@ -30,6 +30,37 @@ export const landing = {
       exams: 'Simulados JLPT',
     },
   },
+  /** The first screen: a kana on the board, Pingo, and the notebook it goes to. */
+  stage: {
+    hiragana: 'Seu caderno de hiragana',
+    katakana: 'Seu caderno de katakana',
+    written: (done: number, total: number) => `${done} de ${total} escritos`,
+    /** For whoever already studies: the kana known by heart, by the module's own criteria. */
+    mastered: (done: number, total: number) => `${done} de ${total} dominados`,
+    /** After "Certo! い se lê “i”.": an example word. */
+    inWord: (word: string, meaning: string) => `Como em ${word}, ${meaning}.`,
+    next: (kana: string) => `Agora o ${kana}`,
+    toLesson: 'Treinar na lição',
+    whole: 'Ver o caderno inteiro',
+    pingoAlt: 'Pingo sentado na mesa com o caderno dele, de olho no que você escreve',
+  },
+  pathStart: {
+    title: 'A trilha começa aqui',
+    text: (steps: number) => `O nível 0 ensina a ler hiragana e katakana em ${steps} passos. Siga na ordem ou pule para onde quiser.`,
+    start: 'Começar pelo あ',
+    all: (steps: number) => `Ver os ${steps} passos da trilha`,
+  },
+  levels: {
+    title: 'Do zero ao JLPT N1',
+    text: 'Já sabe um pouco de japonês?',
+    placement: 'Faça o teste de nivelamento',
+    steps: (count: number) => `${count} passos`,
+  },
+  words: {
+    title: 'Depois do kana, as palavras',
+    text: 'A leitura vai na margem ao lado, no kana que você acabou de treinar. Toque para ouvir.',
+    open: 'Abrir o vocabulário',
+  },
   howItWorks: {
     title: 'Como funciona',
     subtitle: 'Três passos simples para começar sua jornada no japonês',
@@ -48,24 +79,7 @@ export const landing = {
       },
     },
   },
-  lessonDemo: {
-    title: 'Assim funciona uma lição',
-    subtitle: 'Interface limpa pensada para você aprender de verdade',
-    questionCount: 'Pergunta 1 / 10',
-    prompt: 'Qual é o som?',
-    hint: 'Pressione a resposta correta',
-    score: '5 certas de 6',
-    accuracy: '83% de precisão',
-    modes: {
-      quiz: { title: 'Quiz Rápido', description: '4 opções de resposta' },
-      typing: { title: 'Typing', description: 'Digite o romaji' },
-      listening: { title: 'Listening', description: 'Ouça e responda' },
-    },
-  },
   learningPath: {
-    title: 'Comece pelo essencial',
-    subtitle: 'Aprenda os fundamentos do japonês',
-    imageAlt: 'Pingo estudando com cartão de hiragana',
     kana: {
       title: 'Hiragana & Katakana',
       description: 'Os dois scripts fundamentais do japonês',
@@ -79,16 +93,6 @@ export const landing = {
       description: 'Escolha o jeito que funciona para você',
     },
   },
-  /** The labels of StudyModesGrid, by mode id. */
-  studyModes: {
-    typing: 'Typing',
-    flashcards: 'Flashcards',
-    quiz: 'Quiz',
-    listening: 'Listening',
-    matching: 'Matching',
-    wordBuilder: 'Word Builder',
-    tracing: 'Tracing',
-  },
   /** The meanings VocabCardPreview shows under each word, by romaji. The Japanese stays. */
   vocabPreview: {
     inu: 'cachorro',
@@ -97,10 +101,7 @@ export const landing = {
   },
   gamification: {
     title: 'Progresso visível para você continuar voltando',
-    hiraganaMastered: '71% de hiragana dominado',
     reviewTitle: 'Para revisar: os caracteres que você mais erra',
-    imageAlt: 'Pingo celebrando com medalha e confete',
-    closing: 'Seu progresso te espera. Comece hoje mesmo.',
   },
   features: {
     title: 'Por que escolher o Pingo Japonês',
@@ -168,6 +169,6 @@ export const landing = {
     subtitle: 'Treinos pequenos. Progresso real. Japonês sem complicação.',
     start: 'Estudar agora',
     reassurance: 'Leva menos de 1 minuto para começar. Sem cartão de crédito.',
-    imageAlt: 'Pingo apontando para o primeiro passo',
+    imageAlt: 'Pingo sentado na mesa, embaixo da janela',
   },
 };

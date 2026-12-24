@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect, useMemo, type CSSProperties } from 'react';
 import type { KanaItem } from '../../../types/kana';
 import { kanaWords, type KanaWord } from '../../../data/kanaWords';
 import { hiragana } from '../../../data/kana';
@@ -91,75 +91,69 @@ export function WordBuilderMode({ items }: WordBuilderModeProps) {
   }, [current, selected, registerResult]);
 
   if (!current) {
-    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.wordBuilder.noWords}</p>;
+    return <p className="pg-statement text-(--color-text-secondary)">{t.wordBuilder.noWords}</p>;
   }
 
   const outcome = feedback === 'idle' ? null : feedback;
 
   return (
     <div className="grid gap-[18px]">
-      <div className="pg-statement grid justify-items-center gap-2 text-center">
-        <p className="text-lg font-bold text-(--color-text-secondary)">
-          {t.wordBuilder.buildPrompt}<strong className="text-foreground font-black">{meaningIn(current, locale)}</strong>
-        </p>
-        {feedback === 'idle' && (
-          hintShown ? (
-            <p className="text-sm font-bold font-mono text-pg-sky-ink" data-testid="kana-word-builder-hint">
-              {current.romaji}
-            </p>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setHintShown(true)}
-              className="text-sm font-extrabold text-pg-sky-ink hover:underline"
-              data-testid="kana-word-builder-hint-btn"
-            >
-              {t.wordBuilder.showHint}
-            </button>
-          )
-        )}
-        <div className="flex gap-2 justify-center flex-wrap min-h-16 pt-2" data-testid="kana-word-builder-slots">
-          {Array.from({ length: current.kanaIds.length }).map((_, i) => {
-            const block = selected[i];
-            return (
-              <button
-                key={i}
-                type="button"
-                onClick={() => block && handleRemoveSelected(block)}
-                disabled={!block || feedback !== 'idle'}
-                lang="ja"
-                className={`size-14 grid place-items-center rounded-[14px] border-2 font-japanese text-3xl transition-colors ${
-                  outcome === 'correct'
-                    ? 'border-pg-green-line bg-pg-green-wash text-pg-green-ink'
-                    : outcome === 'wrong'
-                      ? 'border-pg-red-line bg-pg-red-wash text-pg-red-ink'
-                      : block
-                        ? 'border-pg-sky-line bg-pg-sky-wash'
-                        : 'border-dashed border-pg-line-2 bg-[var(--pg-ice)]'
-                }`}
-                data-testid={`kana-word-builder-slot-${i}`}
-              >
-                {block?.character ?? ''}
-              </button>
-            );
-          })}
+      <div className="nb-build">
+        <div className="grid gap-1">
+          <p className="text-(--color-text-secondary)">{t.wordBuilder.buildPrompt.trim()}</p>
+          <p className="text-[26px] lg:text-[32px] font-black leading-tight text-balance">{meaningIn(current, locale)}</p>
         </div>
-      </div>
 
-      <div className="flex gap-2 flex-wrap justify-center" data-testid="kana-word-builder-blocks">
-        {blocks.map(block => (
-          <button
-            key={block.uid}
-            type="button"
-            onClick={() => handleBlockClick(block)}
-            disabled={feedback !== 'idle'}
-            lang="ja"
-            className="pg-option size-14 !p-0 justify-center font-japanese text-3xl"
-            data-testid={`kana-word-builder-block-${block.uid}`}
-          >
-            {block.character}
-          </button>
-        ))}
+        <div className="nb-ask-sheet justify-self-start" data-mark={outcome ?? undefined} style={{ '--n': current.kanaIds.length } as CSSProperties}>
+          <div className="nb-squares" data-testid="kana-word-builder-slots">
+            {Array.from({ length: current.kanaIds.length }).map((_, i) => {
+              const block = selected[i];
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => block && handleRemoveSelected(block)}
+                  disabled={!block || feedback !== 'idle'}
+                  lang="ja"
+                  data-wide={(block && block.character.length > 1) || undefined}
+                  data-testid={`kana-word-builder-slot-${i}`}
+                >
+                  <b>{block?.character ?? ''}</b>
+                </button>
+              );
+            })}
+          </div>
+          <p className="nb-ask-band">
+            {outcome || hintShown ? (
+              <span data-testid={hintShown && !outcome ? 'kana-word-builder-hint' : undefined}>{current.romaji}</span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setHintShown(true)}
+                className="nb-band-button"
+                data-testid="kana-word-builder-hint-btn"
+              >
+                {t.wordBuilder.showHint}
+              </button>
+            )}
+          </p>
+        </div>
+
+        <div className="flex gap-2.5 flex-wrap min-h-[66px]" data-testid="kana-word-builder-blocks">
+          {blocks.map(block => (
+            <button
+              key={block.uid}
+              type="button"
+              onClick={() => handleBlockClick(block)}
+              disabled={feedback !== 'idle'}
+              lang="ja"
+              className="pg-option w-auto! min-w-[60px] h-[60px] px-2.5! py-0! justify-center whitespace-nowrap font-japanese text-[32px]!"
+              data-testid={`kana-word-builder-block-${block.uid}`}
+            >
+              {block.character}
+            </button>
+          ))}
+        </div>
       </div>
 
       <AnswerBar

@@ -4,6 +4,7 @@ import { allKana } from '../../../data/kana';
 import { shuffle } from '../../../utils/scoring';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
+import { Ask } from '../../practice/Ask';
 import { SessionStats } from '../../practice/SessionStats';
 import { ChoiceList } from '../../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../../practice/AnswerBar';
@@ -44,31 +45,22 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   const title = useFeedbackTitle(outcome, sessionTotal);
 
   if (!current) {
-    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.trainer.noItems}</p>;
+    return <p className="pg-statement text-(--color-text-secondary)">{t.trainer.noItems}</p>;
   }
 
   return (
     <div className="grid gap-[18px]">
-      <div className="pg-statement grid place-items-center py-6 lg:py-8">
-        <span
-          key={current.id}
-          lang="ja"
-          className="font-japanese select-none leading-none text-[6.5rem] sm:text-[8rem] animate-in fade-in zoom-in-95 duration-200"
-          data-testid="kana-mc-character-display"
-        >
-          {current.character}
-        </span>
-      </div>
-
-      <ChoiceList
-        legend={t.multipleChoice.prompt}
-        choices={options.map(romaji => ({ id: romaji, label: romaji, 'data-testid': `kana-mc-option-${romaji}` }))}
-        selectedId={selected}
-        correctId={current.romaji}
-        onPick={handleSelect}
-        bodyClassName="font-mono text-lg"
-        compact
-      />
+      <Ask text={current.character} answer={current.romaji} outcome={outcome} data-testid="kana-mc-character-display">
+        <ChoiceList
+          legend={t.multipleChoice.prompt}
+          choices={options.map(romaji => ({ id: romaji, label: romaji, 'data-testid': `kana-mc-option-${romaji}` }))}
+          selectedId={selected}
+          correctId={current.romaji}
+          onPick={handleSelect}
+          bodyClassName="font-hand text-[22px]"
+          compact
+        />
+      </Ask>
 
       <AnswerBar
         outcome={outcome}

@@ -93,7 +93,7 @@ decides where a slot goes; these rules decide where it may.
 No implicit `any`; the build must pass with no errors.
 
 ### 6. Navigation belongs to `AppLayout`
-It already handles the sidebar, the top bar and the bottom nav. Do not rebuild nav inside a page.
+It already handles the top bar, the bottom nav and the footer. Do not rebuild nav inside a page.
 
 ## Todoist
 
@@ -114,6 +114,7 @@ this file and `docs/claude/` are the whole standard; the absence of `.claude/rul
 - [patterns.md](docs/claude/patterns.md): pages, guides, layout, progress functions, training modes, filters, hooks
 - [storage-keys.md](docs/claude/storage-keys.md): reading, adding or renaming a `koto:` key
 - [feature-docs.md](docs/claude/feature-docs.md): auth, D1 sync, gamification, tracing, exams, lessons
+- [art-standard.md](docs/claude/art-standard.md): drawing or changing a page: materials, paper, buttons, places, Pingo, movement
 - [brand.md](docs/claude/brand.md): colors, fonts, the mascot
 - [ecosystem.md](docs/claude/ecosystem.md): the sibling repos and the Clerk + D1 pattern they share
 - [commit-hook.md](docs/claude/commit-hook.md): what the commit-msg hook removes, and why it may not run

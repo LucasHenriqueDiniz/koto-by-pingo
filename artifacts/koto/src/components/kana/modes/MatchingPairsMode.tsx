@@ -105,7 +105,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
   // や and ヤ are two kana and one pair: with nothing to mix it up with, its answer means nothing.
   if (batch.left.length < 2) {
     return (
-      <p className="pg-statement text-center text-(--color-text-secondary)">{t.tooFew}</p>
+      <p className="pg-statement text-(--color-text-secondary)">{t.tooFew}</p>
     );
   }
 
@@ -142,7 +142,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
       onRight={handleRightClick}
       leftLang="ja"
       leftClassName="text-3xl"
-      rightClassName="font-mono text-lg"
+      rightClassName="font-hand text-[22px]"
       data-testid="kana-matching-grid"
     />
   );

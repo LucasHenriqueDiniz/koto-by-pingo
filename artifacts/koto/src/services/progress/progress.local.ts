@@ -35,7 +35,7 @@ import type {
 import type { WordAttemptInput, WeakReason } from '../../types/vocabulary';
 import type { KanaGroup, KanaTrainingMode } from '../../types/kana';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../../types/kanji';
-import type { PathStep, PathStepRecord } from '../../types/path';
+import type { PathOutlineStep, PathStepRecord } from '../../types/path';
 import { PASS_SCORE } from '../../data/path/score';
 
 export { getSessions };
@@ -662,6 +662,8 @@ export interface PathStepStatus {
   total: number;
   bestScore?: number;
   testedOut: boolean;
+  /** Something of it was answered, done or not: a kana of the step, or its quiz. */
+  started: boolean;
 }
 
 /**
@@ -669,7 +671,7 @@ export interface PathStepStatus {
  * criterion: ≥ 5 attempts, ≥ 85%); a lesson step when its best quiz score reaches PASS_SCORE. A step the placement
  * test marked as tested out is done either way. Reads storage once for the whole list.
  */
-export function getPathStepStatuses(steps: PathStep[]): Record<string, PathStepStatus> {
+export function getPathStepStatuses(steps: PathOutlineStep[]): Record<string, PathStepStatus> {
   const records = getPathProgress();
   const kanaStats = getKanaStatsMap();
   const isMastered = (id: string) => {
@@ -681,15 +683,27 @@ export function getPathStepStatuses(steps: PathStep[]): Record<string, PathStepS
     const record = records[step.id] ?? {};
     const testedOut = record.testedOut === true;
     if (step.kind === 'kana') {
-      const mastered = step.kanaIds.filter(isMastered).length;
-      const total = step.kanaIds.length;
-      statuses[step.id] = { done: testedOut || mastered === total, mastered, total, testedOut };
+      const kanaIds = step.kanaIds ?? [];
+      const mastered = kanaIds.filter(isMastered).length;
+      const total = kanaIds.length;
+      statuses[step.id] = { done: testedOut || mastered === total, mastered, total, testedOut, started: kanaIds.some(id => (kanaStats[id]?.attempts ?? 0) > 0) };
     } else {
       const bestScore = record.bestScore;
-      statuses[step.id] = { done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut };
+      statuses[step.id] = { done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut, started: bestScore !== undefined };
     }
   }
   return statuses;
+}
+
+/** The index of the step to go on with: the first one left halfway, else the first not done. -1 at the end of the path. */
+export function nextStepIndex(steps: PathOutlineStep[], statuses: Record<string, PathStepStatus>): number {
+  const halfway = steps.findIndex(step => statuses[step.id]?.started && !statuses[step.id].done);
+  return halfway >= 0 ? halfway : steps.findIndex(step => !statuses[step.id]?.done);
+}
+
+/** Whether anything was studied in this browser: the front door then opens on what to continue, not on the invitation. */
+export function hasStudied(): boolean {
+  return Object.keys(getStudyDays()).length > 0 || Object.keys(getPathProgress()).length > 0;
 }
 
 // ---------- RESET ----------

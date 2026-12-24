@@ -1,4 +1,4 @@
-import { useRef, useEffect, useCallback } from 'react';
+import { useRef, useEffect, useCallback, type PointerEvent } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { useStrings } from '../../contexts/LocaleContext';
 
@@ -7,9 +7,11 @@ interface DrawingCanvasProps {
   guide: string[][];
 }
 
-const SIZE = 300;
+/** The side of the drawing, whatever its size on the screen. */
+const SIZE = 360;
 /** The side of a KanjiVG drawing. */
 const GLYPH_SIZE = 109;
+const PEN = 11;
 
 /**
  * A square to draw on. The guide is a layer of its own behind the canvas, so when it appears or changes
@@ -20,7 +22,7 @@ export function DrawingCanvas({ guide }: DrawingCanvasProps) {
   const drawing = useRef(false);
   const points = useRef<{ x: number; y: number }[]>([]);
   const clearLabel = useStrings().kana.canvas.clear;
-  const scale = SIZE / GLYPH_SIZE / Math.max(guide.length, 1);
+  const scale = 1 / Math.max(guide.length, 1);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -28,51 +30,50 @@ export function DrawingCanvas({ guide }: DrawingCanvasProps) {
     const dpr = window.devicePixelRatio || 1;
     canvas.width = SIZE * dpr;
     canvas.height = SIZE * dpr;
-    canvas.style.width = `${SIZE}px`;
-    canvas.style.height = `${SIZE}px`;
     canvas.getContext('2d')?.scale(dpr, dpr);
   }, []);
 
-  const getPoint = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return null;
-    const rect = canvas.getBoundingClientRect();
-    return {
-      x: (e.clientX - rect.left),
-      y: (e.clientY - rect.top),
-    };
+  const getPoint = useCallback((e: PointerEvent<HTMLCanvasElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const zoom = SIZE / rect.width;
+    return { x: (e.clientX - rect.left) * zoom, y: (e.clientY - rect.top) * zoom };
   }, []);
 
-  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+  /** The pen, in the ink of the page: the theme may have changed since the last stroke. */
+  const getPen = useCallback(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return null;
+    const ink = getComputedStyle(canvas).color;
+    ctx.fillStyle = ink;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = PEN;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    return ctx;
+  }, []);
+
+  const handlePointerDown = useCallback((e: PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     drawing.current = true;
     const pt = getPoint(e);
-    if (!pt) return;
     points.current = [pt];
 
-    const ctx = canvasRef.current?.getContext('2d');
+    const ctx = getPen();
     if (!ctx) return;
     ctx.beginPath();
-    ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
-    ctx.fillStyle = '#1a1a1a';
+    ctx.arc(pt.x, pt.y, PEN / 2, 0, Math.PI * 2);
     ctx.fill();
-  }, [getPoint]);
+  }, [getPoint, getPen]);
 
-  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+  const handlePointerMove = useCallback((e: PointerEvent<HTMLCanvasElement>) => {
     if (!drawing.current) return;
     const pt = getPoint(e);
-    if (!pt) return;
-
-    const ctx = canvasRef.current?.getContext('2d');
+    const ctx = getPen();
     if (!ctx) return;
 
     points.current.push(pt);
     const pts = points.current;
-
-    ctx.strokeStyle = '#1a1a1a';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
 
     if (pts.length < 3) {
       const prev = pts[pts.length - 2] ?? pt;
@@ -91,7 +92,7 @@ export function DrawingCanvas({ guide }: DrawingCanvasProps) {
       ctx.quadraticCurveTo(p1.x, p1.y, mid12.x, mid12.y);
       ctx.stroke();
     }
-  }, [getPoint]);
+  }, [getPoint, getPen]);
 
   const handlePointerUp = useCallback(() => {
     drawing.current = false;
@@ -103,54 +104,32 @@ export function DrawingCanvas({ guide }: DrawingCanvasProps) {
   }, []);
 
   return (
-    <div className="flex flex-col items-center gap-3 w-full">
-      <div
-        className="relative rounded-[20px] overflow-hidden border-2 border-pg-line-2 bg-white"
-        style={{ touchAction: 'none', lineHeight: 0 }}
-      >
-        <svg
-          viewBox={`0 0 ${SIZE} ${SIZE}`}
-          width={SIZE}
-          height={SIZE}
-          fill="none"
-          stroke="#000"
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          data-testid="drawing-guide"
-        >
-          <path
-            d={`M${SIZE / 2} 4V${SIZE - 4}M4 ${SIZE / 2}H${SIZE - 4}`}
-            strokeOpacity={0.06}
-            strokeDasharray="4 4"
-          />
+    <div className="nb-canvas">
+      <div className="nb-paper">
+        <svg viewBox={`0 0 ${GLYPH_SIZE} ${GLYPH_SIZE}`} aria-hidden="true" className="pointer-events-none" data-testid="drawing-guide">
+          <path className="nb-cross" d="M54.5 3V106M3 54.5H106" />
           {/* The characters of a combination share the width, side by side. */}
           {guide.map((strokes, i) => (
-            <g
-              key={i}
-              transform={`translate(${(i * SIZE) / guide.length} ${(SIZE - GLYPH_SIZE * scale) / 2}) scale(${scale})`}
-              strokeOpacity={0.08}
-              strokeWidth={4 / scale}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {strokes.map((d, j) => <path key={j} d={d} />)}
+            <g key={i} transform={`translate(${(i * GLYPH_SIZE) / guide.length} ${(GLYPH_SIZE * (1 - scale)) / 2}) scale(${scale})`}>
+              {strokes.map((d, j) => <path key={j} className="nb-model" d={d} />)}
             </g>
           ))}
         </svg>
         <canvas
           ref={canvasRef}
-          className="relative"
-          style={{ display: 'block', cursor: 'crosshair', touchAction: 'none' }}
+          className="absolute inset-0 size-full cursor-crosshair touch-none text-foreground"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerLeave={handlePointerUp}
         />
       </div>
-      <button type="button" onClick={handleClear} className="pg-btn pg-btn-ghost pg-btn-small">
-        <MaterialIcon name="ink_eraser" size={18} />
-        {clearLabel}
-      </button>
+      <div className="nb-tray" data-plain>
+        <button type="button" onClick={handleClear}>
+          <MaterialIcon name="ink_eraser" size={22} />
+          {clearLabel}
+        </button>
+      </div>
     </div>
   );
 }

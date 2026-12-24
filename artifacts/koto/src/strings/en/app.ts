@@ -8,8 +8,14 @@ export const app: typeof source = {
     seoDescription: 'Pick up where you left off: practice kana, vocabulary and mock exams with real progress, at your own pace.',
     greeting: 'Ready to practise some Japanese?',
     lead: 'One step of the path and one quick drill a day add up.',
-    continuePath: 'Continue the path',
     practiceKana: 'Practice kana',
+    stepKana: 'The kana of this step',
+    /** Beside a lesson: the two steps that come next. */
+    upNext: 'After this one',
+    reviewTitle: 'To review',
+    reviewText: 'The kana you missed the most.',
+    review: 'Review',
+    startEyebrow: 'First step of the path',
     resumeEyebrow: 'Pick up where you left off',
     resume: 'Continue',
     levelOf: (level: string, progress: string) => `${level} · ${progress}`,
@@ -123,16 +129,12 @@ export const app: typeof source = {
       guestName: 'Guest',
       localOnly: 'Your progress is saved on this device.',
       levelBadge: 'Beginner',
-      localBadge: 'Local practice 🔥',
+      localBadge: 'Local practice',
       signIn: 'Sign in',
     },
     study: {
       title: 'Study',
       dailyGoal: 'Daily goal',
-      collapseSidebar: {
-        label: 'Collapse menu during practice',
-        description: 'Hides the sidebar automatically when you start a practice session or mock exam.',
-      },
       reminder: {
         label: 'Daily reminder',
         description: 'One notification a day, at the time you choose, that opens the kana practice.',

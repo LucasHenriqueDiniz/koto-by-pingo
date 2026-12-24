@@ -17,16 +17,42 @@ export const path = {
     continue: 'Continuar',
     start: 'Começar',
     allDone: 'Você concluiu todos os passos disponíveis. Continue revisando nas ferramentas de cada nível.',
+    /** Over the list of every step, by level. */
+    index: 'Todos os passos',
     levelProgress: (done: number, total: number) => `${done} de ${total} passos`,
     toolsHeading: 'Ferramentas deste nível',
-    /** Over the next step's circle on the path. */
-    startHere: 'Comece aqui',
-    progressTitle: 'Sua trilha',
+    again: 'Rever',
     stepsDone: 'passos feitos',
-    levelsDone: 'níveis completos',
-    /** The eyebrow of a level's banner: "Nível N5". */
+    /** Names the bar with the seven places of the journey, one per level. */
+    places: 'Lugares da viagem',
+    youAreHere: 'Você está aqui',
+    /** At the gate that ends a level. */
+    placeDone: (level: string) => `${level}: completo!`,
+    placeLeft: (steps: number) => (steps === 1 ? 'Falta 1 passo para a chegada' : `Faltam ${steps} passos para a chegada`),
+    /** Before a level's title, for a screen reader: "Nível N5". */
     levelLabel: (badge: string) => `Nível ${badge}`,
     lessonLanguageNote: '',
+  },
+  /** The page of a level: a place of the journey. */
+  level: {
+    /** Each says what its level teaches: the lists of words and the mock exams have pages of their own. */
+    seoTitle: {
+      'nivel-0': 'Hiragana e katakana do zero: 14 passos',
+      'nivel-1': 'Primeiras frases em japonês: 11 lições',
+      n5: 'Gramática do JLPT N5: 14 lições em ordem',
+      n4: 'Gramática do JLPT N4: 14 lições em ordem',
+      n3: 'Gramática do JLPT N3: 15 lições em ordem',
+      n2: 'Gramática do JLPT N2: 16 lições em ordem',
+      n1: 'Gramática do JLPT N1: 16 lições em ordem',
+    },
+    notFoundTitle: 'Nível não encontrado',
+    map: 'Mapa da trilha',
+    /** Names the links to the places before and after. */
+    others: 'Outros lugares',
+    next: 'Próximo lugar',
+    previous: 'Lugar anterior',
+    /** On the sign at the end of the last level, over the map of the whole path. */
+    fromTheTop: 'Daqui de cima se vê a viagem inteira',
   },
   status: {
     done: 'Feito',
@@ -64,6 +90,9 @@ export const path = {
     doneTitle: 'Passo concluído!',
     doneText: 'Muito bem. Siga para o próximo passo quando quiser, e volte a este quando precisar relembrar.',
     nextStep: 'Próximo passo',
+    previousStep: 'Passo anterior',
+    /** Names the links to the steps before and after. */
+    turnPage: 'Outros passos',
     backToPath: 'Ver a trilha',
     furtherReading: 'Para ir além',
   },

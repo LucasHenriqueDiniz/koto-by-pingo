@@ -49,6 +49,10 @@ export const jlpt = {
     howItWorks:
       'Cada carta que você acerta volta depois de 1, 3, 7, 16, 35 e 90 dias. Se errar, ela volta no dia seguinte. Uma carta conta como aprendida quando já aguenta uma semana sem revisão.',
     localOnly: 'Este estudo fica salvo neste aparelho.',
+    /** The six boxes of the schedule, with how many cards are in each. */
+    boxesTitle: 'Quando cada carta volta',
+    days: (days: number) => (days === 1 ? '1 dia' : `${days} dias`),
+    boxLabel: (cards: number, days: number) => `${cards} ${cards === 1 ? 'carta volta' : 'cartas voltam'} depois de ${days} ${days === 1 ? 'dia' : 'dias'}`,
     decks: { words: 'Palavras', kanji: 'Kanji' },
     stats: {
       learned: 'Aprendidas',

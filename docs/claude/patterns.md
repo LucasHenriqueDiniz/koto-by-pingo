@@ -2,23 +2,24 @@
 
 ## Pages
 
-A page opens with `<PageHeader title description crumbs art />` (the family's page top: breadcrumbs, a big
-title, a lead and a sticker; buttons or chips go in as children). Below it, one of three bodies, each in
-`max-w-6xl mx-auto px-5 lg:px-10`, the same gutter as the header:
+A page is a `div.k-page` made with the pieces of `components/kit/` ([art-standard.md](art-standard.md)). It opens with
+`<PageTop title lead crumbs pose board />` (breadcrumbs, a big title, a lead and one of Pingo's poses; buttons or `Tag`s
+go in as children), and below it each subject is a `<Surface on="…">`, a material across the whole window with its content
+in the page's column. The last one has `last`, meets the footer and holds the end-of-page ad. What is on a surface:
 
-- **A hub** (`/kana`, `/kanji`, `/simulados`, `/progresso`, a guide): `pg-hub`, with the page's work in
-  `pg-hub-main` and, from 1024px, a sticky 320px `pg-hub-rail` beside it (on a phone the rail comes after).
-- **One column** (a section page, the vocabulary library, settings): `pg-page`; add `pg-page-narrow` for a
-  form-like page (760px; a link inside needs `w-fit`).
+- **A tool or a long list** (a chart, the word bank, a JLPT list): in a `<Notebook>`.
+- **Ways to practise**: `<Head>` and `<ModeNotes>` on the cloth. **Numbers**: `<NumberNotes>`.
+- **Text, forms, settings**: a `<Sheet>` each, two by two in a `k-pair`; a long text with an index beside it in `k-lesson`.
 - **Editorial** (about, privacy, terms, contact, credits): `<EditorialPage>` with `<EditorialSection title>`
   children. From three sections on it adds a table of contents at the left.
+- **A question open**: `k-page k-session` around the session bar and a `<PracticeLayout paper>`.
+- **Nothing there** (a wrong address): a `<Sheet className="k-lost">`.
 
 A section with sub-pages (kana, kanji) puts `<SectionTabs>` (`components/ui/SectionTabs.tsx`, the family's
-`pg-dashnav`) right after the header, outside the container. Content goes in `pg-panel` (with a
-`pg-panel-title`) or `pg-card`; numbers in `pg-tile`s; a choice of filter in `pg-chip`s with `aria-pressed`.
-A thing's colour is a tone, `data-tone="red|sky|green|beak|grape"` (`Tone` in `constants/tones.ts`;
-`accuracyTone(pct)` gives green, beak or red for a score), not a colour class. (`PageHeader`'s `color` prop
-is deprecated and ignored.)
+`pg-dashnav`) right after the top. On paper, a section has a `pg-section-title`; lists in `pg-ruled`; a choice of filter
+in `pg-chip`s with `aria-pressed`.
+The bar of a score takes its colour from
+`accuracyTone(pct)` (`constants/tones.ts`), as `data-tone`.
 
 The title and description for search engines come from `usePageSEO(title, description)`
 (`hooks/usePageSEO.ts`), called during render. A page listed in `public/sitemap.xml` must use it: the
@@ -27,7 +28,7 @@ Some pages outside the sitemap still call `updatePageSEO` in a `useEffect`, whic
 invisible to the prerender.
 
 **A new page** touches `src/pages/`, the route in `App.tsx`, its strings in both catalogues, and the nav:
-`SideNav.tsx` for every section, `MobileBottomNav.tsx` only for the five main ones. If search engines
+`TopBar.tsx` for every section, `MobileBottomNav.tsx` only for the five main ones. If search engines
 should index it, add it to `public/sitemap.xml`, which also gets it prerendered.
 
 **A new guide** (`/guias/:slug`) is `src/data/guides/<slug>.ts` exporting a `Guide` (`src/types/guides.ts`), an entry in
@@ -39,12 +40,19 @@ Vocabulary, kanji and mock-exam questions: use the `learning-content` skill.
 ## Responsive layout
 
 `AppLayout` → `ResponsiveAppShell` handles all of it, as on pingoestudos.com. `TopBar` is on top everywhere
-(64px, 76px from 1024px: `--app-header-h`, which a sticky bar below it uses as its `top`). From 1024px (`lg`)
-there is the fixed `SideNav` under it; below that, `MobileBottomNav`, the tab bar, on tablets too. The footer is
-on every size. `/` uses the shell without the side navigation (`<AppLayout sideNav={false}>`); `/entrar` renders
-outside it.
+(56px, 64px from 1024px: `--app-header-h`, which a sticky bar below it uses as its `top`) and holds the navigation
+from 1024px (`lg`); below that, `MobileBottomNav`, the tab bar, on tablets too. The footer is on every size.
+`/entrar` renders outside the shell.
 
-While a session is active (`useRegisterActiveSession`), the sidebar collapses, the footer hides and the nav asks
+`/` is the invitation (`LandingPage`) for a newcomer and the study home (`HomePage`) for whoever already studied in
+this browser (`hasStudied`). The prerendered file is the invitation; the script in `index.html` hides it before the
+first paint for a returning learner (`data-studied`), and `main.tsx` takes the mark away.
+
+The lessons of the path are half a megabyte: only `/trilha` imports `data/path`. Any other page reads
+`data/path/outline.ts`, the levels and steps without their lessons; after editing a step's id, title, summary or
+kana, run `node scripts/path-outline.mjs` (a test compares the two).
+
+While a session is active (`useRegisterActiveSession`), the footer hides and the nav asks
 before leaving. A session that is stored as it goes registers with `{ kept: true }`, as the mock exam does: the
 question then says that the answers are kept, and closing the tab asks nothing.
 
@@ -80,7 +88,7 @@ lists do.
 
 Both have the same six pages: hub, `aprender` (reference table), `treinar` (mode selector, filters, training),
 `revisar`, `estatisticas`, `configurar`. `KanaSubNav` / `KanjiSubNav` is rendered at the top of each, below
-`PageHeader`.
+`PageTop`.
 
 `useKanaFilters()` and `useKanjiFilters()` hold the shared filters. `groupFilteredItems` applies the enabled kana
 groups; `filteredItems` also applies troublesome-only, and falls back to the unfiltered list when nothing
@@ -113,8 +121,10 @@ its wrong options from the whole vocabulary.
 Every screen that asks something is built from `components/practice/`, so they all look like a question of
 pingoestudos.com:
 
-- `PracticeLayout` (the column and the rail), `PracticeHead` (crumbs, chips, title), `SessionCard` and
+- `PracticeLayout` (the column and the rail), `PracticeHead` (crumbs, title, topic), `SessionCard` and
   `PingoTip` for the rail, `SessionBar` for a focused session on a phone.
+- `Ask` for a question about a kana or a word: the squared paper with the band of the reading, and the answers
+  beside it. `FlipCard` is a study card, and `ModeSwitch` the list of the other modes in the rail.
 - `ChoiceList` for the options: one tap answers (drills stay fast; the family's "select, then Verificar" is
   not used here), A–F or 1–6 pick from the keyboard, and the marks come from `selectedId` and `correctId`.
   `PairBoard` is the two columns of a matching mode.
@@ -128,7 +138,8 @@ hints and one Pingo tip per kind of screen.
 
 ## Learning path
 
-`/trilha` lists the levels in `data/path/index.ts` (`PATH_LEVELS`); `/trilha/:level/:step` renders one step. A step is
+`/trilha` is the map of the seven levels in `data/path/index.ts` (`PATH_LEVELS`), with the links to every step under it;
+`/trilha/:level` is one level, its steps along a road; `/trilha/:level/:step` renders one step. A step is
 `kind: 'kana'` (kana ids from `data/kana.ts`, practised with the kana modes, done when every kana is mastered) or
 `kind: 'lesson'` (blocks and a quiz, done at `PASS_SCORE`). `getPathStepStatuses` in `progress.local.ts` is the only place
 that decides whether a step is done. Lesson prose and mnemonics (`data/path/mnemonics.ts`) are pt-BR only (D11); titles,

@@ -13,9 +13,9 @@ import { getSettings } from './services/settings/settings.local';
 import { catalogues } from './strings';
 import { pickLocale } from './strings/locale';
 import type { Platform } from './ports/platform';
-// The site's fonts (fonts.web.css), bundled: the app has to open with no network. Nunito, the
-// interface font, is self-hosted in public/fonts and declared in index.css, so it is bundled already.
-import '@fontsource-variable/noto-sans-jp/wght.css';
+// The icons and the kanji, bundled: the app has to open with no network. The interface font and the
+// kana are in public/fonts, declared in index.css, so they are in the app already.
+import './fonts.kanji.css';
 import '@fontsource-variable/material-symbols-outlined/fill.css';
 import './index.css';
 

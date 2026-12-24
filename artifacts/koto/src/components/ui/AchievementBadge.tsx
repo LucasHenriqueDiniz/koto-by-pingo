@@ -26,7 +26,7 @@ export function AchievementBadge({
   return (
     <div className={`flex flex-col items-center text-center ${locked ? 'opacity-40' : 'group'}`}>
       <div
-        className={`w-20 h-20 rounded-full flex items-center justify-center border-2 transition-transform ${
+        className={`w-20 h-20 rounded-full flex items-center justify-center border transition-transform ${
           locked
             ? 'bg-muted border-border'
             : `bg-gradient-to-br shadow-sm group-hover:scale-105 ${gradientClass}`

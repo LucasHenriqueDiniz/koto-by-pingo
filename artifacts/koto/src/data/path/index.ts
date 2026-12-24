@@ -29,6 +29,11 @@ export function allPathSteps(): { level: PathLevel; step: PathStep }[] {
   return PATH_LEVELS.flatMap(level => level.steps.map(step => ({ level, step })));
 }
 
+/** A level's page: the place, with the road of its steps. */
+export function levelHref(levelId: PathLevelId): string {
+  return `/trilha/${levelId}`;
+}
+
 export function stepHref(levelId: PathLevelId, stepId: string): string {
   return `/trilha/${levelId}/${stepId}`;
 }

@@ -12,10 +12,10 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       heading: 'Como usar esta página',
       steps: [
         'No topo, três números resumem seu treino de hiragana e katakana: quantos kana você já domina, sua precisão geral e quantos já viu, com o total de difíceis para revisar. Um kana conta como dominado depois de pelo menos 5 tentativas com 85% ou mais de acerto.',
-        'Em Modos de treino, escolha um dos sete cartões: Digitação, Flashcards, Escolha rápida, Combinar pares, Escuta, Montar palavra ou Traçado. O clique abre o treino já nesse modo.',
-        'Em Seu progresso, alterne entre Hiragana e Katakana para ver os kana básicos. Os apagados você nunca treinou, a barrinha embaixo de cada um mostra a taxa de acerto e os já dominados ficam destacados.',
+        'Em Modos de treino, escolha um dos sete: Digitação, Flashcards, Escolha rápida, Combinar pares, Escuta, Montar palavra ou Traçado. O clique abre o treino já nesse modo.',
+        'Em Seu progresso, alterne entre Hiragana e Katakana para ver os kana básicos. Os apagados você nunca treinou, o canto vermelho dobrado marca os que você mais erra e os já dominados ganham o carimbo do Pingo. Toque em qualquer um para ouvir e escrever.',
         'Nas abas do alto, Aprender traz a tabela completa, Revisar separa os difíceis e os nunca vistos, Estatísticas mostra a precisão por grupo e Configurar define grupos, modo padrão e dicas.',
-        'Quando a grade estiver quase toda destacada, o cartão do fim da página leva aos primeiros kanji.',
+        'Quando a grade estiver quase toda carimbada, o link Já sabe os kana? Comece o kanji leva aos primeiros kanji.',
       ],
     },
     tips: {
@@ -67,7 +67,7 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
         'Em Grupos, ligue ou desligue Básico, Dakuten (゛), Handakuten (゜) e Yōon (ゃゅょ). A tabela se organiza por grupo e, dentro dele, por linha (A, KA, SA...).',
         'Marque Apenas problemáticos para ver só os kana que você mais erra: pelo menos 3 tentativas e menos de 60% de acerto. Enquanto não houver nenhum, a tabela continua completa.',
         'Clique em qualquer caractere para abrir a animação da ordem dos traços. Depois, pratique o desenho em Treinar > Traçado.',
-        'Na tabela de hiragana, os caracteres do grupo Básico vêm com uma palavra de exemplo e o significado em português, como いぬ · cachorro. Os filtros ficam salvos e valem também na aba Treinar.',
+        'Na tabela de hiragana, abra Uma palavra para cada kana para ver um exemplo dos caracteres do grupo Básico, com o significado em português, como いぬ · cachorro. Os filtros ficam salvos e valem também na aba Treinar.',
       ],
     },
     tips: {
@@ -168,8 +168,8 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       heading: 'Como usar a tabela de kanji',
       steps: [
         'A tabela é dividida por nível do JLPT: primeiro os 100 kanji do N5, depois os 45 do N4.',
-        'Cada cartão traz o kanji, o significado em português, uma leitura (a on, ou a kun quando o kanji não tem on) e uma palavra de exemplo com a tradução.',
-        'Clique no cartão para abrir a ficha: ela anima a ordem dos traços e lista todas as leituras on e kun.',
+        'Cada item traz o kanji, o significado em português, uma leitura (a on, ou a kun quando o kanji não tem on) e uma palavra de exemplo com a tradução.',
+        'Clique nele para abrir a ficha: ela anima a ordem dos traços e lista todas as leituras on e kun.',
         'Na ficha, o link Praticar este kanji leva ao treino. Use o modo Traçado para desenhar o que acabou de ver e os Flashcards para fixar significado e leitura.',
         'Volte à tabela quando um kanji aparecer como difícil em Revisar: rever a ficha e a palavra de exemplo costuma destravar a memória.',
       ],
@@ -217,7 +217,7 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       steps: [
         'Digite na busca uma palavra em kanji, kana, romaji ou português. O resultado muda enquanto você escreve.',
         'As palavras disponíveis são do N5, em nove categorias: saudações, números, família, comida, cores, tempo, lugares, verbos e adjetivos. Clique numa categoria para filtrar ou em Todas para voltar.',
-        'Alterne entre grade e lista. A grade mostra a palavra, a leitura em kana, o significado e o status; a lista acrescenta o romaji, os pontos de domínio e o botão de áudio, que lê a palavra com a voz em japonês do seu navegador.',
+        'Alterne entre grade e lista. A grade mostra a palavra, a leitura em kana, o significado e o status; a lista acrescenta o romaji e os pontos de domínio. Nas duas, o botão de áudio lê a palavra com a voz em japonês do seu navegador.',
         'O status vem do seu treino: Nova (nunca treinada), Aprendendo ou Dominada, depois de 5 tentativas com 85% ou mais de acerto. Os contadores do topo somam cada grupo.',
         'Para praticar, o botão Treinar abre quatro modos: Flashcards, Múltipla escolha, Ligar pares e Seleção de leitura. Lá dá para filtrar por categoria e por palavras novas, difíceis ou dominadas.',
       ],
@@ -254,7 +254,7 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       },
       {
         question: 'Por que a palavra aparece com kanji e com kana?',
-        answer: 'A primeira linha mostra como a palavra costuma ser escrita, com kanji quando ele é usado; embaixo vem a leitura em kana. Palavras como ありがとう e パン não usam kanji, então as duas linhas são iguais.',
+        answer: 'A forma grande mostra como a palavra costuma ser escrita, com kanji quando ele é usado; a menor é a leitura em kana. Palavras como ありがとう e パン não usam kanji, então a grade mostra uma forma só.',
       },
     ],
     readMore: {
@@ -268,7 +268,7 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       heading: 'Como funcionam os simulados',
       steps: [
         'No topo da página você vê quantos simulados já fez, sua média geral e o nível atual.',
-        'Em Escolha um simulado, cada cartão de nível lista as seções, o tempo estimado e o número de questões. Há um simulado para cada nível, do N5 ao N1, com questões de vocabulário, kanji, gramática e leitura: 16 no N5 e no N4, 12 no N3, no N2 e no N1.',
+        'Em Escolha um simulado, cada nível lista as seções, o tempo estimado e o número de questões. Há um simulado para cada nível, do N5 ao N1, com questões de vocabulário, kanji, gramática e leitura: 16 no N5 e no N4, 12 no N3, no N2 e no N1.',
         'Ao abrir um simulado, a tela inicial resume título, nível, seções, número de questões e tempo estimado. Escolha Simulado cronometrado para treinar com o relógio correndo ou Treino livre para responder sem pressa.',
         'Durante a prova, a explicação aparece depois de cada resposta. Leia mesmo quando acertar: às vezes o acerto foi chute.',
         'No resultado, cada questão aparece com a resposta que você deu, a correta e a explicação. A tentativa entra no Histórico de simulados, com data, nota e acertos.',

@@ -8,8 +8,15 @@ export const app = {
     seoDescription: 'Continue de onde parou: treine kana, vocabulário e simulados com progresso real, no seu ritmo.',
     greeting: 'Bora treinar japonês hoje?',
     lead: 'Um passo da trilha e um treino rápido por dia já fazem diferença.',
-    continuePath: 'Continuar a trilha',
     practiceKana: 'Treinar kana',
+    /** Under the squares of the next step. */
+    stepKana: 'Os kana deste passo',
+    /** Beside a lesson: the two steps that come next. */
+    upNext: 'Depois deste',
+    reviewTitle: 'Para revisar',
+    reviewText: 'Os kana que você mais errou.',
+    review: 'Revisar',
+    startEyebrow: 'Primeiro passo da trilha',
     resumeEyebrow: 'Continue de onde parou',
     resume: 'Continuar',
     /** Over the progress bar of the next step's level: "Kana: ler do zero · 3 de 12 passos". */
@@ -138,16 +145,12 @@ export const app = {
       guestName: 'Visitante',
       localOnly: 'Seu progresso fica salvo neste dispositivo.',
       levelBadge: 'Iniciante',
-      localBadge: 'Treino local 🔥',
+      localBadge: 'Treino local',
       signIn: 'Entrar',
     },
     study: {
       title: 'Estudo',
       dailyGoal: 'Meta diária',
-      collapseSidebar: {
-        label: 'Recolher menu durante o treino',
-        description: 'Esconde a barra lateral automaticamente ao iniciar um treino ou simulado.',
-      },
       /** Only where the platform has a reminder: the Android app. */
       reminder: {
         label: 'Lembrete diário',

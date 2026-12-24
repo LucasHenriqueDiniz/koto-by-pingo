@@ -280,7 +280,7 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
     return (
       <>
         <div>
-          <span className="block text-[15px] font-extrabold text-foreground mb-2.5">{t.age.label}</span>
+          <span className="block font-bold mb-2.5">{t.age.label}</span>
           <div className="flex flex-wrap gap-2" role="group" aria-label={t.age.label}>
             {options.map(option => (
               <button
@@ -295,19 +295,19 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
               </button>
             ))}
           </div>
-          <p className="text-[13px] font-semibold text-(--color-text-secondary) mt-2.5">{t.age.description}</p>
+          <p className="text-[15px] text-(--color-text-secondary) mt-2.5">{t.age.description}</p>
         </div>
         {privacyOptionsRequired && (
           <button
             type="button"
             onClick={() => void showPrivacyOptions()}
-            className="pg-card-link flex w-full items-center gap-3 px-4 py-3.5 text-left"
+            className="flex w-full items-center gap-3 min-h-[62px] py-2.5 text-left hover:bg-pg-ice"
             data-testid="setting-ads-privacy"
           >
-            <MaterialIcon name="privacy_tip" size={22} className="text-pg-sky-ink" />
+            <MaterialIcon name="privacy_tip" size={24} />
             <span className="min-w-0">
-              <span className="block text-[15px] font-extrabold text-foreground">{t.privacy.label}</span>
-              <span className="block text-[13px] font-semibold text-(--color-text-secondary)">{t.privacy.description}</span>
+              <span className="block font-bold leading-snug">{t.privacy.label}</span>
+              <span className="block text-[15px] text-(--color-text-secondary)">{t.privacy.description}</span>
             </span>
           </button>
         )}

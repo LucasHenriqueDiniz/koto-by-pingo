@@ -6,13 +6,13 @@
 |---|---|
 | Routing | Wouter |
 | Styling | Tailwind CSS; Shadcn/UI components in `src/components/ui/` |
-| Animation | framer-motion |
+| Animation | CSS, and `usePassiveLoop` for what moves by itself |
 | Icons | Material Symbols Outlined, through `<MaterialIcon name="..." />`. lucide-react was removed; do not bring it back |
 | Audio | the `speech` port: the Web Speech API on the site, the device's TTS in the Android app (its WebView has no Web Speech API) |
-| Stroke order | KanjiVG SVGs, fetched from jsDelivr at run time (`data/strokeData.ts`) |
+| Stroke order | KanjiVG: the kana in `data/kanaStrokes.json` (made by `scripts/kana-strokes.mjs`), the kanji fetched from jsDelivr at run time (`data/strokeData.ts`) |
 
-There is no service worker: a tab that is already open keeps working without a network, except for stroke
-order, but a reload does not. The Android app carries its files and fonts, so it opens offline.
+There is no service worker: a tab that is already open keeps working without a network, except for the strokes
+of the kanji, but a reload does not. The Android app carries its files and fonts, so it opens offline.
 
 ## Where things live
 
@@ -28,11 +28,16 @@ artifacts/koto/
 │   ├── data/               learning content, hub guides (hubGuides.ts) and guides/ (one file per article)
 │   ├── services/           progress, settings, exams, auth: state and remote calls
 │   ├── hooks/, contexts/   training queue, filters, SEO; locale, platform, active session
-│   ├── components/         by module (kana, kanji, vocabulary, landing, layout…); shared ones in ui/
+│   ├── components/         by module (kana, kanji, vocabulary, landing, layout…); the squares, the board to write on
+│   │                       and the stamps in notebook/; shared ones in ui/; the art standard's pieces in kit/
+│   │                       (art-standard.md); the first screen, what moves and the page turns in scene/
+│   ├── styles/             kit.css (the standard), stage.css (the first screen), blocks.css (front page and home),
+│   │                       trip.css (the path); everything older is in index.css
 │   ├── pages/              one component per route
 │   └── utils/storage.ts    the only file that touches localStorage
 ├── public/sitemap.xml      the list of routes the build prerenders
-├── scripts/                prerender, vite-android-shell (build steps); render-routes,
+├── scripts/                art/ (draws public/art/, styles/tiles.css and components/path/scenes.json: art/build.mjs);
+│                           prerender, vite-android-shell (build steps); render-routes,
 │                           count-missing-translations, android-smoke (checks)
 ├── capacitor.config.ts     the Android package name (also the namespace and Java package in android/)
 └── android/                Capacitor's native project: hand-edited, except what its .gitignore lists

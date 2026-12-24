@@ -5,6 +5,7 @@ import { meaningOptions } from '../../utils/words';
 import { recordWordAttempt } from '../../services/progress/progress.local';
 import { ChoiceList } from '../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../practice/AnswerBar';
+import { Ask } from '../practice/Ask';
 import { SessionStats } from '../practice/SessionStats';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { meaningIn } from '../../strings/locale';
@@ -54,29 +55,31 @@ export function TranslationQuizMode({ words, onAttempt }: TranslationQuizModePro
   }, []);
 
   const outcome = selected === null ? null : selected === current.id ? 'correct' : 'wrong';
+  /** Stays after the answer: it is what the learner takes along with the meaning. */
+  const reading = current.japanese !== current.kana ? <span lang="ja">{current.kana}</span> : undefined;
 
   return (
     <div className="grid gap-[18px]">
-      <div className="pg-statement grid justify-items-center gap-1 py-6 lg:py-8 text-center" data-testid="translation-quiz-question">
-        <span key={current.id} lang="ja" className="font-japanese text-6xl leading-tight animate-in fade-in zoom-in-95 duration-200">
-          {current.japanese}
-        </span>
-        {current.japanese !== current.kana && (
-          <span lang="ja" className="font-japanese text-xl font-bold text-(--color-text-secondary)">{current.kana}</span>
-        )}
-      </div>
-
-      <ChoiceList
-        legend={t.session.meaningQuestion}
-        choices={options.map(option => ({
-          id: option.id,
-          label: meaningIn(option, locale),
-          'data-testid': `translation-quiz-option-${option.id}`,
-        }))}
-        selectedId={selected}
-        correctId={current.id}
-        onPick={handleSelect}
-      />
+      <Ask
+        text={current.japanese}
+        note={reading}
+        answer={<span>{reading}{reading && ' · '}{meaningIn(current, locale)}</span>}
+        outcome={outcome}
+        data-testid="translation-quiz-question"
+      >
+        {current.japanese !== current.kana && <span lang="ja" className="sr-only">{current.kana}</span>}
+        <ChoiceList
+          legend={t.session.meaningQuestion}
+          choices={options.map(option => ({
+            id: option.id,
+            label: meaningIn(option, locale),
+            'data-testid': `translation-quiz-option-${option.id}`,
+          }))}
+          selectedId={selected}
+          correctId={current.id}
+          onPick={handleSelect}
+        />
+      </Ask>
 
       <AnswerBar
         outcome={outcome}

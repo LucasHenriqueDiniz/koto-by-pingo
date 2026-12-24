@@ -1,0 +1,180 @@
+/* The blocks of the front page and of the learner's home, laid out with the pieces of the standard (kit.css). */
+@layer components {
+  /* The areas, as books in a row. */
+  .bk-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; padding-right: 8px; }
+
+  .bk-modes { display: grid; gap: 14px; padding-top: 14px; }
+  .bk-modes h3 { font-size: 25px; line-height: 1.1; }
+
+  .bk-road { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+  .bk-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; justify-items: start; max-width: 72rem; margin: 0 auto; padding: 44px var(--pg-gutter) 52px; }
+  .bk-in > * { width: 100%; }
+
+  /* The start of the road. */
+  .bk-road-view { background-color: var(--land); border-top: 5px solid var(--sc-ink); height: clamp(170px, 23vw, 420px); background-position: 50% 100%; background-size: cover; }
+  .bk-road-ground { background-color: var(--land); background-size: 1280px 560px; background-repeat: repeat; border-bottom: 5px solid var(--sc-ink); }
+  .bk-road .bk-in { padding-top: 0; }
+  .bk-road-sign { max-width: 640px; margin-top: -30px; }
+  .bk-road-sign h2 { font-size: clamp(27px, 3.4vw, 40px); line-height: 1.06; }
+  .bk-road-sign p { margin-top: 6px; font-size: 17px; line-height: 1.4; }
+  .bk-road ol { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 6px; }
+  .bk-road { overflow: hidden; }
+  .bk-road li { position: relative; }
+  /* The road itself, a stretch under each lantern; the ends of a row run off the page. */
+  .bk-road li::before { content: ''; position: absolute; top: calc(min(96px, 90%) * 1.17 - 34px); right: -8px; left: -8px; height: 36px; border-block: 4px solid var(--sc-ink); background: repeating-linear-gradient(90deg, #cfae6d 0 7px, transparent 7px 26px) 0 50% / 100% 4px no-repeat #f6e0ae; }
+  .dark .bk-road li::before { background-color: #6f7599; }
+  .bk-road li:nth-child(3n + 1)::before { left: -100vw; }
+  .bk-road li:nth-child(3n)::before { right: -100vw; }
+  .bk-road li > a { position: relative; display: grid; justify-items: center; gap: 4px; color: #141829; }
+  .bk-road .jr-object { width: min(96px, 90%); }
+  .bk-road li strong { text-wrap: balance; padding: 4px 8px 5px; border: 3px solid var(--sc-ink); border-radius: 12px; background: #fffdf6; font-size: 14.5px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+
+  .bk-road-go { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+
+
+  /* The postcards. */
+  .bk-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bk-places > li:first-child { grid-column: 1 / -1; }
+  /* The string goes on to the walls: nobody sees where it ends. */
+  .k-on:has(.bk-places) { overflow-x: clip; }
+  .bk-places > li:nth-child(even)::before, .bk-places > li:first-child::before { left: -100vw; }
+  .bk-places > li:nth-child(odd)::before { right: -100vw; }
+  .bk-places .jr-badge { min-width: 44px; height: 42px; padding: 0 6px; border-width: 3px; border-radius: 11px; font-size: 20px; }
+
+  .bk-words-head { width: auto; max-width: 620px; }
+  .bk-words { --gap: 20px; display: grid; gap: 28px var(--gap); padding-top: 12px; }
+  .bk-word { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 0 14px; min-height: 124px; padding-left: 40px; }
+  .bk-word-art { grid-row: 1 / 3; width: 104px; aspect-ratio: 200 / 180; }
+  .bk-word-ja { align-self: end; font-family: var(--app-font-japanese); line-height: 1.1; }
+  .bk-word-ja b { font-size: 44px; font-weight: 600; }
+  .bk-word-ja span { font-size: 21px; }
+  .bk-word-pt { font-size: 17px; }
+  .bk-word-play { position: absolute; top: 11px; right: 11px; display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid var(--sc-ink); border-radius: 50%; background: #e11d2a; color: #fff; }
+
+  .bk-how { display: grid; gap: 34px 24px; padding-top: 10px; }
+  .bk-how-art { position: absolute; top: 14px; right: 18px; width: 82px; height: 82px; background-size: contain; }
+  .bk-how h3 { margin-top: 14px; font-size: 24px; line-height: 1.1; }
+  .bk-how p { margin-top: 5px; font-size: 17px; line-height: 1.4; }
+  .bk-states { --rd: 28px; display: grid; gap: 16px; }
+  .bk-states h3 { font-size: 23px; line-height: 1.12; }
+  .bk-states p { margin-top: 5px; }
+  .bk-states ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-right: 1px; }
+  .bk-states li { font-size: 15px; font-weight: 700; line-height: 1.2; text-align: center; }
+  .bk-states li > :last-child { display: block; padding-top: 9px; }
+
+  .bk-features-page { display: grid; gap: 26px; padding-block: 22px 30px; }
+  .bk-features-pencil { display: none; }
+  .bk-features { display: grid; gap: 24px 40px; }
+  .bk-features dt { display: flex; align-items: center; gap: 13px; font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .bk-features dt > span { display: grid; flex: none; place-items: center; width: 52px; height: 52px; border: 3px solid var(--sc-ink); border-radius: 14px; background: var(--k-sky); color: #141829; }
+  .bk-features > :nth-child(3n + 2) dt > span { background: var(--k-blossom); }
+  .bk-features > :nth-child(3n) dt > span { background: var(--k-sun); }
+  .bk-features dd { margin-top: 7px; font-size: 17px; line-height: 1.45; }
+
+  .bk-faq { display: grid; gap: 15px 20px; align-items: start; }
+
+  /* The end: the desk again, and nothing between it and the footer, whose own Pingo stays home. */
+  main:has(.bk-last) + footer { margin-top: 0 !important; }
+  main:has(.bk-last) + footer > div:first-child { display: none; }
+  .bk-last { overflow: hidden; border-bottom: 5px solid var(--sc-ink); }
+  .bk-last > .k-in { padding-bottom: 0; }
+  .bk-last .k-head { display: grid; gap: 13px; justify-items: start; }
+  .bk-last h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.02; }
+  .bk-last h2 + p { margin: 0; font-size: 19px; line-height: 1.35; }
+  .bk-last-note.bk-last-note { margin: 0; padding: 3px 13px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #fffdf6; color: #141829; font-size: 15px; }
+  .bk-last-desk { position: relative; height: 330px; isolation: isolate; }
+  /* The table runs from side to side of the window. */
+  .bk-last-desk::before { content: ''; position: absolute; z-index: -1; bottom: 0; left: 50%; width: 300vw; height: 108px; translate: -50%; border-top: 5px solid var(--sc-ink); background: linear-gradient(var(--k-wood-edge) 11px, var(--sc-ink) 11px 14px, transparent 14px), var(--k-wood) 50% 0 / var(--k-wood-size) var(--k-wood-base); }
+  .bk-last-window { position: absolute; z-index: -2; top: 0; right: calc(50% - 20px); width: 250px; height: 250px; }
+  .bk-last .lp { --gx: -0.4; --gy: 0.2; position: absolute; bottom: 22px; left: calc(50% - 62px); width: 176px; }
+
+  @media (min-width: 700px) {
+    .bk-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .bk-places { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .bk-places > li, .bk-places > li:first-child { grid-column: span 4; }
+    .bk-places > li:nth-child(n + 4) { grid-column: span 3; }
+    .bk-places > li::before { right: calc(var(--gap) / -2 - 1px) !important; left: calc(var(--gap) / -2 - 1px) !important; }
+    .bk-places > li:is(:nth-child(1), :nth-child(4))::before { left: -100vw !important; }
+    .bk-places > li:is(:nth-child(3), :nth-child(7))::before { right: -100vw !important; }
+    .bk-words, .bk-how { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bk-word { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; padding: 22px 16px; text-align: center; }
+    .bk-word-art { grid-row: auto; width: min(190px, 80%); }
+    .bk-words > li:nth-child(1) > .bk-word { --tilt: -1.3deg; }
+    .bk-words > li:nth-child(3) > .bk-word { --tilt: 1.1deg; }
+    .bk-features, .bk-faq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bk-road ol { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .bk-road li:nth-child(3n + 1):not(:first-child)::before { left: -8px; }
+    .bk-road li:nth-child(3n):not(:last-child)::before { right: -8px; }
+  }
+
+  @media (min-width: 1024px) {
+    .bk-in { gap: 30px; padding: 72px 40px 80px; }
+    .bk-areas { grid-template-columns: 1.25fr 1.25fr 1fr 1fr; gap: 30px; }
+    /* Seven notes, four and three, the second row in the middle of the first. */
+    .bk-modes .k-notes { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .bk-modes .k-notes > li { grid-column: span 2; }
+    .bk-modes .k-notes > li:nth-child(5) { grid-column: 2 / span 2; }
+    .bk-modes { padding-top: 22px; }
+    .bk-road-view { height: 23vw; }
+    .bk-road-sign { margin-top: -44px; }
+    .bk-road .bk-in { padding-top: 0; }
+    .bk-road .jr-object { width: 128px; }
+    .bk-road li::before { top: 104px; height: 46px; }
+    .bk-road li strong { font-size: 16px; }
+    .bk-features-page { padding: 34px 40px 44px 74px; }
+    .bk-features-pencil { position: absolute; display: block; top: 34px; right: -64px; width: 300px; height: 44px; rotate: 26deg; }
+    .bk-features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 44px; }
+    .bk-word-ja b { font-size: 62px; }
+    .bk-word-ja span { font-size: 26px; }
+    .bk-word-pt { font-size: 19px; }
+    .bk-states { grid-template-columns: minmax(0, 1fr) 440px; align-items: center; }
+    .bk-states h3 { font-size: 29px; }
+    .bk-last > .k-in { grid-template-columns: minmax(0, 1fr) 560px; align-items: end; padding-bottom: 0; }
+    .bk-last .k-head { align-self: start; padding-bottom: 190px; }
+    .bk-last-desk { height: 520px; }
+    .bk-last-desk::before { height: 158px; }
+    .bk-last-window { top: 14px; right: 210px; width: 372px; height: 372px; }
+    .bk-last .lp { left: 230px; width: 286px; }
+  }
+}
+
+/* The learner's home, under the scene. */
+@layer components {
+  .hm > .k-in { gap: 34px 24px; padding-top: 40px; }
+  .hm h2 { font-size: 27px; line-height: 1.08; }
+  .hm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 18px; }
+  /* A leaf of the wall calendar: the wire across the top, and a day in each square. */
+  .hm-week { padding-top: 30px; }
+  .hm-week::before { content: ''; position: absolute; top: -13px; right: 16px; left: 16px; height: 27px; background: radial-gradient(circle at 50% 21px, #141829 4.5px, transparent 5px) 50% 0 / 27px 27px round, linear-gradient(90deg, transparent 10.5px, #8e97ae 10.5px 16.5px, transparent 16.5px) 50% 0 / 27px 21px round; }
+  .hm-week ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 14px 0 12px; border: 3px solid var(--sc-ink); border-radius: 6px; overflow: hidden; background: #fff; }
+  .dark .hm-week ol { background: #f6eedd; }
+  .hm-week li { padding: 4px 3px 5px; }
+  .hm-week li + li { border-left: 2px solid var(--sc-ink); }
+  .hm-week li > span { display: grid; place-items: center; aspect-ratio: 1; --pg-stamp-blend: multiply; }
+  .hm-week li > b { display: block; font-size: 15px; text-align: center; }
+  .hm-week li[data-today] { background: #ffe48a; }
+  .hm-week p { font-size: 17px; }
+  .hm-numbers dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; height: 100%; }
+  .hm-numbers dl > div { display: flex; flex-direction: column-reverse; justify-content: center; padding: 13px 11px 13px 13px; font-size: 15.5px; line-height: 1.2; }
+  .hm-numbers strong { font-size: 35px; line-height: 1.05; }
+  .hm-review { display: grid; gap: 13px; align-content: start; }
+  .hm-review .nb-table { border: 3px solid var(--sc-ink); border-radius: 6px; overflow: hidden; background: var(--sc-paper); }
+  .hm-review .pg-btn { justify-self: start; min-width: 170px; }
+  .hm-quick { display: grid; gap: 14px; align-content: start; }
+  .hm-quick ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+  .hm-quick button { display: grid; align-content: center; justify-items: start; gap: 7px; width: 100%; min-height: 98px; padding: 12px 15px; font-size: 18px; font-weight: 700; text-align: left; }
+  .hm-word { --k-hole: #c98140; padding: 16px 18px 18px 46px; font-size: 19px; }
+  .hm-word-ja { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 8px 0 4px; font-family: var(--app-font-japanese); }
+  .hm-word-ja b { font-weight: 600; line-height: 1.15; }
+  .hm-word-ja span { font-size: 23px; }
+  .hm-word .bk-word-play { cursor: pointer; }
+  @media (min-width: 1024px) {
+    .hm > .k-in { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 42px 28px; padding-top: 48px; }
+    .hm > .k-in > * { grid-column: span 4; }
+    .hm > .k-in > :is(.hm-week, .hm-numbers) { grid-column: span 6; }
+    .hm-numbers dl > div { padding: 18px 18px 20px; font-size: 18px; }
+    .hm-numbers strong { font-size: 54px; }
+    .hm:not(:has(.hm-review)) :is(.hm-quick, .hm-word) { grid-column: span 6; }
+    .hm-quick button { min-height: 108px; }
+  }
+}

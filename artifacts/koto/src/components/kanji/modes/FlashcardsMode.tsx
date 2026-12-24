@@ -1,8 +1,9 @@
 import { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
 import type { KanjiItem } from '../../../types/kanji';
 import { recordKanjiAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
+import { Squares } from '../../practice/Ask';
+import { FlipCard } from '../../practice/FlipCard';
 import { SessionStats } from '../../practice/SessionStats';
 import { AnswerBar, NextButton, useFeedbackTitle, type AnswerOutcome } from '../../practice/AnswerBar';
 import { useLocale, useStrings } from '../../../contexts/LocaleContext';
@@ -13,9 +14,6 @@ interface FlashcardsModeProps {
 }
 
 const FLIP_DURATION_MS = 350;
-
-/** A face of the card: the family's statement card, with a flat shadow so it reads as something to tap. */
-const FACE = 'w-full h-60 sm:h-64 flex flex-col items-center justify-center rounded-[24px] border-2 px-6 text-center';
 
 export function FlashcardsMode({ items }: FlashcardsModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue(items, 'kanji');
@@ -41,7 +39,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
   }, [next]);
 
   if (!current) {
-    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.kanji.session.empty}</p>;
+    return <p className="pg-statement text-(--color-text-secondary)">{t.kanji.session.empty}</p>;
   }
 
   const example = current.examples?.[0];
@@ -49,48 +47,28 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
 
   return (
     <div className="grid gap-[18px]">
-      <div
-        className="w-full max-w-md mx-auto cursor-pointer"
-        style={{ perspective: '1000px' }}
-        onClick={() => { if (!result) setFlipped(f => !f); }}
-        data-testid="kanji-flashcard"
-      >
-        <motion.div
-          animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={{ duration: 0.35, ease: 'easeInOut' }}
-          style={{ transformStyle: 'preserve-3d', position: 'relative' }}
-        >
-          <div
-            className={`${FACE} border-pg-line-2 bg-[var(--pg-surface)] shadow-[0_5px_0_var(--pg-line-2)]`}
-            style={{ backfaceVisibility: 'hidden' }}
-          >
-            <span lang="ja" className="font-japanese text-8xl select-none leading-none" data-testid="kanji-flashcard-character">
-              {current.character}
-            </span>
-            <p className="text-sm font-bold text-(--color-text-secondary) mt-5">{copy.clickToReveal}</p>
-          </div>
-
-          <div
-            className={`${FACE} gap-1.5 border-pg-sky-line bg-pg-sky-wash shadow-[0_5px_0_var(--pg-sky-line)] absolute inset-0`}
-            style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-          >
-            <span className="text-3xl font-black text-pg-sky-ink" data-testid="kanji-flashcard-meaning">
-              {meaning}
-            </span>
-            <p lang="ja" className="text-[15px] font-bold text-foreground font-japanese">
+      <FlipCard
+        flipped={flipped}
+        onFlip={() => { if (!result) setFlipped(f => !f); }}
+        front={<Squares text={current.character} data-testid="kanji-flashcard-character" />}
+        hint={copy.clickToReveal}
+        back={
+          <>
+            <strong data-testid="kanji-flashcard-meaning">{meaning}</strong>
+            <p lang="ja" className="font-japanese text-[20px]">
               {current.onyomi.length > 0 && <>on: {current.onyomi.join('、')}</>}
               {current.onyomi.length > 0 && current.kunyomi.length > 0 && ' · '}
               {current.kunyomi.length > 0 && <>kun: {current.kunyomi.join('、')}</>}
             </p>
             {example && (
-              <p className="text-sm font-bold text-(--color-text-secondary) mt-1">
-                <span lang="ja" className="font-japanese text-foreground">{example.japanese}</span>
-                {' '}({example.reading}) · {meaningIn(example, locale)}
+              <p>
+                <span lang="ja" className="font-japanese text-[20px]">{example.japanese}</span> ({example.reading}) · {meaningIn(example, locale)}
               </p>
             )}
-          </div>
-        </motion.div>
-      </div>
+          </>
+        }
+        data-testid="kanji-flashcard"
+      />
 
       <AnswerBar
         outcome={result}
@@ -110,7 +88,7 @@ export function FlashcardsMode({ items }: FlashcardsModeProps) {
             </button>
           </>
         ) : (
-          <button type="button" onClick={() => setFlipped(true)} className="pg-btn pg-btn-sky" data-testid="kanji-flashcard-reveal-btn">
+          <button type="button" onClick={() => setFlipped(true)} className="pg-btn pg-btn-primary" data-testid="kanji-flashcard-reveal-btn">
             {copy.showAnswer}
           </button>
         )}

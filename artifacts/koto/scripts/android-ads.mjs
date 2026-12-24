@@ -73,7 +73,7 @@ async function goTo(page, route) {
   await page(`history.pushState(null, '', ${JSON.stringify(route)})`);
   await until(`the page at ${route}`, () => page(`location.pathname + location.search === ${JSON.stringify(route)}`));
   await sleep(800);
-  check(`${route} is a page of the app`, (await page(`document.querySelector('.pg-eyebrow')?.textContent === '404'`)) === false);
+  check(`${route} is a page of the app`, (await page(`document.querySelector('.nb-lost') !== null`)) === false);
 }
 
 const report = [];

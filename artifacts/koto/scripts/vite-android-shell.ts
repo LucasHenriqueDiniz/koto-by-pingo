@@ -12,10 +12,10 @@ function replaceExactly(html: string, pattern: RegExp, replacement: string, coun
  *
  * - The entry is main.android.tsx, which builds the Android adapters instead of the site's.
  * - The AdSense loader goes: the app's ads are AdMob's, and the app must not load AdSense.
- * - The Google Fonts links go, because the app has to open with no network. Nunito, the interface
- *   font, is self-hosted in public/fonts on both platforms; Noto Sans JP and the Material Symbols come
- *   from @fontsource-variable, whose families are called "<name> Variable"; the suffix is dropped so
- *   the styles that name "Noto Sans JP" work on both platforms.
+ * - The Google Fonts links go, because the app has to open with no network. The interface
+ *   and kana fonts are self-hosted in public/fonts on both platforms; the Material Symbols come from
+ *   @fontsource-variable, whose family is called "<name> Variable"; the suffix is dropped so the same
+ *   styles work on both platforms.
  */
 export function androidShell(): Plugin {
   return {

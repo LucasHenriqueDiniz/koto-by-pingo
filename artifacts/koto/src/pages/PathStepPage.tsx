@@ -1,15 +1,21 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useParams } from 'wouter';
+import { PlaceTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
-import { Sticker } from '../components/practice/Sticker';
-import { AdSlot } from '../components/ads/AdSlot';
+import { Stamp } from '../components/notebook/Stamp';
+import { EndOfPageAd } from '../components/ads/AdSlot';
+import { Art } from '../components/scene/Art';
+import { Lantern } from '../components/path/Lantern';
+import { StepGlyph } from '../components/path/StepGlyph';
+import { PLACES } from '../components/path/places';
 import { LessonBlocks } from '../components/path/LessonBlocks';
 import { LessonQuiz } from '../components/path/LessonQuiz';
 import { KanaStepContent, type PracticeMode } from '../components/path/KanaStepContent';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
-import { allPathSteps, findPathStep, stepHref } from '../data/path';
+import { allPathSteps, findPathStep, levelHref, stepHref } from '../data/path';
 import { getPathStepStatuses, recordPathQuiz } from '../services/progress/progress.local';
+import type { PathLevel } from '../types/path';
 
 export function PathStepPage() {
   const { level: levelId, step: stepId } = useParams<{ level: string; step: string }>();
@@ -37,8 +43,8 @@ export function PathStepPage() {
     return (
       <div className="max-w-md mx-auto px-[var(--pg-gutter)] py-16 text-center grid justify-items-center gap-5">
         <MaterialIcon name="search_off" size={48} className="text-(--color-text-secondary)" />
-        <h1 className="pg-panel-title">{t.step.notFoundTitle}</h1>
-        <p className="text-[15px] font-semibold text-(--color-text-secondary)">{t.step.notFoundText}</p>
+        <h1 className="pg-h2">{t.step.notFoundTitle}</h1>
+        <p className="text-(--color-text-secondary)">{t.step.notFoundText}</p>
         <Link href="/trilha" className="pg-btn pg-btn-primary">
           <MaterialIcon name="arrow_back" size={18} />
           {t.step.backToPath}
@@ -57,104 +63,135 @@ export function PathStepPage() {
     refresh();
   };
 
-  // One column that may be narrower than its content: a wide table then scrolls inside its card
-  // instead of making the whole page scroll sideways on a phone.
-  return (
-    <article className="max-w-3xl mx-auto px-[var(--pg-gutter)] py-8 grid grid-cols-[minmax(0,1fr)] gap-8">
-      <header className="grid gap-3">
-        <nav aria-label={strings.common.nav.breadcrumbLabel}>
-          <ol className="pg-crumbs">
-            <li>
-              <Link href="/trilha" data-testid="path-step-back">{t.page.title}</Link>
-            </li>
-            <li aria-hidden="true">›</li>
-            <li>{level.title[locale]}</li>
-          </ol>
-        </nav>
-        <div className="flex flex-wrap gap-2">
-          <span className="pg-chip" data-tone="red">{level.badge}.{index + 1}</span>
-          <span className="pg-chip">{t.kinds[step.kind]}</span>
-          {status && step.kind === 'kana' && (
-            <span className="pg-chip" data-tone="green" data-testid="path-step-kana-progress">
-              {t.status.kanaProgress(status.mastered, status.total)}
-            </span>
-          )}
-        </div>
-        <h1 className="pg-h2">{step.title[locale]}</h1>
-        <p className="pg-lead">{step.summary[locale]}</p>
-        {t.page.lessonLanguageNote && (
-          <p className="pg-card px-4 py-3 text-sm font-semibold text-(--color-text-secondary)">{t.page.lessonLanguageNote}</p>
-        )}
-      </header>
+  const isKana = step.kind === 'kana';
+  const previous = steps[position - 1];
 
-      {/* Above the lesson and the practice, never beside their buttons (CLAUDE.md §4). */}
-      <AdSlot slot="banner" />
+  const { art } = PLACES[level.id];
 
-      {step.kind === 'kana' ? (
-        // The key closes a running practice when the step changes: its queue keeps the kana it opened with.
-        <KanaStepContent
-          key={step.id}
-          step={step}
-          mode={practiceMode}
-          onModeChange={setPracticeMode}
-          onProgress={refresh}
-        />
-      ) : (
-        <>
-          <LessonBlocks blocks={step.blocks} />
-          {step.furtherReading && step.furtherReading.length > 0 && (
-            <div className="grid gap-2">
-              <p className="pg-explain-title text-(--color-text-secondary)">{t.step.furtherReading}</p>
-              <ul className="grid gap-1">
-                {step.furtherReading.map(link => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[15px] font-extrabold text-pg-sky-ink inline-flex items-center gap-1 hover:underline"
-                    >
-                      {link.label}
-                      <MaterialIcon name="open_in_new" size={16} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <section className="grid gap-4" aria-labelledby="path-quiz-heading">
-            <h2 id="path-quiz-heading" className="pg-panel-title">
-              {t.quiz.heading}
-            </h2>
-            <LessonQuiz key={step.id} questions={step.quiz} onFinish={score => handleQuizFinish(score, step.quiz.length)} />
-          </section>
-        </>
-      )}
-
+  const ending = (
+    <>
       {status?.done && (
-        <section
-          className="pg-panel grid-cols-[64px_minmax(0,1fr)] sm:grid-cols-[88px_minmax(0,1fr)] items-center border-pg-green-line bg-pg-green-wash shadow-[0_5px_0_var(--pg-green-line)]"
-          data-testid="path-step-done"
-        >
-          <Sticker pose="celebrate" className="w-full h-auto" />
-          <div className="grid gap-1">
-            <p className="text-xl font-black text-pg-green-ink">{t.step.doneTitle}</p>
-            <p className="text-[15px] font-semibold text-foreground">{t.step.doneText}</p>
+        <Sheet as="section" tint="leaf" className="k-done" data-testid="path-step-done">
+          <Stamp className="w-full h-auto -rotate-12" />
+          <div>
+            <p className="pn">{t.step.doneTitle}</p>
+            <p>{t.step.doneText}</p>
           </div>
-          <div className="col-span-full flex flex-wrap gap-2">
-            {next && (
-              <Link href={stepHref(next.level.id, next.step.id)} className="pg-btn pg-btn-success" data-testid="path-step-next">
-                {t.step.nextStep}: {next.step.title[locale]}
-                <MaterialIcon name="arrow_forward" size={18} />
-              </Link>
-            )}
-            <Link href="/trilha" className="pg-btn pg-btn-ghost">
-              {t.step.backToPath}
-            </Link>
-          </div>
-        </section>
+        </Sheet>
       )}
 
+      {/* Turning the page: the step before and the step after. */}
+      <nav className="pl-others" aria-label={t.step.turnPage}>
+        {next && <StepLink way="next" label={t.step.nextStep} entry={next} ready={status?.done} />}
+        {previous && <StepLink way="previous" label={t.step.previousStep} entry={previous} />}
+      </nav>
+      <Link href={levelHref(level.id)} className="pg-btn">
+        <MaterialIcon name="route" size={20} />
+        {t.step.backToPath}
+      </Link>
+
+      <EndOfPageAd />
+    </>
+  );
+
+  return (
+    <article className="k-page">
+      <PlaceTop
+        crumbs={[{ label: t.page.title, href: '/trilha', testId: 'path-step-back' }, { label: level.title[locale], href: levelHref(level.id), testId: 'path-step-level' }]}
+        place={art}
+        badge={`${level.badge}.${index + 1}`}
+        title={step.title[locale]}
+        lead={<p className={isKana ? 'sr-only' : undefined}>{step.summary[locale]}</p>}
+      >
+        <span>{t.kinds[step.kind]}</span>
+        {status && isKana && <span data-testid="path-step-kana-progress">{t.status.kanaProgress(status.mastered, status.total)}</span>}
+        {status?.bestScore !== undefined && <span>{t.status.bestScore(status.bestScore)}</span>}
+        {t.page.lessonLanguageNote && <span className="font-medium">{t.page.lessonLanguageNote}</span>}
+      </PlaceTop>
+
+      {isKana ? (
+        <>
+          {/* The key closes a running practice when the step changes: its queue keeps the kana it opened with. */}
+          <KanaStepContent
+            key={step.id}
+            step={step}
+            mode={practiceMode}
+            onModeChange={setPracticeMode}
+            onProgress={refresh}
+            revision={revision}
+          />
+          <Surface on="wood" last>{ending}</Surface>
+        </>
+      ) : (
+        <Surface on="wood" last>
+          <div className="k-lesson">
+            <div className="k-lesson-main">
+              <Sheet tape="red"><LessonBlocks blocks={step.blocks} /></Sheet>
+              {step.furtherReading && step.furtherReading.length > 0 && (
+                <Sheet>
+                  <p className="pg-explain-title">{t.step.furtherReading}</p>
+                  <ul className="grid">
+                    {step.furtherReading.map(link => (
+                      <li key={link.href}>
+                        <a href={link.href} target="_blank" rel="noopener noreferrer" className="pg-link">
+                          {link.label}
+                          <MaterialIcon name="open_in_new" size={16} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </Sheet>
+              )}
+              <Sheet as="section" tape="blue" className="grid gap-4" aria-labelledby="path-quiz-heading">
+                <h2 id="path-quiz-heading" className="pg-section-title">{t.quiz.heading}</h2>
+                <LessonQuiz key={step.id} questions={step.quiz} onFinish={score => handleQuizFinish(score, step.quiz.length)} />
+              </Sheet>
+            </div>
+            <LevelIndex level={level} place={art} currentId={step.id} revision={revision} />
+          </div>
+          {ending}
+        </Surface>
+      )}
     </article>
+  );
+}
+
+/** The next step of the path or the one before, with the object it has on the road. */
+function StepLink({ way, label, entry: { level, step }, ready }: { way: 'next' | 'previous'; label: string; entry: ReturnType<typeof allPathSteps>[number]; /** This step is done: the next one calls. */ ready?: boolean }) {
+  const { locale } = useLocale();
+  const { art } = PLACES[level.id];
+  return (
+    <Link href={stepHref(level.id, step.id)} className="pl-other k-turn" data-way={way} data-ready={ready || undefined} data-testid={`path-step-${way}`}>
+      <Lantern place={art} on={Boolean(ready)}><StepGlyph step={step} /></Lantern>
+      <span className="min-w-0">
+        <small>{label}</small>
+        <strong>{step.title[locale]}</strong>
+      </span>
+      <MaterialIcon name={way === 'next' ? 'arrow_forward' : 'arrow_back'} size={26} />
+    </Link>
+  );
+}
+
+/** The level's steps at the side of a lesson, from 1024px: where this one is, and the way to any other. */
+function LevelIndex({ level, place, currentId, revision }: { level: PathLevel; place: string; currentId: string; revision: number }) {
+  const t = useStrings().path;
+  const { locale } = useLocale();
+  const statuses = useMemo(() => getPathStepStatuses(level.steps), [level, revision]);
+  return (
+    <Sheet as="nav" tape="gold" aria-labelledby="path-level-index" className="k-level-index">
+      <Art name={`place-${place}`} className="k-postcard-view" />
+      <h2 id="path-level-index" className="pn">{level.title[locale]}</h2>
+      <ol className="nb-index">
+        {level.steps.map((step, i) => (
+          <li key={step.id}>
+            <Link href={stepHref(level.id, step.id)} aria-current={step.id === currentId ? 'page' : undefined}>
+              <span className="font-hand text-pg-red-ink">{level.badge}.{i + 1}</span>
+              <span>{step.title[locale]}</span>
+              {statuses[step.id]?.done && <><Stamp className="w-7 h-auto" /><span className="sr-only">{t.status.done}</span></>}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </Sheet>
   );
 }

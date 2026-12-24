@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { useKanaFilters } from '../hooks/useKanaFilters';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { PageTop, Sheet, Surface } from '../components/kit';
 import { KanaGroupFilter } from '../components/kana/KanaGroupFilter';
 import { KanaModeSelector } from '../components/kana/KanaModeSelector';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
-import { PageHeader } from '../components/ui/PageHeader';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
 import { updatePageSEO } from '../utils/seo';
 import type { KanaTrainingMode } from '../types/kana';
@@ -22,50 +22,52 @@ export function KanaSettingsPage() {
   }, [settings]);
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={settings.title}
-        description={settings.description}
+        lead={settings.description}
         crumbs={[
           { label: strings.common.nav.home, href: '/' },
           { label: strings.common.nav.kana, href: '/kana' },
           { label: strings.kana.subNav.settings },
         ]}
+        pose="writing"
       />
 
       <KanaSubNav />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-10 pg-page pg-page-narrow">
-
-        <section className="pg-panel">
-          <h2 className="pg-panel-title">{settings.groupsTitle}</h2>
-          <KanaGroupFilter
-            script={script}
-            onScriptChange={setScript}
-            groupPrefs={groupPrefs}
-            onGroupPrefsChange={setGroupPrefs}
-            onlyWeak={onlyWeak}
-            onOnlyWeakChange={setOnlyWeak}
-          />
-        </section>
-
-        <section className="pg-panel">
-          <h2 className="pg-panel-title">{settings.defaultModeTitle}</h2>
-          <KanaModeSelector value={trainMode} onChange={setTrainMode} />
-        </section>
-
-        <section className="pg-panel gap-2">
-          <h2 className="pg-panel-title">{settings.hintsTitle}</h2>
-          <SettingsToggleRow
-            icon="stylus"
-            label={settings.romajiHint}
-            description={settings.romajiHintDescription}
-            checked={showRomajiHint}
-            onCheckedChange={setShowRomajiHint}
-            data-testid="settings-romaji-hint-toggle"
-          />
-        </section>
-      </div>
+      <Surface on="floor" last>
+        <div className="k-pair items-start">
+          <div className="grid gap-[34px]">
+            <Sheet as="section" className="grid gap-5">
+              <h2 className="pg-section-title">{settings.groupsTitle}</h2>
+              <KanaGroupFilter
+                script={script}
+                onScriptChange={setScript}
+                groupPrefs={groupPrefs}
+                onGroupPrefsChange={setGroupPrefs}
+                onlyWeak={onlyWeak}
+                onOnlyWeakChange={setOnlyWeak}
+              />
+            </Sheet>
+            <Sheet as="section" className="grid gap-5">
+              <h2 className="pg-section-title">{settings.hintsTitle}</h2>
+              <SettingsToggleRow
+                icon="stylus"
+                label={settings.romajiHint}
+                description={settings.romajiHintDescription}
+                checked={showRomajiHint}
+                onCheckedChange={setShowRomajiHint}
+                data-testid="settings-romaji-hint-toggle"
+              />
+            </Sheet>
+          </div>
+          <Sheet as="section" className="grid gap-5">
+            <h2 className="pg-section-title">{settings.defaultModeTitle}</h2>
+            <KanaModeSelector value={trainMode} onChange={setTrainMode} />
+          </Sheet>
+        </div>
+      </Surface>
     </div>
   );
 }

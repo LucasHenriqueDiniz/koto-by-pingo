@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import type { KanaItem } from '../../../types/kana';
 import { useKanaTrainer } from '../../../hooks/useKanaTrainer';
 import { KanaInput } from '../KanaInput';
+import { Ask } from '../../practice/Ask';
 import { SessionStats } from '../../practice/SessionStats';
 import { MaterialIcon } from '../../ui/MaterialIcon';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../../practice/AnswerBar';
@@ -11,13 +12,6 @@ interface TypingModeProps {
   items: KanaItem[];
   showRomajiHint?: boolean;
 }
-
-/** The kana's colour after the check: the family's green or red ink. */
-const KANA_COLOR = {
-  idle: undefined,
-  correct: 'var(--pg-green-ink)',
-  wrong: 'var(--pg-red-ink)',
-} as const;
 
 export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
   const {
@@ -55,41 +49,35 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
   const title = useFeedbackTitle(outcome, sessionTotal);
 
   if (!current) {
-    return <p className="pg-statement text-center text-(--color-text-secondary)">{t.trainer.noItems}</p>;
+    return <p className="pg-statement text-(--color-text-secondary)">{t.trainer.noItems}</p>;
   }
 
   return (
     <div className="grid gap-[18px]">
-      <div className="pg-statement grid place-items-center gap-3 py-6 lg:py-8">
-        <span
-          key={current.id}
-          lang="ja"
-          className="font-japanese select-none leading-none text-[6.5rem] sm:text-[8rem] transition-colors animate-in fade-in zoom-in-95 duration-200"
-          style={{ color: KANA_COLOR[feedback] }}
-          data-testid="kana-character-display"
-        >
-          {current.character}
-        </span>
-        {showRomajiHint && feedback === 'idle' && (
-          <p className="text-sm font-bold text-(--color-text-secondary)">
-            {t.typing.reading}<span className="font-mono text-foreground">{current.romaji}</span>
-          </p>
-        )}
-      </div>
-
-      <div className="grid gap-3">
-        <label htmlFor="kana-typing-input" className="pg-options-legend">{t.typing.prompt}</label>
-        <div className="pg-field">
-          <MaterialIcon name="keyboard" size={22} className="text-(--color-text-secondary) flex-shrink-0" />
-          <KanaInput
-            value={inputValue}
-            onChange={setInputValue}
-            onSubmit={handleSubmit}
-            disabled={feedback !== 'idle'}
-            className="font-mono"
-          />
+      <Ask
+        text={current.character}
+        note={showRomajiHint ? current.romaji : undefined}
+        answer={current.romaji}
+        outcome={outcome}
+        data-testid="kana-character-display"
+      >
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
+          <label htmlFor="kana-typing-input" className="pg-options-legend">{t.typing.prompt}</label>
+          <div className="pg-field">
+            <MaterialIcon name="keyboard" size={22} className="text-(--color-text-secondary) flex-shrink-0" />
+            <KanaInput
+              value={inputValue}
+              onChange={setInputValue}
+              onSubmit={handleSubmit}
+              disabled={feedback !== 'idle'}
+              className="font-hand"
+            />
+          </div>
+          {showRomajiHint && feedback === 'idle' && (
+            <p className="sr-only">{t.typing.reading}{current.romaji}</p>
+          )}
         </div>
-      </div>
+      </Ask>
 
       <AnswerBar
         outcome={outcome}
@@ -101,7 +89,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
           <NextButton outcome={outcome} onClick={handleNext} data-testid="kana-next-btn" />
         ) : (
           <>
-            <button type="button" onClick={handleSkip} className="pg-btn pg-btn-ghost" data-testid="kana-skip-btn">
+            <button type="button" onClick={handleSkip} className="pg-btn" data-testid="kana-skip-btn">
               {t.typing.dontKnow}
             </button>
             <button
