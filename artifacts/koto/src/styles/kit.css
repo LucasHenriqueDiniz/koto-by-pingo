@@ -138,6 +138,9 @@
   /* The last block of a page goes down to the footer, whose Pingo sits on its edge. */
   .k-on[data-last] > .k-in { padding-bottom: 150px; }
   main:has(.k-on[data-last]) + footer { margin-top: 0 !important; border-top: 5px solid var(--sc-ink); }
+  /* In a tall window a short page still reaches the footer: its last block grows. */
+  main:has(> .k-page > .k-on[data-last], > .k-on[data-last]), .k-page:has(> .k-on[data-last]) { display: flex; flex-direction: column; }
+  main > .k-page, .k-on[data-last] { flex: 1 0 auto; }
 
   /* Off the screen a block waits, and its pictures with it. */
   section.k-on { content-visibility: auto; contain-intrinsic-size: auto 720px; }
@@ -205,6 +208,35 @@
     .k-book-slip { font-size: 28px; }
   }
 
+  /* A few numbers, each on its note. */
+  .k-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .k-numbers[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .k-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 11px 11px 13px 13px; font-size: 15.5px; line-height: 1.2; }
+  .k-numbers dt { font-weight: 700; }
+  .k-numbers dt > span { display: block; margin-top: 2px; font-weight: 500; }
+  .k-numbers strong { font-size: 35px; line-height: 1.08; }
+
+  /* The lists of the five levels, as postcards. */
+  .k-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .k-levels .k-postcard-view { height: 84px; }
+  .k-levels .k-postcard-name { flex-wrap: wrap; gap: 6px 10px; }
+  .k-levels .k-postcard-name > span:last-child { flex: 1 1 110px; }
+  .k-levels .k-postcard-name strong { font-size: 16px; }
+
+  /* A shelf of books to read: wider than those of an area, with what each is about. */
+  .k-shelf { display: grid; gap: 30px 26px; padding-right: 8px; }
+  .k-shelf .k-book { grid-template-columns: minmax(0, 1fr) auto; align-items: start; align-content: start; }
+  .k-book h2 { font-size: 22px; line-height: 1.12; }
+  .k-book h2 + span { display: block; margin-top: 9px; font-size: 16px; line-height: 1.42; }
+  .k-book small { display: block; margin-top: 10px; font-size: 14.5px; }
+
+  /* The exams, a sheet each. */
+  .k-exams { display: grid; gap: 18px; }
+  .k-exams > .nb-exam { padding: 18px; }
+
+  /* Nothing here but Pingo and a way out. */
+  .k-lost { display: grid; gap: 16px; justify-items: center; width: min(100%, 580px) !important; margin: 0 auto; padding: 34px 22px; text-align: center; }
+
   /* A postcard on a string, held by a peg. The row of them is a list (.k-string). */
   .k-string { --gap: 16px; display: grid; gap: 46px var(--gap); padding-top: 24px; }
   .k-string > li { position: relative; }
@@ -269,6 +301,9 @@
   .k-page .pg-chip:is([aria-pressed], [role='tab']) { border: 3px solid var(--sc-ink); border-radius: 12px; background: var(--sc-paper); color: #141829; }
   .k-page .pg-chip:is([aria-pressed], [role='tab']):hover { background: #ffe9a8; }
   .k-page .pg-chip:is([aria-pressed='true'], [aria-selected='true']) { background: #ffc83a; }
+  .k-page .nb-choice { border: 3px solid var(--sc-ink); border-radius: 12px; }
+  .k-page .nb-choice:hover { background: #ffe9a8; }
+  .k-page .nb-choice[aria-pressed='true'] { background: #ffc83a; color: #141829; --text-secondary: 229 34% 17%; }
   .k-page .pg-progress { height: 16px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #fff; }
   .k-page .pg-progress > span { border-radius: 0; background: #ffc83a; }
   .k-page .pg-progress-thin { height: 14px; }
@@ -288,8 +323,9 @@
   .k-page .pg-key { border: 3px solid var(--sc-ink); border-radius: 50%; background: #e11d2a; color: #fff; }
   .k-page .pg-key:hover, .k-page button.group:hover > .pg-key { background: #b3141f; }
   /* Where there are many in a row, they are drawn, not filled. */
-  .k-mnemonics .pg-key { margin-right: 6px; border-color: #cbbda3; background: #fff; color: var(--pg-red-ink); }
-  .k-mnemonics .pg-key:hover { border-color: var(--sc-ink); background: #ffe9a8; }
+  .k-mnemonics .pg-key { margin-right: 6px; }
+  .k-page :is(.k-mnemonics, .nb-word-row, [data-status]) .pg-key { border-color: #cbbda3; background: #fff; color: var(--pg-red-ink); }
+  .k-page :is(.k-mnemonics, .nb-word-row, [data-status]) .pg-key:hover { border-color: var(--sc-ink); background: #ffe9a8; }
   .k-mnemonics .-ml-2\.5 { margin: 8px 0 0; }
   .k-page .nb-tray, .k-page .nb-board .nb-paper { border: 3px solid var(--sc-ink); }
   .k-page .nb-board .nb-paper { background: #fffefb; }
@@ -370,6 +406,7 @@
     .k-place + .k-on > .k-in { padding-top: 88px; }
     .k-notebook { padding: 26px 30px 30px; }
     .k-page .pg-tip { grid-template-columns: 74px minmax(0, 1fr); gap: 16px; }
+    .k-page .pg-aside .pg-tip { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; padding-inline: 12px; }
     .k-lesson { grid-template-columns: minmax(0, 1fr) 320px; gap: 36px 30px; align-items: start; }
     .k-lesson-rail, .k-level-index { position: sticky; top: calc(var(--app-header-h) + 34px); }
     .k-level-index { display: grid; gap: 12px; padding: 12px !important; }
@@ -382,6 +419,7 @@
     .k-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 8px; }
     .k-book-wide { min-height: 0; }
     .k-done { grid-template-columns: 112px minmax(0, 1fr); }
+    .k-page .pg-dashnav { z-index: 0; }
     .k-page .pg-dashnav a { min-height: 48px; padding: 0 20px; }
     .k-tape { width: 132px; height: 38px; top: -22px; }
     .k-string { --gap: 22px; gap: 54px var(--gap); padding-top: 30px; }
@@ -392,6 +430,21 @@
     .k-book { min-height: 264px; padding: 20px 20px 20px 58px; background-image: linear-gradient(90deg, rgb(20 24 41 / 0.2) 40px, transparent 40px); }
     .k-book::before { width: 30px; background-size: 3px 100%, 27px 100%; }
     .k-book-slip { min-width: 96px; font-size: 66px; }
+    .k-numbers, .k-numbers[data-count='3'] { gap: 22px; }
+    .k-numbers:not([data-count='3']) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .k-numbers > div { padding: 16px 18px 18px !important; font-size: 17.5px; }
+    .k-numbers strong { font-size: 52px; }
+    .k-sheet .k-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .k-sheet .k-numbers strong { font-size: 40px; }
+    .k-levels { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .k-levels[data-count='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .k-levels .k-postcard-view { height: 118px; }
+    .k-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .k-shelf .k-book { grid-template-columns: minmax(0, 1fr); align-content: space-between; min-height: 420px; }
+    .k-book h2 { font-size: 25px; }
+    .k-exams > .nb-exam { padding: 20px 26px; }
+    .k-page .pg-legal { grid-template-columns: 280px minmax(0, 1fr); gap: 30px; }
+    .k-page .pg-toc.pg-toc { top: calc(var(--app-header-h) + 30px); padding: 18px 10px 16px; }
     .lp-petals i { width: 24px; height: 20px; --far: 250px; }
   }
 }

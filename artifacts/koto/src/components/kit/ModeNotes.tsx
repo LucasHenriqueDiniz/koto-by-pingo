@@ -1,5 +1,5 @@
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import type { ModeRow } from '@/components/practice/ModeList';
+import type { ModeRow } from '@/components/practice/modes';
 import { Sheet, type TapeColour, type Tint } from './Paper';
 
 const TINTS: Tint[] = ['sun', 'leaf', 'sky', 'blossom'];

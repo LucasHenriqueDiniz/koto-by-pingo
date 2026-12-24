@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useKanjiFilters } from '../hooks/useKanjiFilters';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { PageTop, Sheet, Surface } from '../components/kit';
 import { KanjiModeSelector } from '../components/kanji/KanjiModeSelector';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
-import { PageHeader } from '../components/ui/PageHeader';
 import { KANJI_LEVELS_AVAILABLE } from '../data/kanji';
 import { updatePageSEO } from '../utils/seo';
 import type { KanjiTrainingMode } from '../types/kanji';
@@ -21,58 +21,59 @@ export function KanjiSettingsPage() {
   }, [settings.seoTitle, settings.seoDescription]);
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={settings.title}
-        description={settings.description}
+        lead={settings.description}
         crumbs={[
           { label: t.common.nav.home, href: '/' },
           { label: t.common.nav.kanji, href: '/kanji' },
           { label: t.kanji.subNav.settings },
         ]}
+        pose="writing"
       />
 
       <KanjiSubNav />
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-11 lg:grid-cols-2 lg:gap-16 items-start">
-        <section className="nb-column grid gap-5">
-          <h2 className="pg-section-title">{settings.levelAndFilters}</h2>
-          <div>
-            <p className="pg-label mb-2">{filters.jlptLevel}</p>
-            <div className="flex flex-wrap gap-2">
-              {KANJI_LEVELS_AVAILABLE.map(l => (
-                <button
-                  key={l}
-                  type="button"
-                  onClick={() => setLevel(l)}
-                  aria-pressed={level === l}
-                  className="pg-chip"
-                  data-testid={`kanji-settings-level-${l}`}
-                >
-                  {l}
-                </button>
-              ))}
+      <Surface on="floor" last>
+        <div className="k-pair items-start">
+          <Sheet as="section" className="grid gap-5">
+            <h2 className="pg-section-title">{settings.levelAndFilters}</h2>
+            <div>
+              <p className="pg-label mb-2">{filters.jlptLevel}</p>
+              <div className="flex flex-wrap gap-2">
+                {KANJI_LEVELS_AVAILABLE.map(l => (
+                  <button
+                    key={l}
+                    type="button"
+                    onClick={() => setLevel(l)}
+                    aria-pressed={level === l}
+                    className="pg-chip"
+                    data-testid={`kanji-settings-level-${l}`}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-          <label className="flex items-center gap-3 min-h-11 font-bold cursor-pointer w-fit">
-            <input
-              type="checkbox"
-              checked={onlyWeak}
-              onChange={e => setOnlyWeak(e.target.checked)}
-              className="size-6 accent-(--pg-red)"
-              data-testid="kanji-settings-only-weak-checkbox"
-            />
-            {filters.onlyWeak}
-          </label>
-        </section>
+            <label className="flex items-center gap-3 min-h-11 font-bold cursor-pointer w-fit">
+              <input
+                type="checkbox"
+                checked={onlyWeak}
+                onChange={e => setOnlyWeak(e.target.checked)}
+                className="size-6 accent-(--pg-red)"
+                data-testid="kanji-settings-only-weak-checkbox"
+              />
+              {filters.onlyWeak}
+            </label>
+          </Sheet>
 
-        <section className="nb-column grid gap-5">
-          <h2 className="pg-section-title">{settings.defaultMode}</h2>
-          <KanjiModeSelector value={trainMode} onChange={setTrainMode} />
-        </section>
+          <Sheet as="section" className="grid gap-5">
+            <h2 className="pg-section-title">{settings.defaultMode}</h2>
+            <KanjiModeSelector value={trainMode} onChange={setTrainMode} />
+          </Sheet>
         </div>
-      </div>
+      </Surface>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
-import { PageHeader } from '../components/ui/PageHeader';
+import { PageTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
@@ -85,9 +85,10 @@ function BlockRun({
   );
 
   return (
-    <div data-testid="placement-block">
+    <div className="k-page k-session" data-testid="placement-block">
       <SessionBar exit={{ href: '/trilha' }} progress={progress} />
       <PracticeLayout
+        paper
         aside={
           <>
             <SessionCard heading={t.title} label={t.question(index + 1, block.questions.length)} progress={progress}>
@@ -280,12 +281,12 @@ export function PlacementPage() {
   if (phase.kind === 'block') return body;
 
   return (
-    <div>
-      <PageHeader title={t.title} description={t.description} art="writing" />
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
-        {body}
-        <Link href="/trilha" className="pg-link justify-self-start">{strings.step.backToPath}</Link>
-      </div>
+    <div className="k-page">
+      <PageTop title={t.title} lead={t.description} crumbs={[{ label: strings.page.title, href: '/trilha' }, { label: t.title }]} pose="writing" />
+      <Surface on="wood" last>
+        <Sheet>{body}</Sheet>
+        <Link href="/trilha" className="pg-btn">{strings.step.backToPath}</Link>
+      </Surface>
     </div>
   );
 }

@@ -79,7 +79,7 @@ export function KanaTrainPage() {
   const openSettings = () => setShowFilters(true);
 
   return (
-    <div>
+    <div className="k-page k-session">
       <SessionBar
         exit={{ href: '/kana' }}
         title={`${t.scripts[script]} · ${groupsLabel}`}
@@ -91,6 +91,7 @@ export function KanaTrainPage() {
       />
 
       <PracticeLayout
+        paper
         aside={
           <>
             <SessionCard heading={t.scripts[script]} label={groupsLabel}>

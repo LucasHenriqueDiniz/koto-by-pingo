@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'wouter';
-import { PageHeader } from '../components/ui/PageHeader';
+import { Head, Notebook, PageTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { useSpeak } from '../hooks/useSpeak';
 import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
+import { LevelCards } from '../components/content/LevelCards';
 import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
 import { useJlptList } from '../hooks/useJlptList';
 import { meaningIn } from '../strings/locale';
@@ -119,8 +120,8 @@ function ListBody({ data }: { data: JlptListData }) {
     () =>
       q
         ? data.words.filter((word) =>
-            [word.written, word.kana, word.romaji, meaningIn(word, locale)].some((field) => searchKey(field).includes(q)),
-          )
+          [word.written, word.kana, word.romaji, meaningIn(word, locale)].some((field) => searchKey(field).includes(q)),
+        )
         : data.words,
     [data.words, q, locale],
   );
@@ -128,8 +129,8 @@ function ListBody({ data }: { data: JlptListData }) {
     () =>
       q
         ? data.kanji.filter((item) =>
-            [item.character, meaningIn(item, locale), ...item.onyomi, ...item.kunyomi].some((field) => searchKey(field).includes(q)),
-          )
+          [item.character, meaningIn(item, locale), ...item.onyomi, ...item.kunyomi].some((field) => searchKey(field).includes(q)),
+        )
         : data.kanji,
     [data.kanji, q, locale],
   );
@@ -149,7 +150,7 @@ function ListBody({ data }: { data: JlptListData }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       {/* Stays at the top while the list goes by. */}
-      <div className="sticky top-[var(--app-header-h)] z-10 bg-background py-2.5 flex flex-col sm:flex-row sm:items-center gap-3">
+      <div className="sticky top-[var(--app-header-h)] z-10 bg-(--sc-paper) py-2.5 flex flex-col sm:flex-row sm:items-center gap-3">
         <div role="tablist" className="flex gap-2 self-start">
           {(['words', 'kanji'] as const).map((id) => (
             <button
@@ -227,16 +228,20 @@ export function JlptListPage() {
 
   if (!level || !summary) {
     return (
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 py-16 text-center grid gap-3 justify-items-center">
-        <h1 className="pg-h2">{t.notFoundTitle}</h1>
-        <p className="pg-lead">{t.notFoundBody}</p>
-        <div className="flex flex-wrap justify-center gap-2 pt-2">
-          {JLPT_LISTS.map((item) => (
-            <Link key={item.level} href={`/vocabulario/jlpt/${item.level}`} className="pg-chip">
-              JLPT {item.level.toUpperCase()}
-            </Link>
-          ))}
-        </div>
+      <div className="k-page">
+        <Surface on="wood" last>
+          <Sheet className="k-lost">
+            <h1 className="pg-h2">{t.notFoundTitle}</h1>
+            <p className="pg-lead">{t.notFoundBody}</p>
+            <div className="flex flex-wrap justify-center gap-2 pt-2">
+              {JLPT_LISTS.map((item) => (
+                <Link key={item.level} href={`/vocabulario/jlpt/${item.level}`} className="pg-chip">
+                  JLPT {item.level.toUpperCase()}
+                </Link>
+              ))}
+            </div>
+          </Sheet>
+        </Surface>
       </div>
     );
   }
@@ -244,24 +249,25 @@ export function JlptListPage() {
   const otherLevels = JLPT_LISTS.filter((item) => item.level !== level);
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={t.title(label)}
-        description={t.description(summary.words, summary.kanji)}
+        lead={t.description(summary.words, summary.kanji)}
         crumbs={[
           { label: strings.common.nav.home, href: '/' },
           { label: strings.common.nav.vocabulary, href: '/vocabulario' },
           { label: `JLPT ${label}` },
         ]}
+        pose="laptop"
       >
         <Link href={`/vocabulario/jlpt/${level}/estudar`} className="pg-btn pg-btn-primary" data-testid="jlpt-study-link">
           <MaterialIcon name="school" size={20} />
           {t.studyLink}
         </Link>
-      </PageHeader>
+      </PageTop>
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
-        <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 items-start">
+      <Surface on="wood">
+        <Sheet as="section" ruled className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 items-start">
           <div className="grid gap-3 max-w-[78ch] leading-relaxed">
             <p>{t.intro}</p>
             <p>{t.howToUse}</p>
@@ -272,40 +278,30 @@ export function JlptListPage() {
             <li><Link href="/kanji/treinar" className="pg-link">{t.practiceKanji}</Link></li>
             <li><Link href="/creditos" className="pg-link">{t.creditsLink}</Link></li>
           </ul>
-        </section>
+        </Sheet>
 
-        {data ? (
-          <ListBody data={data} />
-        ) : failed ? (
-          <div className="py-12 text-center grid gap-3 justify-items-center">
-            <p className="text-(--color-text-secondary)">{t.loadError}</p>
-            <button type="button" onClick={retry} className="pg-btn">
-              {t.retry}
-            </button>
-          </div>
-        ) : (
-          <ListSkeleton label={t.loading} />
-        )}
+        <Notebook>
+          {data ? (
+            <ListBody data={data} />
+          ) : failed ? (
+            <div className="py-12 text-center grid gap-3 justify-items-center">
+              <p className="text-(--color-text-secondary)">{t.loadError}</p>
+              <button type="button" onClick={retry} className="pg-btn">
+                {t.retry}
+              </button>
+            </div>
+          ) : (
+            <ListSkeleton label={t.loading} />
+          )}
+        </Notebook>
+      </Surface>
 
-        {otherLevels.length > 0 && (
-          <nav aria-label={t.otherLevels} className="grid gap-3">
-            <h2 className="pg-section-title">{t.otherLevels}</h2>
-            <ul className="nb-levels" data-columns="4">
-              {otherLevels.map((item) => (
-                <li key={item.level}>
-                  <Link href={`/vocabulario/jlpt/${item.level}`}>
-                    <span className="font-hand text-[34px] lg:text-[46px] leading-none text-pg-red-ink" aria-hidden="true">{item.level.toUpperCase()}</span>
-                    <span className="leading-snug">{t.levelLink(item.level.toUpperCase(), item.words, item.kanji)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
-
-        <JlptDataCredit />
+      <Surface on="wall" labelledBy="jlpt-others" last>
+        <Head id="jlpt-others" title={t.otherLevels} />
+        <nav aria-label={t.otherLevels}><LevelCards lists={otherLevels} /></nav>
+        <Sheet className="justify-self-start w-fit!"><JlptDataCredit /></Sheet>
         <EndOfPageAd />
-      </div>
+      </Surface>
     </div>
   );
 }

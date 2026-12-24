@@ -11,16 +11,13 @@ const REST_MS = 6500;
 interface SelfWritingProps {
   /** One character per square. */
   text: string;
-  /** Its strokes, when the page has them at hand; without it they are loaded, and the printed text holds the place. */
-  glyphs?: string[][];
   className?: string;
 }
 
 /** Squares of the notebook where a word writes itself, stroke after stroke, now and again. Decoration. */
-export function SelfWriting({ text, glyphs, className = '' }: SelfWritingProps) {
-  const loaded = useStrokes(glyphs ? '' : text);
-  const drawn = glyphs ?? loaded.glyphs;
-  const strokes = drawn.flatMap((paths, g) => paths.map(d => ({ d, dx: g * GLYPH })));
+export function SelfWriting({ text, className = '' }: SelfWritingProps) {
+  // While they load, the printed text holds the place.
+  const strokes = useStrokes(text).glyphs.flatMap((paths, g) => paths.map(d => ({ d, dx: g * GLYPH })));
   const characters = [...text];
   const width = GLYPH * characters.length;
   const ref = useRef<HTMLDivElement>(null);

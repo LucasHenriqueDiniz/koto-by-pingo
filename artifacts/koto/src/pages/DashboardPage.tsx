@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'wouter';
 import { useStudyProgress } from '../hooks/useStudyProgress';
-import { PageHeader } from '../components/ui/PageHeader';
+import { Notebook, NumberNotes, PageTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { WeeklyActivityChart } from '../components/progress/WeeklyActivityChart';
 import { EndOfPageAd } from '../components/ads/AdSlot';
@@ -98,20 +98,20 @@ export function DashboardPage() {
   const kanjiMarks = useKanjiMarks(kanjiViewItems);
 
   const header = (
-    <PageHeader
+    <PageTop
       title={t.title}
-      description={t.description}
+      lead={t.description}
       crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: t.title }]}
-      art="celebrate"
+      pose="celebrate"
     />
   );
 
   if (isEmpty) {
     return (
-      <div>
+      <div className="k-page">
         {header}
-        <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
-          <section className="grid gap-7 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-12 items-center py-4" data-testid="progress-empty">
+        <Surface on="wood" last>
+          <Sheet as="section" tape="red" className="grid gap-7 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-12 items-center" data-testid="progress-empty">
             <SelfWriting text="あ" className="w-44 lg:w-60 max-sm:mx-auto" />
             <div className="grid gap-3 justify-items-start">
               <h2 className="pg-h2">{t.empty.title}</h2>
@@ -121,37 +121,40 @@ export function DashboardPage() {
                 <MaterialIcon name="arrow_forward" size={22} />
               </Link>
             </div>
-          </section>
-        </div>
+          </Sheet>
+        </Surface>
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="k-page">
       {header}
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-6 lg:pt-9 pb-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:gap-14">
+      <Surface on="floor">
         <SyncProgressBanner hasLocalProgress={hasProgressToSync()} />
 
         {/* The four numbers. */}
-        <dl className="nb-numbers" aria-label={t.title}>
-          <ProgressStat value={masteredCount} of={`/${basicKana.length} kana`} label={t.stats.masteredKana} note={t.stats.kanaComplete(masteryPct)} />
-          <ProgressStat value={kanjiStats.mastered} of={`/${kanjiStats.total} kanji`} label={t.stats.masteredKanji} note={t.stats.kanjiSeen(kanjiStats.seen)} />
-          <ProgressStat value={vocabStats.mastered} of={t.stats.outOfWords(vocabStats.total)} label={t.stats.masteredVocabulary} note={t.stats.wordsSeen(vocabStats.seen)} />
-          <ProgressStat value={weeklyTotal} of={t.stats.attemptsUnit(weeklyTotal)} label={t.stats.thisWeek} note={t.stats.weekScope} />
-        </dl>
+        <NumberNotes
+          label={t.title}
+          items={[
+            { value: masteredCount, total: basicKana.length, label: t.stats.masteredKana, note: t.stats.kanaComplete(masteryPct) },
+            { value: kanjiStats.mastered, total: kanjiStats.total, label: t.stats.masteredKanji, note: t.stats.kanjiSeen(kanjiStats.seen) },
+            { value: vocabStats.mastered, total: vocabStats.total, label: t.stats.masteredVocabulary, note: t.stats.wordsSeen(vocabStats.seen) },
+            { value: weeklyTotal, label: `${t.stats.thisWeek} · ${t.stats.attemptsUnit(weeklyTotal)}`, note: t.stats.weekScope },
+          ]}
+        />
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,300px)] lg:gap-14">
-          <section className="grid gap-4 content-start" aria-labelledby="progress-week">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-[34px] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,300px)] lg:gap-6">
+          <Sheet as="section" tape="gold" className="grid gap-4 content-start" aria-labelledby="progress-week">
             <div>
               <h2 id="progress-week" className="pg-section-title">{t.weekly.title}</h2>
               <p className="text-(--color-text-secondary)">{t.weekly.summary(weeklyTotal)}</p>
             </div>
             <WeeklyActivityChart data={weekly} />
-          </section>
+          </Sheet>
 
-          <section className="grid gap-4 content-start" aria-labelledby="progress-calendar">
+          <Sheet as="section" tape="blue" className="grid gap-4 content-start" aria-labelledby="progress-calendar">
             <div>
               <h2 id="progress-calendar" className="pg-section-title">{t.calendar.title}</h2>
               <p className="text-(--color-text-secondary)">{t.calendar.lastWeeks(heatmap.length)}</p>
@@ -178,14 +181,14 @@ export function DashboardPage() {
               {[0, 1, 2, 3, 4].map(level => <span key={level} data-level={level} aria-hidden="true" />)}
               {t.calendar.more}
             </p>
-          </section>
+          </Sheet>
 
-          <section className="grid gap-4 content-start justify-items-start" aria-labelledby="progress-reviews">
+          <Sheet as="section" tint="blossom" tape="red" className="grid gap-4 content-start justify-items-start" aria-labelledby="progress-reviews">
             <h2 id="progress-reviews" className="pg-section-title">{t.reviews.title}</h2>
             {nextReviews.length === 0 ? (
               <p className="text-(--color-text-secondary)">{summary.kanaStats.seen > 0 ? t.reviews.none : t.reviews.noKanaYet}</p>
             ) : (
-              <ul className="nb-table w-full" style={{ '--cols': REVIEWS_SHOWN } as CSSProperties}>
+              <ul className="nb-table sc-paper w-full" style={{ '--cols': REVIEWS_SHOWN } as CSSProperties}>
                 {nextReviews.map(k => (
                   <li key={k.id}>
                     <span className="nb-cell" data-state="weak">
@@ -195,11 +198,13 @@ export function DashboardPage() {
                 ))}
               </ul>
             )}
-            <Link href="/kana/revisar" className="pg-link">{t.reviews.seeAll}</Link>
-          </section>
+            <Link href="/kana/revisar" className="pg-btn">{t.reviews.seeAll}</Link>
+          </Sheet>
         </div>
+      </Surface>
 
-        <section className="grid grid-cols-[minmax(0,1fr)] gap-4" aria-labelledby="progress-kana">
+      <Surface on="cloth">
+        <Notebook as="section" className="grid grid-cols-[minmax(0,1fr)] gap-4" aria-labelledby="progress-kana">
           <div className="flex items-end justify-between gap-x-8 gap-y-3 flex-wrap">
             <div>
               <h2 id="progress-kana" className="pg-section-title">{t.kanaMastery.title}</h2>
@@ -217,11 +222,11 @@ export function DashboardPage() {
           <div className="pg-progress" aria-hidden="true"><span style={{ width: `${masteryPct}%` }} /></div>
           <KanaTable items={basicKana} marks={marks} layout="flow" label={t.kanaMastery.title} testIdPrefix="progress-kana" />
           <Legend mastered={t.legend.mastered(masteredCount)} learning={t.legend.learning(learningCount)} fresh={t.legend.new} />
-        </section>
+        </Notebook>
 
         {/* Kanji mastery: only shown once the user has moved past N5. */}
         {showKanjiMastery && (
-          <section className="grid grid-cols-[minmax(0,1fr)] gap-4" aria-labelledby="progress-kanji">
+          <Notebook as="section" className="grid grid-cols-[minmax(0,1fr)] gap-4" aria-labelledby="progress-kanji">
             <div className="flex items-end justify-between gap-x-8 gap-y-3 flex-wrap">
               <div>
                 <h2 id="progress-kanji" className="pg-section-title">{t.kanjiMastery.title}</h2>
@@ -238,10 +243,12 @@ export function DashboardPage() {
             <div className="pg-progress" aria-hidden="true"><span style={{ width: `${kanjiMasteryPct}%` }} /></div>
             <KanjiTable items={kanjiViewItems} marks={kanjiMarks} onPick={setPickedKanji} label={t.kanjiMastery.title} />
             <Legend mastered={t.legend.mastered(kanjiMasteredCount)} learning={t.legend.learning(kanjiLearningCount)} fresh={t.legend.new} dense />
-          </section>
+          </Notebook>
         )}
+      </Surface>
 
-        <section className="flex items-center justify-between flex-wrap gap-x-10 gap-y-4 border-y border-pg-line-2 py-5">
+      <Surface on="wood" last>
+        <Sheet as="section" className="flex items-center justify-between flex-wrap gap-x-10 gap-y-4">
           <div>
             <h2 className="text-[17px]! tracking-normal!">{t.reset.title}</h2>
             <p className="text-(--color-text-secondary)">{t.reset.description}</p>
@@ -272,10 +279,10 @@ export function DashboardPage() {
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-        </section>
+        </Sheet>
 
         <EndOfPageAd />
-      </div>
+      </Surface>
 
       <KanjiDialog kanji={pickedKanji} onClose={() => setPickedKanji(null)} />
     </div>
@@ -284,20 +291,6 @@ export function DashboardPage() {
 
 const accuracyOf = (record?: { attempts: number; correct: number }) =>
   record && record.attempts > 0 ? Math.round((record.correct / record.attempts) * 100) : 0;
-
-/** A number of the progress page: the value, what it counts and a note. */
-function ProgressStat({ value, of, label, note }: { value: number; of: string; label: string; note: string }) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd>
-        <strong>{value}</strong>
-        <span className="text-(--color-text-secondary)">{of}</span>
-      </dd>
-      <dd className="text-[15px] text-(--color-text-secondary)">{note}</dd>
-    </div>
-  );
-}
 
 /** What the squares above mean, with how many are in each state. */
 function Legend({ mastered, learning, fresh, dense = false }: { mastered: string; learning: string; fresh: string; dense?: boolean }) {

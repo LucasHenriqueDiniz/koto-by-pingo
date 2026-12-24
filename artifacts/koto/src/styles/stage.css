@@ -23,6 +23,8 @@
   .st-desk::after { content: ''; position: absolute; inset: 0 0 auto; height: 11px; border-bottom: 3px solid var(--sc-ink); background: var(--k-wood-edge); }
   .st-desk > * { display: none; }
 
+  /* When he jumps on a phone he stays inside the window. */
+  .st-pingo .lp-party { left: -17%; width: 112%; }
   .st-pingo { --gx: -0.7; --gy: 0.35; grid-area: 3 / 2; z-index: 2; align-self: end; width: calc(100% + 16px); margin: 0 -6px -4px -10px; }
 
   .st-board { grid-area: 3 / 1; position: relative; align-self: start; margin-top: 62px; padding: 9px; border: 3px solid var(--sc-ink); border-radius: 8px; background: var(--sc-paper); box-shadow: var(--k-lie); }
@@ -106,6 +108,7 @@
     .st-cover { top: calc(var(--u) * 18); width: calc(var(--u) * 956); height: calc(var(--u) * 480); margin-left: calc(var(--u) * -280); }
     .st-pencil { top: calc(var(--u) * 238); width: calc(var(--u) * 268); height: calc(var(--u) * 39); margin-left: calc(var(--u) * -360); rotate: -83deg; }
 
+    .st-pingo .lp-party { left: -9%; width: 124%; }
     .st-pingo { --gx: 0.8; --gy: 0.3; bottom: calc(var(--u) * 22); left: calc(var(--u) * 18); width: calc(var(--u) * 366); }
 
     .st-board { top: calc(var(--u) * 258); left: calc(var(--u) * 494); width: calc(var(--u) * 326); padding: 0; border: 0; background: none; box-shadow: none; }

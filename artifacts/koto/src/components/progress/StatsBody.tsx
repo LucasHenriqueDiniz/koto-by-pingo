@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
+import { NumberNotes, Sheet } from '../kit';
 import { MaterialIcon } from '../ui/MaterialIcon';
-import { Figures, type Figure } from '../ui/Figures';
+import type { Figure } from '../ui/Figures';
 import { ProgressBar } from '../ui/ProgressBar';
 import { accuracyTone } from '../../constants/tones';
 
@@ -24,9 +25,9 @@ interface StatsBodyProps {
 export function StatsBody({ figures, accuracy, weak }: StatsBodyProps) {
   return (
     <>
-      <Figures items={figures} className="lg:gap-x-14" />
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
-        <section className="nb-column grid gap-4">
+      <NumberNotes items={figures} />
+      <div className="k-pair items-start">
+        <Sheet as="section" tape="gold" className="grid gap-4">
           <h2 className="pg-section-title">{accuracy.title}</h2>
           <div className="grid gap-5">
             {accuracy.rows.map(row => (
@@ -41,13 +42,13 @@ export function StatsBody({ figures, accuracy, weak }: StatsBodyProps) {
               </div>
             ))}
           </div>
-        </section>
+        </Sheet>
 
-        <section className="nb-column grid gap-4 justify-items-start">
+        <Sheet as="section" tape="red" className="grid gap-4 justify-items-start">
           <h2 className="pg-section-title">{weak.title}</h2>
           {weak.count > 0 ? weak.squares : <p className="text-(--color-text-secondary)">{weak.empty}</p>}
           <Link href={weak.href} className="pg-btn">{weak.link}</Link>
-        </section>
+        </Sheet>
       </div>
     </>
   );
@@ -67,7 +68,7 @@ interface ResetRowProps {
 export function ResetRow({ title, text, reset, confirm, cancel, onReset, testIdPrefix }: ResetRowProps) {
   const [asking, setAsking] = useState(false);
   return (
-    <section className="flex items-center justify-between flex-wrap gap-x-10 gap-y-4 border-y border-pg-line-2 py-5">
+    <Sheet as="section" className="flex items-center justify-between flex-wrap gap-x-10 gap-y-4">
       <div className="min-w-0">
         <h2 className="text-[17px]! tracking-normal!">{title}</h2>
         <p className="text-(--color-text-secondary)">{text}</p>
@@ -91,6 +92,6 @@ export function ResetRow({ title, text, reset, confirm, cancel, onReset, testIdP
           {asking ? confirm : reset}
         </button>
       </div>
-    </section>
+    </Sheet>
   );
 }

@@ -2,22 +2,23 @@
 
 ## Pages
 
-A page opens with `<PageHeader title description crumbs art />` (the family's page top: breadcrumbs, a big
-title, a lead and a sticker; buttons or chips go in as children). Below it, one of three bodies, each in
-`max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10`, the same gutter as the header:
+A page is a `div.k-page` made with the pieces of `components/kit/` ([art-standard.md](art-standard.md)). It opens with
+`<PageTop title lead crumbs pose board />` (breadcrumbs, a big title, a lead and one of Pingo's poses; buttons or `Tag`s
+go in as children), and below it each subject is a `<Surface on="…">`, a material across the whole window with its content
+in the page's column. The last one has `last`, meets the footer and holds the end-of-page ad. What is on a surface:
 
-- **A hub** (`/kana`, `/kanji`, `/simulados`, `/progresso`, a guide): `pg-hub`, with the page's work in
-  `pg-hub-main` and, from 1024px, a sticky 320px `pg-hub-rail` beside it (on a phone the rail comes after).
-- **One column** (a section page, the vocabulary library, settings): `pg-page`; add `pg-page-narrow` for a
-  form-like page (760px; a link inside needs `w-fit`).
+- **A tool or a long list** (a chart, the word bank, a JLPT list): in a `<Notebook>`.
+- **Ways to practise**: `<Head>` and `<ModeNotes>` on the cloth. **Numbers**: `<NumberNotes>`.
+- **Text, forms, settings**: a `<Sheet>` each, two by two in a `k-pair`; a long text with an index beside it in `k-lesson`.
 - **Editorial** (about, privacy, terms, contact, credits): `<EditorialPage>` with `<EditorialSection title>`
   children. From three sections on it adds a table of contents at the left.
+- **A question open**: `k-page k-session` around the session bar and a `<PracticeLayout paper>`.
+- **Nothing there** (a wrong address): a `<Sheet className="k-lost">`.
 
 A section with sub-pages (kana, kanji) puts `<SectionTabs>` (`components/ui/SectionTabs.tsx`, the family's
-`pg-dashnav`) right after the header, outside the container. Content is open on the page, in sections with a
-`pg-section-title`; lists in `pg-ruled`; numbers in a `<Figures>`; a choice of filter in `pg-chip`s with `aria-pressed`.
-`PageHeader` takes one of Pingo's poses (`art`) or a small scene that moves (`scene`, `components/notebook/HeaderScenes.tsx`).
-The rules of the look are in `docs/claude/brand.md`. The bar of a score takes its colour from
+`pg-dashnav`) right after the top. On paper, a section has a `pg-section-title`; lists in `pg-ruled`; a choice of filter
+in `pg-chip`s with `aria-pressed`.
+The bar of a score takes its colour from
 `accuracyTone(pct)` (`constants/tones.ts`), as `data-tone`.
 
 The title and description for search engines come from `usePageSEO(title, description)`
@@ -87,7 +88,7 @@ lists do.
 
 Both have the same six pages: hub, `aprender` (reference table), `treinar` (mode selector, filters, training),
 `revisar`, `estatisticas`, `configurar`. `KanaSubNav` / `KanjiSubNav` is rendered at the top of each, below
-`PageHeader`.
+`PageTop`.
 
 `useKanaFilters()` and `useKanjiFilters()` hold the shared filters. `groupFilteredItems` applies the enabled kana
 groups; `filteredItems` also applies troublesome-only, and falls back to the unfiltered list when nothing

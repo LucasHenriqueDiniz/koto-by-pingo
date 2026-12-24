@@ -2,13 +2,28 @@ import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { Art } from '@/components/scene/Art';
 
+interface SewnBookProps {
+  href: string;
+  cover?: 'blue' | 'gold' | 'green' | 'red';
+  /** The title is a heading of the page: a shelf of things to read, not of areas. */
+  heading?: boolean;
+  title: string;
+  text?: string;
+  /** A small line under the text: when it was written. */
+  note?: string;
+  slip: string[];
+  testId?: string;
+}
+
 /** A book sewn the old way, for an area of the site: its name on the cover, and what is inside on the slip. */
-export function SewnBook({ href, cover = 'blue', title, text, slip }: { href: string; cover?: 'blue' | 'gold' | 'green' | 'red'; title: string; text?: string; slip: string[] }) {
+export function SewnBook({ href, cover = 'blue', heading, title, text, note, slip, testId }: SewnBookProps) {
+  const Title = heading ? 'h2' : 'strong';
   return (
-    <Link href={href} className="k-book" data-cover={cover}>
+    <Link href={href} className="k-book" data-cover={cover} data-testid={testId}>
       <span>
-        <strong className="pn">{title}</strong>
+        <Title className="pn">{title}</Title>
         {text && <span>{text}</span>}
+        {note && <small>{note}</small>}
       </span>
       <span className="k-book-slip" aria-hidden="true" lang="ja">{slip.map(glyph => <b key={glyph} className="font-semibold">{glyph}</b>)}</span>
     </Link>
@@ -21,16 +36,16 @@ export function PlaceBadge({ place, children }: { place: string; children: React
 }
 
 /** A postcard of a place, hanging by a peg. The list around it is the string (`k-string`). */
-export function Postcard({ href, place, badge, title, text }: { href: string; /** The name of the place in scripts/art. */ place: string; badge: string; title: string; text: string }) {
+export function Postcard({ href, place, badge, title, text, testId }: { href: string; /** The name of the place in scripts/art. */ place: string; badge: string; title: string; text?: string; testId?: string }) {
   return (
-    <Link href={href} className="k-postcard">
+    <Link href={href} className="k-postcard" data-testid={testId}>
       <Art name="kit-peg" className="k-peg" />
       <Art name={`place-${place}`} className="k-postcard-view" />
       <span className="k-postcard-name">
         <PlaceBadge place={place}>{badge}</PlaceBadge>
         <span>
           <strong>{title}</strong>
-          <span>{text}</span>
+          {text && <span>{text}</span>}
         </span>
       </span>
     </Link>

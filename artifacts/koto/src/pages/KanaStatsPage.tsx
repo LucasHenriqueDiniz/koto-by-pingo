@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { allKana } from '../data/kana';
 import { getKanaCharacterStats, getKanaStats, getKanaGroupStats, getWeakKana, resetKanaProgress } from '../services/progress/progress.local';
 import { useKanaMarks } from '../hooks/useKanaMarks';
+import { PageTop, Surface } from '../components/kit';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
 import { KanaSquare } from '../components/notebook/KanaTable';
 import { ResetRow, StatsBody } from '../components/progress/StatsBody';
-import { PageHeader } from '../components/ui/PageHeader';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
@@ -34,20 +34,21 @@ export function KanaStatsPage() {
   const marks = useKanaMarks(allKana, revision);
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={page.title}
-        description={page.description}
+        lead={page.description}
         crumbs={[
           { label: strings.common.nav.home, href: '/' },
           { label: strings.common.nav.kana, href: '/kana' },
           { label: strings.kana.subNav.stats },
         ]}
+        pose="laptop"
       />
 
       <KanaSubNav />
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
+      <Surface on="cloth" last>
         <StatsBody
           figures={[
             { value: stats.total, label: page.total },
@@ -86,7 +87,7 @@ export function KanaStatsPage() {
           testIdPrefix="reset-kana-progress"
         />
         <EndOfPageAd />
-      </div>
+      </Surface>
     </div>
   );
 }

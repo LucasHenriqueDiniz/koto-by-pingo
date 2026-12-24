@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
-import { PageHeader } from './PageHeader';
+import { PageTop, Sheet, Surface } from '../kit';
 import type { PoseName } from './Pose';
 import { useStrings } from '../../contexts/LocaleContext';
 import { sectionId } from '../../utils/sectionId';
@@ -40,12 +40,12 @@ export function EditorialPage({ title, description, art, children }: EditorialPa
   const withToc = sections.length >= 3;
 
   return (
-    <div>
-      <PageHeader title={title} description={description} art={art} crumbs={[{ label: t.nav.home, href: '/' }, { label: title }]} />
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
+    <div className="k-page">
+      <PageTop title={title} lead={description} pose={art} crumbs={[{ label: t.nav.home, href: '/' }, { label: title }]} />
+      <Surface on="wood" last>
         {withToc ? (
           <div className="pg-legal">
-            <nav className="pg-toc" aria-label={t.editorial.tocLabel}>
+            <Sheet as="nav" className="pg-toc" aria-label={t.editorial.tocLabel}>
               <p className="pg-label px-3">{t.editorial.tocLabel}</p>
               <ol>
                 {sections.map(section => (
@@ -54,13 +54,13 @@ export function EditorialPage({ title, description, art, children }: EditorialPa
                   </li>
                 ))}
               </ol>
-            </nav>
-            <div className="pg-legal-body">{children}</div>
+            </Sheet>
+            <Sheet className="pg-legal-body">{children}</Sheet>
           </div>
         ) : (
-          <div className="pg-legal-body max-w-3xl">{children}</div>
+          <Sheet className="pg-legal-body max-w-3xl">{children}</Sheet>
         )}
-      </div>
+      </Surface>
     </div>
   );
 }

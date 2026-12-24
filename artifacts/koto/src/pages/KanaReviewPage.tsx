@@ -1,5 +1,6 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
+import { PageTop, Sheet, Surface, type TapeColour } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { allKana } from '../data/kana';
 import type { KanaItem } from '../types/kana';
@@ -8,7 +9,6 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 import { KanaSquare } from '../components/notebook/KanaTable';
 import { useKanaMarks, type KanaMarks } from '../hooks/useKanaMarks';
 import { KanaSubNav } from '../components/kana/KanaSubNav';
-import { PageHeader } from '../components/ui/PageHeader';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
@@ -43,36 +43,37 @@ export function KanaReviewPage() {
   };
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={review.title}
-        description={review.description}
+        lead={review.description}
         crumbs={[
           { label: strings.common.nav.home, href: '/' },
           { label: strings.common.nav.kana, href: '/kana' },
           { label: strings.kana.subNav.review },
         ]}
+        pose="happy"
       />
 
       <KanaSubNav />
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
-
-        <Section title={review.weakTitle} rule={review.weakRule} empty={review.weakEmpty} items={weakItems} marks={marks} accuracy>
+      <Surface on="floor" last>
+        <Section tape="red" title={review.weakTitle} rule={review.weakRule} empty={review.weakEmpty} items={weakItems} marks={marks} accuracy>
           <button onClick={handlePracticeWeak} type="button" className="pg-btn pg-btn-primary justify-self-start" data-testid="kana-review-practice-weak-btn">
             {review.practiceNow}
             <MaterialIcon name="arrow_forward" size={20} />
           </button>
         </Section>
-        <Section title={review.neverSeenTitle} rule={review.neverSeenRule} empty={review.neverSeenEmpty} items={neverSeenItems} marks={marks} />
-        <Section title={review.masteredTitle} rule={review.masteredRule} empty={review.masteredEmpty} items={masteredItems} marks={marks} />
+        <Section tape="blue" title={review.neverSeenTitle} rule={review.neverSeenRule} empty={review.neverSeenEmpty} items={neverSeenItems} marks={marks} />
+        <Section tape="gold" title={review.masteredTitle} rule={review.masteredRule} empty={review.masteredEmpty} items={masteredItems} marks={marks} />
         <EndOfPageAd />
-      </div>
+      </Surface>
     </div>
   );
 }
 
 interface SectionProps {
+  tape: TapeColour;
   title: string;
   rule: string;
   empty: string;
@@ -85,10 +86,10 @@ interface SectionProps {
 }
 
 /** The kana in one state, as squares of the notebook. */
-function Section({ title, rule, empty, items, marks, accuracy = false, children }: SectionProps) {
+function Section({ tape, title, rule, empty, items, marks, accuracy = false, children }: SectionProps) {
   const more = useStrings().kana.review.moreSuffix;
   return (
-    <section className="grid grid-cols-[minmax(0,1fr)] gap-4">
+    <Sheet as="section" tape={tape} className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <div>
         <h2 className="pg-section-title">
           {title}<span className="font-hand text-pg-red-ink">({items.length})</span>
@@ -110,6 +111,6 @@ function Section({ title, rule, empty, items, marks, accuracy = false, children 
       )}
       {items.length > DISPLAY_LIMIT && <p>+{items.length - DISPLAY_LIMIT}{more}</p>}
       {items.length > 0 && children}
-    </section>
+    </Sheet>
   );
 }

@@ -2,7 +2,8 @@
 
 How a page of Pingo Japonês is drawn (December 2026). It is this site's own: the other Pingo apps do not follow it.
 Every piece is a component of `src/components/kit/`, styled in `src/styles/kit.css`; `/amostra` shows them all together
-on a preview or a local server. Pages not yet in the standard still use `docs/claude/brand.md` alone.
+on a preview or a local server. Every page is in it: `docs/claude/brand.md` has the words, the colours and the older
+classes that `.k-page` dresses again.
 
 **The idea:** the site is Pingo's desk. What is read is paper, what is pressed is a thing on the desk, and the path is
 the journey outside the window. If a page needs something new, ask what it would be on that desk.
@@ -43,8 +44,9 @@ the journey outside the window. If a page needs something new, ask what it would
 ## Paper
 
 `Sheet` for text, lists and forms; `ruled` once a page; `tint` in the order sun, leaf, sky, blossom, for things of the
-same kind side by side. `Strip` for a question that unfolds. `k-notebook`, the red notebook open, for the tool the page
-is about: one a page. `k-dialog sc-paper` on a `DialogContent` for what opens over the page: the same notebook, closer.
+same kind side by side. `NumberNotes` for the two to four numbers of a page. `Strip` for a question that unfolds.
+`Notebook`, the red notebook open, for the tool the page is about, or a long list: one a page. `k-lost` for a page with
+nothing but Pingo and a way out. `k-dialog sc-paper` on a `DialogContent` for what opens over the page: the same notebook, closer.
 `k-card`, on its ring, for one word at a time.
 
 - **Do** hold a sheet with tape when it starts something: the first of a block, or each of a row. Red, gold, blue.
@@ -56,7 +58,8 @@ is about: one a page. `k-dialog sc-paper` on a `DialogContent` for what opens ov
 - `pg-btn pg-btn-primary` (red) once a screen, for the way on. The others are paper. Green and red results only after an
   answer.
 - `ModeNotes`: a note for each way to practise. `SewnBook`: an area of the site, always with its own cover (kana blue,
-  words gold, kanji green, exams red). `Postcard` inside `k-string`: a level.
+  words gold, kanji green, exams red); with `heading`, on a `k-shelf`, something to read. `Postcard` inside `k-string`: a
+  level (`LevelCards` for the JLPT lists).
 - At least 44px, focus always visible, an ad at least 150px away (CLAUDE.md §4).
 
 ## Titles and labels
@@ -99,7 +102,8 @@ nothing else.
 |---|---|
 | The front page, the home, the end of the front page | `LivePingo`: his eyes follow the pointer; `mood` and `beat` make him nod, tilt his head or jump |
 | A tip, the path | `happy` |
-| An exam, a low score, the footer | `writing` |
+| An exam, a low score, a choice to make, the footer | `writing` |
+| Statistics, settings, a long list | `laptop` |
 | A chart, a class | `showing`, with one character on his board |
 | A good result | `celebrate` |
 | A wrong answer | `crying`: only there |

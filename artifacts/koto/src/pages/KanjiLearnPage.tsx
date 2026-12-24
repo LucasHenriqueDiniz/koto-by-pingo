@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { kanji } from '../data/kanji';
 import { exampleOf } from '../data/kanjiExamples';
 import type { KanjiItem } from '../types/kanji';
+import { Notebook, PageTop, Sheet, Surface } from '../components/kit';
 import { KanjiDialog } from '../components/kanji/KanjiDialog';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
 import { tiltOf } from '../components/notebook/KanaTable';
 import { Stamp } from '../components/notebook/Stamp';
-import { PageHeader } from '../components/ui/PageHeader';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useKanjiMarks } from '../hooks/useKanjiMarks';
@@ -29,62 +29,69 @@ export function KanjiLearnPage() {
   usePageSEO(learn.seoTitle, learn.seoDescription);
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={learn.title}
-        description={learn.description}
+        lead={learn.description}
         crumbs={[
           { label: strings.common.nav.home, href: '/' },
           { label: strings.common.nav.kanji, href: '/kanji' },
           { label: strings.kanji.subNav.learn },
         ]}
+        pose="showing"
+        board="学"
       />
 
       <KanjiSubNav />
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
-        {LEVELS.map(({ level, items }) => (
-          <section key={level} className="grid grid-cols-[minmax(0,1fr)] gap-4">
-            <h2 className="pg-section-title">{level}</h2>
-            <ul className="nb-entries">
-              {items.map(item => {
-                const example = exampleOf(item);
-                const state = marks[item.id].state;
-                return (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => setPicked(item)}
-                      className="nb-entry"
-                      data-state={state}
-                      data-testid={`kanji-learn-card-${item.id}`}
-                      title={learn.cardTitle}
-                    >
-                      <span lang="ja" className="nb-square">{item.character}</span>
-                      <span className="nb-entry-text">
-                        <strong>{meaningIn(item, locale)}</strong>
-                        <span lang="ja" className="font-japanese text-[15.5px] text-pg-red-ink">{item.onyomi[0] ?? item.kunyomi[0] ?? ''}</span>
-                        {example && (
-                          <span className="text-[15px] text-(--color-text-secondary)">
-                            <span lang="ja" className="font-japanese text-foreground">{example.japanese}</span>
-                            {' · '}{meaningIn(example, locale)}
-                          </span>
-                        )}
-                      </span>
-                      {state === 'mastered' && <Stamp tilt={tiltOf(item.character)} className="w-8 h-auto mr-2.5" />}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
+      <Surface on="wood">
+        <Notebook className="grid grid-cols-[minmax(0,1fr)] gap-10">
+          {LEVELS.map(({ level, items }) => (
+            <section key={level} className="grid grid-cols-[minmax(0,1fr)] gap-4">
+              <h2 className="pg-section-title">{level}</h2>
+              <ul className="nb-entries">
+                {items.map(item => {
+                  const example = exampleOf(item);
+                  const state = marks[item.id].state;
+                  return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => setPicked(item)}
+                        className="nb-entry"
+                        data-state={state}
+                        data-testid={`kanji-learn-card-${item.id}`}
+                        title={learn.cardTitle}
+                      >
+                        <span lang="ja" className="nb-square">{item.character}</span>
+                        <span className="nb-entry-text">
+                          <strong>{meaningIn(item, locale)}</strong>
+                          <span lang="ja" className="font-japanese text-[15.5px] text-pg-red-ink">{item.onyomi[0] ?? item.kunyomi[0] ?? ''}</span>
+                          {example && (
+                            <span className="text-[15px] text-(--color-text-secondary)">
+                              <span lang="ja" className="font-japanese text-foreground">{example.japanese}</span>
+                              {' · '}{meaningIn(example, locale)}
+                            </span>
+                          )}
+                        </span>
+                        {state === 'mastered' && <Stamp tilt={tiltOf(item.character)} className="w-8 h-auto mr-2.5" />}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
 
-        <JlptListLinks />
+        </Notebook>
+      </Surface>
 
-        <HubGuide guide={HUB_GUIDES.kanjiLearn} />
+      <Surface on="wall" labelledBy="jlpt-lists"><JlptListLinks /></Surface>
+
+      <Surface on="wood" last>
+        {locale === 'pt-BR' && <Sheet className="k-guide"><HubGuide guide={HUB_GUIDES.kanjiLearn} /></Sheet>}
         <EndOfPageAd />
-      </div>
+      </Surface>
 
       <KanjiDialog kanji={picked} onClose={() => setPicked(null)} />
     </div>

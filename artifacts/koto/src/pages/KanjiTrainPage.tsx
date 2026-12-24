@@ -61,7 +61,7 @@ export function KanjiTrainPage() {
   const openSettings = () => setShowFilters(true);
 
   return (
-    <div>
+    <div className="k-page k-session">
       <SessionBar
         exit={{ href: '/kanji' }}
         title={`${t.kanji.hub.title} ${level}`}
@@ -73,6 +73,7 @@ export function KanjiTrainPage() {
       />
 
       <PracticeLayout
+        paper
         aside={
           <>
             <SessionCard heading={`${t.kanji.hub.title} ${level}`}>

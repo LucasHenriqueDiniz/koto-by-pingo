@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
-import { PageHeader } from '../components/ui/PageHeader';
+import { PageTop, Sheet, Surface, Tag } from '../components/kit';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
 import { getSettings, updateSettings, type AppSettings } from '../services/settings/settings.local';
@@ -30,10 +30,10 @@ const LANGUAGE_OPTIONS: LanguagePreference[] = ['auto', ...LOCALES];
 /** A group of settings: its title on a ruled line, no box. */
 function Section({ title, children, 'data-testid': testId }: { title: string; children: ReactNode; 'data-testid'?: string }) {
   return (
-    <section className="nb-column grid gap-5 content-start" data-testid={testId}>
+    <Sheet as="section" className="grid gap-5 content-start" data-testid={testId}>
       <h2 className="pg-section-title">{title}</h2>
       {children}
-    </section>
+    </Sheet>
   );
 }
 
@@ -92,16 +92,17 @@ export function SettingsPage() {
   const initial = displayName.charAt(0).toUpperCase();
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={t.title}
-        description={t.description}
+        lead={t.description}
         crumbs={[{ label: strings.common.nav.home, href: '/' }, { label: t.title }]}
+        pose="laptop"
       />
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
+      <Surface on="floor" last>
         {/* Who is studying here. */}
-        <section className="flex flex-wrap items-center gap-x-5 gap-y-4">
+        <Sheet as="section" tape="red" className="flex flex-wrap items-center gap-x-5 gap-y-4">
           <accounts.SignedIn>
             <div className="flex-shrink-0">
               <accounts.UserButton />
@@ -116,8 +117,8 @@ export function SettingsPage() {
           <div className="flex-1 min-w-[200px] grid gap-1.5">
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <strong className="text-[22px] font-black leading-tight">{displayName}</strong>
-              <span className="pg-chip" data-tone="red">{t.profile.levelBadge}</span>
-              <span className="pg-chip">{t.profile.localBadge}</span>
+              <Tag tone="red">{t.profile.levelBadge}</Tag>
+              <Tag tone="paper">{t.profile.localBadge}</Tag>
             </p>
             <p className={`text-(--color-text-secondary) ${isAuthenticated ? 'truncate' : ''}`}>{isAuthenticated && user?.email ? user.email : t.profile.localOnly}</p>
           </div>
@@ -128,9 +129,9 @@ export function SettingsPage() {
               {t.profile.signIn}
             </Link>
           )}
-        </section>
+        </Sheet>
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-11 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-12">
+        <div className="k-pair">
           <Section title={t.study.title}>
             <div className="grid gap-2.5">
               <div className="flex justify-between items-baseline">
@@ -258,7 +259,7 @@ export function SettingsPage() {
             </Section>
           )}
         </div>
-      </div>
+      </Surface>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { MaterialIcon } from '../ui/MaterialIcon';
 import { useStrings } from '../../contexts/LocaleContext';
-import type { ModeRow } from './ModeList';
+import type { ModeRow } from './modes';
 
 interface ModeSwitchProps<Id extends string> {
   modes: Pick<ModeRow<Id>, 'id' | 'icon' | 'title'>[];

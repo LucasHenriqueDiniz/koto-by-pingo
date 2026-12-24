@@ -20,14 +20,14 @@ it yet follow the notebook described here.
 - **Building blocks**, as classes in `src/index.css`:
   - the page: `pg-btn` (a key with a thick edge: `pg-btn-primary`, `-success`, `-small`, `-xl`, `-block`), `pg-link`,
     `pg-key` (one icon), `pg-ruled` (a list ruled like the page), `pg-chip`, `pg-fold`, `pg-skeleton`, and the type
-    `pg-h1`, `pg-h2`, `pg-section-title`, `pg-lead`. There is no card: a section is open on the page, with a line
-    over or under it, and its numbers go in a `<Figures>`;
+    `pg-h1`, `pg-h2`, `pg-section-title`, `pg-lead`. What they lie on, and how they look there, is the art standard's
+    ([art-standard.md](art-standard.md));
   - the notebook, `nb-*`: `nb-cell` and `nb-square` (a kana in its square, `data-state` new, learning, weak or
-    mastered), `nb-table`, `nb-strip`, `nb-card` (the path's stamp card), `nb-paper` (the square to write in), `nb-sheet`
+    mastered), `nb-table`, `nb-strip`, `nb-paper` (the square to write in), `nb-sheet`
     (the reading sheet), `nb-word`, `nb-stamp`, `nb-index` (a list of places beside a text), `nb-choice` (one way to
-    choose), `nb-cover` (a guide's cover). Their components are in `components/notebook/`. The stamp goes in the
+    choose). Their components are in `components/notebook/`. The stamp goes in the
     margin of a square, never over the kana;
-  - what moves by itself (the squares that write themselves, the board and the answer sheet in a header, the kana
+  - what moves by itself (the squares that write themselves, the board on the sign-in page, the kana
     leaving the footer's notebook) goes through `hooks/usePassiveLoop.ts`: only on screen, a set number of times and
     never with reduced motion. One to a page.
 - **Practice screens:** `nb-ask` (the kana or the word on squared paper, its reading to fill in, and the answers

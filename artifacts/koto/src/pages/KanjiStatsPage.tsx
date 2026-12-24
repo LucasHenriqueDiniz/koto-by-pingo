@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { kanji } from '../data/kanji';
 import { getKanjiCharacterStats, getKanjiStats, getKanjiLevelStats, getWeakKanji, resetKanjiProgress } from '../services/progress/progress.local';
 import { useKanjiMarks } from '../hooks/useKanjiMarks';
+import { PageTop, Surface } from '../components/kit';
 import { KanjiSubNav } from '../components/kanji/KanjiSubNav';
 import { KanjiStrip } from '../components/notebook/KanjiTable';
 import { ResetRow, StatsBody } from '../components/progress/StatsBody';
-import { PageHeader } from '../components/ui/PageHeader';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
@@ -34,20 +34,21 @@ export function KanjiStatsPage() {
   const marks = useKanjiMarks(weak);
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={copy.title}
-        description={copy.description}
+        lead={copy.description}
         crumbs={[
           { label: strings.common.nav.home, href: '/' },
           { label: strings.common.nav.kanji, href: '/kanji' },
           { label: strings.kanji.subNav.stats },
         ]}
+        pose="laptop"
       />
 
       <KanjiSubNav />
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
+      <Surface on="cloth" last>
         <StatsBody
           figures={[
             { value: stats.total, label: copy.total },
@@ -80,7 +81,7 @@ export function KanjiStatsPage() {
           testIdPrefix="reset-kanji-progress"
         />
         <EndOfPageAd />
-      </div>
+      </Surface>
     </div>
   );
 }

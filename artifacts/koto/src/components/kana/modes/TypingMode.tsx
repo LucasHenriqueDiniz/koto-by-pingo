@@ -61,7 +61,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
         outcome={outcome}
         data-testid="kana-character-display"
       >
-        <div className="grid gap-3">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
           <label htmlFor="kana-typing-input" className="pg-options-legend">{t.typing.prompt}</label>
           <div className="pg-field">
             <MaterialIcon name="keyboard" size={22} className="text-(--color-text-secondary) flex-shrink-0" />

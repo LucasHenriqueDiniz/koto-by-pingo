@@ -1,7 +1,6 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useParams } from 'wouter';
-import { PageHeader } from '../components/ui/PageHeader';
-import { Figures } from '../components/ui/Figures';
+import { NumberNotes, PageTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
 import { SessionBar } from '../components/practice/SessionBar';
@@ -130,9 +129,10 @@ function StudyFrame({
   useRegisterActiveSession(true, { focus: true });
 
   return (
-    <div>
+    <div className="k-page k-session">
       <SessionBar exit={{ onClick: onQuit }} progress={progress} />
       <PracticeLayout
+        paper
         aside={
           <>
             <SessionCard heading={title} label={t.count(progress.current, progress.total)} progress={progress}>
@@ -312,9 +312,13 @@ export function JlptStudyPage() {
 
   if (!level || !summary) {
     return (
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 py-16 text-center grid gap-3 justify-items-center">
-        <h1 className="pg-h2">{strings.list.notFoundTitle}</h1>
-        <p className="pg-lead">{strings.list.notFoundBody}</p>
+      <div className="k-page">
+        <Surface on="wood" last>
+          <Sheet className="k-lost">
+            <h1 className="pg-h2">{strings.list.notFoundTitle}</h1>
+            <p className="pg-lead">{strings.list.notFoundBody}</p>
+          </Sheet>
+        </Surface>
       </div>
     );
   }
@@ -342,17 +346,17 @@ export function JlptStudyPage() {
   let body: ReactNode;
   if (!data) {
     body = failed ? (
-      <div className="py-12 text-center grid gap-3 justify-items-center">
+      <Sheet className="py-12 text-center grid gap-3 justify-items-center">
         <p className="text-(--color-text-secondary)">{strings.list.loadError}</p>
         <button type="button" onClick={retry} className="pg-btn">
           {strings.list.retry}
         </button>
-      </div>
+      </Sheet>
     ) : (
-      <div role="status" aria-label={strings.list.loading} className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+      <Sheet role="status" aria-label={strings.list.loading} className="grid gap-6 lg:grid-cols-2 lg:gap-16">
         <div className="grid gap-5"><span className="pg-skeleton h-9 w-1/2" /><span className="pg-skeleton h-9" /><span className="pg-skeleton h-14 w-3/5" /></div>
         <span className="pg-skeleton h-48" />
-      </div>
+      </Sheet>
     );
   } else if (phase.kind === 'show') {
     return (
@@ -377,7 +381,7 @@ export function JlptStudyPage() {
     );
   } else if (phase.kind === 'done') {
     body = (
-      <section className="grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-9 items-center" data-testid="study-done">
+      <Sheet as="section" tape="gold" className="grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-9 items-center" data-testid="study-done">
         <Sticker pose="celebrate" className="w-36 lg:w-48 h-auto max-sm:mx-auto" />
         <div className="grid gap-3 justify-items-start">
           <h2 className="pg-h2">{t.doneTitle}</h2>
@@ -388,14 +392,14 @@ export function JlptStudyPage() {
             {t.again}
           </button>
         </div>
-      </section>
+      </Sheet>
     );
   } else {
     const boxes = boxCounts(cards, ids);
     const fullest = Math.max(1, ...boxes);
     body = (
-      <div className="grid gap-11 lg:grid-cols-2 lg:gap-16 items-start">
-        <section className="grid gap-6" aria-labelledby="study-deck-title">
+      <div className="k-pair items-start">
+        <Sheet as="section" tape="red" className="grid gap-6" aria-labelledby="study-deck-title">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="study-deck-title" className="pg-section-title">{t.decks[deck]}</h2>
             <div role="tablist" className="flex gap-2">
@@ -415,7 +419,7 @@ export function JlptStudyPage() {
             </div>
           </div>
 
-          <Figures
+          <NumberNotes
             items={[
               { value: stats.learned, label: t.stats.learned },
               { value: stats.started, label: t.stats.started },
@@ -447,9 +451,9 @@ export function JlptStudyPage() {
               <p className="text-(--color-text-secondary) self-center">{t.allStarted}</p>
             )}
           </div>
-        </section>
+        </Sheet>
 
-        <section className="grid gap-4" aria-labelledby="study-boxes">
+        <Sheet as="section" tape="blue" className="grid gap-4" aria-labelledby="study-boxes">
           <h2 id="study-boxes" className="pg-section-title">{t.boxesTitle}</h2>
           <ol className="nb-table" style={{ '--cols': boxes.length } as CSSProperties}>
             {boxes.map((count, i) => (
@@ -466,28 +470,29 @@ export function JlptStudyPage() {
           </ol>
           <p className="leading-relaxed">{t.howItWorks}</p>
           <p className="text-(--color-text-secondary)">{t.localOnly}</p>
-        </section>
+        </Sheet>
       </div>
     );
   }
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={t.title(label)}
-        description={t.description}
+        lead={t.description}
         crumbs={[
           { label: allStrings.common.nav.home, href: '/' },
           { label: allStrings.common.nav.vocabulary, href: '/vocabulario' },
           { label: `JLPT ${label}`, href: `/vocabulario/jlpt/${level}` },
           { label: strings.list.studyLink },
         ]}
+        pose="happy"
       />
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
+      <Surface on="floor" last>
         {body}
-        <Link href={`/vocabulario/jlpt/${level}`} className="pg-link justify-self-start">{t.backToList(label)}</Link>
-        <JlptDataCredit />
-      </div>
+        <Link href={`/vocabulario/jlpt/${level}`} className="pg-btn">{t.backToList(label)}</Link>
+        <Sheet className="w-fit!"><JlptDataCredit /></Sheet>
+      </Surface>
     </div>
   );
 }

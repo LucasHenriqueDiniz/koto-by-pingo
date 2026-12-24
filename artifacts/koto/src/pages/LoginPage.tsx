@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
+import { Surface } from '../components/kit';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { APP_NAME } from '../constants/brand';
 import { BrandLogo } from '../components/layout/BrandLogo';
@@ -31,7 +32,7 @@ export function LoginPage() {
   }, [isAuthenticated, setLocation]);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="k-page k-login min-h-screen flex flex-col">
       {/* No app shell here: a bar with the way back and the brand, as on the family's sign-in. */}
       <div className="border-b border-pg-line-2 bg-[var(--pg-bar)]">
         <div className="max-w-6xl mx-auto h-16 px-[var(--pg-gutter)] lg:px-10 flex items-center justify-between gap-4">
@@ -44,34 +45,36 @@ export function LoginPage() {
         </div>
       </div>
 
-      <div className="flex-1 max-w-6xl w-full mx-auto px-[var(--pg-gutter)] lg:px-10 py-8 lg:py-14 grid lg:grid-cols-[minmax(0,1fr)_440px] gap-8 lg:gap-16 items-center">
-        {/* Pingo at his board, and what an account adds. */}
-        <div>
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 border-b border-pg-line-2">
-            <p className="pb-5 text-[clamp(26px,4vw,46px)] font-black leading-[1.1] tracking-tight text-balance">
-              {t.heroLine1}
-              <br />
-              {t.heroLine2}
-            </p>
-            <BoardScene className="w-28 lg:w-52" />
+      <Surface on="wall" className="flex-1">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_440px] gap-8 lg:gap-16 items-center">
+          {/* Pingo at his board, and what an account adds. */}
+          <div>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+              <p className="pn pb-5 text-[clamp(28px,4.2vw,50px)] leading-[1.06] text-balance">
+                {t.heroLine1}
+                <br />
+                {t.heroLine2}
+              </p>
+              <BoardScene className="w-28 lg:w-52" />
+            </div>
+            <p className="pt-5 max-w-[44ch] text-lg">{t.heroSubtitle}</p>
+            <ul className="mt-6 max-w-md max-lg:hidden">
+              {features.map(f => (
+                <li key={f.id} className="flex items-center gap-4 py-3 text-[17px]">
+                  <MaterialIcon name={f.icon} size={26} className="text-[#ffc83a]" />
+                  {t.features[f.id]}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="pg-lead pt-5 max-w-[44ch]">{t.heroSubtitle}</p>
-          <ul className="mt-6 max-w-md max-lg:hidden">
-            {features.map(f => (
-              <li key={f.id} className="flex items-center gap-4 py-3 text-[17px]">
-                <MaterialIcon name={f.icon} size={26} className="text-pg-red-ink" />
-                {t.features[f.id]}
-              </li>
-            ))}
-          </ul>
-        </div>
 
-        {/* The account's form (Clerk on the web). */}
-        <div className="w-full max-w-md mx-auto grid gap-4 justify-items-center">
-          <accounts.SignInForm />
-          <p className="text-[15px] text-(--color-text-secondary) text-center max-w-xs">{t.optionalNote}</p>
+          {/* The account's form (Clerk on the web). */}
+          <div className="w-full max-w-md mx-auto grid gap-4 justify-items-center">
+            <accounts.SignInForm />
+            <p className="text-[15px] text-center max-w-xs">{t.optionalNote}</p>
+          </div>
         </div>
-      </div>
+      </Surface>
     </div>
   );
 }

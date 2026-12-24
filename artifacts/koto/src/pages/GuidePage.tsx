@@ -1,10 +1,10 @@
 import { Link, useParams } from 'wouter';
+import { PageTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { formatGuideDate, getGuideBySlug } from '../data/guides';
 import type { GuideBlock } from '../types/guides';
-import { PageHeader } from '../components/ui/PageHeader';
 import { Sticker } from '../components/practice/Sticker';
 import { useStrings } from '../contexts/LocaleContext';
 import { sectionId } from '../utils/sectionId';
@@ -69,89 +69,94 @@ export function GuidePage() {
 
   if (!guide) {
     return (
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10">
-        <div className="pg-empty">
-          <Sticker pose="crying" eager className="w-36 h-auto" />
-          <h1 className="pg-h2">Guia não encontrado</h1>
-          <p className="pg-lead">Verifique o link ou escolha um dos guias disponíveis.</p>
-          <Link href="/guias" className="pg-btn pg-btn-primary">
-            <MaterialIcon name="arrow_back" size={20} />
-            Ver guias
-          </Link>
-        </div>
+      <div className="k-page">
+        <Surface on="wood" last>
+          <Sheet className="k-lost">
+            <Sticker pose="crying" eager className="w-36 h-auto" />
+            <h1 className="pg-h2">Guia não encontrado</h1>
+            <p className="pg-lead">Verifique o link ou escolha um dos guias disponíveis.</p>
+            <Link href="/guias" className="pg-btn pg-btn-primary">
+              <MaterialIcon name="arrow_back" size={20} />
+              Ver guias
+            </Link>
+          </Sheet>
+        </Surface>
       </div>
     );
   }
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={guide.title}
-        description={`Atualizado em ${formatGuideDate(guide.updatedAt)}`}
+        lead={`Atualizado em ${formatGuideDate(guide.updatedAt)}`}
         crumbs={[{ label: t.common.nav.home, href: '/' }, { label: 'Guias', href: '/guias' }, { label: guide.title }]}
+        pose="writing"
       />
       {/* TODO(audit B1): author byline. /sobre names who makes the site, but a byline says who wrote
           or checked this guide, so no name goes here until the owner has read it and signs it. */}
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-hub">
-        <article className="pg-hub-main">
-          <div className="pg-prose lg:text-[18.5px] max-w-[74ch]">
-            {guide.intro.map(paragraph => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            {guide.sections.map(section => (
-              <section key={section.heading} id={sectionId(section.heading)} className="mt-[1.9em] grid gap-4 scroll-mt-[calc(var(--app-header-h)+16px)]">
-                <h2 className="mt-0!">{section.heading}</h2>
-                {section.blocks.map((block, index) => (
-                  <Block key={index} block={block} />
-                ))}
-              </section>
-            ))}
-          </div>
-
-          <EndOfPageAd />
-        </article>
-
-        <aside className="pg-hub-rail lg:gap-9! lg:max-h-[calc(100vh-var(--app-header-h)-48px)] lg:overflow-y-auto [scrollbar-width:thin]">
-          <nav className="max-lg:hidden grid gap-3" aria-labelledby="guide-toc">
-            <h2 id="guide-toc" className="text-[17px]! tracking-normal!">{t.common.editorial.tocLabel}</h2>
-            <ol className="nb-index max-h-none!" data-plain>
+      <Surface on="floor" last>
+        <div className="k-lesson">
+          <article className="k-lesson-main">
+            <Sheet className="pg-prose lg:text-[18.5px]">
+              {guide.intro.map(paragraph => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
               {guide.sections.map(section => (
-                <li key={section.heading}><a href={`#${sectionId(section.heading)}`}>{section.heading}</a></li>
+                <section key={section.heading} id={sectionId(section.heading)} className="mt-[1.9em] grid gap-4 scroll-mt-[calc(var(--app-header-h)+16px)]">
+                  <h2 className="mt-0!">{section.heading}</h2>
+                  {section.blocks.map((block, index) => (
+                    <Block key={index} block={block} />
+                  ))}
+                </section>
               ))}
-            </ol>
-          </nav>
+            </Sheet>
 
-          <section className="grid gap-3" aria-labelledby="guide-practice">
-            <h2 id="guide-practice" className="text-[17px]! tracking-normal!">Pratique no Pingo Japonês</h2>
-            <ul className="pg-ruled">
-              {guide.practice.map(link => (
-                <li key={link.href}>
-                  <Link href={link.href} className="flex items-center justify-between gap-3 min-h-[52px] py-2 font-bold leading-snug hover:bg-pg-ice">
-                    {link.label}
-                    <MaterialIcon name="arrow_forward" size={20} className="text-pg-red-ink flex-shrink-0" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+            <EndOfPageAd />
+          </article>
 
-          {guide.sources.length > 0 && (
-            <section className="grid gap-3" aria-labelledby="guide-sources">
-              <h2 id="guide-sources" className="text-[17px]! tracking-normal!">Fontes</h2>
-              <ul className="grid text-[15px] leading-snug">
-                {guide.sources.map(source => (
-                  <li key={source.href}>
-                    <a href={source.href} target="_blank" rel="noopener noreferrer" className="inline-block py-3 text-(--color-text-secondary) underline decoration-pg-line-2 underline-offset-4 hover:text-foreground hover:decoration-pg-red">
-                      {source.label}
-                    </a>
+          <aside className="k-lesson-rail">
+            <Sheet as="nav" className="max-lg:hidden grid gap-3" aria-labelledby="guide-toc">
+              <h2 id="guide-toc" className="text-[17px]! tracking-normal!">{t.common.editorial.tocLabel}</h2>
+              <ol className="nb-index max-h-none!" data-plain>
+                {guide.sections.map(section => (
+                  <li key={section.heading}><a href={`#${sectionId(section.heading)}`}>{section.heading}</a></li>
+                ))}
+              </ol>
+            </Sheet>
+
+            <Sheet as="section" tint="sun" tape="red" className="grid gap-3" aria-labelledby="guide-practice">
+              <h2 id="guide-practice" className="text-[17px]! tracking-normal!">Pratique no Pingo Japonês</h2>
+              <ul className="pg-ruled">
+                {guide.practice.map(link => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="flex items-center justify-between gap-3 min-h-[52px] py-2 font-bold leading-snug hover:bg-pg-ice">
+                      {link.label}
+                      <MaterialIcon name="arrow_forward" size={20} className="text-pg-red-ink flex-shrink-0" />
+                    </Link>
                   </li>
                 ))}
               </ul>
-            </section>
-          )}
-        </aside>
-      </div>
+            </Sheet>
+
+            {guide.sources.length > 0 && (
+              <Sheet as="section" className="grid gap-3" aria-labelledby="guide-sources">
+                <h2 id="guide-sources" className="text-[17px]! tracking-normal!">Fontes</h2>
+                <ul className="grid text-[15px] leading-snug">
+                  {guide.sources.map(source => (
+                    <li key={source.href}>
+                      <a href={source.href} target="_blank" rel="noopener noreferrer" className="inline-block py-3 text-(--color-text-secondary) underline decoration-pg-line-2 underline-offset-4 hover:text-foreground hover:decoration-pg-red">
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Sheet>
+            )}
+          </aside>
+        </div>
+      </Surface>
     </div>
   );
 }

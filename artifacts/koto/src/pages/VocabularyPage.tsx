@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
+import { Head, ModeNotes, NumberNotes, PageTop, Surface } from '../components/kit';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { vocabulary, categories, categoryLabel } from '../data/vocabulary';
 import type { VocabularyTrainingMode } from '../types/vocabulary';
@@ -6,12 +7,8 @@ import { FlashcardMode } from '../components/vocabulary/FlashcardMode';
 import { WordSelectionMode } from '../components/vocabulary/WordSelectionMode';
 import { MatchingPairsMode } from '../components/vocabulary/MatchingPairsMode';
 import { TranslationQuizMode } from '../components/vocabulary/TranslationQuizMode';
-import { PageHeader } from '../components/ui/PageHeader';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { JlptListLinks } from '../components/content/JlptListLinks';
-import { BoardScene } from '../components/notebook/HeaderScenes';
-import { ModeList } from '../components/practice/ModeList';
-import { Figures } from '../components/ui/Figures';
 import { Switch } from '../components/ui/switch';
 import { ModeSwitch } from '../components/practice/ModeSwitch';
 import { SessionBar } from '../components/practice/SessionBar';
@@ -176,7 +173,7 @@ export function VocabularyPage() {
 
   if (inMode) {
     return (
-      <div>
+      <div className="k-page k-session">
         <SessionBar
           exit={{ onClick: () => setInMode(false) }}
           title={scopeLabel}
@@ -188,6 +185,7 @@ export function VocabularyPage() {
           }
         />
         <PracticeLayout
+          paper
           aside={
             <>
               <SessionCard heading={scopeLabel} label={train.wordCount(words.length)}>
@@ -235,16 +233,17 @@ export function VocabularyPage() {
   }
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={train.title}
-        description={train.description}
+        lead={train.description}
         crumbs={[
           { label: strings.common.nav.home, href: '/' },
           { label: strings.common.nav.vocabulary, href: '/vocabulario' },
           { label: strings.common.nav.vocabularyTraining },
         ]}
-        scene={<BoardScene />}
+        pose="showing"
+        board="ね"
       >
         <button
           type="button"
@@ -255,10 +254,10 @@ export function VocabularyPage() {
           <MaterialIcon name="tune" size={20} />
           {train.settings}
         </button>
-      </PageHeader>
+      </PageTop>
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
-        <Figures
+      <Surface on="cloth" labelledBy="vocab-modes">
+        <NumberNotes
           items={[
             { value: words.length, label: train.stats.available },
             { value: stats.weak, label: train.stats.weak },
@@ -266,18 +265,18 @@ export function VocabularyPage() {
           ]}
         />
 
-        <section aria-labelledby="vocab-modes" className="grid gap-4">
-          <h2 id="vocab-modes" className="pg-section-title">{train.modesTitle}</h2>
-          <ModeList
-            modes={MODE_CARDS.map(({ value, icon }) => ({ id: value, icon, title: train.modes[value].title, description: train.modes[value].desc }))}
-            onStart={startMode}
-            testIdPrefix="vocab-mode"
-          />
-        </section>
+        <Head id="vocab-modes" title={train.modesTitle} />
+        <ModeNotes
+          modes={MODE_CARDS.map(({ value, icon }) => ({ id: value, icon, title: train.modes[value].title, description: train.modes[value].desc }))}
+          onStart={startMode}
+          testIdPrefix="vocab-mode"
+        />
+      </Surface>
 
+      <Surface on="wall" labelledBy="jlpt-lists" last>
         <JlptListLinks />
         <EndOfPageAd />
-      </div>
+      </Surface>
 
       {configSheet}
     </div>

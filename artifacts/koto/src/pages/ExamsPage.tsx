@@ -1,9 +1,9 @@
 import { Link } from 'wouter';
 import { countQuestions, mockExams } from '../data/mockExams';
 import type { Section } from '../types/exams';
-import { AnswerSheetScene } from '../components/notebook/HeaderScenes';
-import { Figures } from '../components/ui/Figures';
-import { PageHeader } from '../components/ui/PageHeader';
+import type { PathLevelId } from '../types/path';
+import { Head, NumberNotes, PageTop, PlaceBadge, Sheet, Surface, Tag } from '../components/kit';
+import { PLACES } from '../components/path/places';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { EndOfPageAd } from '../components/ads/AdSlot';
 import { usePageSEO } from '../hooks/usePageSEO';
@@ -43,68 +43,63 @@ export function ExamsPage() {
   const currentLevel = examLevels[0]?.level ?? 'N5';
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title={hub.title}
-        description={hub.description}
+        lead={hub.description}
         crumbs={[{ label: t.common.nav.home, href: '/' }, { label: hub.title }]}
-        scene={<AnswerSheetScene />}
+        pose="writing"
       >
-        <span className="pg-chip" data-tone="red">{t.exams.unofficial}</span>
-        <span className="pg-chip">{hub.inspired}</span>
-      </PageHeader>
+        <Tag tone="red">{t.exams.unofficial}</Tag>
+        <Tag tone="paper">{hub.inspired}</Tag>
+      </PageTop>
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-6 lg:pt-9 pb-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:gap-16">
-        <section aria-labelledby="exams-choose" className="grid gap-4">
-          <h2 id="exams-choose" className="pg-section-title">{hub.chooseTitle}</h2>
-          <ul className="pg-ruled">
-            {examLevels.map(exam => {
-              const questionCount = countQuestions(exam);
-              return (
-                <li key={exam.id} className="nb-exam" data-testid={`exam-level-${exam.level}`}>
-                  <div className="nb-exam-level">
-                    <span className="font-hand text-[44px] lg:text-[52px] leading-none text-pg-red-ink">{exam.level}</span>
-                    <span className="text-(--color-text-secondary)">{t.exams.levelNames[exam.level]}</span>
-                  </div>
-                  <ul className="nb-exam-sections">
-                    {exam.sections.map(section => (
-                      <li key={section.id}>
-                        <MaterialIcon name={SECTION_ICONS[section.type]} size={20} />
-                        <span>{section.title[locale]}</span>
-                        <span className="text-(--color-text-secondary) tabular-nums whitespace-nowrap">{section.timeLimitMinutes ?? '—'}{hub.minutesUnit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="nb-exam-total">
-                    <strong>{exam.estimatedMinutes}{hub.totalMinutesUnit}</strong>
-                    <span className="text-(--color-text-secondary)">{questionCount}{t.exams.questionsUnit(questionCount)}</span>
-                  </p>
-                  <Link href={`/simulados/${exam.slug}`} className={`pg-btn ${exam.level === currentLevel ? 'pg-btn-primary' : ''}`} aria-label={`${hub.startNow}: ${exam.title[locale]}`}>
-                    {hub.startNow}
-                    <MaterialIcon name="arrow_forward" size={20} />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+      <Surface on="wood" labelledBy="exams-choose">
+        <Head id="exams-choose" title={hub.chooseTitle} />
+        <ul className="k-exams">
+          {examLevels.map(exam => {
+            const questionCount = countQuestions(exam);
+            return (
+              <Sheet as="li" key={exam.id} className="nb-exam" data-testid={`exam-level-${exam.level}`}>
+                <div className="nb-exam-level">
+                  <PlaceBadge place={PLACES[exam.level.toLowerCase() as PathLevelId].art}>{exam.level}</PlaceBadge>
+                  <span className="text-(--color-text-secondary)">{t.exams.levelNames[exam.level]}</span>
+                </div>
+                <ul className="nb-exam-sections">
+                  {exam.sections.map(section => (
+                    <li key={section.id}>
+                      <MaterialIcon name={SECTION_ICONS[section.type]} size={20} />
+                      <span>{section.title[locale]}</span>
+                      <span className="text-(--color-text-secondary) tabular-nums whitespace-nowrap">{section.timeLimitMinutes ?? '—'}{hub.minutesUnit}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="nb-exam-total">
+                  <strong>{exam.estimatedMinutes}{hub.totalMinutesUnit}</strong>
+                  <span className="text-(--color-text-secondary)">{questionCount}{t.exams.questionsUnit(questionCount)}</span>
+                </p>
+                <Link href={`/simulados/${exam.slug}`} className={`pg-btn ${exam.level === currentLevel ? 'pg-btn-primary' : ''}`} aria-label={`${hub.startNow}: ${exam.title[locale]}`}>
+                  {hub.startNow}
+                  <MaterialIcon name="arrow_forward" size={20} />
+                </Link>
+              </Sheet>
+            );
+          })}
+        </ul>
+      </Surface>
 
-        <section className="grid gap-4 lg:grid-cols-2 lg:gap-16 lg:items-center" aria-labelledby="exams-progress">
-          <div className="grid gap-4">
-            <h2 id="exams-progress" className="pg-section-title">{hub.heroTitle}</h2>
-            <Figures
-              items={[
-                { value: attempts.length, label: hub.examsTaken },
-                { value: `${avgScore}%`, label: hub.averageScore },
-                { value: currentLevel, label: hub.currentLevel },
-              ]}
-            />
-          </div>
-          <p className="text-(--color-text-secondary) leading-relaxed">{hub.heroText}</p>
-        </section>
+      <Surface on="cloth" labelledBy="exams-progress">
+        <Head id="exams-progress" title={hub.heroTitle}>{hub.heroText}</Head>
+        <NumberNotes
+          items={[
+            { value: attempts.length, label: hub.examsTaken },
+            { value: `${avgScore}%`, label: hub.averageScore },
+            { value: currentLevel, label: hub.currentLevel },
+          ]}
+        />
 
         {sorted.length > 0 && (
-          <section aria-labelledby="exams-history" className="grid grid-cols-[minmax(0,1fr)] gap-4">
+          <Sheet as="section" aria-labelledby="exams-history" className="grid grid-cols-[minmax(0,1fr)] gap-4">
             <h2 id="exams-history" className="pg-section-title">{hub.historyTitle}</h2>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[520px] text-left">
@@ -138,12 +133,14 @@ export function ExamsPage() {
                 </tbody>
               </table>
             </div>
-          </section>
+          </Sheet>
         )}
+      </Surface>
 
-        <HubGuide guide={HUB_GUIDES.exams} />
+      <Surface on="wood" last>
+        {locale === 'pt-BR' && <Sheet className="k-guide"><HubGuide guide={HUB_GUIDES.exams} /></Sheet>}
         <EndOfPageAd />
-      </div>
+      </Surface>
     </div>
   );
 }

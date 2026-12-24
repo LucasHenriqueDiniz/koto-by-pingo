@@ -1,7 +1,6 @@
 import { Link } from 'wouter';
-import { PageHeader } from '../components/ui/PageHeader';
+import { PageTop, SewnBook, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
-import { BoardScene } from '../components/notebook/HeaderScenes';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { formatGuideDate, guides } from '../data/guides';
 import { useStrings } from '../contexts/LocaleContext';
@@ -13,8 +12,8 @@ const COVERS: Record<string, string> = {
   'jlpt-n5-como-funciona': 'N5',
 };
 
-/** "To read", and what two of the guides are about. */
-const BOARD = ['よむ', 'ら', 'カ'];
+/** The covers, one after the other. */
+const SHELF = ['blue', 'red', 'green'] as const;
 
 export function GuidesPage() {
   const t = useStrings();
@@ -24,41 +23,39 @@ export function GuidesPage() {
   );
 
   return (
-    <div>
-      <PageHeader
+    <div className="k-page">
+      <PageTop
         title="Guias"
-        description="Leituras curtas para entender o que você treina no Pingo Japonês."
+        lead="Leituras curtas para entender o que você treina no Pingo Japonês."
         crumbs={[{ label: t.common.nav.home, href: '/' }, { label: 'Guias' }]}
-        scene={<BoardScene words={BOARD} />}
+        pose="showing"
+        board="よ"
       />
 
-      <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pg-page">
-        <p className="pg-lead max-w-[84ch]">
-          Os treinos ensinam pela repetição; os guias explicam o porquê. Cada um parte de uma dúvida comum de quem fala
-          português e aponta para o treino do Pingo Japonês que pratica aquele ponto.
-        </p>
+      <Surface on="wood" last>
+        <div className="k-head">
+          <p>
+            Os treinos ensinam pela repetição; os guias explicam o porquê. Cada um parte de uma dúvida comum de quem fala
+            português e aponta para o treino do Pingo Japonês que pratica aquele ponto.
+          </p>
+        </div>
 
-        <div className="grid gap-9 md:grid-cols-3 md:gap-8 lg:gap-12">
-          {guides.map(guide => (
-            <Link
+        <div className="k-shelf">
+          {guides.map((guide, i) => (
+            <SewnBook
               key={guide.slug}
               href={`/guias/${guide.slug}`}
-              className="group grid grid-cols-[104px_minmax(0,1fr)] md:grid-cols-1 gap-x-5 gap-y-2.5 md:gap-y-3 content-start"
-              data-testid={`guide-card-${guide.slug}`}
-            >
-              <span className="nb-cover max-md:row-span-2 md:mb-2" aria-hidden="true"><span lang="ja">{COVERS[guide.slug] ?? '本'}</span></span>
-              <h2 className="text-xl leading-snug max-md:self-end group-hover:underline decoration-pg-red decoration-2 underline-offset-4">{guide.title}</h2>
-              <p className="max-md:order-1 max-md:col-span-2 text-(--color-text-secondary) leading-relaxed">{guide.summary}</p>
-              <div className="flex flex-wrap items-center justify-between gap-x-3 content-start text-[15px] text-(--color-text-secondary)">
-                <span>Atualizado em {formatGuideDate(guide.updatedAt)}</span>
-                <span className="flex items-center gap-1 font-bold text-foreground">
-                  Ler <MaterialIcon name="arrow_forward" size={18} className="text-pg-red-ink transition-transform group-hover:translate-x-1" />
-                </span>
-              </div>
-            </Link>
+              cover={SHELF[i % SHELF.length]}
+              heading
+              title={guide.title}
+              text={guide.summary}
+              note={`Atualizado em ${formatGuideDate(guide.updatedAt)}`}
+              slip={[COVERS[guide.slug] ?? '本']}
+              testId={`guide-card-${guide.slug}`}
+            />
           ))}
         </div>
-      </div>
+      </Surface>
     </div>
   );
 }

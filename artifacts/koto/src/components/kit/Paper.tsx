@@ -32,6 +32,12 @@ export function Sheet<T extends ElementType = 'div'>({ as, tint, ruled, tape, cl
   );
 }
 
+/** The red notebook, open: where a tool of the page is, or a long list. */
+export function Notebook<T extends ElementType = 'div'>({ as, className = '', children, ...rest }: Omit<SheetProps<T>, 'tint' | 'ruled' | 'tape'>) {
+  const Tag: ElementType = as ?? 'div';
+  return <Tag {...rest} className={`k-notebook sc-paper ${className}`}>{children}</Tag>;
+}
+
 /** A strip of paper that unfolds into its answer. */
 export function Strip({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (

@@ -1,5 +1,6 @@
 import { useEffect, type CSSProperties } from 'react';
 import { Link, useParams } from 'wouter';
+import { Sheet, Surface } from '../components/kit';
 import { PlaceEnd } from '../components/path/PlaceEnd';
 import { PlaceRoad } from '../components/path/PlaceRoad';
 import { GoOn, LEVELS, PlacesBar } from '../components/path/PlacesBar';
@@ -27,13 +28,16 @@ export function PathLevelPage() {
 
   if (!level) {
     return (
-      <div className="max-w-md mx-auto px-[var(--pg-gutter)] py-16 text-center grid justify-items-center gap-5">
-        <MaterialIcon name="search_off" size={48} className="text-(--color-text-secondary)" />
-        <h1 className="pg-h2">{t.level.notFoundTitle}</h1>
-        <Link href="/trilha" className="pg-btn pg-btn-primary">
-          <MaterialIcon name="arrow_back" size={18} />
-          {t.level.map}
-        </Link>
+      <div className="k-page">
+        <Surface on="wood" last>
+          <Sheet className="k-lost">
+            <h1 className="pg-h2">{t.level.notFoundTitle}</h1>
+            <Link href="/trilha" className="pg-btn pg-btn-primary">
+              <MaterialIcon name="arrow_back" size={18} />
+              {t.level.map}
+            </Link>
+          </Sheet>
+        </Surface>
       </div>
     );
   }
