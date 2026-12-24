@@ -135,7 +135,10 @@
   .pl { isolation: isolate; }
   .pl-view { --high: clamp(214px, 58cqw, 330px); position: relative; padding-bottom: 14px; background: var(--land); }
   .pl-vista { position: relative; height: var(--high); overflow: hidden; }
-  .pl-far, .pl-near { position: absolute; inset: 0; background-size: auto 100%; background-position: calc(50cqw - var(--high) * 2.174) 0; }
+  .pl-vista { --pan: calc(50cqw - var(--high) * 2.174); }
+  .pl-far, .pl-near { position: absolute; inset: 0; background-size: auto 100%; background-position: var(--pan) 0; }
+  /* Light on the water of a panorama, in the drawing's own units: 460 from top to bottom. */
+  .pl-shine { --u: calc(var(--high) / 460); position: absolute; top: calc(var(--y) * var(--u)); left: calc(var(--pan) + var(--x) * var(--u)); width: calc(var(--w) * var(--u)); aspect-ratio: 64 / 14; animation: life-ripple 5s calc(var(--i) * -1.7s) ease-in-out infinite; }
   .pl-cloud { position: absolute; top: 9%; left: 0; width: 190px; height: 61px; animation: mp-cloud 80s linear infinite; animation-delay: -22s; }
   .pl-cloud + .pl-cloud { top: 26%; width: 130px; height: 42px; animation-duration: 115s; animation-delay: -84s; }
   .pl-back { position: absolute; z-index: 4; top: 12px; left: 12px; }
@@ -180,27 +183,50 @@
   .pl-party i:nth-child(3n) { background: #ffc83a; }
   .pl-party i:nth-child(3n + 1) { background: #6db6f0; }
 
+  /* ---------- the end of a place: the next one comes into view ---------- */
+  main:has(.pe) + footer { margin-top: 0 !important; }
+  main:has(.pe) + footer > div:first-child { display: none; }
   /* Over the ground, and over the leaves in the air. */
-  .pl-after { z-index: 6; }
-  .pl-others { display: grid; gap: 14px; }
-  .pl-other { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border: 4px solid var(--sc-ink); border-radius: 18px; background: var(--sc-paper); box-shadow: 0 5px 0 var(--sc-ink); color: #141829; }
-  .pl-other-mark { width: 100%; aspect-ratio: 300 / 236; }
-  .pl-other small { display: block; font-size: 15px; font-weight: 500; }
-  .pl-other strong { display: block; font-size: 23px; line-height: 1.1; }
-  .pl-other:hover, .pl-other[data-ready] { background: #ffe48a; }
-  .pl-other:active { translate: 0 3px; box-shadow: 0 2px 0 var(--sc-ink); }
-  .pl-other[data-way='previous'] { grid-template-columns: 76px minmax(0, 1fr) auto; }
-  .pl-other[data-way='previous'] strong { font-size: 18px; }
-  .pl-tools { width: fit-content !important; padding-right: 34px; }
+  .pe { position: relative; z-index: 6; border-block: 5px solid var(--sc-ink); background: var(--land); }
+  .pe-view { --high: clamp(230px, 27cqw, 640px); position: relative; height: var(--high); overflow: hidden; content-visibility: auto; contain-intrinsic-height: var(--high); }
+  .pe-view > .art { position: absolute; inset: 0; background-size: auto 100%; background-position: 50% 0; }
+  /* The whole island in the window, and its sea from side to side: 760 of the drawing's units from top to bottom. */
+  .pe[data-top] .pe-view { --high: clamp(29.3cqw, 55.7cqw, 620px); --u: calc(var(--high) / 760); border-bottom: 5px solid var(--sc-ink); }
+  .pe-view > .art.pe-mark { inset: auto; top: calc((var(--y) - 200) * var(--u)); left: calc(50% + (var(--x) - 814) * var(--u)); width: calc(262 * var(--u)); height: calc(206 * var(--u)); background-size: 100% 100%; }
+  .pe-land { display: grid; justify-items: center; gap: 26px; max-width: 1180px; margin: 0 auto; padding: 0 var(--pg-gutter) 54px; }
+  .pe-roads { display: grid; justify-items: center; gap: 30px; width: 100%; }
+  .pe-post { position: relative; z-index: 1; width: min(100%, 620px); margin-top: -26px; padding-bottom: 34px; }
+  /* The two posts the sign is nailed to. */
+  .pe-post::before { content: ''; position: absolute; z-index: -1; top: 40px; bottom: 0; left: 14%; width: 72%; border: 4px solid var(--sc-ink); border-block: 0; background: linear-gradient(90deg, #a9713f 11px, var(--sc-ink) 11px 15px, transparent 15px calc(100% - 15px), var(--sc-ink) calc(100% - 15px) calc(100% - 11px), #a9713f calc(100% - 11px)); }
+  .pe-pingo { position: absolute; z-index: 2; right: 8%; bottom: calc(100% - 7px); width: 92px; }
+  .pe-sign { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px 16px 20px; border: 4px solid var(--sc-ink); border-radius: 18px; background: var(--sc-paper); box-shadow: 0 6px 0 var(--sc-ink); color: #141829; transition: translate 0.12s; }
+  .pe-sign > span > * { display: block; }
+  .pe-sign small { font-size: 15.5px; font-weight: 700; color: #b3141f; }
+  .pe-sign strong { font-size: 27px; line-height: 1.08; text-wrap: balance; }
+  .pe-sign span > span { margin-top: 5px; color: #474c62; font-size: 15.5px; line-height: 1.32; }
+  .pe-sign b { width: fit-content; margin-top: 9px; padding: 1px 12px; border: 3px solid var(--sc-ink); border-radius: 99px; background: #ffc83a; font-size: 14.5px; }
+  .pe-sign > :last-child { display: grid; place-items: center; width: 58px; height: 58px; border: 3px solid var(--sc-ink); border-radius: 50%; background: #e5202c; color: #fff; }
+  .pe-sign:hover, .pe-sign[data-ready] { background: #ffe48a; }
+  .pe-sign:active { translate: 0 4px; box-shadow: 0 2px 0 var(--sc-ink); }
+  .pe-back { display: grid; grid-template-columns: auto 84px minmax(0, auto); align-items: center; gap: 12px; padding: 6px 20px 6px 14px; border: 4px solid var(--sc-ink); border-radius: 18px; background: var(--sc-paper); box-shadow: 0 5px 0 var(--sc-ink); color: #141829; }
+  .pe-back-mark { width: 100%; aspect-ratio: 300 / 236; }
+  .pe-back small { display: block; font-size: 14.5px; font-weight: 500; }
+  .pe-back strong { display: block; font-size: 19px; line-height: 1.12; }
+  .pe-back:hover { background: #ffe48a; }
+  .pe-back:active { translate: 0 3px; box-shadow: 0 2px 0 var(--sc-ink); }
+  :is(.pe-sign, .pe-back):focus-visible { outline: 4px solid var(--sc-ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+  .pe-tools.pe-tools { width: fit-content; max-width: 100%; }
+  .pe-note { max-width: 68ch; }
 
   /* ---------- the button that is always there ---------- */
   .jr-go .pg-btn { justify-content: space-between; border: 3px solid var(--sc-ink); --btn-edge: var(--sc-ink); text-align: left; }
   .jr-go .pg-btn > span:first-child { display: grid; min-width: 0; }
   .jr-go small { overflow: hidden; font-size: 14.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
   .jr-go-bar { display: none; }
-  /* It follows the road and then stays behind on the desk, over nothing. */
+  /* It follows the road and then stays behind: on the desk under the map, or on the last stretch of a place's road. */
   .jr-go-foot { position: sticky; z-index: 15; bottom: calc(var(--app-tabbar-h) + 10px); height: 94px; margin-bottom: -94px; pointer-events: none; }
   .jr-go-foot + .k-on > .k-in { padding-top: 124px; }
+  .jr-go-foot:has(+ .pe) { height: 62px; margin: -76px 0 14px; }
   .jr-go-foot .pg-btn { position: absolute; pointer-events: auto; right: 12px; bottom: 0; left: 12px; min-height: 60px; padding: 7px 18px; border-radius: 18px; font-size: 19px; }
 
   /* ---------- what moves by itself: always a transform or an opacity ---------- */
@@ -222,13 +248,15 @@
   .life-butterfly .art { animation: life-flap 0.34s ease-in-out infinite alternate; }
   .life-dragonfly { width: calc(34 * var(--u)); aspect-ratio: 52 / 34; }
   .life-glint { width: calc(22 * var(--u)); aspect-ratio: 1; animation: life-glint 5.2s ease-in-out infinite; }
+  .life-ripple { width: calc(44 * var(--u)); aspect-ratio: 64 / 14; animation: life-ripple 4.6s ease-in-out infinite; }
+  /* The wind goes over the field: the plants lean, their feet stay in the water. */
+  .life-rice { width: calc(var(--w) * var(--u)); aspect-ratio: 170 / 74; }
+  .life-rice .art { transform-origin: 50% 100%; animation: life-rice 2.8s ease-in-out infinite alternate; }
   .life-smoke { width: calc(20 * var(--u)); aspect-ratio: 1; margin-left: calc(-10 * var(--u)); animation: life-smoke 4.4s ease-out infinite; }
 
   @media (min-width: 700px) {
     .jr-go-foot .pg-btn { right: 18px; left: auto; width: 380px; }
     .life-drift i:nth-child(n + 8) { display: block; }
-    .pl-others { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-    .pl-other[data-way='next'] { grid-column: 1; }
   }
 
   @media (min-width: 1024px) {
@@ -284,7 +312,7 @@
 
     .pl-view { --high: clamp(340px, 30cqw, max(520px, 23.1cqw)); padding: 0; }
     /* As far to the right of the sign as the drawing lets, never past its left end. */
-    .pl-far, .pl-near { background-position-x: min(0px, 70cqw - var(--high) * 2.174); }
+    .pl-vista { --pan: min(0px, 70cqw - var(--high) * 2.174); }
     .pl-back { top: 18px; left: max(28px, calc(50% - 655px)); }
     .pl-still { top: 18px; right: 28px; }
     .jr-sign { position: absolute; bottom: 22px; left: max(28px, calc(50% - 655px)); width: min(600px, 46cqw); margin: 0; padding: 16px 22px 18px; }
@@ -299,23 +327,29 @@
     .pl-name .jr-here { justify-self: center; margin: -22px 0 2px; }
     .pl-gate { width: calc(290 * var(--u)); }
     .life-koi { width: calc(84 * var(--u)); }
+    .life-ripple { width: calc(62 * var(--u)); }
     .life-butterfly { width: calc(34 * var(--u)); }
     .life-dragonfly { width: calc(46 * var(--u)); }
     .life-smoke { width: calc(30 * var(--u)); margin-left: calc(-15 * var(--u)); }
-    .pl-other { grid-template-columns: 168px minmax(0, 1fr) auto; }
-    .pl-other strong { font-size: 30px; }
+    .pe-post { width: 720px; margin-top: -46px; padding-bottom: 44px; }
+    .pe-pingo { right: auto; bottom: 26px; left: -132px; width: 176px; }
+    .pe-sign { padding: 20px 24px 22px 66px; }
+    .pe-sign strong { font-size: 38px; }
   }
 
   /* The far plane moves less than the near one as the page scrolls. */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
       .pl-far { animation: pl-far linear both; animation-timeline: scroll(root); animation-range: 0 560px; }
+      /* The clouds are between the two: nearer than the hills, and they also open a little to the sides. */
+      .pl-clouds { position: absolute; inset: 0; animation: pl-clouds linear both; animation-timeline: scroll(root); animation-range: 0 560px; }
     }
   }
 }
 
 @keyframes jr-light { 0% { opacity: 0; } 22% { opacity: 0.85; } 40% { opacity: 0.25; } 62% { opacity: 1; } 76% { opacity: 0.7; } 100% { opacity: 1; } }
 @keyframes pl-far { to { transform: translateY(74px); } }
+@keyframes pl-clouds { to { transform: translate(-46px, 40px); } }
 @keyframes pl-hop { 0%, 55%, 100% { transform: scale(1.02, 0.98); } 25% { transform: translateY(-7%) scale(0.98, 1.03); } }
 @keyframes pl-waddle { 0%, 100% { transform: rotate(-8deg) translateY(0); } 25%, 75% { transform: rotate(0) translateY(-6%); } 50% { transform: rotate(8deg) translateY(0); } }
 @keyframes pl-party { from { opacity: 1; transform: rotate(var(--a)) translateY(-10px) scale(0.4); } 70% { opacity: 1; } to { opacity: 0; transform: rotate(calc(var(--a) + 30deg)) translateY(-190px) rotate(200deg); } }
@@ -327,6 +361,8 @@
 @keyframes life-flit { 0%, 100% { transform: translate(0, 0) rotate(8deg); } 22% { transform: translate(130%, -90%) rotate(-10deg); } 48% { transform: translate(230%, 10%) rotate(14deg); } 74% { transform: translate(90%, 80%) rotate(-6deg); } }
 @keyframes life-flap { from { transform: scaleX(1); } to { transform: scaleX(0.45); } }
 @keyframes life-glint { 0%, 100% { opacity: 0; transform: translateY(6px) scale(0.6); } 50% { opacity: 0.95; transform: translateY(-10px) scale(1); } }
+@keyframes life-ripple { 0%, 100% { opacity: 0; transform: translateX(-8px) scaleX(0.5); } 50% { opacity: 0.95; transform: translateX(6px) scaleX(1.1); } }
+@keyframes life-rice { from { transform: skewX(-7deg); } to { transform: skewX(8deg); } }
 @keyframes life-smoke { from { opacity: 0; transform: translate(0, 0) scale(0.35); } 20% { opacity: 0.85; } to { opacity: 0; transform: translate(60%, -190%) scale(1.25); } }
 
 /* ---------- from the map to a place and from a place to the next (components/scene/travel.ts) ---------- */
@@ -346,7 +382,7 @@ html[data-trip='previous']::view-transition-new(root) { animation: trip-in 0.4s 
 html[data-still] :is(.life, .life *, .life-drift *, .pl-pingo img) { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .life, .life *, .pl-pingo img, .pl-party i { animation: none !important; }
-  .life-drift, .life-glint, .life-smoke, .life-button, .pl-party { display: none !important; }
+  .life-drift, .life-glint, .life-ripple, .pl-shine, .life-smoke, .life-button, .pl-party { display: none !important; }
   .pl-pingo, .pl-lamp, .mp-mark { transition: none !important; }
   .jr-light { animation: none !important; transition: none !important; }
 }

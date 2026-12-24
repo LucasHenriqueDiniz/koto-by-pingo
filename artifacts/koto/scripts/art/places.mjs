@@ -5,6 +5,8 @@
 import { INK, circle, crown, dice, fade, g, inked, line, n, path, puff, range, rect, smooth, svg } from './kit.mjs';
 import * as N from './nature.mjs';
 import * as B from './built.mjs';
+import { litTree, street } from './city.mjs';
+import * as S from './snow.mjs';
 import { paddy } from './props.mjs';
 
 const W = 2000;
@@ -126,53 +128,55 @@ function castleHill(c, night) {
 
 /** 5. The city at night. It is night here whatever the theme. */
 function city(c) {
-  const roll = dice(77);
-  const block = (x, w, h, tone, shade, lights, gap = 24) => {
-    const cols = Math.floor((w - 16) / gap);
-    const rows = Math.floor((h - 24) / 26);
-    return rect(x, 420 - h, w, h, tone) + rect(x + w * 0.74, 420 - h, w * 0.26, h, shade)
-      + range(rows, r => range(cols, k => { const on = roll(); return on < 0.42 ? '' : rect(x + 12 + k * gap, 420 - h + 16 + r * 26, gap * 0.5, 14, on > 0.9 ? '#8FE7FF' : lights, 1.5, on < 0.66 ? ' opacity=".45"' : ''); }));
+  const far = (count, low, high, tone, lit, seed) => {
+    const r = dice(seed);
+    const step = W / count;
+    return range(count, i => {
+      const w = step * (0.72 + r() * 0.36);
+      const h = low + r() * (high - low);
+      const x = i * step - 10 + r() * 14;
+      let rooms = '';
+      for (let y = 420 - h + 12; y < 356; y += 17) for (let k = x + 9; k < x + w - 12; k += 15) if (r() < 0.36) rooms += rect(k, y, 7, 9, r() < 0.2 ? '#8FE7FF' : lit, 1, r() < 0.4 ? ' opacity=".55"' : '');
+      return rect(x, 420 - h, w, h, tone, 3) + (r() < 0.36 ? rect(x + w / 2 - 1.5, 420 - h - 20, 3, 22, tone) + circle(x + w / 2, 420 - h - 20, 3, '#FF6A55') : '') + rooms;
+    });
   };
-  const sign = (x, y, w, h, tone, text, size) => rect(x - 7, y - 7, w + 14, h + 14, tone, 12, ' opacity=".28"') + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#1A1440" stroke="${tone}" stroke-width="5"/>`
-    + [...text].map((ch, i) => `<text x="${x + w / 2}" y="${n(y + (i + 0.82) * (h / [...text].length) - 2)}" font-size="${size}" font-weight="700" text-anchor="middle" fill="#fff" font-family="'Klee One','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">${ch}</text>`).join('');
-  const tower = 'M1000 24L1008 96C1012 170 1030 250 1072 392H1040C1030 352 1016 330 1000 330C984 330 970 352 960 392H928C970 250 988 170 992 96Z';
-  return scene([[0, '#120F3D'], [0.5, '#3A2275'], [0.85, '#8E3A94'], [1, '#D9548F']],
+  const tower = 'M1000 58L1007 124C1012 190 1030 262 1070 392H1040C1030 352 1016 332 1000 332C984 332 970 352 960 392H930C970 262 988 190 993 124Z';
+  // The shops leave the middle to the tower's feet, where the avenue goes.
+  const row = street(-20, 2020, 420, 0.84, 7, box => box.x1 < 926 || box.x0 > 1074);
+  return scene([[0, '#120F3D'], [0.5, '#3A2275'], [0.82, '#8E3A94'], [1, '#D9548F']],
     range(46, i => circle((i * 431) % W, (i * 67) % 190, 1.4 + (i % 3) * 0.8, '#fff', ` opacity="${0.5 + (i % 4) * 0.12}"`))
-    + circle(1330, 92, 50, '#FFF1BF') + circle(1348, 80, 40, '#3A2275', ' opacity=".0"')
-    + range(24, i => { const w = 66 + roll() * 50; return rect(i * 86 - 20, 420 - (120 + roll() * 120), w, 320, '#4A2C86'); })
-    + range(17, i => block(i * 122 - 30, 84 + roll() * 28, 130 + roll() * 130, '#35246F', '#2A1C5C', '#FFD66B'))
-    // The tower.
-    + path(tower, c.red) + path('M1000 24L1008 96C1012 170 1030 250 1072 392H1040C1030 352 1016 330 1000 330Z', c.redShade)
-    + line('M982 180H1018M974 226H1026M964 272H1036M952 318H1048M984 180L1024 226M1016 180L976 226M976 226L1034 272M1024 226L966 272M966 272L1044 318M1034 272L956 318', 4, '#FFE9D2')
-    + rect(970, 214, 60, 16, '#FFF6E4', 4) + rect(980, 144, 40, 12, '#FFF6E4', 4) + line('M1000 24V-4', 5, '#FFE9D2') + circle(1000, 0, 5, '#FF6A55')
-    + block(520, 130, 250, '#2B1D63', '#211650', '#FFE08A', 26) + block(664, 112, 190, '#3C2A82', '#2E2068', '#FFD66B') + block(1120, 118, 216, '#2F2070', '#241858', '#FFE08A') + block(1254, 150, 276, '#3A2880', '#2C1E66', '#FFD66B', 28)
-    + block(330, 160, 200, '#33237A', '#281B62', '#FFD66B', 27) + block(1430, 140, 210, '#2B1D63', '#211650', '#FFE08A', 26) + block(150, 150, 250, '#2B1D63', '#211650', '#FFE08A', 26) + block(1600, 170, 240, '#3A2880', '#2C1E66', '#FFD66B', 28) + block(1800, 150, 190, '#2F2070', '#241858', '#FFE08A', 26)
-    + sign(606, 196, 40, 118, '#FF5FA8', 'ラーメン', 27) + sign(1206, 230, 38, 92, '#5CE1FF', '本屋', 32) + sign(1370, 190, 40, 120, '#FFD23F', 'カフェ', 32) + sign(440, 250, 38, 92, '#7CFFB2', '花屋', 32) + sign(1540, 240, 38, 92, '#FF8A3D', '寿司', 32)
-    // The street: shops with their curtains and a string of lanterns.
-    + CUT + [[700, 118], [880, 108], [1130, 112], [1290, 120], [520, 116], [1470, 116], [350, 110], [1650, 118], [180, 112], [1830, 116], [20, 110]].map(([x, w], i) => {
-      const tones = [[c.red, c.redShade], ['#2C6BD6', '#1F4FA6'], ['#1E9E77', '#157558'], ['#E8862E', '#B8641A']][i % 4];
-      return inked(`M${x - w / 2} 424V336H${x + w / 2}V424Z`, '#FFE3A3', 4) + inked(`M${x - w / 2 - 10} 336H${x + w / 2 + 10}L${x + w / 2 + 2} 314H${x - w / 2 - 2}Z`, tones[1], 4)
-        + range(4, k => inked(`M${n(x - w / 2 + 4 + k * ((w - 8) / 4))} 338h${n((w - 8) / 4)}v26q${n(-(w - 8) / 8)} 8 ${n(-(w - 8) / 4)} 0Z`, tones[0], 3));
-    }).join('')
-    + line('M-10 262Q250 330 500 266T1000 270T1500 266T2010 262', 3) + range(17, i => g(60 + i * 118, 282 + Math.sin(i * 1.58) * 15, 0.5, B.lantern({ ...c, red: '#FF5B45', redLight: '#FFB45E' }, true, 4)))
+    + circle(1290, 88, 50, '#FFF1BF') + circle(1272, 80, 9, '#F2DDA0') + circle(1306, 104, 6, '#F2DDA0') + circle(1300, 70, 4.5, '#F2DDA0')
+    + N.mist(1330, 96, 260, '#5B3590', 0.9) + N.mist(430, 60, 300, '#4A2C86', 1)
+    + far(27, 150, 262, '#4C2F8E', '#B58AE0', 5) + far(21, 118, 214, '#372573', '#FFD66B', 9)
+    // The tower, lit from below.
+    + `<path d="M1000 40L880 420H1120Z" fill="#FF8A5C" opacity=".16"/>` + inked(tower, c.red, 3.6) + path('M1000 60L1005 124C1010 190 1028 262 1066 390H1042C1032 352 1016 330 1000 330Z', c.redShade)
+    + line('M984 196H1016M977 240H1023M967 286H1033M986 196L1022 240M1014 196L978 240M978 240L1032 286M1022 240L968 286M968 286L1040 326M1032 286L960 326', 3.6, '#FFE9D2')
+    + inked('M966 222H1034V240H966Z', '#FFF6E4', 3) + inked('M982 152H1018V166H982Z', '#FFF6E4', 3) + line('M1000 58V22', 6) + line('M1000 58V24', 2.6, '#FFE9D2') + circle(1000, 20, 4.4, '#FF6A55', ` stroke="${INK}" stroke-width="2.4"`)
+    // The street: its shops, and lanterns on a line from one side to the other.
+    + CUT + `<ellipse cx="1000" cy="420" rx="150" ry="18" fill="#FF9A6B" opacity=".35"/>` + row.lights + row.out
+    + g(938, 420, 0.7, litTree()) + g(1062, 420, 0.7, litTree())
+    + line('M-10 232Q250 292 500 236T1000 240T1500 236T2010 232', 3) + range(17, i => { const x = 58 + i * 118; const t = ((x + 10) % 500) / 500; const dip = 4 * t * (1 - t) * 28; return g(x, 234 + (Math.floor((x + 10) / 500) % 2 ? -dip : dip), 0.5, B.lantern({ ...c, red: '#FF5B45', redLight: '#FFB45E' }, true, 4)); })
     + shore([[-10, 420], [500, 420], [1000, 420], [1500, 420], [2010, 420]], '#2A2466'));
 }
 
 /** 6. The top of the mountain, above the clouds, as the sun comes up. */
 function summit(c, night) {
-  const cloud = (x, y, s, tone, shade) => g(x, y, s, path('M-150 30C-190 30 -190 -14 -150 -16C-146 -50 -96 -64 -70 -40C-50 -84 26 -86 44 -40C74 -62 122 -44 122 -8C168 -10 172 30 130 30Z', tone) + path('M-150 30C-172 30 -182 14 -176 0C-140 18 100 20 158 4C160 20 150 30 130 30Z', shade));
+  const cloud = (x, y, s, tone, shade, ink = 0) => g(x, y, s, (ink ? (d, fill) => inked(d, fill, ink / s) : path)('M-150 30C-190 30 -190 -14 -150 -16C-146 -50 -96 -64 -70 -40C-50 -84 26 -86 44 -40C74 -62 122 -44 122 -8C168 -10 172 30 130 30Z', tone) + path('M-150 30C-172 30 -182 14 -176 0C-140 18 100 20 158 4C160 20 150 30 130 30Z', shade));
   const peak = 'M560 440C700 400 800 280 880 168C904 136 920 112 940 104C960 112 976 98 1000 100C1026 98 1038 112 1062 104C1082 114 1100 140 1122 170C1200 282 1300 400 1440 440Z';
   return scene(night ? [[0, '#0B1138'], [0.6, '#2E3A86'], [1, '#7A5C9E']] : [[0, '#3E7BD6'], [0.35, '#8FB6F2'], [0.62, '#FFC9A8'], [0.85, '#FFE8B0']],
     range(20, i => circle((i * 577) % W, (i * 53) % 110, 1.6 + (i % 3) * 0.7, '#fff', ' opacity=".8"'))
-    + circle(1290, 214, 92, night ? c.sun : '#FF6B4A') + circle(1290, 214, 128, night ? c.sun : '#FFE08A', ' opacity=".3"')
+    + `<circle cx="1290" cy="214" r="270" fill="url(#glow)"/>` + circle(1290, 214, 88, night ? c.sun : '#FF6B4A', ` stroke="${INK}" stroke-width="4"`) + path('M1290 128A86 86 0 0 1 1290 300C1326 270 1340 170 1290 128Z', night ? '#fff' : '#E8502F', ' opacity=".35"')
+    + g(800, 96, 0.62, S.flying(1)) + g(712, 136, 0.5, S.flying(1)) + g(668, 86, 0.42, S.flying(1))
     + cloud(260, 260, 1.3, c.cloud, c.cloudShade) + cloud(1700, 270, 1.4, c.cloud, c.cloudShade) + cloud(560, 330, 1.1, c.cloud, c.cloudShade) + cloud(1480, 330, 1.2, c.cloud, c.cloudShade)
-    + path(peak, c.fuji) + path('M1000 100C1026 98 1038 112 1062 104C1082 114 1100 140 1122 170C1200 282 1300 400 1440 440H1060C1040 330 1030 200 1000 100Z', c.fujiShade)
+    + inked(peak, c.fuji, 5) + path('M1000 100C1026 98 1038 112 1062 104C1082 114 1100 140 1122 170C1200 282 1300 400 1440 440H1060C1040 330 1030 200 1000 100Z', c.fujiShade)
     + path('M880 168C904 136 920 112 940 104C960 112 976 98 1000 100C1026 98 1038 112 1062 104C1082 114 1100 140 1122 170C1160 224 1204 280 1250 326C1210 318 1196 292 1170 280C1166 316 1176 350 1150 378C1120 350 1120 306 1096 284C1082 322 1092 372 1062 404C1030 366 1036 312 1010 284C990 318 1000 366 974 392C944 358 950 312 926 286C908 312 912 350 890 370C866 344 868 304 846 290C826 304 800 318 758 330C804 284 842 220 880 168Z', c.snow)
     + path('M1000 100C1026 98 1038 112 1062 104C1082 114 1100 140 1122 170C1160 224 1204 280 1250 326C1210 318 1196 292 1170 280C1166 316 1176 350 1150 378C1120 350 1120 306 1096 284C1082 322 1092 372 1062 404C1044 384 1038 354 1032 326C1030 250 1020 170 1000 100Z', c.snowShade)
-    // The gate at the top, and the flag.
+    // The way up, in turns, with its poles; the gate waits at the top.
+    + line('M930 360C1010 340 1060 322 1040 300C1020 280 950 276 962 250C972 230 1036 228 1030 204C1026 186 984 184 990 164C994 150 1002 144 1000 126', 9, c.trailShade) + line('M930 360C1010 340 1060 322 1040 300C1020 280 950 276 962 250C972 230 1036 228 1030 204C1026 186 984 184 990 164C994 150 1002 144 1000 126', 5, c.trail)
     + CUT + g(1000, 122, 0.44, B.torii(c, 7))
-    + cloud(700, 400, 1.3, c.cloud, c.cloudShade) + cloud(1300, 404, 1.36, c.cloud, c.cloudShade) + cloud(120, 390, 1.5, c.cloud, c.cloudShade) + cloud(1880, 396, 1.5, c.cloud, c.cloudShade) + cloud(1000, 430, 1.5, c.cloud, c.cloudShade) + cloud(380, 424, 1.3, c.cloud, c.cloudShade) + cloud(1620, 428, 1.3, c.cloud, c.cloudShade)
-    + shore([[-10, 430], [260, 420], [620, 434], [1000, 424], [1400, 436], [1740, 420], [2010, 432]], c.snowGround));
+    + [[380, 424, 1.3], [1620, 428, 1.3], [120, 390, 1.5], [1880, 396, 1.5], [700, 404, 1.3], [1300, 408, 1.36], [1000, 440, 1.5]].map(([x, y, k]) => cloud(x, y, k, c.cloud, c.cloudShade, 4)).join('')
+    + shore([[-10, 430], [260, 420], [620, 434], [1000, 424], [1400, 436], [1740, 420], [2010, 432]], c.snowGround),
+    `<radialGradient id="glow"><stop offset="0.3" stop-color="${night ? '#C9D8FF' : '#FFE08A'}" stop-opacity=".75"/><stop offset="1" stop-color="${night ? '#C9D8FF' : '#FFE08A'}" stop-opacity="0"/></radialGradient>`);
 }
 
 export const PLACES = { village, gates, bamboos, lake, castle: castleHill, city, summit };

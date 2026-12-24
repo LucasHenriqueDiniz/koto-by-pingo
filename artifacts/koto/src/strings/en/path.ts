@@ -47,6 +47,7 @@ export const path: typeof source = {
     others: 'Other places',
     next: 'Next place',
     previous: 'Previous place',
+    fromTheTop: 'From up here you can see the whole journey',
   },
   status: {
     done: 'Done',

@@ -51,6 +51,8 @@ export const path = {
     others: 'Outros lugares',
     next: 'Próximo lugar',
     previous: 'Lugar anterior',
+    /** On the sign at the end of the last level, over the map of the whole path. */
+    fromTheTop: 'Daqui de cima se vê a viagem inteira',
   },
   status: {
     done: 'Feito',

@@ -86,6 +86,10 @@ What grows stands on its ground and right way up: grass that hangs from an edge 
 nothing is planted at the edge of water or in front of a wall. The lantern of a step still to do lights up under the
 pointer (`components/path/Lantern.tsx`); it does not move.
 
+A level's page ends on the next place coming into view, with its sign by the road and Pingo beside it
+(`components/path/PlaceEnd.tsx`); the last level ends on the whole map seen from the top. The pieces of the city are in
+`scripts/art/city.mjs` and those of the snow in `scripts/art/snow.mjs`.
+
 The colours are in `scripts/art/palette.mjs`, the tones in `styles/trip.css`. A place's colour marks its level and
 nothing else.
 
@@ -110,6 +114,8 @@ nothing else.
 
 - An answer to a finger: 0.1s for a button, 0.5s for a nod, 0.45s to change pages, and a tap skips it.
 - By itself: one kind of thing a scene, slow, uneven, `transform` and `opacity` only (`components/scene/Life.tsx`).
+  Besides it, the place itself: light on water, wind in the rice, smoke, clouds. `trip.mjs` says where (`movers`), so that
+  each sits on its own field or stream.
 - `prefers-reduced-motion` and the pause button (`html[data-still]`) stop all of it, and nothing is lost.
 
 ## Night and phone

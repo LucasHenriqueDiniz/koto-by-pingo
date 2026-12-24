@@ -8,6 +8,8 @@ import { readFileSync } from 'node:fs';
 import { INK, circle, dice, fade, g, inked, line, n, path, puff, range, rect, smooth } from './kit.mjs';
 import { blossomTree, lily, maple } from './places.mjs';
 import * as P from './props.mjs';
+import * as C from './city.mjs';
+import * as S from './snow.mjs';
 import { along, beside, cornered, draw, stretches, winding } from './road.mjs';
 import { flatten } from './ink.mjs';
 import { SIDES, ginkgoLeaf, mapleLeaf } from './trail.mjs';
@@ -38,7 +40,7 @@ const PLANS = {
   bamboos: { shape: 'winding', mirror: true, rows: [[[160, 44], [470, -46], [820, 44], [1150, -36]], [[1060, 40], [690, -44], [330, 40]], [[330, -30], [600, 46], [870, -44], [1150, 34]], [[1100, 0], [800, -44], [480, 40]]], gate: [190, 0], bends: [1312, 170, 1312], sides: 'LLRLRRLRLLRLRL', gaps: ['bank', 'bank', 'bank'] },
   lake: { shape: 'cornered', rows: [[[140, 0], [400, 70], [660, 0], [960, 70]], [[1000, 60], [760, 0], [520, 60], [280, 0]], [[270, 0], [560, 64], [840, 0], [1130, 64]], [[1080, 50], [760, 0]]], gate: [400, 40], bends: [1150, 128, 1312], sides: 'RLLRLRRLRLLRLR', gaps: ['shoal', 'shoal', 'shoal'] },
   castle: { shape: 'cornered', mirror: true, rows: [[[176, 0], [440, 0], [880, 0], [1150, 0]], [[1040, 0], [760, 0], [360, 0]], [[340, 0], [610, 0], [880, 0], [1170, 0]], [[1130, 0], [860, 0], [450, 0], [180, 0]]], gate: [700, 0], turn: true, bends: [1312, 196, 1312, 54], sides: 'LRLRRLRLLRLRRLR', gaps: ['rampart', 'rampart', 'rampart', 'rampart'] },
-  city: { shape: 'cornered', rows: [[[176, 0], [460, 0], [760, 0], [1010, 0]], [[1160, 0], [880, 0], [600, 0], [200, 0]], [[230, 0], [510, 0], [760, 0], [1010, 0]], [[1090, 0], [700, 0], [420, 0], [160, 0]]], gate: [690, 0], turn: true, bends: [1312, 54, 1240, 54], sides: 'RLRLLRLRRLRLRLLR', gaps: ['shops', 'shops', 'shops', 'shops'] },
+  city: { shape: 'cornered', rows: [[[176, 0], [460, 0], [760, 0], [1010, 0]], [[1160, 0], [880, 0], [600, 0], [200, 0]], [[230, 0], [510, 0], [760, 0], [1010, 0]], [[1090, 0], [700, 0], [420, 0], [160, 0]]], gate: [690, 0], turn: true, bends: [1312, 54, 1240, 54], sides: 'RLRLLRLRRLRLRLLR', gaps: ['shops', 'canal', 'shops', 'canal'] },
   summit: { shape: 'winding', rows: [[[150, -40], [420, -16], [690, 8], [1080, 40]], [[1120, -36], [740, -6], [460, 18], [200, 42]], [[240, -40], [570, -10], [830, 16], [1080, 40]], [[1090, -30], [830, -8], [450, 24], [176, 44]]], gate: [700, 0], turn: true, bends: [1312, 60, 1250, 54], sides: 'LRRLRLRLLRLRRLRL', gaps: ['snowbank', 'snowbank', 'snowbank', 'snowbank'] },
 };
 
@@ -72,8 +74,8 @@ export function layout(place, view) {
       } else {
         const from = base + row.at(-1)[1];
         // Under the names there is room for what stands at the edge of the terrace: houses, trees, a wall.
-        const gap = plan.gaps[r] === 'shops' ? 150 : plan.gaps[r] === 'shoal' ? 158 : 176;
-        gapsAt.push({ kind: plan.gaps[r], y: base + under + (plan.gaps[r] === 'shops' ? 22 : plan.gaps[r] === 'shoal' ? 66 : 124), top: base + under + 12 });
+        const gap = plan.gaps[r] === 'shops' ? 236 : plan.gaps[r] === 'canal' ? 250 : plan.gaps[r] === 'shoal' ? 158 : 176;
+        gapsAt.push({ kind: plan.gaps[r], y: base + under + (plan.gaps[r] === 'shops' ? 212 : plan.gaps[r] === 'canal' ? 186 : plan.gaps[r] === 'shoal' ? 66 : 124), top: base + under + 12 });
         base += under + gap + 134;
         const nextRow = plan.rows[r + 1] ?? [plan.gate];
         if (last) base += 40;
@@ -104,8 +106,9 @@ export function layout(place, view) {
       // Every few steps the names stop and the place shows: a clearing that ends in a terrace.
       const wall = i === 3 || i === 7 || i === 11;
       const under = y - 58 + cards[i - 1] / 2;
-      y += Math.max(144, (cards[i] + cards[i - 1]) / 2 + 24) + (wall ? 138 : 0);
-      if (wall) gapsAt.push({ kind: plan.gaps[gapsAt.length % plan.gaps.length], y: y - cards[i] / 2 - 58 - (plan.gaps[0] === 'shops' ? 138 : plan.gaps[0] === 'shoal' ? 70 : 46), top: under + 8 });
+      const kind = plan.gaps[gapsAt.length % plan.gaps.length];
+      y += Math.max(144, (cards[i] + cards[i - 1]) / 2 + 24) + (wall ? (place === 'city' ? 176 : 138) : 0);
+      if (wall) gapsAt.push({ kind, y: y - cards[i] / 2 - 58 - (kind === 'shops' ? 34 : kind === 'canal' ? 78 : kind === 'shoal' ? 70 : 46), top: under + 8 });
     }
     const x = (left ? 104 : 286) + (plan.shape === 'cornered' ? 0 : Math.round(roll() * 16 - 8));
     const before = points.at(-1);
@@ -118,9 +121,9 @@ export function layout(place, view) {
   const before = points.at(-1);
   y += 214;
   if (plan.shape === 'cornered') points.push({ x: before.x, y: before.y + 74 }, { x: 195, y: before.y + 74 });
-  points.push({ x: 195, y, stop: true }, { x: 195, y: y + 140 });
+  points.push({ x: 195, y, stop: true }, { x: 195, y: y + 200 });
   const names = stops.map((s, i) => { const left = s.x < 195; const mid = s.y - 58; return { x0: left ? s.x + 56 : s.x - 56 - name, x1: left ? s.x + 56 + name : s.x - 56, y0: mid - cards[i] / 2, y1: mid + cards[i] / 2 }; });
-  return { view, core, height: Math.round(y + 96), stops, gate: { x: 195, y }, segments: plan.shape === 'cornered' ? cornered(points, 26) : winding(points, 5.4), names, gapsAt, pingo: s => (s.x < 195 ? { x0: s.x - 98, x1: s.x - 40, y0: s.y - 76, y1: s.y + 10 } : { x0: s.x + 40, x1: s.x + 98, y0: s.y - 76, y1: s.y + 10 }) };
+  return { view, core, height: Math.round(y + 150), stops, gate: { x: 195, y }, segments: plan.shape === 'cornered' ? cornered(points, 26) : winding(points, 5.4), names, gapsAt, pingo: s => (s.x < 195 ? { x0: s.x - 98, x1: s.x - 40, y0: s.y - 76, y1: s.y + 10 } : { x0: s.x + 40, x1: s.x + 98, y0: s.y - 76, y1: s.y + 10 }) };
 }
 
 /** Drawings used more than once are written once and stamped: a third of the size. */
@@ -186,8 +189,11 @@ const ROADS = {
   },
   summit(c, road, w) {
     const d = draw(road);
-    return stroke(d, w + 16, c.snowShade, ' transform="translate(4 8)"') + stroke(d, w + 13, c.snowDeep) + stroke(d, w + 4, c.trailShade) + stroke(d, w * 0.8, c.trail)
-      + along(road, 21, 8).map((p, i) => turned(beside(p, (i % 2 ? 1 : -1) * w * 0.15), `<ellipse rx="6" ry="3.7" fill="${c.trailShade}"/>`)).join('');
+    const k = w / 46;
+    // Snow heaped on both sides, the trail trodden between, and a rope to hold on the side where the mountain falls.
+    return stroke(d, w + 30, c.snowShade, ' transform="translate(4 10)"') + stroke(d, w + 29, INK) + stroke(d, w + 22, c.snow) + stroke(d, w + 9, c.snowShade) + stroke(d, w + 3, c.trailShade) + stroke(d, w * 0.82, c.trail)
+      + along(road, 21, 8).map((p, i) => turned(beside(p, (i % 2 ? 1 : -1) * w * 0.15), `<ellipse rx="6" ry="3.7" fill="${c.trailShade}"/>`)).join('')
+      + along(road, 150, 60).filter(p => Math.abs(Math.sin(p.a)) > 0.8).map(p => S.post(beside(p, p.a > 0 ? -w * 0.98 : w * 0.98), c, k)).join('');
   },
 };
 
@@ -264,24 +270,21 @@ const GAPS = {
     for (let x = from + roll() * 80; x < from + view.total; x += (330 + roll() * 260) * k) walls += g(x, y + 2, k * 0.86, P.wall(c, Math.round(150 + roll() * 90)));
     return rect(from, y + deep, view.total + 20, 26 * k, INK, 0, ' opacity=".14"') + walls + inked(`M${from} ${n(y)}H${from + view.total + 20}V${n(y + deep)}H${from}Z`, c.stoneDeep, 4) + stones + rect(from, y + deep - 9 * k, view.total + 20, 8 * k, INK, 0, ' opacity=".12"');
   },
-  /** A row of shops between two streets. */
+  /** A row of shops between two streets, with their feet on y. */
   shops(c, y, k, seed, view, place, road, free) {
-    const roll = dice(seed);
     const from = -(view.total - view.core) / 2 - 10;
-    const tones = [['#E8352E', '#B81F22'], ['#2C6BD6', '#1F4FA6'], ['#1E9E77', '#157558'], ['#E8862E', '#B8641A'], ['#C2418F', '#93306C']];
-    const words = ['本屋', '花屋', 'そば', 'すし', 'パン', '薬', 'カフェ', 'たこ焼き', '銭湯', 'カラオケ'];
-    let out = '';
-    let x = from;
-    let i = seed % 10;
-    while (x < from + view.total) {
-      const w = Math.round((108 + roll() * 56) * (k < 1 ? 0.86 : 1));
-      const h = Math.round((104 + roll() * 62) * (k < 1 ? 0.84 : 1));
-      const [tone, shade] = tones[i % 5];
-      if (free({ x0: x - 8, x1: x + w + 8, y0: y - 6, y1: y + (k < 1 ? 106 : 116) }, k < 1 ? 0 : 8)) out += g(x, y + (k < 1 ? 108 : 118), 1, P.shop(w, h, tone, shade, words[i % 10], ['#3B4F86', '#5B3E8F', '#2F5E86'][i % 3]));
-      x += w + (roll() < 0.3 ? 36 : 10);
-      i++;
-    }
-    return rect(from, y + (k < 1 ? 102 : 112), view.total + 20, 10, '#1C1650', 0, ' opacity=".6"') + out;
+    const to = from + view.total + 20;
+    const { out, lights } = C.street(from, to, y, k, seed, free);
+    // The pavement in front of them: a step of pale stone, and the light that falls on it.
+    return rect(from, y - 3 * k, to - from, 17 * k, '#4A4196') + rect(from, y + 14 * k, to - from, 5 * k, '#1D1650') + lights + out;
+  },
+  /** The canal, and the parapets of the bridge where the street goes over it. */
+  canal(c, y, k, seed, view, place, road) {
+    const from = -(view.total - view.core) / 2 - 10;
+    const deep = 62 * k;
+    const over = along(road, 12).filter(p => p.y > y - 22 * k && p.y < y + deep + 26 * k);
+    const rails = [-1, 1].map(side => { const at = over.map(p => beside(p, side * (view.road * 0.5 + 13))); return at.length > 1 ? stroke(at.map((q, i) => `${i ? 'L' : 'M'}${n(q.x)} ${n(q.y)}`).join(''), 15 * k, INK) + stroke(at.map((q, i) => `${i ? 'L' : 'M'}${n(q.x)} ${n(q.y)}`).join(''), 8 * k, '#B9B2F2') + [at[0], at.at(-1)].map(q => inked(`M${n(q.x - 8 * k)} ${n(q.y + 5 * k)}v${n(-22 * k)}h${n(16 * k)}v${n(22 * k)}Z`, '#8C84DA', 3) + circle(q.x, q.y - 24 * k, 8 * k, '#FFE48A', ` stroke="${INK}" stroke-width="3"`)).join('') : ''; }).join('');
+    return { under: C.canal(from, from + view.total + 20, y, k, seed), over: rails };
   },
   /** A shelf of snow with its blue shade. */
   snowbank(c, y, k, seed, view) {
@@ -319,7 +322,7 @@ const side = (name, scale = 1) => { const [w, h, make] = SIDES[name]; return { w
 const own = (w, h, make, flat) => ({ w, h, draw: make, flat });
 const PLANTS = {
   village: {
-    big: [side('farmhouse', 0.94), side('cherry', 0.82), own(168, 78, c => g(-84, -74, 1, P.paddy(c, 168, 70)), true), side('tree', 1), own(212, 96, c => g(-106, -92, 1, P.paddy(c, 212, 88)), true)],
+    big: [side('farmhouse', 0.94), side('cherry', 0.82), { ...own(168, 78, c => g(-84, -74, 1, P.paddy(c, 168, 70, false)), true), name: 'paddy' }, side('tree', 1), { ...own(212, 96, c => g(-106, -92, 1, P.paddy(c, 212, 88, false)), true), name: 'paddy' }],
     mid: [own(72, 124, P.scarecrow), side('tree', 0.8), own(72, 84, P.haystack), side('cherry', 0.6), own(52, 90, P.sunflower), side('tree', 0.62)],
     small: [own(38, 34, c => P.flowers(c, c.cream)), own(38, 34, c => P.flowers(c, c.sakura)), own(40, 28, c => g(0, 0, 0.8, N.tuft(c.leaf))), own(40, 24, c => N.stone(c, 36, 20, 3)), own(38, 34, c => P.flowers(c, c.gold)), own(44, 36, c => N.tuft(c.grassShade))],
   },
@@ -344,21 +347,21 @@ const PLANTS = {
     small: [own(30, 26, c => g(0, -9, 0.84, mapleLeaf(c.maple)), true), own(30, 26, c => g(0, -9, 0.8, ginkgoLeaf(c.ginkgoShade)), true), own(44, 26, c => N.stone(c, 42, 22, 3)), own(28, 24, c => g(0, -9, 0.7, mapleLeaf(c.amberShade)), true), own(40, 34, c => N.tuft(c.autumnShade))],
   },
   city: {
-    big: [side('stall', 0.82), side('vending', 0.84), side('stall', 0.74)],
-    mid: [own(56, 126, () => P.lamppost()), side('vending', 0.76), own(34, 122, () => P.signal()), own(56, 126, () => P.lamppost())],
-    small: [own(56, 62, () => P.cat()), own(48, 58, () => g(0, 0, 0.86, P.cat('#E9E6FF'))), own(120, 26, () => `<ellipse cy="-12" rx="58" ry="11" fill="#FF5FA8" opacity=".2"/><ellipse cy="-12" rx="28" ry="5" fill="#FF9CCB" opacity=".35"/>`, true), own(120, 26, () => `<ellipse cy="-12" rx="54" ry="10" fill="#5CE1FF" opacity=".18"/><ellipse cy="-12" rx="26" ry="5" fill="#B4F2FF" opacity=".3"/>`, true)],
+    big: [side('stall', 0.86), own(112, 122, () => C.litTree()), side('vending', 0.84), own(100, 110, () => g(0, 0, 0.88, C.litTree(null, ['#C2548F', '#96376B', '#E283B4'])))],
+    mid: [own(74, 132, () => C.lamp()), own(92, 62, () => C.bicycle()), own(74, 132, () => C.lamp()), own(96, 66, () => C.bench(P.cat())), own(36, 122, () => P.signal()), own(96, 66, () => C.bench(P.cat('#E9E6FF')))],
+    small: [own(66, 44, () => C.planter()), own(110, 24, () => C.puddle(C.NEON.pink), true), own(40, 50, () => C.board()), own(110, 24, () => C.puddle(C.NEON.blue), true), own(66, 44, () => C.planter()), own(110, 24, () => C.puddle(C.NEON.gold), true)],
   },
   summit: {
-    big: [side('snow-cedar', 1.1), { ...own(176, 108, P.hut), name: 'hut' }, side('snow-cedar', 0.94), side('snow-cedar', 1.26)],
-    mid: [side('snowman', 0.8), own(56, 48, P.cairn), own(140, 46, c => g(0, -14, 1, P.pond(c, 126))), side('snow-cedar', 0.7), own(150, 78, c => g(-66, 0, 1, P.flags(c, 132, [c.red, c.gold, c.wave, c.leaf, c.sakura])))],
+    big: [side('snow-cedar', 1.1), { ...own(176, 108, P.hut), name: 'hut' }, side('snow-cedar', 0.94), { ...own(204, 92, S.onsen), name: 'onsen' }, side('snow-cedar', 1.26)],
+    mid: [side('snowman', 0.8), own(74, 78, S.yukimi), own(92, 98, S.crane), { ...own(140, 46, c => g(0, -14, 1, P.pond(c, 126))), name: 'pond' }, own(86, 56, S.jizo), side('snow-cedar', 0.7), own(74, 78, S.yukimi), own(150, 78, c => g(-66, 0, 1, P.flags(c, 132, [c.red, c.gold, c.wave, c.leaf, c.sakura]))), own(104, 44, S.sled), own(56, 48, P.cairn)],
     small: [own(84, 24, c => P.drift(c, 80)), own(56, 18, c => P.drift(c, 52)), own(44, 26, c => N.stone(c, 38, 22, 3) + g(-2, -12, 0.42, P.drift(c, 60))), own(22, 22, c => line('M0 -20V0M-9 -15L9 -5M-9 -5L9 -15', 3, c.snowShade), true)],
   },
 };
 /** What moves on each ground and how much of it, on a computer; and what smokes, from where. */
 const LIVELY = { village: ['butterfly', 5], gates: ['glint', 7], bamboos: ['glint', 8], lake: ['koi', 8], castle: ['dragonfly', 5], city: ['glint', 8], summit: ['glint', 7] };
-const SMOKING = new Map([['farmhouse', [0, 138, 'smoke']], ['hut', [44, 98, 'smoke']], ['stall', [0, 118, 'smoke']]]);
+const SMOKING = new Map([['farmhouse', [0, 138, 'smoke']], ['hut', [44, 98, 'smoke']], ['onsen', [-6, 52, 'smoke']], ['stall', [0, 118, 'smoke']]]);
 /** How many of each, on a computer. A phone gets what fits. */
-const HOW_MANY = { village: [20, 16, 56], gates: [24, 14, 60], bamboos: [26, 12, 54], lake: [12, 20, 70], castle: [22, 18, 62], city: [8, 16, 34], summit: [22, 16, 58] };
+const HOW_MANY = { village: [20, 16, 56], gates: [24, 14, 60], bamboos: [26, 12, 54], lake: [12, 20, 70], castle: [22, 18, 62], city: [12, 26, 30], summit: [22, 24, 58] };
 
 /** The scene of a place for a view: the picture, and where the page puts its links, Pingo and what moves. */
 export function trip(place, view, c, night) {
@@ -387,9 +390,9 @@ export function trip(place, view, c, night) {
 
   const seedOf = i => 40 + i * 13 + place.length;
   const gaps = plan.gapsAt.map(({ kind, y }, i) => {
-    const made = GAPS[kind](c, y, phone ? 0.8 : 1, seedOf(i), size, place, segments, box => free(box, 2) && offRoad(box, w * 0.62));
-    const deep = kind === 'shops' ? 122 : kind === 'rampart' ? 58 : 52;
-    if (kind !== 'shoal') taken.push({ x0: left, x1: left + total, y0: y - (kind === 'rampart' ? 46 : 14) * k, y1: y + deep * k, gap: true });
+    const made = GAPS[kind](c, y, phone ? 0.8 : 1, seedOf(i), size, place, segments, box => free(box, 2) && offRoad(box, w * 0.72));
+    const deep = kind === 'shops' ? 20 : kind === 'canal' ? 78 : kind === 'rampart' ? 58 : 52;
+    if (kind !== 'shoal') taken.push({ x0: left, x1: left + total, y0: y - (kind === 'shops' ? 190 : kind === 'rampart' ? 46 : 14) * k, y1: y + deep * k, gap: true });
     return typeof made === 'string' ? { under: made, over: '' } : made;
   });
 
@@ -467,10 +470,12 @@ export function trip(place, view, c, night) {
   }[place] ?? '';
   const glows = place === 'city' || night ? stops.map(s => `<ellipse cx="${n(s.x)}" cy="${n(s.y + 2)}" rx="${phone ? 74 : 110}" ry="${phone ? 24 : 34}" fill="url(#pool)"/>`).join('') : '';
 
-  const body = rect(left, 0, total, H, 'url(#soil)') + patches
+  const body = rect(left, 0, total, H, 'url(#soil)') + (place === 'city' ? rect(left, 0, total, H, 'url(#paving)') : patches)
     // The first stretch is the ground of the panorama above, plain: no patch and no ray of light may be cut where the two meet.
-    + rect(left, 0, total, 130 * k, 'url(#front)') + plan.gapsAt.map(({ kind, y, top }, i) => (kind === 'shops' || kind === 'shoal' ? '' : behind(c, place, y, phone ? 70 : (y - top) * 0.9, 70 + i, size, phone ? 0.66 : 1, fields))).join('') + gaps.map(gap => gap.under).join('') + ROADS[place](c, segments, w, stops) + gaps.map(gap => gap.over).join('') + glows + standing + light_;
-  const defs = fade('soil', [[0, front], [0.16, base], [1, deep]]) + fade('front', [[0, front, 1], [0.2, front, 1], [1, front, 0]])
+    + rect(left, 0, total, 130 * k, 'url(#front)') + plan.gapsAt.map(({ kind, y, top }, i) => (kind === 'shoal' ? '' : place === 'city' ? C.skyline(left - 10, left + total + 10, y - (kind === 'canal' ? 6 : 0), (y - top) * (phone ? 1 : 1.06), 70 + i) : behind(c, place, y, phone ? 70 : (y - top) * 0.9, 70 + i, size, phone ? 0.66 : 1, fields))).join('') + gaps.map(gap => gap.under).join('') + ROADS[place](c, segments, w, stops) + gaps.map(gap => gap.over).join('') + glows + standing + light_;
+  // The city has no meadow: its ground is paved.
+  const paving = place === 'city' ? `<pattern id="paving" width="220" height="110" patternUnits="userSpaceOnUse">${line('M0 1H220M0 56H220M55 1V56M165 56V111', 2.4, '#352D7F')}${rect(56.5, 2.5, 107, 52, '#30287A')}${rect(166.5, 57.5, 107, 52, '#30287A')}</pattern>` : '';
+  const defs = paving + fade('soil', [[0, front], [0.16, base], [1, deep]]) + fade('front', [[0, front, 1], [0.2, front, 1], [1, front, 0]])
     + (light_ ? fade('beam', place === 'gates' ? [[0, '#FFF3B8', 0], [0.14, '#FFF3B8', 0.09], [1, '#FFF3B8', 0.09]] : [[0, '#FDFFE0', 0], [0.14, '#FDFFE0', 0.17], [1, '#FDFFE0', 0.17]]) : '') + (glows ? `<radialGradient id="pool"><stop offset="0" stop-color="${place === 'city' ? '#FF8AC4' : c.gold}" stop-opacity=".5"/><stop offset="1" stop-color="${place === 'city' ? '#FF8AC4' : c.gold}" stop-opacity="0"/></radialGradient>` : '');
   // What moves on the page: koi and butterflies where nothing else is, smoke over the roofs.
   const [kind, count] = LIVELY[place];
@@ -482,7 +487,15 @@ export function trip(place, view, c, night) {
     if (y > H - 60 || !free(box, 3) || (kind === 'koi' && !offRoad(box, w * 0.6))) continue;
     movers.push([kind, x, y]);
   }
+  // Light on the water: on the lake between the piers, and along each creek and canal.
+  const shine = (x, y) => { const box = { x0: x, x1: x + 64 * k, y0: y - 4, y1: y + 14 * k }; const open = offRoad(box, w * 0.5) && (place !== 'lake' || free(box, 0)); if (open) movers.push(['ripple', Math.round(x), Math.round(y)]); return open; };
+  const lights = phone ? 9 : 14;
+  if (place === 'lake') for (let i = 0; i < lights; i++) for (let tries = 0; tries < 60 && !shine(10 + roll() * (core - 90 * k), 60 + ((i + roll()) / lights) * (H - 120)); tries++);
+  for (const { kind: gap, y } of plan.gapsAt) if (gap === 'creek' || gap === 'canal') for (let i = 0; i < (phone ? 2 : 6); i++) shine(((i + 0.2 + roll() * 0.5) * core) / (phone ? 2 : 6), y + (gap === 'creek' ? 12 + roll() * 18 : 18 + roll() * 26) * k);
   for (const prop of whole) {
+    // Every field in the picture has its rice, also at the sides of a wide window.
+    if (prop.kind.name === 'paddy') { const wide = prop.kind.w * prop.s; movers.push(['rice', Math.round(prop.x - wide / 2), Math.round(prop.y - (prop.kind.w === 168 ? 74 : 92) * prop.s), Math.round(wide)]); }
+    if (prop.kind.name === 'pond' && prop.x > 20 && prop.x < core - 20) movers.push(['ripple', Math.round(prop.x - 34 * prop.s), Math.round(prop.y - 20 * prop.s)]);
     const [dx, up, what] = SMOKING.get(prop.kind.name) ?? [];
     if (what && prop.x > 20 && prop.x < core - 20) movers.push([what, Math.round(prop.x + dx * prop.s * (prop.flip && !prop.kind.words ? -1 : 1)), Math.round(prop.y - up * prop.s)]);
   }

@@ -4,6 +4,7 @@
  */
 import { INK, circle, dice, fade, g, inked, line, n, path, puff, range, smooth, svg } from './kit.mjs';
 import { blossomTree, maple } from './places.mjs';
+import { building, litTree } from './city.mjs';
 import * as P from './props.mjs';
 import { along, draw, stretches, winding } from './road.mjs';
 import { SIDES } from './trail.mjs';
@@ -15,7 +16,7 @@ export const MAPS = {
   wide: {
     core: 1366, total: 2600, h: 760, road: 26,
     spots: [[196, 548], [452, 640], [640, 452], [842, 622], [958, 336], [1196, 560], [1206, 214]],
-    coast: [[34, 520], [70, 414], [190, 362], [330, 408], [452, 372], [520, 288], [660, 248], [772, 214], [840, 132], [960, 92], [1070, 66], [1140, -6], [1250, -30], [1344, 36], [1352, 190], [1322, 330], [1350, 480], [1330, 640], [1210, 700], [1050, 672], [950, 726], [800, 744], [660, 690], [560, 728], [420, 748], [290, 704], [130, 690], [44, 620]],
+    coast: [[34, 520], [70, 414], [190, 362], [330, 408], [452, 372], [520, 288], [660, 248], [772, 214], [840, 140], [960, 100], [1066, 74], [1132, 30], [1236, 12], [1330, 52], [1352, 190], [1322, 330], [1350, 480], [1330, 640], [1210, 700], [1050, 672], [950, 726], [800, 744], [660, 690], [560, 728], [420, 748], [290, 704], [130, 690], [44, 620]],
     reach: 1,
   },
   narrow: {
@@ -58,17 +59,18 @@ export function island(view, c, night) {
   const clear = (x, y, w, h) => !spots.some(([sx, sy]) => x + w > sx - 128 * reach && x - w < sx + 128 * reach && y > sy - 176 * reach && y - h < sy + (view === 'wide' ? 78 : 66)) && !lane.some(p => Math.abs(p.x - x) < w + road * 0.7 && p.y > y - h * 0.5 && p.y < y + road);
   // Waves on the open sea, out of the island and of its foam.
   const waves = range(view === 'wide' ? 210 : 120, i => { const x = left + roll() * total; const y = 16 + roll() * (H - 26); return inside(x, y) || inside(x, y - 46) || inside(x - 34, y - 20) || inside(x + 34, y - 20) ? '' : line(i % 3 ? `M${n(x - 15)} ${n(y)}q7.5 -9 15 0t15 0` : `M${n(x - 11)} ${n(y)}q5.5 -7 11 0`, 3, i % 4 ? c.seaLight : c.foam); });
-  const nearest = (x, y) => spots.reduce((best, [sx, sy], i) => { const far = Math.hypot(x - sx, y - (sy - 40)); return far < best[0] ? [far, i] : best; }, [1e9, 0])[1];
+  // The place whose land this is, and none on the border of two: a bamboo does not grow among maples.
+  const placeAt = (x, y) => { const near = spots.map(([sx, sy], i) => [Math.hypot(x - sx, y - (sy - 40)), ORDER[i]]).sort((a, b) => a[0] - b[0]); return near[1][0] - near[0][0] > 26 * reach && near[0][1]; };
   const growth = [];
   for (let tries = 0; growth.length < (view === 'wide' ? 58 : 46) && tries < 4000; tries++) {
     const x = roll() * core;
     const y = roll() * H;
-    const place = ORDER[nearest(x, y)];
+    const place = placeAt(x, y);
     const s = (0.5 + roll() * 0.24) * (view === 'wide' ? 1 : 0.76);
-    if (!inside(x, y + 10) || !inside(x - 22, y) || !inside(x + 22, y) || !inside(x, y - 50) || !clear(x, y, 24, 60 * s * 1.4) || growth.some(t => Math.hypot(t.x - x, (t.y - y) * 1.5) < 30)) continue;
+    if (!place || !inside(x, y + 10) || !inside(x - 22, y) || !inside(x + 22, y) || !inside(x, y - 50) || y - 150 * s < 6 || !clear(x, y, 24, 60 * s * 1.4) || growth.some(t => Math.hypot(t.x - x, (t.y - y) * 1.5) < (place === 'city' ? 92 : 64) * reach)) continue;
     growth.push({ x, y, s, place, kind: Math.floor(roll() * 3) });
   }
-  const plant = { village: k => (k ? N.tree(c, c.leaf, c.leafShade, c.leafLight, 6) : blossomTree(c, 6)), gates: () => N.cedar(c, c.cedar, c.cedarShade, 6), bamboos: k => g(0, 0, 0.5, P.grove(c, 170, k + 2)), lake: k => (k === 1 ? N.tree(c, c.leaf, c.leafShade, c.leafLight, 6) : blossomTree(c, 6)), castle: k => maple(c, ...[[c.maple, c.mapleShade, c.mapleLight], [c.ginkgo, c.ginkgoShade, c.ginkgoLight], [c.amber, c.amberShade, c.amberLight]][k], 6), city: k => (k ? g(0, 0, 0.8, P.lamppost()) : N.tree(c, c.leaf, c.leafShade, c.leafLight, 6)), summit: () => SIDES['snow-cedar'][2](c).replace('translate(54 144)', 'translate(0 0)') };
+  const plant = { village: k => (k ? N.tree(c, c.leaf, c.leafShade, c.leafLight, 6) : blossomTree(c, 6)), gates: () => N.cedar(c, c.cedar, c.cedarShade, 6), bamboos: k => g(0, 0, 0.5, P.grove(c, 170, k + 2)), lake: k => (k === 1 ? N.tree(c, c.leaf, c.leafShade, c.leafLight, 6) : blossomTree(c, 6)), castle: k => maple(c, ...[[c.maple, c.mapleShade, c.mapleLight], [c.ginkgo, c.ginkgoShade, c.ginkgoLight], [c.amber, c.amberShade, c.amberLight]][k], 6), city: k => (k === 0 ? g(0, 0, 0.94, litTree()) : g(-38, 0, 0.72, building({ w: 104, h: [0, 152, 186][k], roof: k, ...[null, { wall: 'slate', front: 'always', word: '24時間' }, { wall: 'brick', front: 'tavern', word: 'おでん', side: '酒', neon: 'orange' }][k] }, k + 3))), summit: () => SIDES['snow-cedar'][2](c).replace('translate(54 144)', 'translate(0 0)') };
   const roadShape = draw(mapRoad(map));
   const thick = (d, w, tone, extra = '') => `<path d="${d}" fill="none" stroke="${tone}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
   const isles = view === 'wide' ? [[-150, 250, 1.3], [-330, 560, 1.6], [1520, 420, 1.5], [1690, 150, 1.2], [1610, 690, 1.3], [-60, 716, 0.9]] : [[-70, 420, 0.8], [470, 300, 0.9], [-90, 980, 0.9], [480, 940, 0.8]];
@@ -100,9 +102,13 @@ export const MARKS = {
   lake: (c, night) => path('M8 176C20 146 80 138 130 140C190 138 244 148 252 176C244 204 190 211 130 211C70 211 20 204 8 176Z', c.lake, ` stroke="${INK}" stroke-width="4.6"`) + line('M36 186q10 -7 20 0t20 0M176 196q10 -7 20 0t20 0', 3.4, c.lakeLight) + g(186, 164, 0.7, B.pagoda(c, 4, night, 4.6)) + g(56, 170, 0.72, blossomTree(c, 5)) + g(116, 192, 1, B.bridge(c, 136, 26, 4.4)),
   castle: (c, night) => g(130, 204, 0.5, B.castle(c, night, 7.4)) + g(42, 204, 0.68, maple(c, c.maple, c.mapleShade, c.mapleLight, 5)) + g(212, 204, 0.7, maple(c, c.ginkgo, c.ginkgoShade, c.ginkgoLight, 5)),
   city: () => {
-    const tower = 'M130 8L134 50C137 92 148 140 170 206H150C145 184 138 172 130 172C122 172 115 184 110 206H90C112 140 123 92 126 50Z';
-    const block = (x, w, h, tone, shade) => inked(`M${x} 206V${206 - h}H${x + w}V206Z`, tone, 4.4) + path(`M${x + w * 0.74} ${208 - h}H${x + w - 2}V204H${x + w * 0.74}Z`, shade) + range(Math.floor((h - 16) / 22), r => range(Math.floor((w - 12) / 17), i => ((r * 5 + i * 3 + x) % 4 ? `<rect x="${x + 9 + i * 17}" y="${216 - h + r * 22}" width="9" height="11" rx="1.5" fill="#FFD66B"/>` : '')));
-    return block(18, 56, 118, '#4A3A9E', '#392C80') + block(186, 58, 134, '#5443AE', '#40338C') + inked(tower, '#E8352E', 4.4) + path('M130 8L134 50C137 92 148 140 168 204H152C146 184 138 172 130 172Z', '#B81F22') + line('M121 98H139M116 128H144M110 158H150', 4, '#FFE9D2') + `<rect x="113" y="112" width="34" height="11" rx="3" fill="#FFF6E4" stroke="${INK}" stroke-width="3"/>` + block(60, 44, 72, '#3B2D86', '#2D226A') + block(158, 42, 64, '#3B2D86', '#2D226A') + `<rect x="190" y="150" width="22" height="50" rx="5" fill="#1A1440" stroke="#5CE1FF" stroke-width="4"/><rect x="26" y="140" width="22" height="54" rx="5" fill="#1A1440" stroke="#FF5FA8" stroke-width="4"/>`;
+    const tower = 'M130 34L134 74C138 114 150 158 168 206H150C146 184 140 172 130 172C120 172 114 184 110 206H92C110 158 122 114 126 74Z';
+    const shop = (x, w, h, spec, roof, k) => g(x, 206, k, building({ w, h, roof, ...spec }, x));
+    return shop(4, 104, 172, { wall: 'plum', front: 'neon', word: 'カラオケ', tone: '#FF6BB5' }, 1, 0.76) + shop(180, 100, 190, { wall: 'teal', front: 'curtain', word: '本屋', tone: '#2C6BD6', shade: '#1F4FA6' }, 0, 0.76)
+      + inked(tower, '#E8352E', 4.4) + path('M130 36L133 74C137 114 149 158 165 204H152C147 184 140 172 130 172Z', '#B81F22') + line('M121 120H139M115 146L141 122M145 146L119 122M112 158H148', 3.4, '#FFE9D2')
+      + inked('M117 100H143V110H117Z', '#FFF6E4', 3.2) + inked('M111 140H149V151H111Z', '#FFF6E4', 3.2) + line('M130 34V14', 6) + line('M130 34V16', 2.4, '#FFE9D2') + circle(130, 12, 4.4, '#FF6A55', ` stroke="${INK}" stroke-width="2.4"`)
+      + shop(50, 98, 128, { wall: 'navy', front: 'coffee', word: 'カフェ', tone: '#1E9E77' }, 2, 0.66) + shop(148, 100, 124, { wall: 'rose', front: 'curtain', word: 'そば', tone: '#E8352E', shade: '#B81F22', side: '花', neon: 'pink' }, 1, 0.66)
+      + g(130, 208, 0.36, litTree());
   },
   summit: c => g(-12, 26, [0.37, 0.45], N.fuji(c)) + g(128, 52, 0.26, B.torii(c, 13)) + g(40, 206, 0.72, SIDES['snow-cedar'][2](c)).replace('translate(54 144)', 'translate(0 0)') + g(222, 206, 0.8, SIDES['snow-cedar'][2](c)).replace('translate(54 144)', 'translate(0 0)') + g(150, 206, 0.66, P.hut(c)),
 };

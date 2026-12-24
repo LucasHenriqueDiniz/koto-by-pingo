@@ -14,8 +14,8 @@ export interface Spots {
 
 export interface SceneSpots extends Spots {
   gate: number[];
-  /** What moves by itself: [what, x, y]. */
-  movers: [string, number, number][];
+  /** What moves by itself: [what, x, y], and how wide when each has its own size. */
+  movers: [what: string, x: number, y: number, width?: number][];
 }
 
 export interface Views<T> {

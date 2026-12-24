@@ -27,7 +27,7 @@ export const DAY = {
   // From the front of the panorama, whose last colour is the first of these: there the two pictures meet.
   soil: { village: ['#8FD05A', '#8FD05A', '#74BE4C'], gates: ['#62B24A', '#5DAE4A', '#3F9143'], bamboos: ['#B7DD74', '#B2DA6E', '#8FC458'], lake: ['#3FA7E0', '#3FA7E0', '#2A86C8'], castle: ['#F0B44A', '#F0B44A', '#DE9836'], city: ['#2A2466', '#2E2570', '#231B5C'], summit: ['#F3F8FF', '#F1F7FF', '#DCE9FB'] },
   patches: { village: ['#9BD964', '#83C652'], gates: ['#6BB852', '#52A244'], bamboos: ['#C0E37A', '#A4CF62'], lake: ['#54B4E8', '#369BD6'], castle: ['#F6C05A', '#E6A63F'], city: ['#352B7C', '#28205F'], summit: ['#FFFFFF', '#E4EEFC'] },
-  sea: '#58BDEB', seaDeep: '#2B8FD6', seaLight: '#8FD8F5', sand: '#F7E3AE', townGround: '#7C6AD0',
+  sea: '#58BDEB', seaDeep: '#2B8FD6', seaLight: '#8FD8F5', sand: '#F7E3AE', townGround: '#B4A9EC',
   back: { village: ['#84C955', '#66B451', '#54A34A'], gates: ['#4FA045', '#3D8E44', '#31803D'], bamboos: ['#A5D264', '#8AC258', '#77B14F'], castle: ['#EBAC48', '#DC8F3D', '#C97A33'], summit: ['#E4EEFC', '#BCD0EE', '#A6BFE5'] },
 };
 

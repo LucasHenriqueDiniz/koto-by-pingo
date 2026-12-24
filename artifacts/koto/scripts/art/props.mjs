@@ -6,13 +6,16 @@ import * as N from './nature.mjs';
 const FONT = `font-family="'Klee One','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif"`;
 
 /** A flooded rice field with its rows of seedlings, w × h, from its upper left corner. */
-export const paddy = (c, w, h) => {
-  const d = `M${n(w * 0.06)} ${n(h * 0.16)}Q${n(w * 0.5)} ${n(-h * 0.08)} ${n(w * 0.95)} ${n(h * 0.1)}Q${n(w * 1.02)} ${n(h * 0.5)} ${n(w * 0.93)} ${n(h * 0.9)}Q${n(w * 0.46)} ${n(h * 1.08)} ${n(w * 0.05)} ${n(h * 0.92)}Q${n(-w * 0.02)} ${n(h * 0.5)} ${n(w * 0.06)} ${n(h * 0.16)}Z`;
+/** The plants of a flooded field, in rows. On a level's page they are a picture of their own, for the wind to move. */
+export const rice = (c, w, h) => {
   const cols = Math.floor(w / 26);
   const rows = Math.max(2, Math.floor(h / 24));
+  return line(range(rows, r => range(cols, i => { const x = w * 0.12 + ((i + (r % 2) * 0.4) * w * 0.8) / cols; const y = h * 0.34 + (r * h * 0.56) / rows; return `M${n(x)} ${n(y + 8)}V${n(y)}M${n(x)} ${n(y + 8)}l-5 -6M${n(x)} ${n(y + 8)}l5 -6`; })), 3, c.leafShade);
+};
+export const paddy = (c, w, h, planted = true) => {
+  const d = `M${n(w * 0.06)} ${n(h * 0.16)}Q${n(w * 0.5)} ${n(-h * 0.08)} ${n(w * 0.95)} ${n(h * 0.1)}Q${n(w * 1.02)} ${n(h * 0.5)} ${n(w * 0.93)} ${n(h * 0.9)}Q${n(w * 0.46)} ${n(h * 1.08)} ${n(w * 0.05)} ${n(h * 0.92)}Q${n(-w * 0.02)} ${n(h * 0.5)} ${n(w * 0.06)} ${n(h * 0.16)}Z`;
   return path(d, c.grassDeep, ` transform="translate(0 7)"`) + `<path d="${d}" fill="${c.paddy}" stroke="${c.grassDeep}" stroke-width="6" stroke-linejoin="round"/>`
-    + path(`M${n(w * 0.12)} ${n(h * 0.28)}Q${n(w * 0.4)} ${n(h * 0.12)} ${n(w * 0.66)} ${n(h * 0.2)}Q${n(w * 0.4)} ${n(h * 0.26)} ${n(w * 0.12)} ${n(h * 0.28)}Z`, c.mist, ' opacity=".7"')
-    + line(range(rows, r => range(cols, i => { const x = w * 0.12 + ((i + (r % 2) * 0.4) * w * 0.8) / cols; const y = h * 0.34 + (r * h * 0.56) / rows; return `M${n(x)} ${n(y + 8)}V${n(y)}M${n(x)} ${n(y + 8)}l-5 -6M${n(x)} ${n(y + 8)}l5 -6`; })), 3, c.leafShade);
+    + path(`M${n(w * 0.12)} ${n(h * 0.28)}Q${n(w * 0.4)} ${n(h * 0.12)} ${n(w * 0.66)} ${n(h * 0.2)}Q${n(w * 0.4)} ${n(h * 0.26)} ${n(w * 0.12)} ${n(h * 0.28)}Z`, c.mist, ' opacity=".7"') + (planted ? rice(c, w, h) : '');
 };
 export const scarecrow = c => line('M0 0V-92M-34 -62H34', 9) + line('M0 0V-92M-34 -62H34', 4, c.wood)
   + inked('M-30 -70H30L24 -54H16L19 -20H-19L-16 -54H-24Z', c.wave) + path('M8 -68H28L23 -56H14L17 -22H6Z', c.waveDeep) + line('M-14 -30L-10 -22M-2 -30V-22M10 -30L8 -22', 3, c.cream)
@@ -48,14 +51,6 @@ export const persimmon = c => inked('M-7 0C-5 -20 -6 -36 -8 -54H7C5 -36 7 -18 10
   + crown([[0, -84, 40, 28], [-28, -68, 24, 19], [30, -70, 24, 19]].map(([x, y, w, h], i) => puff(x, y, w, h, 9, 0.15, i)), c.leaf, 3.8, path(puff(20, -58, 40, 16, 8, 0.12, 1), c.leafShade) + path(puff(-14, -100, 20, 9, 7, 0.14, 1), c.leafLight))
   + [[-30, -66], [-8, -80], [16, -94], [32, -68], [8, -62], [-14, -98]].map(([x, y]) => circle(x, y, 7, c.amber, ` stroke="${INK}" stroke-width="2.6"`) + path(`M${x - 4} ${y - 6}h8l-4 4Z`, c.leafShade)).join('');
 export const drum = c => inked('M-30 0L-22 -16H22L30 0Z', c.wood) + inked('M-30 -20C-40 -34 -40 -52 -30 -66H30C40 -52 40 -34 30 -20Z', c.red) + path('M18 -64H28C37 -52 37 -34 28 -22H18C26 -36 26 -50 18 -64Z', c.redShade) + `<circle cy="-43" r="19" fill="${c.cream}" stroke="${INK}" stroke-width="3.5"/>` + path('M0 -43m-9 0a9 9 0 0 1 9 -9a5 5 0 0 1 0 9a5 5 0 0 0 0 9a9 9 0 0 1 -9 -9Z', c.wave);
-/** A shop of a covered street at night: its curtain says what it sells. */
-export const shop = (w, h, tone, shade, word, roof) => inked(`M0 0V${-h}H${w}V0Z`, '#473A93', 3.6) + rect(w - 12, -h + 2, 10, h - 4, '#352A74')
-  + range(Math.floor((w - 20) / 34), i => rect(14 + i * 34, -h + 14, 20, 20, (i * 7 + word.length) % 3 ? '#FFD66B' : '#6C5FC4', 3, ` stroke="${INK}" stroke-width="2.6"`))
-  + inked(`M8 0V-52H${w - 8}V0Z`, '#FFE3A3', 3.4) + rect(w * 0.54, -46, 3, 44, '#C9955A') + rect(12, -14, w - 24, 12, '#E8B86B')
-  + inked(`M-8 -52L4 -72H${w - 4}L${w + 8} -52Z`, roof, 3.6)
-  + range(4, i => inked(`M${n(6 + (i * (w - 12)) / 4)} -51h${n((w - 12) / 4)}v23q${n(-(w - 12) / 8)} 8 ${n(-(w - 12) / 4)} 0Z`, i % 2 ? shade : tone, 3))
-  + [...word].map((ch, i) => `<text x="${n(6 + ((i + 0.5) * (w - 12)) / word.length)}" y="-31" font-size="19" font-weight="700" text-anchor="middle" fill="#fff" ${FONT}>${ch}</text>`).join('');
-export const lamppost = () => line('M0 0V-104Q0 -120 18 -120', 8) + line('M0 0V-104Q0 -120 18 -120', 4, '#8F86D9') + inked('M8 -120H32L38 -106H2Z', '#FFE48A', 3) + inked('M-10 0V-8H10V0Z', '#5A4F96', 3);
 export const signal = () => line('M0 0V-70', 8) + line('M0 0V-70', 4, '#8F86D9') + inked('M-13 -70V-112Q-13 -118 -7 -118H7Q13 -118 13 -112V-70Z', '#231A56', 3.4) + circle(0, -104, 7, '#FF5F5F') + circle(0, -84, 7, '#3CF0A0');
 export const cat = (tone = '#FFB45E') => inked('M-16 0C-20 -22 -12 -34 0 -34C12 -34 20 -22 16 0Z', tone, 3) + inked('M14 -4C30 -4 32 -24 26 -32C24 -22 22 -16 14 -14Z', tone, 3) + inked('M-15 -40L-16 -58L-6 -50H6L16 -58L15 -40C14 -30 -14 -30 -15 -40Z', tone, 3) + line('M-8 -42Q-6 -45 -4 -42M4 -42Q6 -45 8 -42', 2.4) + circle(0, -37, 1.8, INK);
 /** A mountain hut half buried in snow. */

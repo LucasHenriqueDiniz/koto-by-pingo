@@ -69,8 +69,8 @@ export function PlaceRoad({ level, view }: { level: PathLevel; view: PathView })
         <LitRoad roads={{ wide: wide.road, narrow: narrow.road }} heights={{ wide: wide.h, narrow: narrow.h }} reached={reached} />
         {(['narrow', 'wide'] as const).map(size => (
           <div key={size} aria-hidden="true" className="pl-life" data-view={size}>
-            {(size === 'wide' ? wide : narrow).movers.map(([what, x, y], i) => (
-              <span key={i} className={`life life-${what}`} style={{ '--x': x, '--y': y, '--i': i } as CSSProperties}><Art name={`fly-${what}`} /></span>
+            {(size === 'wide' ? wide : narrow).movers.map(([what, x, y, width], i) => (
+              <span key={i} className={`life life-${what}`} style={{ '--x': x, '--y': y, '--i': i, '--w': width } as CSSProperties}><Art name={`fly-${what}`} /></span>
             ))}
           </div>
         ))}
