@@ -36,7 +36,7 @@ artifacts/koto/
 │   ├── pages/              one component per route
 │   └── utils/storage.ts    the only file that touches localStorage
 ├── public/sitemap.xml      the list of routes the build prerenders
-├── scripts/                art/ (draws public/art/ and components/path/scenes.json: node scripts/art/build.mjs);
+├── scripts/                art/ (draws public/art/, styles/tiles.css and components/path/scenes.json: art/build.mjs);
 │                           prerender, vite-android-shell (build steps); render-routes,
 │                           count-missing-translations, android-smoke (checks)
 ├── capacitor.config.ts     the Android package name (also the namespace and Java package in android/)

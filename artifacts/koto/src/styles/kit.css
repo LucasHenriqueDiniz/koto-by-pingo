@@ -212,7 +212,7 @@
   .k-book[data-cover='red'] { --cover: #d1261f; }
   .k-book-slip { display: flex; justify-content: center; gap: 4px; justify-self: end; min-width: 74px; padding: 7px 11px 9px; border: 3px solid var(--sc-ink); outline: 2px solid var(--k-red); outline-offset: -8px; background: #fffdf6; color: #141829; font-family: var(--app-font-japanese); font-size: 46px; font-weight: 600; line-height: 1.12; }
   /* As big as the longest name, Vocabulário, lets it be on this cover. */
-  .k-book strong { display: block; font-size: clamp(14.5px, 17.2cqi, 26px); line-height: 1.08; }
+  .k-book strong { display: block; font-size: clamp(13.5px, 17.2cqi, 26px); line-height: 1.08; }
   .k-book strong + span { display: block; margin-top: 4px; font-size: 15.5px; }
   @media (max-width: 345px) {
     .k-book strong + span { font-size: 14px; }
