@@ -72,3 +72,6 @@ wrangler.toml
 
 # Derived board state (see the hexagram board skill) — regenerate with sync.py
 .kanban.json
+
+# The voices: models, takes and recordings (scripts/voices/README.md)
+/.voices/
