@@ -42,12 +42,12 @@ function Changed({ word, other }: { word: string; other: string }) {
   return <span lang="ja">{word.slice(0, same)}<mark>{word.slice(same)}</mark></span>;
 }
 
-function NumberKey({ label, japanese, romaji, odd }: { label: string; japanese: string; romaji: string; odd?: boolean }) {
+function NumberKey({ label, japanese, romaji, written = japanese, odd }: { label: string; japanese: string; romaji: string; written?: string; odd?: boolean }) {
   const speak = useSpeak();
   const t = useStrings().path.step;
   return (
     <li>
-      <button type="button" onClick={() => speak(japanese, 0.85)} aria-label={`${label}: ${t.listen(japanese)}`} data-odd={odd || undefined}>
+      <button type="button" onClick={() => speak({ say: japanese, written }, 0.85)} aria-label={`${label}: ${t.listen(japanese)}`} data-odd={odd || undefined}>
         <b>{label}</b>
         <span lang="ja">{japanese}</span>
         <small>{romaji}</small>

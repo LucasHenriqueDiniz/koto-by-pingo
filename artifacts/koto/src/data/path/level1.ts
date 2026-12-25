@@ -403,7 +403,7 @@ export const level1: PathLevel = {
         {
           kind: 'numbers',
           items: [
-            { label: '1', japanese: 'いち', romaji: 'ichi' }, { label: '2', japanese: 'に', romaji: 'ni' }, { label: '3', japanese: 'さん', romaji: 'san' },
+            { label: '1', japanese: 'いち', romaji: 'ichi' }, { label: '2', japanese: 'に', romaji: 'ni' }, { label: '3', japanese: 'さん', written: '三', romaji: 'san' },
             { label: '4', japanese: 'よん', romaji: 'yon' }, { label: '5', japanese: 'ご', romaji: 'go' }, { label: '6', japanese: 'ろく', romaji: 'roku' },
             { label: '7', japanese: 'なな', romaji: 'nana' }, { label: '8', japanese: 'はち', romaji: 'hachi' }, { label: '9', japanese: 'きゅう', romaji: 'kyuu' },
             { label: '10', japanese: 'じゅう', romaji: 'juu' }, { label: '11', japanese: 'じゅういち', romaji: 'juuichi' }, { label: '12', japanese: 'じゅうに', romaji: 'juuni' },
