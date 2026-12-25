@@ -29,11 +29,17 @@ def mp3(sound, rate):
 
 
 def main():
+    # A recording is known by its text: the name of its file is the one the app gives it today.
+    names = {(line['say'], line['written']): line['id'] for path in ('lessons.json', 'jlpt.json') if (HOME / path).exists() for line in json.loads((HOME / path).read_text())}
     gaps, failed, upload, size = {}, {}, [], 0
     for voice, speaker in VOICES.items():
         out = HOME / 'site' / VERSION / voice
         out.mkdir(parents=True, exist_ok=True)
-        lines = {line['id']: line for line in map(json.loads, (HOME / f'{speaker}.jsonl').open())}
+        lines = {}
+        for line in map(json.loads, (HOME / f'{speaker}.jsonl').open()):
+            name = names.get((line['say'], line['written']))
+            if name and (name not in lines or lines[name]['wrong']):
+                lines[name] = line
         gaps[voice], failed[voice] = [], {}
         seconds = 0
         for name, line in lines.items():
@@ -44,12 +50,13 @@ def main():
                 file.unlink(missing_ok=True)
                 continue
             if not file.exists():
-                file.write_bytes(mp3(*soundfile.read(HOME / speaker / f'{name}.flac')))
+                file.write_bytes(mp3(*soundfile.read(HOME / speaker / f"{line['id']}.flac")))
             upload.append({'key': f'{VERSION}/{voice}/{name}.mp3', 'file': str(file.relative_to(HOME / 'site'))})
             size += file.stat().st_size
             seconds += line['seconds']
-        gaps[voice].sort()
-        print(f"{voice}: {len(lines) - len(gaps[voice])} of {len(lines)} texts, {seconds / 60:.0f} minutes")
+        # What no take was made of, because its reading is in doubt.
+        gaps[voice] = sorted([*gaps[voice], *(name for name in names.values() if name not in lines)])
+        print(f"{voice}: {len(names) - len(gaps[voice])} of {len(names)} texts, {seconds / 60:.0f} minutes")
     (HOME / 'site/upload.json').write_text(json.dumps(upload))
     write = lambda path, what: path.write_text(json.dumps(what, ensure_ascii=False, indent=2) + '\n')
     write(ROOT / 'artifacts/koto/src/data/voiceGaps.json', gaps)
