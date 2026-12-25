@@ -121,7 +121,7 @@ export const path = {
     seoDescription: 'Até três perguntas por dia sobre as aulas que você já fez na trilha de japonês.',
     title: 'Você ainda lembra?',
     lead: 'Perguntas de aulas que você já fez.',
-    from: 'Da aula',
+    from: 'Da aula:',
     seeLesson: 'Rever esta aula',
     result: (right: number, total: number) => `${right} de ${total} na memória`,
     /** Over the list of the lessons and their days. */

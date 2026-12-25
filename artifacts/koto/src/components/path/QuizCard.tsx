@@ -113,7 +113,7 @@ export function QuizCard({ question, index, total, onAnswer, onNext, nextLabel, 
         outcome={outcome}
         hint={'options' in question ? p.pickHint : t.buildHint}
         title={title}
-        message={outcome === 'wrong' ? p.answerWas(answerOf(question, locale)) : p.correctMessage}
+        message={outcome === 'wrong' ? p.answerWas(answerOf(question, locale).replace(/[。.]$/, '')) : p.correctMessage}
       >
         {!outcome && !('options' in question) && (
           <button

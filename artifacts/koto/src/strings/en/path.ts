@@ -114,7 +114,7 @@ export const path: typeof source = {
     seoDescription: 'Up to three questions a day about the lessons you have done on the Japanese path.',
     title: 'Do you still remember?',
     lead: 'Questions from lessons you have done.',
-    from: 'From the lesson',
+    from: 'From the lesson:',
     seeLesson: 'See this lesson again',
     result: (right, total) => `${right} of ${total} remembered`,
     backOn: 'When each one comes back:',
