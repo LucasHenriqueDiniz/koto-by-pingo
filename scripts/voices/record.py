@@ -1,9 +1,10 @@
 """Records one voice: says each text, listens to it, and says it again while it is not right. Third step (README.md).
 
-    record.py <voice> <plan.json> [--minutes 9] [--kind kana|word|sentence] [--limit N] [--part 1/4]
+    record.py <voice> <plan.json> [--minutes 9] [--kind kana|word|sentence] [--limit N] [--part 1/4] [--again]
 
 Stops at the minute it was given and goes on from there the next time. What it did is in .voices/<voice>.jsonl, a line for each
-text, and the sound of what passed, or of the best that did not, in .voices/<voice>/<id>.flac.
+text, and the sound of what passed, or of the best that did not, in .voices/<voice>/<id>.flac. With --again it says only what
+is in failed.json, which pack.py wrote, and pack.py keeps the new recording if it passed.
 """
 import argparse
 import json
@@ -14,6 +15,7 @@ import numpy as np
 import soundfile
 
 from ear import Ear, as_kana
+from pack import VOICES, label
 from speakers import RATE, Kokoro, Piper
 
 HOME = Path(__file__).resolve().parents[2] / '.voices'
@@ -82,12 +84,17 @@ def main():
     options.add_argument('--kind')
     options.add_argument('--limit', type=int)
     options.add_argument('--part', default='1/1', help='one text in every so many, for machines that share the work')
+    options.add_argument('--again', action='store_true')
     options = options.parse_args()
     until = time.time() + options.minutes * 60
     log, folder = HOME / f'{options.voice}.jsonl', HOME / options.voice
     folder.mkdir(exist_ok=True)
     done = {json.loads(line)['id'] for line in log.open()} if log.exists() else set()
     todo = [item for item in json.load(open(options.plan)) if item['id'] not in done and options.kind in (None, item['kind'])]
+    if options.again:
+        failed = json.loads((HOME.parent / 'scripts/voices/failed.json').read_text())
+        failed = next(texts for voice, texts in failed.items() if VOICES[voice] == options.voice)
+        todo = [item for item in todo if label(item) in failed]
     part, parts = map(int, options.part.split('/'))
     todo = todo[part - 1::parts][:options.limit]
     speaker, ear = (Piper if options.voice == 'piper' else Kokoro)(options.voice), Ear()

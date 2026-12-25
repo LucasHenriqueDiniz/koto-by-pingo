@@ -60,7 +60,7 @@ export const common = {
     title: 'Quem lê para você',
     hint: 'Toque numa voz para ouvir. A que você escolher lê em todas as páginas.',
     names: { hana: 'Hana', aiko: 'Aiko', hiro: 'Hiro', kenji: 'Kenji', device: 'Aparelho' },
-    about: { hana: 'Voz de mulher', aiko: 'Voz de mulher', hiro: 'Voz de homem', kenji: 'Voz de homem', device: 'A voz japonesa do seu celular ou computador' },
+    about: { hana: 'Voz de mulher', aiko: 'Voz de mulher, mais aguda', hiro: 'Voz de homem', kenji: 'Voz de homem, mais grave', device: 'A voz japonesa do seu celular ou computador' },
     deviceSilent: 'Este aparelho não tem voz em japonês',
     note: 'As quatro primeiras são vozes feitas por computador. Sem internet, quem lê é a voz do aparelho.',
     button: (name: string) => `Voz: ${name}`,

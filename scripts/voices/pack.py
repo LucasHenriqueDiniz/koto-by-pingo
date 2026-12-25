@@ -13,9 +13,14 @@ import soundfile
 ROOT = Path(__file__).resolve().parents[2]
 HOME = ROOT / '.voices'
 #: The voices of the app (src/data/voices.ts) and who reads for each.
-VOICES = {'hana': 'jf_alpha', 'aiko': 'piper', 'kenji': 'jm_kumo'}
+VOICES = {'hana': 'jf_gongitsune', 'aiko': 'jf_tebukuro', 'hiro': 'piper', 'kenji': 'jm_kumo'}
 #: The folder in the bucket: VOICE_BASE of the app, without the host. Changing files that are out there means a new one.
 VERSION = 'japones/v1'
+
+
+def label(line):
+    """How a text is called in failed.json."""
+    return line['say'] if line['say'] == line['written'] else f"{line['written']} ({line['say']})"
 
 
 def mp3(sound, rate):
@@ -46,7 +51,7 @@ def main():
             file = out / f'{name}.mp3'
             if line['wrong']:
                 gaps[voice].append(name)
-                failed[voice][line['say'] if line['say'] == line['written'] else f"{line['written']} ({line['say']})"] = ', '.join(line['wrong'])
+                failed[voice][label(line)] = ', '.join(line['wrong'])
                 file.unlink(missing_ok=True)
                 continue
             if not file.exists():

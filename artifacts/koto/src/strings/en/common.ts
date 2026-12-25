@@ -55,7 +55,7 @@ export const common: typeof source = {
     title: 'Who reads to you',
     hint: 'Tap a voice to hear it. The one you choose reads on every page.',
     names: { hana: 'Hana', aiko: 'Aiko', hiro: 'Hiro', kenji: 'Kenji', device: 'Device' },
-    about: { hana: "Woman's voice", aiko: "Woman's voice", hiro: "Man's voice", kenji: "Man's voice", device: 'The Japanese voice of your phone or computer' },
+    about: { hana: "Woman's voice", aiko: "Woman's voice, higher", hiro: "Man's voice", kenji: "Man's voice, deeper", device: 'The Japanese voice of your phone or computer' },
     deviceSilent: 'This device has no Japanese voice',
     note: 'The first four are computer-made voices. With no internet, the voice of the device reads.',
     button: (name: string) => `Voice: ${name}`,

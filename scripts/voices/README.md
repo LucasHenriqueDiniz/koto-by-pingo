@@ -1,13 +1,17 @@
 # The voices
 
-The three voices that read Japanese aloud in the app, and how their files are made. Nothing here runs in the site: the result is one
+The four voices that read Japanese aloud in the app, and how their files are made. Nothing here runs in the site: the result is one
 small mp3 for each text and voice, in R2 (docs/deploy.md), which the app fetches when somebody taps a sound. No audio is in git.
 
 | In the app | Model | Licence of the model | Credit due |
 |---|---|---|---|
-| Hana (the default) | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, voice `jf_alpha` | [Apache 2.0](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/README.md) | none for the audio; we name it |
-| Aiko | [Piper](https://github.com/OHF-Voice/piper1-gpl), voice [`ja_JP-kokoro-medium`](https://huggingface.co/rhasspy/piper-voices/blob/main/ja/ja_JP/kokoro/medium/MODEL_CARD) | [CC0](https://github.com/kaiidams/Kokoro-Speech-Dataset), public-domain readings of LibriVox | none; we name it |
-| Kenji | Kokoro-82M v1.0, voice [`jm_kumo`](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md) | Apache 2.0; made from a reading of [Koniwa `tnc`](https://github.com/koniwa/koniwa), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | **yes**, on /creditos |
+| Hana (the default) | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, voice [`jf_gongitsune`](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md) | [Apache 2.0](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/README.md); made from a reading of [Koniwa `tnc`](https://github.com/koniwa/koniwa), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | **yes**, on /creditos |
+| Aiko | Kokoro-82M v1.0, voice `jf_tebukuro` | the same | **yes**, the same line |
+| Hiro | [Piper](https://github.com/OHF-Voice/piper1-gpl), voice [`ja_JP-kokoro-medium`](https://huggingface.co/rhasspy/piper-voices/blob/main/ja/ja_JP/kokoro/medium/MODEL_CARD) | [CC0](https://github.com/kaiidams/Kokoro-Speech-Dataset), public-domain readings of LibriVox | none; we name it |
+| Kenji | Kokoro-82M v1.0, voice `jm_kumo` | as Hana | **yes**, the same line |
+
+Kokoro's other two Japanese voices are out: `jf_alpha`, the best known, swallows the start of short words (さ came out as た), and
+`jf_nezumi` has the lowest grade its author gave to a woman's voice.
 
 ## What the licences allow
 
@@ -30,9 +34,8 @@ Read at the source on 2026-12-24, for a site with ads and an app that may be pai
 node scripts/voices/texts.mjs lessons .voices/lessons.json                # what the app says, from its own data
 py=.voices/venv/bin/python
 $py scripts/voices/front.py .voices/lessons.json .voices/lessons-plan.json   # the sounds and the pitch of each text
-$py scripts/voices/record.py jf_alpha .voices/lessons-plan.json              # says, listens, says again; goes on from where it stopped
-$py scripts/voices/record.py piper .voices/lessons-plan.json
-$py scripts/voices/record.py jm_kumo .voices/lessons-plan.json
+$py scripts/voices/record.py jf_gongitsune .voices/lessons-plan.json         # says, listens, says again; goes on from where it stopped
+$py scripts/voices/record.py jf_tebukuro .voices/lessons-plan.json           # and piper, and jm_kumo
 $py scripts/voices/pack.py                                                # mp3 files, the list for R2, and what failed
 ```
 

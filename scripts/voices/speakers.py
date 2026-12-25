@@ -79,10 +79,13 @@ class Kokoro:
 
     def takes(self, item):
         if len(item['morae']) > 5:
-            return [dict(force=f, speed=v, row=r) for f, v, r in [(False, 1, None), (True, 1, None), (True, .93, None), (True, 1.07, None), (True, 1, 60), (True, .9, 100)]]
-        return [dict(before=b, after=a, times=t, force=f, speed=v) for b, a, t, f, v in [
+            return [dict(force=f, speed=v, row=r) for f, v, r in [
+                (False, 1, None), (True, 1, None), (True, .93, None), (True, 1.07, None), (True, 1, 60), (True, .9, 100), (True, 1, 150), (True, .95, 200), (True, 1.05, 100)]]
+        some = [dict(before=b, after=a, times=t, force=f, speed=v) for b, a, t, f, v in [
             (NEXT, None, 1, False, 1), (NEXT, None, 1, True, 1), (THEN, None, 1, True, 1), (None, None, 3, True, 1), (NEXT, IS, 1, True, 1), (AGAIN, None, 1, True, .93),
             (NEXT, None, 1, True, .85), (THEN, IS, 1, True, .93), (NEXT, None, 3, True, 1)]]
+        # `row` is how long the text is that the style was made for: another one is another way of saying it.
+        return some + [{**take, 'force': True, 'row': row} for row in (40, 90, 160) for take in (some[1], some[2], some[4], some[5])]
 
     def letters(self, item):
         """What to say: each letter, and its mora."""
@@ -180,7 +183,7 @@ class Piper:
     def takes(self, item):
         if len(item['morae']) > 5:
             return [dict(slow=v, noise=n, tune=t) for v, n, t in [
-                (1.4, .4, False), (1.4, .3, False), (1.4, .5, False), (1.4, .4, True), (1.5, .2, False), (1.4, .3, True), (1.3, .3, True), (1.5, .4, True), (1.4, .1, True)]]
+                (1.4, .4, False), (1.4, .3, False), (1.4, .5, False), (1.4, .4, True), (1.5, .2, False), (1.4, .3, True), (1.3, .3, True), (1.5, .4, True), (1.4, .1, True)]] * 2
         some = [dict(before=b, after=a, times=t, slow=v, noise=n) for b, a, t, v, n in [
             (NEXT, None, 1, 1.4, .4), (THEN, None, 1, 1.4, .3), (NEXT, IS, 1, 1.4, .3), (None, None, 3, 1.4, .3), (AGAIN, None, 1, 1.4, .2), (NEXT, None, 1, 1.5, .5),
             (THEN, IS, 1, 1.5, .4), (NEXT, None, 1, 1.6, .2), (THEN, None, 1, 1.5, .5), (NEXT, None, 1, 1.3, .3)]]

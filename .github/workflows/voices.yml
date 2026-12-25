@@ -13,6 +13,7 @@ env:
   SET: lessons
   LIMIT: ''
   KINDS: 'kana word sentence'
+  AGAIN: '--again'
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -34,7 +35,7 @@ jobs:
           node scripts/voices/texts.mjs lessons .voices/lessons.json
           node scripts/voices/texts.mjs jlpt .voices/jlpt.json
           python scripts/voices/front.py .voices/lessons.json .voices/lessons-plan.json
-          python scripts/voices/front.py .voices/jlpt.json .voices/jlpt-plan.json .voices/accents.txt | head -30
+          python scripts/voices/front.py .voices/jlpt.json .voices/jlpt-plan.json .voices/accents.txt | tail -5
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: { name: plan, path: .voices/*.json, include-hidden-files: true, retention-days: 1 }
   record:
@@ -45,8 +46,8 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        voice: [jm_kumo]
-        part: [1/2, 2/2]
+        voice: [jf_gongitsune, jf_tebukuro, piper, jm_kumo]
+        part: [1/1]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { persist-credentials: false }
@@ -57,7 +58,7 @@ jobs:
         with: { name: plan, path: .voices }
       - run: |
           for kind in $KINDS; do
-            .voices/venv/bin/python scripts/voices/record.py ${{ matrix.voice }} .voices/$SET-plan.json --part ${{ matrix.part }} --kind $kind ${LIMIT:+--limit $LIMIT} --minutes 280
+            .voices/venv/bin/python scripts/voices/record.py ${{ matrix.voice }} .voices/$SET-plan.json --part ${{ matrix.part }} --kind $kind ${LIMIT:+--limit $LIMIT} --minutes 280 $AGAIN
           done
           echo "part=$(echo ${{ matrix.part }} | tr / -)" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
