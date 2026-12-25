@@ -41,12 +41,13 @@ export function createRecordedSpeech({
   let player: Player | null = null;
   /** Lets go of the recording being played, and tells who asked for it. */
   let endLast = () => {};
-  let deviceIsSpeaking = false;
+  /** The text the device is reading, if it is. */
+  let onDevice: Spoken | null = null;
 
   function hush() {
     endLast();
-    if (deviceIsSpeaking) device.stop();
-    deviceIsSpeaking = false;
+    if (onDevice) device.stop();
+    onDevice = null;
   }
 
   function play(voice: VoiceId, file: string, rate: number, onEnd: () => void, onFail: () => void) {
@@ -109,13 +110,17 @@ export function createRecordedSpeech({
     const askDevice = () => {
       if (!device.isAvailable()) return askOthers();
       let failed = false;
-      deviceIsSpeaking = true;
+      onDevice = line;
       device.speak(line, rate, {
         onStart: start,
         onUnavailable: () => {
           failed = true;
         },
-        onEnd: () => (failed ? askOthers() : callbacks.onEnd?.()),
+        onEnd: () => {
+          if (onDevice === line) onDevice = null;
+          if (failed) askOthers();
+          else callbacks.onEnd?.();
+        },
       });
     };
 

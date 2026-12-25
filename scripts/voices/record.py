@@ -17,6 +17,8 @@ from ear import Ear, as_kana
 from speakers import RATE, Kokoro, Piper
 
 HOME = Path(__file__).resolve().parents[2] / '.voices'
+#: How sure the first ear must be to stop trying: below it, the surest take of all is kept.
+ENOUGH = {'kana': 6, 'word': 3, 'kanji': 3, 'sentence': 0}
 
 
 def verdict(item, notes):
@@ -26,9 +28,9 @@ def verdict(item, notes):
     if item['kind'] != 'kana':
         said = as_kana(notes['words'])
         wanted = ''.join(mora['kana'] for mora in item['morae'])
-        notes['written'] = said == wanted
+        notes['whole'] = said == wanted
         # On a long text the first ear stumbles now and then; when the second one wrote it down whole, a tie is enough.
-        sure = -3.0 if notes['written'] else 0.0
+        sure = -3.0 if notes['whole'] else 0.0
         if notes['pitch']:
             out.append('pitch')
     if notes['margin'] <= sure:
@@ -88,7 +90,7 @@ def main():
                 rank = (-len(notes['wrong']), notes['margin'])
                 if best is None or rank > best[0]:
                     best = rank, sound, notes
-                if not notes['wrong']:
+                if not notes['wrong'] and notes['margin'] > ENOUGH[item['kind']]:
                     break
             if best is None:
                 continue

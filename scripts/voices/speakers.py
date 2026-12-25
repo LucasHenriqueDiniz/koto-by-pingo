@@ -12,7 +12,49 @@ import pitch
 
 RATE = 24000
 MODELS = Path(__file__).resolve().parents[2] / '.voices/models'
-SPEED = 0.85  # Slow enough for someone who is starting; the app plays the files as they are.
+PACE = 0.18  # Seconds for each mora, slow enough for someone who is starting; the app plays the files as they are.
+
+# A short word said alone comes out mumbled: both programs learned from whole sentences. So it is said after something else,
+# with a pause between, and cut out.
+NEXT, THEN, AGAIN = "=つぎ'わ", "=それで'わ", "=もーいちど"
+IS = "=で'す"
+
+
+def compose(item, before=None, after=None, times=1):
+    """The text among others: all the morae, and which of them are the text."""
+    from front import spell
+    parts = [*([spell(before)] if before else []), *[item['morae']] * times, *([spell(after)] if after else [])]
+    chosen = (1 if before else 0) + times // 2
+    morae, pauses, where = [], [], None
+    for number, part in enumerate(parts):
+        start = len(morae)
+        if start:
+            pauses.append(start - 1)
+        if number == chosen:
+            where = start, start + len(part)
+        phrase, word = (morae[-1]['phrase'] + 1, morae[-1]['word'] + 1) if morae else (0, 0)
+        morae += [{**mora, 'phrase': mora['phrase'] + phrase, 'word': mora['word'] + word} for mora in part]
+        if part is item['morae']:
+            pauses += [start + i for i in item['pauses']]
+    return {**item, 'morae': morae, 'pauses': sorted(pauses)}, where
+
+
+def quietest(sound, start, end):
+    """The most silent instant between two, in seconds."""
+    window = int(.01 * RATE)
+    first, last = max(0, int(start * RATE)), min(len(sound), int(end * RATE))
+    if last - first < 2 * window:
+        return (start + end) / 2
+    level = np.convolve(sound[first:last] ** 2, np.ones(window), 'valid')
+    return (first + int(np.argmin(level)) + window // 2) / RATE
+
+
+def cut(sound, spans, where):
+    """Only the text, from the pause before it to the one after."""
+    first, last = where
+    start = quietest(sound, spans[first - 1][1] - .02, spans[first][0] + .02) if first else 0
+    end = quietest(sound, spans[last - 1][1] - .02, spans[last][0] + .02) if last < len(spans) else len(sound) / RATE
+    return sound[int(start * RATE):int(end * RATE)], [(a - start, b - start) for a, b in spans[first:last]]
 
 
 class Kokoro:
@@ -28,33 +70,39 @@ class Kokoro:
         from kokoro.model import KModel
         self.model = KModel(repo_id='hexgrad/Kokoro-82M', config=str(MODELS / 'kokoro.json'), model=str(MODELS / 'kokoro.pth')).eval()
         self.styles = torch.load(MODELS / f'{name}.pt', weights_only=True)
+        self.speed = {'jm_kumo': .95}.get(name, 1)  # Both are slow readers already.
+        for part, weights in torch.load(MODELS / 'kokoro.pth', map_location='cpu', weights_only=True).items():
+            # It loads without a word of complaint when a name does not match, and then speaks nonsense.
+            mine, known = getattr(self.model, part).state_dict(), {k.removeprefix('module.'): v for k, v in weights.items()}
+            lost = [k for k in mine if k not in known or not torch.equal(mine[k], known[k])]
+            assert not [k for k in lost if not k.endswith('position_ids')], (part, lost)
 
     def takes(self, item):
-        if item['kind'] == 'kana':
-            # A sound alone is hard for it: asked for three times in a row, the one in the middle comes out whole.
-            return [dict(times=t, speed=s, row=r) for t, s, r in [(3, SPEED, None), (1, SPEED, None), (3, .75, 40), (1, .75, 40), (3, 1, 20), (1, SPEED, 90), (3, .7, 90), (1, .65, 20)]]
-        return [dict(speed=s, row=r, force=f) for s, r, f in [(SPEED, None, False), (SPEED, None, True), (.8, None, True), (.9, None, True), (.78, 60, True), (SPEED, 100, True)]]
+        if len(item['morae']) > 5:
+            return [dict(force=f, speed=v, row=r) for f, v, r in [(False, 1, None), (True, 1, None), (True, .93, None), (True, 1.07, None), (True, 1, 60), (True, .9, 100)]]
+        return [dict(before=b, after=a, times=t, force=f, speed=v) for b, a, t, f, v in [
+            (NEXT, None, 1, False, 1), (NEXT, None, 1, True, 1), (THEN, None, 1, True, 1), (None, None, 3, True, 1), (NEXT, IS, 1, True, 1), (AGAIN, None, 1, True, .93),
+            (NEXT, None, 1, True, .85), (THEN, IS, 1, True, .93), (NEXT, None, 3, True, 1)]]
 
-    def letters(self, item, times=1):
-        """What to say: each letter, its mora, and in which of the times it is said."""
-        out = []
-        morae = item['morae']
-        for time in range(times):
-            for i, mora in enumerate(morae):
-                if i and i - 1 in item['pauses']:
-                    out += [(',', None, time), (' ', None, time)]
-                elif i and mora['word'] != morae[i - 1]['word'] and 'ʔ' not in (mora['sound'], morae[i - 1]['sound']) and mora['sound'] != 'ː':
-                    out.append((' ', None, time))
-                out += [(letter, i, time) for letter in mora['sound']]
-            out += [(',', None, time), (' ', None, time)]
-        out[-2:] = [('.', None, times - 1)]
-        assert all(letter in self.model.vocab for letter, *_ in out), item['say']
+    def letters(self, item):
+        """What to say: each letter, and its mora."""
+        out, morae = [], item['morae']
+        for i, mora in enumerate(morae):
+            if i and i - 1 in item['pauses']:
+                out += [(',', None), (' ', None)]
+            elif i and mora['word'] != morae[i - 1]['word'] and 'ʔ' not in (mora['sound'], morae[i - 1]['sound']) and mora['sound'] != 'ː':
+                out.append((' ', None))
+            out += [(letter, i) for letter in mora['sound']]
+        out.append(('.', None))
+        assert all(letter in self.model.vocab for letter, _ in out), item['say']
         return out
 
-    def say(self, item, times=1, speed=SPEED, row=None, force=False):
+    def say(self, item, speed=1, row=None, force=False, **around):
         torch, model = self.torch, self.model
-        letters = self.letters(item, times)
-        ids = torch.LongTensor([[0, *[model.vocab[letter] for letter, *_ in letters], 0]])
+        item, where = compose(item, **around)
+        letters = self.letters(item)
+        speed *= self.speed
+        ids = torch.LongTensor([[0, *[model.vocab[letter] for letter, _ in letters], 0]])
         style = self.styles[row if row is not None else len(letters) - 1]
         with torch.no_grad():
             size = torch.LongTensor([ids.shape[1]])
@@ -67,21 +115,16 @@ class Kokoro:
             spread[torch.repeat_interleave(torch.arange(ids.shape[1]), lengths), torch.arange(spread.shape[1])] = 1
             tone, loudness = model.predictor.F0Ntrain(hidden.transpose(-1, -2) @ spread[None], style[:, 128:])
             edges = np.concatenate([[0], np.cumsum(lengths.numpy())])
-            whole, sung, last = [None] * len(item['morae']), [None] * len(item['morae']), 0
-            for i, (_, mora, time) in enumerate(letters, 1):
-                if mora is not None and time == times // 2:
-                    start, end, last = int(edges[i]), int(edges[i + 1]), i
+            whole, sung = [None] * len(item['morae']), [None] * len(item['morae'])
+            for i, (_, mora) in enumerate(letters, 1):
+                if mora is not None:
+                    start, end = int(edges[i]), int(edges[i + 1])
                     whole[mora] = (whole[mora][0] if whole[mora] else start, end)
                     sung[mora] = (start, end)  # The last letter of a mora is its vowel.
             tone, bent = (tone, False) if item['kind'] == 'kana' else self.tune(tone, item, sung, force)
             sound = model.decoder(model.text_encoder(ids, size, mask) @ spread[None], tone, loudness, style[:, :128]).squeeze().numpy()
         step = len(sound) / edges[-1] / RATE
-        spans = [(a * step, b * step) for a, b in whole]
-        if times > 1:
-            start, end = max(0, spans[0][0] - .04), min(spans[-1][1] + .12, float(edges[last + 2]) * step)
-            sound = sound[int(start * RATE):int(end * RATE)]
-            spans = [(a - start, b - start) for a, b in spans]
-        return sound, spans, {'bent': bent}
+        return *cut(sound, [(a * step, b * step) for a, b in whole], where), {'bent': bent}
 
     def tune(self, tone, item, sung, force):
         """Leaves the melody of the voice as it is when it is right, else gives it the one of the words."""
@@ -117,40 +160,39 @@ class Piper:
         self.session = onnxruntime.InferenceSession(model.SerializeToString(), options, providers=['CPUExecutionProvider'])
 
     def takes(self, item):
-        slow = 1 / SPEED
-        if item['kind'] == 'kana':
-            return [dict(times=t, slow=s, noise=n) for t, s, n in [(1, slow, .3), (3, slow, .3), (1, 1.4, .2), (3, 1.4, .2), (1, 1.4, .5), (3, 1.3, .4), (1, 1.6, .1), (3, 1.6, .1)]]
-        return [dict(slow=s, noise=n) for s, n in [(slow, .4), (slow, .3), (slow, .5), (1.25, .2), (1.1, .3), (1.25, .4), (1.3, .1)]]
+        if len(item['morae']) > 5:
+            return [dict(slow=v, noise=n) for v, n in [(1.4, .4), (1.4, .3), (1.4, .5), (1.5, .2), (1.3, .3), (1.5, .4), (1.4, .1)]]
+        return [dict(before=b, after=a, times=t, slow=v, noise=n) for b, a, t, v, n in [
+            (NEXT, None, 1, 1.4, .4), (THEN, None, 1, 1.4, .3), (NEXT, IS, 1, 1.4, .3), (None, None, 3, 1.4, .3), (AGAIN, None, 1, 1.4, .2), (NEXT, None, 1, 1.5, .5),
+            (THEN, IS, 1, 1.5, .4), (NEXT, None, 1, 1.6, .2), (THEN, None, 1, 1.5, .5), (NEXT, None, 1, 1.3, .3)]]
 
-    def letters(self, item, times=1):
-        out = []
-        morae = item['morae']
-        for time in range(times):
-            for i, mora in enumerate(morae):
-                for phone in mora['phones']:
-                    phone = phone.lower() if phone in 'AIUEO' else phone
-                    out += [(letter, i, time) for letter in self.IPA.get(phone, phone)]
-                last = i + 1 == len(morae)
-                if last:
-                    out.append(('.' if time + 1 == times else ',', None, time))
-                elif i in item['pauses']:
-                    out.append((',', None, time))
-                elif morae[i + 1]['phrase'] != mora['phrase']:
-                    out.append(('#', None, time))
-                elif mora['high'] and not morae[i + 1]['high']:
-                    out.append(('↓', None, time))
-                elif morae[i + 1]['high'] and not mora['high']:
-                    out.append(('↑', None, time))
+    def letters(self, item):
+        out, morae = [], item['morae']
+        for i, mora in enumerate(morae):
+            for phone in mora['phones']:
+                phone = phone.lower() if phone in 'AIUEO' else phone
+                out += [(letter, i) for letter in self.IPA.get(phone, phone)]
+            if i + 1 == len(morae):
+                out.append(('.', None))
+            elif i in item['pauses']:
+                out.append((',', None))
+            elif morae[i + 1]['phrase'] != mora['phrase']:
+                out.append(('#', None))
+            elif mora['high'] and not morae[i + 1]['high']:
+                out.append(('↓', None))
+            elif morae[i + 1]['high'] and not mora['high']:
+                out.append(('↑', None))
         return out
 
-    def say(self, item, times=1, slow=1 / SPEED, noise=.4):
-        letters = self.letters(item, times)
+    def say(self, item, slow=1.4, noise=.4, **around):
+        item, where = compose(item, **around)
+        letters = self.letters(item)
         table = self.config['phoneme_id_map']
         ids, owner = [*table['^'], *table['_']], [None, None]
-        for letter, mora, time in letters:
+        for letter, mora in letters:
             for one in table[letter]:
                 ids += [one, *table['_']]
-                owner += [mora if time == times // 2 else None] * 2
+                owner += [mora] * 2
         ids += table['$']
         sound, lengths = self.session.run(None, {
             'input': np.array([ids], dtype=np.int64), 'input_lengths': np.array([len(ids)], dtype=np.int64),
@@ -162,10 +204,7 @@ class Piper:
         for i, mora in enumerate(owner):
             if mora is not None:
                 spans[mora] = (spans[mora][0] if spans[mora] else edges[i], edges[i + 1])
-        if times > 1:
-            start, end = max(0, spans[0][0] - .04), spans[-1][1] + .1
-            sound, spans = sound[int(start * rate):int(end * rate)], [(a - start, b - start) for a, b in spans]
-        return resample(sound, rate, RATE), spans, {}
+        return *cut(resample(sound, rate, RATE), spans, where), {}
 
 
 def resample(sound, rate, wanted):

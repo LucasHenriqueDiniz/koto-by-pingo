@@ -10,7 +10,7 @@ concurrency:
   group: voices
   cancel-in-progress: true
 env:
-  LIMIT: '14'
+  LIMIT: ''
   KINDS: 'kana word sentence'
 jobs:
   plan:
@@ -41,7 +41,7 @@ jobs:
       max-parallel: 6
       matrix:
         voice: [jf_alpha, piper, jm_kumo]
-        part: [1/1]
+        part: [1/2, 2/2]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { persist-credentials: false }
