@@ -12,7 +12,7 @@
   .pl-walk-sign::after { content: ''; position: absolute; top: 100%; left: 50%; width: 7px; height: 13px; margin: 3px 0 0 -3.5px; border: solid #141829; border-width: 0 2px; background: #8a5a2b; }
   .pl-walk-sign b { font-family: var(--app-font-japanese, var(--app-font-hand)); font-size: 25px; line-height: 1.05; }
   .pl-walk-sign small { max-width: 92px; font-size: 13px; font-weight: 700; }
-  .pl-walk-words { font-size: 20px; line-height: 1.35; text-align: center; word-break: keep-all; }
+  .pl-walk-words { font-size: 20px; line-height: 1.35; text-align: center; word-break: keep-all; overflow-wrap: normal; }
   .pl-walk-words b { font-weight: 900; }
   .pl-walk-gloss { font-size: 14.5px; line-height: 1.2; color: #3d4157; }
   .pl-walk-scene [aria-pressed='true'] .pl-walk-sign { transform: scale(1.09) rotate(-2deg); }
@@ -35,23 +35,21 @@
   .pl-walk-pingo { position: absolute; bottom: 9px; left: 26px; width: 45px; translate: -50%; animation: pl-walk-hop 0.5s; }
   @keyframes pl-walk-hop { 30%, 70% { transform: translateY(-9px); } 50% { transform: translateY(-2px); } }
   .pl-walk-text { min-height: 3em; font-size: 16.5px; line-height: 1.5; text-wrap: pretty; }
-  /* A phone: a long sentence gets smaller letters, and breaks only between words. */
+  /* A phone: the longer the sentence, the smaller its letters, and a line breaks only between words. */
   @container (max-width: 340px) {
-    .pl-walk-sign { padding-inline: 5px; }
-    .pl-walk-sign small { max-width: 68px; }
-    .pl-walk-scene ol { column-gap: 1px; padding-inline: 1px; }
-    .pl-walk-scene button { padding: 0 2px; }
-    .pl-walk-scene ol[data-long] .pl-walk-words { font-size: 17px; }
-    .pl-walk-scene ol[data-long] [data-role='arrival'] .pl-walk-sign, .pl-walk-scene ol[data-long] svg { width: 72px; }
+    .pl-walk-words { font-size: clamp(12px, 94cqw / var(--letters), 20px); }
+    .pl-walk-sign { min-width: 50px; padding-inline: 3px; }
+    .pl-walk-sign small { max-width: 66px; font-size: 12px; }
+    .pl-walk-scene ol { column-gap: 0; padding-inline: 0; }
+    .pl-walk-scene button { padding: 0 1px; }
+    .pl-walk-scene [data-role='arrival'] .pl-walk-sign, .pl-walk-scene svg { width: 74px; }
   }
   @container (max-width: 270px) {
-    .pl-walk-sign { min-width: 46px; padding-inline: 2px; }
-    .pl-walk-sign small { max-width: 60px; font-size: 12px; }
-    .pl-walk-words { font-size: 17px; }
+    .pl-walk-words { overflow-wrap: anywhere; }
+    .pl-walk-sign { min-width: 44px; padding-inline: 1px; }
+    .pl-walk-sign small { max-width: 58px; font-size: 11.5px; }
     .pl-walk-gloss { font-size: 13px; }
-    .pl-walk-scene button { padding: 0; }
-    .pl-walk-scene ol[data-long] .pl-walk-words { font-size: 13px; }
-    .pl-walk-scene [data-role='arrival'] .pl-walk-sign, .pl-walk-scene svg, .pl-walk-scene ol[data-long] [data-role='arrival'] .pl-walk-sign, .pl-walk-scene ol[data-long] svg { width: 62px; }
+    .pl-walk-scene [data-role='arrival'] .pl-walk-sign, .pl-walk-scene svg { width: 60px; }
   }
 
   /* ---------- the exercises ---------- */
