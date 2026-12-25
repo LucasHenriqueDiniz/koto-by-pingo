@@ -97,3 +97,25 @@ def sing(sound, rate, spans, morae):
         call(tier, 'Add point', time, hertz * 2 ** (move / 12))
     call([tier, manipulation], 'Replace pitch tier')
     return call(manipulation, 'Get resynthesis (overlap-add)').values[0]
+
+
+def steady(sound, rate, spans, morae):
+    """The same recording with every mora neither rushed nor drawn out, by Praat: ゆき said slowly enough is ゆうき. In seconds."""
+    least, most = (.2, .38) if len(morae) == 1 else (.12, .2)
+    wanted = [min(max(end - start, least), most) for start, end in spans]
+    rates = [min(max(new / (end - start), .4), 2.2) for new, (start, end) in zip(wanted, spans)]
+    if max(abs(np.log(rates))) < .1:
+        return sound, spans
+    wave = parselmouth.Sound(sound.astype(float), rate)
+    manipulation = call(wave, 'To Manipulation', .01, 70, 500)
+    tier = call(manipulation, 'Extract duration tier')
+    out, clock = [], spans[0][0]
+    call(tier, 'Add point', max(0, spans[0][0] - .001), 1)
+    for (start, end), speed in zip(spans, rates):
+        call(tier, 'Add point', start + .001, speed)
+        call(tier, 'Add point', end - .001, speed)
+        out.append((clock, clock + (end - start) * speed))
+        clock = out[-1][1]
+    call(tier, 'Add point', end + .001, 1)
+    call([tier, manipulation], 'Replace duration tier')
+    return call(manipulation, 'Get resynthesis (overlap-add)').values[0], out

@@ -19,11 +19,12 @@ from pack import VOICES, label
 from speakers import RATE, Kokoro, Piper
 
 HOME = Path(__file__).resolve().parents[2] / '.voices'
-#: How sure the first ear must be to stop trying: below it, the surest take of all is kept.
+#: Which vowel each kana ends in.
 ROWS = {
     'あ': 'あかがさざただなはばぱまやらわぁゃゎ', 'い': 'いきぎしじちぢにひびぴみりぃ', 'う': 'うくぐすずつづぬふぶぷむゆるゔぅゅ',
     'え': 'えけげせぜてでねへべぺめれぇ', 'お': 'おこごそぞとどのほぼぽもよろをぉょ',
 }
+#: How sure the first ear must be to stop trying: below it, the surest take of all is kept.
 ENOUGH = {'kana': 6, 'word': 3, 'kanji': 3, 'sentence': 0}
 
 
@@ -43,7 +44,8 @@ def verdict(item, notes):
         out.append('sound')
     if notes['same'] < (.8 if item['kind'] == 'sentence' else .6) and item['kind'] != 'kana':
         out.append('garbled')
-    if not (.09 if item['kind'] == 'sentence' else .11) < notes['pace'] < .45 and item['kind'] != 'kana':
+    size = len(item['morae'])
+    if item['kind'] == 'sentence' and not .09 < notes['pace'] < .45 or item['kind'] != 'sentence' and not .09 * size + .02 < notes['loud'] < .16 * size + (.24 if size > 1 else .36):
         out.append('pace')
     return out
 
@@ -65,6 +67,14 @@ def trim(sound, spans):
     lead = .03
     out = np.concatenate([np.zeros(int(lead * RATE)), np.tanh(sound) if abs(sound).max() > .95 else sound, np.zeros(int(.06 * RATE))])
     return out, [(a - start / RATE + lead, b - start / RATE + lead) for a, b in spans]
+
+
+def loud(sound):
+    """For how long it is heard, without the breath around it, in seconds."""
+    window = int(RATE * .02)
+    level = np.sqrt(np.convolve(sound ** 2, np.ones(window) / window, 'same'))
+    heard = np.flatnonzero(level > level.max() * .1)
+    return round((heard[-1] - heard[0]) / RATE, 2)
 
 
 def loosely(kana):
@@ -110,7 +120,7 @@ def main():
                 if len(sound) < RATE * .05 or not np.isfinite(sound).all():
                     continue
                 sound, spans = trim(sound, spans)
-                notes = {**ear.judge(item, sound, spans), **extra, 'take': number}
+                notes = {**ear.judge(item, sound, spans), **extra, 'loud': loud(sound), 'take': number}
                 notes['wrong'] = verdict(item, notes)
                 rank = (-len(notes['wrong']), notes['margin'])
                 if best is None or rank > best[0]:

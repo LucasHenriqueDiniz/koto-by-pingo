@@ -229,6 +229,8 @@ class Piper:
             if mora is not None:
                 spans[mora] = (spans[mora][0] if spans[mora] else edges[i], edges[i + 1])
         sound, spans = cut(resample(sound, rate, RATE), spans, where)
+        if item['kind'] != 'sentence':
+            sound, spans = pitch.steady(sound, RATE, spans, item['morae'][where[0]:where[1]])
         if tune:
             sound = pitch.sing(sound, RATE, spans, item['morae'][where[0]:where[1]])
         return sound, spans, {'bent': tune}
