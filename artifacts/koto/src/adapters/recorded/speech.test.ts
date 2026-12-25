@@ -13,10 +13,16 @@ class FakePlayer {
   onended: (() => void) | null = null;
   onerror: (() => void) | null = null;
   onplaying: (() => void) | null = null;
+  onwaiting: (() => void) | null = null;
+  onpause: (() => void) | null = null;
+  paused = true;
   refuse: ((reason: Error) => void) | null = null;
   asked: string[] = [];
-  pause = vi.fn();
+  pause = vi.fn(() => {
+    this.paused = true;
+  });
   play = () => {
+    this.paused = false;
     this.asked.push(this.src);
     return new Promise<void>((_, reject) => {
       this.refuse = reject;
@@ -33,8 +39,8 @@ class FakeDevice {
   speak = ({ say }: Spoken, _rate: number, callbacks: SpeakCallbacks = {}) => {
     this.said.push(say);
     this.last = callbacks;
-    callbacks.onStart?.();
-    if (!this.fails) return;
+    if (this.canRead) callbacks.onStart?.();
+    if (this.canRead && !this.fails) return;
     callbacks.onUnavailable?.();
     callbacks.onEnd?.();
   };
@@ -120,6 +126,46 @@ describe('the voices of the site', () => {
     expect(device.said).toEqual(['あめ']);
   });
 
+  it('goes on after a stall, and gives up on a long one', async () => {
+    const { say, player, device } = setUp();
+    say(RAIN);
+    player.onplaying!();
+    player.onwaiting!();
+    await vi.advanceTimersByTimeAsync(3000);
+    player.onplaying!();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(device.said).toEqual([]);
+    player.onwaiting!();
+    await vi.advanceTimersByTimeAsync(4100);
+    expect(device.said).toEqual(['あめ']);
+  });
+
+  it('ends when something else pauses it, but not at the late news of its own pause', () => {
+    const { say, player } = setUp();
+    say(RAIN);
+    const second = say(RAIN);
+    player.onpause!();
+    expect(second).toEqual(['start']);
+    player.paused = true;
+    player.onpause!();
+    expect(second).toEqual(['start', 'end']);
+  });
+
+  it('does not wait for the other voices when the first was late: they are at the same address', async () => {
+    const { say, player } = setUp({ device: new FakeDevice(false) });
+    const events = say(RAIN);
+    await vi.advanceTimersByTimeAsync(4100);
+    expect(player.asked).toHaveLength(1);
+    expect(events).toEqual(['start', 'unavailable', 'end']);
+  });
+
+  it('tries a device that said no before when there is nobody else to ask, as Android says no while it wakes up', () => {
+    const { say, device } = setUp({ device: new FakeDevice(false), online: false });
+    say(RAIN);
+    say(RAIN);
+    expect(device.said).toEqual(['あめ', 'あめ']);
+  });
+
   it('asks another voice of the site when the device cannot read Japanese', async () => {
     const gaps = { hana: [voiceFile(RAIN)], aiko: [voiceFile(RAIN)] };
     const { say, player } = setUp({ device: new FakeDevice(false), gaps });
@@ -167,6 +213,18 @@ describe('the voices of the site', () => {
     expect(device.stop).toHaveBeenCalled();
     expect(second).toEqual(['start', 'end']);
     expect(third).toEqual(['start']);
+  });
+
+  it('turns the old indicator off before the new one goes on, from the device to a recording', () => {
+    const { speech, player, device } = setUp({ gaps: { hana: [voiceFile({ say: 'い' })] } });
+    let speaking = false;
+    const callbacks = { onStart: () => { speaking = true; }, onEnd: () => { speaking = false; } };
+    speech.speak({ say: 'い' }, 1, callbacks);
+    speech.speak(RAIN, 1, callbacks);
+    expect(device.stop).toHaveBeenCalled();
+    expect(speaking).toBe(true);
+    player.onended!();
+    expect(speaking).toBe(false);
   });
 
   it('stops the device for a recording also after the same text was asked for twice', () => {

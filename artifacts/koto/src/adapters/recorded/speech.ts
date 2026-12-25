@@ -8,7 +8,7 @@ const RECORDED_RATE = 0.85;
 const PATIENCE_MS = 4000;
 
 /** What this needs of an <audio> element, so that a test can play the part of one. */
-export type Player = Pick<HTMLAudioElement, 'src' | 'playbackRate' | 'play' | 'pause' | 'onended' | 'onerror' | 'onplaying'>;
+export type Player = Pick<HTMLAudioElement, 'src' | 'paused' | 'playbackRate' | 'play' | 'pause' | 'onended' | 'onerror' | 'onplaying' | 'onwaiting' | 'onpause'>;
 
 interface RecordedSpeechOptions {
   /** The voice of the device: it reads what was not recorded, and everything when a file does not come. */
@@ -50,29 +50,40 @@ export function createRecordedSpeech({
     onDevice = null;
   }
 
-  function play(voice: VoiceId, file: string, rate: number, onEnd: () => void, onFail: () => void) {
+  /** `onFail` gets whether the file was late: the other voices are at the same address, and would be late too. */
+  function play(voice: VoiceId, file: string, rate: number, onEnd: () => void, onFail: (late: boolean) => void) {
     hush();
     player ??= createPlayer();
     const mine = player;
+    let patience: ReturnType<typeof setTimeout>;
     const release = () => {
       clearTimeout(patience);
-      mine.onended = mine.onerror = mine.onplaying = null;
+      mine.onended = mine.onerror = mine.onplaying = mine.onwaiting = mine.onpause = null;
       endLast = () => {};
     };
-    const fail = () => {
+    const fail = (late = false) => {
       if (mine.onended !== finish) return;
       release();
       mine.pause();
-      onFail();
+      onFail(late);
     };
     const finish = () => {
       release();
       onEnd();
     };
-    const patience = setTimeout(fail, PATIENCE_MS);
+    const wait = () => {
+      clearTimeout(patience);
+      patience = setTimeout(() => fail(true), PATIENCE_MS);
+    };
+    wait();
     mine.onended = finish;
-    mine.onerror = fail;
+    mine.onerror = () => fail();
     mine.onplaying = () => clearTimeout(patience);
+    mine.onwaiting = wait;
+    // A phone call or a media key stopped it. The news of our own pause() arrives late, with the next sound already on.
+    mine.onpause = () => {
+      if (mine.paused) finish();
+    };
     mine.src = `${base}/${voice}/${file}.mp3`;
     mine.playbackRate = rate / RECORDED_RATE;
     endLast = () => {
@@ -81,11 +92,10 @@ export function createRecordedSpeech({
       onEnd();
     };
     // Refused with no tap before it, or when the file is not there: `onerror` may say it too, and only the first counts.
-    mine.play()?.catch(fail);
+    mine.play()?.catch(() => fail());
   }
 
   function speak(line: Spoken, rate: number, callbacks: SpeakCallbacks = {}) {
-    endLast();
     const file = voiceFile(line);
     const voice = chosen();
     const canPlay = line.recorded !== false && isOnline();
@@ -105,10 +115,14 @@ export function createRecordedSpeech({
         return;
       }
       start();
-      play(next, file, rate, () => callbacks.onEnd?.(), askOthers);
+      play(next, file, rate, () => callbacks.onEnd?.(), late => {
+        if (late) others.length = 0;
+        askOthers();
+      });
     };
     const askDevice = () => {
-      if (!device.isAvailable()) return askOthers();
+      // With nobody else to ask, the device is tried even if it said no before: Android's says no while it wakes up.
+      if (others.length > 0 && !device.isAvailable()) return askOthers();
       let failed = false;
       const mine = Symbol(line.say);
       onDevice = mine;
@@ -125,9 +139,17 @@ export function createRecordedSpeech({
       });
     };
 
-    if (voice === 'device' || !canPlay || missing[voice].has(file)) return askDevice();
+    if (voice === 'device' || !canPlay || missing[voice].has(file)) {
+      endLast();
+      return askDevice();
+    }
+    // The one before is told of its end before this one is told of its start: they may share an indicator.
+    hush();
     start();
-    play(voice, file, rate, () => callbacks.onEnd?.(), askDevice);
+    play(voice, file, rate, () => callbacks.onEnd?.(), late => {
+      if (late) others.length = 0;
+      askDevice();
+    });
   }
 
   return {

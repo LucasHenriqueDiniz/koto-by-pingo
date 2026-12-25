@@ -10,6 +10,7 @@ concurrency:
   group: voices-${{ github.sha }}
   cancel-in-progress: true
 env:
+  SET: lessons
   LIMIT: ''
   KINDS: 'kana word sentence'
 jobs:
@@ -28,14 +29,18 @@ jobs:
       - run: |
           mkdir -p .voices
           pip install -q pyopenjtalk-plus==0.4.1.post11 onnxruntime==1.32.0  # The second picks between なに and なん.
+          curl -sfL -o .voices/accents.txt https://raw.githubusercontent.com/mifunetoshiro/kanjium/9ebca4589565c696e7c39e089e2e928ad65f678c/data/source_files/raw/accents.txt
+          echo '8bd0dd127dab32ceec94cb03ab1ba6b68858ea73421dfa1731af2f373deb4f20  .voices/accents.txt' | sha256sum -c --quiet
           node scripts/voices/texts.mjs lessons .voices/lessons.json
+          node scripts/voices/texts.mjs jlpt .voices/jlpt.json
           python scripts/voices/front.py .voices/lessons.json .voices/lessons-plan.json
+          python scripts/voices/front.py .voices/jlpt.json .voices/jlpt-plan.json .voices/accents.txt | head -30
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: { name: plan, path: .voices/*.json, include-hidden-files: true, retention-days: 1 }
   record:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -52,7 +57,7 @@ jobs:
         with: { name: plan, path: .voices }
       - run: |
           for kind in $KINDS; do
-            .voices/venv/bin/python scripts/voices/record.py ${{ matrix.voice }} .voices/lessons-plan.json --part ${{ matrix.part }} --kind $kind ${LIMIT:+--limit $LIMIT} --minutes 70
+            .voices/venv/bin/python scripts/voices/record.py ${{ matrix.voice }} .voices/$SET-plan.json --part ${{ matrix.part }} --kind $kind ${LIMIT:+--limit $LIMIT} --minutes 280
           done
           echo "part=$(echo ${{ matrix.part }} | tr / -)" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -32,9 +32,12 @@ export function VoiceList() {
         return (
           <label key={choice} className="vc-option" data-testid={`voice-${choice}`}>
             <input type="radio" name={group} value={choice} checked={voice === choice} disabled={silent} onChange={() => undefined} onClick={() => listen(choice)} />
-            <Art name={`voice-${choice}`} className="vc-face" />
+            <span className="vc-portrait">
+              <Art name={`voice-${choice}`} className="vc-face" />
+              {voice === choice && <MaterialIcon name="check_circle" filled size={24} className="vc-check" />}
+            </span>
             <span>
-              <strong>{t.names[choice]}</strong>
+              <strong>{t.names[choice]}</strong>{' '}
               {silent ? t.deviceSilent : t.about[choice]}
             </span>
             <span className="vc-sound" data-speaking={(speaking && voice === choice) || undefined}><MaterialIcon name="volume_up" size={24} /></span>
