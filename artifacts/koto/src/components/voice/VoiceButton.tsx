@@ -1,35 +1,28 @@
-import { lazy, Suspense, useState } from 'react';
 import { MaterialIcon } from '../ui/MaterialIcon';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog';
 import { Art } from '../scene/Art';
 import { useStrings } from '../../contexts/LocaleContext';
 import { useVoice } from '../../services/voice/voiceChoice';
+import { VoiceList } from './VoiceList';
 
-const VoiceDialog = lazy(() => import('./VoiceDialog'));
-
-/** Says who is reading, and opens the choice. It stands near the buttons that play a sound. */
+/** Says who is reading, and opens the choice over the page. It stands near the buttons that play a sound. */
 export function VoiceButton({ className = '' }: { className?: string }) {
   const t = useStrings().common.voice;
   const voice = useVoice();
-  const name = t.names[voice];
-  const [open, setOpen] = useState(false);
-  /** The dialog is fetched at the first tap, and stays for the next ones. */
-  const [asked, setAsked] = useState(false);
-  const show = () => {
-    setAsked(true);
-    setOpen(true);
-  };
   return (
-    <>
-      <button type="button" onClick={show} className={`vc-button ${className}`} aria-haspopup="dialog" aria-label={t.change(name)} data-testid="voice-button">
+    <Dialog>
+      <DialogTrigger className={`vc-button ${className}`} aria-label={t.change(t.names[voice])} data-testid="voice-button">
         <Art name={`voice-${voice}`} className="vc-face" />
-        {t.button(name)}
+        {t.button(t.names[voice])}
         <MaterialIcon name="expand_more" size={20} />
-      </button>
-      {asked && (
-        <Suspense fallback={null}>
-          <VoiceDialog open={open} onOpenChange={setOpen} />
-        </Suspense>
-      )}
-    </>
+      </DialogTrigger>
+      <DialogContent className="k-dialog sc-paper max-w-md" data-testid="voice-dialog">
+        <DialogHeader className="pr-12 text-left">
+          <DialogTitle className="text-[22px]">{t.title}</DialogTitle>
+          <DialogDescription className="text-[15.5px]">{t.hint}</DialogDescription>
+        </DialogHeader>
+        <VoiceList />
+      </DialogContent>
+    </Dialog>
   );
 }

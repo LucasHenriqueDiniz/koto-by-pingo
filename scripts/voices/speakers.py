@@ -73,9 +73,8 @@ class Kokoro:
         self.speed = {'jm_kumo': .95}.get(name, 1)  # Both are slow readers already.
         for part, weights in torch.load(MODELS / 'kokoro.pth', map_location='cpu', weights_only=True).items():
             # It loads without a word of complaint when a name does not match, and then speaks nonsense.
-            mine, known = getattr(self.model, part).state_dict(), {k.removeprefix('module.'): v for k, v in weights.items()}
-            lost = [k for k in mine if k not in known or not torch.equal(mine[k], known[k])]
-            assert not [k for k in lost if not k.endswith('position_ids')], (part, lost)
+            lost = getattr(self.model, part).load_state_dict({k.removeprefix('module.'): v for k, v in weights.items()}, strict=False)
+            assert not [k for k in (*lost.missing_keys, *lost.unexpected_keys) if not k.endswith('position_ids')], (part, lost)
 
     def takes(self, item):
         if len(item['morae']) > 5:
