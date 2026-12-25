@@ -134,7 +134,8 @@ function ResumeFoot({ entry: { level, step }, levelDone, untouched }: Pick<Resum
       <div>
         <h2 id="home-resume">{untouched ? home.startEyebrow : home.resumeEyebrow}</h2>
         <p><strong>{level.badge}.{level.steps.indexOf(step) + 1} <StepTitle text={step.title[locale]} /></strong></p>
-        <div className="st-meter" role="presentation"><span style={{ width: `${Math.round((levelDone / level.steps.length) * 100)}%` }} /></div>
+        {/* Not on day one: it would be empty, and the first title takes the two lines the notebook has room for. */}
+        {!untouched && <div className="st-meter" role="presentation"><span style={{ width: `${Math.round((levelDone / level.steps.length) * 100)}%` }} /></div>}
         <p className="st-resume-of">{home.levelOf(level.title[locale], strings.path.page.levelProgress(levelDone, level.steps.length))}</p>
       </div>
       <Link href={outlineHref(level.id, step.id)} className="pg-btn pg-btn-primary" data-testid="home-continue">
