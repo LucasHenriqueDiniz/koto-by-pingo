@@ -987,6 +987,7 @@ html[data-ad-band] body::after {
   .nb-sheet > li { position: relative; container-type: inline-size; }
   .nb-sheet .nb-square { width: calc(100% + 1px); border: 1px solid var(--pg-line-2); }
   .nb-sheet .nb-glyph { color: hsl(var(--foreground)); }
+  .nb-sheet li[data-wide] .nb-glyph { font-size: 44cqw; }
   .nb-sheet input { display: block; width: calc(100% + 1px); height: 50px; margin-top: -1px; border: 1px solid var(--pg-line-2); border-radius: 0; background: var(--pg-surface); color: hsl(var(--foreground)); font-family: var(--app-font-hand); font-size: 23px; font-weight: 600; text-align: center; }
   .nb-sheet input:focus { position: relative; z-index: 2; outline: 3px solid hsl(var(--foreground)); outline-offset: -2px; }
   .nb-sheet [data-mark='wrong'] input { color: hsl(var(--text-secondary)); text-decoration: line-through; text-decoration-color: var(--pg-red-ink); text-decoration-thickness: 2px; }
