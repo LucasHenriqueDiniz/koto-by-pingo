@@ -12,7 +12,7 @@ concurrency:
 env:
   SET: lessons
   LIMIT: ''
-  KINDS: 'kana word'
+  KINDS: 'kana'
   AGAIN: '--again'
 jobs:
   plan:

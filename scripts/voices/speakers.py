@@ -18,6 +18,7 @@ PACE = 0.18  # Seconds for each mora, slow enough for someone who is starting; t
 # with a pause between, and cut out.
 NEXT, THEN, AGAIN = "=つぎ'わ", "=それで'わ", "=もーいちど"
 IS = "=で'す"
+VOICELESS = 'ptkʦʨsɕçɸh'
 
 
 def compose(item, before=None, after=None, times=1):
@@ -85,7 +86,9 @@ class Kokoro:
             (NEXT, None, 1, False, 1), (NEXT, None, 1, True, 1), (THEN, None, 1, True, 1), (None, None, 3, True, 1), (NEXT, IS, 1, True, 1), (AGAIN, None, 1, True, .93),
             (NEXT, None, 1, True, .85), (THEN, IS, 1, True, .93), (NEXT, None, 3, True, 1)]]
         # `row` is how long the text is that the style was made for: another one is another way of saying it.
-        return some + [{**take, 'force': True, 'row': row} for row in (40, 90, 160) for take in (some[1], some[2], some[4], some[5])]
+        others = [{**take, 'force': True, 'row': row} for row in (40, 90, 160) for take in (some[1], some[2], some[4], some[5])]
+        voiceless = item['kind'] == 'kana' and item['morae'][0]['sound'][0] in VOICELESS
+        return some + others + ([{**take, 'crisp': True} for take in some[1:] + others] if voiceless else [])
 
     def letters(self, item):
         """What to say: each letter, and its mora."""
@@ -100,7 +103,7 @@ class Kokoro:
         assert all(letter in self.model.vocab for letter, _ in out), item['say']
         return out
 
-    def say(self, item, speed=1, row=None, force=False, **around):
+    def say(self, item, speed=1, row=None, force=False, crisp=False, **around):
         torch, model = self.torch, self.model
         item, where = compose(item, **around)
         letters = self.letters(item)
@@ -120,6 +123,10 @@ class Kokoro:
             spread[torch.repeat_interleave(torch.arange(ids.shape[1]), lengths), torch.arange(spread.shape[1])] = 1
             tone, loudness = model.predictor.F0Ntrain(hidden.transpose(-1, -2) @ spread[None], style[:, 128:])
             edges = np.concatenate([[0], np.cumsum(lengths.numpy())])
+            if crisp:  # Alone, て comes out as で: here the throat is still until the vowel.
+                for i, (letter, mora) in enumerate(letters, 1):
+                    if mora is not None and where[0] <= mora < where[1] and letter in VOICELESS:
+                        tone[..., int(edges[i]) * 2:int(edges[i + 1]) * 2] = 0
             whole, sung = [None] * len(item['morae']), [None] * len(item['morae'])
             for i, (_, mora) in enumerate(letters, 1):
                 if mora is not None:

@@ -1,28 +1,36 @@
 {
   "hana": {
-    "ぬ": "pace",
-    "む": "pace",
-    "りゅ": "pace",
-    "青い (あおい)": "pace",
-    "ひゃ": "pace"
+    "て": "sound",
+    "ぬ": "sound",
+    "む": "sound",
+    "りゅ": "sound",
+    "ぺ": "sound",
+    "きゃ": "sound",
+    "ちゃ": "sound",
+    "ひゃ": "sound",
+    "りゃ": "sound"
   },
   "aiko": {
-    "す": "pace",
-    "るす": "pace",
-    "三 (さん)": "pace",
-    "千 (せん)": "pace",
-    "買う (かう)": "pace",
-    "バス": "pace",
-    "ひゃ": "pace",
-    "今日 (きょう)": "pace",
-    "シャツ": "pace"
+    "す": "sound",
+    "て": "sound",
+    "ぽ": "sound",
+    "ひゅ": "sound",
+    "た": "sound",
+    "ぺ": "sound",
+    "きゃ": "sound",
+    "ちゃ": "sound",
+    "ひゃ": "sound"
   },
   "hiro": {},
   "kenji": {
-    "本 (ほん)": "pace",
-    "ねこ": "pace",
-    "ほん": "pace",
-    "今日 (きょう)": "pace",
-    "きょう": "pace"
+    "て": "sound",
+    "ぬ": "sound",
+    "む": "sound",
+    "ひゅ": "sound",
+    "と": "sound",
+    "ん": "sound",
+    "ぺ": "sound",
+    "きゃ": "sound",
+    "りゃ": "sound"
   }
 }
