@@ -90,7 +90,7 @@ export const path: typeof source = {
     backToPath: 'See the path',
     furtherReading: 'Going further',
     /** The written version of a video lesson. */
-    transcript: 'Read it instead (a transcript by fans)',
+    transcript: 'Read the transcript (by fans)',
   },
   quiz: {
     heading: 'Quick quiz',

@@ -96,7 +96,7 @@ export const path = {
     backToPath: 'Ver a trilha',
     furtherReading: 'Para ir além',
     /** The written version of a video lesson. */
-    transcript: 'Ler em vez de ver (transcrição feita por fãs)',
+    transcript: 'Ler a transcrição (de fãs)',
   },
   quiz: {
     heading: 'Teste rápido',
