@@ -40,6 +40,17 @@ $py scripts/voices/pack.py                                                # mp3 
 $py scripts/voices/record.py jm_kumo .voices/lessons-plan.json --again       # optional: another chance for what failed, then pack.py
 ```
 
+The JLPT lists, with ten times more texts, are a set of their own. They take readings and pitch from `accents.txt` of
+[Kanjium](https://github.com/mifunetoshiro/kanjium) (Uros O., CC BY-SA 4.0, **credit due**), at commit `9ebca4589565c696e7c39e089e2e928ad65f678c`,
+SHA-256 `8bd0dd127dab32ceec94cb03ab1ba6b68858ea73421dfa1731af2f373deb4f20`:
+
+```sh
+curl -fL -o .voices/accents.txt https://raw.githubusercontent.com/mifunetoshiro/kanjium/9ebca4589565c696e7c39e089e2e928ad65f678c/data/source_files/raw/accents.txt
+node scripts/voices/texts.mjs jlpt .voices/jlpt.json
+$py scripts/voices/front.py .voices/jlpt.json .voices/jlpt-plan.json .voices/accents.txt
+$py scripts/voices/record.py jm_kumo .voices/jlpt-plan.json --minutes 280 --part 1/6   # hours for each voice: share it among machines
+```
+
 - **Texts are read from kanji**, never from kana alone, because the pitch comes from the word: 雨 falls and 飴 does not, and both are あめ.
   `kanji.json` has the kanji of what the app shows only in kana, and the few readings that OpenJTalk gets wrong, written by hand.
 - **A text whose reading is not the one on the screen is not recorded.** `front.py` lists them.
@@ -48,8 +59,8 @@ $py scripts/voices/record.py jm_kumo .voices/lessons-plan.json --again       # o
   and nowhere else.
 - **A word alone keeps an even time.** ゆき said slowly is ゆうき, so the length of each mora has limits in both programs (`pace`, `steady`),
   and a take that is too long or too short for its number of morae does not pass.
-- **What does not pass has no file.** It is in `failed.json`, with the reason, and in the app's `data/voiceGaps.json`: there the voice of
-  the device reads. No person has listened to the set; a Japanese speaker who does is worth more than all of this.
+- **What does not pass has no file.** It is in `failed.json`, with the reason, and the voice of the device reads it. The app knows beforehand what the
+  lessons lack (`data/voiceGaps.json`); in the JLPT lists it finds out when the file does not come. No person has listened to the set; a Japanese speaker who does is worth more than all of this.
 
 ## Changing something
 

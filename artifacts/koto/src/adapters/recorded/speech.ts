@@ -17,7 +17,7 @@ interface RecordedSpeechOptions {
   chosen: () => VoiceId | 'device';
   /** Every voice, in the order they are offered. */
   voices: readonly VoiceId[];
-  /** What each voice said wrong when it was recorded, so there is no file of it. */
+  /** What is known to have no file, for each voice. A text missing from here and from the bucket is found out by asking for it. */
   gaps: Partial<Record<VoiceId, readonly string[]>>;
   /** Where the files are. */
   base: string;
@@ -98,7 +98,7 @@ export function createRecordedSpeech({
   function speak(line: Spoken, rate: number, callbacks: SpeakCallbacks = {}) {
     const file = voiceFile(line);
     const voice = chosen();
-    const canPlay = line.recorded !== false && isOnline();
+    const canPlay = isOnline();
     /** The other voices that have it, for a device that cannot read Japanese. */
     const others = canPlay ? voices.filter(other => other !== voice && !missing[other].has(file)) : [];
     let started = false;

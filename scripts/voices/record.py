@@ -37,7 +37,8 @@ def verdict(item, notes):
         wanted = ''.join(mora['kana'] for mora in item['morae'])
         notes['whole'] = loosely(said) == loosely(wanted)
         # On a long text the first ear stumbles now and then; when the second one wrote it down whole, a tie is enough.
-        sure = -3.0 if notes['whole'] else 0.0
+        # A word it wrote down otherwise needs the first ear to be surer than that.
+        sure = -3.0 if notes['whole'] else 0.0 if item['kind'] == 'sentence' else 1.5
         if notes['pitch']:
             out.append('pitch')
     if notes['margin'] <= sure:

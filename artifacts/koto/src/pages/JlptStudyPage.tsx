@@ -3,6 +3,7 @@ import { Link, useParams } from 'wouter';
 import { NumberNotes, PageTop, Sheet, Surface } from '../components/kit';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
+import { VoiceButton } from '../components/voice/VoiceButton';
 import { SessionBar } from '../components/practice/SessionBar';
 import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
 import { Ask, AskSheet, Squares } from '../components/practice/Ask';
@@ -53,7 +54,7 @@ function itemsFor(data: JlptListData, deck: Deck, locale: Locale): StudyItem[] {
       reading: word.written === word.kana ? '' : word.kana,
       romaji: word.romaji,
       meaning: meaningIn(word, locale),
-      speak: { say: word.kana, written: word.written, recorded: false },
+      speak: { say: word.kana, written: word.written },
     }));
   }
   return data.kanji.map(item => ({
@@ -61,7 +62,7 @@ function itemsFor(data: JlptListData, deck: Deck, locale: Locale): StudyItem[] {
     front: item.character,
     reading: [item.onyomi.join('、'), item.kunyomi.join('、')].filter(Boolean).join(' · '),
     meaning: meaningIn(item, locale),
-    speak: { ...kanjiSpoken(item), recorded: false },
+    speak: kanjiSpoken(item),
   }));
 }
 
@@ -163,6 +164,7 @@ function ShowCards({ title, items, onDone, onQuit }: { title: string; items: Stu
     <StudyFrame title={title} topic={t.showTitle} progress={{ current: index + 1, total: items.length }} onQuit={onQuit}>
       <div className="grid gap-[18px]" data-testid="study-show">
         <CardFace key={items[index].id} item={items[index]} />
+        <VoiceButton className="justify-self-start" />
         <AnswerBar outcome={null} hint={t.count(index + 1, items.length)}>
           <button
             type="button"
@@ -262,6 +264,7 @@ function QuizRound({
                 {item.romaji && <span className="font-hand text-[21px] text-(--color-text-secondary)">{item.romaji}</span>}
               </div>
             )}
+            {selected !== null && <VoiceButton className="justify-self-start" />}
           </div>
         </Ask>
 

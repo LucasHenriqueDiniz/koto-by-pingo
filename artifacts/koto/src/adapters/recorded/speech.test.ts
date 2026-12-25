@@ -92,16 +92,12 @@ describe('the voices of the site', () => {
     expect(device.said).toEqual([]);
   });
 
-  it('lets the device read when that is the choice, when there is no network and what was never recorded', () => {
+  it('lets the device read when that is the choice, when there is no network and what has no file', () => {
     for (const { say, player, device } of [setUp({ chosen: 'device' }), setUp({ online: false }), setUp({ gaps: { hana: [voiceFile(RAIN)] } })]) {
       say(RAIN);
       expect(device.said).toEqual(['あめ']);
       expect(player.asked).toEqual([]);
     }
-    const { say, player, device } = setUp();
-    say({ ...RAIN, recorded: false });
-    expect(device.said).toEqual(['あめ']);
-    expect(player.asked).toEqual([]);
   });
 
   it('lets the device read when the file does not come, and says it started and ended only once', async () => {

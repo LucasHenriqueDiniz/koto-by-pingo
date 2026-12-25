@@ -7,6 +7,7 @@ import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { useSpeak } from '../hooks/useSpeak';
 import { JlptDataCredit } from '../components/vocabulary/JlptDataCredit';
+import { VoiceButton } from '../components/voice/VoiceButton';
 import { LevelCards } from '../components/content/LevelCards';
 import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
 import { useJlptList } from '../hooks/useJlptList';
@@ -30,7 +31,7 @@ function WordRow({ word }: { word: JlptWord }) {
   const t = useStrings().jlpt.list;
   return (
     <li className="nb-word-row">
-      <button type="button" onClick={() => speak({ say: word.kana, written: word.written, recorded: false }, 0.85)} className="pg-key" aria-label={t.listen(word.written)}>
+      <button type="button" onClick={() => speak({ say: word.kana, written: word.written }, 0.85)} className="pg-key" aria-label={t.listen(word.written)}>
         <MaterialIcon name="volume_up" size={22} />
       </button>
       <p className="min-w-0">
@@ -185,6 +186,8 @@ function ListBody({ data }: { data: JlptListData }) {
         </label>
         <span className="text-(--color-text-secondary) whitespace-nowrap max-sm:hidden" role="status">{t.resultCount(shown, total)}</span>
       </div>
+
+      <VoiceButton className="justify-self-start" />
 
       {shown === 0 ? (
         <p className="py-12 text-center text-(--color-text-secondary)">{t.empty}</p>
