@@ -111,6 +111,8 @@ class Kokoro:
             hidden = model.predictor.text_encoder(known, style[:, 128:], size, mask)
             lengths = torch.sigmoid(model.predictor.duration_proj(model.predictor.lstm(hidden)[0])).sum(-1) / speed
             lengths = torch.round(lengths).clamp(min=1).long()[0]
+            if item['kind'] != 'sentence':
+                self.pace(lengths, letters, where)
             spread = torch.zeros(ids.shape[1], int(lengths.sum()))
             spread[torch.repeat_interleave(torch.arange(ids.shape[1]), lengths), torch.arange(spread.shape[1])] = 1
             tone, loudness = model.predictor.F0Ntrain(hidden.transpose(-1, -2) @ spread[None], style[:, 128:])
@@ -125,6 +127,22 @@ class Kokoro:
             sound = model.decoder(model.text_encoder(ids, size, mask) @ spread[None], tone, loudness, style[:, :128]).squeeze().numpy()
         step = len(sound) / edges[-1] / RATE
         return *cut(sound, [(a * step, b * step) for a, b in whole], where), {'bent': bent}
+
+    def pace(self, lengths, letters, where):
+        """For a word alone: pauses that are pauses, and sounds neither rushed nor drawn out, which would be another word. In 25 ms."""
+        alone = where[1] - where[0] == 1
+        for i, (letter, mora) in enumerate(letters, 1):
+            if letter in ',.':
+                least, most = 10, 20
+            elif mora is None or not where[0] <= mora < where[1]:
+                continue
+            elif i < len(letters) and letters[i][1] == mora:
+                least, most = (4, 7) if letter in 'sɕɸçh' else (1, 3) if letter in 'ʲᵝ' else (2, 4)
+            elif letter == 'ʔ':
+                least, most = 6, 9
+            else:
+                least, most = (9, 13) if alone else (4, 7)
+            lengths[i] = lengths[i].clamp(least, most)
 
     def tune(self, tone, item, sung, force):
         """Leaves the melody of the voice as it is when it is right, else gives it the one of the words."""

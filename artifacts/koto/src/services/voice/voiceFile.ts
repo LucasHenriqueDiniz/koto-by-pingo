@@ -10,7 +10,7 @@ export interface Spoken {
 
 /** A kana card sounds the same in both scripts, so ア takes the recording of あ. */
 const toHiragana = (text: string) =>
-  /^[ァ-ヶ]{1,2}$/.test(text) ? text.replace(/./g, kana => String.fromCharCode(kana.charCodeAt(0) - 0x60)) : text;
+  /^[ァ-ヶ][ァィゥェォャュョヮ]?$/.test(text) ? text.replace(/./g, kana => String.fromCharCode(kana.charCodeAt(0) - 0x60)) : text;
 
 /**
  * The name of a recording, the same in every voice: a hash of the text (cyrb53). scripts/voices/texts.mjs names the files

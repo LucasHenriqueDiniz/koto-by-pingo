@@ -27,7 +27,7 @@ const add = (from, kind, say, written = say) => {
   const spoken = { say: say.replace(/\s+/g, ''), written: written.replace(/\s+/g, '') };
   const id = voiceFile(spoken);
   const known = lines.get(id);
-  if (known && kind !== 'kana' && (known.say !== spoken.say || known.written !== spoken.written)) throw new Error(`two texts with the name ${id}: ${known.say}, ${spoken.say}`);
+  if (known && kind !== 'kana' && known.kind !== 'kana' && (known.say !== spoken.say || known.written !== spoken.written)) throw new Error(`two texts with the name ${id}: ${known.say}, ${spoken.say}`);
   if (!known) lines.set(id, { id, from, kind, ...spoken, source: kanji[spoken.written] ?? spoken.written });
 };
 

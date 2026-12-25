@@ -18,6 +18,10 @@ from speakers import RATE, Kokoro, Piper
 
 HOME = Path(__file__).resolve().parents[2] / '.voices'
 #: How sure the first ear must be to stop trying: below it, the surest take of all is kept.
+ROWS = {
+    'あ': 'あかがさざただなはばぱまやらわぁゃゎ', 'い': 'いきぎしじちぢにひびぴみりぃ', 'う': 'うくぐすずつづぬふぶぷむゆるゔぅゅ',
+    'え': 'えけげせぜてでねへべぺめれぇ', 'お': 'おこごそぞとどのほぼぽもよろをぉょ',
+}
 ENOUGH = {'kana': 6, 'word': 3, 'kanji': 3, 'sentence': 0}
 
 
@@ -28,7 +32,7 @@ def verdict(item, notes):
     if item['kind'] != 'kana':
         said = as_kana(notes['words'])
         wanted = ''.join(mora['kana'] for mora in item['morae'])
-        notes['whole'] = said == wanted
+        notes['whole'] = loosely(said) == loosely(wanted)
         # On a long text the first ear stumbles now and then; when the second one wrote it down whole, a tie is enough.
         sure = -3.0 if notes['whole'] else 0.0
         if notes['pitch']:
@@ -37,24 +41,37 @@ def verdict(item, notes):
         out.append('sound')
     if notes['same'] < (.8 if item['kind'] == 'sentence' else .6) and item['kind'] != 'kana':
         out.append('garbled')
-    if not .07 < notes['pace'] < .45 and item['kind'] != 'kana':
+    if not (.09 if item['kind'] == 'sentence' else .13) < notes['pace'] < .4 and item['kind'] != 'kana':
         out.append('pace')
     return out
 
 
-def trim(sound):
+def trim(sound, spans):
     """Cuts the silence around it and brings every file to the same loudness."""
     window = int(RATE * .01)
     level = np.sqrt(np.convolve(sound ** 2, np.ones(window) / window, 'same'))
-    loud = np.flatnonzero(level > level.max() * .02)
-    start, end = max(0, loud[0] - int(.03 * RATE)), min(len(sound), loud[-1] + int(.08 * RATE))
+    loud = np.flatnonzero(level > level.max() * .01)
+    # A weak s or h at the start is still the word: what the speaker says about where it begins counts too.
+    start = max(0, min(loud[0], int(spans[0][0] * RATE)) - int(.03 * RATE))
+    end = min(len(sound), max(loud[-1], int(spans[-1][1] * RATE)) + int(.06 * RATE))
+    voiced = level[start:end] > level.max() * .1
     sound = sound[start:end].astype(np.float64)
     fade = int(.008 * RATE)
     sound[:fade] *= np.linspace(0, 1, fade)
     sound[-fade:] *= np.linspace(1, 0, fade)
-    voiced = level[start:end] > level.max() * .1
     sound *= .1 / np.sqrt(np.mean(sound[voiced] ** 2))
-    return np.concatenate([np.zeros(int(.03 * RATE)), np.tanh(sound * 1.0) if abs(sound).max() > .95 else sound, np.zeros(int(.06 * RATE))])
+    lead = .03
+    out = np.concatenate([np.zeros(int(lead * RATE)), np.tanh(sound) if abs(sound).max() > .95 else sound, np.zeros(int(.06 * RATE))])
+    return out, [(a - start / RATE + lead, b - start / RATE + lead) for a, b in spans]
+
+
+def loosely(kana):
+    """えいが and えーが are one word written in two ways, and so are おう and おー."""
+    out = ''
+    for c in kana:
+        before = next((vowel for vowel, row in ROWS.items() if out[-1:] in row), '') if out else ''
+        out += before if c == 'ー' and before else 'え' if c == 'い' and before == 'え' else 'お' if c == 'う' and before == 'お' else c
+    return out
 
 
 def main():
@@ -85,6 +102,7 @@ def main():
                 sound, spans, extra = speaker.say(item, **take)
                 if len(sound) < RATE * .05 or not np.isfinite(sound).all():
                     continue
+                sound, spans = trim(sound, spans)
                 notes = {**ear.judge(item, sound, spans), **extra, 'take': number}
                 notes['wrong'] = verdict(item, notes)
                 rank = (-len(notes['wrong']), notes['margin'])
@@ -95,7 +113,6 @@ def main():
             if best is None:
                 continue
             _, sound, notes = best
-            sound = trim(sound)
             soundfile.write(folder / f"{item['id']}.flac", sound, RATE)
             out.write(json.dumps({'id': item['id'], 'kind': item['kind'], 'say': item['say'], 'written': item['written'], 'seconds': round(len(sound) / RATE, 2), **notes}, ensure_ascii=False) + '\n')
             out.flush()

@@ -15,6 +15,7 @@ it('gives a kana the same file in both scripts, and a word its own', () => {
   expect(voiceFile({ say: 'ア' })).toBe(voiceFile({ say: 'あ' }));
   expect(voiceFile({ say: 'キャ' })).toBe(voiceFile({ say: 'きゃ' }));
   expect(voiceFile({ say: 'アイス' })).not.toBe(voiceFile({ say: 'あいす' }));
+  expect(voiceFile({ say: 'コウ' })).not.toBe(voiceFile({ say: 'こう' }));
 });
 
 it('does not mind the spaces between phrases', () => {

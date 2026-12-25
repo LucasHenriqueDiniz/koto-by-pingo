@@ -1,9 +1,10 @@
 """How each text is read: its sounds and its pitch, from OpenJTalk. Second step of recording the voices (README.md).
 
-    front.py <texts.json> <plan.json>
+    front.py <texts.json> <plan.json> [<accents.txt>]
 
 Stops nothing when a reading is not the one the app shows: it is marked, listed, and not recorded, so nobody hears a word
-read another way than it is written on the screen.
+read another way than it is written on the screen. With the third file, Kanjium's list of accents (CC BY-SA 4.0), the pitch of
+every word alone is looked up in it too, and the list wins where the two differ.
 """
 import json
 import re
@@ -71,8 +72,24 @@ def spell(text):
     return units
 
 
-def main(source, output):
-    lines, plan, odd = json.load(open(source, encoding='utf-8')), [], []
+def fall(units, after):
+    """The same morae as one phrase that falls after the given one, or never when it is 0."""
+    nucleus = after or len(units)
+    return [{**unit, 'phrase': 0, 'nucleus': nucleus, 'high': at == 1 if nucleus == 1 else 1 < at <= nucleus} for at, unit in enumerate(units, 1)]
+
+
+def listed(path):
+    """Kanjium's accents: the morae after which each word may fall, the most common first; 0 when it does not."""
+    out = {}
+    for row in open(path, encoding='utf-8') if path else ():
+        written, reading, places = (row.rstrip('\n').split('\t') + ['', ''])[:3]
+        out[written, hiragana(reading or written)] = [int(place) for place in re.findall(r'\d+', places)]
+    return out
+
+
+def main(source, output, accents=None):
+    lines, plan, odd, known = json.load(open(source, encoding='utf-8')), [], [], listed(accents)
+    changed = checked = 0
     for line in lines:
         if line['kind'] == 'kana':
             unit = morae(line['say'])
@@ -83,16 +100,30 @@ def main(source, output):
             plan.append({**line, 'pauses': [], 'morae': spell(line['source'])})
             continue
         wanted = only_kana(line['say'])
-        spelt, units, pauses = read(line['source'])
+        try:
+            spelt, units, pauses = read(line['source'])
+        except ValueError as error:
+            odd.append(str(error))
+            continue
+        places = known.get((line['source'], hiragana(line['say']))) if line['kind'] != 'sentence' else None
         if spelt != wanted:
             other = read(line['say'])
-            odd.append(f"{line['source']}: read {hiragana(spelt)}, shown {line['say']}" + (' (its kana are read right)' if other[0] == wanted else ''))
-            if other[0] != wanted:
+            right = other[0] == wanted
+            odd.append(f"{line['source']}: read {hiragana(spelt)}, shown {line['say']}" + (' (its kana are read right)' if right else ''))
+            # The kana of a word say how it sounds and not where it falls: with no list to ask, it is not recorded.
+            if not right or known and not places:
                 continue
             _, units, pauses = other
-            line['from_kana'] = True
+        if places:
+            checked += 1
+            one = len({unit['phrase'] for unit in units}) == 1
+            if spelt != wanted or not one or units[0]['nucleus'] % len(units) not in [place % len(units) for place in places]:
+                changed += 1
+                units, pauses = fall(units, places[0]), []
         plan.append({**line, 'pauses': pauses, 'morae': units})
     json.dump(plan, open(output, 'w', encoding='utf-8'), ensure_ascii=False)
+    if known:
+        print(f'{checked} words in the list of accents, {changed} took theirs')
     print(f'{len(plan)} of {len(lines)} texts have a reading; {len(odd)} to look at:')
     print('\n'.join(odd))
 
