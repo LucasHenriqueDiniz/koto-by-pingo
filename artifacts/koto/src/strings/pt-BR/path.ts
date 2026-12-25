@@ -38,7 +38,7 @@ export const path = {
     /** Each says what its level teaches: the lists of words and the mock exams have pages of their own. */
     seoTitle: {
       'nivel-0': 'Hiragana e katakana do zero: 14 passos',
-      'nivel-1': 'Primeiras frases em japonês: 13 lições',
+      'nivel-1': 'Primeiras frases em japonês: 17 lições',
       n5: 'Gramática do JLPT N5: 14 lições em ordem',
       n4: 'Gramática do JLPT N4: 15 lições em ordem',
       n3: 'Gramática do JLPT N3: 15 lições em ordem',

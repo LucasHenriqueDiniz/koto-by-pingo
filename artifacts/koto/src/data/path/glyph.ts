@@ -6,6 +6,7 @@ const GLYPHS: Record<string, string> = {
   'como-se-escreve': '字',
   'primeiras-palavras': 'はい',
   'frase-antes-do-nome': 'かったほん',
+  'revisao-nivel-1': '復習',
   'grupos-de-verbos': 'る',
   'forma-potencial': 'られる',
   'forma-passiva': 'られる',

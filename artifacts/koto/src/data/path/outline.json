@@ -419,8 +419,8 @@
    "en": "First sentences"
   },
   "summary": {
-   "pt-BR": "Cumprimentos, a frase “X は Y です”, perguntas, これ/それ/あれ, os números, as horas e as partículas の, も, を, に, へ, で, と e が.",
-   "en": "Greetings, the “X は Y です” sentence, questions, これ/それ/あれ, numbers, the time and the particles の, も, を, に, へ, で, と and が."
+   "pt-BR": "Cumprimentos, a frase “X は Y です”, perguntas, これ/それ/あれ, os números, as horas, o preço, as datas e as partículas の, も, を, に, へ, で, と e が.",
+   "en": "Greetings, the “X は Y です” sentence, questions, これ/それ/あれ, numbers, the time, prices, dates and the particles の, も, を, に, へ, で, と and が."
   },
   "steps": [
    {
@@ -485,6 +485,19 @@
     "added": "2026-12-26"
    },
    {
+    "id": "quanto-custa",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "いくら: números grandes e quanto custa",
+     "en": "いくら: big numbers and how much it is"
+    },
+    "summary": {
+     "pt-BR": "Contar até 10.000, perguntar o preço e pedir “este, por favor”.",
+     "en": "Count up to 10,000, ask the price and say “this one, please”."
+    },
+    "added": "2026-12-26"
+   },
+   {
     "id": "particula-no",
     "kind": "lesson",
     "title": {
@@ -534,6 +547,19 @@
     "added": "2026-12-26"
    },
    {
+    "id": "dias-e-datas",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "いつ: dias da semana e datas",
+     "en": "いつ: days of the week and dates"
+    },
+    "summary": {
+     "pt-BR": "Quando é a prova, em que dia da semana, e o seu aniversário.",
+     "en": "When the test is, on what day of the week, and your birthday."
+    },
+    "added": "2026-12-26"
+   },
+   {
     "id": "particulas-ni-e",
     "kind": "lesson",
     "title": {
@@ -573,13 +599,39 @@
     "id": "particula-ga",
     "kind": "lesson",
     "title": {
-     "pt-BR": "が: a placa que aponta",
-     "en": "が: the sign that points"
+     "pt-BR": "が: o que tem, e onde está",
+     "en": "が: what there is, and where it is"
     },
     "summary": {
-     "pt-BR": "Tem um cachorro ali, gosto de gatos, quem vem?: あります e います, すき, e a diferença entre は e が.",
-     "en": "There is a dog, I like cats, who is coming?: あります and います, すき, and the difference between は and が."
+     "pt-BR": "Tem um cachorro no parque, o livro está em cima da mesa: あります, います e as posições.",
+     "en": "There is a dog in the park, the book is on the table: あります, います and positions."
     }
+   },
+   {
+    "id": "gostar-suki",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "すき: gostar, entender, e は ou が",
+     "en": "すき: liking, understanding, and は or が"
+    },
+    "summary": {
+     "pt-BR": "Gosto de gatos, entendo japonês, a Maria sou eu.",
+     "en": "I like cats, I understand Japanese, Maria is me."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "revisao-nivel-1",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Revisão: o seu dia em japonês",
+     "en": "Review: your day in Japanese"
+    },
+    "summary": {
+     "pt-BR": "Um dia inteiro com tudo o que você já sabe, e oito exercícios que misturam as placas.",
+     "en": "A whole day with everything you know so far, and eight exercises that mix the signs."
+    },
+    "added": "2026-12-26"
    }
   ]
  },
