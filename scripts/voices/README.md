@@ -53,6 +53,9 @@ $py scripts/voices/record.py jm_kumo .voices/jlpt-plan.json --minutes 280 --part
 
 - **Texts are read from kanji**, never from kana alone, because the pitch comes from the word: 雨 falls and 飴 does not, and both are あめ.
   `kanji.json` has the kanji of what the app shows only in kana, and the few readings that OpenJTalk gets wrong, written by hand.
+- **The pitch of a phrase** is OpenJTalk's, which knows words well and their endings less well. `front.py` corrects たい, そう and ない after a
+  verb or an adjective; `accents.json` has the other phrases it gets wrong, in kana, with `'` after the last high mora (`あ'めのひに`). Read the
+  list that `front.py` prints before recording a new text: the ear only checks that the voice did what the plan says.
 - **A text whose reading is not the one on the screen is not recorded.** `front.py` lists them.
 - **Every take is heard by two models** that do not know the text (`ear.py`): a sound passes when it is nearer to the text than to anything
   it could be taken for (おばさん and おばあさん, きて and きって, か and が), and when its pitch, measured by Praat, falls where the word falls
@@ -60,7 +63,8 @@ $py scripts/voices/record.py jm_kumo .voices/jlpt-plan.json --minutes 280 --part
 - **A word alone keeps an even time.** ゆき said slowly is ゆうき, so the length of each mora has limits in both programs (`pace`, `steady`),
   and a take that is too long or too short for its number of morae does not pass.
 - **What does not pass has no file.** It is in `failed.json`, with the reason, and the voice of the device reads it. The app knows beforehand what the
-  lessons lack (`data/voiceGaps.json`); in the JLPT lists it finds out when the file does not come. No person has listened to the set; a Japanese speaker who does is worth more than all of this.
+  lessons lack (`data/voiceGaps.json`); in the JLPT lists it finds out when the file does not come. The owner heard the JLPT lists on 2026-12-25 and
+  approved them; no Japanese speaker has listened to any of it, and one who does is worth more than all of this.
 
 ## Changing something
 
