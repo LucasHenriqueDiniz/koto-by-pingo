@@ -39,6 +39,9 @@ export function SentenceWalk({ sentence, stops }: { sentence: PathExample; stops
   const road = useRef<HTMLOListElement>(null);
   const timers = useRef<number[]>([]);
 
+  // More than what fits in a phone's width with big letters: a line breaks only between words.
+  const long = stops.reduce((total, { words }) => total + Math.max(3, ...words.split(' ').map(word => word.length)), 0) > 14;
+
   const stop = () => timers.current.forEach(window.clearTimeout);
   useEffect(() => stop, []);
 
@@ -62,7 +65,7 @@ export function SentenceWalk({ sentence, stops }: { sentence: PathExample; stops
   return (
     <div className="pl-walk" data-testid="sentence-walk">
       <div className="pl-walk-scene">
-        <ol ref={road}>
+        <ol ref={road} data-long={long || undefined}>
           {stops.map((step, i) => (
             <li key={i} data-role={step.role}>
               <button type="button" aria-pressed={at === i} onClick={() => { stop(); speech.stop(); setAt(i); }}>
