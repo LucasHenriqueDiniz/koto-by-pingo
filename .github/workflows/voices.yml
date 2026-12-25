@@ -10,8 +10,8 @@ concurrency:
   group: voices-${{ github.sha }}
   cancel-in-progress: true
 env:
-  LIMIT: '40'
-  KINDS: 'kana word'
+  LIMIT: ''
+  KINDS: 'kana word sentence'
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -40,8 +40,8 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        voice: [jf_alpha, jm_kumo, jf_gongitsune]
-        part: [1/2]
+        voice: [jf_gongitsune, jf_tebukuro]
+        part: [1/2, 2/2]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { persist-credentials: false }

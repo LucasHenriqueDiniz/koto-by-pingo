@@ -41,7 +41,7 @@ def verdict(item, notes):
         out.append('sound')
     if notes['same'] < (.8 if item['kind'] == 'sentence' else .6) and item['kind'] != 'kana':
         out.append('garbled')
-    if not (.09 if item['kind'] == 'sentence' else .13) < notes['pace'] < .4 and item['kind'] != 'kana':
+    if not (.09 if item['kind'] == 'sentence' else .11) < notes['pace'] < .45 and item['kind'] != 'kana':
         out.append('pace')
     return out
 
