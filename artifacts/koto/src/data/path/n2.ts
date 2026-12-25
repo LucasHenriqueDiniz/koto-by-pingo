@@ -968,7 +968,7 @@ export const n2: PathLevel = {
           line('試合は 天候に かかわらず 行われます。', 'shiai wa tenkou ni kakawarazu okonawaremasu', ['O jogo acontece independentemente do tempo.', 'The game will go ahead regardless of the weather.'], 'しあいは てんこうに かかわらず おこなわれます。'),
           line('参加するか しないかに かかわらず、メールで 返事を ください。', 'sanka suru ka shinai ka ni kakawarazu, meeru de henji o kudasai', ['Participando ou não, responda por e-mail, por favor.', 'Whether or not you will take part, please reply by email.'], 'さんかするか しないかに かかわらず、メールで へんじを ください。'),
         ),
-        mistake('Pôr um fato só antes de に かかわらず: ✗ あめに かかわらず. Se choveu e o jogo aconteceu assim mesmo, entra um も: あめにも かかわらず, “apesar da chuva”.'),
+        mistake('Usar に かかわらず para “apesar de”. Se choveu e o jogo aconteceu assim mesmo, entra um も: あめにも かかわらず, “apesar da chuva”. Sem o も, a ideia seria “com chuva ou sem chuva”.'),
         check(pick('kakawa-c1', ['Nevou, e ele veio assim mesmo. Qual completa?', 'It snowed, and he came anyway. Which one fits?'], ['にも かかわらず', 'に かかわらず', 'を とわず'], 'A neve é um fato: “apesar de”, com も.', { japanese: 'ゆき＿＿、かれは きた。', spoken: { japanese: '雪にも かかわらず、彼は 来た。', reading: 'ゆきにも かかわらず、かれは きた。' } })),
         part('を とわず: aqui não se pergunta'),
         text('とう é “perguntar”. ねんれいを とわず é “não perguntamos a idade”: qualquer uma é aceita. É a língua dos anúncios e das vagas.'),
@@ -1000,7 +1000,7 @@ export const n2: PathLevel = {
           japanese: 'あめ＿＿、しあいは おこなわれた。',
           options: [ja('にも かかわらず'), ja('に かかわらず'), ja('に かぎらず')],
           answer: 0,
-          explanation: 'Choveu de fato: にも かかわらず, “apesar de”. に かかわらず pediria uma palavra com várias possibilidades.',
+          explanation: 'Choveu de fato, e “apesar de” é にも かかわらず. Sem o も, a ideia seria “com chuva ou sem chuva”.',
         },
         {
           id: 'kakawa-q3',
