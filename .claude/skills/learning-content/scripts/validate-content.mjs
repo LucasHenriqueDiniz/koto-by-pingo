@@ -106,6 +106,9 @@ for (const question of questions) {
   check(question.explanation !== undefined, `${at}: no explanation`);
 }
 
+/** A sentence without its spaces and marks. */
+const plain = text => text.replace(/[\s、。？！]/g, '');
+
 // The learning path (/trilha): ids are URL segments, kana steps point at real kana, quizzes have one answer in range.
 const pathSteps = PATH_LEVELS.flatMap(level => level.steps.map(step => ({ level, step })));
 checkUnique('path level id', PATH_LEVELS.map(level => level.id));
@@ -122,11 +125,28 @@ for (const { level, step } of pathSteps) {
   } else {
     check(step.quiz.length >= 4, `${at}: ${step.quiz.length} quiz questions, expected at least 4`);
     checkUnique(`${at} quiz id`, step.quiz.map(q => q.id));
-    for (const q of step.quiz) {
+    const checks = step.blocks.flatMap(block => (block.kind === 'check' ? [block.question] : []));
+    checkUnique(`${at} check id`, checks.map(q => q.id));
+    for (const q of [...step.quiz, ...checks]) {
+      check(q.explanation.trim().length > 0, `${at} ${q.id}: no explanation`);
+      if (/[\u4e00-\u9fff]/.test(q.spoken?.japanese ?? '')) check(q.spoken.reading, `${at} ${q.id}: spoken has kanji and no reading`);
+      if ('pieces' in q) {
+        check(q.pieces.length >= 2, `${at} ${q.id}: nothing to put in order`);
+        checkUnique(`${at} ${q.id} piece`, [...q.pieces, ...q.extra]);
+        for (const order of q.also ?? []) check(order.every(piece => q.pieces.includes(piece)) && new Set(order).size === order.length, `${at} ${q.id}: another sentence with other pieces`);
+        const said = q.spoken?.reading ?? q.spoken?.japanese;
+        check(said && plain(said) === plain(q.pieces.join('')), `${at} ${q.id}: spoken is not the sentence of the pieces`);
+        continue;
+      }
       check(q.options.length >= 2 && q.options.length <= 4, `${at} ${q.id}: ${q.options.length} options`);
       check(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, `${at} ${q.id}: answer ${q.answer} is out of range`);
       for (const locale of ['pt-BR', 'en']) checkUnique(`${at} ${q.id} option (${locale})`, q.options.map(o => o[locale]));
-      check(q.explanation.trim().length > 0, `${at} ${q.id}: no explanation`);
+    }
+    for (const { sentence, stops } of step.blocks.filter(block => block.kind === 'walk')) {
+      const walk = `${at} walk ${sentence.japanese}`;
+      check(plain(sentence.reading ?? sentence.japanese) === plain(stops.filter(stop => stop.role !== 'hidden').map(stop => stop.words).join('')), `${walk}: the stops are not the sentence`);
+      check(stops.at(-1).role === 'arrival', `${walk}: it does not end at an arrival`);
+      for (const stop of stops) if (stop.sign) check(stop.words.endsWith(stop.sign), `${walk}: ${stop.words} does not end with its sign`);
     }
   }
 }

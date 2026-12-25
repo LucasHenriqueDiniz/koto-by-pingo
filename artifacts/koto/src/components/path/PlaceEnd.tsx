@@ -46,7 +46,7 @@ export function PlaceEnd({ level, view }: { level: PathLevel; view: PathView }) 
         <nav aria-label={t.level.others} className="pe-roads">
           <div className="pe-post">
             <span className="pe-pingo"><Pose pose="happy" lazy /></span>
-            <Link href={ahead ? levelHref(ahead.id) : '/trilha'} className="pe-sign" data-ready={view.doneIn(level) === level.steps.length || undefined} data-testid="path-level-next">
+            <Link href={ahead ? levelHref(ahead.id) : '/trilha'} className="pe-sign" data-ready={view.isComplete(level) || undefined} data-testid="path-level-next">
               <span>
                 <small>{ahead ? t.level.next : t.level.map}</small>
                 <strong className="pn">{ahead ? ahead.title[locale] : t.level.fromTheTop}</strong>

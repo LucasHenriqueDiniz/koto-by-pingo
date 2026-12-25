@@ -419,8 +419,8 @@
    "en": "First sentences"
   },
   "summary": {
-   "pt-BR": "Cumprimentos, a frase “X は Y です”, perguntas, これ/それ/あれ e as partículas の, も, を, に, へ, で, と e が.",
-   "en": "Greetings, the “X は Y です” sentence, questions, これ/それ/あれ and the particles の, も, を, に, へ, で, と and が."
+   "pt-BR": "Cumprimentos, a frase “X は Y です”, perguntas, これ/それ/あれ, os números, as horas e as partículas の, も, を, に, へ, で, と e が.",
+   "en": "Greetings, the “X は Y です” sentence, questions, これ/それ/あれ, numbers, the time and the particles の, も, を, に, へ, で, と and が."
   },
   "steps": [
    {
@@ -443,8 +443,8 @@
      "en": "X は Y です: the first sentence"
     },
     "summary": {
-     "pt-BR": "O tópico com は e o “é / sou” educado com です.",
-     "en": "The topic with は and the polite “is / am” with です."
+     "pt-BR": "Dizer quem você é: o assunto com は, o “sou” no fim com です, e o “eu” que some.",
+     "en": "Say who you are: the topic with は, “am” at the end with です, and the “I” that disappears."
     }
    },
    {
@@ -470,6 +470,19 @@
      "pt-BR": "Quatro prefixos que mostram onde as coisas estão: こ, そ, あ e ど.",
      "en": "Four prefixes that say where things are: こ, そ, あ and ど."
     }
+   },
+   {
+    "id": "numeros-e-horas",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "なんじ: números até 12 e as horas",
+     "en": "なんじ: numbers up to 12 and the time"
+    },
+    "summary": {
+     "pt-BR": "Contar de 1 a 12, perguntar e dizer as horas, e “e meia” com はん.",
+     "en": "Count from 1 to 12, ask and tell the time, and “half past” with はん."
+    },
+    "added": "2026-12-26"
    },
    {
     "id": "particula-no",
@@ -547,12 +560,12 @@
     "id": "particula-ga",
     "kind": "lesson",
     "title": {
-     "pt-BR": "が: o sujeito, “há” e “gostar”",
-     "en": "が: the subject, “there is” and “to like”"
+     "pt-BR": "が: a placa que aponta",
+     "en": "が: the sign that points"
     },
     "summary": {
-     "pt-BR": "あります e います, すき, e as perguntas com だれ e なに.",
-     "en": "あります and います, すき, and questions with だれ and なに."
+     "pt-BR": "Tem um cachorro ali, gosto de gatos, quem vem?: あります e います, すき, e a diferença entre は e が.",
+     "en": "There is a dog, I like cats, who is coming?: あります and います, すき, and the difference between は and が."
     }
    }
   ]

@@ -52,6 +52,11 @@ const lessons = async () => {
       if (Array.isArray(value)) return value.forEach(visit);
       if (value === null || typeof value !== 'object') return;
       if (value.kind === 'examples') for (const example of value.items) add(level.id, /[。？！]$/.test(example.japanese) ? 'sentence' : 'word', example.reading ?? example.japanese, example.japanese);
+      // What a lesson of the walk says (types/path.ts): the sentence, the answer of a question, a number.
+      const sound = ({ japanese, reading = japanese }) => add(level.id, /[。？！]$/.test(japanese) ? 'sentence' : 'word', reading, japanese);
+      if (value.kind === 'walk') sound(value.sentence);
+      if (value.kind === 'numbers') value.items.forEach(sound);
+      if (value.spoken) sound(value.spoken);
       Object.values(value).forEach(visit);
     };
     visit(step);

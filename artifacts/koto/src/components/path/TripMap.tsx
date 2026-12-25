@@ -40,7 +40,7 @@ export function TripMap({ view, children }: { view: PathView; /** The title and 
           {LEVELS.map((level, i) => {
             const done = view.doneIn(level);
             const all = level.steps.length;
-            const complete = done === all;
+            const complete = view.isComplete(level);
             return (
               <li key={level.id} className="mp-place" data-place={PLACES[level.id].art} data-state={complete ? 'done' : now === i ? 'current' : 'ahead'} style={spot(i)}>
                 <Link href={levelHref(level.id)} data-testid={`path-level-${level.id}`} id={`path-level-${level.id}`}>

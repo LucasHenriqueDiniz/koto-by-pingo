@@ -22,22 +22,67 @@ export type LessonBlock =
   | { kind: 'paragraph'; text: string }
   | { kind: 'examples'; items: PathExample[] }
   | { kind: 'table'; head: string[]; rows: string[][] }
-  | { kind: 'tip'; title: string; text: string };
+  | { kind: 'tip'; title: string; text: string }
+  /** Opens a sheet of its own: a lesson has two or three, each with one idea (docs/claude/lesson-style.md). */
+  | { kind: 'part'; title: string }
+  | { kind: 'walk'; sentence: PathExample; stops: WalkStop[] }
+  /** What a Brazilian gets wrong here, and what to say instead. */
+  | { kind: 'mistake'; text: string }
+  /** A question right after what it is about: the learner tries again until it is right, and nothing is scored. */
+  | { kind: 'check'; question: ChoiceQuestion }
+  /** A word before and after: たべる → たべない. The page marks what changed. */
+  | { kind: 'change'; items: { from: string; to: string; note: string }[] }
+  /** Numbers, hours: a grid to tap and hear. `odd` is one that does not follow the rule. */
+  | { kind: 'numbers'; items: { label: string; japanese: string; romaji: string; odd?: boolean }[] };
 
-export interface QuizQuestion {
+/** A word of a sentence drawn as a walk: the particle is the sign over it, the predicate is the arrival. */
+export interface WalkStop {
+  /** The colour of the sign. `hidden` is what nobody says; `shortcut` a clause before a noun; `door` a condition. */
+  role: 'topic' | 'subject' | 'object' | 'place' | 'hidden' | 'shortcut' | 'door' | 'arrival';
+  /** What is written on the sign, which ends `words`. The arrival has none. */
+  sign?: string;
+  /** What the word does in the sentence, in two or three words. The arrival and the hidden one have theirs. */
+  label?: string;
+  /** The word as it stands in the sentence, in kana. */
+  words: string;
+  gloss: string;
+  /** What is said when it is tapped. */
+  text: string;
+}
+
+interface QuestionBase {
   /** Stable: a saved best score refers to the step, not to questions, but ids keep the content check honest. */
   id: string;
   /** The instruction, e.g. "Complete com a partícula certa". */
   prompt: LocalizedText;
   /** The Japanese the question is about, with ＿＿ where the answer goes. */
   japanese?: string;
+  /** A clock to read, as [hour, minute]. */
+  clock?: [number, number];
+  /** The whole sentence, to hear once it is answered. */
+  spoken?: Pick<PathExample, 'japanese' | 'reading'>;
+  /** Why the answer is right, shown after answering. pt-BR (D11). */
+  explanation: string;
+}
+
+export interface ChoiceQuestion extends QuestionBase {
   /** Four options or fewer; a Japanese option uses sameInEveryLocale. */
   options: LocalizedText[];
   /** Index into `options`. */
   answer: number;
-  /** Why the answer is right, shown after answering. pt-BR (D11). */
-  explanation: string;
 }
+
+/** The learner puts the pieces in order. */
+export interface BuildQuestion extends QuestionBase {
+  /** The sentence, piece by piece. */
+  pieces: string[];
+  /** Pieces that do not belong: mistakes people make, not random words. */
+  extra: string[];
+  /** Other sentences made of `pieces` that are right too: another order, or without what can be left unsaid. */
+  also?: string[][];
+}
+
+export type QuizQuestion = ChoiceQuestion | BuildQuestion;
 
 export interface ExternalLink {
   href: string;
@@ -58,6 +103,8 @@ interface PathStepBase {
   id: string;
   title: LocalizedText;
   summary: LocalizedText;
+  /** The first day (YYYY-MM-DD) the path had this step, when it entered after launch: it does not call back who was already past it. */
+  added?: string;
 }
 
 /** Learn a set of kana, then practise them with the kana modes. Done when every kana is mastered. */

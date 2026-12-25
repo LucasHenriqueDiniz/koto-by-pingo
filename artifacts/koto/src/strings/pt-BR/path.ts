@@ -38,7 +38,7 @@ export const path = {
     /** Each says what its level teaches: the lists of words and the mock exams have pages of their own. */
     seoTitle: {
       'nivel-0': 'Hiragana e katakana do zero: 14 passos',
-      'nivel-1': 'Primeiras frases em japonês: 11 lições',
+      'nivel-1': 'Primeiras frases em japonês: 12 lições',
       n5: 'Gramática do JLPT N5: 14 lições em ordem',
       n4: 'Gramática do JLPT N4: 14 lições em ordem',
       n3: 'Gramática do JLPT N3: 15 lições em ordem',
@@ -59,6 +59,8 @@ export const path = {
     next: 'Próximo',
     todo: 'A fazer',
     testedOut: 'Já sabia',
+    /** A step that entered the path behind the learner. */
+    added: 'Aula nova',
     kanaProgress: (mastered: number, total: number) => `${mastered}/${total} kana dominados`,
     bestScore: (score: number) => `Melhor nota: ${score}%`,
   },
@@ -97,6 +99,21 @@ export const path = {
     furtherReading: 'Para ir além',
     /** The written version of a video lesson. */
     transcript: 'Ler a transcrição (de fãs)',
+    report: 'Achou um erro nesta aula?',
+    /** The subject of the message; `step` is "N5.4 (forma-nai)". */
+    reportSubject: (step: string) => `Erro na aula ${step}`,
+  },
+  lesson: {
+    part: (n: number, total: number) => `${n} de ${total}`,
+    /** The sentence drawn as a walk. */
+    walkHint: 'Toque numa placa.',
+    walk: 'Andar pela frase',
+    arrival: 'chegada',
+    hidden: 'escondida',
+    mistake: 'Brasileiro costuma errar',
+    right: 'Isso!',
+    tryAgain: 'Quase. Tente outra.',
+    clock: (time: string) => `Relógio marcando ${time}`,
   },
   quiz: {
     heading: 'Teste rápido',
@@ -107,6 +124,10 @@ export const path = {
     pick: 'Escolha a resposta',
     /** Over the explanation shown once the question is answered. */
     explanation: 'Explicação',
+    sentence: 'Sua frase',
+    pieces: 'Peças',
+    check: 'Conferir',
+    buildHint: 'Toque nas peças na ordem. Toque de novo para tirar.',
     next: 'Próxima',
     finish: 'Ver resultado',
     answerWas: 'Resposta certa:',

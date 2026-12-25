@@ -24,7 +24,7 @@ export function PlacesBar({ view, here }: { view: PathView; /** The place on thi
               <Link
                 href={levelHref(level.id)}
                 aria-current={here === level.id ? 'page' : undefined}
-                data-done={done === level.steps.length || undefined}
+                data-done={view.isComplete(level) || undefined}
                 data-next={view.next?.level.id === level.id || undefined}
                 aria-label={`${t.levelLabel(level.badge)}, ${level.title[locale]}: ${t.levelProgress(done, level.steps.length)}`}
               >

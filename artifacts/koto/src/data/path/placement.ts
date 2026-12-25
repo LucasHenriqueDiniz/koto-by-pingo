@@ -1,6 +1,6 @@
 import type { LocalizedText } from '../../strings/locale';
 import { sameInEveryLocale as ja } from '../../strings/locale';
-import type { PathLevel, PathLevelId } from '../../types/path';
+import type { ChoiceQuestion, PathLevel, PathLevelId } from '../../types/path';
 import type { KanaItem } from '../../types/kana';
 import { hiragana, katakana } from '../kana';
 import { PATH_LEVELS } from './index';
@@ -68,7 +68,11 @@ function kanaQuestions(random: Random): PlacementQuestion[] {
 
 /** One question from each of `count` lessons of the level, chosen at random, with the options shuffled. */
 function lessonQuestions(level: PathLevel, count: number, random: Random): PlacementQuestion[] {
-  const lessons = level.steps.flatMap(step => (step.kind === 'lesson' && step.quiz.length > 0 ? [step] : []));
+  const lessons = level.steps.flatMap(step => {
+    // Only what can be picked, and that needs nothing but its own words.
+    const quiz = step.kind === 'lesson' ? step.quiz.filter((q): q is ChoiceQuestion => 'options' in q && !q.clock) : [];
+    return quiz.length > 0 ? [{ id: step.id, quiz }] : [];
+  });
   return shuffled(lessons, random)
     .slice(0, count)
     .map(step => {

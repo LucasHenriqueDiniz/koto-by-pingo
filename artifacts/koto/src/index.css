@@ -5,6 +5,7 @@
 @import "./styles/stage.css";
 @import "./styles/blocks.css";
 @import "./styles/trip.css";
+@import "./styles/lesson.css";
 @plugin "@tailwindcss/typography";
 
 /* Tailwind scans every file here for class names; the Android project holds none. */

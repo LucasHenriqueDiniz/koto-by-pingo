@@ -2,6 +2,7 @@ import type { PathLevel } from '../../types/path';
 // .ts extensions let the content check import this file under plain Node.
 import { sameInEveryLocale as ja } from '../../strings/locale.ts';
 import { cureDolly, nhk } from './furtherReading.ts';
+import { arrival, build, change, check, examples, hidden, line, mistake, part, pick, stop, text, walk } from './write.ts';
 
 /**
  * N5: the grammar of the first JLPT level, after level 1's particles. Examples are in normal
@@ -316,79 +317,47 @@ export const n5: PathLevel = {
         en: 'I don’t eat, I’m not going, I don’t have: the negative without ます.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'Entre amigos e família, a negativa não usa ません: usa a forma ない. Ela também é a base de várias estruturas que vêm depois.',
-        },
-        {
-          kind: 'table',
-          head: ['Grupo', 'Como forma o ない', 'Exemplos'],
-          rows: [
-            ['1', 'o “u” final vira “a”, e entra ない', 'のむ → のまない · かく → かかない · まつ → またない'],
-            ['1, terminado em う', 'う vira わ, não あ', 'かう → かわない · あう → あわない'],
-            ['2', 'tira o る, e entra ない', 'たべる → たべない · みる → みない'],
-            ['irregulares', 'decore', 'する → しない · くる → こない'],
-            ['ある (grupo 1, exceção)', 'só a forma ない', 'ある → ない'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '肉を 食べない。', reading: 'にくを たべない。', romaji: 'niku o tabenai', translation: { 'pt-BR': 'Não como carne.', en: 'I don’t eat meat.' } },
-            { japanese: 'きょうは 行かない。', reading: 'きょうは いかない。', romaji: 'kyou wa ikanai', translation: { 'pt-BR': 'Hoje não vou.', en: 'I’m not going today.' } },
-            { japanese: 'お金が ない。', reading: 'おかねが ない。', romaji: 'okane ga nai', translation: { 'pt-BR': 'Não tenho dinheiro.', en: 'I have no money.' } },
-            { japanese: 'あの 人は 来ない。', reading: 'あの ひとは こない。', romaji: 'ano hito wa konai', translation: { 'pt-BR': 'Aquela pessoa não vem.', en: 'That person isn’t coming.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'ある é especial',
-          text: 'A negativa de ある (haver, ter) é só ない, sem nada antes. あらない não existe.',
-        },
+        text('Com um professor, você diz のみません. Com um amigo, isso soa distante. Entre amigos, o “não” é ない.'),
+        examples(
+          line('コーヒー、飲む？', 'koohii, nomu?', ['Quer café?', 'Want some coffee?'], 'コーヒー、のむ？'),
+          line('ううん、飲まない。', 'uun, nomanai', ['Não, não vou querer.', 'No, I’m good.'], 'ううん、のまない。'),
+        ),
+        text('ううん é o “não” da conversa, no lugar de いいえ. A pergunta não precisa de か: basta subir a voz no fim.'),
+        part('Só a chegada muda'),
+        text('“Como carne” é にくを たべる. Para dizer “não”, as placas ficam no lugar, e o “não” entra na chegada.'),
+        walk(
+          line('肉を 食べない。', 'niku o tabenai', ['Não como carne.', 'I don’t eat meat.'], 'にくを たべない。'),
+          hidden('わたしは', 'は', '(eu)', 'O assunto some, como você já viu.'),
+          stop('object', 'を', 'o que se come', 'にくを', 'carne', 'を continua marcando a carne.'),
+          arrival('たべない', 'não como', 'たべる: como. たべない: não como.'),
+        ),
+        text('Agora, como fazer essa chegada com cada verbo. São três casos.'),
+        part('Os fáceis: troque る por ない'),
+        text('São os verbos do grupo 2, como comer e ver.'),
+        change(['たべる', 'たべない', 'comer, não comer'], ['みる', 'みない', 'ver, não ver']),
+        text('Cuidado com かえる (voltar): parece deste grupo, mas é do grupo 1. Fica かえらない.'),
+        check(pick('nai-c1', ['おきる é acordar. Como fica “não acordo”?', 'おきる is to wake up. How do you say “I don’t wake up”?'], ['おきない', 'おきらない', 'おかない'], 'Sai o る, entra ない.', { spoken: { japanese: 'おきない' } })),
+        part('Os outros: o som “u” vira “a”'),
+        text('São os verbos do grupo 1. Só a última letra muda, e ない vem depois.'),
+        change(['のむ', 'のまない', 'mu vira ma: não beber'], ['いく', 'いかない', 'ku vira ka: não ir'], ['まつ', 'またない', 'tsu vira ta: não esperar']),
+        text('Um detalhe: quando o verbo termina em う, ele vira わ.'),
+        change(['かう', 'かわない', 'u vira wa: não comprar']),
+        check(pick('nai-c2', ['よむ é ler. Como fica “não leio”?', 'よむ is to read. How do you say “I don’t read”?'], ['よまない', 'よみない', 'よむない'], 'mu vira ma, e entra ない.', { spoken: { japanese: 'よまない' } })),
+        part('Três para decorar'),
+        change(['する', 'しない', 'fazer, não fazer'], ['くる', 'こない', 'vir, não vir'], ['ある', 'ない', 'ter ou haver, não ter']),
+        examples(
+          line('お金が ない。', 'okane ga nai', ['Não tenho dinheiro.', 'I have no money.'], 'おかねが ない。'),
+          line('あの 人は 来ない。', 'ano hito wa konai', ['Aquela pessoa não vem.', 'That person isn’t coming.'], 'あの ひとは こない。'),
+        ),
+        mistake('Dizer あらない. Com ある, a chegada é só ない.'),
       ],
       quiz: [
-        {
-          id: 'nai-q1',
-          prompt: { 'pt-BR': 'Qual é a forma ない de のむ?', en: 'What is the ない form of のむ?' },
-          options: [ja('のまない'), ja('のみない'), ja('のむない'), ja('のめない')],
-          answer: 0,
-          explanation: 'Grupo 1: o “mu” vira “ma” e entra ない.',
-        },
-        {
-          id: 'nai-q2',
-          prompt: { 'pt-BR': 'Qual é a forma ない de たべる?', en: 'What is the ない form of たべる?' },
-          options: [ja('たべない'), ja('たべらない'), ja('たばない'), ja('たべるない')],
-          answer: 0,
-          explanation: 'Grupo 2: tira o る e entra ない.',
-        },
-        {
-          id: 'nai-q3',
-          prompt: { 'pt-BR': 'Qual é a forma ない de かう (comprar)?', en: 'What is the ない form of かう (to buy)?' },
-          options: [ja('かわない'), ja('かあない'), ja('かいない'), ja('かうない')],
-          answer: 0,
-          explanation: 'Nos verbos terminados em う, o う vira わ: かわない.',
-        },
-        {
-          id: 'nai-q4',
-          prompt: { 'pt-BR': 'Qual é a forma ない de する?', en: 'What is the ない form of する?' },
-          options: [ja('しない'), ja('すない'), ja('さない'), ja('せない')],
-          answer: 0,
-          explanation: 'する é irregular: しない.',
-        },
-        {
-          id: 'nai-q5',
-          prompt: { 'pt-BR': 'Qual é a forma ない de ある?', en: 'What is the ない form of ある?' },
-          options: [ja('ない'), ja('あらない'), ja('あない'), ja('ありない')],
-          answer: 0,
-          explanation: 'A negativa de ある é simplesmente ない.',
-        },
-        {
-          id: 'nai-q6',
-          prompt: { 'pt-BR': 'Qual frase você diria a um amigo próximo?', en: 'Which sentence would you say to a close friend?' },
-          options: [ja('きょうは いかない。'), ja('きょうは いきません。')],
-          answer: 0,
-          explanation: 'A forma ない é a informal. いきません é a mesma frase, educada.',
-        },
+        pick('nai-q1', ['Qual é a forma ない de のむ?', 'What is the ない form of のむ?'], ['のまない', 'のみない', 'のむない', 'のめない'], 'Grupo 1: o “mu” vira “ma” e entra ない.', { spoken: { japanese: 'のまない' } }),
+        pick('nai-q3', ['Qual é a forma ない de かう (comprar)?', 'What is the ない form of かう (to buy)?'], ['かわない', 'かあない', 'かいない', 'かうない'], 'Nos verbos terminados em う, o う vira わ.', { spoken: { japanese: 'かわない' } }),
+        pick('nai-q4', ['Qual é a forma ない de する?', 'What is the ない form of する?'], ['しない', 'すない', 'さない', 'せない'], 'する é irregular: しない.', { spoken: { japanese: 'しない' } }),
+        pick('nai-q5', ['Qual é a forma ない de ある?', 'What is the ない form of ある?'], ['ない', 'あらない', 'あない', 'ありない'], 'A negativa de ある é só ない.', { spoken: { japanese: 'ない' } }),
+        build('nai-q7', ['Um amigo pergunta: あした、がっこうに いく？ Responda: “Não, não vou.”', 'A friend asks: あした、がっこうに いく？ Answer: “No, I’m not going.”'], ['ううん、', 'いかない。'], ['いきない。', 'はい、'], 'ku vira ka: いかない. ううん é o “não” entre amigos.', { spoken: { japanese: 'ううん、行かない。', reading: 'ううん、いかない。' } }),
+        build('nai-q8', ['Diga a um amigo: “Hoje não vou ver o filme.”', 'Tell a friend: “I’m not watching the movie today.”'], ['きょうは', 'えいがを', 'みない。'], ['みらない。', 'えいがで'], 'みる é do grupo 2: sai o る, entra ない.', { spoken: { japanese: 'きょうは 映画を 見ない。', reading: 'きょうは えいがを みない。' }, also: [['えいがを', 'きょうは', 'みない。']] }),
       ],
       furtherReading: [
         nhk(20, 'A forma ない num pedido: いれないで ください, “não coloque, por favor”.'),

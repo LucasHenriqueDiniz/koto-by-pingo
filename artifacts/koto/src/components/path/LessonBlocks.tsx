@@ -5,9 +5,10 @@ import { VoiceButton } from '../voice/VoiceButton';
 import { useSpeak } from '../../hooks/useSpeak';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import type { LessonBlock, PathExample } from '../../types/path';
-
-/** Japanese examples are spaced by phrase at level 1; speech reads them without the spaces. */
-const speakable = ({ japanese, reading = japanese }: PathExample) => ({ say: reading.replace(/\s+/g, ''), written: japanese.replace(/\s+/g, '') });
+import { Sheet } from '../kit';
+import { LessonCheck } from './LessonCheck';
+import { SentenceWalk } from './SentenceWalk';
+import { speakable } from './speakable';
 
 function ExampleRow({ example }: { example: PathExample }) {
   const speak = useSpeak();
@@ -34,14 +35,63 @@ function ExampleRow({ example }: { example: PathExample }) {
   );
 }
 
+/** The end of `word` that is not in `other`: what changes from たべる to たべない. */
+function Changed({ word, other }: { word: string; other: string }) {
+  let same = 0;
+  while (same < word.length && word[same] === other[same]) same++;
+  return <span lang="ja">{word.slice(0, same)}<mark>{word.slice(same)}</mark></span>;
+}
+
+function NumberKey({ label, japanese, romaji, odd }: { label: string; japanese: string; romaji: string; odd?: boolean }) {
+  const speak = useSpeak();
+  const t = useStrings().path.step;
+  return (
+    <li>
+      <button type="button" onClick={() => speak(japanese, 0.85)} aria-label={`${label}: ${t.listen(japanese)}`} data-odd={odd || undefined}>
+        <b>{label}</b>
+        <span lang="ja">{japanese}</span>
+        <small>{romaji}</small>
+      </button>
+    </li>
+  );
+}
+
+const SOUNDS = new Set<LessonBlock['kind']>(['examples', 'walk', 'numbers']);
+
+/** A whole lesson: a sheet for the opening and one for each part, numbered. */
+export function LessonSheets({ blocks }: { blocks: LessonBlock[] }) {
+  const t = useStrings().path.lesson;
+  const sheets: { title?: string; blocks: LessonBlock[] }[] = [{ blocks: [] }];
+  for (const block of blocks) {
+    if (block.kind === 'part') sheets.push({ title: block.title, blocks: [] });
+    else sheets[sheets.length - 1].blocks.push(block);
+  }
+  const parts = sheets.length - 1;
+  const firstToHear = sheets.findIndex(sheet => sheet.blocks.some(block => SOUNDS.has(block.kind)));
+  return sheets.map((sheet, i) => (
+    <Sheet key={i} tape={i === 0 ? 'red' : undefined} as={sheet.title ? 'section' : 'div'} className="grid grid-cols-[minmax(0,1fr)] gap-4">
+      {sheet.title && (
+        <header className="grid gap-1.5 justify-items-start">
+          <span className="pl-part">{t.part(i, parts)}</span>
+          <h2 className="pg-section-title">{sheet.title}</h2>
+        </header>
+      )}
+      <LessonBlocks blocks={sheet.blocks} voice={i === firstToHear} />
+    </Sheet>
+  ));
+}
+
 interface LessonBlocksProps {
+  /** Whether the choice of voice stands over the first thing to hear. */
+  voice?: boolean;
   blocks: LessonBlock[];
   /** From 1024px the tips stand at the side of the text instead of under it. */
   wide?: boolean;
 }
 
 /** Renders a lesson's blocks: paragraphs, examples with audio, tables and tips. */
-export function LessonBlocks({ blocks, wide = false }: LessonBlocksProps) {
+export function LessonBlocks({ blocks, wide = false, voice = true }: LessonBlocksProps) {
+  const t = useStrings().path.lesson;
   const isTip = (block: LessonBlock) => block.kind === 'tip';
   if (wide && blocks.some(isTip) && !blocks.every(isTip)) {
     return (
@@ -51,7 +101,7 @@ export function LessonBlocks({ blocks, wide = false }: LessonBlocksProps) {
       </div>
     );
   }
-  const firstToHear = blocks.findIndex(block => block.kind === 'examples');
+  const firstToHear = voice ? blocks.findIndex(block => SOUNDS.has(block.kind)) : -1;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
       {blocks.map((block, i) => {
@@ -100,6 +150,45 @@ export function LessonBlocks({ blocks, wide = false }: LessonBlocksProps) {
                 </table>
               </div>
             );
+          case 'walk':
+            return (
+              <div key={i} className="grid grid-cols-[minmax(0,1fr)]">
+                {i === firstToHear && <VoiceButton className="justify-self-end mb-2" />}
+                <SentenceWalk sentence={block.sentence} stops={block.stops} />
+              </div>
+            );
+          case 'numbers':
+            return (
+              <div key={i} className="grid grid-cols-[minmax(0,1fr)]">
+                {i === firstToHear && <VoiceButton className="justify-self-end mb-2" />}
+                <ul className="pl-numbers">{block.items.map(item => <NumberKey key={item.label} {...item} />)}</ul>
+              </div>
+            );
+          case 'change':
+            return (
+              <ul key={i} className="pl-change">
+                {block.items.map(({ from, to, note }) => (
+                  <li key={to + from}>
+                    <Changed word={from} other={to} />
+                    <span aria-hidden="true">→</span>
+                    <Changed word={to} other={from} />
+                    <small>{note}</small>
+                  </li>
+                ))}
+              </ul>
+            );
+          case 'mistake':
+            return (
+              <div key={i} className="pl-mistake">
+                <p className="font-bold">{t.mistake}</p>
+                <p>{block.text}</p>
+              </div>
+            );
+          case 'check':
+            return <LessonCheck key={i} question={block.question} />;
+          // `LessonSheets` turns it into a sheet.
+          case 'part':
+            return null;
           case 'tip':
             return (
               <div key={i} className="pg-tip">
