@@ -105,6 +105,7 @@ export const jlpt = {
       kokoro: 'O programa de voz que gravou a Hana, a Aiko e o Kenji.',
       koniwa: 'Leituras feitas por locutores da emissora, que serviram de base para as vozes da Hana, da Aiko e do Kenji.',
       librivox: 'Leituras em domínio público, que serviram de base para a voz do Hiro, gravada com o programa Piper.',
+      kanjium: 'Conferir a leitura e o tom das palavras do JLPT nas vozes gravadas.',
     },
     // The EDRDG's sample acknowledgement (edrdg.org/edrdg/sample.html), in pieces around its four links.
     edrdg: {

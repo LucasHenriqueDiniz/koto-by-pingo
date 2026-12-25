@@ -30,7 +30,7 @@ function WordRow({ word }: { word: JlptWord }) {
   const t = useStrings().jlpt.list;
   return (
     <li className="nb-word-row">
-      <button type="button" onClick={() => speak({ say: word.kana, written: word.written, recorded: false }, 0.85)} className="pg-key" aria-label={t.listen(word.written)}>
+      <button type="button" onClick={() => speak({ say: word.kana, written: word.written }, 0.85)} className="pg-key" aria-label={t.listen(word.written)}>
         <MaterialIcon name="volume_up" size={22} />
       </button>
       <p className="min-w-0">

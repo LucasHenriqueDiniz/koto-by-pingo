@@ -4,7 +4,7 @@
  * Keep this in step with scripts/sources/README.md, data/open/LICENSE.md and, for the voices, scripts/voices/README.md.
  */
 export interface CreditedSource {
-  id: 'waller' | 'yomitan' | 'jmdict' | 'kanjidic' | 'bluskyo' | 'kanjivg' | 'kokoro' | 'koniwa' | 'librivox';
+  id: 'waller' | 'yomitan' | 'jmdict' | 'kanjidic' | 'bluskyo' | 'kanjivg' | 'kokoro' | 'koniwa' | 'librivox' | 'kanjium';
   name: string;
   author: string;
   url: string;
@@ -94,6 +94,13 @@ export const CREDITED_SOURCES: CreditedSource[] = [
     url: 'https://github.com/kaiidams/Kokoro-Speech-Dataset',
     licence: 'CC0',
     licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  {
+    id: 'kanjium',
+    name: 'Kanjium',
+    author: 'Uros O.',
+    url: 'https://github.com/mifunetoshiro/kanjium',
+    ...CC_BY_SA_4,
   },
 ];
 

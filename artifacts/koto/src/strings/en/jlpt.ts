@@ -105,6 +105,7 @@ export const jlpt: typeof source = {
       kokoro: 'The voice software that recorded Hana, Aiko and Kenji.',
       koniwa: "Readings by the broadcaster's announcers, the base of the voices of Hana, Aiko and Kenji.",
       librivox: "Public-domain readings, the base of Hiro's voice, recorded with the Piper software.",
+      kanjium: 'Checking the reading and the pitch of the JLPT words in the recorded voices.',
     },
     edrdg: {
       before: 'This site uses the ',

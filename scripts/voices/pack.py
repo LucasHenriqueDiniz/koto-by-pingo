@@ -35,7 +35,8 @@ def mp3(sound, rate):
 
 def main():
     # A recording is known by its text: the name of its file is the one the app gives it today.
-    names = {(line['say'], line['written']): line['id'] for path in ('lessons.json', 'jlpt.json') if (HOME / path).exists() for line in json.loads((HOME / path).read_text())}
+    lessons, jlpt = ({(line['say'], line['written']): line['id'] for line in json.loads((HOME / path).read_text())} for path in ('lessons.json', 'jlpt.json'))
+    names = {**jlpt, **lessons}
     gaps, failed, upload, size = {}, {}, [], 0
     for voice, speaker in VOICES.items():
         out = HOME / 'site' / VERSION / voice
@@ -45,23 +46,23 @@ def main():
             name = names.get((line['say'], line['written']))
             if name and (name not in lines or lines[name]['wrong']):
                 lines[name] = line
-        gaps[voice], failed[voice] = [], {}
-        seconds = 0
+        failed[voice] = {}
+        seconds = had = 0
         for name, line in lines.items():
             file = out / f'{name}.mp3'
             if line['wrong']:
-                gaps[voice].append(name)
                 failed[voice][label(line)] = ', '.join(line['wrong'])
                 file.unlink(missing_ok=True)
                 continue
             if not file.exists():
                 file.write_bytes(mp3(*soundfile.read(HOME / speaker / f"{line['id']}.flac")))
             upload.append({'key': f'{VERSION}/{voice}/{name}.mp3', 'file': str(file.relative_to(HOME / 'site'))})
+            had += 1
             size += file.stat().st_size
             seconds += line['seconds']
-        # What no take was made of, because its reading is in doubt.
-        gaps[voice] = sorted([*gaps[voice], *(name for name in names.values() if name not in lines)])
-        print(f"{voice}: {len(names) - len(gaps[voice])} of {len(names)} texts, {seconds / 60:.0f} minutes")
+        # The app carries only what is missing from the lessons. In the JLPT lists, ten times longer, it finds out by asking for the file.
+        gaps[voice] = sorted(name for name in lessons.values() if name not in lines or lines[name]['wrong'])
+        print(f"{voice}: {had} of {len(names)} texts, {seconds / 60:.0f} minutes")
     (HOME / 'site/upload.json').write_text(json.dumps(upload))
     write = lambda path, what: path.write_text(json.dumps(what, ensure_ascii=False, indent=2) + '\n')
     write(ROOT / 'artifacts/koto/src/data/voiceGaps.json', gaps)

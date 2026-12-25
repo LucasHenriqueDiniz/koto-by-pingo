@@ -53,7 +53,7 @@ function itemsFor(data: JlptListData, deck: Deck, locale: Locale): StudyItem[] {
       reading: word.written === word.kana ? '' : word.kana,
       romaji: word.romaji,
       meaning: meaningIn(word, locale),
-      speak: { say: word.kana, written: word.written, recorded: false },
+      speak: { say: word.kana, written: word.written },
     }));
   }
   return data.kanji.map(item => ({
@@ -61,7 +61,7 @@ function itemsFor(data: JlptListData, deck: Deck, locale: Locale): StudyItem[] {
     front: item.character,
     reading: [item.onyomi.join('、'), item.kunyomi.join('、')].filter(Boolean).join(' · '),
     meaning: meaningIn(item, locale),
-    speak: { ...kanjiSpoken(item), recorded: false },
+    speak: kanjiSpoken(item),
   }));
 }
 
