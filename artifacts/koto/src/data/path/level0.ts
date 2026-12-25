@@ -12,9 +12,11 @@ const S_T = 'sa shi su se so ta chi tsu te to';
 const N_H = 'na ni nu ne no ha hi fu he ho';
 const M_Y = 'ma mi mu me mo ya yu yo';
 const R_W_N = 'ra ri ru re ro wa wo n';
-const MARKS = 'ga gi gu ge go za ji zu ze zo da di du de do ba bi bu be bo pa pi pu pe po';
-const COMBINATIONS =
-  'kya kyu kyo sha shu sho cha chu cho nya nyu nyo hya hyu hyo mya myu myo rya ryu ryo gya gyu gyo ja ju jo bya byu byo pya pyu pyo';
+const G_Z_D = 'ga gi gu ge go za ji zu ze zo da di du de do';
+const B_P = 'ba bi bu be bo pa pi pu pe po';
+const COMBINED_K_TO_N = 'kya kyu kyo sha shu sho cha chu cho nya nyu nyo';
+const COMBINED_H_TO_R = 'hya hyu hyo mya myu myo rya ryu ryo';
+const COMBINED_MARKED = 'gya gyu gyo ja ju jo bya byu byo pya pyu pyo';
 
 const DONE_WHEN = 'O passo se completa quando você dominar todos: pelo menos 5 respostas de cada um, com 85% de acerto.';
 
@@ -28,7 +30,7 @@ const HOW_TO_PRACTISE = {
 const HOW_TO_PRACTISE_BY_RULE = {
   kind: 'tip',
   title: 'Como fazer este passo',
-  text: `Você já conhece estes traços: falta só a regra de como o som muda. Leia a regra, ouça uma fileira por vez e depois pratique logo abaixo. ${DONE_WHEN} São muitos, então pode dividir em vários dias.`,
+  text: `Você já conhece estes traços: falta só a regra de como o som muda. Leia a regra, ouça uma fileira por vez e depois pratique logo abaixo. ${DONE_WHEN}`,
 } as const;
 
 /** Level 0: hiragana and katakana from zero. Kana steps use the existing kana data and modes. */
@@ -230,13 +232,13 @@ export const level0: PathLevel = {
     {
       kind: 'kana',
       id: 'hiragana-sinais',
-      title: { 'pt-BR': 'Hiragana: ゛ e ゜', en: 'Hiragana: ゛ and ゜' },
-      summary: { 'pt-BR': 'が ざ だ ば ぱ e as fileiras inteiras', en: 'が ざ だ ば ぱ and their whole rows' },
-      kanaIds: ids('h', MARKS),
+      title: { 'pt-BR': 'Hiragana: G, Z e D', en: 'Hiragana: G, Z and D' },
+      summary: { 'pt-BR': 'が ぎ ぐ げ ご · ざ じ ず ぜ ぞ · だ ぢ づ で ど', en: 'が ぎ ぐ げ ご · ざ じ ず ぜ ぞ · だ ぢ づ で ど' },
+      kanaIds: ids('h', G_Z_D),
       intro: [
         {
           kind: 'paragraph',
-          text: 'Dois sinais transformam kana que você já conhece. O ゛ (dakuten, ou “tenten”) deixa a consoante sonora. O ゜ (handakuten, ou “maru”) só aparece na fileira do H e a transforma em P.',
+          text: 'O sinal ゛ (dakuten, ou “tenten”) deixa sonora a consoante de um kana que você já conhece: a garganta vibra, como quando “faca” vira “vaca”. O traço é o mesmo, com dois risquinhos no canto.',
         },
         {
           kind: 'table',
@@ -245,13 +247,51 @@ export const level0: PathLevel = {
             ['か き く け こ', 'が ぎ ぐ げ ご', 'k → g'],
             ['さ し す せ そ', 'ざ じ ず ぜ ぞ', 's → z (し → じ, “ji”)'],
             ['た ち つ て と', 'だ ぢ づ で ど', 't → d'],
-            ['は ひ ふ へ ほ', 'ば び ぶ べ ぼ', 'h → b'],
-            ['は ひ ふ へ ほ', 'ぱ ぴ ぷ ぺ ぽ', 'h → p'],
           ],
         },
         {
           kind: 'paragraph',
           text: 'Dois pares têm o mesmo som: じ e ぢ são “ji”, ず e づ são “zu”. Quase sempre se escreve じ e ず; ぢ e づ aparecem em poucas palavras, como はなぢ (sangramento do nariz) e つづく (continuar).',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'かぎ', romaji: 'kagi', translation: { 'pt-BR': 'chave', en: 'key' } },
+            { japanese: 'みず', romaji: 'mizu', translation: { 'pt-BR': 'água', en: 'water' } },
+            { japanese: 'かぞく', romaji: 'kazoku', translation: { 'pt-BR': 'família', en: 'family' } },
+            { japanese: 'でんわ', romaji: 'denwa', translation: { 'pt-BR': 'telefone', en: 'telephone' } },
+          ],
+        },
+        HOW_TO_PRACTISE_BY_RULE,
+      ],
+    },
+    {
+      kind: 'kana',
+      id: 'hiragana-b-p',
+      title: { 'pt-BR': 'Hiragana: B e P', en: 'Hiragana: B and P' },
+      summary: { 'pt-BR': 'ば び ぶ べ ぼ · ぱ ぴ ぷ ぺ ぽ', en: 'ば び ぶ べ ぼ · ぱ ぴ ぷ ぺ ぽ' },
+      kanaIds: ids('h', B_P),
+      intro: [
+        {
+          kind: 'paragraph',
+          text: 'A fileira do H é a única que aceita dois sinais. Com ゛ ela vira B. Com ゜ (handakuten, ou “maru”), uma bolinha no canto, ela vira P.',
+        },
+        {
+          kind: 'table',
+          head: ['Sem sinal', 'Com sinal', 'Som'],
+          rows: [
+            ['は ひ ふ へ ほ', 'ば び ぶ べ ぼ', 'h → b'],
+            ['は ひ ふ へ ほ', 'ぱ ぴ ぷ ぺ ぽ', 'h → p'],
+          ],
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'かばん', romaji: 'kaban', translation: { 'pt-BR': 'bolsa', en: 'bag' } },
+            { japanese: 'たべもの', romaji: 'tabemono', translation: { 'pt-BR': 'comida', en: 'food' } },
+            { japanese: 'えんぴつ', romaji: 'enpitsu', translation: { 'pt-BR': 'lápis', en: 'pencil' } },
+            { japanese: 'てんぷら', romaji: 'tenpura', translation: { 'pt-BR': 'tempurá', en: 'tempura' } },
+          ],
         },
         HOW_TO_PRACTISE_BY_RULE,
       ],
@@ -259,20 +299,69 @@ export const level0: PathLevel = {
     {
       kind: 'kana',
       id: 'hiragana-combinacoes',
-      title: { 'pt-BR': 'Hiragana: combinações', en: 'Hiragana: combinations' },
-      summary: { 'pt-BR': 'きゃ しゅ ちょ e as outras', en: 'きゃ しゅ ちょ and the rest' },
-      kanaIds: ids('h', COMBINATIONS),
+      title: { 'pt-BR': 'Hiragana: きゃ, しゃ, ちゃ e にゃ', en: 'Hiragana: きゃ, しゃ, ちゃ and にゃ' },
+      summary: { 'pt-BR': 'きゃ きゅ きょ · しゃ しゅ しょ · ちゃ ちゅ ちょ · にゃ にゅ にょ', en: 'きゃ きゅ きょ · しゃ しゅ しょ · ちゃ ちゅ ちょ · にゃ にゅ にょ' },
+      kanaIds: ids('h', COMBINED_K_TO_N),
       intro: [
         {
           kind: 'paragraph',
-          text: 'Um ゃ, ゅ ou ょ pequeno depois de um kana terminado em “i” (き, し, ち, に, ひ, み, り e os que têm ゛ ou ゜) forma uma sílaba só: き + ゃ = きゃ (kya). O tamanho importa: きや (ki-ya) são duas batidas, きゃ (kya) é uma.',
+          text: 'Um ゃ, ゅ ou ょ pequeno depois de um kana terminado em “i”, como き, し, ち e に, forma uma sílaba só: き + ゃ = きゃ (kya). O tamanho importa: きや (ki-ya) são duas batidas, きゃ (kya) é uma.',
         },
         {
           kind: 'examples',
           items: [
             { japanese: 'きょう', romaji: 'kyou', translation: { 'pt-BR': 'hoje', en: 'today' } },
             { japanese: 'しゃしん', romaji: 'shashin', translation: { 'pt-BR': 'foto', en: 'photo' } },
+            { japanese: 'しゅくだい', romaji: 'shukudai', translation: { 'pt-BR': 'dever de casa', en: 'homework' } },
             { japanese: 'おちゃ', romaji: 'ocha', translation: { 'pt-BR': 'chá', en: 'tea' } },
+          ],
+        },
+        HOW_TO_PRACTISE_BY_RULE,
+      ],
+    },
+    {
+      kind: 'kana',
+      id: 'hiragana-combinacoes-2',
+      title: { 'pt-BR': 'Hiragana: ひゃ, みゃ e りゃ', en: 'Hiragana: ひゃ, みゃ and りゃ' },
+      summary: { 'pt-BR': 'ひゃ ひゅ ひょ · みゃ みゅ みょ · りゃ りゅ りょ', en: 'ひゃ ひゅ ひょ · みゃ みゅ みょ · りゃ りゅ りょ' },
+      kanaIds: ids('h', COMBINED_H_TO_R),
+      intro: [
+        {
+          kind: 'paragraph',
+          text: 'A mesma regra, com mais três fileiras. A mais difícil para nós é a do R: em りょ, a língua dá uma batidinha só, como em “caro”, e já cai no “yo”. Não vira “rio”, que são duas sílabas.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'ひゃく', romaji: 'hyaku', translation: { 'pt-BR': 'cem', en: 'a hundred' } },
+            { japanese: 'みょうじ', romaji: 'myouji', translation: { 'pt-BR': 'sobrenome', en: 'surname' } },
+            { japanese: 'りょこう', romaji: 'ryokou', translation: { 'pt-BR': 'viagem', en: 'trip' } },
+            { japanese: 'りょうり', romaji: 'ryouri', translation: { 'pt-BR': 'comida, culinária', en: 'cooking' } },
+          ],
+        },
+        HOW_TO_PRACTISE_BY_RULE,
+      ],
+    },
+    {
+      kind: 'kana',
+      id: 'hiragana-combinacoes-3',
+      title: { 'pt-BR': 'Hiragana: ぎゃ, じゃ, びゃ e ぴゃ', en: 'Hiragana: ぎゃ, じゃ, びゃ and ぴゃ' },
+      summary: { 'pt-BR': 'ぎゃ ぎゅ ぎょ · じゃ じゅ じょ · びゃ びゅ びょ · ぴゃ ぴゅ ぴょ', en: 'ぎゃ ぎゅ ぎょ · じゃ じゅ じょ · びゃ びゅ びょ · ぴゃ ぴゅ ぴょ' },
+      kanaIds: ids('h', COMBINED_MARKED),
+      intro: [
+        {
+          kind: 'paragraph',
+          text: 'Aqui se juntam as duas regras: o sinal muda a consoante e o kana pequeno muda a vogal. き → ぎ → ぎゃ (gya). Com ele você fecha o hiragana.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Compare as duas últimas palavras da lista. Só muda o tamanho do よ, e um hospital vira um salão de beleza.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'ぎゅうにゅう', romaji: 'gyuunyuu', translation: { 'pt-BR': 'leite', en: 'milk' } },
+            { japanese: 'じゅぎょう', romaji: 'jugyou', translation: { 'pt-BR': 'aula', en: 'class' } },
             { japanese: 'びょういん', romaji: 'byouin', translation: { 'pt-BR': 'hospital', en: 'hospital' } },
             { japanese: 'びよういん', romaji: 'biyouin', translation: { 'pt-BR': 'salão de beleza', en: 'beauty salon' } },
           ],
@@ -406,13 +495,27 @@ export const level0: PathLevel = {
     {
       kind: 'kana',
       id: 'katakana-1',
-      title: { 'pt-BR': 'Katakana: de ア a ト', en: 'Katakana: ア to ト' },
-      summary: { 'pt-BR': 'ア イ ウ エ オ · カ キ ク ケ コ · サ シ ス セ ソ · タ チ ツ テ ト', en: 'ア イ ウ エ オ · カ キ ク ケ コ · サ シ ス セ ソ · タ チ ツ テ ト' },
-      kanaIds: ids('k', `${VOWELS_K} ${S_T}`),
+      title: { 'pt-BR': 'Katakana: vogais e K', en: 'Katakana: vowels and K' },
+      summary: { 'pt-BR': 'ア イ ウ エ オ · カ キ ク ケ コ', en: 'ア イ ウ エ オ · カ キ ク ケ コ' },
+      kanaIds: ids('k', VOWELS_K),
       intro: [
         {
           kind: 'paragraph',
-          text: 'O katakana tem os mesmos sons do hiragana, com traços mais retos e angulosos. Vários se parecem com o hiragana do mesmo som (か e カ, き e キ, せ e セ), e os macetes mostram essas ligações. Cuidado com シ (shi) e ツ (tsu): olhe onde ficam os pingos e para onde vai o traço longo.',
+          text: 'O katakana tem os mesmos sons do hiragana, com traços mais retos e angulosos. Vários se parecem com o hiragana do mesmo som, como か e カ, ou き e キ, e os macetes mostram essas ligações.',
+        },
+        HOW_TO_PRACTISE,
+      ],
+    },
+    {
+      kind: 'kana',
+      id: 'katakana-s-t',
+      title: { 'pt-BR': 'Katakana: S e T', en: 'Katakana: S and T' },
+      summary: { 'pt-BR': 'サ シ ス セ ソ · タ チ ツ テ ト', en: 'サ シ ス セ ソ · タ チ ツ テ ト' },
+      kanaIds: ids('k', S_T),
+      intro: [
+        {
+          kind: 'paragraph',
+          text: 'Cuidado com シ (shi) e ツ (tsu): olhe onde ficam os pingos e para onde vai o traço longo. Em シ, os pingos ficam um embaixo do outro e o traço sobe. Em ツ, ficam lado a lado e o traço desce.',
         },
         HOW_TO_PRACTISE,
       ],
@@ -420,13 +523,41 @@ export const level0: PathLevel = {
     {
       kind: 'kana',
       id: 'katakana-2',
-      title: { 'pt-BR': 'Katakana: de ナ a ン', en: 'Katakana: ナ to ン' },
-      summary: { 'pt-BR': 'ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ · マ ミ ム メ モ · ヤ ユ ヨ · ラ リ ル レ ロ · ワ ヲ ン', en: 'ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ · マ ミ ム メ モ · ヤ ユ ヨ · ラ リ ル レ ロ · ワ ヲ ン' },
-      kanaIds: ids('k', `${N_H} ${M_Y} ${R_W_N}`),
+      title: { 'pt-BR': 'Katakana: N e H', en: 'Katakana: N and H' },
+      summary: { 'pt-BR': 'ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ', en: 'ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ' },
+      kanaIds: ids('k', N_H),
       intro: [
         {
           kind: 'paragraph',
-          text: 'Aqui entra o ン (n), que se confunde muito com o ソ (so) do passo anterior. Olhe a direção do traço longo: em ソ ele desce de cima, em ン ele sobe de baixo, como em シ.',
+          text: 'ヘ é quase igual ao へ do hiragana, então um já vem de graça. Cuidado com ヌ (nu) e ス (su): em ヌ, o segundo traço cruza o primeiro; em ス, ele só encosta e desce.',
+        },
+        HOW_TO_PRACTISE,
+      ],
+    },
+    {
+      kind: 'kana',
+      id: 'katakana-m-y',
+      title: { 'pt-BR': 'Katakana: M e Y', en: 'Katakana: M and Y' },
+      summary: { 'pt-BR': 'マ ミ ム メ モ · ヤ ユ ヨ', en: 'マ ミ ム メ モ · ヤ ユ ヨ' },
+      kanaIds: ids('k', M_Y),
+      intro: [
+        {
+          kind: 'paragraph',
+          text: 'モ e ヤ lembram も e や, do hiragana. Cuidado com ユ (yu) e コ (ko): em ユ, o traço de baixo é mais comprido e passa do canto.',
+        },
+        HOW_TO_PRACTISE,
+      ],
+    },
+    {
+      kind: 'kana',
+      id: 'katakana-r-w-n',
+      title: { 'pt-BR': 'Katakana: R, W e N', en: 'Katakana: R, W and N' },
+      summary: { 'pt-BR': 'ラ リ ル レ ロ · ワ ヲ ン', en: 'ラ リ ル レ ロ · ワ ヲ ン' },
+      kanaIds: ids('k', R_W_N),
+      intro: [
+        {
+          kind: 'paragraph',
+          text: 'O ン (n) se confunde muito com o ソ (so). Olhe a direção do traço longo: em ソ ele desce de cima, em ン ele sobe de baixo, como em シ. Já o ヲ quase nunca aparece: basta reconhecer.',
         },
         HOW_TO_PRACTISE,
       ],
@@ -434,20 +565,20 @@ export const level0: PathLevel = {
     {
       kind: 'kana',
       id: 'katakana-sinais',
-      title: { 'pt-BR': 'Katakana: ゛ e ゜', en: 'Katakana: ゛ and ゜' },
-      summary: { 'pt-BR': 'ガ ザ ダ バ パ e as fileiras inteiras', en: 'ガ ザ ダ バ パ and their whole rows' },
-      kanaIds: ids('k', MARKS),
+      title: { 'pt-BR': 'Katakana: G, Z e D', en: 'Katakana: G, Z and D' },
+      summary: { 'pt-BR': 'ガ ギ グ ゲ ゴ · ザ ジ ズ ゼ ゾ · ダ ヂ ヅ デ ド', en: 'ガ ギ グ ゲ ゴ · ザ ジ ズ ゼ ゾ · ダ ヂ ヅ デ ド' },
+      kanaIds: ids('k', G_Z_D),
       intro: [
         {
           kind: 'paragraph',
-          text: 'As regras são as do hiragana: ゛ deixa a consoante sonora (カ → ガ, サ → ザ, タ → ダ, ハ → バ), e ゜ transforma a fileira do H em P (ハ → パ).',
+          text: 'A regra é a do hiragana: ゛ deixa a consoante sonora (カ → ガ, サ → ザ, タ → ダ). O traço ー, que aparece nas palavras abaixo, só estica a vogal; ele volta no fim deste nível.',
         },
         {
           kind: 'examples',
           items: [
             { japanese: 'ゲーム', romaji: 'geemu', translation: { 'pt-BR': 'jogo, videogame', en: 'game' } },
-            { japanese: 'ピザ', romaji: 'piza', translation: { 'pt-BR': 'pizza', en: 'pizza' } },
-            { japanese: 'バス', romaji: 'basu', translation: { 'pt-BR': 'ônibus', en: 'bus' } },
+            { japanese: 'ギター', romaji: 'gitaa', translation: { 'pt-BR': 'violão, guitarra', en: 'guitar' } },
+            { japanese: 'ドア', romaji: 'doa', translation: { 'pt-BR': 'porta', en: 'door' } },
             { japanese: 'デザート', romaji: 'dezaato', translation: { 'pt-BR': 'sobremesa', en: 'dessert' } },
           ],
         },
@@ -456,22 +587,90 @@ export const level0: PathLevel = {
     },
     {
       kind: 'kana',
-      id: 'katakana-combinacoes',
-      title: { 'pt-BR': 'Katakana: combinações', en: 'Katakana: combinations' },
-      summary: { 'pt-BR': 'キャ シュ チョ e as outras', en: 'キャ シュ チョ and the rest' },
-      kanaIds: ids('k', COMBINATIONS),
+      id: 'katakana-b-p',
+      title: { 'pt-BR': 'Katakana: B e P', en: 'Katakana: B and P' },
+      summary: { 'pt-BR': 'バ ビ ブ ベ ボ · パ ピ プ ペ ポ', en: 'バ ビ ブ ベ ボ · パ ピ プ ペ ポ' },
+      kanaIds: ids('k', B_P),
       intro: [
         {
           kind: 'paragraph',
-          text: 'Também iguais ao hiragana: um ャ, ュ ou ョ pequeno junta-se ao kana anterior numa sílaba só. Em palavras estrangeiras elas aparecem o tempo todo.',
+          text: 'De novo só a fileira do H: com ゛ ela vira B (ハ → バ), e com ゜ vira P (ハ → パ). Olhe bem o canto do kana: a diferença é pequena na tela.',
         },
         {
           kind: 'examples',
           items: [
-            { japanese: 'ジュース', romaji: 'juusu', translation: { 'pt-BR': 'suco', en: 'juice' } },
+            { japanese: 'バス', romaji: 'basu', translation: { 'pt-BR': 'ônibus', en: 'bus' } },
+            { japanese: 'バナナ', romaji: 'banana', translation: { 'pt-BR': 'banana', en: 'banana' } },
+            { japanese: 'ピザ', romaji: 'piza', translation: { 'pt-BR': 'pizza', en: 'pizza' } },
+            { japanese: 'スポーツ', romaji: 'supootsu', translation: { 'pt-BR': 'esporte', en: 'sport' } },
+          ],
+        },
+        HOW_TO_PRACTISE_BY_RULE,
+      ],
+    },
+    {
+      kind: 'kana',
+      id: 'katakana-combinacoes',
+      title: { 'pt-BR': 'Katakana: キャ, シャ, チャ e ニャ', en: 'Katakana: キャ, シャ, チャ and ニャ' },
+      summary: { 'pt-BR': 'キャ キュ キョ · シャ シュ ショ · チャ チュ チョ · ニャ ニュ ニョ', en: 'キャ キュ キョ · シャ シュ ショ · チャ チュ チョ · ニャ ニュ ニョ' },
+      kanaIds: ids('k', COMBINED_K_TO_N),
+      intro: [
+        {
+          kind: 'paragraph',
+          text: 'Também igual ao hiragana: um ャ, ュ ou ョ pequeno se junta ao kana anterior numa sílaba só. Em palavras estrangeiras isso aparece o tempo todo.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'キャベツ', romaji: 'kyabetsu', translation: { 'pt-BR': 'repolho', en: 'cabbage' } },
             { japanese: 'シャツ', romaji: 'shatsu', translation: { 'pt-BR': 'camisa', en: 'shirt' } },
-            { japanese: 'メニュー', romaji: 'menyuu', translation: { 'pt-BR': 'cardápio', en: 'menu' } },
             { japanese: 'チョコレート', romaji: 'chokoreeto', translation: { 'pt-BR': 'chocolate', en: 'chocolate' } },
+            { japanese: 'メニュー', romaji: 'menyuu', translation: { 'pt-BR': 'cardápio', en: 'menu' } },
+          ],
+        },
+        HOW_TO_PRACTISE_BY_RULE,
+      ],
+    },
+    {
+      kind: 'kana',
+      id: 'katakana-combinacoes-2',
+      title: { 'pt-BR': 'Katakana: ヒャ, ミャ e リャ', en: 'Katakana: ヒャ, ミャ and リャ' },
+      summary: { 'pt-BR': 'ヒャ ヒュ ヒョ · ミャ ミュ ミョ · リャ リュ リョ', en: 'ヒャ ヒュ ヒョ · ミャ ミュ ミョ · リャ リュ リョ' },
+      kanaIds: ids('k', COMBINED_H_TO_R),
+      intro: [
+        {
+          kind: 'paragraph',
+          text: 'Destas nove, só ミュ e リュ aparecem bastante, quase sempre em palavras vindas do inglês. As outras são raras: basta reconhecer.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'ミュージカル', romaji: 'myuujikaru', translation: { 'pt-BR': 'musical', en: 'musical' } },
+            { japanese: 'ボリューム', romaji: 'boryuumu', translation: { 'pt-BR': 'volume', en: 'volume' } },
+            { japanese: 'リュック', romaji: 'ryukku', translation: { 'pt-BR': 'mochila', en: 'backpack' } },
+          ],
+        },
+        HOW_TO_PRACTISE_BY_RULE,
+      ],
+    },
+    {
+      kind: 'kana',
+      id: 'katakana-combinacoes-3',
+      title: { 'pt-BR': 'Katakana: ギャ, ジャ, ビャ e ピャ', en: 'Katakana: ギャ, ジャ, ビャ and ピャ' },
+      summary: { 'pt-BR': 'ギャ ギュ ギョ · ジャ ジュ ジョ · ビャ ビュ ビョ · ピャ ピュ ピョ', en: 'ギャ ギュ ギョ · ジャ ジュ ジョ · ビャ ビュ ビョ · ピャ ピュ ピョ' },
+      kanaIds: ids('k', COMBINED_MARKED),
+      intro: [
+        {
+          kind: 'paragraph',
+          text: 'O último grupo: sinal e kana pequeno juntos. ジャ, ジュ e ジョ são os que você mais vai ler.',
+        },
+        {
+          kind: 'examples',
+          items: [
+            { japanese: 'ジャム', romaji: 'jamu', translation: { 'pt-BR': 'geleia', en: 'jam' } },
+            { japanese: 'ジュース', romaji: 'juusu', translation: { 'pt-BR': 'suco', en: 'juice' } },
+            { japanese: 'ジョギング', romaji: 'jogingu', translation: { 'pt-BR': 'corrida leve', en: 'jogging' } },
+            { japanese: 'コンピューター', romaji: 'konpyuutaa', translation: { 'pt-BR': 'computador', en: 'computer' } },
           ],
         },
         HOW_TO_PRACTISE_BY_RULE,

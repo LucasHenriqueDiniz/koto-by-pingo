@@ -143,12 +143,12 @@
     "id": "hiragana-sinais",
     "kind": "kana",
     "title": {
-     "pt-BR": "Hiragana: ゛ e ゜",
-     "en": "Hiragana: ゛ and ゜"
+     "pt-BR": "Hiragana: G, Z e D",
+     "en": "Hiragana: G, Z and D"
     },
     "summary": {
-     "pt-BR": "が ざ だ ば ぱ e as fileiras inteiras",
-     "en": "が ざ だ ば ぱ and their whole rows"
+     "pt-BR": "が ぎ ぐ げ ご · ざ じ ず ぜ ぞ · だ ぢ づ で ど",
+     "en": "が ぎ ぐ げ ご · ざ じ ず ぜ ぞ · だ ぢ づ で ど"
     },
     "kanaIds": [
      "h-ga",
@@ -165,7 +165,21 @@
      "h-di",
      "h-du",
      "h-de",
-     "h-do",
+     "h-do"
+    ]
+   },
+   {
+    "id": "hiragana-b-p",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: B e P",
+     "en": "Hiragana: B and P"
+    },
+    "summary": {
+     "pt-BR": "ば び ぶ べ ぼ · ぱ ぴ ぷ ぺ ぽ",
+     "en": "ば び ぶ べ ぼ · ぱ ぴ ぷ ぺ ぽ"
+    },
+    "kanaIds": [
      "h-ba",
      "h-bi",
      "h-bu",
@@ -182,12 +196,12 @@
     "id": "hiragana-combinacoes",
     "kind": "kana",
     "title": {
-     "pt-BR": "Hiragana: combinações",
-     "en": "Hiragana: combinations"
+     "pt-BR": "Hiragana: きゃ, しゃ, ちゃ e にゃ",
+     "en": "Hiragana: きゃ, しゃ, ちゃ and にゃ"
     },
     "summary": {
-     "pt-BR": "きゃ しゅ ちょ e as outras",
-     "en": "きゃ しゅ ちょ and the rest"
+     "pt-BR": "きゃ きゅ きょ · しゃ しゅ しょ · ちゃ ちゅ ちょ · にゃ にゅ にょ",
+     "en": "きゃ きゅ きょ · しゃ しゅ しょ · ちゃ ちゅ ちょ · にゃ にゅ にょ"
     },
     "kanaIds": [
      "h-kya",
@@ -201,7 +215,21 @@
      "h-cho",
      "h-nya",
      "h-nyu",
-     "h-nyo",
+     "h-nyo"
+    ]
+   },
+   {
+    "id": "hiragana-combinacoes-2",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: ひゃ, みゃ e りゃ",
+     "en": "Hiragana: ひゃ, みゃ and りゃ"
+    },
+    "summary": {
+     "pt-BR": "ひゃ ひゅ ひょ · みゃ みゅ みょ · りゃ りゅ りょ",
+     "en": "ひゃ ひゅ ひょ · みゃ みゅ みょ · りゃ りゅ りょ"
+    },
+    "kanaIds": [
      "h-hya",
      "h-hyu",
      "h-hyo",
@@ -210,7 +238,21 @@
      "h-myo",
      "h-rya",
      "h-ryu",
-     "h-ryo",
+     "h-ryo"
+    ]
+   },
+   {
+    "id": "hiragana-combinacoes-3",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: ぎゃ, じゃ, びゃ e ぴゃ",
+     "en": "Hiragana: ぎゃ, じゃ, びゃ and ぴゃ"
+    },
+    "summary": {
+     "pt-BR": "ぎゃ ぎゅ ぎょ · じゃ じゅ じょ · びゃ びゅ びょ · ぴゃ ぴゅ ぴょ",
+     "en": "ぎゃ ぎゅ ぎょ · じゃ じゅ じょ · びゃ びゅ びょ · ぴゃ ぴゅ ぴょ"
+    },
+    "kanaIds": [
      "h-gya",
      "h-gyu",
      "h-gyo",
@@ -241,12 +283,12 @@
     "id": "katakana-1",
     "kind": "kana",
     "title": {
-     "pt-BR": "Katakana: de ア a ト",
-     "en": "Katakana: ア to ト"
+     "pt-BR": "Katakana: vogais e K",
+     "en": "Katakana: vowels and K"
     },
     "summary": {
-     "pt-BR": "ア イ ウ エ オ · カ キ ク ケ コ · サ シ ス セ ソ · タ チ ツ テ ト",
-     "en": "ア イ ウ エ オ · カ キ ク ケ コ · サ シ ス セ ソ · タ チ ツ テ ト"
+     "pt-BR": "ア イ ウ エ オ · カ キ ク ケ コ",
+     "en": "ア イ ウ エ オ · カ キ ク ケ コ"
     },
     "kanaIds": [
      "k-a",
@@ -258,7 +300,21 @@
      "k-ki",
      "k-ku",
      "k-ke",
-     "k-ko",
+     "k-ko"
+    ]
+   },
+   {
+    "id": "katakana-s-t",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: S e T",
+     "en": "Katakana: S and T"
+    },
+    "summary": {
+     "pt-BR": "サ シ ス セ ソ · タ チ ツ テ ト",
+     "en": "サ シ ス セ ソ · タ チ ツ テ ト"
+    },
+    "kanaIds": [
      "k-sa",
      "k-shi",
      "k-su",
@@ -275,12 +331,12 @@
     "id": "katakana-2",
     "kind": "kana",
     "title": {
-     "pt-BR": "Katakana: de ナ a ン",
-     "en": "Katakana: ナ to ン"
+     "pt-BR": "Katakana: N e H",
+     "en": "Katakana: N and H"
     },
     "summary": {
-     "pt-BR": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ · マ ミ ム メ モ · ヤ ユ ヨ · ラ リ ル レ ロ · ワ ヲ ン",
-     "en": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ · マ ミ ム メ モ · ヤ ユ ヨ · ラ リ ル レ ロ · ワ ヲ ン"
+     "pt-BR": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ",
+     "en": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ"
     },
     "kanaIds": [
      "k-na",
@@ -292,7 +348,21 @@
      "k-hi",
      "k-fu",
      "k-he",
-     "k-ho",
+     "k-ho"
+    ]
+   },
+   {
+    "id": "katakana-m-y",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: M e Y",
+     "en": "Katakana: M and Y"
+    },
+    "summary": {
+     "pt-BR": "マ ミ ム メ モ · ヤ ユ ヨ",
+     "en": "マ ミ ム メ モ · ヤ ユ ヨ"
+    },
+    "kanaIds": [
      "k-ma",
      "k-mi",
      "k-mu",
@@ -300,7 +370,21 @@
      "k-mo",
      "k-ya",
      "k-yu",
-     "k-yo",
+     "k-yo"
+    ]
+   },
+   {
+    "id": "katakana-r-w-n",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: R, W e N",
+     "en": "Katakana: R, W and N"
+    },
+    "summary": {
+     "pt-BR": "ラ リ ル レ ロ · ワ ヲ ン",
+     "en": "ラ リ ル レ ロ · ワ ヲ ン"
+    },
+    "kanaIds": [
      "k-ra",
      "k-ri",
      "k-ru",
@@ -315,12 +399,12 @@
     "id": "katakana-sinais",
     "kind": "kana",
     "title": {
-     "pt-BR": "Katakana: ゛ e ゜",
-     "en": "Katakana: ゛ and ゜"
+     "pt-BR": "Katakana: G, Z e D",
+     "en": "Katakana: G, Z and D"
     },
     "summary": {
-     "pt-BR": "ガ ザ ダ バ パ e as fileiras inteiras",
-     "en": "ガ ザ ダ バ パ and their whole rows"
+     "pt-BR": "ガ ギ グ ゲ ゴ · ザ ジ ズ ゼ ゾ · ダ ヂ ヅ デ ド",
+     "en": "ガ ギ グ ゲ ゴ · ザ ジ ズ ゼ ゾ · ダ ヂ ヅ デ ド"
     },
     "kanaIds": [
      "k-ga",
@@ -337,7 +421,21 @@
      "k-di",
      "k-du",
      "k-de",
-     "k-do",
+     "k-do"
+    ]
+   },
+   {
+    "id": "katakana-b-p",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: B e P",
+     "en": "Katakana: B and P"
+    },
+    "summary": {
+     "pt-BR": "バ ビ ブ ベ ボ · パ ピ プ ペ ポ",
+     "en": "バ ビ ブ ベ ボ · パ ピ プ ペ ポ"
+    },
+    "kanaIds": [
      "k-ba",
      "k-bi",
      "k-bu",
@@ -354,12 +452,12 @@
     "id": "katakana-combinacoes",
     "kind": "kana",
     "title": {
-     "pt-BR": "Katakana: combinações",
-     "en": "Katakana: combinations"
+     "pt-BR": "Katakana: キャ, シャ, チャ e ニャ",
+     "en": "Katakana: キャ, シャ, チャ and ニャ"
     },
     "summary": {
-     "pt-BR": "キャ シュ チョ e as outras",
-     "en": "キャ シュ チョ and the rest"
+     "pt-BR": "キャ キュ キョ · シャ シュ ショ · チャ チュ チョ · ニャ ニュ ニョ",
+     "en": "キャ キュ キョ · シャ シュ ショ · チャ チュ チョ · ニャ ニュ ニョ"
     },
     "kanaIds": [
      "k-kya",
@@ -373,7 +471,21 @@
      "k-cho",
      "k-nya",
      "k-nyu",
-     "k-nyo",
+     "k-nyo"
+    ]
+   },
+   {
+    "id": "katakana-combinacoes-2",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: ヒャ, ミャ e リャ",
+     "en": "Katakana: ヒャ, ミャ and リャ"
+    },
+    "summary": {
+     "pt-BR": "ヒャ ヒュ ヒョ · ミャ ミュ ミョ · リャ リュ リョ",
+     "en": "ヒャ ヒュ ヒョ · ミャ ミュ ミョ · リャ リュ リョ"
+    },
+    "kanaIds": [
      "k-hya",
      "k-hyu",
      "k-hyo",
@@ -382,7 +494,21 @@
      "k-myo",
      "k-rya",
      "k-ryu",
-     "k-ryo",
+     "k-ryo"
+    ]
+   },
+   {
+    "id": "katakana-combinacoes-3",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: ギャ, ジャ, ビャ e ピャ",
+     "en": "Katakana: ギャ, ジャ, ビャ and ピャ"
+    },
+    "summary": {
+     "pt-BR": "ギャ ギュ ギョ · ジャ ジュ ジョ · ビャ ビュ ビョ · ピャ ピュ ピョ",
+     "en": "ギャ ギュ ギョ · ジャ ジュ ジョ · ビャ ビュ ビョ · ピャ ピュ ピョ"
+    },
+    "kanaIds": [
      "k-gya",
      "k-gyu",
      "k-gyo",
