@@ -8,6 +8,8 @@ const GLYPHS: Record<string, string> = {
   'frase-antes-do-nome': 'かったほん',
   'revisao-nivel-1': '復習',
   'revisao-n5': '復習',
+  'revisao-n4': '復習',
+  'to-omoimasu': 'かも',
   'nao-faca-tenho-que': 'ないで',
   'pode-nao-pode': 'てもいい',
   'forma-te': 'て',

@@ -986,6 +986,71 @@
     "added": "2026-12-26"
    },
    {
+    "id": "naru",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "なる: ficar, virar",
+     "en": "なる: to become, to get"
+    },
+    "summary": {
+     "pt-BR": "Ficou frio, virei professora, quero ficar bom em japonês.",
+     "en": "It got cold, I became a teacher, I want to get good at Japanese."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "node-ndesu",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ので e んです: porque, é que…",
+     "en": "ので and んです: because, the thing is…"
+    },
+    "summary": {
+     "pt-BR": "Um motivo dito com jeito, e o “é que…” de quem explica.",
+     "en": "A reason given politely, and the “you see…” of someone who explains."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "to-omoimasu",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "と おもいます e かもしれません: acho que, talvez",
+     "en": "と おもいます and かもしれません: I think, maybe"
+    },
+    "summary": {
+     "pt-BR": "Acho que ele vem, talvez chova: dar opinião sem afirmar demais.",
+     "en": "I think he will come, it might rain: giving an opinion without being too sure."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "sugiru-yasui",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "すぎる, やすい, にくい: demais, fácil, difícil",
+     "en": "すぎる, やすい, にくい: too much, easy to, hard to"
+    },
+    "summary": {
+     "pt-BR": "Comi demais, é caro demais, uma caneta boa de escrever.",
+     "en": "I ate too much, it is too expensive, a pen that is easy to write with."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "tari-no-ga-suki",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "のが すき e たり: gosto de fazer, faço isto e aquilo",
+     "en": "のが すき and たり: I like doing, I do this and that"
+    },
+    "summary": {
+     "pt-BR": "Gosto de ler; no domingo leio, vejo filme, essas coisas.",
+     "en": "I like reading; on Sundays I read, watch films, things like that."
+    },
+    "added": "2026-12-26"
+   },
+   {
     "id": "forma-potencial",
     "kind": "lesson",
     "title": {
@@ -1152,6 +1217,19 @@
      "pt-BR": "Estudo ouvindo música; é barato, é gostoso, então venho sempre.",
      "en": "I study while listening to music; it is cheap, it is tasty, so I come often."
     }
+   },
+   {
+    "id": "revisao-n4",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Revisão do N4: conte uma história",
+     "en": "N4 review: tell a story"
+    },
+    "summary": {
+     "pt-BR": "Um dia que deu errado, contado com o que você já sabe, e oito exercícios que misturam as formas.",
+     "en": "A day that went wrong, told with what you already know, and eight exercises that mix the forms."
+    },
+    "added": "2026-12-26"
    }
   ]
  },
