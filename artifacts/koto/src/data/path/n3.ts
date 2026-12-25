@@ -967,8 +967,8 @@ export const n3: PathLevel = {
       id: 'keigo-basico',
       title: { 'pt-BR': 'Keigo: falar de quem você respeita', en: 'Keigo: talking about someone you respect' },
       summary: {
-        'pt-BR': 'O professor vem a que horas?, sirva-se, o cliente já foi: os verbos que elevam o outro.',
-        en: 'What time is the teacher coming?, please help yourself, the customer has left: the verbs that raise the other person.',
+        'pt-BR': 'Quando o professor vem?, sirva-se, o cliente já foi: os verbos que elevam o outro.',
+        en: 'When is the teacher coming?, please help yourself, the customer has left: the verbs that raise the other person.',
       },
       blocks: [
         text('No fim desta aula você entende o que o atendente diz a você, e fala com respeito do professor ou do chefe.'),
@@ -977,9 +977,9 @@ export const n3: PathLevel = {
         part('Cinco verbos que mudam inteiros'),
         { kind: 'table', head: ['Verbo comum', 'Com respeito'], rows: [['いく, くる, いる (ir, vir, estar)', 'いらっしゃる'], ['いう (dizer)', 'おっしゃる'], ['たべる, のむ (comer, beber)', 'めしあがる'], ['みる (ver)', 'ごらんに なる'], ['する (fazer)', 'なさる']] },
         walk(
-          line('せんせいは なんじごろ いらっしゃいますか。', 'sensei wa nanji goro irasshaimasu ka', ['Por volta de que horas o professor vem?', 'About what time will the teacher come?']),
+          line('せんせいは いつ いらっしゃいますか。', 'sensei wa itsu irasshaimasu ka', ['Quando o professor vem?', 'When will the teacher come?']),
           stop('topic', 'は', 'assunto', 'せんせいは', 'o professor', 'Quem age é ele. Por isso o verbo sobe.'),
-          bare('quando', 'なんじごろ', 'por volta de que horas', 'ごろ é “por volta de”.'),
+          bare('quando', 'いつ', 'quando', 'Sem placa, como sempre.'),
           arrival('いらっしゃいますか', 'vem?', 'É o きますか, com respeito.'),
         ),
         text('いらっしゃる, おっしゃる e なさる têm um い antes de ます: いらっしゃいます, おっしゃいます, なさいます.'),
