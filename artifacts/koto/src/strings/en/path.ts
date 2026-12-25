@@ -89,6 +89,8 @@ export const path: typeof source = {
     turnPage: 'Other steps',
     backToPath: 'See the path',
     furtherReading: 'Going further',
+    /** The written version of a video lesson. */
+    transcript: 'Read it instead (a transcript by fans)',
   },
   quiz: {
     heading: 'Quick quiz',

@@ -1,6 +1,7 @@
 import type { PathLevel } from '../../types/path';
 // .ts extensions let the content check import this file under plain Node.
 import { sameInEveryLocale as ja } from '../../strings/locale.ts';
+import { cureDolly, nhk } from './furtherReading.ts';
 
 /**
  * N5: the grammar of the first JLPT level, after level 1's particles. Examples are in normal
@@ -110,6 +111,10 @@ export const n5: PathLevel = {
           explanation: '高くないです é a negativa do presente. 高くなかったです seria “não era caro”.',
         },
       ],
+      furtherReading: [
+        nhk(12, 'O adjetivo em い antes do substantivo: かわいい おまもり, um amuleto bonitinho.'),
+        nhk(18, 'Contar como foi: たのしい vira たのしかった. A tabela também traz os adjetivos em な, da próxima lição.'),
+      ],
     },
     {
       kind: 'lesson',
@@ -202,6 +207,10 @@ export const n5: PathLevel = {
           explanation: 'げんき é adjetivo em な; antes do substantivo, leva な.',
         },
       ],
+      furtherReading: [
+        nhk(16, 'O な antes do substantivo: ゆうめいな おんせん, uma terma famosa.'),
+        cureDolly(6, 'Por que esses adjetivos levam な. Para ela, eles são um tipo de substantivo; aqui, chamamos de adjetivos.'),
+      ],
     },
     // ---------------------------------------------------------------- verb forms
     {
@@ -292,6 +301,10 @@ export const n5: PathLevel = {
           explanation: 'O “ki” de かきます volta a ser “ku”: かく (escrever), grupo 1.',
         },
       ],
+      furtherReading: [
+        nhk(4, 'Na página, o texto “Grupos de verbos e conjugação” passa pelos três grupos e pela forma em ます.'),
+        cureDolly(5, 'Como reconhecer os três grupos, na primeira parte. O resto é a forma て, daqui a duas lições.'),
+      ],
     },
     {
       kind: 'lesson',
@@ -375,6 +388,10 @@ export const n5: PathLevel = {
           answer: 0,
           explanation: 'A forma ない é a informal. 行きません é a mesma frase, educada.',
         },
+      ],
+      furtherReading: [
+        nhk(20, 'A forma ない num pedido: いれないで ください, “não coloque, por favor”.'),
+        cureDolly(7, 'Como o ない se encaixa em cada verbo, e por que ele muda como um adjetivo.'),
       ],
     },
     {
@@ -466,6 +483,10 @@ export const n5: PathLevel = {
           explanation: 'Grupo 2: tira o る e entra て.',
         },
       ],
+      furtherReading: [
+        nhk(7, 'Pedir que alguém fale devagar, com てください, e a regra de cada final.'),
+        cureDolly(5, 'Um jeito de guardar os finais da forma て, na segunda parte do vídeo.'),
+      ],
     },
     {
       kind: 'lesson',
@@ -545,6 +566,10 @@ export const n5: PathLevel = {
           answer: 0,
           explanation: 'けっこんする é o ato de casar; けっこんしています é o estado que fica: sou casado.',
         },
+      ],
+      furtherReading: [
+        nhk(17, 'Contar o que você está fazendo: にほんを りょこうしています, “estou viajando pelo Japão”.'),
+        cureDolly(4, 'Por que o presente simples não serve para o que acontece agora, e como ている resolve.'),
       ],
     },
     {
@@ -628,6 +653,9 @@ export const n5: PathLevel = {
           explanation: '見た é o passado informal de 見る: vi.',
         },
       ],
+      furtherReading: [
+        nhk(34, 'A forma た em uso: よんだ ことが あります, “já li”. Esse uso é um passo a mais.'),
+      ],
     },
     // ---------------------------------------------------------------- wishes, invitations, reasons
     {
@@ -700,6 +728,10 @@ export const n5: PathLevel = {
           answer: 0,
           explanation: '何を é “o quê”, 飲みたい é “quero beber”, e か faz a pergunta.',
         },
+      ],
+      furtherReading: [
+        nhk(13, 'Dizer o que você quer fazer: ゆきが みたいです, “quero ver a neve”.'),
+        cureDolly(9, 'Por que たい funciona como adjetivo. Para ela, o que leva が é sempre o sujeito; aqui, chamamos de objeto.'),
       ],
     },
     {
@@ -779,6 +811,10 @@ export const n5: PathLevel = {
           answer: 0,
           explanation: 'É a forma em ます trocando ます por ましょう: のみます → のみましょう.',
         },
+      ],
+      furtherReading: [
+        nhk(31, 'Convidar com ませんか, e a diferença para ましょう.'),
+        nhk(22, 'Propor algo com ましょう, e como aceitar.'),
       ],
     },
     {
@@ -867,6 +903,10 @@ export const n5: PathLevel = {
           explanation: 'Depois de uma frase (あめです), から é o motivo: “como está chovendo, não vou”.',
         },
       ],
+      furtherReading: [
+        nhk(40, 'Explicar o motivo com から.'),
+        nhk(36, 'Perguntar o horário com から e まで: “das… às…”.'),
+      ],
     },
     // ---------------------------------------------------------------- counting and comparing
     {
@@ -951,6 +991,10 @@ export const n5: PathLevel = {
           answer: 0,
           explanation: 'Com 3, 本 vira ぼん: さんぼん.',
         },
+      ],
+      furtherReading: [
+        nhk(17, 'Pedir três sobás com みっつ. A lista de ひとつ a いつつ está em “Palavras Úteis”.'),
+        nhk(28, 'Comprar uma entrada com ひとり. A lista de 1 a 10 pessoas está em “Palavras Úteis”.'),
       ],
     },
     {
@@ -1040,6 +1084,10 @@ export const n5: PathLevel = {
           answer: 0,
           explanation: 'より marca o termo de comparação: “do que”.',
         },
+      ],
+      furtherReading: [
+        nhk(38, 'Dizer o que você prefere, com の ほうが.'),
+        nhk(27, 'Perguntar qual é o melhor, com いちばん.'),
       ],
     },
     // ---------------------------------------------------------------- adverbs with negatives

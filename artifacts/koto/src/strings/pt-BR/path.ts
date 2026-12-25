@@ -95,6 +95,8 @@ export const path = {
     turnPage: 'Outros passos',
     backToPath: 'Ver a trilha',
     furtherReading: 'Para ir além',
+    /** The written version of a video lesson. */
+    transcript: 'Ler em vez de ver (transcrição feita por fãs)',
   },
   quiz: {
     heading: 'Teste rápido',
