@@ -788,7 +788,7 @@ export const level1: PathLevel = {
         ),
         text('Três meses mudam o número:'),
         { kind: 'numbers', items: [
-          { label: 'abril', japanese: 'しがつ', romaji: 'shigatsu', odd: true }, { label: 'julho', japanese: 'しちがつ', romaji: 'shichigatsu', odd: true }, { label: 'setembro', japanese: 'くがつ', romaji: 'kugatsu', odd: true },
+          { label: 'abr', japanese: 'しがつ', romaji: 'shigatsu', odd: true }, { label: 'jul', japanese: 'しちがつ', romaji: 'shichigatsu', odd: true }, { label: 'set', japanese: 'くがつ', romaji: 'kugatsu', odd: true },
         ] },
         check(pick('dia-c2', ['Como se diz “20 de abril”? O dia 20 tem nome próprio: はつか.', 'How do you say “April 20”? The 20th has its own name: はつか.'], ['しがつ はつか', 'はつか しがつ', 'よんがつ はつか'], 'Primeiro o mês, e abril é しがつ.', { spoken: { japanese: 'しがつ はつか' } })),
         part('Do dia 1 ao dia 10'),
@@ -1107,9 +1107,9 @@ export const level1: PathLevel = {
         ),
         walk(
           line('がっこうで ともだちと にほんごを べんきょうします。', 'gakkou de tomodachi to nihongo o benkyou shimasu', ['Na escola, estudo japonês com um amigo.', 'At school, I study Japanese with a friend.']),
-          stop('place', 'で', 'onde se faz', 'がっこうで', 'na escola', 'O palco da ação.'),
-          stop('place', 'と', 'com quem', 'ともだちと', 'com um amigo', 'Quem está junto.'),
-          stop('object', 'を', 'o que se estuda', 'にほんごを', 'japonês', 'O que recebe a ação.'),
+          stop('place', 'で', 'onde', 'がっこうで', 'na escola', 'O palco da ação.'),
+          stop('place', 'と', 'quem', 'ともだちと', 'com um amigo', 'Quem está junto.'),
+          stop('object', 'を', 'o quê', 'にほんごを', 'japonês', 'O que recebe a ação.'),
           arrival('べんきょうします', 'estudo', 'Três placas, uma chegada. Você já lê uma frase assim.'),
         ),
         part('Qual placa eu uso?'),

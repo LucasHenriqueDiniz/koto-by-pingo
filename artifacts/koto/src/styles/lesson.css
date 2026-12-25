@@ -37,7 +37,7 @@
   .pl-walk-text { min-height: 3em; font-size: 16.5px; line-height: 1.5; text-wrap: pretty; }
   /* A phone: the longer the sentence, the smaller its letters, and a line breaks only between words. */
   @container (max-width: 340px) {
-    .pl-walk-words { font-size: clamp(12px, 87cqw / var(--letters), 20px); }
+    .pl-walk-words { font-size: clamp(11.5px, 86cqw / var(--letters), 20px); }
     .pl-walk-sign { min-width: 50px; padding-inline: 3px; }
     .pl-walk-sign small { max-width: 66px; font-size: 12px; }
     .pl-walk-scene ol { column-gap: 0; padding-inline: 0; }
