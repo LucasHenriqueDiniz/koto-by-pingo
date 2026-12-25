@@ -64,6 +64,7 @@ const DRILL_ROUTES = [
   /^\/vocabulario\/treinar/,
   /^\/vocabulario\/jlpt\/[^/]+\/estudar/,
   /^\/trilha\/nivelamento/,
+  /^\/trilha\/cartinha/,
   // A step of the path: a lesson with its quiz, or a kana practice.
   /^\/trilha\/[^/]+\/[^/]+/,
 ];

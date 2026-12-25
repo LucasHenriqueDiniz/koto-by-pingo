@@ -28,8 +28,8 @@ export function PrivacyPage() {
 
       <EditorialSection title="2. Progresso salvo no seu navegador">
         <p>
-          As tentativas de kana, kanji e vocabulário, os resultados de simulados e as suas preferências são
-          gravados no armazenamento local do navegador (localStorage), sob chaves com o prefixo{' '}
+          As tentativas de kana, kanji e vocabulário, as notas das aulas da trilha e os dias em que elas voltam
+          para revisão, os resultados de simulados e as suas preferências são gravados no armazenamento local do navegador (localStorage), sob chaves com o prefixo{' '}
           <code>koto:</code>. Sem login, esses dados não
           saem do seu dispositivo.
         </p>

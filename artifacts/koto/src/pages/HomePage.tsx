@@ -1,5 +1,6 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'wouter';
+import { LetterCard } from '@/components/home/LetterCard';
 import { ResumeStage } from '@/components/home/ResumeStage';
 import { Sheet, Surface, Tag, type Tint } from '@/components/kit';
 import { KanaSquare } from '@/components/notebook/KanaTable';
@@ -19,6 +20,7 @@ import {
   getWeeklyActivity,
   nextStepIndex,
 } from '../services/progress/progress.local';
+import { getLetter, letterSkipped, skipLetter } from '../services/review/lessons.local';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { meaningIn } from '../strings/locale';
 import type { Strings } from '../strings';
@@ -71,6 +73,10 @@ export function HomePage() {
   const marks = useKanaMarks(allKana);
   const review = getWeakKana(allKana.map(kana => kana.id), REVIEW_KANA).map(id => kanaById.get(id)!);
 
+  const [letter, setLetter] = useState(() => getLetter().length);
+  // One thing to go back to at a time: the kana wait while the letter does, and with it when it is put off.
+  const kanaToReview = letter === 0 && !letterSkipped() ? review : [];
+
   const steps = useMemo(() => outlineSteps(), []);
   const statuses = useMemo(() => getPathStepStatuses(steps.map(s => s.step)), [steps]);
   const nextIndex = nextStepIndex(steps.map(s => s.step), statuses);
@@ -97,6 +103,16 @@ export function HomePage() {
       )}
 
       <Surface on="wood" flush={!!next} last className="hm">
+        {letter > 0 && (
+          <LetterCard
+            questions={letter}
+            onSkip={() => {
+              skipLetter();
+              setLetter(0);
+            }}
+          />
+        )}
+
         <Sheet as="section" aria-labelledby="home-week" className="hm-week">
           <div className="hm-head">
             <h2 id="home-week" className="pn">{home.weekTitle}</h2>
@@ -136,14 +152,14 @@ export function HomePage() {
           </dl>
         </section>
 
-        {review.length > 0 && (
+        {kanaToReview.length > 0 && (
           <Sheet as="section" tint="blossom" tape="red" aria-labelledby="home-review" className="hm-review" data-testid="home-review">
             <div>
               <h2 id="home-review" className="pn">{home.reviewTitle}</h2>
               <p>{home.reviewText}</p>
             </div>
             <ul className="nb-table sc-paper" style={{ '--cols': REVIEW_KANA } as React.CSSProperties}>
-              {review.map(kana => (
+              {kanaToReview.map(kana => (
                 <li key={kana.id}>
                   <span className="nb-cell" data-state="weak"><KanaSquare kana={kana} mark={marks[kana.id]} /></span>
                 </li>

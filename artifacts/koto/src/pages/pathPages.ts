@@ -2,4 +2,5 @@
 export { PathPage } from './PathPage';
 export { PathLevelPage } from './PathLevelPage';
 export { PathStepPage } from './PathStepPage';
+export { LetterPage } from './LetterPage';
 export { PlacementPage } from './PlacementPage';
