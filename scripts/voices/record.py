@@ -1,6 +1,6 @@
 """Records one voice: says each text, listens to it, and says it again while it is not right. Third step (README.md).
 
-    record.py <voice> <plan.json> [--minutes 9] [--kind kana|word|sentence] [--limit N]
+    record.py <voice> <plan.json> [--minutes 9] [--kind kana|word|sentence] [--limit N] [--part 1/4]
 
 Stops at the minute it was given and goes on from there the next time. What it did is in .voices/<voice>.jsonl, a line for each
 text, and the sound of what passed, or of the best that did not, in .voices/<voice>/<id>.flac.
@@ -62,13 +62,15 @@ def main():
     options.add_argument('--minutes', type=float, default=9)
     options.add_argument('--kind')
     options.add_argument('--limit', type=int)
+    options.add_argument('--part', default='1/1', help='one text in every so many, for machines that share the work')
     options = options.parse_args()
     until = time.time() + options.minutes * 60
     log, folder = HOME / f'{options.voice}.jsonl', HOME / options.voice
     folder.mkdir(exist_ok=True)
     done = {json.loads(line)['id'] for line in log.open()} if log.exists() else set()
     todo = [item for item in json.load(open(options.plan)) if item['id'] not in done and options.kind in (None, item['kind'])]
-    todo = todo[:options.limit]
+    part, parts = map(int, options.part.split('/'))
+    todo = todo[part - 1::parts][:options.limit]
     speaker, ear = (Piper if options.voice == 'piper' else Kokoro)(options.voice), Ear()
     print(f'{len(done)} done, {len(todo)} to go; ready after {time.time() - until + options.minutes * 60:.0f}s', flush=True)
     passed = count = 0

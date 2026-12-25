@@ -1,0 +1,11 @@
+piper-tts==1.9.2
+pyopenjtalk-plus==0.4.1.post11
+transformers==5.27.1
+huggingface-hub==2.8.0
+loguru==0.8.0
+praat-parselmouth==0.4.7
+sherpa-onnx==2.0.4
+onnx==1.24.0
+onnxruntime==1.32.0
+lameenc==1.9.0
+soundfile==0.14.0
