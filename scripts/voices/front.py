@@ -73,6 +73,15 @@ def read(text):
                 place = max(1, pyopenjtalk.run_frontend(words[w - 1]['orig'])[0]['acc'] - 1)
                 for i in inside:
                     groups[i]['nucleus'] = place
+        # 親 falls after や, but 親の is flat; so are 日本の and 昨日の. Not a number (三つの), nor 次の.
+        noun = words[w - 1] if w else None
+        if word['string'] == 'の' and word['chain_flag'] == 1 and noun['pos'] == '名詞' and noun['pos_group1'] != '数' and noun['pos_group2'] != '助数詞' and noun['string'] != '次':
+            at = of_word.index(w)
+            inside = [i for i, group in enumerate(groups) if group['phrase'] == groups[at]['phrase']]
+            last = noun['mora_size'] > 1 and groups[at]['nucleus'] == at - inside[0]
+            if inside[-1] == at and (last or noun['string'] in ('日本', '昨日')):
+                for i in inside:
+                    groups[i]['nucleus'] = len(inside)
     for number in range(phrase + 1):
         where = [i for i, group in enumerate(groups) if group['phrase'] == number]
         place = FALLS.get(''.join(units[i] for i in where))

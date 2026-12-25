@@ -54,7 +54,7 @@ $py scripts/voices/record.py jm_kumo .voices/jlpt-plan.json --minutes 280 --part
 - **Texts are read from kanji**, never from kana alone, because the pitch comes from the word: 雨 falls and 飴 does not, and both are あめ.
   `kanji.json` has the kanji of what the app shows only in kana, and the few readings that OpenJTalk gets wrong, written by hand.
 - **The pitch of a phrase** is OpenJTalk's, which knows words well and their endings less well. `front.py` corrects たい, そう and ない after a
-  verb or an adjective; `accents.json` has the other phrases it gets wrong, in kana, with `'` after the last high mora (`あ'めのひに`). Read the
+  verb or an adjective, and the の that makes a noun flat (親の, 日本の); `accents.json` has the other phrases it gets wrong, in kana, with `'` after the last high mora (`あ'めのひに`). Read the
   list that `front.py` prints before recording a new text: the ear only checks that the voice did what the plan says.
 - **A text whose reading is not the one on the screen is not recorded.** `front.py` lists them.
 - **Every take is heard by two models** that do not know the text (`ear.py`): a sound passes when it is nearer to the text than to anything
