@@ -12,7 +12,6 @@ import { isPathRoute, loadPathPages } from "./pages/PathRoutes";
 import { getSettings } from "./services/settings/settings.local";
 import { pickLocale } from "./strings/locale";
 import type { Platform } from "./ports/platform";
-import "./fonts.web.css";
 import "./index.css";
 
 // The kanji of the handwriting font: a long list of slices that nothing on the first screen waits for.

@@ -1,9 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import inTheFont from './materialIcons.font.json';
 import { MATERIAL_ICONS } from './materialIcons';
 
-it('asks Google Fonts for the icons of the list, and no other', () => {
-  const css = readFileSync(new URL('../../fonts.web.css', import.meta.url), 'utf8');
-  const asked = /icon_names=([a-z0-9_,]+)/.exec(css)?.[1]?.split(',');
-  expect(asked).toEqual([...MATERIAL_ICONS].sort());
+const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
+
+it('has in the font the icons of the list, and no other', () => {
+  expect(inTheFont).toEqual([...MATERIAL_ICONS].sort());
+});
+
+it('serves the font from the site, before the styles ask for it', () => {
+  expect(read('../../../index.html')).toMatch(/<link rel="preload" href="\/fonts\/material-symbols\.woff2"/);
+  expect(read('../../../index.html')).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
 });

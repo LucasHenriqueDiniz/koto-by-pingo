@@ -14,10 +14,9 @@ import { getSettings } from './services/settings/settings.local';
 import { catalogues } from './strings';
 import { pickLocale } from './strings/locale';
 import type { Platform } from './ports/platform';
-// The icons and the kanji, bundled: the app has to open with no network. The interface font and the
+// The kanji, bundled: the app has to open with no network. The interface font, the icons and the
 // kana are in public/fonts, declared in index.css, so they are in the app already.
 import './fonts.kanji.css';
-import '@fontsource-variable/material-symbols-outlined/fill.css';
 import './index.css';
 
 // Composition root of the Android app. `vite build --mode android` starts here instead of main.tsx

@@ -1,8 +1,7 @@
 /**
  * Every icon the site draws. The type of `MaterialIcon`'s name comes from here, so an icon missing from
- * the list fails `tsc`; and `src/fonts.web.css` asks Google Fonts for these alone, which a test checks:
- * the whole Material Symbols file has 3.9 MB, and a visitor downloaded it on the first page. Look at a new
- * icon on the page: Google answers 200 to a name that does not exist, and the page shows the word.
+ * the list fails `tsc`. The font in public/fonts has these alone, which a test checks: the whole Material
+ * Symbols file has 3.9 MB. After changing the list, run `node scripts/icon-font.mjs`.
  */
 export const MATERIAL_ICONS = [
   'arrow_back',

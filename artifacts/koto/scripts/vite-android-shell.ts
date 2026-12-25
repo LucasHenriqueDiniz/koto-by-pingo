@@ -12,26 +12,17 @@ function replaceExactly(html: string, pattern: RegExp, replacement: string, coun
  *
  * - The entry is main.android.tsx, which builds the Android adapters instead of the site's.
  * - The AdSense loader goes: the app's ads are AdMob's, and the app must not load AdSense.
- * - The Google Fonts links go, because the app has to open with no network. The interface
- *   and kana fonts are self-hosted in public/fonts on both platforms; the Material Symbols come from
- *   @fontsource-variable, whose family is called "<name> Variable"; the suffix is dropped so the same
- *   styles work on both platforms.
  */
 export function androidShell(): Plugin {
   return {
     name: "android-shell",
     enforce: "pre",
-    transform(code, id) {
-      if (!/@fontsource-variable.*\.css$/.test(id)) return null;
-      return code.replace(/(font-family: '[^']+) Variable'/g, "$1'");
-    },
     transformIndexHtml: {
       order: "pre",
       handler(html) {
         let shell = html;
         shell = replaceExactly(shell, /\/src\/main\.tsx/g, "/src/main.android.tsx", 1, "entry script");
         shell = replaceExactly(shell, /\s*<script async src="https:\/\/pagead2[^>]*><\/script>/g, "", 1, "AdSense loader");
-        shell = replaceExactly(shell, /\s*<link [^>]*https:\/\/fonts\.[^>]*>/g, "", 2, "Google Fonts links");
         // A canonical or alternate link only names the site's address; every other remote src or href
         // would be fetched when the app opens.
         const remote = (shell.match(/<[^>]+(?:src|href)="https?:[^"]*"[^>]*>/g) ?? []).find(

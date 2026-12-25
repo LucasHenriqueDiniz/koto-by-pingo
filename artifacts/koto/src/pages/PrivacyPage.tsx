@@ -20,8 +20,7 @@ export function PrivacyPage() {
         <p>
           Você usa o Pingo Japonês sem criar conta. Nesse caso, o seu progresso de estudo fica só no seu
           navegador. Se você decidir entrar com uma conta, pode enviar uma cópia do progresso para os nossos
-          servidores. O site é hospedado na Cloudflare, carrega fontes do Google e pode exibir anúncios do
-          Google AdSense. Cada um desses serviços está descrito abaixo. O responsável pelos dados desta política
+          servidores. O site é hospedado na Cloudflare e pode exibir anúncios do Google AdSense. Cada um desses serviços está descrito abaixo. O responsável pelos dados desta política
           (o controlador, na LGPD) é Lucas Henrique Diniz Ostroski, que mantém o site.
         </p>
       </EditorialSection>
@@ -68,9 +67,9 @@ export function PrivacyPage() {
           <ExternalLink href="https://www.cloudflare.com/privacypolicy/">política de privacidade da Cloudflare</ExternalLink>.
         </p>
         <p>
-          As fontes e os ícones vêm do Google Fonts, e os traços dos caracteres nas páginas "Aprender" vêm do
-          projeto KanjiVG pela CDN jsDelivr. Ao carregar esses arquivos, o seu navegador envia o endereço IP a
-          esses serviços.
+          As fontes e os ícones são servidos pelo próprio site. Os traços dos caracteres nas páginas "Aprender"
+          vêm do projeto KanjiVG pela CDN jsDelivr. Ao carregar esses arquivos, o seu navegador envia o endereço
+          IP a esse serviço.
         </p>
       </EditorialSection>
 
