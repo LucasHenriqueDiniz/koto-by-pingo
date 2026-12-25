@@ -41,8 +41,8 @@ export function createRecordedSpeech({
   let player: Player | null = null;
   /** Lets go of the recording being played, and tells who asked for it. */
   let endLast = () => {};
-  /** The text the device is reading, if it is. */
-  let onDevice: Spoken | null = null;
+  /** Stands for what the device is reading, if it is. */
+  let onDevice: symbol | null = null;
 
   function hush() {
     endLast();
@@ -110,14 +110,15 @@ export function createRecordedSpeech({
     const askDevice = () => {
       if (!device.isAvailable()) return askOthers();
       let failed = false;
-      onDevice = line;
+      const mine = Symbol(line.say);
+      onDevice = mine;
       device.speak(line, rate, {
         onStart: start,
         onUnavailable: () => {
           failed = true;
         },
         onEnd: () => {
-          if (onDevice === line) onDevice = null;
+          if (onDevice === mine) onDevice = null;
           if (failed) askOthers();
           else callbacks.onEnd?.();
         },

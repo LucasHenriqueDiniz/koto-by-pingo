@@ -168,4 +168,18 @@ describe('the voices of the site', () => {
     expect(second).toEqual(['start', 'end']);
     expect(third).toEqual(['start']);
   });
+
+  it('stops the device for a recording also after the same text was asked for twice', () => {
+    const chosen = { voice: 'device' as VoiceId | 'device' };
+    const device = new FakeDevice(true);
+    const player = new FakePlayer();
+    const speech = createRecordedSpeech({ device, chosen: () => chosen.voice, voices: ['hana'], gaps: {}, base: '', createPlayer: () => player as unknown as Player, isOnline: () => true });
+    speech.speak(RAIN, 1);
+    const old = device.last;
+    speech.speak(RAIN, 1);
+    old.onEnd!();
+    chosen.voice = 'hana';
+    speech.speak(RAIN, 1);
+    expect(device.stop).toHaveBeenCalledTimes(1);
+  });
 });
