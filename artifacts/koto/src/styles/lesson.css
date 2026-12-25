@@ -20,6 +20,7 @@
   .pl-walk-scene [data-role='subject'] { --sign: #ffa195; }
   .pl-walk-scene [data-role='object'] { --sign: #a3cbff; }
   .pl-walk-scene [data-role='place'] { --sign: #a9e0b1; }
+  .pl-walk-scene [data-role='time'] { --sign: #fffdf6; }
   .pl-walk-scene [data-role='door'] { --sign: #dac5ff; }
   .pl-walk-scene [data-role='shortcut'] { --sign: #ffe9c4; }
   .pl-walk-scene [data-role='hidden'] { --sign: #ffffff8c; }
@@ -36,7 +37,8 @@
   .pl-walk-text { min-height: 3em; font-size: 16.5px; line-height: 1.5; text-wrap: pretty; }
   @container (max-width: 300px) {
     .pl-walk-words { font-size: 17px; }
-    .pl-walk-sign { min-width: 50px; padding-inline: 5px; }
+    .pl-walk-sign { min-width: 50px; padding-inline: 4px; }
+    .pl-walk-sign small { max-width: 64px; font-size: 12.5px; }
     .pl-walk-scene [data-role='arrival'] .pl-walk-sign, .pl-walk-scene svg { width: 70px; }
     .pl-walk-scene ol { gap: 1px; padding-inline: 1px; }
     .pl-walk-scene button { padding: 0 1px; }

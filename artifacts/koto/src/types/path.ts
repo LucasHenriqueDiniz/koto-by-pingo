@@ -37,9 +37,9 @@ export type LessonBlock =
 
 /** A word of a sentence drawn as a walk: the particle is the sign over it, the predicate is the arrival. */
 export interface WalkStop {
-  /** The colour of the sign. `hidden` is what nobody says; `shortcut` a clause before a noun; `door` a condition. */
-  role: 'topic' | 'subject' | 'object' | 'place' | 'hidden' | 'shortcut' | 'door' | 'arrival';
-  /** What is written on the sign, which ends `words`. The arrival has none. */
+  /** The colour of the sign. `hidden` is what nobody says; `time` a word that takes no sign; `shortcut` a clause before a noun; `door` a condition. */
+  role: 'topic' | 'subject' | 'object' | 'place' | 'time' | 'hidden' | 'shortcut' | 'door' | 'arrival';
+  /** What is written on the sign, which ends `words`. The arrival, a short cut and a word of time have none. */
   sign?: string;
   /** What the word does in the sentence, in two or three words. The arrival and the hidden one have theirs. */
   label?: string;

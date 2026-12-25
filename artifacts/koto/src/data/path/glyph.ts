@@ -5,6 +5,7 @@ import { allKana } from '../kana';
 const GLYPHS: Record<string, string> = {
   'como-se-escreve': '字',
   'primeiras-palavras': 'はい',
+  'frase-antes-do-nome': 'かったほん',
   'grupos-de-verbos': 'る',
   'forma-potencial': 'られる',
   'forma-passiva': 'られる',
@@ -21,7 +22,7 @@ const GLYPHS: Record<string, string> = {
 
 /** Four characters or more go in two lines of the square, and the space says where: a word is never cut in the middle. */
 const IN_TWO_LINES = new Map(
-  ['させ られる', 'て います', 'ま しょう', 'て あげる', 'て しまう', 'ように なる', 'ことに する', 'おかげ で', 'に ついて', 'て ほしい', 'かわり に', 'わけが ない', 'おそれ がある', 'だけで なく', 'に とって', 'に しては', 'を とわず', 'に つれて', 'に おいて', 'が さいご', 'までも ない', 'とは いえ', 'てやま ない', 'の きわみ', 'と あって', 'にも まして', 'きらい がある', 'を もって', 'しまつ だ'].map(lines => [lines.replace(' ', ''), lines.split(' ')]),
+  ['かった ほん', 'させ られる', 'て います', 'ま しょう', 'て あげる', 'て しまう', 'ように なる', 'ことに する', 'おかげ で', 'に ついて', 'て ほしい', 'かわり に', 'わけが ない', 'おそれ がある', 'だけで なく', 'に とって', 'に しては', 'を とわず', 'に つれて', 'に おいて', 'が さいご', 'までも ない', 'とは いえ', 'てやま ない', 'の きわみ', 'と あって', 'にも まして', 'きらい がある', 'を もって', 'しまつ だ'].map(lines => [lines.replace(' ', ''), lines.split(' ')]),
 );
 
 const characterOf = new Map(allKana.map(kana => [kana.id, kana.character]));

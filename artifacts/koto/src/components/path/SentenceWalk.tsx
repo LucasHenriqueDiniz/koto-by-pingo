@@ -67,7 +67,9 @@ export function SentenceWalk({ sentence, stops }: { sentence: PathExample; stops
             <li key={i} data-role={step.role}>
               <button type="button" aria-pressed={at === i} onClick={() => { stop(); speech.stop(); setAt(i); }}>
                 <span className="pl-walk-sign">
-                  {step.role === 'arrival' ? <Gate /> : <b lang="ja">{step.role === 'shortcut' ? '→' : step.sign}</b>}
+                  {step.role === 'arrival' && <Gate />}
+                  {step.role === 'shortcut' && <b aria-hidden="true">→</b>}
+                  {step.sign && <b lang="ja">{step.sign}</b>}
                   <small>{step.label ?? (step.role === 'arrival' ? t.arrival : t.hidden)}</small>
                 </span>
                 <span lang="ja" className="pl-walk-words"><Words words={step.words} sign={step.sign} /></span>
