@@ -140,6 +140,9 @@ export function PathStepPage() {
                         </a>
                         <p className="text-[15.5px] text-(--color-text-secondary)">{link.about}</p>
                         <p className="text-pretty">{link.what}</p>
+                        {link.subtitles && (
+                          <p className="text-[15.5px] text-pretty text-(--color-text-secondary)">{link.subtitles}</p>
+                        )}
                         {link.transcript && (
                           <a href={link.transcript} target="_blank" rel="noopener noreferrer" className="pg-link">
                             {t.step.transcript}
