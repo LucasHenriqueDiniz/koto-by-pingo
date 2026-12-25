@@ -38,6 +38,7 @@
     .pl-walk-words { font-size: 17px; }
     .pl-walk-sign { min-width: 50px; padding-inline: 5px; }
     .pl-walk-scene [data-role='arrival'] .pl-walk-sign, .pl-walk-scene svg { width: 70px; }
+    .pl-walk-scene ol { gap: 1px; padding-inline: 1px; }
     .pl-walk-scene button { padding: 0 1px; }
   }
 
@@ -65,7 +66,7 @@
   .pl-numbers button { display: grid; justify-items: center; width: 100%; padding: 7px 4px 8px; border: 2px solid var(--sc-ink); border-radius: 12px; background: var(--pg-ice); line-height: 1.25; cursor: pointer; }
   .pl-numbers button:hover { background: #ffe48a; color: #141829; }
   .pl-numbers b { font-size: 23px; }
-  .pl-numbers span { font-size: 19px; }
+  .pl-numbers span { font-size: 17.5px; letter-spacing: -0.02em; white-space: nowrap; }
   .pl-numbers small { font-size: 14px; }
   .pl-numbers [data-odd] { background: #ffc9c4; color: #141829; }
 
