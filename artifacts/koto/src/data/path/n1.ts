@@ -35,11 +35,11 @@ export const n1: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'As três formas contam que uma coisa aconteceu logo depois da outra, quase ao mesmo tempo: “assim que”, “mal… e já”. Todas vêm depois do verbo na forma do dicionário, e todas contam algo que já aconteceu: a segunda parte nunca é um plano, um pedido ou uma ordem. Na conversa, o mais comum é た とたん(に).',
+          text: 'As três formas contam que uma coisa aconteceu logo depois da outra, quase ao mesmo tempo: “assim que”, “mal… e já”. Vêm depois do verbo na forma do dicionário (o が はやいか também aceita a forma た), e todas contam algo que já aconteceu: a segunda parte nunca é um plano, um pedido ou uma ordem. Na conversa, o mais comum é a forma た + とたん(に), com o mesmo sentido.',
         },
         {
           kind: 'paragraph',
-          text: 'なり aparece na escrita e também quando alguém narra um fato. Quem faz as duas ações costuma ser a mesma pessoa, e quase sempre é outra pessoa, não quem fala. A segunda ação muitas vezes surpreende: かおを みるなり、なきだした. Por isso, なり não serve para o que você mesmo pretende fazer.',
+          text: 'なり aparece na escrita e também quando alguém narra um fato. As duas ações costumam ser da mesma pessoa, e essa pessoa quase nunca é quem está falando. A segunda ação muitas vezes surpreende: かおを みるなり、なきだした. Por isso, なり não serve para o que você mesmo pretende fazer.',
         },
         {
           kind: 'paragraph',
@@ -49,7 +49,7 @@ export const n1: PathLevel = {
           kind: 'table',
           head: ['Forma', 'Registro', 'Observação'],
           rows: [
-            ['verbo + なり', 'escrita e narração', 'mesmo sujeito, em geral outra pessoa'],
+            ['verbo + なり', 'escrita e narração', 'a mesma pessoa faz as duas ações, e raramente é quem fala'],
             ['verbo + やいなや', 'escrita formal', 'os sujeitos podem ser diferentes'],
             ['verbo + が はやいか', 'escrita', 'realça a pressa; aceita a forma た'],
           ],
@@ -808,7 +808,7 @@ export const n1: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'に ひきかえ põe duas coisas lado a lado para contrastar, quase sempre com uma avaliação: uma é boa, a outra não. Vem depois de substantivo; com verbo ou adjetivo, use の antes: adjetivo em な e substantivo no fim da oração ficam なのに ひきかえ. É um pouco formal.',
+          text: 'に ひきかえ põe duas coisas lado a lado para contrastar, quase sempre com uma avaliação: uma é boa, a outra não. Vem direto depois de um substantivo. Depois de um verbo ou de um adjetivo em い, entra の: のに ひきかえ. Depois de um adjetivo em な, entra なの: なのに ひきかえ. É um pouco formal.',
         },
         {
           kind: 'paragraph',
@@ -1180,7 +1180,7 @@ export const n1: PathLevel = {
     {
       kind: 'lesson',
       id: 'yogi-naku',
-      title: { 'pt-BR': 'をよぎなくされる e をもって: forçado pelas circunstâncias, por meio de, a partir de', en: 'をよぎなくされる and をもって: forced by circumstances, by means of, as of' },
+      title: { 'pt-BR': 'をよぎなくされる e をもって: forçado pelas circunstâncias, por meio de, o último dia', en: 'をよぎなくされる and をもって: forced by circumstances, by means of, the last day' },
       summary: {
         'pt-BR': 'Com a chuva forte, o jogo teve de ser cancelado; uma doença o obrigou a se aposentar; o resultado sai por escrito; hoje é o último dia da loja.',
         en: 'The heavy rain forced the game to be cancelled; an illness forced him to retire; results will be sent in writing; the shop closes as of today.',
@@ -1188,7 +1188,7 @@ export const n1: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'を よぎなく される diz que alguém foi forçado pelas circunstâncias a fazer algo que não queria. Vem depois de um substantivo de ação, como ちゅうし, へんこう, ひなん ou いんたい: しあいは ちゅうしを よぎなく された. É da escrita e das notícias; você vai lê-la muito mais do que dizê-la.',
+          text: 'を よぎなく される diz que alguém foi forçado pelas circunstâncias a fazer algo que não queria. Vem depois de um substantivo de ação, como ちゅうし (cancelamento), へんこう (mudança), ひなん (evacuação) ou いんたい (aposentadoria): しあいは ちゅうしを よぎなく された. É da escrita e das notícias; você vai lê-la muito mais do que dizê-la.',
         },
         {
           kind: 'paragraph',
@@ -1205,7 +1205,7 @@ export const n1: PathLevel = {
             ['substantivo + を よぎなく される', 'ser forçado a', 'ちゅうしを よぎなく された'],
             ['substantivo + を よぎなく させる', 'forçar alguém a', 'いんたいを よぎなく させた'],
             ['substantivo + を もって (meio)', 'por meio de, com', 'しょめんを もって'],
-            ['substantivo + を もって (limite)', 'a partir de, com (isto)', 'ほんじつを もって'],
+            ['substantivo + を もって (limite)', 'até (esta data, a última), com (isto)', 'ほんじつを もって'],
           ],
         },
         {
