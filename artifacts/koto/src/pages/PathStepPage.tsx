@@ -197,7 +197,7 @@ function LevelIndex({ level, place, currentId, revision }: { level: PathLevel; p
         {level.steps.map((step, i) => (
           <li key={step.id}>
             <Link href={stepHref(level.id, step.id)} aria-current={step.id === currentId ? 'page' : undefined}>
-              <span className="font-hand text-pg-red-ink">{level.badge}.{i + 1}</span>
+              <span className="font-hand text-pg-red-ink whitespace-nowrap">{level.badge}.{i + 1}</span>
               <span><StepTitle text={step.title[locale]} /></span>
               {statuses[step.id]?.done && <><Stamp className="w-7 h-auto" /><span className="sr-only">{t.status.done}</span></>}
             </Link>

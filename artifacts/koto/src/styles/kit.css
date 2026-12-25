@@ -454,6 +454,7 @@
     .k-level-index { display: grid; gap: 12px; padding: 12px !important; }
     .k-level-index .k-postcard-view { height: 104px; }
     .k-level-index h2 { padding: 0 4px; font-size: 21px; }
+    .k-level-index .nb-index a { grid-template-columns: 54px minmax(0, 1fr) auto; }
     .k-level-index .nb-index { max-height: calc(100vh - var(--app-header-h) - 270px); }
     .k-samples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .k-pingo-sample { grid-template-columns: 240px 260px minmax(0, 1fr); gap: 40px; }
