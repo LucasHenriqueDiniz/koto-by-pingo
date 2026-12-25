@@ -74,7 +74,8 @@ class Kokoro:
         for part, weights in torch.load(MODELS / 'kokoro.pth', map_location='cpu', weights_only=True).items():
             # It loads without a word of complaint when a name does not match, and then speaks nonsense.
             lost = getattr(self.model, part).load_state_dict({k.removeprefix('module.'): v for k, v in weights.items()}, strict=False)
-            assert not [k for k in (*lost.missing_keys, *lost.unexpected_keys) if not k.endswith('position_ids')], (part, lost)
+            # Its instance norms have no weights in the file, and stay at 1 and 0: that is how kokoro declares them.
+            assert not lost.unexpected_keys and all('.norm' in k for k in lost.missing_keys), (part, lost)
 
     def takes(self, item):
         if len(item['morae']) > 5:
