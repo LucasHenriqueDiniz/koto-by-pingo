@@ -99,7 +99,7 @@ def main():
     until = time.time() + options.minutes * 60
     log, folder = HOME / f'{options.voice}.jsonl', HOME / options.voice
     folder.mkdir(exist_ok=True)
-    done = {json.loads(line)['id'] for line in log.open()} if log.exists() else set()
+    done = {json.loads(line)['id'] for line in log.open()} if log.exists() and not options.again else set()
     todo = [item for item in json.load(open(options.plan)) if item['id'] not in done and options.kind in (None, item['kind'])]
     if options.again:
         failed = json.loads((HOME.parent / 'scripts/voices/failed.json').read_text())

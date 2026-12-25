@@ -37,6 +37,7 @@ $py scripts/voices/front.py .voices/lessons.json .voices/lessons-plan.json   # t
 $py scripts/voices/record.py jf_gongitsune .voices/lessons-plan.json         # says, listens, says again; goes on from where it stopped
 $py scripts/voices/record.py jf_tebukuro .voices/lessons-plan.json           # and piper, and jm_kumo
 $py scripts/voices/pack.py                                                # mp3 files, the list for R2, and what failed
+$py scripts/voices/record.py jm_kumo .voices/lessons-plan.json --again       # optional: another chance for what failed, then pack.py
 ```
 
 - **Texts are read from kanji**, never from kana alone, because the pitch comes from the word: 雨 falls and 飴 does not, and both are あめ.
@@ -45,6 +46,8 @@ $py scripts/voices/pack.py                                                # mp3 
 - **Every take is heard by two models** that do not know the text (`ear.py`): a sound passes when it is nearer to the text than to anything
   it could be taken for (おばさん and おばあさん, きて and きって, か and が), and when its pitch, measured by Praat, falls where the word falls
   and nowhere else.
+- **A word alone keeps an even time.** ゆき said slowly is ゆうき, so the length of each mora has limits in both programs (`pace`, `steady`),
+  and a take that is too long or too short for its number of morae does not pass.
 - **What does not pass has no file.** It is in `failed.json`, with the reason, and in the app's `data/voiceGaps.json`: there the voice of
   the device reads. No person has listened to the set; a Japanese speaker who does is worth more than all of this.
 
