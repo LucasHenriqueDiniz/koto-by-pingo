@@ -40,7 +40,7 @@ function ExampleRow({ example }: { example: PathExample }) {
 function Changed({ word, other }: { word: string; other: string }) {
   let same = 0;
   while (same < word.length && word[same] === other[same]) same++;
-  return <span lang="ja">{word.slice(0, same)}<mark>{word.slice(same)}</mark></span>;
+  return <span lang="ja">{word.slice(0, same)}{same < word.length && <mark>{word.slice(same)}</mark>}</span>;
 }
 
 function NumberKey({ label, japanese, romaji, written = japanese, odd }: { label: string; japanese: string; romaji: string; written?: string; odd?: boolean }) {
