@@ -236,7 +236,7 @@
   .k-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; padding: 11px 8px 13px 13px; font-size: 15.5px; line-height: 1.2; }
   @media (max-width: 479px) {
     .k-numbers[data-count='3'] { gap: 9px; }
-    .k-numbers[data-count='3'] > div { padding-inline: 9px 4px; font-size: clamp(12.5px, 3.75vw, 15.5px); }
+    .k-numbers[data-count='3'] > div { padding-inline: 7px 3px; font-size: clamp(12.5px, 3.55vw, 15.5px); }
   }
   .k-numbers dt { font-weight: 700; }
   .k-numbers dt > span { display: block; margin-top: 2px; font-weight: 500; }
