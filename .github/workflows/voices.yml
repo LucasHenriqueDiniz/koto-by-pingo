@@ -27,7 +27,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --filter @workspace/koto...
       - run: |
           mkdir -p .voices
-          pip install -q pyopenjtalk-plus==0.4.1.post11
+          pip install -q pyopenjtalk-plus==0.4.1.post11 onnxruntime==1.32.0  # The second picks between なに and なん.
           node scripts/voices/texts.mjs lessons .voices/lessons.json
           python scripts/voices/front.py .voices/lessons.json .voices/lessons-plan.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

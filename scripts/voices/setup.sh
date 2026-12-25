@@ -8,7 +8,7 @@ export TMPDIR="$PWD/tmp" PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
 [ -x venv/bin/python ] || python3 -m venv venv
 venv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
 venv/bin/pip install -q -r "$here/requirements.txt"
-venv/bin/pip install -q --no-deps kokoro==0.9.4
+venv/bin/pip install -q --no-deps --ignore-requires-python kokoro==0.9.4
 while read -r sum file from; do
   [ -s "models/$file" ] && continue
   mkdir -p "$(dirname "models/$file")"

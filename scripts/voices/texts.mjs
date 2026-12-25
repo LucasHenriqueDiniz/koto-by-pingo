@@ -62,11 +62,11 @@ await lessons();
 if (set === 'jlpt') {
   const inLessons = new Set(lines.keys());
   const { JLPT_LISTS, loadJlptList } = await load('data/jlptLists.ts');
-  const { kanjiReading } = await load('utils/jlpt.ts');
+  const { kanjiSpoken } = await load('utils/jlpt.ts');
   for (const { level } of JLPT_LISTS) {
     const list = await loadJlptList(level);
     for (const word of list.words) add(level, 'word', word.kana, word.written);
-    for (const item of list.kanji) add(level, 'kanji', kanjiReading(item));
+    for (const { say, written } of list.kanji.map(kanjiSpoken)) add(level, 'kanji', say, written);
   }
   for (const id of inLessons) lines.delete(id);
 }

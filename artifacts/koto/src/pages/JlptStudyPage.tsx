@@ -16,10 +16,12 @@ import { useSpeak } from '../hooks/useSpeak';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
 import { meaningIn, type Locale } from '../strings/locale';
+import { kanjiSpoken } from '../utils/jlpt';
 import { shuffle } from '../utils/scoring';
 import { INTERVAL_DAYS, answerCard, boxCounts, dateKey, deckStats, dueCards, newCard, unseenCards, type ReviewCard } from '../services/review/leitner';
 import { getReviewCards, kanjiCardId, saveReviewCards, wordCardId } from '../services/review/review.local';
 import { saveSession } from '../services/progress/progress.local';
+import type { Spoken } from '../services/voice/voiceFile';
 import type { JlptListData } from '../types/jlpt';
 
 type Deck = 'words' | 'kanji';
@@ -34,7 +36,7 @@ interface StudyItem {
   romaji?: string;
   meaning: string;
   /** What the speaker reads aloud. */
-  speak: string;
+  speak: Spoken;
 }
 
 type Phase =
@@ -51,7 +53,7 @@ function itemsFor(data: JlptListData, deck: Deck, locale: Locale): StudyItem[] {
       reading: word.written === word.kana ? '' : word.kana,
       romaji: word.romaji,
       meaning: meaningIn(word, locale),
-      speak: word.kana,
+      speak: { say: word.kana, written: word.written, recorded: false },
     }));
   }
   return data.kanji.map(item => ({
@@ -59,7 +61,7 @@ function itemsFor(data: JlptListData, deck: Deck, locale: Locale): StudyItem[] {
     front: item.character,
     reading: [item.onyomi.join('、'), item.kunyomi.join('、')].filter(Boolean).join(' · '),
     meaning: meaningIn(item, locale),
-    speak: item.kunyomi[0]?.replace(/[（）().-]/g, '') ?? item.onyomi[0] ?? item.character,
+    speak: { ...kanjiSpoken(item), recorded: false },
   }));
 }
 
@@ -73,12 +75,12 @@ function optionsFor(item: StudyItem, pool: StudyItem[]): string[] {
   return shuffle([item.meaning, ...others]);
 }
 
-function SpeakButton({ text, label }: { text: string; label: string }) {
+function SpeakButton({ line, label }: { line: Spoken; label: string }) {
   const speak = useSpeak();
   return (
     <button
       type="button"
-      onClick={() => speak({ say: text, recorded: false }, 0.85)}
+      onClick={() => speak(line, 0.85)}
       className="pg-key"
       aria-label={label}
     >
@@ -99,7 +101,7 @@ function CardFace({ item }: { item: StudyItem }) {
         {item.reading && <p lang="ja" className="sr-only">{item.reading}</p>}
         <p className="text-[28px] lg:text-[38px] font-black leading-tight text-balance">{item.meaning}</p>
         {item.romaji && <p className="font-hand text-[24px] text-(--color-text-secondary)">{item.romaji}</p>}
-        <SpeakButton text={item.speak} label={t.listen(item.front)} />
+        <SpeakButton line={item.speak} label={t.listen(item.front)} />
       </div>
     </div>
   );
@@ -255,7 +257,7 @@ function QuizRound({
             />
             {selected !== null && (
               <div className="flex items-center gap-2">
-                <SpeakButton text={item.speak} label={t.listen(item.front)} />
+                <SpeakButton line={item.speak} label={t.listen(item.front)} />
                 {item.reading && <span lang="ja" className="font-japanese text-xl">{item.reading}</span>}
                 {item.romaji && <span className="font-hand text-[21px] text-(--color-text-secondary)">{item.romaji}</span>}
               </div>
