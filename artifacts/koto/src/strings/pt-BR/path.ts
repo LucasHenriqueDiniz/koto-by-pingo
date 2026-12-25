@@ -115,6 +115,23 @@ export const path = {
     tryAgain: 'Quase. Tente outra.',
     clock: (time: string) => `Relógio marcando ${time}`,
   },
+  /** Pingo's letter: questions about lessons passed days ago. */
+  letter: {
+    seoTitle: 'Você ainda lembra?',
+    seoDescription: 'Até três perguntas por dia sobre as aulas que você já fez na trilha de japonês.',
+    title: 'Você ainda lembra?',
+    lead: 'Perguntas de aulas que você já fez.',
+    from: 'Da aula:',
+    seeLesson: 'Rever esta aula',
+    result: (right: number, total: number) => `${right} de ${total} na memória`,
+    /** Over the list of the lessons and their days. */
+    backOn: 'Quando cada uma volta:',
+    inDays: (days: number) => (days === 1 ? 'amanhã' : `em ${days} dias`),
+    kept: 'Suas aulas continuam feitas, com a mesma nota.',
+    nothing: 'Nada para rever agora',
+    nothingText: 'Quando uma aula voltar, a cartinha aparece no seu início.',
+    home: 'Voltar ao início',
+  },
   quiz: {
     heading: 'Teste rápido',
     intro: (count: number, pass: number) => `${count} perguntas. Acerte ${pass}% ou mais para concluir o passo.`,

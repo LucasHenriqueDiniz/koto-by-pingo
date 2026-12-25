@@ -18,6 +18,7 @@
 | `kana_handwriting` | `Record<kanaId, string[]>`: the learner's own last writing of a kana, an SVG path per stroke on KanjiVG's 109 × 109 square. Decoration of the kana tables: no metric reads it. Read and written by `services/progress/handwriting.local.ts` only. Not synced to the account |
 | `remote_sync` | the id of the user whose account this browser last sent a copy to. `true` in browsers that sent one before December 2026: nobody knows to which account |
 | `review_cards` | `Record<cardId, ReviewCard>`: spaced review of the JLPT lists (`services/review/`). Ids are `w:<level>:<word id>` (a few JMdict entries are on two levels) and `k:<kanji>`; a card is `{ box, due, seen, lapses }`, `due` a local `YYYY-MM-DD`. Not synced to the account |
+| `lesson_review` | `LessonReviews`: `{ cards: Record<stepId, ReviewCard>, day?: { date, answered, skipped } }`, the lessons of the path that come back days later (`services/review/lessons.ts`), and what was done with today's letter. A passed lesson with no card gets one the next time the home is opened, at most three due on a day. Not synced to the account, as `path_progress` |
 | `path_progress` | `Record<stepId, PathStepRecord>`: best quiz score, first completion and tested-out flag per step of the path (`/trilha`). Kana steps store nothing here unless tested out; their state comes from `kana_progress`. Not synced to the account |
 
 Writing progress:

@@ -13,6 +13,13 @@ export const app = {
     stepKana: 'Os kana deste passo',
     /** Beside a lesson: the two steps that come next. */
     upNext: 'Depois deste',
+    /** Pingo's letter: the lessons that come back days later. */
+    letter: {
+      title: 'Você ainda lembra?',
+      text: (questions: number) => (questions === 1 ? '1 pergunta de uma aula que você já fez.' : `${questions} perguntas de aulas que você já fez.`),
+      open: 'Abrir a cartinha',
+      skip: 'Hoje não',
+    },
     reviewTitle: 'Para revisar',
     reviewText: 'Os kana que você mais errou.',
     review: 'Revisar',

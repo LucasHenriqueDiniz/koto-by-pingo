@@ -36,6 +36,8 @@ export const KEYS = {
 
 /** The JLPT lists' cards, kept by services/review/review.local.ts. A kanji's id starts with `k:`. */
 export const REVIEW_CARDS_KEY = 'review_cards';
+/** When each lesson of the path comes back, kept by services/review/lessons.local.ts. */
+export const LESSON_REVIEW_KEY = 'lesson_review';
 
 interface Limits {
   /** Attempts listed one by one in each of the kana, kanji and vocabulary histories. */

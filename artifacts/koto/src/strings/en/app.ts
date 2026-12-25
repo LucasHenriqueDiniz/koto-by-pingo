@@ -12,6 +12,12 @@ export const app: typeof source = {
     stepKana: 'The kana of this step',
     /** Beside a lesson: the two steps that come next. */
     upNext: 'After this one',
+    letter: {
+      title: 'Do you still remember?',
+      text: questions => (questions === 1 ? '1 question from a lesson you have done.' : `${questions} questions from lessons you have done.`),
+      open: 'Open the letter',
+      skip: 'Not today',
+    },
     reviewTitle: 'To review',
     reviewText: 'The kana you missed the most.',
     review: 'Review',
