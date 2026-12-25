@@ -1,27 +1,13 @@
-import type { ExternalLink, PathLevel } from '../../types/path';
+import type { PathLevel } from '../../types/path';
 // .ts extensions let the content check import this file under plain Node.
 import { sameInEveryLocale as ja } from '../../strings/locale.ts';
+import { cureDolly, nhk } from './furtherReading.ts';
 
 /**
  * Level 1: first words, the noun sentence and the basic particles. Examples are in kana with a space
  * between phrases, the way children's books and beginner textbooks write before kanji come in.
  * Romaji spells particles as they are read: は wa, を o, へ e.
  */
-
-/**
- * Optional deeper study; links only, nothing copied (neither the videos nor the transcript have a licence).
- * The transcript is a fan's; the channel is Cure Dolly's own.
- */
-const CURE_DOLLY: ExternalLink[] = [
-  {
-    href: 'https://kellenok.github.io/cure-script/',
-    label: 'Cure Dolly: a gramática japonesa explicada do zero (transcrição das aulas, feita por fãs, em inglês)',
-  },
-  {
-    href: 'https://www.youtube.com/channel/UCkdmU8hGK4Fg3LghTVtKltQ',
-    label: 'Organic Japanese with Cure Dolly: o canal oficial, com as aulas em vídeo (em inglês)',
-  },
-];
 
 export const level1: PathLevel = {
   id: 'nivel-1',
@@ -136,7 +122,6 @@ export const level1: PathLevel = {
           explanation: 'いいえ é “não”; はい é “sim”. Cuidado para não confundir com いい (bom).',
         },
       ],
-      furtherReading: CURE_DOLLY,
     },
     // ---------------------------------------------------------------- 2
     {
@@ -233,7 +218,10 @@ export const level1: PathLevel = {
           explanation: 'です é o “é / sou” educado. Quem marca o tópico é は, e quem faz a pergunta é か, da próxima lição.',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(2, 'Apresentar-se com です, e por que わたしは quase sempre some da frase.'),
+        cureDolly(3, 'Por que は é “quanto a…” e não “é”. Ela usa だ, a forma informal de です.'),
+      ],
     },
     // ---------------------------------------------------------------- 3
     {
@@ -328,7 +316,9 @@ export const level1: PathLevel = {
           explanation: 'です e depois か: にほんじんですか (é japonês?).',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(1, 'A pergunta com か, em “onde fica?”. A palavra どこ (onde) é da nossa próxima lição.'),
+      ],
     },
     // ---------------------------------------------------------------- 4
     {
@@ -429,7 +419,10 @@ export const level1: PathLevel = {
           explanation: 'その (esse) vem sempre com um substantivo: その ほん. それ, そこ e どれ ficam sozinhos.',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(9, 'Perguntar o que é uma coisa com これ, それ e あれ.'),
+        cureDolly(20, 'A lógica de こ, そ, あ e ど. Pare quando chegar em こんな: o resto fica para bem mais tarde.'),
+      ],
     },
     // ---------------------------------------------------------------- 5
     {
@@ -523,7 +516,9 @@ export const level1: PathLevel = {
           explanation: 'A origem vem primeiro, ligada por の: ブラジルの コーヒー.',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(8, 'O の para apresentar alguém: ともだちの あやかさん, “minha amiga Ayaka”.'),
+      ],
     },
     // ---------------------------------------------------------------- 6
     {
@@ -615,7 +610,6 @@ export const level1: PathLevel = {
           explanation: 'も fica logo depois de quem também é: わたしも. わたしは ブラジルじんもです não existe, e com か no fim a resposta virava pergunta.',
         },
       ],
-      furtherReading: CURE_DOLLY,
     },
     // ---------------------------------------------------------------- 7
     {
@@ -724,7 +718,10 @@ export const level1: PathLevel = {
           explanation: 'O verbo fecha a frase, e as partículas mostram o papel de cada palavra antes dele.',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(4, 'Dizer o que você vai fazer, com を e a forma em ます. Os grupos de verbos ficam para o N5.'),
+        cureDolly(2, 'O que を faz e por que o “eu” some. Ela usa たべる, a forma do dicionário, no lugar de たべます.'),
+      ],
     },
     // ---------------------------------------------------------------- 8
     {
@@ -832,7 +829,10 @@ export const level1: PathLevel = {
           explanation: 'しちじ (sete horas) é um momento exato. あした, きょう e まいにち são relativos e ficam sem に.',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(6, 'Perguntar se o trem vai para onde você quer, com に.'),
+        cureDolly(8, 'に como o alvo da ação, e a diferença para へ. Não fala de horas, e usa いく no lugar de いきます.'),
+      ],
     },
     // ---------------------------------------------------------------- 9
     {
@@ -933,7 +933,10 @@ export const level1: PathLevel = {
           explanation: 'Jantar é uma ação; o lugar onde ela acontece leva で.',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(5, 'Os dois usos de で lado a lado: o meio (pelo rádio) e o lugar (na universidade).'),
+        cureDolly('8b', 'A pergunta que cada partícula responde. で vem no fim: “onde foi feito?” e “com quê?”.'),
+      ],
     },
     // ---------------------------------------------------------------- 10
     {
@@ -1017,7 +1020,6 @@ export const level1: PathLevel = {
           explanation: 'と liga os dois, を marca o que foi comprado, e かいました é o passado. ペンの ノート seria “o caderno da caneta”.',
         },
       ],
-      furtherReading: CURE_DOLLY,
     },
     // ---------------------------------------------------------------- 11
     {
@@ -1122,7 +1124,10 @@ export const level1: PathLevel = {
           explanation: 'Para dizer onde uma pessoa, um animal ou uma coisa está, o lugar leva に. で é para o lugar de uma ação (ou de um evento).',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(21, 'Dizer onde você está, com います, e a diferença para あります.'),
+        nhk(23, 'Dizer do que você gosta, com が すきです.'),
+      ],
     },
   ],
 };

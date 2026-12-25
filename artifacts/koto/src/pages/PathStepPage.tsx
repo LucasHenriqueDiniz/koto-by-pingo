@@ -131,13 +131,21 @@ export function PathStepPage() {
               {step.furtherReading && step.furtherReading.length > 0 && (
                 <Sheet>
                   <p className="pg-explain-title">{t.step.furtherReading}</p>
-                  <ul className="grid">
+                  <ul className="grid gap-4">
                     {step.furtherReading.map(link => (
                       <li key={link.href}>
                         <a href={link.href} target="_blank" rel="noopener noreferrer" className="pg-link">
                           {link.label}
                           <MaterialIcon name="open_in_new" size={16} />
                         </a>
+                        <p className="text-[15.5px] text-(--color-text-secondary)">{link.about}</p>
+                        <p className="text-pretty">{link.what}</p>
+                        {link.transcript && (
+                          <a href={link.transcript} target="_blank" rel="noopener noreferrer" className="pg-link">
+                            {t.step.transcript}
+                            <MaterialIcon name="open_in_new" size={16} />
+                          </a>
+                        )}
                       </li>
                     ))}
                   </ul>
