@@ -60,4 +60,20 @@ describe('the step to go on with', () => {
     const app = await open({ 'koto:path_progress': Object.fromEntries(STEPS.map(step => [step.id, { testedOut: true }])) });
     expect(app.nextStepIndex(STEPS, app.getPathStepStatuses(STEPS))).toBe(-1);
   });
+
+  it('is not a step that entered the path behind the learner, whose place stays complete', async () => {
+    const [first, ...rest] = STEPS;
+    const added = { ...first, id: 'aula-nova', added: true as const };
+    const steps = [first, added, ...rest];
+    const past = await open({ 'koto:path_progress': { [first.id]: { bestScore: 100 }, [rest[0].id]: { testedOut: true } } });
+    const statuses = past.getPathStepStatuses(steps);
+    expect(statuses['aula-nova'].addedBehind).toBe(true);
+    expect(past.nextStepIndex(steps, statuses)).toBe(3);
+
+    const notThere = await open({ 'koto:path_progress': { [first.id]: { bestScore: 100 } } });
+    expect(notThere.nextStepIndex(steps, notThere.getPathStepStatuses(steps))).toBe(1);
+
+    const atTheEnd = await open({ 'koto:path_progress': Object.fromEntries(STEPS.map(step => [step.id, { testedOut: true }])) });
+    expect(atTheEnd.nextStepIndex(steps, atTheEnd.getPathStepStatuses(steps))).toBe(1);
+  });
 });

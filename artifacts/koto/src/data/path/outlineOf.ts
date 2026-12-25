@@ -12,6 +12,7 @@ export function outlineOf(levels: PathLevel[]): PathOutlineLevel[] {
       kind: step.kind,
       title: step.title,
       summary: step.summary,
+      ...(step.added ? { added: step.added } : {}),
       ...(step.kind === 'kana' ? { kanaIds: step.kanaIds } : {}),
     })),
   }));

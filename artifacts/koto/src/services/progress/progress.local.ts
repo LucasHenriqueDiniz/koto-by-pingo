@@ -664,12 +664,14 @@ export interface PathStepStatus {
   testedOut: boolean;
   /** Something of it was answered, done or not: a kana of the step, or its quiz. */
   started: boolean;
+  /** It entered the path behind the learner, who is not called back to it: a place already complete stays complete. */
+  addedBehind: boolean;
 }
 
 /**
  * The state of each step, keyed by step id. A kana step is done when every kana is mastered (the module-wide
  * criterion: ≥ 5 attempts, ≥ 85%); a lesson step when its best quiz score reaches PASS_SCORE. A step the placement
- * test marked as tested out is done either way. Reads storage once for the whole list.
+ * test marked as tested out is done either way. Reads storage once for the whole list, which comes in the path's order.
  */
 export function getPathStepStatuses(steps: PathOutlineStep[]): Record<string, PathStepStatus> {
   const records = getPathProgress();
@@ -686,19 +688,27 @@ export function getPathStepStatuses(steps: PathOutlineStep[]): Record<string, Pa
       const kanaIds = step.kanaIds ?? [];
       const mastered = kanaIds.filter(isMastered).length;
       const total = kanaIds.length;
-      statuses[step.id] = { done: testedOut || mastered === total, mastered, total, testedOut, started: kanaIds.some(id => (kanaStats[id]?.attempts ?? 0) > 0) };
+      statuses[step.id] = { addedBehind: false, done: testedOut || mastered === total, mastered, total, testedOut, started: kanaIds.some(id => (kanaStats[id]?.attempts ?? 0) > 0) };
     } else {
       const bestScore = record.bestScore;
-      statuses[step.id] = { done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut, started: bestScore !== undefined };
+      statuses[step.id] = { addedBehind: false, done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut, started: bestScore !== undefined };
     }
+  }
+  let passed = false;
+  for (const step of [...steps].reverse()) {
+    const status = statuses[step.id];
+    status.addedBehind = passed && step.added === true && !status.done && !status.started;
+    passed ||= status.done;
   }
   return statuses;
 }
 
-/** The index of the step to go on with: the first one left halfway, else the first not done. -1 at the end of the path. */
+/** The index of the step to go on with: the first one left halfway, else the first not done, and what was added behind the learner last. -1 at the end of the path. */
 export function nextStepIndex(steps: PathOutlineStep[], statuses: Record<string, PathStepStatus>): number {
   const halfway = steps.findIndex(step => statuses[step.id]?.started && !statuses[step.id].done);
-  return halfway >= 0 ? halfway : steps.findIndex(step => !statuses[step.id]?.done);
+  if (halfway >= 0) return halfway;
+  const ahead = steps.findIndex(step => !statuses[step.id]?.done && !statuses[step.id]?.addedBehind);
+  return ahead >= 0 ? ahead : steps.findIndex(step => !statuses[step.id]?.done);
 }
 
 /** Whether anything was studied in this browser: the front door then opens on what to continue, not on the invitation. */

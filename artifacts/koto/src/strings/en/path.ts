@@ -35,7 +35,7 @@ export const path: typeof source = {
   level: {
     seoTitle: {
       'nivel-0': 'Hiragana and katakana from zero: 14 steps',
-      'nivel-1': 'First sentences in Japanese: 11 lessons',
+      'nivel-1': 'First sentences in Japanese: 12 lessons',
       n5: 'JLPT N5 grammar: 14 lessons in order',
       n4: 'JLPT N4 grammar: 14 lessons in order',
       n3: 'JLPT N3 grammar: 15 lessons in order',
@@ -54,6 +54,8 @@ export const path: typeof source = {
     next: 'Next',
     todo: 'To do',
     testedOut: 'Already known',
+    /** A step that entered the path behind the learner. */
+    added: 'New lesson',
     kanaProgress: (mastered: number, total: number) => `${mastered}/${total} kana mastered`,
     bestScore: (score: number) => `Best score: ${score}%`,
   },
@@ -91,6 +93,21 @@ export const path: typeof source = {
     furtherReading: 'Going further',
     /** The written version of a video lesson. */
     transcript: 'Read the transcript (by fans)',
+    report: 'Found a mistake in this lesson?',
+    /** The subject of the message; `step` is "N5.4 (forma-nai)". */
+    reportSubject: (step: string) => `Mistake in lesson ${step}`,
+  },
+  lesson: {
+    part: (n: number, total: number) => `${n} of ${total}`,
+    /** The sentence drawn as a walk. */
+    walkHint: 'Tap a sign.',
+    walk: 'Walk the sentence',
+    arrival: 'arrival',
+    hidden: 'hidden',
+    mistake: 'A common mistake',
+    right: 'That’s it!',
+    tryAgain: 'Not quite. Try another.',
+    clock: (time: string) => `Clock showing ${time}`,
   },
   quiz: {
     heading: 'Quick quiz',
@@ -99,6 +116,10 @@ export const path: typeof source = {
     question: (n: number, total: number) => `Question ${n} of ${total}`,
     pick: 'Choose the answer',
     explanation: 'Explanation',
+    sentence: 'Your sentence',
+    pieces: 'Pieces',
+    check: 'Check',
+    buildHint: 'Tap the pieces in order. Tap again to take one out.',
     next: 'Next',
     finish: 'See result',
     answerWas: 'Right answer:',

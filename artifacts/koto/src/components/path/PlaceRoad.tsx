@@ -27,8 +27,7 @@ export function PlaceRoad({ level, view }: { level: PathLevel; view: PathView })
   const { art } = PLACES[level.id];
   const { wide, narrow } = sceneOf(level.id);
   const count = level.steps.length;
-  const done = view.doneIn(level);
-  const complete = done === count;
+  const complete = view.isComplete(level);
   const current = view.next?.level.id === level.id ? level.steps.indexOf(view.next.step) : -1;
   // After the last step he waits at the gate, until the learner goes on to the next place.
   const [seen] = useLocalStorage('path_pingo', '');
@@ -82,7 +81,7 @@ export function PlaceRoad({ level, view }: { level: PathLevel; view: PathView })
             const isCurrent = i === current;
             const status = view.statuses[step.id];
             // Under the name, only what the drawing does not say: how far a step went, not that it is a lesson.
-            const detail = status?.testedOut || status?.bestScore !== undefined || (step.kind === 'kana' && !stepDone && (isCurrent || view.isStarted(step))) ? view.detailOf(step) : '';
+            const detail = status?.testedOut || status?.addedBehind || status?.bestScore !== undefined || (step.kind === 'kana' && !stepDone && (isCurrent || view.isStarted(step))) ? view.detailOf(step) : '';
             return (
               <li key={step.id} className="pl-step" data-state={isCurrent ? 'current' : stepDone ? 'done' : 'ahead'} data-side={narrow.steps[i][0] < 195 ? 'left' : 'right'} style={point(narrow.steps[i], wide.steps[i])}>
                 <Link href={stepHref(level.id, step.id)} aria-current={isCurrent ? 'step' : undefined} data-testid={`path-step-${step.id}`}>
@@ -104,7 +103,7 @@ export function PlaceRoad({ level, view }: { level: PathLevel; view: PathView })
         <div className="pl-gate" data-done={complete || undefined} style={point(narrow.gate, wide.gate)}>
           <Art name={complete ? 'arrival-on' : 'arrival-off'} />
           {complete && at === count && !walking && <span className="pl-party">{Array.from({ length: 16 }, (_, i) => <i key={i} style={{ '--i': i } as CSSProperties} />)}</span>}
-          <p>{complete ? t.page.placeDone(level.title[locale]) : t.page.placeLeft(count - done)}</p>
+          <p>{complete ? t.page.placeDone(level.title[locale]) : t.page.placeLeft(view.leftIn(level))}</p>
         </div>
         {stand && <PingoOnRoad ref={pingo} walking={walking} at={stand} party={at === count} />}
       </div>

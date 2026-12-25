@@ -9,9 +9,10 @@ import { Lantern } from '../components/path/Lantern';
 import { StepGlyph } from '../components/path/StepGlyph';
 import { StepTitle } from '../components/path/StepTitle';
 import { PLACES } from '../components/path/places';
-import { LessonBlocks } from '../components/path/LessonBlocks';
+import { LessonSheets } from '../components/path/LessonBlocks';
 import { LessonQuiz } from '../components/path/LessonQuiz';
 import { KanaStepContent, type PracticeMode } from '../components/path/KanaStepContent';
+import { CONTACT_EMAIL } from '../constants/contact';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { allPathSteps, findPathStep, levelHref, stepHref } from '../data/path';
@@ -127,7 +128,7 @@ export function PathStepPage() {
         <Surface on="wood" last>
           <div className="k-lesson">
             <div className="k-lesson-main">
-              <Sheet tape="red"><LessonBlocks blocks={step.blocks} /></Sheet>
+              <LessonSheets blocks={step.blocks} />
               {step.furtherReading && step.furtherReading.length > 0 && (
                 <Sheet>
                   <p className="pg-explain-title">{t.step.furtherReading}</p>
@@ -158,6 +159,9 @@ export function PathStepPage() {
                 <h2 id="path-quiz-heading" className="pg-section-title">{t.quiz.heading}</h2>
                 <LessonQuiz key={step.id} questions={step.quiz} onFinish={score => handleQuizFinish(score, step.quiz.length)} />
               </Sheet>
+              <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.step.reportSubject(`${level.badge}.${index + 1} (${step.id})`))}`} className="k-report" data-testid="path-step-report">
+                {t.step.report}
+              </a>
             </div>
             <LevelIndex level={level} place={art} currentId={step.id} revision={revision} />
           </div>
