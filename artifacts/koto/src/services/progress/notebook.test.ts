@@ -85,6 +85,18 @@ describe('the step to go on with', () => {
     expect(await skipped('2026-12-20T10:00:00.000Z')).toBe(true);
     expect(await skipped('2026-12-27T10:00:00.000Z')).toBe(false);
 
+    // The last lesson of a level came after someone finished it: the level stays finished, with nothing done past it.
+    const { PATH_OUTLINE } = await import('../../data/path/outline');
+    const level = PATH_OUTLINE.find(({ id }) => id === 'nivel-1')!;
+    const old = level.steps.filter(step => !step.added);
+    const finished = async (done: typeof old) => {
+      const app = await open({ 'koto:path_progress': Object.fromEntries(done.map(step => [step.id, { bestScore: 90, completedAt: '2026-12-20T10:00:00.000Z' }])) });
+      return app.getPathStepStatuses(level.steps)[level.steps.at(-1)!.id].addedBehind;
+    };
+    expect(level.steps.at(-1)!.added).toBeDefined();
+    expect(await finished(old)).toBe(true);
+    expect(await finished(old.slice(0, -1))).toBe(false);
+
     const atTheEnd = await open({ 'koto:path_progress': Object.fromEntries(STEPS.map(step => [step.id, { testedOut: true }])) });
     expect(atTheEnd.nextStepIndex(steps, atTheEnd.getPathStepStatuses(steps))).toBe(1);
   });

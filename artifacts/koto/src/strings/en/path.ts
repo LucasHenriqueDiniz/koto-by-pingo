@@ -35,9 +35,9 @@ export const path: typeof source = {
   level: {
     seoTitle: {
       'nivel-0': 'Hiragana and katakana from zero: 14 steps',
-      'nivel-1': 'First sentences in Japanese: 13 lessons',
-      n5: 'JLPT N5 grammar: 14 lessons in order',
-      n4: 'JLPT N4 grammar: 15 lessons in order',
+      'nivel-1': 'First sentences in Japanese: 17 lessons',
+      n5: 'JLPT N5 grammar: 25 lessons in order',
+      n4: 'JLPT N4 grammar: 21 lessons in order',
       n3: 'JLPT N3 grammar: 15 lessons in order',
       n2: 'JLPT N2 grammar: 16 lessons in order',
       n1: 'JLPT N1 grammar: 16 lessons in order',

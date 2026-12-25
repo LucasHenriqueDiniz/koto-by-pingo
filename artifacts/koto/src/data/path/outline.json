@@ -419,8 +419,8 @@
    "en": "First sentences"
   },
   "summary": {
-   "pt-BR": "Cumprimentos, a frase “X は Y です”, perguntas, これ/それ/あれ, os números, as horas e as partículas の, も, を, に, へ, で, と e が.",
-   "en": "Greetings, the “X は Y です” sentence, questions, これ/それ/あれ, numbers, the time and the particles の, も, を, に, へ, で, と and が."
+   "pt-BR": "Cumprimentos, a frase “X は Y です”, perguntas, これ/それ/あれ, os números, as horas, o preço, as datas e as partículas の, も, を, に, へ, で, と e が.",
+   "en": "Greetings, the “X は Y です” sentence, questions, これ/それ/あれ, numbers, the time, prices, dates and the particles の, も, を, に, へ, で, と and が."
   },
   "steps": [
    {
@@ -485,6 +485,19 @@
     "added": "2026-12-26"
    },
    {
+    "id": "quanto-custa",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "いくら: números grandes e quanto custa",
+     "en": "いくら: big numbers and how much it is"
+    },
+    "summary": {
+     "pt-BR": "Contar até 10.000, perguntar o preço e pedir “este, por favor”.",
+     "en": "Count up to 10,000, ask the price and say “this one, please”."
+    },
+    "added": "2026-12-26"
+   },
+   {
     "id": "particula-no",
     "kind": "lesson",
     "title": {
@@ -534,6 +547,19 @@
     "added": "2026-12-26"
    },
    {
+    "id": "dias-e-datas",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "いつ: dias da semana e datas",
+     "en": "いつ: days of the week and dates"
+    },
+    "summary": {
+     "pt-BR": "Quando é a prova, em que dia da semana, e o seu aniversário.",
+     "en": "When the test is, on what day of the week, and your birthday."
+    },
+    "added": "2026-12-26"
+   },
+   {
     "id": "particulas-ni-e",
     "kind": "lesson",
     "title": {
@@ -573,13 +599,39 @@
     "id": "particula-ga",
     "kind": "lesson",
     "title": {
-     "pt-BR": "が: a placa que aponta",
-     "en": "が: the sign that points"
+     "pt-BR": "が: o que tem, e onde está",
+     "en": "が: what there is, and where it is"
     },
     "summary": {
-     "pt-BR": "Tem um cachorro ali, gosto de gatos, quem vem?: あります e います, すき, e a diferença entre は e が.",
-     "en": "There is a dog, I like cats, who is coming?: あります and います, すき, and the difference between は and が."
+     "pt-BR": "Tem um cachorro no parque, o livro está em cima da mesa: あります, います e as posições.",
+     "en": "There is a dog in the park, the book is on the table: あります, います and positions."
     }
+   },
+   {
+    "id": "gostar-suki",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "すき: gostar, entender, e は ou が",
+     "en": "すき: liking, understanding, and は or が"
+    },
+    "summary": {
+     "pt-BR": "Gosto de gatos, entendo japonês, a Maria sou eu.",
+     "en": "I like cats, I understand Japanese, Maria is me."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "revisao-nivel-1",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Revisão: o seu dia em japonês",
+     "en": "Review: your day in Japanese"
+    },
+    "summary": {
+     "pt-BR": "Um dia inteiro com tudo o que você já sabe, e oito exercícios que misturam as placas.",
+     "en": "A whole day with everything you know so far, and eight exercises that mix the signs."
+    },
+    "added": "2026-12-26"
    }
   ]
  },
@@ -591,21 +643,47 @@
    "en": "JLPT N5"
   },
   "summary": {
-   "pt-BR": "A gramática do primeiro nível do JLPT: adjetivos, as formas dos verbos, pedidos, desejos, convites, motivos, contadores e comparações.",
-   "en": "The grammar of the first JLPT level: adjectives, verb forms, requests, wishes, invitations, reasons, counters and comparisons."
+   "pt-BR": "A gramática do primeiro nível do JLPT: os primeiros kanji, adjetivos, as formas dos verbos, pedidos, licença, obrigação, desejos, convites, motivos, contadores e comparações.",
+   "en": "The grammar of the first JLPT level: the first kanji, adjectives, verb forms, requests, permission, obligation, wishes, invitations, reasons, counters and comparisons."
   },
   "steps": [
+   {
+    "id": "primeiros-kanji",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "日: os primeiros kanji",
+     "en": "日: the first kanji"
+    },
+    "summary": {
+     "pt-BR": "Seis kanji, por que cada um tem mais de um som, e como ler os exemplos daqui para a frente.",
+     "en": "Six kanji, why each has more than one sound, and how to read the examples from here on."
+    },
+    "added": "2026-12-26"
+   },
    {
     "id": "adjetivos-i",
     "kind": "lesson",
     "title": {
-     "pt-BR": "Adjetivos em い",
-     "en": "い-adjectives"
+     "pt-BR": "Adjetivos em い: caro, não é caro",
+     "en": "い-adjectives: expensive, not expensive"
     },
     "summary": {
-     "pt-BR": "Caro, não é caro, foi caro: os adjetivos que mudam de forma sozinhos.",
-     "en": "Expensive, not expensive, was expensive: adjectives that change form on their own."
+     "pt-BR": "Um carro grande, este livro não é caro: o adjetivo que diz “não” sozinho.",
+     "en": "A big car, this book is not expensive: the adjective that says “not” by itself."
     }
+   },
+   {
+    "id": "adjetivos-passado",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "かった: foi caro, não foi bom",
+     "en": "かった: it was expensive, it was not good"
+    },
+    "summary": {
+     "pt-BR": "Como foi o filme, a prova, o dia de ontem: o passado dos adjetivos em い.",
+     "en": "How the film, the test and yesterday were: the past of い-adjectives."
+    },
+    "added": "2026-12-26"
    },
    {
     "id": "adjetivos-na",
@@ -620,64 +698,41 @@
     }
    },
    {
-    "id": "grupos-de-verbos",
+    "id": "contadores",
     "kind": "lesson",
     "title": {
-     "pt-BR": "Os três grupos de verbos",
-     "en": "The three verb groups"
+     "pt-BR": "Contadores: つ, 人, 枚 e 本",
+     "en": "Counters: つ, 人, 枚 and 本"
     },
     "summary": {
-     "pt-BR": "A forma do dicionário e o ます: たべる e たべます, のむ e のみます.",
-     "en": "The dictionary form and ます: たべる and たべます, のむ and のみます."
+     "pt-BR": "Dois cafés, três pessoas, duas passagens, uma caneta.",
+     "en": "Two coffees, three people, two tickets, one pen."
     }
    },
    {
-    "id": "forma-nai",
+    "id": "comparacao",
     "kind": "lesson",
     "title": {
-     "pt-BR": "A forma ない: “não” na fala informal",
-     "en": "The ない form: “not” in casual speech"
+     "pt-BR": "Comparar: より, のほうが e いちばん",
+     "en": "Comparing: より, のほうが and いちばん"
     },
     "summary": {
-     "pt-BR": "Não como, não vou, não tenho: a negativa sem ます.",
-     "en": "I don’t eat, I’m not going, I don’t have: the negative without ます."
+     "pt-BR": "Maior que, qual dos dois, o mais de todos.",
+     "en": "Bigger than, which of the two, the most of all."
     }
    },
    {
-    "id": "forma-te",
+    "id": "querer-hoshii",
     "kind": "lesson",
     "title": {
-     "pt-BR": "A forma て e o pedido com てください",
-     "en": "The て form and requests with てください"
+     "pt-BR": "ほしい: quero uma coisa",
+     "en": "ほしい: I want something"
     },
     "summary": {
-     "pt-BR": "Espere, por favor; escreva aqui; fale devagar.",
-     "en": "Please wait; write here; speak slowly."
-    }
-   },
-   {
-    "id": "te-imasu",
-    "kind": "lesson",
-    "title": {
-     "pt-BR": "ています: o que está acontecendo, e estados",
-     "en": "ています: what is happening, and states"
+     "pt-BR": "Quero um celular novo, não quero dinheiro: ほしい, que funciona como すき.",
+     "en": "I want a new phone, I don’t want money: ほしい, which works like すき."
     },
-    "summary": {
-     "pt-BR": "Estou comendo, está chovendo, moro em Tóquio, sou casado.",
-     "en": "I am eating, it is raining, I live in Tokyo, I am married."
-    }
-   },
-   {
-    "id": "forma-ta",
-    "kind": "lesson",
-    "title": {
-     "pt-BR": "A forma た: o passado informal",
-     "en": "The た form: the casual past"
-    },
-    "summary": {
-     "pt-BR": "Vi, comi, fui: igual à forma て, trocando て por た.",
-     "en": "I saw, I ate, I went: like the て form, with た for て."
-    }
+    "added": "2026-12-26"
    },
    {
     "id": "querer-tai",
@@ -716,30 +771,6 @@
     }
    },
    {
-    "id": "contadores",
-    "kind": "lesson",
-    "title": {
-     "pt-BR": "Contadores: つ, 人, 枚 e 本",
-     "en": "Counters: つ, 人, 枚 and 本"
-    },
-    "summary": {
-     "pt-BR": "Dois cafés, três pessoas, duas passagens, uma caneta.",
-     "en": "Two coffees, three people, two tickets, one pen."
-    }
-   },
-   {
-    "id": "comparacao",
-    "kind": "lesson",
-    "title": {
-     "pt-BR": "Comparar: より, のほうが e いちばん",
-     "en": "Comparing: より, のほうが and いちばん"
-    },
-    "summary": {
-     "pt-BR": "Maior que, qual dos dois, o mais de todos.",
-     "en": "Bigger than, which of the two, the most of all."
-    }
-   },
-   {
     "id": "amari-zenzen",
     "kind": "lesson",
     "title": {
@@ -752,6 +783,94 @@
     }
    },
    {
+    "id": "mas-ga-kedo",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "が e けど: mas",
+     "en": "が and けど: but"
+    },
+    "summary": {
+     "pt-BR": "É caro, mas é gostoso; com licença, onde fica a estação?",
+     "en": "It is expensive but good; excuse me, where is the station?"
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "grupos-de-verbos",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Os três grupos de verbos",
+     "en": "The three verb groups"
+    },
+    "summary": {
+     "pt-BR": "A forma do dicionário e o ます: たべる e たべます, のむ e のみます.",
+     "en": "The dictionary form and ます: たべる and たべます, のむ and のみます."
+    }
+   },
+   {
+    "id": "forma-te",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "てください: pedir, com os finais fáceis",
+     "en": "てください: asking, with the easy endings"
+    },
+    "summary": {
+     "pt-BR": "Coma, escreva aqui, fale devagar: a forma て e o primeiro pedido.",
+     "en": "Eat, write here, speak slowly: the て form and your first request."
+    }
+   },
+   {
+    "id": "forma-te-finais",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "って e んで: os outros finais da forma て",
+     "en": "って and んで: the other endings of the て form"
+    },
+    "summary": {
+     "pt-BR": "Espere, beba, repita: todos os verbos na forma て.",
+     "en": "Wait, drink, say it again: every verb in the て form."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "te-imasu",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ています: o que está acontecendo, e estados",
+     "en": "ています: what is happening, and states"
+    },
+    "summary": {
+     "pt-BR": "Estou comendo, está chovendo, moro em Tóquio, sou casado.",
+     "en": "I am eating, it is raining, I live in Tokyo, I am married."
+    }
+   },
+   {
+    "id": "pode-nao-pode",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "てもいい e てはいけません: pode, não pode",
+     "en": "てもいい and てはいけません: may, may not"
+    },
+    "summary": {
+     "pt-BR": "Posso tirar foto? Aqui não pode comer: pedir licença e entender uma proibição.",
+     "en": "May I take a photo? No eating here: asking permission and understanding a prohibition."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "te-kara",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "てから: primeiro isto, depois aquilo",
+     "en": "てから: first this, then that"
+    },
+    "summary": {
+     "pt-BR": "Acordo, tomo banho e saio; vejo TV depois de fazer a lição.",
+     "en": "I get up, shower and go out; I watch TV after doing my homework."
+    },
+    "added": "2026-12-26"
+   },
+   {
     "id": "mou-mada",
     "kind": "lesson",
     "title": {
@@ -762,6 +881,82 @@
      "pt-BR": "Já almocei; ainda não; não sou mais estudante.",
      "en": "I’ve already had lunch; not yet; I’m no longer a student."
     }
+   },
+   {
+    "id": "forma-nai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "A forma ない: “não” na fala informal",
+     "en": "The ない form: “not” in casual speech"
+    },
+    "summary": {
+     "pt-BR": "Não como, não vou, não tenho: a negativa sem ます.",
+     "en": "I don’t eat, I’m not going, I don’t have: the negative without ます."
+    }
+   },
+   {
+    "id": "nao-faca-tenho-que",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ないでください e なければなりません: não faça, tenho que",
+     "en": "ないでください and なければなりません: don’t, I have to"
+    },
+    "summary": {
+     "pt-BR": "Não corra, tenho que estudar, não precisa vir: três frases com a forma ない.",
+     "en": "Don’t run, I have to study, you don’t have to come: three sentences with the ない form."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "forma-ta",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "A forma た: o passado informal",
+     "en": "The た form: the casual past"
+    },
+    "summary": {
+     "pt-BR": "Vi, comi, fui: igual à forma て, trocando て por た.",
+     "en": "I saw, I ate, I went: like the て form, with た for て."
+    }
+   },
+   {
+    "id": "mae-ni-ato-de",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "まえに e あとで: antes e depois",
+     "en": "まえに and あとで: before and after"
+    },
+    "summary": {
+     "pt-BR": "Antes de dormir, depois de comer: uma forma do verbo para cada um.",
+     "en": "Before sleeping, after eating: one verb form for each."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "conversa-entre-amigos",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "だ, ね, よ: a conversa entre amigos",
+     "en": "だ, ね, よ: talking with friends"
+    },
+    "summary": {
+     "pt-BR": "Tirar です e ます, perguntar sem か, e as duas palavrinhas que fecham quase toda frase falada.",
+     "en": "Dropping です and ます, asking without か, and the two little words that end most spoken sentences."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "revisao-n5",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Revisão do N5: uma viagem de um dia",
+     "en": "N5 review: a day trip"
+    },
+    "summary": {
+     "pt-BR": "Um passeio inteiro com o que você já sabe, e oito exercícios que misturam as formas.",
+     "en": "A whole trip with what you already know, and eight exercises that mix the forms."
+    },
+    "added": "2026-12-26"
    }
   ]
  },
@@ -787,6 +982,71 @@
     "summary": {
      "pt-BR": "O livro que comprei, o bolo que minha mãe fez, a cidade onde moro: tudo sem “que”.",
      "en": "The book I bought, the cake my mother made, the town where I live: a sentence goes right before the noun."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "naru",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "なる: ficar, virar",
+     "en": "なる: to become, to get"
+    },
+    "summary": {
+     "pt-BR": "Ficou frio, virei professora, quero ficar bom em japonês.",
+     "en": "It got cold, I became a teacher, I want to get good at Japanese."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "node-ndesu",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ので e んです: porque, é que…",
+     "en": "ので and んです: because, the thing is…"
+    },
+    "summary": {
+     "pt-BR": "Um motivo dito com jeito, e o “é que…” de quem explica.",
+     "en": "A reason given politely, and the “you see…” of someone who explains."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "to-omoimasu",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "と おもいます e かもしれません: acho que, talvez",
+     "en": "と おもいます and かもしれません: I think, maybe"
+    },
+    "summary": {
+     "pt-BR": "Acho que ele vem, talvez chova: dar opinião sem afirmar demais.",
+     "en": "I think he will come, it might rain: giving an opinion without being too sure."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "sugiru-yasui",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "すぎる, やすい, にくい: demais, fácil, difícil",
+     "en": "すぎる, やすい, にくい: too much, easy to, hard to"
+    },
+    "summary": {
+     "pt-BR": "Comi demais, é caro demais, uma caneta boa de escrever.",
+     "en": "I ate too much, it is too expensive, a pen that is easy to write with."
+    },
+    "added": "2026-12-26"
+   },
+   {
+    "id": "tari-no-ga-suki",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "のが すき e たり: gosto de fazer, faço isto e aquilo",
+     "en": "のが すき and たり: I like doing, I do this and that"
+    },
+    "summary": {
+     "pt-BR": "Gosto de ler; no domingo leio, vejo filme, essas coisas.",
+     "en": "I like reading; on Sundays I read, watch films, things like that."
     },
     "added": "2026-12-26"
    },
@@ -957,6 +1217,19 @@
      "pt-BR": "Estudo ouvindo música; é barato, é gostoso, então venho sempre.",
      "en": "I study while listening to music; it is cheap, it is tasty, so I come often."
     }
+   },
+   {
+    "id": "revisao-n4",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Revisão do N4: conte uma história",
+     "en": "N4 review: tell a story"
+    },
+    "summary": {
+     "pt-BR": "Um dia que deu errado, contado com o que você já sabe, e oito exercícios que misturam as formas.",
+     "en": "A day that went wrong, told with what you already know, and eight exercises that mix the forms."
+    },
+    "added": "2026-12-26"
    }
   ]
  },

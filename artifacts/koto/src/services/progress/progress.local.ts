@@ -37,6 +37,7 @@ import type { KanaGroup, KanaTrainingMode } from '../../types/kana';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../../types/kanji';
 import type { PathOutlineStep, PathStepRecord } from '../../types/path';
 import { PASS_SCORE } from '../../data/path/score';
+import { PATH_OUTLINE } from '../../data/path/outline';
 
 export { getSessions };
 
@@ -694,14 +695,17 @@ export function getPathStepStatuses(steps: PathOutlineStep[]): Record<string, Pa
       statuses[step.id] = { addedBehind: false, done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut, started: bestScore !== undefined };
     }
   }
-  // A later step passed before the day this one entered the path, or marked by a placement test that did not know it.
+  // Behind the learner: a later step, or all that its place had, was passed before the day this one entered the path, or
+  // marked by a placement test that did not know it.
   steps.forEach((step, i) => {
     const { added } = step;
     if (!added || statuses[step.id].done) return;
-    statuses[step.id].addedBehind = steps.slice(i + 1).some(({ id }) => {
+    const passedBefore = ({ id }: PathOutlineStep) => {
       const { testedOut, completedAt } = records[id] ?? {};
       return testedOut === true || (completedAt !== undefined && completedAt < added);
-    });
+    };
+    const before = PATH_OUTLINE.find(level => level.steps.some(({ id }) => id === step.id))?.steps.filter(other => !other.added || other.added < added);
+    statuses[step.id].addedBehind = steps.slice(i + 1).some(passedBefore) || (!!before?.length && before.every(passedBefore));
   });
   return statuses;
 }
