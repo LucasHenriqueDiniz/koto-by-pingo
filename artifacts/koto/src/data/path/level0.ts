@@ -351,7 +351,7 @@ export const level0: PathLevel = {
       intro: [
         {
           kind: 'paragraph',
-          text: 'Aqui se juntam as duas regras: o sinal muda a consoante e o kana pequeno muda a vogal. き → ぎ → ぎゃ (gya). Com ele você fecha o hiragana.',
+          text: 'Aqui se juntam as duas regras: o sinal muda a consoante e o kana pequeno muda a vogal. き → ぎ → ぎゃ (gya). Com ele você já sabe ler todos os sons do hiragana.',
         },
         {
           kind: 'paragraph',

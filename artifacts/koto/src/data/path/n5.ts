@@ -277,7 +277,7 @@ export const n5: PathLevel = {
           line('ペンが 一本 あります。', 'pen ga ippon arimasu', ['Tem uma caneta.', 'There is one pen.'], 'ペンが いっぽん あります。'),
         ),
         text('まい não muda nunca. Com ほん o som muda em alguns números: いっぽん (1), さんぼん (3), ろっぽん (6), はっぽん (8), じゅっぽん (10).'),
-        mistake('Pôr の entre o número e a coisa, como em “dois de café”. No pedido, a ordem é coisa, を, quantos: コーヒーを ふたつ.'),
+        mistake('Pôr o número antes, como em “dois cafés”: ✗ ふたつ コーヒーを. No pedido, a ordem é coisa, を, quantos: コーヒーを ふたつ.'),
         check(pick('contador-c3', ['Papel é かみ, fino e plano. Como se conta “três folhas”?', 'Paper is かみ, thin and flat. How do you count “three sheets”?'], ['さんまい', 'さんぼん', 'みっつ'], 'Fino e plano: まい, sem mudar o som.', { spoken: { japanese: '三枚', reading: 'さんまい' } })),
       ],
       quiz: [
@@ -372,7 +372,7 @@ export const n5: PathLevel = {
             ja('とうきょうが おおさかから おおきいです。'),
           ],
           answer: 0,
-          explanation: 'より vem depois do que perde a comparação: おおさかより, “do que Osaka”. A segunda opção diria que Osaka é maior.',
+          explanation: 'より vem depois do que perde a comparação: おおさかより, “do que Osaka”. タクシーで いきますから、じかんが ありません diria que Osaka é maior.',
         },
         {
           id: 'comparar-q2',
@@ -633,7 +633,7 @@ export const n5: PathLevel = {
             ja('タクシーから じかんが ありません。'),
           ],
           answer: 0,
-          explanation: 'O motivo (não ter tempo) vem primeiro, com から. A segunda opção diria “como vou de táxi, não tenho tempo”.',
+          explanation: 'O motivo (não ter tempo) vem primeiro, com から. タクシーで いきますから、じかんが ありません diria “como vou de táxi, não tenho tempo”.',
         },
         {
           id: 'kara-q2',
