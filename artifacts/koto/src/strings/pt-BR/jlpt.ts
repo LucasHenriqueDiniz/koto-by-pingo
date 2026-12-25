@@ -102,6 +102,9 @@ export const jlpt = {
       kanjidic: 'Leituras on e kun, número de traços e significado em inglês de cada kanji.',
       bluskyo: 'As listas de kanji do JLPT em formato de planilha.',
       kanjivg: 'A ordem dos traços mostrada nos exercícios de kana e kanji.',
+      kokoro: 'O programa de voz que gravou a Hana e o Kenji.',
+      koniwa: 'Leituras feitas por locutores da emissora, que serviram de base para a voz do Kenji.',
+      librivox: 'Leituras em domínio público, que serviram de base para a voz da Aiko, gravada com o programa Piper.',
     },
     // The EDRDG's sample acknowledgement (edrdg.org/edrdg/sample.html), in pieces around its four links.
     edrdg: {

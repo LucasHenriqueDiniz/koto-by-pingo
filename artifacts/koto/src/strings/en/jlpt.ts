@@ -102,6 +102,9 @@ export const jlpt: typeof source = {
       kanjidic: 'On and kun readings, stroke counts and English meanings of each kanji.',
       bluskyo: 'The JLPT kanji lists as spreadsheets.',
       kanjivg: 'The stroke order shown in the kana and kanji exercises.',
+      kokoro: 'The voice software that recorded Hana and Kenji.',
+      koniwa: "Readings by the broadcaster's announcers, the base of Kenji's voice.",
+      librivox: "Public-domain readings, the base of Aiko's voice, recorded with the Piper software.",
     },
     edrdg: {
       before: 'This site uses the ',

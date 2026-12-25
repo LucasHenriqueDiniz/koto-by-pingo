@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { vocabulary, categories, categoryLabel } from '../data/vocabulary';
 import type { VocabularyWord } from '../types/vocabulary';
 import { Notebook, NumberNotes, PageTop, Sheet, Surface } from '../components/kit';
+import { VoiceButton } from '../components/voice/VoiceButton';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { WordListCard } from '../components/vocabulary/WordListCard';
 import { EndOfPageAd } from '../components/ads/AdSlot';
@@ -171,6 +172,8 @@ export function VocabularyLibraryPage() {
                 </button>
               </div>
             </div>
+
+            <VoiceButton className="justify-self-start" />
 
             {hasActiveFilter && (
               <p className="flex flex-wrap items-center gap-x-4 border-y border-pg-line-2 min-h-12">

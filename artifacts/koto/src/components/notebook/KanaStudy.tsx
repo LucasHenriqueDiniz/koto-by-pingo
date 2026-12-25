@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { MaterialIcon } from '../ui/MaterialIcon';
+import { VoiceButton } from '../voice/VoiceButton';
 import { WritingBoard, type WritingBoardHandle } from './WritingBoard';
 import { StrokeOrder } from './StrokeOrder';
 import type { StrokeMiss } from './strokeMatch';
@@ -140,6 +141,7 @@ export function KanaStudy({ kana, next, onNext, onWritten, after }: KanaStudyPro
             <MaterialIcon name="volume_up" size={22} className="text-pg-red-ink" />
           </button>
         )}
+        <VoiceButton className="justify-self-start" />
         <div className="nb-actions">
           {next && onNext && (
             <button type="button" onClick={() => onNext(next)} className={`pg-btn ${written ? 'pg-btn-primary' : ''}`} data-testid="board-next">

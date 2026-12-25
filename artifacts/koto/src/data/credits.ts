@@ -1,10 +1,10 @@
 /**
  * The open data Pingo Japonês uses, for /creditos. Names, authors and licences are proper nouns and stay
  * the same in every language; what each one is used for lives in the jlpt.credits strings.
- * Keep this in step with scripts/sources/README.md and data/open/LICENSE.md.
+ * Keep this in step with scripts/sources/README.md, data/open/LICENSE.md and, for the voices, scripts/voices/README.md.
  */
 export interface CreditedSource {
-  id: 'waller' | 'yomitan' | 'jmdict' | 'kanjidic' | 'bluskyo' | 'kanjivg';
+  id: 'waller' | 'yomitan' | 'jmdict' | 'kanjidic' | 'bluskyo' | 'kanjivg' | 'kokoro' | 'koniwa' | 'librivox';
   name: string;
   author: string;
   url: string;
@@ -70,6 +70,30 @@ export const CREDITED_SOURCES: CreditedSource[] = [
     url: 'https://kanjivg.tagaini.net/',
     licence: 'CC BY-SA 3.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  {
+    id: 'kokoro',
+    name: 'Kokoro-82M',
+    author: 'hexgrad',
+    url: 'https://huggingface.co/hexgrad/Kokoro-82M',
+    licence: 'Apache 2.0',
+    licenceUrl: 'https://www.apache.org/licenses/LICENSE-2.0',
+  },
+  {
+    id: 'koniwa',
+    name: 'Koniwa (tnc)',
+    author: 'TV Nishinippon (テレビ西日本)',
+    url: 'https://github.com/koniwa/koniwa',
+    licence: 'CC BY 3.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/3.0/',
+  },
+  {
+    id: 'librivox',
+    name: 'Kokoro Speech Dataset',
+    author: 'Katsuya Iida, ekzemplaro (LibriVox)',
+    url: 'https://github.com/kaiidams/Kokoro-Speech-Dataset',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
   },
 ];
 

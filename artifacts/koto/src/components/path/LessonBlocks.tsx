@@ -1,6 +1,7 @@
 import { Japanese } from '@/components/ui/Japanese';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { Sticker } from '../practice/Sticker';
+import { VoiceButton } from '../voice/VoiceButton';
 import { useSpeak } from '../../hooks/useSpeak';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import type { LessonBlock, PathExample } from '../../types/path';
@@ -50,6 +51,7 @@ export function LessonBlocks({ blocks, wide = false }: LessonBlocksProps) {
       </div>
     );
   }
+  const firstToHear = blocks.findIndex(block => block.kind === 'examples');
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
       {blocks.map((block, i) => {
@@ -62,11 +64,14 @@ export function LessonBlocks({ blocks, wide = false }: LessonBlocksProps) {
             );
           case 'examples':
             return (
-              <ul key={i} className="pg-ruled">
-                {block.items.map(example => (
-                  <ExampleRow key={example.japanese} example={example} />
-                ))}
-              </ul>
+              <div key={i} className="grid grid-cols-[minmax(0,1fr)]">
+                {i === firstToHear && <VoiceButton className="justify-self-end mb-1" />}
+                <ul className="pg-ruled">
+                  {block.items.map(example => (
+                    <ExampleRow key={example.japanese} example={example} />
+                  ))}
+                </ul>
+              </div>
             );
           case 'table':
             return (

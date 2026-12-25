@@ -8,12 +8,18 @@ export interface SpeakCallbacks {
   onUnavailable?: () => void;
 }
 
-/** Speaking Japanese text aloud. */
-export interface Speech {
-  /** Whether Japanese can be heard on this device, as far as it can tell right now. */
+/** Japanese read aloud by the voice of the device. */
+export interface DeviceSpeech {
+  /** Whether Japanese can be heard, as far as it can tell right now. */
   isAvailable(): boolean;
   /** Says the text in Japanese, in the place of whatever is being said. `rate` is 1 for normal speed. */
   speak(line: Spoken, rate: number, callbacks?: SpeakCallbacks): void;
   /** Says nothing more. */
   stop(): void;
+}
+
+/** Japanese read aloud by a voice of the site, or by the device's. */
+export interface Speech extends DeviceSpeech {
+  /** Whether the device has a voice for Japanese, as far as it can tell right now. */
+  deviceCanRead(): boolean;
 }

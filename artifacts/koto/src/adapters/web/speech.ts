@@ -1,4 +1,4 @@
-import type { Speech } from '../../ports/speech';
+import type { DeviceSpeech } from '../../ports/speech';
 
 /** `ja-JP`, or `ja_JP` as Chrome on Android writes it, or the three-letter `jpn` of some engines. */
 const isJapanese = (voice: SpeechSynthesisVoice) => /^(ja|jpn)([-_]|$)/i.test(voice.lang);
@@ -17,7 +17,7 @@ const GIVE_UP_MS = 5000;
  * There is deliberately no fallback to Google Translate's text-to-speech URL: it is an
  * undocumented endpoint, and the app must not depend on it (pitch play-app).
  */
-export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
+export function createWebSpeech(synth: SpeechSynthesis | undefined): DeviceSpeech {
   const isAvailable = () => {
     if (!synth) return false;
     // An empty list means "not known": the browser may still be loading it, and some never fill it

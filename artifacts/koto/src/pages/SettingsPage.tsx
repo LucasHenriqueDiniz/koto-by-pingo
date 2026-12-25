@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { PageTop, Sheet, Surface, Tag } from '../components/kit';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { SettingsToggleRow } from '../components/ui/SettingsToggleRow';
+import { VoiceList } from '../components/voice/VoiceList';
 import { getSettings, updateSettings, type AppSettings } from '../services/settings/settings.local';
 import { fromTimeInputValue, toTimeInputValue } from '../services/reminders/dailyReminder';
 import { useDailyReminder } from '../hooks/useDailyReminder';
@@ -207,6 +208,10 @@ export function SettingsPage() {
                 ))}
               </div>
             </div>
+          </Section>
+
+          <Section title={strings.common.voice.title} data-testid="settings-voice">
+            <VoiceList />
           </Section>
 
           <Section title={t.appearance.title}>

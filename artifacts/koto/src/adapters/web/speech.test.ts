@@ -30,7 +30,7 @@ const speechWith = (synth: FakeSynth | undefined) => createWebSpeech(synth as un
 /** Speaks and lists the callbacks that ran, in order. */
 function speak(speech: ReturnType<typeof createWebSpeech>, text = 'あ') {
   const events: string[] = [];
-  speech.speak(text, 1, {
+  speech.speak({ say: text }, 1, {
     onStart: () => events.push('start'),
     onEnd: () => events.push('end'),
     onUnavailable: () => events.push('unavailable'),
@@ -172,13 +172,33 @@ describe('speech on the site', () => {
     const speech = speechWith(synth);
     let speaking = false;
     const callbacks = { onStart: () => { speaking = true; }, onEnd: () => { speaking = false; } };
-    speech.speak('あ', 1, callbacks);
+    speech.speak({ say: 'あ' }, 1, callbacks);
     synth.spoken[0].onstart!();
     vi.advanceTimersByTime(300);
-    speech.speak('い', 1, callbacks);
+    speech.speak({ say: 'い' }, 1, callbacks);
     synth.spoken[0].onerror!();
     expect(speaking).toBe(true);
     synth.spoken[1].onend!();
     expect(speaking).toBe(false);
+  });
+
+  it('is quiet when told to stop, and still never cancels an audio that is just starting', () => {
+    const synth = new FakeSynth(['ja-JP']);
+    const speech = speechWith(synth);
+    const first = speak(speech, 'あ');
+    speech.stop();
+    expect(first).toEqual(['start', 'end']);
+    expect(synth.cancel).not.toHaveBeenCalled();
+    synth.spoken[0].onstart!();
+    vi.advanceTimersByTime(300);
+    expect(synth.cancel).toHaveBeenCalledTimes(1);
+    synth.spoken[0].onerror!();
+
+    speak(speech, 'い');
+    synth.spoken[1].onstart!();
+    vi.advanceTimersByTime(300);
+    speech.stop();
+    expect(synth.cancel).toHaveBeenCalledTimes(2);
+    expect(synth.spoken).toHaveLength(2);
   });
 });

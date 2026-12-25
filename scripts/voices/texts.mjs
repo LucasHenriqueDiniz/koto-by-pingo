@@ -39,6 +39,8 @@ const lessons = async () => {
   const { exampleOf } = await load('data/kanjiExamples.ts');
   const { LANDING_WORDS } = await load('data/landingWords.ts');
   const { allPathSteps } = await load('data/path/index.ts');
+  const { VOICE_SAMPLE } = await load('data/voices.ts');
+  add('sample', 'sentence', VOICE_SAMPLE.say, VOICE_SAMPLE.written);
   for (const kana of allKana) add('kana', 'kana', kana.character);
   for (const kana of allKana) for (const example of kana.examples ?? []) add('kana', 'word', example.word);
   for (const word of kanaWords) add('kana', 'word', word.word);

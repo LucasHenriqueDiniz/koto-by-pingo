@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { withVoices } from "./adapters/recorded/withVoices";
 import { createWebAccounts, WebAccountsProvider } from "./adapters/web/accounts";
 import { createWebAds } from "./adapters/web/ads";
 import { createWebReminders } from "./adapters/web/reminders";
@@ -23,7 +24,7 @@ const platform: Platform = {
   accounts: createWebAccounts(),
   ads: createWebAds({ showPlaceholders: import.meta.env.DEV }),
   reminders: createWebReminders(),
-  speech: createWebSpeech(window.speechSynthesis),
+  speech: withVoices(createWebSpeech(window.speechSynthesis)),
   hasLanding: true,
 };
 

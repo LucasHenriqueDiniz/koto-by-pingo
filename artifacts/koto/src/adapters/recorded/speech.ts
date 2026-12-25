@@ -1,4 +1,4 @@
-import type { SpeakCallbacks, Speech } from '../../ports/speech';
+import type { DeviceSpeech, SpeakCallbacks, Speech } from '../../ports/speech';
 import type { VoiceId } from '../../data/voices';
 import { voiceFile, type Spoken } from '../../services/voice/voiceFile';
 
@@ -12,7 +12,7 @@ export type Player = Pick<HTMLAudioElement, 'src' | 'playbackRate' | 'play' | 'p
 
 interface RecordedSpeechOptions {
   /** The voice of the device: it reads what was not recorded, and everything when a file does not come. */
-  device: Speech;
+  device: DeviceSpeech;
   /** The voice the learner chose, or the device's. Asked for at every sound. */
   chosen: () => VoiceId | 'device';
   /** Every voice, in the order they are offered. */
@@ -126,6 +126,7 @@ export function createRecordedSpeech({
 
   return {
     isAvailable: () => device.isAvailable() || isOnline(),
+    deviceCanRead: () => device.isAvailable(),
     speak,
     stop: hush,
   };

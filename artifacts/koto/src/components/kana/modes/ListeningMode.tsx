@@ -10,6 +10,7 @@ import { AskSheet } from '../../practice/Ask';
 import { SessionStats } from '../../practice/SessionStats';
 import { ChoiceList } from '../../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../../practice/AnswerBar';
+import { VoiceButton } from '../../voice/VoiceButton';
 import { useStrings } from '../../../contexts/LocaleContext';
 
 interface ListeningModeProps {
@@ -110,6 +111,7 @@ export function ListeningMode({ items }: ListeningModeProps) {
             variant="tile"
             bodyClassName="text-[42px] leading-none"
           />
+          <VoiceButton className="justify-self-start" />
         </div>
       </div>
 

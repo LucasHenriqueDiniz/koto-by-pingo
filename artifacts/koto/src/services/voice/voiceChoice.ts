@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react';
-import { VOICE_IDS, VOICES, type VoiceChoice } from '../../data/voices';
+import { VOICE_IDS, type VoiceChoice } from '../../data/voices';
 import { getSettings, updateSettings } from '../settings/settings.local';
 
-const DEFAULT_VOICE = VOICES[0].id;
+const DEFAULT_VOICE = VOICE_IDS[0];
 const listeners = new Set<() => void>();
 
 /** The voice that reads aloud: the one chosen, or the first, also when a voice chosen before is no longer offered. */
