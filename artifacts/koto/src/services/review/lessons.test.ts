@@ -5,8 +5,8 @@ import { FakeStorage } from '../../test/fakeStorage';
 async function open(storage: FakeStorage) {
   vi.resetModules();
   vi.stubGlobal('localStorage', storage);
-  const [lessons, progress, { outlineSteps }] = await Promise.all([import('./lessons.local'), import('../progress/progress.local'), import('../../data/path/outline')]);
-  return { ...lessons, ...progress, lessons: outlineSteps().filter(({ step }) => step.kind === 'lesson').map(({ step }) => step.id) };
+  const [lessons, progress, storageOf, { outlineSteps }] = await Promise.all([import('./lessons.local'), import('../progress/progress.local'), import('../progress/progress.storage'), import('../../data/path/outline')]);
+  return { ...lessons, ...progress, ...storageOf, lessons: outlineSteps().filter(({ step }) => step.kind === 'lesson').map(({ step }) => step.id) };
 }
 
 const at = (local: string) => vi.setSystemTime(new Date(local));
