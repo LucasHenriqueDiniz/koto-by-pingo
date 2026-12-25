@@ -516,9 +516,22 @@
      "en": "ます verbs and the object with を"
     },
     "summary": {
-     "pt-BR": "Como, não como, comi, não comi; e a partícula を.",
-     "en": "I eat, I don’t eat, I ate, I didn’t eat; and the particle を."
+     "pt-BR": "Como, não como, o que você lê?: o verbo na chegada e a placa を.",
+     "en": "I eat, I don’t eat, what do you read?: the verb at the arrival, and the sign を."
     }
+   },
+   {
+    "id": "ontem-mashita",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "ました: ontem comi, ontem não comi",
+     "en": "ました: I ate, I didn’t eat"
+    },
+    "summary": {
+     "pt-BR": "O passado dos verbos em ます: vi um filme, não fiz a lição.",
+     "en": "The past of ます verbs: I watched a film, I didn’t do my homework."
+    },
+    "added": "2026-12-26"
    },
    {
     "id": "particulas-ni-e",
@@ -528,8 +541,8 @@
      "en": "に and へ: where to and when"
     },
     "summary": {
-     "pt-BR": "O destino de quem vai, vem ou volta, e a hora em que algo acontece.",
-     "en": "The destination of going, coming and returning, and the time something happens."
+     "pt-BR": "Vou para a escola, acordo às sete: に marca o ponto de chegada e a hora do relógio.",
+     "en": "I go to school, I get up at seven: に marks the destination and the time on the clock."
     }
    },
    {
@@ -540,8 +553,8 @@
      "en": "で: where an action happens, and by what means"
     },
     "summary": {
-     "pt-BR": "Estudo na biblioteca, vou de ônibus, como com hashi.",
-     "en": "I study at the library, I go by bus, I eat with chopsticks."
+     "pt-BR": "Estudo na biblioteca, vou de ônibus, como com hashi: o palco e a ferramenta da ação.",
+     "en": "I study at the library, I go by bus, I eat with chopsticks: the stage and the tool of an action."
     }
    },
    {
@@ -614,8 +627,8 @@
      "en": "The three verb groups"
     },
     "summary": {
-     "pt-BR": "A forma de dicionário, e como chegar ao ます a partir dela.",
-     "en": "The dictionary form, and how to get to ます from it."
+     "pt-BR": "A forma do dicionário e o ます: たべる e たべます, のむ e のみます.",
+     "en": "The dictionary form and ます: たべる and たべます, のむ and のみます."
     }
    },
    {
@@ -760,10 +773,23 @@
    "en": "JLPT N4"
   },
   "summary": {
-   "pt-BR": "A gramática do segundo nível: as formas potencial, volitiva, passiva e causativa, as condições, dar e receber, e como dizer “parece”, “deve” e “mesmo assim”.",
-   "en": "The grammar of the second level: the potential, volitional, passive and causative forms, conditions, giving and receiving, and how to say “seems”, “should” and “even though”."
+   "pt-BR": "A gramática do segundo nível: a frase antes do nome, as formas potencial, volitiva, passiva e causativa, as condições, dar e receber, e como dizer “parece”, “deve” e “mesmo assim”.",
+   "en": "The grammar of the second level: a sentence before a noun, the potential, volitional, passive and causative forms, conditions, giving and receiving, and how to say “seems”, “should” and “even though”."
   },
   "steps": [
+   {
+    "id": "frase-antes-do-nome",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "A frase antes do nome: o livro que comprei",
+     "en": "A sentence before a noun: the book I bought"
+    },
+    "summary": {
+     "pt-BR": "O livro que comprei, o bolo que minha mãe fez, a cidade onde moro: tudo sem “que”.",
+     "en": "The book I bought, the cake my mother made, the town where I live: a sentence goes right before the noun."
+    },
+    "added": "2026-12-26"
+   },
    {
     "id": "forma-potencial",
     "kind": "lesson",
@@ -796,8 +822,8 @@
      "en": "Conditions with と and ば"
     },
     "summary": {
-     "pt-BR": "Quando chega a primavera, as cerejeiras florescem; se for barato, eu compro.",
-     "en": "When spring comes, the cherry trees bloom; if it is cheap, I will buy it."
+     "pt-BR": "Apertando o botão, sai o bilhete; se for barato, eu compro.",
+     "en": "Press the button and the ticket comes out; if it is cheap, I will buy it."
     }
    },
    {
@@ -832,8 +858,8 @@
      "en": "Favours: てあげる, てくれる, てもらう"
     },
     "summary": {
-     "pt-BR": "Um amigo me ajudou, li para a minha irmã, pode abrir a janela?: ações feitas para alguém.",
-     "en": "A friend helped me, I read to my sister, could you open the window?: things done for someone."
+     "pt-BR": "Um amigo me ajudou, minha mãe fez um bolo para mim, você me ajuda?",
+     "en": "A friend helped me, my mother made me a cake, could you help me?"
     }
    },
    {
@@ -844,8 +870,8 @@
      "en": "The passive"
     },
     "summary": {
-     "pt-BR": "Fui elogiado, roubaram minha carteira, este templo foi construído há 600 anos.",
-     "en": "I was praised, my wallet was stolen, this temple was built 600 years ago."
+     "pt-BR": "Fui elogiado, roubaram minha carteira, peguei chuva: a frase do lado de quem sofreu a ação.",
+     "en": "I was praised, my wallet was stolen, I got caught in the rain: the sentence from the side of whoever it happened to."
     }
    },
    {

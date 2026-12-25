@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { Sticker } from '../practice/Sticker';
 import { useSpeak } from '../../hooks/useSpeak';
@@ -39,6 +39,9 @@ export function SentenceWalk({ sentence, stops }: { sentence: PathExample; stops
   const road = useRef<HTMLOListElement>(null);
   const timers = useRef<number[]>([]);
 
+  // How many letters stand side by side, a sign taking the room of 4.5: on a phone their size comes from it (lesson.css).
+  const letters = stops.reduce((total, { words }) => total + Math.max(4.5, ...words.split(' ').map(word => word.length)), 0);
+
   const stop = () => timers.current.forEach(window.clearTimeout);
   useEffect(() => stop, []);
 
@@ -62,12 +65,14 @@ export function SentenceWalk({ sentence, stops }: { sentence: PathExample; stops
   return (
     <div className="pl-walk" data-testid="sentence-walk">
       <div className="pl-walk-scene">
-        <ol ref={road}>
+        <ol ref={road} style={{ '--letters': letters } as CSSProperties}>
           {stops.map((step, i) => (
             <li key={i} data-role={step.role}>
               <button type="button" aria-pressed={at === i} onClick={() => { stop(); speech.stop(); setAt(i); }}>
                 <span className="pl-walk-sign">
-                  {step.role === 'arrival' ? <Gate /> : <b lang="ja">{step.role === 'shortcut' ? '→' : step.sign}</b>}
+                  {step.role === 'arrival' && <Gate />}
+                  {step.role === 'shortcut' && <b aria-hidden="true">→</b>}
+                  {step.sign && <b lang="ja">{step.sign}</b>}
                   <small>{step.label ?? (step.role === 'arrival' ? t.arrival : t.hidden)}</small>
                 </span>
                 <span lang="ja" className="pl-walk-words"><Words words={step.words} sign={step.sign} /></span>

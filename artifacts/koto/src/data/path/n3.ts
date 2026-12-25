@@ -1,6 +1,7 @@
 import type { PathLevel } from '../../types/path';
 // .ts extensions let the content check import this file under plain Node.
 import { sameInEveryLocale as ja } from '../../strings/locale.ts';
+import { arrival, bare, build, change, check, examples, line, mistake, part, pick, shortcut, stop, text, walk } from './write.ts';
 
 /**
  * N3: the grammar of the third JLPT level, after N4. Examples are in normal script; every example
@@ -507,85 +508,43 @@ export const n3: PathLevel = {
         en: 'Apparently he has already left; a real spring day; I have been a bit forgetful.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'らしい depois da forma comum diz algo que você ouviu, leu ou deduziu de indícios de fora: “parece que”, “pelo visto”. Você passa a informação adiante sem se responsabilizar por ela. Substantivos e adjetivos em な entram direto, sem だ: びょうきらしい, ひまらしい.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'Depois de um substantivo, らしい também pode querer dizer “típico de”, “com tudo o que se espera de”: はるらしい ひ é um dia que tem tudo de primavera. Nesse uso, ele se conjuga como adjetivo em い: こどもらしく ない.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'っぽい é da conversa. Depois de substantivo, é “meio”, “com cara de”: こどもっぽい (infantil), しろっぽい (esbranquiçado). Depois do verbo sem ます, é “que tende a”: わすれっぽい (esquecido), おこりっぽい (que se irrita fácil).',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '田中さんは もう 帰ったらしいです。', reading: 'たなかさんは もう かえったらしいです。', romaji: 'Tanaka-san wa mou kaetta rashii desu', translation: { 'pt-BR': 'Pelo visto, o Tanaka já foi embora.', en: 'Apparently Tanaka has already gone home.' } },
-            { japanese: 'ニュースで 聞いたんですが、来週 台風が 来るらしいです。', reading: 'ニュースで きいたんですが、らいしゅう たいふうが くるらしいです。', romaji: 'nyuusu de kiita n desu ga, raishuu taifuu ga kuru rashii desu', translation: { 'pt-BR': 'Ouvi no noticiário que parece que vem um tufão na semana que vem.', en: 'I heard on the news that a typhoon is apparently coming next week.' } },
-            { japanese: '今日は 春らしい 暖かい 日ですね。', reading: 'きょうは はるらしい あたたかい ひですね。', romaji: 'kyou wa haru rashii atatakai hi desu ne', translation: { 'pt-BR': 'Hoje está um dia quente, bem de primavera.', en: 'It is a warm, real spring day today.' } },
-            { japanese: '最近、忘れっぽく なって 困って います。', reading: 'さいきん、わすれっぽく なって こまって います。', romaji: 'saikin, wasureppoku natte komatte imasu', translation: { 'pt-BR': 'Ultimamente ando esquecido, e isso me incomoda.', en: 'I have been getting forgetful lately, and it bothers me.' } },
-            { japanese: 'この 服は ちょっと 子どもっぽいかな。', reading: 'この ふくは ちょっと こどもっぽいかな。', romaji: 'kono fuku wa chotto kodomoppoi ka na', translation: { 'pt-BR': 'Será que esta roupa é meio infantil?', en: 'I wonder if these clothes are a bit childish.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'らしい, そうだ ou ようだ?',
-          text: 'O そうだ de “dizem que” só repete o que você ouviu. らしい vem do que se ouviu ou de indícios, e soa como uma conclusão com certa distância. ようだ é a sua própria impressão, a partir do que você mesmo viu ou sentiu. E cuidado: こどもらしい elogia uma criança que age como criança; こどもっぽい critica um adulto que age como criança.',
-        },
+        text('No fim desta aula você passa uma notícia adiante sem garantir, e diz que alguém é “meio infantil”.'),
+        part('らしい no fim da frase: pelo visto'),
+        walk(
+          line('たなかさんは もう かえったらしいです。', 'Tanaka-san wa mou kaetta rashii desu', ['Pelo visto, o Tanaka já foi embora.', 'Apparently Tanaka has already gone home.']),
+          stop('topic', 'は', 'assunto', 'たなかさんは', 'o Tanaka', 'Estou falando dele.'),
+          bare('quando', 'もう', 'já', 'Palavra de tempo, sem placa.'),
+          arrival('かえったらしいです', 'foi embora, pelo visto', 'A frase inteira na forma comum, e らしい no fim. Você ouviu ou viu sinais, mas não garante.'),
+        ),
+        text('Nome e adjetivo em な entram sem だ: びょうきらしい, “pelo visto está doente”.'),
+        examples(line('ニュースで 聞いたんですが、来週 台風が 来るらしいです。', 'nyuusu de kiita n desu ga, raishuu taifuu ga kuru rashii desu', ['Deu no noticiário: pelo visto, vem um tufão na semana que vem.', 'I heard on the news that a typhoon is apparently coming next week.'], 'ニュースで きいたんですが、らいしゅう たいふうが くるらしいです。')),
+        text('Compare: そうです repete o que alguém disse. らしいです passa adiante com mais distância. ようです é conclusão sua.'),
+        check(pick('rashii-c1', ['Complete: “Pelo visto, o Tanaka está doente.”', 'Fill in: “Apparently Tanaka is ill.”'], ['らしいです', 'だらしいです', 'のらしいです'], 'O nome encosta em らしい, sem だ.', { japanese: 'たなかさんは びょうき＿＿。', spoken: { japanese: 'たなかさんは びょうきらしいです。' } })),
+        part('らしい entre dois nomes: típico de'),
+        walk(
+          line('きょうは はるらしい ひですね。', 'kyou wa haru rashii hi desu ne', ['Hoje está um dia bem de primavera.', 'It is a real spring day today.']),
+          stop('topic', 'は', 'assunto', 'きょうは', 'hoje', 'O dia de que se fala.'),
+          shortcut('はるらしい', 'bem de primavera', 'Tem tudo o que se espera da primavera. Encosta no nome, como um adjetivo em い.'),
+          arrival('ひですね', 'é um dia', 'ひ é dia.'),
+        ),
+        text('Ele se conjuga como adjetivo em い: こどもらしく ない, “nem parece criança”.'),
+        part('っぽい: com cara de'),
+        text('É da conversa. Depois de nome, é “meio”, “com cara de”. Depois do verbo sem ます, é “que vive fazendo isso”.'),
+        change(['こども', 'こどもっぽい', 'criança, infantil'], ['しろ', 'しろっぽい', 'branco, esbranquiçado'], ['わすれます', 'わすれっぽい', 'esquecer, esquecido'], ['おこります', 'おこりっぽい', 'ficar bravo, que se irrita fácil']),
+        examples(
+          line('この 服は ちょっと 子どもっぽいかな。', 'kono fuku wa chotto kodomoppoi ka na', ['Será que esta roupa é meio infantil?', 'I wonder if this outfit is a bit childish.'], 'この ふくは ちょっと こどもっぽいかな。'),
+          line('最近、忘れっぽく なって 困って います。', 'saikin, wasureppoku natte komatte imasu', ['Ultimamente ando esquecido, e isso me incomoda.', 'I have been getting forgetful lately, and it bothers me.'], 'さいきん、わすれっぽく なって こまって います。'),
+        ),
+        mistake('Trocar os dois. こどもらしい elogia a criança que age como criança. こどもっぽい critica quem já devia ter crescido.'),
+        check(pick('rashii-c2', ['Um adulto fez birra. Complete: “Ele é meio infantil.”', 'A grown man threw a tantrum. Fill in: “He is a bit childish.”'], ['こどもっぽい', 'こどもらしい', 'こどもっぽく'], 'É uma crítica a um adulto: こどもっぽい.', { japanese: 'あの ひとは ちょっと ＿＿です。', spoken: { japanese: 'あの ひとは ちょっと こどもっぽいです。' } })),
       ],
       quiz: [
-        {
-          id: 'rashii-q1',
-          prompt: { 'pt-BR': 'Complete: “Pelo que ouvi, o Tanaka está doente.”', en: 'Fill in: “From what I hear, Tanaka is ill.”' },
-          japanese: 'たなかさんは びょうき＿＿。',
-          options: [ja('らしいです'), ja('だらしいです'), ja('のらしいです'), ja('なそうです')],
-          answer: 0,
-          explanation: 'Substantivo + らしい, sem だ: びょうきらしいです.',
-        },
-        {
-          id: 'rashii-q2',
-          prompt: { 'pt-BR': 'Complete: “Hoje está um dia bem de primavera.”', en: 'Fill in: “Today is a real spring day.”' },
-          japanese: 'きょうは はる＿＿ ひですね。',
-          options: [ja('らしい'), ja('らしく'), ja('だらしい'), ja('そうな')],
-          answer: 0,
-          explanation: 'Substantivo + らしい antes de outro substantivo: はるらしい ひ, um dia típico de primavera.',
-        },
-        {
-          id: 'rashii-q3',
-          prompt: { 'pt-BR': 'Complete: “Ultimamente ando esquecido.”', en: 'Fill in: “I have become forgetful lately.”' },
-          japanese: 'さいきん、＿＿ なりました。',
-          options: [ja('わすれっぽく'), ja('わすれっぽい'), ja('わすれるっぽく'), ja('わすれらしく')],
-          answer: 0,
-          explanation: 'Verbo sem ます + っぽい; antes de なる, o い vira く: わすれっぽく なりました.',
-        },
-        {
-          id: 'rashii-q4',
-          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: 'あの ひとは ちょっと こどもっぽい。',
-          options: [
-            { 'pt-BR': 'Aquela pessoa é meio infantil.', en: 'That person is a bit childish.' },
-            { 'pt-BR': 'Aquela pessoa gosta de crianças.', en: 'That person likes children.' },
-            { 'pt-BR': 'Aquela pessoa tem muitos filhos.', en: 'That person has a lot of children.' },
-            { 'pt-BR': 'Aquela pessoa é muito jovem.', en: 'That person is very young.' },
-          ],
-          answer: 0,
-          explanation: 'こどもっぽい: com jeito de criança, quase sempre como crítica.',
-        },
-        {
-          id: 'rashii-q5',
-          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: 'らいしゅう テストが あるらしいです。',
-          options: [
-            { 'pt-BR': 'Pelo que ouvi, semana que vem tem prova.', en: 'Apparently there is a test next week.' },
-            { 'pt-BR': 'Com certeza tem prova semana que vem.', en: 'There is definitely a test next week.' },
-            { 'pt-BR': 'Semana que vem tem uma prova típica.', en: 'There is a typical test next week.' },
-            { 'pt-BR': 'Quero fazer a prova semana que vem.', en: 'I want to take the test next week.' },
-          ],
-          answer: 0,
-          explanation: 'Forma comum (ある) + らしい: algo que você ouviu.',
-        },
+        pick('rashii-q2', ['Complete: “Hoje está um dia bem de primavera.”', 'Fill in: “Today is a real spring day.”'], ['らしい', 'らしく', 'だらしい', 'そうな'], 'Antes de nome, らしい fica como está, igual a um adjetivo em い.', { japanese: 'きょうは はる＿＿ ひですね。', spoken: { japanese: 'きょうは はるらしい ひですね。' } }),
+        pick('rashii-q3', ['Complete: “Ultimamente fiquei esquecido.”', 'Fill in: “I have become forgetful lately.”'], ['わすれっぽく', 'わすれっぽい', 'わすれるっぽく', 'わすれらしく'], 'わすれます perde o ます. Antes de なる, o い vira く.', { japanese: 'さいきん、＿＿ なりました。', spoken: { japanese: 'さいきん、わすれっぽく なりました。' } }),
+        pick('rashii-q5', ['O que significa?', 'What does it mean?'], [['Pelo visto, semana que vem tem prova.', 'Apparently there is a test next week.'], ['Com certeza tem prova semana que vem.', 'There is definitely a test next week.'], ['Semana que vem tem uma prova típica.', 'There is a typical test next week.'], ['Quero fazer a prova semana que vem.', 'I want to take the test next week.']], 'A frase inteira + らしいです: você ouviu, mas não garante.', { japanese: 'らいしゅう テストが あるらしいです。', spoken: { japanese: 'らいしゅう テストが あるらしいです。' } }),
+        pick('rashii-q6', ['Qual destas frases é um elogio?', 'Which of these is a compliment?'], ['こどもらしくて、かわいいですね。', 'こどもっぽいですね。', 'おこりっぽいですね。', 'わすれっぽいですね。'], 'かわいい é fofo: uma criança com jeito de criança. As outras são “infantil”, “irritado” e “esquecido”.', { spoken: { japanese: 'こどもらしくて、かわいいですね。' } }),
+        build('rashii-q7', ['Diga: “Pelo visto, o Tanaka já foi embora.”', 'Say: “Apparently Tanaka has already gone home.”'], ['たなかさんは', 'もう', 'かえったらしいです。'], ['かえるっぽく', 'たなかさんを'], 'A forma comum do passado, e らしいです no fim.', { spoken: { japanese: 'たなかさんは もう かえったらしいです。' }, also: [['もう', 'たなかさんは', 'かえったらしいです。']] }),
+        build('rashii-q8', ['Diga: “Hoje está um dia bem de primavera.”', 'Say: “Today is a real spring day.”'], ['きょうは', 'はるらしい', 'ひですね。'], ['はるらしく', 'ひを'], 'はるらしい encosta em ひ, dia.', { spoken: { japanese: 'きょうは はるらしい ひですね。' } }),
       ],
     },
     // ---------------------------------------------------------------- cause, topic and time

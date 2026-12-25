@@ -23,6 +23,10 @@ export const examples = (...items: PathExample[]): LessonBlock => ({ kind: 'exam
 
 export const walk = (sentence: PathExample, ...stops: WalkStop[]): LessonBlock => ({ kind: 'walk', sentence, stops });
 export const stop = (role: WalkStop['role'], sign: string, label: string, words: string, gloss: string, text: string): WalkStop => ({ role, sign, label, words, gloss, text });
+/** A word that takes no particle: きのう, いま. */
+export const bare = (label: string, words: string, gloss: string, text: string): WalkStop => ({ role: 'time', label, words, gloss, text });
+/** A clause that ends in the noun after it. */
+export const shortcut = (words: string, gloss: string, text: string): WalkStop => ({ role: 'shortcut', label: 'atalho', words, gloss, text });
 export const hidden = (words: string, sign: string, gloss: string, text: string): WalkStop => ({ role: 'hidden', sign, words, gloss, text });
 export const arrival = (words: string, gloss: string, text: string): WalkStop => ({ role: 'arrival', words, gloss, text });
 
