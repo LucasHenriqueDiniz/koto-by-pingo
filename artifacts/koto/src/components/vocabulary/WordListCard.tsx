@@ -19,7 +19,7 @@ export function WordListCard({ word, mastery, categoryLabel }: WordListCardProps
 
   return (
     <li className="grid grid-cols-[44px_minmax(0,1fr)_auto] sm:grid-cols-[44px_minmax(0,1.1fr)_minmax(0,1.2fr)_minmax(0,1fr)_auto] items-center gap-x-4 py-2.5">
-      <button type="button" onClick={() => speak(word.kana, 0.85)} aria-label={t.listen(word.kana)} className="pg-key">
+      <button type="button" onClick={() => speak({ say: word.kana, written: word.japanese }, 0.85)} aria-label={t.listen(word.kana)} className="pg-key">
         <MaterialIcon name="volume_up" size={23} />
       </button>
       <p className="min-w-0">

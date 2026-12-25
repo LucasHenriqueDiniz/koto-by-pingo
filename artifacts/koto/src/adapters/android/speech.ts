@@ -14,9 +14,9 @@ export function createAndroidSpeech(): Speech {
   return {
     isAvailable: () => available,
 
-    speak(text, rate, { onStart, onEnd, onUnavailable } = {}) {
+    speak({ say }, rate, { onStart, onEnd, onUnavailable } = {}) {
       onStart?.();
-      TextToSpeech.speak({ text, lang: 'ja-JP', rate })
+      TextToSpeech.speak({ text: say, lang: 'ja-JP', rate })
         .then(
           () => {
             available = true;
@@ -27,6 +27,10 @@ export function createAndroidSpeech(): Speech {
           },
         )
         .finally(() => onEnd?.());
+    },
+
+    stop() {
+      void TextToSpeech.stop().catch(() => undefined);
     },
   };
 }

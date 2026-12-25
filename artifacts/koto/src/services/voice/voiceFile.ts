@@ -4,6 +4,8 @@ export interface Spoken {
   say: string;
   /** As written, when `say` is only its reading. It tells 雨 from 飴, which are both あめ and do not sound the same. */
   written?: string;
+  /** False when no voice of the site has read it yet, so the device's voice does. */
+  recorded?: false;
 }
 
 /** A kana card sounds the same in both scripts, so ア takes the recording of あ. */

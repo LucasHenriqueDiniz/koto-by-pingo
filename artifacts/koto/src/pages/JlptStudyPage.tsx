@@ -78,7 +78,7 @@ function SpeakButton({ text, label }: { text: string; label: string }) {
   return (
     <button
       type="button"
-      onClick={() => speak(text, 0.85)}
+      onClick={() => speak({ say: text, recorded: false }, 0.85)}
       className="pg-key"
       aria-label={label}
     >

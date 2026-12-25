@@ -37,7 +37,7 @@ export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
     isAvailable,
 
     // A new audio takes the place of the one before it.
-    speak(text, rate, { onStart, onEnd, onUnavailable } = {}) {
+    speak({ say }, rate, { onStart, onEnd, onUnavailable } = {}) {
       if (!synth || !isAvailable()) {
         onUnavailable?.();
         onEnd?.();
@@ -51,7 +51,7 @@ export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
       };
 
       const play = () => {
-        const utterance = new SpeechSynthesisUtterance(text);
+        const utterance = new SpeechSynthesisUtterance(say);
         utterance.lang = 'ja-JP';
         utterance.rate = rate;
         // With no Japanese voice listed yet, the browser picks one from `lang`.
@@ -95,6 +95,14 @@ export function createWebSpeech(synth: SpeechSynthesis | undefined): Speech {
       if (busy) synth.cancel();
       playWaiting = null;
       play();
+    },
+
+    stop() {
+      endLast();
+      if (!synth || playing === null) return;
+      if (playing.settled) synth.cancel();
+      // Too early to cancel it: the silence waits for its turn, like any other audio.
+      else playWaiting = () => {};
     },
   };
 }

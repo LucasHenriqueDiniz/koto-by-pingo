@@ -207,7 +207,7 @@ export function VocabularyLibraryPage() {
                         </span>
                         <span className="flex items-center shrink-0">
                           {status === 'mastered' && <Stamp className="w-8 h-auto" tilt={-8} />}
-                          <button type="button" onClick={() => speak(word.kana, 0.85)} aria-label={t.wordList.listen(word.kana)} className="pg-key">
+                          <button type="button" onClick={() => speak({ say: word.kana, written: word.japanese }, 0.85)} aria-label={t.wordList.listen(word.kana)} className="pg-key">
                             <MaterialIcon name="volume_up" size={23} />
                           </button>
                         </span>

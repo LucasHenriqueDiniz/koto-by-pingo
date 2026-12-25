@@ -177,7 +177,7 @@ export function HomePage() {
             <span>{wordOfDay.kana}</span>
           </p>
           <p><strong>{meaningIn(wordOfDay, locale)}</strong> {wordOfDay.romaji}</p>
-          <button type="button" className="bk-word-play" onClick={() => speak(wordOfDay.kana, 0.85)} aria-label={t.path.step.listen(wordOfDay.kana)} data-testid="home-word-listen">
+          <button type="button" className="bk-word-play" onClick={() => speak({ say: wordOfDay.kana, written: wordOfDay.japanese }, 0.85)} aria-label={t.path.step.listen(wordOfDay.kana)} data-testid="home-word-listen">
             <MaterialIcon name="volume_up" size={24} />
           </button>
         </section>
