@@ -14,6 +14,20 @@ interface MultipleChoiceModeProps {
   items: KanaItem[];
 }
 
+// Deduplicate by romaji before picking distractors so pairs sharing a reading
+// (e.g. じ/ぢ, ず/づ) never produce duplicate ChoiceList keys or buttons.
+export function buildKanaOptions(current: KanaItem, pool: KanaItem[] = allKana): string[] {
+  const distinctRomaji = [
+    ...new Set(
+      pool
+        .filter(k => k.script === current.script && k.romaji !== current.romaji)
+        .map(k => k.romaji),
+    ),
+  ];
+  const distractors = shuffle(distinctRomaji).slice(0, 3);
+  return shuffle([current.romaji, ...distractors]);
+}
+
 export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   const { current, sessionCorrect, sessionTotal, sessionAccuracy, registerResult, next } = useKanaQueue(items);
   const [selected, setSelected] = useState<string | null>(null);
@@ -21,12 +35,7 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   const t = strings.kana;
   const p = strings.practice;
 
-  const options = useMemo(() => {
-    if (!current) return [];
-    const pool = allKana.filter(k => k.script === current.script && k.romaji !== current.romaji);
-    const distractors = shuffle(pool).slice(0, 3).map(k => k.romaji);
-    return shuffle([current.romaji, ...distractors]);
-  }, [current]);
+  const options = useMemo(() => (current ? buildKanaOptions(current) : []), [current]);
 
   const handleSelect = useCallback((romaji: string) => {
     if (!current || selected) return;
