@@ -9,6 +9,7 @@ every word alone is looked up in it too, and the list wins where the two differ.
 import json
 import re
 import sys
+from pathlib import Path
 
 import pyopenjtalk
 
@@ -17,6 +18,10 @@ from kana import hiragana, katakana, morae, sounds
 CURRENT = re.compile(r'\-(.*?)\+')
 POSITION = re.compile(r'/A:([0-9\-]+)\+(\d+)\+(\d+)/')
 ENDS = {*'aiueoAIUEO', 'N', 'cl'}
+
+
+#: Phrases that OpenJTalk says with the pitch of another word, corrected by hand: accents.json has them with ' after the last high mora.
+FALLS = {phrase.replace("'", ''): len(morae(phrase.split("'")[0])) if "'" in phrase else 0 for phrase in json.loads(Path(__file__).with_name('accents.json').read_text())}
 
 
 def only_kana(text):
@@ -51,6 +56,28 @@ def read(text):
         last = at
     if len(groups) != len(units):
         raise ValueError(f'{text}: {len(units)} morae in the reading and {len(groups)} in the labels')
+    for w, word in enumerate(words):
+        # 食べたい falls after た and 降りそう after そ. OpenJTalk leaves the fall where the verb has it.
+        if word['string'] != 'たる' and word['orig'] in ('たい', 'そう') and word['chain_flag'] == 1:
+            first = of_word.index(w)
+            inside = [i for i, group in enumerate(groups) if group['phrase'] == groups[first]['phrase']]
+            fall_at = inside[0] + groups[first]['nucleus'] - 1
+            if fall_at < first and of_word[fall_at] == w - 1:
+                for i in inside:
+                    groups[i]['nucleus'] = first - inside[0] + 1
+        # 高い falls after か, and 高くない after た (た'かくない): not after く.
+        if word['orig'] == 'ない' and word['chain_flag'] == 1 and words[w - 1]['pos'] == '形容詞':
+            last = of_word.index(w) - 1
+            inside = [i for i, group in enumerate(groups) if group['phrase'] == groups[last]['phrase']]
+            if groups[last]['nucleus'] == last - inside[0] + 1:
+                place = max(1, pyopenjtalk.run_frontend(words[w - 1]['orig'])[0]['acc'] - 1)
+                for i in inside:
+                    groups[i]['nucleus'] = place
+    for number in range(phrase + 1):
+        where = [i for i, group in enumerate(groups) if group['phrase'] == number]
+        place = FALLS.get(''.join(units[i] for i in where))
+        for i in where if place is not None else ():
+            groups[i]['nucleus'] = place or len(where)
     for group, unit, sound, w in zip(groups, units, sounds(units), of_word):
         nucleus, at = group['nucleus'], group.pop('at')
         group.update(kana=unit, sound=sound, word=w, high=at == 1 if nucleus == 1 else 1 < at <= nucleus)
@@ -58,8 +85,8 @@ def read(text):
 
 
 def spell(text):
-    """A reading given by hand in kanji.json: "=なんよ'ーび", with ' after the last high mora and / between phrases."""
-    units, phrases = [], text.lstrip('=').rstrip('。').split('/')
+    """A reading given by hand in kanji.json: "=なんよ'ーび", with ' after the last high mora and / between phrases, or 、 for a pause."""
+    units, phrases = [], re.split('[/、]', text.lstrip('=').rstrip('。'))
     for number, phrase in enumerate(phrases):
         nucleus = len(morae(phrase.split("'")[0])) if "'" in phrase else 0
         kana = morae(phrase.replace("'", ''))
@@ -97,7 +124,8 @@ def main(source, output, accents=None):
             plan.append({**line, 'pauses': [], 'morae': [{'phones': phones, 'phrase': 0, 'nucleus': 1, 'kana': unit[0], 'sound': sounds(unit)[0], 'word': 0, 'high': True}]})
             continue
         if line['source'].startswith('='):
-            plan.append({**line, 'pauses': [], 'morae': spell(line['source'])})
+            before = [spell(line['source'][:at]) for at, c in enumerate(line['source']) if c == '、']
+            plan.append({**line, 'pauses': [len(units) - 1 for units in before], 'morae': spell(line['source'])})
             continue
         wanted = only_kana(line['say'])
         try:
