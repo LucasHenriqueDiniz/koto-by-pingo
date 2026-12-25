@@ -78,7 +78,7 @@ export interface BuildQuestion extends QuestionBase {
   pieces: string[];
   /** Pieces that do not belong: mistakes people make, not random words. */
   extra: string[];
-  /** Other orders of `pieces` that are right too. */
+  /** Other sentences made of `pieces` that are right too: another order, or without what can be left unsaid. */
   also?: string[][];
 }
 
@@ -103,8 +103,8 @@ interface PathStepBase {
   id: string;
   title: LocalizedText;
   summary: LocalizedText;
-  /** Set on a step that entered the path after launch: it does not call back who was already past it. */
-  added?: true;
+  /** The first day (YYYY-MM-DD) the path had this step, when it entered after launch: it does not call back who was already past it. */
+  added?: string;
 }
 
 /** Learn a set of kana, then practise them with the kana modes. Done when every kana is mastered. */

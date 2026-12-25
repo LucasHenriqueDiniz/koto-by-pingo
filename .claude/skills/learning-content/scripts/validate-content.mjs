@@ -133,7 +133,7 @@ for (const { level, step } of pathSteps) {
       if ('pieces' in q) {
         check(q.pieces.length >= 2, `${at} ${q.id}: nothing to put in order`);
         checkUnique(`${at} ${q.id} piece`, [...q.pieces, ...q.extra]);
-        for (const order of q.also ?? []) check([...order].sort().join() === [...q.pieces].sort().join(), `${at} ${q.id}: another order with other pieces`);
+        for (const order of q.also ?? []) check(order.every(piece => q.pieces.includes(piece)) && new Set(order).size === order.length, `${at} ${q.id}: another sentence with other pieces`);
         const said = q.spoken?.reading ?? q.spoken?.japanese;
         check(said && plain(said) === plain(q.pieces.join('')), `${at} ${q.id}: spoken is not the sentence of the pieces`);
         continue;

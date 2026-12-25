@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { Sticker } from '../practice/Sticker';
 import { useSpeak } from '../../hooks/useSpeak';
-import { useStrings } from '../../contexts/LocaleContext';
+import { useLocale, useStrings } from '../../contexts/LocaleContext';
+import { usePlatform } from '../../contexts/PlatformContext';
 import type { PathExample, WalkStop } from '../../types/path';
 import { speakable } from './speakable';
 
@@ -30,6 +31,8 @@ function Words({ words, sign }: { words: string; sign?: string }) {
  */
 export function SentenceWalk({ sentence, stops }: { sentence: PathExample; stops: WalkStop[] }) {
   const t = useStrings().path.lesson;
+  const { locale } = useLocale();
+  const { speech } = usePlatform();
   const speak = useSpeak();
   const [at, setAt] = useState<number | null>(null);
   const [left, setLeft] = useState<number | null>(null);
@@ -62,7 +65,7 @@ export function SentenceWalk({ sentence, stops }: { sentence: PathExample; stops
         <ol ref={road}>
           {stops.map((step, i) => (
             <li key={i} data-role={step.role}>
-              <button type="button" aria-pressed={at === i} onClick={() => { stop(); setAt(i); }}>
+              <button type="button" aria-pressed={at === i} onClick={() => { stop(); speech.stop(); setAt(i); }}>
                 <span className="pl-walk-sign">
                   {step.role === 'arrival' ? <Gate /> : <b lang="ja">{step.role === 'shortcut' ? '→' : step.sign}</b>}
                   <small>{step.label ?? (step.role === 'arrival' ? t.arrival : t.hidden)}</small>
@@ -77,7 +80,7 @@ export function SentenceWalk({ sentence, stops }: { sentence: PathExample; stops
           <span key={at} className="pl-walk-pingo" style={left === null ? undefined : { left }}><Sticker pose="happy" /></span>
         </div>
       </div>
-      <p className="font-bold">{sentence.translation['pt-BR']}</p>
+      <p className="font-bold">{sentence.translation[locale]}</p>
       <p role="status" className="pl-walk-text">{at === null ? t.walkHint : stops[at].text}</p>
       <button type="button" className="pg-btn pg-btn-primary justify-self-start" onClick={walk}>
         <MaterialIcon name="volume_up" size={22} />

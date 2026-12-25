@@ -694,18 +694,21 @@ export function getPathStepStatuses(steps: PathOutlineStep[]): Record<string, Pa
       statuses[step.id] = { addedBehind: false, done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut, started: bestScore !== undefined };
     }
   }
-  let passed = false;
-  for (const step of [...steps].reverse()) {
-    const status = statuses[step.id];
-    status.addedBehind = passed && step.added === true && !status.done && !status.started;
-    passed ||= status.done;
-  }
+  // A later step passed before the day this one entered the path, or marked by a placement test that did not know it.
+  steps.forEach((step, i) => {
+    const { added } = step;
+    if (!added || statuses[step.id].done) return;
+    statuses[step.id].addedBehind = steps.slice(i + 1).some(({ id }) => {
+      const { testedOut, completedAt } = records[id] ?? {};
+      return testedOut === true || (completedAt !== undefined && completedAt < added);
+    });
+  });
   return statuses;
 }
 
 /** The index of the step to go on with: the first one left halfway, else the first not done, and what was added behind the learner last. -1 at the end of the path. */
 export function nextStepIndex(steps: PathOutlineStep[], statuses: Record<string, PathStepStatus>): number {
-  const halfway = steps.findIndex(step => statuses[step.id]?.started && !statuses[step.id].done);
+  const halfway = steps.findIndex(step => statuses[step.id]?.started && !statuses[step.id].done && !statuses[step.id].addedBehind);
   if (halfway >= 0) return halfway;
   const ahead = steps.findIndex(step => !statuses[step.id]?.done && !statuses[step.id]?.addedBehind);
   return ahead >= 0 ? ahead : steps.findIndex(step => !statuses[step.id]?.done);

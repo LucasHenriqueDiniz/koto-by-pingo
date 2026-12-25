@@ -33,7 +33,7 @@ export function usePathView() {
     detailOf: (step: PathStep): string => {
       const status = statuses[step.id];
       if (status?.testedOut) return t.status.testedOut;
-      if (status?.addedBehind) return t.status.added;
+      if (status?.addedBehind && !status.started) return t.status.added;
       if (step.kind === 'kana' && status) return t.status.kanaProgress(status.mastered, status.total);
       if (step.kind === 'lesson' && status?.bestScore !== undefined) return t.status.bestScore(status.bestScore);
       return t.kinds[step.kind];

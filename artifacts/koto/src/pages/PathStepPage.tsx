@@ -128,7 +128,7 @@ export function PathStepPage() {
         <Surface on="wood" last>
           <div className="k-lesson">
             <div className="k-lesson-main">
-              <LessonSheets blocks={step.blocks} />
+              <LessonSheets key={step.id} blocks={step.blocks} />
               {step.furtherReading && step.furtherReading.length > 0 && (
                 <Sheet>
                   <p className="pg-explain-title">{t.step.furtherReading}</p>

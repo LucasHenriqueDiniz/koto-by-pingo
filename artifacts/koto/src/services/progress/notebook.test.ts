@@ -63,15 +63,27 @@ describe('the step to go on with', () => {
 
   it('is not a step that entered the path behind the learner, whose place stays complete', async () => {
     const [first, ...rest] = STEPS;
-    const added = { ...first, id: 'aula-nova', added: true as const };
+    const added = { ...first, id: 'aula-nova', added: '2026-12-26' };
     const steps = [first, added, ...rest];
-    const past = await open({ 'koto:path_progress': { [first.id]: { bestScore: 100 }, [rest[0].id]: { testedOut: true } } });
-    const statuses = past.getPathStepStatuses(steps);
-    expect(statuses['aula-nova'].addedBehind).toBe(true);
-    expect(past.nextStepIndex(steps, statuses)).toBe(3);
+    const nextFor = async (progress: Record<string, unknown>) => {
+      const app = await open({ 'koto:path_progress': progress });
+      const statuses = app.getPathStepStatuses(steps);
+      return [statuses['aula-nova'].addedBehind, app.nextStepIndex(steps, statuses)];
+    };
+    const later = rest[0].id;
+    expect(await nextFor({ [first.id]: { bestScore: 100 }, [later]: { testedOut: true } })).toEqual([true, 3]);
+    // Tried out of curiosity, and not passed: the learner still goes on from where they were.
+    expect(await nextFor({ [first.id]: { bestScore: 100 }, [later]: { testedOut: true }, 'aula-nova': { bestScore: 50 } })).toEqual([true, 3]);
+    expect(await nextFor({ [first.id]: { bestScore: 100 } })).toEqual([false, 1]);
 
-    const notThere = await open({ 'koto:path_progress': { [first.id]: { bestScore: 100 } } });
-    expect(notThere.nextStepIndex(steps, notThere.getPathStepStatuses(steps))).toBe(1);
+    // A later step passed since the day it entered, by someone who skipped ahead: the lesson still waits for them.
+    const lesson = { ...first, id: 'outra-aula' };
+    const skipped = async (completedAt: string) => {
+      const app = await open({ 'koto:path_progress': { [lesson.id]: { bestScore: 100, completedAt } } });
+      return app.getPathStepStatuses([added, lesson])['aula-nova'].addedBehind;
+    };
+    expect(await skipped('2026-12-20T10:00:00.000Z')).toBe(true);
+    expect(await skipped('2026-12-27T10:00:00.000Z')).toBe(false);
 
     const atTheEnd = await open({ 'koto:path_progress': Object.fromEntries(STEPS.map(step => [step.id, { testedOut: true }])) });
     expect(atTheEnd.nextStepIndex(steps, atTheEnd.getPathStepStatuses(steps))).toBe(1);

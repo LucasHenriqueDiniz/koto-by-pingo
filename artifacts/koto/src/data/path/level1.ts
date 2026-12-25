@@ -172,7 +172,7 @@ export const level1: PathLevel = {
         pick('desu-q2', ['Como se lê は em わたしは?', 'How is は read in わたしは?'], ['wa', 'ha', 'ba', 'a'], 'Como placa, は se lê “wa”: watashi wa.'),
         pick('desu-q3', ['O que significa a frase?', 'What does the sentence mean?'], [['O Tanaka é professor.', 'Tanaka is a teacher.'], ['Eu sou o Tanaka.', 'I am Tanaka.'], ['O Tanaka é estudante.', 'Tanaka is a student.'], ['O professor se chama Tanaka?', 'Is the teacher called Tanaka?']], 'たなかさん é o assunto (com は) e せんせい é o que se diz dele.', { japanese: 'たなかさんは せんせいです。', spoken: { japanese: 'たなかさんは せんせいです。' } }),
         pick('desu-q4', ['Como dizer “Eu sou brasileiro”?', 'How do you say “I am Brazilian”?'], ['わたしは ブラジルじんです。', 'わたしは ブラジルです。', 'わたしを ブラジルじんです。', 'わたしは です ブラジルじん。'], 'じん depois de um país forma a nacionalidade: ブラジルじん. Sem じん, a frase fala do país.', { spoken: { japanese: 'わたしは ブラジルじんです。' } }),
-        build('desu-q7', ['Você é a Maria. Apresente-se: “Eu sou a Maria.”', 'You are Maria. Introduce yourself: “I am Maria.”'], ['わたしは', 'マリアです。'], ['マリアさんです。', 'わたしを'], 'さん é só para o nome dos outros.', { spoken: { japanese: 'わたしは マリアです。' } }),
+        build('desu-q7', ['Você é a Maria. Apresente-se: “Eu sou a Maria.”', 'You are Maria. Introduce yourself: “I am Maria.”'], ['わたしは', 'マリアです。'], ['マリアさんです。', 'わたしを'], 'さん é só para o nome dos outros.', { spoken: { japanese: 'わたしは マリアです。' }, also: [['マリアです。']] }),
         build('desu-q8', ['Diga: “O Tanaka é professor.”', 'Say: “Tanaka is a teacher.”'], ['たなかさんは', 'せんせいです。'], ['せんせいは', 'わたしは'], 'O assunto é o Tanaka, e です fecha a frase.', { spoken: { japanese: 'たなかさんは せんせいです。' } }),
       ],
       furtherReading: [
@@ -386,7 +386,7 @@ export const level1: PathLevel = {
     {
       kind: 'lesson',
       id: 'numeros-e-horas',
-      added: true,
+      added: '2026-12-26',
       title: { 'pt-BR': 'なんじ: números até 12 e as horas', en: 'なんじ: numbers up to 12 and the time' },
       summary: {
         'pt-BR': 'Contar de 1 a 12, perguntar e dizer as horas, e “e meia” com はん.',
@@ -1086,7 +1086,7 @@ export const level1: PathLevel = {
         pick('ga-q2', ['Complete: “Há uma televisão no quarto.”', 'Fill in: “There is a television in the room.”'], ['あります', 'います', 'です', 'いきます'], 'Uma televisão é uma coisa, então あります. います é para pessoas e animais.', { japanese: 'へやに テレビが ＿＿。', spoken: { japanese: 'へやに テレビが あります。' } }),
         pick('ga-q6', ['Complete: “Há um cachorro no parque.”', 'Fill in: “There is a dog in the park.”'], ['に', 'で', 'を', 'が'], 'Para dizer onde alguém ou algo está, o lugar leva に. で é para o lugar de uma ação ou de um evento.', { japanese: 'こうえん＿＿ いぬが います。', spoken: { japanese: 'こうえんに いぬが います。' } }),
         pick('ga-q4', ['Como perguntar “Quem vem?”', 'How do you ask “Who is coming?”'], ['だれが きますか。', 'だれは きますか。', 'だれを きますか。', 'だれで きますか。'], 'Quando “quem” faz a ação, ele leva が, e não は.', { spoken: { japanese: 'だれが きますか。' } }),
-        build('ga-q7', ['Diga: “Eu gosto de gatos.”', 'Say: “I like cats.”'], ['わたしは', 'ねこが', 'すきです。'], ['ねこを'], 'Para mim, gatos agradam: ねこが すきです.', { spoken: { japanese: 'わたしは ねこが すきです。' }, also: [['ねこが', 'わたしは', 'すきです。']] }),
+        build('ga-q7', ['Diga: “Eu gosto de gatos.”', 'Say: “I like cats.”'], ['わたしは', 'ねこが', 'すきです。'], ['ねこを'], 'Para mim, gatos agradam: ねこが すきです.', { spoken: { japanese: 'わたしは ねこが すきです。' }, also: [['ねこが', 'わたしは', 'すきです。'], ['ねこが', 'すきです。']] }),
         build('ga-q8', ['Diga: “Há uma televisão no quarto.”', 'Say: “There is a television in the room.”'], ['へやに', 'テレビが', 'あります。'], ['います。', 'テレビを'], 'O lugar com に, o que está lá com が, e あります no fim.', { spoken: { japanese: 'へやに テレビが あります。' }, also: [['テレビが', 'へやに', 'あります。']] }),
       ],
       furtherReading: [
