@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Japanese } from '@/components/ui/Japanese';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { Sticker } from '../practice/Sticker';
@@ -168,7 +169,7 @@ export function LessonBlocks({ blocks, wide = false, voice = true }: LessonBlock
             return (
               <ul key={i} className="pl-change">
                 {block.items.map(({ from, to, note }) => (
-                  <li key={to + from}>
+                  <li key={to + from} style={{ '--letters': Math.max(from.length, to.length) } as CSSProperties}>
                     <Changed word={from} other={to} />
                     <span aria-hidden="true">→</span>
                     <Changed word={to} other={from} />
