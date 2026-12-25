@@ -82,7 +82,7 @@ export function PathStepPage() {
       )}
 
       {/* Turning the page: the step before and the step after. */}
-      <nav className="pl-others" aria-label={t.step.turnPage}>
+      <nav className="k-turns" aria-label={t.step.turnPage}>
         {next && <StepLink way="next" label={t.step.nextStep} entry={next} ready={status?.done} />}
         {previous && <StepLink way="previous" label={t.step.previousStep} entry={previous} />}
       </nav>
@@ -170,7 +170,7 @@ function StepLink({ way, label, entry: { level, step }, ready }: { way: 'next' |
   const { locale } = useLocale();
   const { art } = PLACES[level.id];
   return (
-    <Link href={stepHref(level.id, step.id)} className="pl-other k-turn" data-way={way} data-ready={ready || undefined} data-testid={`path-step-${way}`}>
+    <Link href={stepHref(level.id, step.id)} className="k-turn" data-way={way} data-ready={ready || undefined} data-testid={`path-step-${way}`}>
       <Lantern place={art} on={Boolean(ready)}><StepGlyph step={step} /></Lantern>
       <span className="min-w-0">
         <small>{label}</small>

@@ -32,7 +32,7 @@ export function LoginPage() {
   }, [isAuthenticated, setLocation]);
 
   return (
-    <div className="k-page k-login min-h-screen flex flex-col">
+    <div className="k-page min-h-screen flex flex-col">
       {/* No app shell here: a bar with the way back and the brand, as on the family's sign-in. */}
       <div className="border-b border-pg-line-2 bg-[var(--pg-bar)]">
         <div className="max-w-6xl mx-auto h-16 px-[var(--pg-gutter)] lg:px-10 flex items-center justify-between gap-4">
