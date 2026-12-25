@@ -1064,13 +1064,13 @@ export const n3: PathLevel = {
         },
         {
           kind: 'paragraph',
-          text: 'Alguns verbos muito usados têm formas próprias. Primeiro aprenda a reconhecê-las; usar vem com o tempo.',
+          text: 'Alguns verbos muito usados têm formas próprias. Primeiro aprenda a reconhecê-las; usar vem com o tempo. Em quatro deles, o る vira い antes de ます: いらっしゃいます, おっしゃいます, なさいます e くださいます.',
         },
         {
           kind: 'table',
           head: ['Verbo comum', 'Respeito (そんけいご)', 'Modéstia (けんじょうご)'],
           rows: [
-            ['いく・くる', 'いらっしゃる', 'まいる'],
+            ['いく・くる', 'いらっしゃる', 'まいる; うかがう (visitar)'],
             ['いる', 'いらっしゃる', 'おる'],
             ['いう', 'おっしゃる', 'もうす'],
             ['たべる・のむ', 'めしあがる', 'いただく'],
@@ -1083,7 +1083,7 @@ export const n3: PathLevel = {
         },
         {
           kind: 'paragraph',
-          text: 'Os outros verbos seguem dois moldes, com o verbo na forma ます sem o ます. Respeito: お + verbo + に なる, como おかえりに なる. Modéstia: お + verbo + する, como おもちする, “eu levo para o senhor”. Com muitas palavras de origem chinesa, entra ご no lugar de お: ごあんないします, “eu acompanho o senhor”.',
+          text: 'Os outros verbos seguem dois moldes, com o verbo na forma ます sem o ます. Respeito: お + verbo + に なる, como おかえりに なる. Modéstia: お + verbo + する, como おもちする, “eu levo para o senhor”. Com muitas palavras de dois kanji, como あんない (案内), entra ご no lugar de お: ごあんないします, “eu acompanho o senhor”.',
         },
         {
           kind: 'examples',

@@ -5,7 +5,8 @@ import { cureDolly, nhk } from './furtherReading.ts';
 
 /**
  * N5: the grammar of the first JLPT level, after level 1's particles. Examples are in normal
- * script; every example with kanji carries its kana reading.
+ * script; every example with kanji carries its kana reading. Text, tables and quizzes have no room for one, so they
+ * stay in kana, at every level.
  */
 export const n5: PathLevel = {
   id: 'n5',
@@ -36,7 +37,7 @@ export const n5: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Os adjetivos em い terminam em い: 高い (caro, alto), 安い (barato), おいしい (gostoso), 大きい (grande). Eles vêm direto antes do substantivo (高い 本, um livro caro) ou no fim da frase, com です.',
+          text: 'Os adjetivos em い terminam em い: たかい (caro, alto), やすい (barato), おいしい (gostoso), おおきい (grande). Eles vêm direto antes do substantivo (たかい ほん, um livro caro) ou no fim da frase, com です.',
         },
         {
           kind: 'paragraph',
@@ -46,7 +47,7 @@ export const n5: PathLevel = {
           kind: 'table',
           head: ['', 'presente', 'negativa', 'passado', 'passado negativo'],
           rows: [
-            ['caro', '高いです', '高くないです', '高かったです', '高くなかったです'],
+            ['caro', 'たかいです', 'たかくないです', 'たかかったです', 'たかくなかったです'],
             ['bom (irregular)', 'いいです', 'よくないです', 'よかったです', 'よくなかったです'],
           ],
         },
@@ -63,16 +64,16 @@ export const n5: PathLevel = {
         {
           kind: 'tip',
           title: 'Dois erros comuns',
-          text: 'O passado é 高かったです, nunca 高いでした. E いい é irregular: as outras formas vêm de よい (よくない, よかった). Cuidado também com きれい e きらい: terminam em い, mas são adjetivos em な, da próxima lição.',
+          text: 'O passado é たかかったです, nunca たかいでした. E いい é irregular: as outras formas vêm de よい (よくない, よかった). Cuidado também com きれい e きらい: terminam em い, mas são adjetivos em な, da próxima lição.',
         },
       ],
       quiz: [
         {
           id: 'adj-i-q1',
-          prompt: { 'pt-BR': 'Qual é a negativa de 高いです?', en: 'What is the negative of 高いです?' },
-          options: [ja('高くないです'), ja('高いじゃないです'), ja('高くです'), ja('高いないです')],
+          prompt: { 'pt-BR': 'Qual é a negativa de たかいです?', en: 'What is the negative of たかいです?' },
+          options: [ja('たかくないです'), ja('たかいじゃないです'), ja('たかくです'), ja('たかいないです')],
           answer: 0,
-          explanation: 'Nos adjetivos em い, o い vira く e entra ない: 高い → 高くない. じゃない é para substantivos e adjetivos em な.',
+          explanation: 'Nos adjetivos em い, o い vira く e entra ない: たかい → たかくない. じゃない é para substantivos e adjetivos em な.',
         },
         {
           id: 'adj-i-q2',
@@ -101,14 +102,14 @@ export const n5: PathLevel = {
           prompt: { 'pt-BR': 'Qual destes não é um adjetivo em い?', en: 'Which of these is not an い-adjective?' },
           options: [ja('きれい'), ja('たかい'), ja('おいしい'), ja('ちいさい')],
           answer: 0,
-          explanation: 'きれい termina em い, mas é adjetivo em な: きれいな 花, きれいじゃないです.',
+          explanation: 'きれい termina em い, mas é adjetivo em な: きれいな はな, きれいじゃないです.',
         },
         {
           id: 'adj-i-q6',
           prompt: { 'pt-BR': 'Como dizer “Este livro não é caro”?', en: 'How do you say “This book is not expensive”?' },
-          options: [ja('この 本は 高くないです。'), ja('この 本は 高いです。'), ja('この 本は 高かったです。'), ja('この 本は 高くなかったです。')],
+          options: [ja('この ほんは たかくないです。'), ja('この ほんは たかいです。'), ja('この ほんは たかかったです。'), ja('この ほんは たかくなかったです。')],
           answer: 0,
-          explanation: '高くないです é a negativa do presente. 高くなかったです seria “não era caro”.',
+          explanation: 'たかくないです é a negativa do presente. たかくなかったです seria “não era caro”.',
         },
       ],
       furtherReading: [
@@ -189,7 +190,7 @@ export const n5: PathLevel = {
             { 'pt-BR': 'verbo', en: 'verb' },
           ],
           answer: 0,
-          explanation: 'きれい termina em い, mas é do tipo な: きれいな 花, きれいじゃないです.',
+          explanation: 'きれい termina em い, mas é do tipo な: きれいな はな, きれいじゃないです.',
         },
         {
           id: 'adj-na-q5',
@@ -201,7 +202,7 @@ export const n5: PathLevel = {
         {
           id: 'adj-na-q6',
           prompt: { 'pt-BR': 'Complete: “É uma criança animada.”', en: 'Fill in: “It is a lively child.”' },
-          japanese: 'げんき＿＿ 子どもです。',
+          japanese: 'げんき＿＿ こどもです。',
           options: [ja('な'), ja('の'), ja('い'), ja('です')],
           answer: 0,
           explanation: 'げんき é adjetivo em な; antes do substantivo, leva な.',
@@ -224,7 +225,7 @@ export const n5: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Todo verbo tem uma forma de dicionário, a que aparece no dicionário e na fala informal: 食べる (comer), 飲む (beber), 行く (ir), する (fazer). Ela termina sempre em som de “u”. Para conjugar, primeiro é preciso saber o grupo do verbo.',
+          text: 'Todo verbo tem uma forma de dicionário, a que aparece no dicionário e na fala informal: たべる (comer), のむ (beber), いく (ir), する (fazer). Ela termina sempre em som de “u”. Para conjugar, primeiro é preciso saber o grupo do verbo.',
         },
         {
           kind: 'table',
@@ -384,9 +385,9 @@ export const n5: PathLevel = {
         {
           id: 'nai-q6',
           prompt: { 'pt-BR': 'Qual frase você diria a um amigo próximo?', en: 'Which sentence would you say to a close friend?' },
-          options: [ja('きょうは 行かない。'), ja('きょうは 行きません。')],
+          options: [ja('きょうは いかない。'), ja('きょうは いきません。')],
           answer: 0,
-          explanation: 'A forma ない é a informal. 行きません é a mesma frase, educada.',
+          explanation: 'A forma ない é a informal. いきません é a mesma frase, educada.',
         },
       ],
       furtherReading: [
@@ -521,7 +522,7 @@ export const n5: PathLevel = {
         {
           id: 'teimasu-q1',
           prompt: { 'pt-BR': 'Como dizer “Agora estou lendo um livro”?', en: 'How do you say “I am reading a book now”?' },
-          options: [ja('今 本を よんでいます。'), ja('今 本を よみます。'), ja('今 本を よんでください。'), ja('今 本を よみました。')],
+          options: [ja('いま ほんを よんでいます。'), ja('いま ほんを よみます。'), ja('いま ほんを よんでください。'), ja('いま ほんを よみました。')],
           answer: 0,
           explanation: 'Ação em andamento é forma て + います: よんでいます.',
         },
@@ -642,7 +643,7 @@ export const n5: PathLevel = {
         {
           id: 'ta-q5',
           prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: 'きのう えいがを 見た。',
+          japanese: 'きのう えいがを みた。',
           options: [
             { 'pt-BR': 'Ontem vi um filme.', en: 'I watched a film yesterday.' },
             { 'pt-BR': 'Amanhã vou ver um filme.', en: 'I will watch a film tomorrow.' },
@@ -650,7 +651,7 @@ export const n5: PathLevel = {
             { 'pt-BR': 'Estou vendo um filme.', en: 'I am watching a film.' },
           ],
           answer: 0,
-          explanation: '見た é o passado informal de 見る: vi.',
+          explanation: 'みた é o passado informal de みる: vi.',
         },
       ],
       furtherReading: [
@@ -669,7 +670,7 @@ export const n5: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Para dizer que quer fazer algo, tire o ます do verbo e ponha たい: 行きます → 行きたい (quero ir). たい se comporta como um adjetivo em い: 行きたくない (não quero ir), 行きたかった (queria ir).',
+          text: 'Para dizer que quer fazer algo, tire o ます do verbo e ponha たい: いきます → いきたい (quero ir). たい se comporta como um adjetivo em い: いきたくない (não quero ir), いきたかった (queria ir).',
         },
         {
           kind: 'examples',
@@ -690,9 +691,9 @@ export const n5: PathLevel = {
         {
           id: 'tai-q1',
           prompt: { 'pt-BR': 'Como dizer “Quero ir ao Japão”?', en: 'How do you say “I want to go to Japan”?' },
-          options: [ja('日本に 行きたいです。'), ja('日本に 行くたいです。'), ja('日本に 行ったいです。'), ja('日本に 行きたです。')],
+          options: [ja('にほんに いきたいです。'), ja('にほんに いくたいです。'), ja('にほんに いったいです。'), ja('にほんに いきたです。')],
           answer: 0,
-          explanation: 'たい se junta ao verbo sem o ます: 行きます → 行きたい.',
+          explanation: 'たい se junta ao verbo sem o ます: いきます → いきたい.',
         },
         {
           id: 'tai-q2',
@@ -718,7 +719,7 @@ export const n5: PathLevel = {
         {
           id: 'tai-q5',
           prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: '何を 飲みたいですか。',
+          japanese: 'なにを のみたいですか。',
           options: [
             { 'pt-BR': 'O que você quer beber?', en: 'What do you want to drink?' },
             { 'pt-BR': 'O que você bebeu?', en: 'What did you drink?' },
@@ -726,7 +727,7 @@ export const n5: PathLevel = {
             { 'pt-BR': 'Você quer beber?', en: 'Do you want a drink?' },
           ],
           answer: 0,
-          explanation: '何を é “o quê”, 飲みたい é “quero beber”, e か faz a pergunta.',
+          explanation: 'なにを é “o quê”, のみたい é “quero beber”, e か faz a pergunta.',
         },
       ],
       furtherReading: [
@@ -745,7 +746,7 @@ export const n5: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Troque o ます por ましょう e a frase vira uma proposta: 行きましょう, vamos! Com ませんか (“não quer…?”), vira um convite educado, que deixa a outra pessoa à vontade para recusar. E ましょうか pode oferecer ajuda (“quer que eu…?”) ou propor algo em forma de pergunta (“vamos…?”).',
+          text: 'Troque o ます por ましょう e a frase vira uma proposta: いきましょう, vamos! Com ませんか (“não quer…?”), vira um convite educado, que deixa a outra pessoa à vontade para recusar. E ましょうか pode oferecer ajuda (“quer que eu…?”) ou propor algo em forma de pergunta (“vamos…?”).',
         },
         {
           kind: 'examples',
@@ -767,16 +768,16 @@ export const n5: PathLevel = {
         {
           id: 'convite-q1',
           prompt: { 'pt-BR': 'Como convidar com educação: “Não quer ir comigo?”', en: 'How do you invite politely: “Would you like to go with me?”' },
-          options: [ja('いっしょに 行きませんか。'), ja('いっしょに 行きません。'), ja('いっしょに 行きましたか。'), ja('いっしょに 行きたいです。')],
+          options: [ja('いっしょに いきませんか。'), ja('いっしょに いきません。'), ja('いっしょに いきましたか。'), ja('いっしょに いきたいです。')],
           answer: 0,
-          explanation: 'ませんか é o convite educado. Sem か, 行きません é só “não vou”.',
+          explanation: 'ませんか é o convite educado. Sem か, いきません é só “não vou”.',
         },
         {
           id: 'convite-q2',
           prompt: { 'pt-BR': 'Te convidaram para ir junto. Como aceitar?', en: 'You were invited to go along. How do you accept?' },
-          options: [ja('ええ、行きましょう。'), ja('いいえ、行きましょう。'), ja('ええ、行きません。'), ja('ええ、行きませんか。')],
+          options: [ja('ええ、いきましょう。'), ja('いいえ、いきましょう。'), ja('ええ、いきません。'), ja('ええ、いきませんか。')],
           answer: 0,
-          explanation: 'ええ (sim) + ましょう (vamos): ええ、行きましょう.',
+          explanation: 'ええ (sim) + ましょう (vamos): ええ、いきましょう.',
         },
         {
           id: 'convite-q3',
@@ -794,7 +795,7 @@ export const n5: PathLevel = {
         {
           id: 'convite-q4',
           prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: 'ちょっと 休みましょう。',
+          japanese: 'ちょっと やすみましょう。',
           options: [
             { 'pt-BR': 'Vamos descansar um pouco.', en: 'Let’s take a short break.' },
             { 'pt-BR': 'Descansei um pouco.', en: 'I rested a little.' },
@@ -1151,7 +1152,7 @@ export const n5: PathLevel = {
         {
           id: 'amari-q4',
           prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: 'よく 本を 読みます。',
+          japanese: 'よく ほんを よみます。',
           options: [
             { 'pt-BR': 'Leio livros com frequência.', en: 'I often read books.' },
             { 'pt-BR': 'Nunca leio livros.', en: 'I never read books.' },
@@ -1186,11 +1187,11 @@ export const n5: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'もう com a afirmativa é “já”: もう 食べました (já comi). Com a negativa, é “não … mais”: もう 学生じゃないです (não sou mais estudante).',
+          text: 'もう com a afirmativa é “já”: もう たべました (já comi). Com a negativa, é “não … mais”: もう がくせいじゃないです (não sou mais estudante).',
         },
         {
           kind: 'paragraph',
-          text: 'まだ com a afirmativa é “ainda”: まだ 学生です (ainda sou estudante). “Ainda não fiz” usa まだ + ていません, e a resposta curta é いいえ、まだです.',
+          text: 'まだ com a afirmativa é “ainda”: まだ がくせいです (ainda sou estudante). “Ainda não fiz” usa まだ + ていません, e a resposta curta é いいえ、まだです.',
         },
         {
           kind: 'examples',
@@ -1205,8 +1206,8 @@ export const n5: PathLevel = {
         },
         {
           kind: 'tip',
-          title: 'Por que não 食べませんでした?',
-          text: '食べませんでした é “não comi”, numa ocasião que já passou (ontem não comi). “Ainda não comi”, com a chance de comer depois, é まだ 食べていません.',
+          title: 'Por que não たべませんでした?',
+          text: 'たべませんでした é “não comi”, numa ocasião que já passou (ontem não comi). “Ainda não comi”, com a chance de comer depois, é まだ たべていません.',
         },
       ],
       quiz: [

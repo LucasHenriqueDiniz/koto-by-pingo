@@ -16,10 +16,19 @@ const MARKS = 'ga gi gu ge go za ji zu ze zo da di du de do ba bi bu be bo pa pi
 const COMBINATIONS =
   'kya kyu kyo sha shu sho cha chu cho nya nyu nyo hya hyu hyo mya myu myo rya ryu ryo gya gyu gyo ja ju jo bya byu byo pya pyu pyo';
 
+const DONE_WHEN = 'O passo se completa quando você dominar todos: pelo menos 5 respostas de cada um, com 85% de acerto.';
+
 const HOW_TO_PRACTISE = {
   kind: 'tip',
   title: 'Como fazer este passo',
-  text: 'Leia o macete de cada kana, veja a ordem dos traços e depois pratique logo abaixo. O passo se completa quando você dominar todos: pelo menos 5 respostas de cada um, com 85% de acerto.',
+  text: `Leia o macete de cada kana, veja a ordem dos traços e depois pratique logo abaixo. ${DONE_WHEN}`,
+} as const;
+
+/** The marks and the combinations have no memory aid of their own (mnemonics.ts). */
+const HOW_TO_PRACTISE_BY_RULE = {
+  kind: 'tip',
+  title: 'Como fazer este passo',
+  text: `Você já conhece estes traços: falta só a regra de como o som muda. Leia a regra, ouça uma fileira por vez e depois pratique logo abaixo. ${DONE_WHEN} São muitos, então pode dividir em vários dias.`,
 } as const;
 
 /** Level 0: hiragana and katakana from zero. Kana steps use the existing kana data and modes. */
@@ -92,7 +101,7 @@ export const level0: PathLevel = {
             sameInEveryLocale('Rōmaji'),
           ],
           answer: 1,
-          explanation: 'Palavras que vieram de outras línguas, como コーヒー (do inglês coffee), são escritas em katakana.',
+          explanation: 'Palavras que vieram de outras línguas, como コーヒー (café), são escritas em katakana.',
         },
         {
           id: 'escrita-q2',
@@ -244,7 +253,7 @@ export const level0: PathLevel = {
           kind: 'paragraph',
           text: 'Dois pares têm o mesmo som: じ e ぢ são “ji”, ず e づ são “zu”. Quase sempre se escreve じ e ず; ぢ e づ aparecem em poucas palavras, como はなぢ (sangramento do nariz) e つづく (continuar).',
         },
-        HOW_TO_PRACTISE,
+        HOW_TO_PRACTISE_BY_RULE,
       ],
     },
     {
@@ -268,7 +277,7 @@ export const level0: PathLevel = {
             { japanese: 'びよういん', romaji: 'biyouin', translation: { 'pt-BR': 'salão de beleza', en: 'beauty salon' } },
           ],
         },
-        HOW_TO_PRACTISE,
+        HOW_TO_PRACTISE_BY_RULE,
       ],
     },
     {
@@ -442,7 +451,7 @@ export const level0: PathLevel = {
             { japanese: 'デザート', romaji: 'dezaato', translation: { 'pt-BR': 'sobremesa', en: 'dessert' } },
           ],
         },
-        HOW_TO_PRACTISE,
+        HOW_TO_PRACTISE_BY_RULE,
       ],
     },
     {
@@ -465,7 +474,7 @@ export const level0: PathLevel = {
             { japanese: 'チョコレート', romaji: 'chokoreeto', translation: { 'pt-BR': 'chocolate', en: 'chocolate' } },
           ],
         },
-        HOW_TO_PRACTISE,
+        HOW_TO_PRACTISE_BY_RULE,
       ],
     },
     {
