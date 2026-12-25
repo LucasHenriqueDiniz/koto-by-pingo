@@ -98,6 +98,21 @@
   src: url(/fonts/pingo-word.woff2) format('woff2');
 }
 
+/* The icons, only the ones the site draws (scripts/icon-font.mjs). An icon is written as its name ("home"), so until the
+   file arrives, or when it never does, the font after it draws every letter of a name as nothing: an empty square, never
+   the word. It is inside this file because it has to be there when the network is not. */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400 700;
+  font-display: block;
+  src: url(/fonts/material-symbols.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Icon Blank';
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAEQAAoAAAAAApgAAADHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAcAoBLAE2AiQDBgsGAAQgBWkHIBsEAgCuCuw2xyvYSCeHyyCv2LLIoiaiX3s2++6p+IMiHN1iqFbBkoWL1RotyarfmLKOd13jSTKIUo7c4EFvgH/RgUn1VV8Id7Y8jhJ8AE+7TEJNI0wsjiCYDGwi0x2yZyMj6utNOtEgbztNCOhRYvkNBvzvKygMTEMwtRew16IsX1i0OoJGgsgLNGg8EYQvOreNP/z8+DpgKJB549DbBgVUbKrdBcSGgHKwGdJHMV3o5eS2NNKLPfsz1cLMaOSpqJaEC4f8QgkAAAA=) format('woff2');
+}
+
 /* Arial resized to Zen Kaku's width, so the swap to the web font does not reflow the page. */
 @font-face {
   font-family: 'Zen Fallback';
@@ -1952,8 +1967,13 @@ html[data-ad-band] body::after {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
+/* The square of an icon, whatever is in it. In a layer, for the classes that give one a bigger box. */
+@layer base {
+  .material-symbols-outlined { width: 1em; overflow: clip; }
+}
+
 .material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
+  font-family: 'Material Symbols Outlined', 'Icon Blank';
   font-weight: normal;
   font-style: normal;
   line-height: 1;
