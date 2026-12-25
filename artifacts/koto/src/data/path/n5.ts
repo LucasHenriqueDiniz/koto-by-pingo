@@ -320,7 +320,7 @@ export const n5: PathLevel = {
         text('Com um professor, você diz のみません. Com um amigo, isso soa distante. Entre amigos, o “não” é ない.'),
         examples(
           line('コーヒー、飲む？', 'koohii, nomu?', ['Quer café?', 'Want some coffee?'], 'コーヒー、のむ？'),
-          line('ううん、飲まない。', 'uun, nomanai', ['Não, não quero.', 'No, I’m good.'], 'ううん、のまない。'),
+          line('ううん、飲まない。', 'uun, nomanai', ['Não, não vou querer.', 'No, I’m good.'], 'ううん、のまない。'),
         ),
         text('ううん é o “não” da conversa, no lugar de いいえ. A pergunta não precisa de か: basta subir a voz no fim.'),
         part('Só a chegada muda'),
@@ -335,6 +335,7 @@ export const n5: PathLevel = {
         part('Os fáceis: troque る por ない'),
         text('São os verbos do grupo 2, como comer e ver.'),
         change(['たべる', 'たべない', 'comer, não comer'], ['みる', 'みない', 'ver, não ver']),
+        text('Cuidado com かえる (voltar): parece deste grupo, mas é do grupo 1. Fica かえらない.'),
         check(pick('nai-c1', ['おきる é acordar. Como fica “não acordo”?', 'おきる is to wake up. How do you say “I don’t wake up”?'], ['おきない', 'おきらない', 'おかない'], 'Sai o る, entra ない.', { spoken: { japanese: 'おきない' } })),
         part('Os outros: o som “u” vira “a”'),
         text('São os verbos do grupo 1. Só a última letra muda, e ない vem depois.'),
@@ -356,7 +357,7 @@ export const n5: PathLevel = {
         pick('nai-q4', ['Qual é a forma ない de する?', 'What is the ない form of する?'], ['しない', 'すない', 'さない', 'せない'], 'する é irregular: しない.', { spoken: { japanese: 'しない' } }),
         pick('nai-q5', ['Qual é a forma ない de ある?', 'What is the ない form of ある?'], ['ない', 'あらない', 'あない', 'ありない'], 'A negativa de ある é só ない.', { spoken: { japanese: 'ない' } }),
         build('nai-q7', ['Um amigo pergunta: あした、がっこうに いく？ Responda: “Não, não vou.”', 'A friend asks: あした、がっこうに いく？ Answer: “No, I’m not going.”'], ['ううん、', 'いかない。'], ['いきない。', 'はい、'], 'ku vira ka: いかない. ううん é o “não” entre amigos.', { spoken: { japanese: 'ううん、行かない。', reading: 'ううん、いかない。' } }),
-        build('nai-q8', ['Diga a um amigo: “Hoje não vou ver o filme.”', 'Tell a friend: “I’m not watching the movie today.”'], ['きょうは', 'えいがを', 'みない。'], ['みらない。', 'えいがで'], 'みる é do grupo 2: sai o る, entra ない.', { spoken: { japanese: 'きょうは 映画を 見ない。', reading: 'きょうは えいがを みない。' } }),
+        build('nai-q8', ['Diga a um amigo: “Hoje não vou ver o filme.”', 'Tell a friend: “I’m not watching the movie today.”'], ['きょうは', 'えいがを', 'みない。'], ['みらない。', 'えいがで'], 'みる é do grupo 2: sai o る, entra ない.', { spoken: { japanese: 'きょうは 映画を 見ない。', reading: 'きょうは えいがを みない。' }, also: [['えいがを', 'きょうは', 'みない。']] }),
       ],
       furtherReading: [
         nhk(20, 'A forma ない num pedido: いれないで ください, “não coloque, por favor”.'),
