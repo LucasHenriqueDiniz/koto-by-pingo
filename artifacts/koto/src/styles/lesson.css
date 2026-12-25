@@ -81,6 +81,7 @@
   .pl-table td { padding: 10px 14px; border-left: 1px solid var(--pg-line-2); vertical-align: top; }
   .pl-table :is(th, td):first-child { border-left: 0; }
   .pl-table tbody tr { border-top: 1px solid var(--pg-line-2); }
+  @container (max-width: 340px) { .pl-table:not([data-wide]) :is(th, td) { padding-inline: 9px; white-space: normal; } }
   /* Three columns do not fit a phone: each row becomes a card, with the name of the column over each piece. */
   @container (max-width: 560px) {
     .pl-table[data-wide] table, .pl-table[data-wide] tbody { display: grid; gap: 10px; border: 0; }

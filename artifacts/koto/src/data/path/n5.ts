@@ -163,10 +163,12 @@ export const n5: PathLevel = {
         },
         {
           kind: 'table',
-          head: ['', 'presente', 'negativa', 'passado', 'passado negativo'],
+          head: ['', 'comum', 'mais formal'],
           rows: [
-            ['comum', 'しずかです', 'しずかじゃないです', 'しずかでした', 'しずかじゃなかったです'],
-            ['mais formal', 'しずかです', 'しずかでは ありません', 'しずかでした', 'しずかでは ありませんでした'],
+            ['presente', 'しずかです', 'しずかです'],
+            ['negativa', 'しずかじゃないです', 'しずかでは ありません'],
+            ['passado', 'しずかでした', 'しずかでした'],
+            ['passado negativo', 'しずかじゃなかったです', 'しずかでは ありませんでした'],
           ],
         },
         {
