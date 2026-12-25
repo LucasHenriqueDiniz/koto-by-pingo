@@ -700,7 +700,7 @@ export const n2: PathLevel = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'くせに é um “embora” com crítica, desprezo ou irritação. É da conversa e fala do comportamento de outra pessoa: しって いる くせに、おしえて くれない. Vem depois da forma comum; substantivos levam の, e adjetivos em な, な: こどもの くせに, へたな くせに.',
+          text: 'くせに é um “embora” com crítica, desprezo ou irritação. É da conversa e fala do comportamento de outra pessoa: しって いる くせに、おしえて くれない. Vem depois da forma comum; substantivos levam の (こどもの くせに), e adjetivos em な levam な (へたな くせに).',
         },
         {
           kind: 'paragraph',
@@ -1534,7 +1534,7 @@ export const n2: PathLevel = {
           id: 'kanshi-q4',
           prompt: { 'pt-BR': 'Complete: “Estou procurando um livro sobre a economia japonesa.”', en: 'Fill in: “I am looking for a book on the Japanese economy.”' },
           japanese: 'にほんの けいざい＿＿ ほんを さがして います。',
-          options: [ja('に かんする'), ja('に かんして'), ja('を めぐって')],
+          options: [ja('に かんする'), ja('に もとづいて'), ja('を めぐって')],
           answer: 0,
           explanation: 'Antes de substantivo (ほん), use に かんする.',
         },

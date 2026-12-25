@@ -41,7 +41,14 @@ export interface QuizQuestion {
 
 export interface ExternalLink {
   href: string;
+  /** Where it leads: "NHK, aula 4". */
   label: string;
+  /** Language and length, and whom it is for. pt-BR, like the rest of the lesson (D11). */
+  about: string;
+  /** What to look at there, and where it differs from our lesson. pt-BR. */
+  what: string;
+  /** The same lesson in writing, when `href` is a video. */
+  transcript?: string;
 }
 
 interface PathStepBase {
@@ -65,7 +72,7 @@ export interface LessonStep extends PathStepBase {
   kind: 'lesson';
   blocks: LessonBlock[];
   quiz: QuizQuestion[];
-  /** Optional deeper study elsewhere; links only, nothing copied. */
+  /** Optional deeper study elsewhere: at most two links (data/path/furtherReading.ts); nothing copied. */
   furtherReading?: ExternalLink[];
 }
 

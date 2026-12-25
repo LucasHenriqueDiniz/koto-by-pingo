@@ -82,7 +82,7 @@ export function PathStepPage() {
       )}
 
       {/* Turning the page: the step before and the step after. */}
-      <nav className="pl-others" aria-label={t.step.turnPage}>
+      <nav className="k-turns" aria-label={t.step.turnPage}>
         {next && <StepLink way="next" label={t.step.nextStep} entry={next} ready={status?.done} />}
         {previous && <StepLink way="previous" label={t.step.previousStep} entry={previous} />}
       </nav>
@@ -131,13 +131,21 @@ export function PathStepPage() {
               {step.furtherReading && step.furtherReading.length > 0 && (
                 <Sheet>
                   <p className="pg-explain-title">{t.step.furtherReading}</p>
-                  <ul className="grid">
+                  <ul className="grid gap-4">
                     {step.furtherReading.map(link => (
                       <li key={link.href}>
                         <a href={link.href} target="_blank" rel="noopener noreferrer" className="pg-link">
                           {link.label}
                           <MaterialIcon name="open_in_new" size={16} />
                         </a>
+                        <p className="text-[15.5px] text-(--color-text-secondary)">{link.about}</p>
+                        <p className="text-pretty">{link.what}</p>
+                        {link.transcript && (
+                          <a href={link.transcript} target="_blank" rel="noopener noreferrer" className="pg-link">
+                            {t.step.transcript}
+                            <MaterialIcon name="open_in_new" size={16} />
+                          </a>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -162,7 +170,7 @@ function StepLink({ way, label, entry: { level, step }, ready }: { way: 'next' |
   const { locale } = useLocale();
   const { art } = PLACES[level.id];
   return (
-    <Link href={stepHref(level.id, step.id)} className="pl-other k-turn" data-way={way} data-ready={ready || undefined} data-testid={`path-step-${way}`}>
+    <Link href={stepHref(level.id, step.id)} className="k-turn" data-way={way} data-ready={ready || undefined} data-testid={`path-step-${way}`}>
       <Lantern place={art} on={Boolean(ready)}><StepGlyph step={step} /></Lantern>
       <span className="min-w-0">
         <small>{label}</small>
