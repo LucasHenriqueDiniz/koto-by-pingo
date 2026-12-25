@@ -93,7 +93,7 @@ function KanjiStudy({ kanji }: { kanji: KanjiItem }) {
       </div>
 
       {example && (
-        <button type="button" className="nb-example" onClick={() => speak(example.reading, 0.85)} aria-label={strings.path.step.listen(example.japanese)}>
+        <button type="button" className="nb-example" onClick={() => speak({ say: example.reading, written: example.japanese }, 0.85)} aria-label={strings.path.step.listen(example.japanese)}>
           <span lang="ja" className="font-japanese">{example.japanese}</span>
           <span>
             <strong>{meaningIn(example, locale)}</strong>

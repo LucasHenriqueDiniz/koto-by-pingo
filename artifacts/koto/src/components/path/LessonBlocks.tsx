@@ -1,14 +1,13 @@
 import { Japanese } from '@/components/ui/Japanese';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
 import { Sticker } from '../practice/Sticker';
+import { VoiceButton } from '../voice/VoiceButton';
 import { useSpeak } from '../../hooks/useSpeak';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import type { LessonBlock, PathExample } from '../../types/path';
 
 /** Japanese examples are spaced by phrase at level 1; speech reads them without the spaces. */
-function speakable(text: string): string {
-  return text.replace(/\s+/g, '');
-}
+const speakable = ({ japanese, reading = japanese }: PathExample) => ({ say: reading.replace(/\s+/g, ''), written: japanese.replace(/\s+/g, '') });
 
 function ExampleRow({ example }: { example: PathExample }) {
   const speak = useSpeak();
@@ -18,7 +17,7 @@ function ExampleRow({ example }: { example: PathExample }) {
     <li>
       <button
         type="button"
-        onClick={() => speak(speakable(example.reading ?? example.japanese), 0.85)}
+        onClick={() => speak(speakable(example), 0.85)}
         className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 w-full py-3 text-left cursor-pointer"
         aria-label={t.listen(example.japanese)}
         data-testid="lesson-example-listen"
@@ -52,6 +51,7 @@ export function LessonBlocks({ blocks, wide = false }: LessonBlocksProps) {
       </div>
     );
   }
+  const firstToHear = blocks.findIndex(block => block.kind === 'examples');
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
       {blocks.map((block, i) => {
@@ -64,11 +64,14 @@ export function LessonBlocks({ blocks, wide = false }: LessonBlocksProps) {
             );
           case 'examples':
             return (
-              <ul key={i} className="pg-ruled">
-                {block.items.map(example => (
-                  <ExampleRow key={example.japanese} example={example} />
-                ))}
-              </ul>
+              <div key={i} className="grid grid-cols-[minmax(0,1fr)]">
+                {i === firstToHear && <VoiceButton className="justify-self-end mb-1" />}
+                <ul className="pg-ruled">
+                  {block.items.map(example => (
+                    <ExampleRow key={example.japanese} example={example} />
+                  ))}
+                </ul>
+              </div>
             );
           case 'table':
             return (

@@ -7,6 +7,7 @@ differently. Both deploy on a push to `main`; neither needs a secret in CI.
 | --- | --- | --- | --- |
 | Site | Pages `koto-by-pingo` | repo root, `pnpm run build` | `artifacts/koto/dist/public` |
 | API | Worker `koto-by-pingo` | root directory `cloudflare/`, `npx wrangler deploy` | the Worker itself |
+| Voices | R2 bucket `pingo-voices`, at `voz.pingoestudos.com` | `scripts/voices/`, by hand | `japones/v1/<voice>/<file>.mp3` |
 | Mockup sandbox | **none — deliberately** | `artifacts/mockup-sandbox` | not published |
 
 Same name, different products. The Pages project serves the site; the Worker
@@ -170,6 +171,25 @@ header: a token from another instance, an expired one, one minted on an origin
 not in the list above, or a JWKS the Worker cannot reach. When the client sends a
 token and still gets 401, decode the token (its payload is plain base64) and
 compare `iss` and `azp` with the lists above before debugging the client.
+
+## The recorded voices
+
+The mp3 files the app reads aloud with are in R2, in the bucket `pingo-voices`, which answers at
+`https://voz.pingoestudos.com` (a custom domain of the bucket; the `r2.dev` address stays off). A push does not
+touch them: they are made and sent by hand, and `scripts/voices/README.md` says how. They are not in the Pages
+project because they pass its 20,000 files, nor in git because nobody reads a diff of audio.
+
+```bash
+cd .voices/site                       # what pack.py wrote; upload.json lists each file and its key
+../../cloudflare/node_modules/.bin/wrangler r2 bulk put pingo-voices --remote --filename upload.json \
+  --content-type audio/mpeg --cache-control "public, max-age=31536000, immutable"
+```
+
+- **Cost:** R2 gives 10 GB and 10 million reads a month for free on the whole account, and reading out of it costs
+  nothing. Cloudflare's cache answers most of the reads before R2 does.
+- **If the bucket is gone or down**, the voice of the device reads. Nothing else depends on it.
+- **To go back to the voice of the device for everybody**, make `withVoices` return the device's speech
+  (`adapters/recorded/withVoices.ts`), or revert the pull request that added it.
 
 ## The mockup sandbox is not published, and that is a decision
 

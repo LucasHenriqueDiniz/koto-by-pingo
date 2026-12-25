@@ -12,6 +12,8 @@ export type AgeGroup = 'under-18' | 'adult';
 export interface AppSettings {
   theme: 'light' | 'dark' | 'system';
   soundEffects: boolean;
+  /** Who reads Japanese aloud: the id of a voice of data/voices.ts, or 'device'. Null until chosen (services/voice/voiceChoice.ts). */
+  voice: string | null;
   /** Whether the daily reminder is on. Only the Android app has one (ports/reminders.ts). */
   dailyReminders: boolean;
   /** When the daily reminder arrives. Kept while the reminder is off, for the next time it is on. */
@@ -36,6 +38,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   // Light, like the rest of the Pingo family; dark is a choice in the settings.
   theme: 'light',
   soundEffects: true,
+  voice: null,
   dailyReminders: false,
   dailyReminderTime: { hour: 19, minute: 0 },
   showRomajiEverywhere: false,

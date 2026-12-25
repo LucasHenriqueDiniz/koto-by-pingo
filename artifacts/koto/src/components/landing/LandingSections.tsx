@@ -7,6 +7,7 @@ import { Art } from '@/components/scene/Art';
 import { MaterialIcon, type MaterialIconName } from '@/components/ui/MaterialIcon';
 import { useLocale, useStrings } from '@/contexts/LocaleContext';
 import { allKana } from '@/data/kana';
+import { LANDING_WORDS } from '@/data/landingWords';
 import { PATH_OUTLINE } from '@/data/path/outline';
 import type { KanaState } from '@/hooks/useKanaMarks';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -36,12 +37,6 @@ export function LevelsSection() {
   );
 }
 
-const WORDS: { word: string; kana: string; art: string; romaji: keyof Strings['landing']['vocabPreview'] }[] = [
-  { word: '犬', kana: 'いぬ', art: 'word-dog', romaji: 'inu' },
-  { word: '猫', kana: 'ねこ', art: 'word-cat', romaji: 'neko' },
-  { word: '本', kana: 'ほん', art: 'word-book', romaji: 'hon' },
-];
-
 /** Three first words as study cards on the tatami: the picture, the kanji, the reading. A tap says it. */
 export function WordsSection() {
   const landing = useStrings().landing;
@@ -52,9 +47,9 @@ export function WordsSection() {
     <Surface on="floor" labelledBy="landing-words" className="bk-floor">
       <Sheet className="bk-words-head" tape="blue"><Head id="landing-words" title={t.title}>{t.text}</Head></Sheet>
       <ul className="bk-words">
-        {WORDS.map(({ word, kana, art, romaji }) => (
+        {LANDING_WORDS.map(({ word, kana, art, romaji }) => (
           <li key={word}>
-            <button type="button" onClick={() => speak(word, 0.85)} aria-label={`${listen(word)}, ${landing.vocabPreview[romaji]}`} className="k-card k-press sc-paper bk-word">
+            <button type="button" onClick={() => speak({ say: kana, written: word }, 0.85)} aria-label={`${listen(word)}, ${landing.vocabPreview[romaji]}`} className="k-card k-press sc-paper bk-word">
               <Art name={art} className="bk-word-art" />
               <span lang="ja" className="bk-word-ja"><b>{word}</b> <span>{kana}</span></span>
               <span className="bk-word-pt"><strong>{landing.vocabPreview[romaji]}</strong> {romaji}</span>

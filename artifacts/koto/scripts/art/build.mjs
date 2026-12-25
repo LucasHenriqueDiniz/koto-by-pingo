@@ -18,6 +18,7 @@ import { PLACES, planeOf } from './places.mjs';
 import { ORDER, island, mark } from './map.mjs';
 import { SPRITES } from './sprites.mjs';
 import { trip } from './trip.mjs';
+import { VOICES } from './voices.mjs';
 import * as words from './words.mjs';
 import { LANTERNS, SIDES, arrival, ground } from './trail.mjs';
 
@@ -47,6 +48,7 @@ const pictures = {
   'arrival-on': c => arrival(c, true),
   'arrival-off': c => arrival(c, false),
 };
+for (const [name, draw] of Object.entries(VOICES)) pictures[`voice-${name}`] = draw;
 for (const [name, draw] of Object.entries(PLACES)) pictures[`place-${name}`] = draw;
 pictures['ground-village'] = ground;
 for (const [name, draw] of Object.entries(LANTERNS)) {

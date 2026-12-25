@@ -6,6 +6,7 @@ import { createAndroidAccounts } from './adapters/android/accounts';
 import { createAndroidAds, resolveBannerUnit, TEST_BANNER_UNIT } from './adapters/android/ads';
 import { createAndroidReminders } from './adapters/android/reminders';
 import { createAndroidSpeech } from './adapters/android/speech';
+import { withVoices } from './adapters/recorded/withVoices';
 import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { restoreDailyReminder } from './services/reminders/dailyReminder';
@@ -36,7 +37,7 @@ const platform: Platform = {
   ads,
   // A tap on the reminder opens the kana trainer, the shortest way into a drill.
   reminders: createAndroidReminders({ onOpen: () => navigate('/kana/treinar') }),
-  speech: createAndroidSpeech(),
+  speech: withVoices(createAndroidSpeech()),
   hasLanding: false,
 };
 

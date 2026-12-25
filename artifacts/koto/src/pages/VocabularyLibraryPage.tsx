@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { vocabulary, categories, categoryLabel } from '../data/vocabulary';
 import type { VocabularyWord } from '../types/vocabulary';
 import { Notebook, NumberNotes, PageTop, Sheet, Surface } from '../components/kit';
+import { VoiceButton } from '../components/voice/VoiceButton';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { WordListCard } from '../components/vocabulary/WordListCard';
 import { EndOfPageAd } from '../components/ads/AdSlot';
@@ -172,6 +173,8 @@ export function VocabularyLibraryPage() {
               </div>
             </div>
 
+            <VoiceButton className="justify-self-start" />
+
             {hasActiveFilter && (
               <p className="flex flex-wrap items-center gap-x-4 border-y border-pg-line-2 min-h-12">
                 <span className="flex-1" role="status">
@@ -207,7 +210,7 @@ export function VocabularyLibraryPage() {
                         </span>
                         <span className="flex items-center shrink-0">
                           {status === 'mastered' && <Stamp className="w-8 h-auto" tilt={-8} />}
-                          <button type="button" onClick={() => speak(word.kana, 0.85)} aria-label={t.wordList.listen(word.kana)} className="pg-key">
+                          <button type="button" onClick={() => speak({ say: word.kana, written: word.japanese }, 0.85)} aria-label={t.wordList.listen(word.kana)} className="pg-key">
                             <MaterialIcon name="volume_up" size={23} />
                           </button>
                         </span>

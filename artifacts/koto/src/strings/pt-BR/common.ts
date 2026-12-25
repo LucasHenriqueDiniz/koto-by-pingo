@@ -53,7 +53,18 @@ export const common = {
   },
   /** Japanese read aloud (hooks/useSpeak.ts). */
   speech: {
-    noVoice: 'Não deu para tocar o som em japonês. Instale uma voz japonesa nas configurações do celular ou do computador e abra o Pingo Japonês de novo.',
+    noVoice: 'Não deu para tocar o som em japonês. Confira a internet, ou instale uma voz japonesa nas configurações do celular ou do computador.',
+  },
+  /** Who reads Japanese aloud (components/voice). The names of the voices are the same in every language. */
+  voice: {
+    title: 'Quem lê para você',
+    hint: 'Toque numa voz para ouvir. A que você escolher lê em todas as páginas.',
+    names: { hana: 'Hana', aiko: 'Aiko', hiro: 'Hiro', kenji: 'Kenji', device: 'Aparelho' },
+    about: { hana: 'Voz de mulher', aiko: 'Voz de mulher, mais aguda', hiro: 'Voz de homem', kenji: 'Voz de homem, mais grave', device: 'A voz japonesa do seu celular ou computador' },
+    deviceSilent: 'Este aparelho não tem voz em japonês',
+    note: 'As quatro primeiras são vozes feitas por computador. Sem internet, quem lê é a voz do aparelho.',
+    button: (name: string) => `Voz: ${name}`,
+    change: (name: string) => `Voz: ${name}. Trocar a voz`,
   },
   /** The browser refused to store an answer (hooks/useProgressNotSavedNotice.ts). Never suggest clearing the site's data. */
   progressNotSaved: {
