@@ -157,6 +157,16 @@
   .hm-numbers dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; height: 100%; }
   .hm-numbers dl > div { display: flex; flex-direction: column-reverse; justify-content: center; padding: 13px 11px 13px 13px; font-size: 15.5px; line-height: 1.2; }
   .hm-numbers strong { font-size: 35px; line-height: 1.05; }
+  .hm-letter { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 12px 16px; }
+  :is(.hm-letter, .lt-end) > .art { width: 100%; aspect-ratio: 372 / 252; rotate: -5deg; }
+  .hm-letter-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; grid-column: 1 / -1; }
+  .hm-letter-ways .pg-link { min-height: 44px; }
+  .lt-sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; max-width: 860px; margin-inline: auto; }
+  .lt-end { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 16px; }
+  .lt-end h2 { font-size: 27px; line-height: 1.12; }
+  .lt-list { display: grid; gap: 8px; }
+  .lt-list li { display: flex; justify-content: space-between; gap: 6px 16px; padding: 10px 14px; border-radius: 10px; background: var(--pg-ice); }
+  .lt-list b { white-space: nowrap; }
   .hm-review { display: grid; gap: 13px; align-content: start; }
   .hm-review .nb-table { border: 3px solid var(--sc-ink); border-radius: 6px; overflow: hidden; background: var(--sc-paper); }
   .hm-review .pg-btn { justify-self: start; min-width: 170px; }
@@ -172,6 +182,8 @@
     .hm > .k-in { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 42px 28px; padding-top: 48px; }
     .hm > .k-in > * { grid-column: span 4; }
     .hm > .k-in > :is(.hm-week, .hm-numbers) { grid-column: span 6; }
+    .hm > .k-in > .hm-letter { grid-column: 1 / -1; grid-template-columns: 110px minmax(0, 1fr) auto; }
+    .hm-letter-ways { grid-column: auto; }
     .hm-numbers dl > div { padding: 18px 18px 20px; font-size: 18px; }
     .hm-numbers strong { font-size: 54px; }
     .hm:not(:has(.hm-review)) :is(.hm-quick, .hm-word) { grid-column: span 6; }

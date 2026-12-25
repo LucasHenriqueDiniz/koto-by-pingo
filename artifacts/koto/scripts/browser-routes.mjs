@@ -7,6 +7,7 @@ export const BROWSER_ROUTES = [
   '/entrar',
   '/home',
   '/progresso',
+  '/trilha/cartinha',
   '/configuracoes',
   ...['kana', 'kanji'].flatMap(area => ['treinar', 'revisar', 'estatisticas', 'configurar'].map(page => `/${area}/${page}`)),
   '/vocabulario/treinar',
