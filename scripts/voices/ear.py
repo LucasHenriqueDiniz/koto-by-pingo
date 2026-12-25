@@ -10,7 +10,6 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
-import parselmouth
 import torch
 
 import pitch
@@ -122,19 +121,8 @@ class Ear:
         }
         if item['kind'] != 'kana':
             out['words'] = self.transcript(sound)
-            out['pitch'] = pitch.faults(self.heights(sound, spans, item['morae']), item['morae'], item['pauses'])
+            out['pitch'] = pitch.faults(pitch.measured(sound, RATE, spans, item['morae']), item['morae'], item['pauses'], item['kind'] == 'sentence')
         return out
-
-    def heights(self, sound, spans, morae):
-        """The voice's height in the second half of each mora, where its vowel is, measured by Praat."""
-        track = parselmouth.Sound(sound.astype(float), RATE).to_pitch_ac(time_step=.005, pitch_floor=70, pitch_ceiling=500)
-        times, hertz = track.xs(), track.selected_array['frequency']
-        out = []
-        for (start, end), mora in zip(spans, morae):
-            begin = start if len(mora['phones']) == 1 else start + (end - start) * .45
-            part = hertz[(times >= begin) & (times <= end) & (hertz > 0)]
-            out.append(12 * np.log2(np.median(part)) if len(part) >= 3 and mora['kana'] != 'っ' else np.nan)
-        return np.array(out)
 
 
 def as_kana(text):

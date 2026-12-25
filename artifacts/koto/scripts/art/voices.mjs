@@ -36,10 +36,18 @@ const kenji = c => card(c.gold,
   + inked('M-40 0C-48 -26 -44 -42 -34 -46C-34 -54 -20 -62 -12 -56C-4 -64 12 -64 18 -56C30 -58 38 -50 38 -42C46 -36 46 -18 40 0C37 -8 34 -14 30 -18C22 -14 14 -16 10 -22C2 -14 -10 -14 -16 -20C-22 -14 -28 -14 -31 -17C-35 -12 -38 -6 -40 0Z', '#23263A') + line('M-22 -44C-14 -50 -4 -51 4 -49', 4, '#5B5F7E')
   + line('M-24 -5C-20 -9 -14 -9 -10 -6M24 -5C20 -9 14 -9 10 -6', 4.6) + eyes(16, 7) + cheeks(26, 18) + mouth(18));
 
+/** Hair to one side, a short beard and a scarf. */
+const hiro = c => card(c.tea,
+  inked('M-16 34H16V50C46 54 62 66 66 90H-66C-62 66 -46 54 -16 50Z', '#8A4B2F') + path('M-15 34H15V48C6 56 -6 56 -15 48Z', SHADE)
+  + inked('M-36 0C-46 -2 -46 18 -35 17Z', SKIN) + inked('M36 0C46 -2 46 18 35 17Z', SKIN) + face
+  + inked('M-37 6C-34 14 -28 16 -22 13C-14 8 14 8 22 13C28 16 34 14 37 6C40 30 22 45 0 45S-40 30 -37 6Z', '#5A3A28') + inked('M-26 48C-12 56 12 56 26 48L30 62C12 72 -12 72 -30 62Z', c.cream, 3)
+  + inked('M-40 2C-46 -22 -42 -44 -22 -52C2 -62 38 -52 41 -24C42 -14 41 -6 39 2C36 -10 32 -16 28 -20C10 -16 -10 -20 -22 -32C-26 -20 -36 -12 -40 2Z', '#5A3A28') + line('M-6 -48C6 -50 18 -46 26 -39', 4, '#936650')
+  + line('M-24 -7C-20 -11 -14 -11 -10 -8M24 -7C20 -11 14 -11 10 -8', 4.2) + eyes(16, 3) + inked('M-11 20C-11 34 11 34 11 20Z', '#D9434F', 3) + path('M-8 21.5H8V24H-8Z', '#fff'));
+
 /** A phone that speaks. */
 const device = c => card(c.creamShade,
   g(-10, -2, 1, inked('M-28 -50C-28 -56 -24 -60 -18 -60H18C24 -60 28 -56 28 -50V50C28 56 24 60 18 60H-18C-24 60 -28 56 -28 50Z', '#2A3050') + inked('M-20 -44H20V40H-20Z', '#EAF4FF', 3) + circle(0, 50, 4, c.creamShade)
     + inked('M-12 -8H-4L6 -18V14L-4 4H-12Z', c.red, 3))
   + line('M30 -18C38 -8 38 8 30 18M42 -30C56 -12 56 12 42 30', 6));
 
-export const VOICES = { hana, aiko, kenji, device };
+export const VOICES = { hana, aiko, hiro, kenji, device };

@@ -4,6 +4,8 @@ Tokyo Japanese has two heights and one place where the voice may fall. 雨 falls
 in semitones, one number per mora (NaN where the voice does not sound).
 """
 import numpy as np
+import parselmouth
+from parselmouth.praat import call
 
 STEP = 5.0  # From low to high, about what a calm reader does.
 SLOPE = -0.15  # The voice comes down a little at every mora.
@@ -19,25 +21,41 @@ def phrases(morae):
     return out
 
 
-def faults(heights, morae, pauses=()):
+def measured(sound, rate, spans, morae):
+    """The voice's height in the second half of each mora, where its vowel is, by Praat."""
+    track = parselmouth.Sound(sound.astype(float), rate).to_pitch_ac(time_step=.005, pitch_floor=70, pitch_ceiling=500)
+    times, hertz = track.xs(), track.selected_array['frequency']
+    out = []
+    for (start, end), mora in zip(spans, morae):
+        begin = start if len(mora['phones']) == 1 else start + (end - start) * .45
+        part = hertz[(times >= begin) & (times <= end) & (hertz > 0)]
+        out.append(12 * np.log2(np.median(part)) if len(part) >= 3 and mora['kana'] != 'っ' else np.nan)
+    return np.array(out)
+
+
+def faults(heights, morae, pauses=(), sentence=False):
     """Where the melody is not that of the words. Empty when it is right."""
     out = []
     for phrase in phrases(morae):
         nucleus = morae[phrase[0]]['nucleus']
-        sung = [(at, heights[i]) for at, i in enumerate(phrase, 1) if np.isfinite(heights[i])]
+        size, sung = len(phrase), {at: heights[i] for at, i in enumerate(phrase, 1) if np.isfinite(heights[i])}
         ends = phrase[-1] == len(morae) - 1 or phrase[-1] in pauses
-        falls = nucleus < len(phrase)
+        falls = nucleus < size
         name = ''.join(morae[i]['kana'] for i in phrase)
         if falls:
-            top = [h for at, h in sung if at <= nucleus]
-            low = [h for at, h in sung if at > nucleus]
-            if top and low and max(top[-2:]) - min(low[:2]) < 2.0:
+            # In a sentence the top may come a mora late, as when people talk; never in a word alone, where it is what tells 雨 from 飴.
+            tops = [at for at in (nucleus - 1, nucleus, nucleus + 1 if sentence else nucleus) if at in sung]
+            drops = [sung[top] - sung[low] for top in tops for low in (nucleus + 1, nucleus + 2, nucleus + 3 if sentence else nucleus + 2) if low > top and low in sung]
+            if drops and max(drops) < 2.0:
                 out.append(f'{name}: no fall after {nucleus}')
-        for (at, high), (after, height) in zip(sung, sung[1:]):
+        steps = sorted(sung)
+        for at, after in zip(steps, steps[1:]):
             if falls and at >= nucleus:
                 break
-            limit = 4.5 if ends and after == len(phrase) else 2.5
-            if high - height > limit:
+            # The voice falls inside the last high mora when the next one has no voice, as in ます.
+            inside = falls and after == nucleus and nucleus + 1 not in sung
+            limit = 4.5 if inside or ends and after == size else 3.0 if sentence else 2.5
+            if sung[at] - sung[after] > limit:
                 out.append(f'{name}: falls after {at}')
                 break
     return out
@@ -62,3 +80,20 @@ def bend(times, heights, wanted, at):
     """How many semitones to move the voice at each instant of `at`, going smoothly from the middle of one mora to the next."""
     sung = np.isfinite(heights)
     return np.interp(at, np.asarray(times)[sung], (wanted - heights)[sung]) if sung.any() else np.zeros(len(at))
+
+
+def sing(sound, rate, spans, morae):
+    """The same recording with the melody of the words, by Praat (overlap-add)."""
+    heights = measured(sound, rate, spans, morae)
+    if not np.isfinite(heights).any():
+        return sound
+    wave = parselmouth.Sound(sound.astype(float), rate)
+    manipulation = call(wave, 'To Manipulation', .01, 70, 500)
+    tier = call(manipulation, 'Extract pitch tier')
+    points = [(call(tier, 'Get time from index', i), call(tier, 'Get value at index', i)) for i in range(1, call(tier, 'Get number of points') + 1)]
+    moves = bend([(start + end) / 2 for start, end in spans], heights, melody(heights, morae), [time for time, _ in points])
+    call(tier, 'Remove points between', 0, wave.duration)
+    for (time, hertz), move in zip(points, moves):
+        call(tier, 'Add point', time, hertz * 2 ** (move / 12))
+    call([tier, manipulation], 'Replace pitch tier')
+    return call(manipulation, 'Get resynthesis (overlap-add)').values[0]

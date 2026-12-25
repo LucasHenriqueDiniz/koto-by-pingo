@@ -136,7 +136,7 @@ class Kokoro:
             heights.append(12 * np.log2(np.median(part)) if len(part) else np.nan)
             times.append(start + end)
         heights = np.array(heights)
-        if not force and not pitch.faults(heights, item['morae'], item['pauses']):
+        if not force and not pitch.faults(heights, item['morae'], item['pauses'], item['kind'] == 'sentence'):
             return tone, False
         move = pitch.bend(times, heights, pitch.melody(heights, item['morae']), np.arange(len(hertz)))
         return self.torch.from_numpy((np.where(hertz > 50, hertz * 2 ** (move / 12), hertz))[None]).float(), True
@@ -161,10 +161,13 @@ class Piper:
 
     def takes(self, item):
         if len(item['morae']) > 5:
-            return [dict(slow=v, noise=n) for v, n in [(1.4, .4), (1.4, .3), (1.4, .5), (1.5, .2), (1.3, .3), (1.5, .4), (1.4, .1)]]
-        return [dict(before=b, after=a, times=t, slow=v, noise=n) for b, a, t, v, n in [
+            return [dict(slow=v, noise=n, tune=t) for v, n, t in [
+                (1.4, .4, False), (1.4, .3, False), (1.4, .5, False), (1.4, .4, True), (1.5, .2, False), (1.4, .3, True), (1.3, .3, True), (1.5, .4, True), (1.4, .1, True)]]
+        some = [dict(before=b, after=a, times=t, slow=v, noise=n) for b, a, t, v, n in [
             (NEXT, None, 1, 1.4, .4), (THEN, None, 1, 1.4, .3), (NEXT, IS, 1, 1.4, .3), (None, None, 3, 1.4, .3), (AGAIN, None, 1, 1.4, .2), (NEXT, None, 1, 1.5, .5),
             (THEN, IS, 1, 1.5, .4), (NEXT, None, 1, 1.6, .2), (THEN, None, 1, 1.5, .5), (NEXT, None, 1, 1.3, .3)]]
+        # Every take of it is another, so what is hard gets more of them.
+        return some + (some if item['kind'] == 'kana' else [{**take, 'tune': True} for take in some[:6]])
 
     def letters(self, item):
         out, morae = [], item['morae']
@@ -184,7 +187,7 @@ class Piper:
                 out.append(('↑', None))
         return out
 
-    def say(self, item, slow=1.4, noise=.4, **around):
+    def say(self, item, slow=1.4, noise=.4, tune=False, **around):
         item, where = compose(item, **around)
         letters = self.letters(item)
         table = self.config['phoneme_id_map']
@@ -204,7 +207,10 @@ class Piper:
         for i, mora in enumerate(owner):
             if mora is not None:
                 spans[mora] = (spans[mora][0] if spans[mora] else edges[i], edges[i + 1])
-        return *cut(resample(sound, rate, RATE), spans, where), {}
+        sound, spans = cut(resample(sound, rate, RATE), spans, where)
+        if tune:
+            sound = pitch.sing(sound, RATE, spans, item['morae'][where[0]:where[1]])
+        return sound, spans, {'bent': tune}
 
 
 def resample(sound, rate, wanted):
