@@ -163,10 +163,12 @@ export const n5: PathLevel = {
         },
         {
           kind: 'table',
-          head: ['', 'presente', 'negativa', 'passado', 'passado negativo'],
+          head: ['', 'comum', 'mais formal'],
           rows: [
-            ['comum', 'しずかです', 'しずかじゃないです', 'しずかでした', 'しずかじゃなかったです'],
-            ['mais formal', 'しずかです', 'しずかでは ありません', 'しずかでした', 'しずかでは ありませんでした'],
+            ['presente', 'しずかです', 'しずかです'],
+            ['negativa', 'しずかじゃないです', 'しずかでは ありません'],
+            ['passado', 'しずかでした', 'しずかでした'],
+            ['passado negativo', 'しずかじゃなかったです', 'しずかでは ありませんでした'],
           ],
         },
         {
@@ -249,35 +251,34 @@ export const n5: PathLevel = {
         en: 'Two coffees, three people, two tickets, one pen.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'Em japonês, para contar coisas se usa um contador, que depende do tipo da coisa. O número com o contador vem depois da partícula, logo antes do verbo: コーヒーを ふたつ ください.',
-        },
-        {
-          kind: 'table',
-          head: ['Contador', 'Para', '1, 2, 3'],
-          rows: [
-            ['つ', 'coisas em geral, até 10', 'ひとつ, ふたつ, みっつ'],
-            ['人 (にん)', 'pessoas', 'ひとり, ふたり, さんにん'],
-            ['枚 (まい)', 'coisas finas e planas: papel, camisa, passagem', 'いちまい, にまい, さんまい'],
-            ['本 (ほん)', 'coisas longas: caneta, garrafa, guarda-chuva', 'いっぽん, にほん, さんぼん'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'コーヒーを ふたつ ください。', romaji: 'koohii o futatsu kudasai', translation: { 'pt-BR': 'Dois cafés, por favor.', en: 'Two coffees, please.' } },
-            { japanese: 'きょうだいが 三人 います。', reading: 'きょうだいが さんにん います。', romaji: 'kyoudai ga sannin imasu', translation: { 'pt-BR': 'Tenho três irmãos.', en: 'I have three siblings.' } },
-            { japanese: 'きっぷを 二まい ください。', reading: 'きっぷを にまい ください。', romaji: 'kippu o nimai kudasai', translation: { 'pt-BR': 'Duas passagens, por favor.', en: 'Two tickets, please.' } },
-            { japanese: 'ペンが 一本 あります。', reading: 'ペンが いっぽん あります。', romaji: 'pen ga ippon arimasu', translation: { 'pt-BR': 'Tem uma caneta.', en: 'There is one pen.' } },
-            { japanese: '何人 いますか。', reading: 'なんにん いますか。', romaji: 'nannin imasu ka', translation: { 'pt-BR': 'Quantas pessoas há?', en: 'How many people are there?' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'As leituras que mudam',
-          text: '1 e 2 pessoas são ひとり e ふたり, não いちにん. Com 本, o som muda: いっぽん (1), さんぼん (3), ろっぽん (6), はっぽん (8), じゅっぽん (10). Esses números caem muito no N5.',
-        },
+        text('No fim desta aula você pede “dois cafés” e diz quantas pessoas são.'),
+        text('Em português também se conta com uma palavra no meio: duas folhas de papel, duas fatias de pão. O japonês faz isso com quase tudo. Essa palavra é o contador, e ela depende da coisa.'),
+        part('つ: coisas em geral'),
+        walk(
+          line('コーヒーを ふたつ ください。', 'koohii o futatsu kudasai', ['Dois cafés, por favor.', 'Two coffees, please.']),
+          stop('object', 'を', 'o que se pede', 'コーヒーを', 'café', 'A placa fica na coisa, não no número.'),
+          bare('quantos', 'ふたつ', 'dois', 'O número vem depois da coisa e não leva placa.'),
+          arrival('ください', 'me dê, por favor', 'O pedido fecha a frase.'),
+        ),
+        { kind: 'table', head: ['Quantos', 'Com つ'], rows: [['1, 2, 3', 'ひとつ, ふたつ, みっつ'], ['4, 5, 6', 'よっつ, いつつ, むっつ'], ['7, 8, 9', 'ななつ, やっつ, ここのつ'], ['10', 'とお']] },
+        text('Não sabe o contador de uma coisa? Até dez, つ costuma resolver.'),
+        check(pick('contador-c1', ['Complete: “Três cafés, por favor.”', 'Fill in: “Three coffees, please.”'], ['みっつ', 'さんにん', 'さん'], 'Coisas em geral levam つ: みっつ. さんにん são três pessoas.', { japanese: 'コーヒーを ＿＿ ください。', spoken: { japanese: 'コーヒーを みっつ ください。' } })),
+        part('人: pessoas'),
+        text('Uma e duas pessoas têm nome próprio: ひとり e ふたり. De três em diante é o número + にん: さんにん, よにん, ごにん.'),
+        examples(
+          line('何人 いますか。', 'nannin imasu ka', ['Quantas pessoas há?', 'How many people are there?'], 'なんにん いますか。'),
+          line('きょうだいが 三人 います。', 'kyoudai ga sannin imasu', ['Tenho três irmãos.', 'I have three siblings.'], 'きょうだいが さんにん います。'),
+        ),
+        check(pick('contador-c2', ['No restaurante perguntam quantas pessoas são. Vocês são duas. O que você diz?', 'At a restaurant they ask how many you are. There are two of you. What do you say?'], ['ふたりです。', 'ににんです。', 'ふたつです。'], 'Duas pessoas é ふたり. ふたつ conta coisas.', { spoken: { japanese: '二人です。', reading: 'ふたりです。' } })),
+        part('枚 e 本: o formato da coisa'),
+        text('まい conta o que é fino e plano: passagem, papel, camisa. ほん conta o que é comprido: caneta, garrafa, guarda-chuva. É a mesma palavra de “livro”, mas aqui não tem nada a ver com livros.'),
+        examples(
+          line('きっぷを 二まい ください。', 'kippu o nimai kudasai', ['Duas passagens, por favor.', 'Two tickets, please.'], 'きっぷを にまい ください。'),
+          line('ペンが 一本 あります。', 'pen ga ippon arimasu', ['Tem uma caneta.', 'There is one pen.'], 'ペンが いっぽん あります。'),
+        ),
+        text('まい não muda nunca. Com ほん o som muda em alguns números: いっぽん (1), さんぼん (3), ろっぽん (6), はっぽん (8), じゅっぽん (10).'),
+        mistake('Pôr o número antes, como em “dois cafés”: ✗ ふたつ コーヒーを. No pedido, a ordem é coisa, を, quantos: コーヒーを ふたつ.'),
+        check(pick('contador-c3', ['Papel é かみ, fino e plano. Como se conta “três folhas”?', 'Paper is かみ, thin and flat. How do you count “three sheets”?'], ['さんまい', 'さんぼん', 'みっつ'], 'Fino e plano: まい, sem mudar o som.', { spoken: { japanese: '三枚', reading: 'さんまい' } })),
       ],
       quiz: [
         {
@@ -371,7 +372,7 @@ export const n5: PathLevel = {
             ja('とうきょうが おおさかから おおきいです。'),
           ],
           answer: 0,
-          explanation: 'より vem depois do que perde a comparação: おおさかより, “do que Osaka”. A segunda opção diria que Osaka é maior.',
+          explanation: 'より vem depois do que perde a comparação: おおさかより, “do que Osaka”. タクシーで いきますから、じかんが ありません diria que Osaka é maior.',
         },
         {
           id: 'comparar-q2',
@@ -596,29 +597,30 @@ export const n5: PathLevel = {
         en: 'I have no time, so I’ll take a taxi; I work from 9 to 5.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'から depois de uma frase dá o motivo: “porque”, “como”. Diferente do “porque” do português, aqui o motivo vem antes: primeiro o motivo com から, depois o que acontece por causa dele.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '時間が ありませんから、タクシーで 行きます。', reading: 'じかんが ありませんから、タクシーで いきます。', romaji: 'jikan ga arimasen kara, takushii de ikimasu', translation: { 'pt-BR': 'Como não tenho tempo, vou de táxi.', en: 'I have no time, so I’ll go by taxi.' } },
-            { japanese: 'きょうは いそがしいですから、行きません。', reading: 'きょうは いそがしいですから、いきません。', romaji: 'kyou wa isogashii desu kara, ikimasen', translation: { 'pt-BR': 'Hoje estou ocupado, então não vou.', en: 'I’m busy today, so I won’t go.' } },
-            { japanese: 'どうして 休みましたか。', reading: 'どうして やすみましたか。', romaji: 'doushite yasumimashita ka', translation: { 'pt-BR': 'Por que você faltou?', en: 'Why were you absent?' } },
-            { japanese: 'あたまが いたかったからです。', romaji: 'atama ga itakatta kara desu', translation: { 'pt-BR': 'Porque estava com dor de cabeça.', en: 'Because I had a headache.' } },
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'Depois de um substantivo de tempo ou de lugar, から é “desde, a partir de”, e costuma vir com まで (“até”).',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '九時から 五時まで はたらきます。', reading: 'くじから ごじまで はたらきます。', romaji: 'kuji kara goji made hatarakimasu', translation: { 'pt-BR': 'Trabalho das 9 às 5.', en: 'I work from 9 to 5.' } },
-          ],
-        },
+        text('No fim desta aula você pergunta “por quê?” e responde.'),
+        examples(
+          line('どうして 休みましたか。', 'doushite yasumimashita ka', ['Por que você faltou?', 'Why were you absent?'], 'どうして やすみましたか。'),
+          line('あたまが いたかったからです。', 'atama ga itakatta kara desu', ['Porque estava com dor de cabeça.', 'Because I had a headache.']),
+        ),
+        part('O motivo vem primeiro'),
+        text('Em português dá para dizer “vou de táxi porque não tenho tempo”. Em japonês o motivo vem antes, e から fica no fim dele: “não tenho tempo, por isso vou de táxi”.'),
+        walk(
+          line('じかんが ありませんから、タクシーで いきます。', 'jikan ga arimasen kara, takushii de ikimasu', ['Como não tenho tempo, vou de táxi.', 'I have no time, so I’ll go by taxi.']),
+          stop('subject', 'が', 'o que falta', 'じかんが', 'tempo', 'O que não existe leva が.'),
+          stop('door', 'から', 'por isso', 'ありませんから', 'não tenho', 'から fecha o motivo.'),
+          stop('place', 'で', 'com quê', 'タクシーで', 'de táxi', 'O meio de transporte.'),
+          arrival('いきます', 'vou', 'O que acontece por causa do motivo fica no fim.'),
+        ),
+        mistake('Pôr から no começo do motivo, como o nosso “porque”. Ele vem depois: あめですから, “porque está chovendo”.'),
+        check(pick('kara-c1', ['Complete: “Hoje estou ocupado, então não vou.”', 'Fill in: “I’m busy today, so I won’t go.”'], ['いそがしいですから', 'からいそがしいです', 'いきませんから'], 'O motivo é estar ocupado, e から vem depois dele.', { japanese: 'きょうは ＿＿、いきません。', spoken: { japanese: 'きょうは いそがしいですから、いきません。' } })),
+        part('どうして: por quê?'),
+        text('Quando alguém pergunta どうして, responda só o motivo e feche com からです. O verbo ou adjetivo antes dele fica na forma comum: いたかったからです.'),
+        check(pick('kara-c2', ['どうして たべませんか. Responda: “Porque não gosto.” すきじゃない é a forma comum de “não gosto”.', 'どうして たべませんか. Answer: “Because I don’t like it.” すきじゃない is the plain form of “I don’t like”.'], ['すきじゃないからです。', 'からすきじゃないです。', 'すきじゃないですか。'], 'Motivo + からです.', { spoken: { japanese: 'すきじゃないからです。' } })),
+        part('Depois de hora ou lugar: desde, a partir de'),
+        text('Com um substantivo, から marca o começo. O fim é まで, “até”.'),
+        examples(line('九時から 五時まで はたらきます。', 'kuji kara goji made hatarakimasu', ['Trabalho das 9 às 5.', 'I work from 9 to 5.'], 'くじから ごじまで はたらきます。')),
+        text('Para não confundir, olhe o que vem antes: uma hora ou um lugar, é “desde”; uma frase inteira, é o motivo.'),
+        check(pick('kara-c3', ['O que significa?', 'What does it mean?'], [['de São Paulo até Tóquio', 'from São Paulo to Tokyo'], ['porque São Paulo é Tóquio', 'because São Paulo is Tokyo'], ['de Tóquio até São Paulo', 'from Tokyo to São Paulo']], 'から é o começo, まで é o fim.', { japanese: 'サンパウロから とうきょうまで', spoken: { japanese: 'サンパウロから とうきょうまで' } })),
       ],
       quiz: [
         {
@@ -631,7 +633,7 @@ export const n5: PathLevel = {
             ja('タクシーから じかんが ありません。'),
           ],
           answer: 0,
-          explanation: 'O motivo (não ter tempo) vem primeiro, com から. A segunda opção diria “como vou de táxi, não tenho tempo”.',
+          explanation: 'O motivo (não ter tempo) vem primeiro, com から. タクシーで いきますから、じかんが ありません diria “como vou de táxi, não tenho tempo”.',
         },
         {
           id: 'kara-q2',
@@ -1249,38 +1251,29 @@ export const n5: PathLevel = {
       id: 'forma-ta',
       title: { 'pt-BR': 'A forma た: o passado informal', en: 'The た form: the casual past' },
       summary: {
-        'pt-BR': 'Vi, comi, fui: igual à forma て, trocando て por た.',
-        en: 'I saw, I ate, I went: like the て form, with た for て.',
+        'pt-BR': 'Vi, comi, não fui: igual à forma て, trocando て por た.',
+        en: 'I saw, I ate, I didn’t go: like the て form, with た for て.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'O passado informal se forma exatamente como a forma て, trocando て por た e で por だ. Quem sabe a forma て já sabe a forma た.',
-        },
-        {
-          kind: 'table',
-          head: ['Dicionário', 'Forma て', 'Forma た'],
-          rows: [
-            ['たべる', 'たべて', 'たべた'],
-            ['のむ', 'のんで', 'のんだ'],
-            ['かく', 'かいて', 'かいた'],
-            ['いく', 'いって', 'いった'],
-            ['はなす', 'はなして', 'はなした'],
-            ['する / くる', 'して / きて', 'した / きた'],
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'O passado negativo informal vem da forma ない: o ない vira なかった, como um adjetivo em い. たべない → たべなかった (não comi).',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'きのう えいがを 見た。', reading: 'きのう えいがを みた。', romaji: 'kinou eiga o mita', translation: { 'pt-BR': 'Ontem vi um filme.', en: 'I watched a film yesterday.' } },
-            { japanese: '友だちと 話した。', reading: 'ともだちと はなした。', romaji: 'tomodachi to hanashita', translation: { 'pt-BR': 'Conversei com um amigo.', en: 'I talked with a friend.' } },
-            { japanese: '何も 食べなかった。', reading: 'なにも たべなかった。', romaji: 'nani mo tabenakatta', translation: { 'pt-BR': 'Não comi nada.', en: 'I didn’t eat anything.' } },
-          ],
-        },
+        text('No fim desta aula você conta a um amigo o que fez ontem.'),
+        part('て vira た'),
+        text('Você já tem todo o trabalho feito. Pegue a forma て e troque a última letra: て vira た, e で vira だ.'),
+        change(['たべて', 'たべた', 'comer: comi'], ['のんで', 'のんだ', 'beber: bebi'], ['かいて', 'かいた', 'escrever: escrevi'], ['いって', 'いった', 'ir: fui'], ['して', 'した', 'fazer: fiz'], ['きて', 'きた', 'vir: vim']),
+        walk(
+          line('きのう ともだちと はなした。', 'kinou tomodachi to hanashita', ['Ontem conversei com um amigo.', 'Yesterday I talked with a friend.']),
+          bare('quando', 'きのう', 'ontem', 'Sem placa, como sempre.'),
+          stop('place', 'と', 'com quem', 'ともだちと', 'com um amigo', 'A companhia.'),
+          arrival('はなした', 'conversei', 'はなして vira はなした. É o はなしました da conversa entre amigos.'),
+        ),
+        text('O sentido é o mesmo de ました. Muda com quem você fala: ました para quem você conhece pouco, た para amigos e família.'),
+        check(pick('ta-c1', ['A forma て de よむ (ler) é よんで. Como fica “li”?', 'The て form of よむ (to read) is よんで. How do you say “I read”, in the past?'], ['よんだ', 'よんた', 'よみた'], 'で vira だ.', { spoken: { japanese: '読んだ', reading: 'よんだ' } })),
+        part('Não fiz: ない vira なかった'),
+        text('Aqui quem ajuda é a forma ない. Ela termina em い e muda como um adjetivo: ない, なかった.'),
+        change(['たべない', 'たべなかった', 'não como, não comi'], ['いかない', 'いかなかった', 'não vou, não fui'], ['しない', 'しなかった', 'não faço, não fiz']),
+        examples(line('何も 食べなかった。', 'nani mo tabenakatta', ['Não comi nada.', 'I didn’t eat anything.'], 'なにも たべなかった。')),
+        mistake('Juntar o “não” com た: ✗ たべないた. O final é なかった.'),
+        check(pick('ta-c2', ['Conte a um amigo: “Ontem não fui.”', 'Tell a friend: “I didn’t go yesterday.”'], ['きのう いかなかった。', 'きのう いかないた。', 'きのう いかない。'], 'いかない vira いかなかった.', { spoken: { japanese: 'きのう いかなかった。' } })),
+        tip('Vale a pena decorar bem', 'A forma た aparece dentro de muitas frases que vêm depois, mesmo nas educadas: “depois de comer”, “já fui ao Japão”, “é melhor descansar”.'),
       ],
       quiz: [
         {

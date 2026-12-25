@@ -143,12 +143,12 @@
     "id": "hiragana-sinais",
     "kind": "kana",
     "title": {
-     "pt-BR": "Hiragana: ゛ e ゜",
-     "en": "Hiragana: ゛ and ゜"
+     "pt-BR": "Hiragana: G, Z e D",
+     "en": "Hiragana: G, Z and D"
     },
     "summary": {
-     "pt-BR": "が ざ だ ば ぱ e as fileiras inteiras",
-     "en": "が ざ だ ば ぱ and their whole rows"
+     "pt-BR": "が ぎ ぐ げ ご · ざ じ ず ぜ ぞ · だ ぢ づ で ど",
+     "en": "が ぎ ぐ げ ご · ざ じ ず ぜ ぞ · だ ぢ づ で ど"
     },
     "kanaIds": [
      "h-ga",
@@ -165,7 +165,21 @@
      "h-di",
      "h-du",
      "h-de",
-     "h-do",
+     "h-do"
+    ]
+   },
+   {
+    "id": "hiragana-b-p",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: B e P",
+     "en": "Hiragana: B and P"
+    },
+    "summary": {
+     "pt-BR": "ば び ぶ べ ぼ · ぱ ぴ ぷ ぺ ぽ",
+     "en": "ば び ぶ べ ぼ · ぱ ぴ ぷ ぺ ぽ"
+    },
+    "kanaIds": [
      "h-ba",
      "h-bi",
      "h-bu",
@@ -182,12 +196,12 @@
     "id": "hiragana-combinacoes",
     "kind": "kana",
     "title": {
-     "pt-BR": "Hiragana: combinações",
-     "en": "Hiragana: combinations"
+     "pt-BR": "Hiragana: きゃ, しゃ, ちゃ e にゃ",
+     "en": "Hiragana: きゃ, しゃ, ちゃ and にゃ"
     },
     "summary": {
-     "pt-BR": "きゃ しゅ ちょ e as outras",
-     "en": "きゃ しゅ ちょ and the rest"
+     "pt-BR": "きゃ きゅ きょ · しゃ しゅ しょ · ちゃ ちゅ ちょ · にゃ にゅ にょ",
+     "en": "きゃ きゅ きょ · しゃ しゅ しょ · ちゃ ちゅ ちょ · にゃ にゅ にょ"
     },
     "kanaIds": [
      "h-kya",
@@ -201,7 +215,21 @@
      "h-cho",
      "h-nya",
      "h-nyu",
-     "h-nyo",
+     "h-nyo"
+    ]
+   },
+   {
+    "id": "hiragana-combinacoes-2",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: ひゃ, みゃ e りゃ",
+     "en": "Hiragana: ひゃ, みゃ and りゃ"
+    },
+    "summary": {
+     "pt-BR": "ひゃ ひゅ ひょ · みゃ みゅ みょ · りゃ りゅ りょ",
+     "en": "ひゃ ひゅ ひょ · みゃ みゅ みょ · りゃ りゅ りょ"
+    },
+    "kanaIds": [
      "h-hya",
      "h-hyu",
      "h-hyo",
@@ -210,7 +238,21 @@
      "h-myo",
      "h-rya",
      "h-ryu",
-     "h-ryo",
+     "h-ryo"
+    ]
+   },
+   {
+    "id": "hiragana-combinacoes-3",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Hiragana: ぎゃ, じゃ, びゃ e ぴゃ",
+     "en": "Hiragana: ぎゃ, じゃ, びゃ and ぴゃ"
+    },
+    "summary": {
+     "pt-BR": "ぎゃ ぎゅ ぎょ · じゃ じゅ じょ · びゃ びゅ びょ · ぴゃ ぴゅ ぴょ",
+     "en": "ぎゃ ぎゅ ぎょ · じゃ じゅ じょ · びゃ びゅ びょ · ぴゃ ぴゅ ぴょ"
+    },
+    "kanaIds": [
      "h-gya",
      "h-gyu",
      "h-gyo",
@@ -241,12 +283,12 @@
     "id": "katakana-1",
     "kind": "kana",
     "title": {
-     "pt-BR": "Katakana: de ア a ト",
-     "en": "Katakana: ア to ト"
+     "pt-BR": "Katakana: vogais e K",
+     "en": "Katakana: vowels and K"
     },
     "summary": {
-     "pt-BR": "ア イ ウ エ オ · カ キ ク ケ コ · サ シ ス セ ソ · タ チ ツ テ ト",
-     "en": "ア イ ウ エ オ · カ キ ク ケ コ · サ シ ス セ ソ · タ チ ツ テ ト"
+     "pt-BR": "ア イ ウ エ オ · カ キ ク ケ コ",
+     "en": "ア イ ウ エ オ · カ キ ク ケ コ"
     },
     "kanaIds": [
      "k-a",
@@ -258,7 +300,21 @@
      "k-ki",
      "k-ku",
      "k-ke",
-     "k-ko",
+     "k-ko"
+    ]
+   },
+   {
+    "id": "katakana-s-t",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: S e T",
+     "en": "Katakana: S and T"
+    },
+    "summary": {
+     "pt-BR": "サ シ ス セ ソ · タ チ ツ テ ト",
+     "en": "サ シ ス セ ソ · タ チ ツ テ ト"
+    },
+    "kanaIds": [
      "k-sa",
      "k-shi",
      "k-su",
@@ -275,12 +331,12 @@
     "id": "katakana-2",
     "kind": "kana",
     "title": {
-     "pt-BR": "Katakana: de ナ a ン",
-     "en": "Katakana: ナ to ン"
+     "pt-BR": "Katakana: N e H",
+     "en": "Katakana: N and H"
     },
     "summary": {
-     "pt-BR": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ · マ ミ ム メ モ · ヤ ユ ヨ · ラ リ ル レ ロ · ワ ヲ ン",
-     "en": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ · マ ミ ム メ モ · ヤ ユ ヨ · ラ リ ル レ ロ · ワ ヲ ン"
+     "pt-BR": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ",
+     "en": "ナ ニ ヌ ネ ノ · ハ ヒ フ ヘ ホ"
     },
     "kanaIds": [
      "k-na",
@@ -292,7 +348,21 @@
      "k-hi",
      "k-fu",
      "k-he",
-     "k-ho",
+     "k-ho"
+    ]
+   },
+   {
+    "id": "katakana-m-y",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: M e Y",
+     "en": "Katakana: M and Y"
+    },
+    "summary": {
+     "pt-BR": "マ ミ ム メ モ · ヤ ユ ヨ",
+     "en": "マ ミ ム メ モ · ヤ ユ ヨ"
+    },
+    "kanaIds": [
      "k-ma",
      "k-mi",
      "k-mu",
@@ -300,7 +370,21 @@
      "k-mo",
      "k-ya",
      "k-yu",
-     "k-yo",
+     "k-yo"
+    ]
+   },
+   {
+    "id": "katakana-r-w-n",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: R, W e N",
+     "en": "Katakana: R, W and N"
+    },
+    "summary": {
+     "pt-BR": "ラ リ ル レ ロ · ワ ヲ ン",
+     "en": "ラ リ ル レ ロ · ワ ヲ ン"
+    },
+    "kanaIds": [
      "k-ra",
      "k-ri",
      "k-ru",
@@ -315,12 +399,12 @@
     "id": "katakana-sinais",
     "kind": "kana",
     "title": {
-     "pt-BR": "Katakana: ゛ e ゜",
-     "en": "Katakana: ゛ and ゜"
+     "pt-BR": "Katakana: G, Z e D",
+     "en": "Katakana: G, Z and D"
     },
     "summary": {
-     "pt-BR": "ガ ザ ダ バ パ e as fileiras inteiras",
-     "en": "ガ ザ ダ バ パ and their whole rows"
+     "pt-BR": "ガ ギ グ ゲ ゴ · ザ ジ ズ ゼ ゾ · ダ ヂ ヅ デ ド",
+     "en": "ガ ギ グ ゲ ゴ · ザ ジ ズ ゼ ゾ · ダ ヂ ヅ デ ド"
     },
     "kanaIds": [
      "k-ga",
@@ -337,7 +421,21 @@
      "k-di",
      "k-du",
      "k-de",
-     "k-do",
+     "k-do"
+    ]
+   },
+   {
+    "id": "katakana-b-p",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: B e P",
+     "en": "Katakana: B and P"
+    },
+    "summary": {
+     "pt-BR": "バ ビ ブ ベ ボ · パ ピ プ ペ ポ",
+     "en": "バ ビ ブ ベ ボ · パ ピ プ ペ ポ"
+    },
+    "kanaIds": [
      "k-ba",
      "k-bi",
      "k-bu",
@@ -354,12 +452,12 @@
     "id": "katakana-combinacoes",
     "kind": "kana",
     "title": {
-     "pt-BR": "Katakana: combinações",
-     "en": "Katakana: combinations"
+     "pt-BR": "Katakana: キャ, シャ, チャ e ニャ",
+     "en": "Katakana: キャ, シャ, チャ and ニャ"
     },
     "summary": {
-     "pt-BR": "キャ シュ チョ e as outras",
-     "en": "キャ シュ チョ and the rest"
+     "pt-BR": "キャ キュ キョ · シャ シュ ショ · チャ チュ チョ · ニャ ニュ ニョ",
+     "en": "キャ キュ キョ · シャ シュ ショ · チャ チュ チョ · ニャ ニュ ニョ"
     },
     "kanaIds": [
      "k-kya",
@@ -373,7 +471,21 @@
      "k-cho",
      "k-nya",
      "k-nyu",
-     "k-nyo",
+     "k-nyo"
+    ]
+   },
+   {
+    "id": "katakana-combinacoes-2",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: ヒャ, ミャ e リャ",
+     "en": "Katakana: ヒャ, ミャ and リャ"
+    },
+    "summary": {
+     "pt-BR": "ヒャ ヒュ ヒョ · ミャ ミュ ミョ · リャ リュ リョ",
+     "en": "ヒャ ヒュ ヒョ · ミャ ミュ ミョ · リャ リュ リョ"
+    },
+    "kanaIds": [
      "k-hya",
      "k-hyu",
      "k-hyo",
@@ -382,7 +494,21 @@
      "k-myo",
      "k-rya",
      "k-ryu",
-     "k-ryo",
+     "k-ryo"
+    ]
+   },
+   {
+    "id": "katakana-combinacoes-3",
+    "kind": "kana",
+    "title": {
+     "pt-BR": "Katakana: ギャ, ジャ, ビャ e ピャ",
+     "en": "Katakana: ギャ, ジャ, ビャ and ピャ"
+    },
+    "summary": {
+     "pt-BR": "ギャ ギュ ギョ · ジャ ジュ ジョ · ビャ ビュ ビョ · ピャ ピュ ピョ",
+     "en": "ギャ ギュ ギョ · ジャ ジュ ジョ · ビャ ビュ ビョ · ピャ ピュ ピョ"
+    },
+    "kanaIds": [
      "k-gya",
      "k-gyu",
      "k-gyo",
@@ -467,8 +593,8 @@
      "en": "これ, それ, あれ: this, that, that over there"
     },
     "summary": {
-     "pt-BR": "Quatro prefixos que mostram onde as coisas estão: こ, そ, あ e ど.",
-     "en": "Four prefixes that say where things are: こ, そ, あ and ど."
+     "pt-BR": "O que é isso?, esta pessoa, onde fica o banheiro?: apontar para coisas, pessoas e lugares.",
+     "en": "What is that?, this person, where is the toilet?: pointing at things, people and places."
     }
    },
    {
@@ -915,8 +1041,8 @@
      "en": "The た form: the casual past"
     },
     "summary": {
-     "pt-BR": "Vi, comi, fui: igual à forma て, trocando て por た.",
-     "en": "I saw, I ate, I went: like the て form, with た for て."
+     "pt-BR": "Vi, comi, não fui: igual à forma て, trocando て por た.",
+     "en": "I saw, I ate, I didn’t go: like the て form, with た for て."
     }
    },
    {
@@ -1381,13 +1507,26 @@
     "id": "keigo-basico",
     "kind": "lesson",
     "title": {
-     "pt-BR": "Keigo básico: respeito e modéstia",
-     "en": "Basic keigo: respect and modesty"
+     "pt-BR": "Keigo: falar de quem você respeita",
+     "en": "Keigo: talking about someone you respect"
     },
     "summary": {
-     "pt-BR": "O professor vem a que horas?, sirva-se, eu me chamo Ana: a linguagem de lojas, do trabalho e da sala de aula.",
-     "en": "What time is the teacher coming?, please help yourself, my name is Ana: the language of shops, offices and classrooms."
+     "pt-BR": "Quando o professor vem?, sirva-se, o cliente já foi: os verbos que elevam o outro.",
+     "en": "When is the teacher coming?, please help yourself, the customer has left: the verbs that raise the other person."
     }
+   },
+   {
+    "id": "keigo-modestia",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "Keigo: falar de você com modéstia",
+     "en": "Keigo: talking about yourself modestly"
+    },
+    "summary": {
+     "pt-BR": "Eu me chamo Ana, amanhã eu vou até aí, deixe que eu levo: os verbos que abaixam o que você faz.",
+     "en": "My name is Ana, I will come by tomorrow, let me carry that: the verbs that lower what you do."
+    },
+    "added": "2026-12-26"
    },
    {
     "id": "temo-tatoe",
@@ -1543,8 +1682,8 @@
      "en": "ものだ and もので: that is how it is, I used to, that is why"
     },
     "summary": {
-     "pt-BR": "O tempo passa rápido; eu nadava neste rio quando criança; não se fala mal dos outros; desculpe, o trem atrasou.",
-     "en": "Time flies; I used to swim in this river as a child; you should not speak ill of others; sorry, the train was late."
+     "pt-BR": "O tempo passa rápido; eu nadava neste rio quando criança; desculpe, o trem atrasou.",
+     "en": "Time flies; I used to swim in this river as a child; sorry, the train was late."
     }
    },
    {
@@ -1745,13 +1884,26 @@
     "id": "ni-hikikae",
     "kind": "lesson",
     "title": {
-     "pt-BR": "にひきかえ, にもまして, をよそに e をものともせず: contraste, mais ainda, sem se importar",
-     "en": "にひきかえ, にもまして, をよそに and をものともせず: contrast, even more, regardless"
+     "pt-BR": "にひきかえ e にもまして: ao contrário de, mais ainda que",
+     "en": "にひきかえ and にもまして: in contrast to, even more than"
     },
     "summary": {
-     "pt-BR": "A irmã mais velha é extrovertida, a mais nova não; este ano está ainda mais quente; ele viajou sem ligar para a preocupação dos pais; ela correu até o fim apesar da lesão.",
-     "en": "The older sister is outgoing, the younger one is not; this year is even hotter; he set off regardless of his parents’ worries; she ran to the end despite her injury."
+     "pt-BR": "A irmã mais velha é extrovertida, a mais nova não; este ano está ainda mais quente.",
+     "en": "The older sister is outgoing, the younger one is not; this year is even hotter."
     }
+   },
+   {
+    "id": "yoso-ni",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "をよそに e をものともせず: sem ligar, sem se abater",
+     "en": "をよそに and をものともせず: regardless of, undaunted by"
+    },
+    "summary": {
+     "pt-BR": "Ele viajou sem ligar para a preocupação dos pais; ela correu até o fim apesar da lesão.",
+     "en": "He set off regardless of his parents’ worries; she ran to the end despite her injury."
+    },
+    "added": "2026-12-26"
    },
    {
     "id": "sura-dani",
@@ -1805,13 +1957,26 @@
     "id": "shimatsu-da",
     "kind": "lesson",
     "title": {
-     "pt-BR": "しまつだ, ずじまい, にいたっては e にいたるまで: acabou assim, acabou sem",
-     "en": "しまつだ, ずじまい, にいたっては and にいたるまで: how it ended up, never got to"
+     "pt-BR": "しまつだ e ずじまい: acabou assim, acabou sem",
+     "en": "しまつだ and ずじまい: how it ended up, never got to"
     },
     "summary": {
-     "pt-BR": "De atraso em atraso, ele passou a faltar sem avisar; fui a Kyoto e acabei não vendo o Kinkakuji; em matemática, então, zero toda vez; regras para tudo, da roupa ao cabelo.",
-     "en": "Late time after time, he started skipping work without notice; I went to Kyoto and never got to see Kinkakuji; as for maths, zero every time; rules for everything, from clothes to hairstyles."
+     "pt-BR": "De atraso em atraso, ele passou a faltar sem avisar; fui a Kyoto e acabei não vendo o Kinkakuji.",
+     "en": "Late time after time, he started skipping work without notice; I went to Kyoto and never got to see Kinkakuji."
     }
+   },
+   {
+    "id": "ni-itatte",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "にいたるまで e にいたっては: até o último, e o pior de todos",
+     "en": "にいたるまで and にいたっては: right down to, and worst of all"
+    },
+    "summary": {
+     "pt-BR": "Regras para tudo, da roupa ao cabelo; as notas são ruins e, em matemática, então, é zero toda vez.",
+     "en": "Rules for everything, from clothes to hairstyles; the marks are bad and, as for maths, it is zero every time."
+    },
+    "added": "2026-12-26"
    },
    {
     "id": "yue-ni",
@@ -1829,13 +1994,26 @@
     "id": "ni-taru",
     "kind": "lesson",
     "title": {
-     "pt-BR": "にたる, にたえる e にあたらない: vale, não dá para ver, não há por quê",
-     "en": "にたる, にたえる and にあたらない: worthy of, unbearable to see, no reason to"
+     "pt-BR": "にたる e にあたらない: vale, não há por quê",
+     "en": "にたる and にあたらない: worthy of, no reason to"
     },
     "summary": {
-     "pt-BR": "Uma pessoa digna de confiança; um detalhe sem importância; uma cena insuportável de ver; não há por que se surpreender.",
-     "en": "A person worthy of trust; a trivial detail; a scene too terrible to look at; nothing to be surprised about."
+     "pt-BR": "Uma pessoa digna de confiança; um detalhe sem importância; não há por que se surpreender.",
+     "en": "A person worthy of trust; a trivial detail; nothing to be surprised about."
     }
+   },
+   {
+    "id": "ni-taenai",
+    "kind": "lesson",
+    "title": {
+     "pt-BR": "にたえる e にたえない: aguenta, é insuportável",
+     "en": "にたえる and にたえない: stands up to, unbearable"
+    },
+    "summary": {
+     "pt-BR": "Um filme que vale para adultos; uma cena insuportável de ver; sou imensamente grato.",
+     "en": "A film worth an adult’s time; a scene too terrible to look at; I am deeply grateful."
+    },
+    "added": "2026-12-26"
    }
   ]
  }

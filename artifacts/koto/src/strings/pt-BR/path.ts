@@ -37,13 +37,13 @@ export const path = {
   level: {
     /** Each says what its level teaches: the lists of words and the mock exams have pages of their own. */
     seoTitle: {
-      'nivel-0': 'Hiragana e katakana do zero: 14 passos',
+      'nivel-0': 'Hiragana e katakana do zero: 23 passos',
       'nivel-1': 'Primeiras frases em japonês: 17 lições',
       n5: 'Gramática do JLPT N5: 25 lições em ordem',
       n4: 'Gramática do JLPT N4: 21 lições em ordem',
-      n3: 'Gramática do JLPT N3: 15 lições em ordem',
+      n3: 'Gramática do JLPT N3: 16 lições em ordem',
       n2: 'Gramática do JLPT N2: 16 lições em ordem',
-      n1: 'Gramática do JLPT N1: 16 lições em ordem',
+      n1: 'Gramática do JLPT N1: 19 lições em ordem',
     },
     notFoundTitle: 'Nível não encontrado',
     map: 'Mapa da trilha',

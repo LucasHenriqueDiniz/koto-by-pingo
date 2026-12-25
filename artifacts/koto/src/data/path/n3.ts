@@ -1,7 +1,7 @@
 import type { PathLevel } from '../../types/path';
 // .ts extensions let the content check import this file under plain Node.
 import { sameInEveryLocale as ja } from '../../strings/locale.ts';
-import { arrival, bare, build, change, check, examples, line, mistake, part, pick, shortcut, stop, text, walk } from './write.ts';
+import { arrival, bare, build, change, check, examples, line, mistake, part, pick, shortcut, stop, text, tip, walk } from './write.ts';
 
 /**
  * N3: the grammar of the third JLPT level, after N4. Examples are in normal script; every example
@@ -415,42 +415,27 @@ export const n3: PathLevel = {
         en: 'He lived in Japan for ten years, no wonder he is fluent; it is not that I dislike it; I came by car, so I cannot drink.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'わけ quer dizer “razão”, “sentido”. わけだ tira uma conclusão do que acabou de ser dito: “então é por isso”, “quer dizer que”. Vem depois da forma comum; substantivos e adjetivos em な levam な: じょうずな わけだ.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'わけでは ない nega uma conclusão que o outro poderia tirar: “não é que…”. Suaviza a frase e evita um “não” seco. Com いつも ou ぜんぶ, vira “nem sempre”, “nem tudo”.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'わけには いかない, depois da forma do dicionário, diz que algo seria possível, mas você não pode fazê-lo por dever ou por bom senso: “não dá para”.',
-        },
-        {
-          kind: 'table',
-          head: ['Forma', 'Sentido', 'Exemplo'],
-          rows: [
-            ['わけだ', 'conclusão: então é por isso', 'じゅうねん すんで いたから、じょうずな わけだ'],
-            ['わけでは ない', 'não é que…', 'きらいな わけでは ない'],
-            ['わけには いかない', 'não dá para (por dever)', 'やすむ わけには いかない'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '十年も 日本に 住んで いたんですか。日本語が 上手な わけですね。', reading: 'じゅうねんも にほんに すんで いたんですか。にほんごが じょうずな わけですね。', romaji: 'juunen mo Nihon ni sunde ita n desu ka. nihongo ga jouzu na wake desu ne', translation: { 'pt-BR': 'Você morou dez anos no Japão? Então é por isso que fala tão bem.', en: 'You lived in Japan for ten years? No wonder your Japanese is so good.' } },
-            { japanese: 'エアコンが 壊れて いる。暑い わけだ。', reading: 'エアコンが こわれて いる。あつい わけだ。', romaji: 'eakon ga kowarete iru. atsui wake da', translation: { 'pt-BR': 'O ar-condicionado está quebrado. Então é por isso que está tão quente.', en: 'The air conditioner is broken. No wonder it is so hot.' } },
-            { japanese: '肉が 嫌いな わけでは ありません。今日は 食べたくないだけです。', reading: 'にくが きらいな わけでは ありません。きょうは たべたくないだけです。', romaji: 'niku ga kirai na wake de wa arimasen. kyou wa tabetaku nai dake desu', translation: { 'pt-BR': 'Não é que eu não goste de carne. Só não estou com vontade hoje.', en: 'It is not that I dislike meat. I just do not feel like it today.' } },
-            { japanese: '高い 店が いつも おいしい わけでは ない。', reading: 'たかい みせが いつも おいしい わけでは ない。', romaji: 'takai mise ga itsumo oishii wake de wa nai', translation: { 'pt-BR': 'Restaurante caro nem sempre é gostoso.', en: 'Expensive restaurants are not always good.' } },
-            { japanese: '車で 来たので、お酒を 飲む わけには いきません。', reading: 'くるまで きたので、おさけを のむ わけには いきません。', romaji: 'kuruma de kita node, osake o nomu wake ni wa ikimasen', translation: { 'pt-BR': 'Vim de carro, então não posso beber.', en: 'I came by car, so I cannot very well drink.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'Não é falta de capacidade',
-          text: 'わけには いかない não fala do que você sabe ou consegue fazer: você até poderia beber, mas veio de carro. Para “não sei nadar”, use a forma potencial, およげません. およぐ わけには いきません quer dizer outra coisa: nadar agora não ficaria bem.',
-        },
+        text('わけ é “razão”. As três formas desta aula falam da razão das coisas: ela aparece, ela é negada ou ela impede.'),
+        part('わけだ: então é por isso'),
+        text('Você vê um fato, descobre a causa e tudo se encaixa: “ah, então é por isso”.'),
+        examples(
+          line('エアコンが 壊れて いる。暑い わけだ。', 'eakon ga kowarete iru. atsui wake da', ['O ar-condicionado está quebrado. Então é por isso que está tão quente.', 'The air conditioner is broken. No wonder it is so hot.'], 'エアコンが こわれて いる。あつい わけだ。'),
+          line('十年も 日本に 住んで いたんですか。日本語が 上手な わけですね。', 'juunen mo Nihon ni sunde ita n desu ka. nihongo ga jouzu na wake desu ne', ['Você morou dez anos no Japão? Então é por isso que fala tão bem.', 'You lived in Japan for ten years? No wonder your Japanese is so good.'], 'じゅうねんも にほんに すんで いたんですか。にほんごが じょうずな わけですね。'),
+        ),
+        text('Antes de わけ vem a forma comum. Adjetivo em な leva な.'),
+        tip('わけだ ou はずだ?', 'はずだ, do N4, é um palpite: “deve estar quente lá”. わけだ vem quando você já sabe que está quente e acabou de entender por quê. Para adivinhar algo que você ainda não viu, só はずだ serve.'),
+        check(pick('wake-c1', ['Você ainda não viu Tanaka hoje, mas acha que ele já chegou. O que diz?', 'You have not seen Tanaka today, but you expect he is already here. What do you say?'], ['もう きて いる はずだ。', 'もう きて いる わけだ。', 'もう きて いる わけでは ない。'], 'É um palpite, e você não viu: はずだ.', { spoken: { japanese: 'もう 来て いる はずだ。', reading: 'もう きて いる はずだ。' } })),
+        part('わけでは ない: não é que…'),
+        text('Nega a conclusão que o outro poderia tirar. Suaviza, como o nosso “não é que eu não goste”. Com いつも ou みんな, vira “nem sempre”, “nem todos”.'),
+        examples(
+          line('肉が 嫌いな わけでは ありません。今日は 食べたくないだけです。', 'niku ga kirai na wake de wa arimasen. kyou wa tabetaku nai dake desu', ['Não é que eu não goste de carne. Só não estou com vontade hoje.', 'It is not that I dislike meat. I just do not feel like it today.'], 'にくが きらいな わけでは ありません。きょうは たべたくないだけです。'),
+          line('高い 店が いつも おいしい わけでは ない。', 'takai mise ga itsumo oishii wake de wa nai', ['Restaurante caro nem sempre é gostoso.', 'Expensive restaurants are not always good.'], 'たかい みせが いつも おいしい わけでは ない。'),
+        ),
+        part('わけには いかない: não dá para'),
+        text('Você até poderia, mas o dever ou o bom senso não deixam. Vem depois da forma do dicionário.'),
+        examples(line('車で 来たので、お酒を 飲む わけには いきません。', 'kuruma de kita node, osake o nomu wake ni wa ikimasen', ['Vim de carro, então não posso beber.', 'I came by car, so I cannot very well drink.'], 'くるまで きたので、おさけを のむ わけには いきません。')),
+        mistake('Usar esta forma para “não sei fazer”. “Não sei nadar” é およげません. およぐ わけには いきません diz que nadar agora não ficaria bem.'),
+        check(pick('wake-c2', ['Amanhã tem prova e um amigo chama para sair. O que você responde?', 'You have a test tomorrow and a friend invites you out. What do you answer?'], ['あした テストが あるから、あそぶ わけには いかない。', 'あした テストが あるから、あそぶ わけだ。', 'あした テストが あるから、あそぶ はずだ。'], 'Dá para sair, mas não seria certo: わけには いかない.', { spoken: { japanese: '明日 テストが あるから、遊ぶ わけには いかない。', reading: 'あした テストが あるから、あそぶ わけには いかない。' } })),
       ],
       quiz: [
         {
@@ -641,43 +626,28 @@ export const n3: PathLevel = {
         en: 'A report on Japan, strict with the students, varies from person to person, according to the forecast.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'Estas quatro expressões vêm depois de um substantivo e funcionam como partículas.',
-        },
-        {
-          kind: 'table',
-          head: ['Expressão', 'Sentido', 'Exemplo'],
-          rows: [
-            ['に ついて', 'sobre, a respeito de (o assunto)', 'にほんの れきしに ついて しらべる'],
-            ['に たいして', 'para com, em relação a (o alvo)', 'おきゃくさんに たいして ていねいに はなす'],
-            ['に よって', 'por (quem fez), conforme, por causa de', 'ひとに よって かんがえかたが ちがう'],
-            ['に よると', 'segundo (a fonte)', 'ニュースに よると、…'],
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'に よって tem vários usos; os três mais comuns são: quem fez a ação, na passiva (この えは ピカソに よって かかれました); “depende de”, com verbos como ちがう e かわる; e a causa, em textos mais formais (じしんに よって, “por causa do terremoto”).',
-        },
-        {
-          kind: 'paragraph',
-          text: 'に よると apresenta a fonte de uma informação, e a frase costuma terminar com そうだ ou らしい.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '日本の 文化に ついて レポートを 書きました。', reading: 'にほんの ぶんかに ついて レポートを かきました。', romaji: 'Nihon no bunka ni tsuite repooto o kakimashita', translation: { 'pt-BR': 'Escrevi um relatório sobre a cultura japonesa.', en: 'I wrote a report on Japanese culture.' } },
-            { japanese: '先生は 学生に 対して とても 厳しいです。', reading: 'せんせいは がくせいに たいして とても きびしいです。', romaji: 'sensei wa gakusei ni taishite totemo kibishii desu', translation: { 'pt-BR': 'O professor é muito rígido com os alunos.', en: 'The teacher is very strict with the students.' } },
-            { japanese: '考え方は 人に よって 違います。', reading: 'かんがえかたは ひとに よって ちがいます。', romaji: 'kangaekata wa hito ni yotte chigaimasu', translation: { 'pt-BR': 'O jeito de pensar muda de pessoa para pessoa.', en: 'Ways of thinking differ from person to person.' } },
-            { japanese: 'この 小説は 有名な 作家に よって 書かれました。', reading: 'この しょうせつは ゆうめいな さっかに よって かかれました。', romaji: 'kono shousetsu wa yuumei na sakka ni yotte kakaremashita', translation: { 'pt-BR': 'Este romance foi escrito por um escritor famoso.', en: 'This novel was written by a famous author.' } },
-            { japanese: '天気予報に よると、明日は 雪が 降るそうです。', reading: 'てんきよほうに よると、あしたは ゆきが ふるそうです。', romaji: 'tenki yohou ni yoru to, ashita wa yuki ga furu sou desu', translation: { 'pt-BR': 'Segundo a previsão do tempo, amanhã vai nevar.', en: 'According to the weather forecast, it will snow tomorrow.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'に ついて ou に たいして?',
-          text: 'に ついて é o assunto de que se fala ou se pensa. に たいして é o alvo de uma atitude: ✗ せんせいは がくせいに ついて きびしい. O certo é せんせいは がくせいに たいして きびしい.',
-        },
+        text('São quatro placas compridas. Vêm depois de um substantivo, como as curtas, e cada uma diz o papel dele com mais precisão.'),
+        part('に ついて e に たいして: o assunto e o alvo'),
+        text('に ついて é “sobre”: aquilo de que se fala, se escreve ou se pensa. に たいして é “com”, “em relação a”: quem recebe uma atitude.'),
+        examples(
+          line('日本の 文化に ついて レポートを 書きました。', 'Nihon no bunka ni tsuite repooto o kakimashita', ['Escrevi um relatório sobre a cultura japonesa.', 'I wrote a report on Japanese culture.'], 'にほんの ぶんかに ついて レポートを かきました。'),
+          line('先生は 学生に 対して とても 厳しいです。', 'sensei wa gakusei ni taishite totemo kibishii desu', ['O professor é muito rígido com os alunos.', 'The teacher is very strict with the students.'], 'せんせいは がくせいに たいして とても きびしいです。'),
+        ),
+        mistake('Traduzir “rígido com os alunos” com と. と é companhia. A atitude vai em alguém: がくせいに たいして.'),
+        check(pick('nitsu-c1', ['Complete: “Vamos conversar sobre a viagem.”', 'Fill in: “Let’s talk about the trip.”'], ['に ついて', 'に たいして', 'に よって'], 'A viagem é o assunto.', { japanese: 'りょこう＿＿ はなしましょう。', spoken: { japanese: '旅行に ついて 話しましょう。', reading: 'りょこうに ついて はなしましょう。' } })),
+        part('に よって: três usos, uma ideia'),
+        text('よって vem de よる, “apoiar-se em”. A frase se apoia naquele substantivo, e o sentido muda com o verbo:'),
+        { kind: 'table', head: ['O que vem depois', 'に よって é'], rows: [['ちがう, かわる (mudar)', 'conforme, dependendo de'], ['uma passiva: かかれた, つくられた', 'por, quem fez'], ['um acontecimento, em texto formal', 'por causa de']] },
+        examples(
+          line('考え方は 人に よって 違います。', 'kangaekata wa hito ni yotte chigaimasu', ['O jeito de pensar muda de pessoa para pessoa.', 'Ways of thinking differ from person to person.'], 'かんがえかたは ひとに よって ちがいます。'),
+          line('この 小説は 有名な 作家に よって 書かれました。', 'kono shousetsu wa yuumei na sakka ni yotte kakaremashita', ['Este romance foi escrito por um escritor famoso.', 'This novel was written by a famous author.'], 'この しょうせつは ゆうめいな さっかに よって かかれました。'),
+          line('地震に よって、多くの 建物が 壊れました。', 'jishin ni yotte, ooku no tatemono ga kowaremashita', ['Muitos prédios foram danificados por causa do terremoto.', 'Many buildings were damaged by the earthquake.'], 'じしんに よって、おおくの たてものが こわれました。'),
+        ),
+        check(pick('nitsu-c2', ['O que に よって quer dizer aqui?', 'What does に よって mean here?'], [['dependendo do país', 'depending on the country'], ['por causa do país', 'because of the country'], ['segundo o país', 'according to the country']], 'O verbo é ちがう, ser diferente: a cultura muda conforme o país.', { japanese: 'ぶんかは くにに よって ちがいます。', spoken: { japanese: '文化は 国に よって 違います。', reading: 'ぶんかは くにに よって ちがいます。' } })),
+        part('に よると: segundo…'),
+        text('Mostra de onde veio a informação. A frase costuma terminar com そうだ ou らしい, porque você está repassando o que ouviu ou leu.'),
+        examples(line('天気予報に よると、明日は 雪が 降るそうです。', 'tenki yohou ni yoru to, ashita wa yuki ga furu sou desu', ['Segundo a previsão do tempo, amanhã vai nevar.', 'According to the weather forecast, it will snow tomorrow.'], 'てんきよほうに よると、あしたは ゆきが ふるそうです。')),
+        check(pick('nitsu-c3', ['Complete: “Segundo o jornal…”', 'Fill in: “According to the newspaper…”'], ['しんぶんに よると', 'しんぶんに よって', 'しんぶんに ついて'], 'O jornal é a fonte.', { spoken: { japanese: '新聞に よると', reading: 'しんぶんに よると' } })),
       ],
       quiz: [
         {
@@ -736,43 +706,27 @@ export const n3: PathLevel = {
         en: 'Eat it while it is hot, let’s go back before it gets dark, I read while I waited.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'うちに quer dizer “enquanto ainda dá”: aproveite agora, porque a situação vai mudar. Vem depois de adjetivos (あたたかい うちに, げんきな うちに) e de substantivos com の (こどもの うちに).',
-        },
-        {
-          kind: 'paragraph',
-          text: 'Com a forma ない, うちに é “antes que”: くらく ならない うちに, “antes que escureça”. Parece com まえに, mas traz urgência: depois pode ser tarde.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'あいだ marca um período. Sozinho, diz que a outra ação dura o período inteiro; com に, diz que ela acontece em algum momento dentro dele.',
-        },
-        {
-          kind: 'table',
-          head: ['Forma', 'Sentido', 'Exemplo'],
-          rows: [
-            ['うちに', 'enquanto ainda dá, antes que mude', 'あたたかい うちに たべて'],
-            ['ない うちに', 'antes que algo aconteça', 'あめが ふらない うちに かえる'],
-            ['あいだ', 'durante o período inteiro', 'まって いる あいだ、ほんを よんで いた'],
-            ['あいだに', 'em algum momento do período', 'ねて いる あいだに、じしんが あった'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '温かい うちに 食べて ください。', reading: 'あたたかい うちに たべて ください。', romaji: 'atatakai uchi ni tabete kudasai', translation: { 'pt-BR': 'Coma enquanto está quente.', en: 'Please eat it while it is hot.' } },
-            { japanese: '若い うちに、いろいろな 国へ 行って みたいです。', reading: 'わかい うちに、いろいろな くにへ いって みたいです。', romaji: 'wakai uchi ni, iroiro na kuni e itte mitai desu', translation: { 'pt-BR': 'Quero conhecer vários países enquanto sou jovem.', en: 'I want to visit lots of countries while I am young.' } },
-            { japanese: '暗く ならない うちに 帰りましょう。', reading: 'くらく ならない うちに かえりましょう。', romaji: 'kuraku naranai uchi ni kaerimashou', translation: { 'pt-BR': 'Vamos voltar antes que escureça.', en: 'Let’s head back before it gets dark.' } },
-            { japanese: '電車を 待って いる 間、本を 読んで いました。', reading: 'でんしゃを まって いる あいだ、ほんを よんで いました。', romaji: 'densha o matte iru aida, hon o yonde imashita', translation: { 'pt-BR': 'Enquanto esperava o trem, fiquei lendo um livro.', en: 'I was reading a book the whole time I waited for the train.' } },
-            { japanese: '寝て いる 間に、雨が 降った ようです。', reading: 'ねて いる あいだに、あめが ふった ようです。', romaji: 'nete iru aida ni, ame ga futta you desu', translation: { 'pt-BR': 'Parece que choveu enquanto eu dormia.', en: 'It seems it rained while I was asleep.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'あいだ ou あいだに?',
-          text: 'Com ずっと, que fala do período inteiro, use あいだ: なつやすみの あいだ、ずっと いえに いました. ✗ なつやすみの あいだに、ずっと いえに いました não combina: あいだに é para algo que acontece num ponto do período.',
-        },
+        text('O português usa “enquanto” para tudo. O japonês pergunta antes: isso vai acabar e você tem pressa, ou é só um período de tempo?'),
+        part('うちに: aproveite, vai mudar'),
+        text('A comida vai esfriar, a juventude vai passar. Com うちに você age antes disso.'),
+        examples(
+          line('温かい うちに 食べて ください。', 'atatakai uchi ni tabete kudasai', ['Coma enquanto está quente.', 'Please eat it while it is hot.'], 'あたたかい うちに たべて ください。'),
+          line('若い うちに、いろいろな 国へ 行って みたいです。', 'wakai uchi ni, iroiro na kuni e itte mitai desu', ['Quero conhecer vários países enquanto sou jovem.', 'I want to visit lots of countries while I am young.'], 'わかい うちに、いろいろな くにへ いって みたいです。'),
+          line('暗く ならない うちに 帰りましょう。', 'kuraku naranai uchi ni kaerimashou', ['Vamos voltar antes que escureça.', 'Let’s head back before it gets dark.'], 'くらく ならない うちに かえりましょう。'),
+        ),
+        text('Na última, o japonês diz “enquanto não escurece”. É o nosso “antes que escureça”.'),
+        mistake('Traduzir “antes que escureça” com a forma afirmativa. Antes de うちに vem o “não”: くらく ならない うちに.'),
+        check(pick('uchi-c1', ['Complete: “Vou limpar o quarto antes que as visitas cheguem.”', 'Fill in: “I will clean the room before the guests come.”'], ['こない うちに', 'くる うちに', 'きた うちに'], 'Enquanto as visitas não chegam: ない + うちに.', { japanese: 'おきゃくさんが ＿＿、へやを そうじします。', spoken: { japanese: 'お客さんが 来ない うちに、部屋を 掃除します。', reading: 'おきゃくさんが こない うちに、へやを そうじします。' } })),
+        part('あいだ e あいだに: só o período'),
+        text('Aqui ninguém tem pressa. Pense no período como uma linha. あいだ é a linha inteira. あいだに é um ponto dentro dela.'),
+        examples(
+          line('電車を 待って いる 間、本を 読んで いました。', 'densha o matte iru aida, hon o yonde imashita', ['Enquanto esperava o trem, fiquei lendo um livro.', 'I was reading a book the whole time I waited for the train.'], 'でんしゃを まって いる あいだ、ほんを よんで いました。'),
+          line('寝て いる 間に、雨が 降った ようです。', 'nete iru aida ni, ame ga futta you desu', ['Parece que choveu enquanto eu dormia.', 'It seems it rained while I was asleep.'], 'ねて いる あいだに、あめが ふった ようです。'),
+        ),
+        check(pick('uchi-c2', ['O telefone tocou uma vez enquanto você tomava banho. Qual completa?', 'The phone rang once while you were in the bath. Which one fits?'], ['あいだに', 'あいだ', 'うちは'], 'O telefone tocou num ponto do período: に.', { japanese: 'おふろに はいって いる ＿＿、でんわが ありました。', spoken: { japanese: 'お風呂に 入って いる 間に、電話が ありました。', reading: 'おふろに はいって いる あいだに、でんわが ありました。' } })),
+        part('Como escolher'),
+        { kind: 'table', head: ['Pergunte', 'Use'], rows: [['Vai acabar e é melhor agir já?', 'うちに'], ['A ação dura o período todo?', 'あいだ'], ['A ação acontece num momento dele?', 'あいだに']] },
+        tip('Quando os dois cabem', 'こどもが ねて いる あいだに そうじする só marca quando. こどもが ねて いる うちに そうじする diz mais: aproveito, porque logo ela acorda.'),
       ],
       quiz: [
         {
@@ -1011,94 +965,78 @@ export const n3: PathLevel = {
     {
       kind: 'lesson',
       id: 'keigo-basico',
-      title: { 'pt-BR': 'Keigo básico: respeito e modéstia', en: 'Basic keigo: respect and modesty' },
+      title: { 'pt-BR': 'Keigo: falar de quem você respeita', en: 'Keigo: talking about someone you respect' },
       summary: {
-        'pt-BR': 'O professor vem a que horas?, sirva-se, eu me chamo Ana: a linguagem de lojas, do trabalho e da sala de aula.',
-        en: 'What time is the teacher coming?, please help yourself, my name is Ana: the language of shops, offices and classrooms.',
+        'pt-BR': 'Quando o professor vem?, sirva-se, o cliente já foi: os verbos que elevam o outro.',
+        en: 'When is the teacher coming?, please help yourself, the customer has left: the verbs that raise the other person.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'Além de です e ます, o japonês tem dois jeitos de mostrar respeito. そんけいご eleva quem faz a ação: o cliente, o professor, o chefe. けんじょうご rebaixa a sua própria ação, por modéstia diante dessas pessoas.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'Alguns verbos muito usados têm formas próprias. Primeiro aprenda a reconhecê-las; usar vem com o tempo. Em quatro deles, o る vira い antes de ます: いらっしゃいます, おっしゃいます, なさいます e くださいます.',
-        },
-        {
-          kind: 'table',
-          head: ['Verbo comum', 'Respeito (そんけいご)', 'Modéstia (けんじょうご)'],
-          rows: [
-            ['いく・くる', 'いらっしゃる', 'まいる; うかがう (visitar)'],
-            ['いる', 'いらっしゃる', 'おる'],
-            ['いう', 'おっしゃる', 'もうす'],
-            ['たべる・のむ', 'めしあがる', 'いただく'],
-            ['みる', 'ごらんに なる', 'はいけんする'],
-            ['する', 'なさる', 'いたす'],
-            ['くれる', 'くださる', '—'],
-            ['もらう', '—', 'いただく'],
-            ['たずねる・きく', '—', 'うかがう'],
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'Os outros verbos seguem dois moldes, com o verbo na forma ます sem o ます. Respeito: お + verbo + に なる, como おかえりに なる. Modéstia: お + verbo + する, como おもちする, “eu levo para o senhor”. Com muitas palavras de dois kanji, como あんない (案内), entra ご no lugar de お: ごあんないします, “eu acompanho o senhor”.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '先生は 何時ごろ いらっしゃいますか。', reading: 'せんせいは なんじごろ いらっしゃいますか。', romaji: 'sensei wa nanji goro irasshaimasu ka', translation: { 'pt-BR': 'Por volta de que horas o professor vem?', en: 'About what time will the teacher come?' } },
-            { japanese: 'お客様は もう お帰りに なりました。', reading: 'おきゃくさまは もう おかえりに なりました。', romaji: 'okyakusama wa mou okaeri ni narimashita', translation: { 'pt-BR': 'O cliente já foi embora.', en: 'The customer has already left.' } },
-            { japanese: 'どうぞ 召し上がって ください。', reading: 'どうぞ めしあがって ください。', romaji: 'douzo meshiagatte kudasai', translation: { 'pt-BR': 'Sirva-se, por favor.', en: 'Please help yourself.' } },
-            { japanese: 'はじめまして。アナと 申します。', reading: 'はじめまして。アナと もうします。', romaji: 'hajimemashite. Ana to moushimasu', translation: { 'pt-BR': 'Muito prazer. Eu me chamo Ana.', en: 'Nice to meet you. My name is Ana.' } },
-            { japanese: '明日 三時に 伺います。', reading: 'あした さんじに うかがいます。', romaji: 'ashita sanji ni ukagaimasu', translation: { 'pt-BR': 'Amanhã, às três, eu vou até aí.', en: 'I will come by tomorrow at three.' } },
-            { japanese: 'お荷物を お持ちします。', reading: 'おにもつを おもちします。', romaji: 'onimotsu o omochi shimasu', translation: { 'pt-BR': 'Eu levo a sua bagagem.', en: 'Let me carry your bags.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'Nunca para você mesmo',
-          text: 'そんけいご é só para os outros: ✗ わたしは あした いらっしゃいます. Para você, use けんじょうご: あした まいります. E ao falar da sua família ou da sua empresa com alguém de fora, eles ficam do seu lado, o da modéstia.',
-        },
+        text('No fim desta aula você entende o que o atendente diz a você, e fala com respeito do professor ou do chefe.'),
+        part('Dois sentidos de respeito'),
+        text('Em português mudamos “você” para “o senhor”. Em japonês quem muda é o verbo. Quando o outro age, o verbo sobe: é o そんけいご, desta aula. Quando você age para ele, o verbo desce: é o けんじょうご, da próxima.'),
+        part('Cinco verbos que mudam inteiros'),
+        { kind: 'table', head: ['Verbo comum', 'Com respeito'], rows: [['いく, くる, いる (ir, vir, estar)', 'いらっしゃる'], ['いう (dizer)', 'おっしゃる'], ['たべる, のむ (comer, beber)', 'めしあがる'], ['みる (ver)', 'ごらんに なる'], ['する (fazer)', 'なさる']] },
+        walk(
+          line('せんせいは いつ いらっしゃいますか。', 'sensei wa itsu irasshaimasu ka', ['Quando o professor vem?', 'When will the teacher come?']),
+          stop('topic', 'は', 'assunto', 'せんせいは', 'o professor', 'Quem age é ele. Por isso o verbo sobe.'),
+          bare('quando', 'いつ', 'quando', 'Sem placa, como sempre.'),
+          arrival('いらっしゃいますか', 'vem?', 'É o きますか, com respeito.'),
+        ),
+        text('いらっしゃる, おっしゃる e なさる têm um い antes de ます: いらっしゃいます, おっしゃいます, なさいます.'),
+        examples(line('どうぞ 召し上がって ください。', 'douzo meshiagatte kudasai', ['Sirva-se, por favor.', 'Please help yourself.'], 'どうぞ めしあがって ください。')),
+        check(pick('keigo-c1', ['O professor disse algo. Complete com respeito.', 'The teacher said something. Fill in with respect.'], ['おっしゃいました', 'いいました', 'めしあがりました'], 'いう, quando é o professor quem diz, vira おっしゃる.', { japanese: 'せんせいが そう ＿＿。', spoken: { japanese: '先生が そう おっしゃいました。', reading: 'せんせいが そう おっしゃいました。' } })),
+        part('Os outros verbos: お 〜に なる'),
+        text('Tire o ます, ponha お na frente e に なる atrás: かえります, おかえりに なります.'),
+        examples(line('お客様は もう お帰りに なりました。', 'okyakusama wa mou okaeri ni narimashita', ['O cliente já foi embora.', 'The customer has already left.'], 'おきゃくさまは もう おかえりに なりました。')),
+        mistake('Usar esses verbos para você: ✗ わたしは あした いらっしゃいます. Eles são só para o outro.'),
+        check(pick('keigo-c2', ['よむ é ler. Pergunte ao professor se ele já leu.', 'よむ is to read. Ask the teacher whether he has read it.'], ['およみに なりましたか。', 'およみしましたか。', 'よみに なりましたか。'], 'お + よみ + に なる: o professor é quem leu.', { spoken: { japanese: 'お読みに なりましたか。', reading: 'およみに なりましたか。' } })),
       ],
       quiz: [
-        {
-          id: 'keigo-q1',
-          prompt: { 'pt-BR': 'Qual é a forma de respeito (そんけいご) de いう?', en: 'What is the honorific (そんけいご) form of いう?' },
-          options: [ja('おっしゃる'), ja('もうす'), ja('いたす'), ja('めしあがる')],
-          answer: 0,
-          explanation: 'おっしゃる eleva quem fala. もうす é a forma de modéstia, para você.',
-        },
-        {
-          id: 'keigo-q2',
-          prompt: { 'pt-BR': 'Qual é a forma de modéstia (けんじょうご) de みる?', en: 'What is the humble (けんじょうご) form of みる?' },
-          options: [ja('はいけんする'), ja('ごらんに なる'), ja('めしあがる'), ja('なさる')],
-          answer: 0,
-          explanation: 'はいけんする é para o que você vê. ごらんに なる é a forma de respeito, para o outro.',
-        },
-        {
-          id: 'keigo-q3',
-          prompt: { 'pt-BR': 'Complete: “(Para um cliente) Sirva-se, por favor.”', en: 'Fill in: “(To a customer) Please help yourself.”' },
-          japanese: 'どうぞ ＿＿ ください。',
-          options: [ja('めしあがって'), ja('いただいて'), ja('まいって'), ja('もうして')],
-          answer: 0,
-          explanation: 'Quem come é o cliente: respeito, めしあがる. いただく é modéstia, só para você.',
-        },
-        {
-          id: 'keigo-q4',
-          prompt: { 'pt-BR': 'Complete: “(Ao se apresentar) Eu me chamo Tanaka.”', en: 'Fill in: “(Introducing yourself) My name is Tanaka.”' },
-          japanese: 'たなかと ＿＿。',
-          options: [ja('もうします'), ja('おっしゃいます'), ja('いらっしゃいます'), ja('なさいます')],
-          answer: 0,
-          explanation: 'Para você mesmo, a forma de modéstia de いう: もうします.',
-        },
-        {
-          id: 'keigo-q5',
-          prompt: { 'pt-BR': 'Qual frase não soa natural?', en: 'Which sentence does not sound natural?' },
-          options: [ja('わたしは あした そちらに いらっしゃいます。'), ja('せんせいは あした いらっしゃいます。'), ja('わたしは あした そちらに うかがいます。'), ja('おにもつを おもちします。')],
-          answer: 0,
-          explanation: 'いらっしゃる eleva quem faz a ação, então não serve para você. Diga うかがいます ou まいります.',
-        },
+        pick('keigo-q1', ['Qual é a forma de respeito de いう?', 'What is the respectful form of いう?'], ['おっしゃる', 'なさる', 'いらっしゃる', 'めしあがる'], 'O outro diz: おっしゃる. なさる é fazer, e いらっしゃる é ir, vir ou estar.'),
+        pick('keigo-q3', ['Complete: “(Para um cliente) Sirva-se, por favor.”', 'Fill in: “(To a customer) Please help yourself.”'], ['めしあがって', 'いただいて', 'たべなさって', 'いらっしゃって'], 'Quem come é o cliente: めしあがる.', { japanese: 'どうぞ ＿＿ ください。', spoken: { japanese: 'どうぞ 召し上がって ください。', reading: 'どうぞ めしあがって ください。' } }),
+        pick('keigo-q6', ['O que significa?', 'What does it mean?'], [['O presidente está?', 'Is the president in?'], ['O presidente disse algo?', 'Did the president say something?'], ['O presidente comeu?', 'Has the president eaten?'], ['Eu sou o presidente?', 'Am I the president?']], 'いらっしゃる também é o いる com respeito: estar.', { japanese: 'しゃちょうは いらっしゃいますか。', spoken: { japanese: '社長は いらっしゃいますか。', reading: 'しゃちょうは いらっしゃいますか。' } }),
+        pick('keigo-q7', ['Complete: “O cliente já foi embora.”', 'Fill in: “The customer has already left.”'], ['おかえりに なりました', 'おかえりしました', 'かえりに なりました', 'おかえって なりました'], 'お + verbo sem ます + に なる.', { japanese: 'おきゃくさまは もう ＿＿。', spoken: { japanese: 'お客様は もう お帰りに なりました。', reading: 'おきゃくさまは もう おかえりに なりました。' } }),
+        pick('keigo-q5', ['Qual frase não soa natural?', 'Which sentence does not sound natural?'], ['わたしは あした いらっしゃいます。', 'せんせいは あした いらっしゃいます。', 'おきゃくさまは もう おかえりに なりました。', 'しゃちょうが そう おっしゃいました。'], 'いらっしゃる eleva quem age. Para você mesmo, não serve.'),
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'keigo-modestia',
+      added: '2026-12-26',
+      title: { 'pt-BR': 'Keigo: falar de você com modéstia', en: 'Keigo: talking about yourself modestly' },
+      summary: {
+        'pt-BR': 'Eu me chamo Ana, amanhã eu vou até aí, deixe que eu levo: os verbos que abaixam o que você faz.',
+        en: 'My name is Ana, I will come by tomorrow, let me carry that: the verbs that lower what you do.',
+      },
+      blocks: [
+        text('No fim desta aula você se apresenta e se oferece para ajudar, do jeito do trabalho e das lojas.'),
+        part('Quem age sou eu: o verbo desce'),
+        text('Na aula passada o verbo subia porque quem agia era o outro. Agora quem age é você, diante dele. É o けんじょうご. Você já usa um: o いただきます de antes de comer.'),
+        { kind: 'table', head: ['Verbo comum', 'Com modéstia'], rows: [['いう (dizer, chamar-se)', 'もうす'], ['いく, くる (ir, vir)', 'まいる'], ['visitar a pessoa, perguntar a ela', 'うかがう'], ['たべる, のむ, もらう', 'いただく'], ['みる (ver)', 'はいけんする'], ['する (fazer)', 'いたす'], ['いる (estar)', 'おる']] },
+        walk(
+          line('アナと もうします。', 'Ana to moushimasu', ['Eu me chamo Ana.', 'My name is Ana.']),
+          stop('place', 'と', 'o que se diz', 'アナと', 'Ana', 'O nome é o que está sendo dito.'),
+          arrival('もうします', 'me chamo', 'É o いいます, mais baixo. Serve para apresentações formais.'),
+        ),
+        examples(line('明日 三時に 伺います。', 'ashita sanji ni ukagaimasu', ['Amanhã, às três, eu vou até aí.', 'I will come by tomorrow at three.'], 'あした さんじに うかがいます。')),
+        check(pick('modestia-c1', ['O professor mostrou uma foto. Diga que você já viu, com modéstia.', 'The teacher showed you a photo. Say modestly that you have seen it.'], ['はいけんしました。', 'ごらんに なりました。', 'おっしゃいました。'], 'Quem viu foi você: はいけんする. ごらんに なる é quando o professor vê.', { spoken: { japanese: '拝見しました。', reading: 'はいけんしました。' } })),
+        part('Os outros verbos: お 〜する'),
+        text('É o molde de “deixe que eu faço para o senhor”: もちます, おもちします. Só serve quando a ação é para o outro ou o envolve.'),
+        examples(line('お荷物を お持ちします。', 'onimotsu o omochi shimasu', ['Eu levo a sua bagagem.', 'Let me carry your bags.'], 'おにもつを おもちします。')),
+        text('Com muitas palavras de dois kanji, entra ご no lugar de お: ごあんないします (案内), “eu acompanho o senhor”.'),
+        check(pick('modestia-c2', ['てつだう é ajudar. Ofereça ajuda ao seu chefe.', 'てつだう is to help. Offer your boss help.'], ['おてつだいします。', 'おてつだいに なります。', 'てつだいなさい。'], 'Você age para o outro: お + てつだい + する.', { spoken: { japanese: 'お手伝いします。', reading: 'おてつだいします。' } })),
+        part('Lado de dentro, lado de fora'),
+        text('Sua família e sua empresa ficam do seu lado. Falando do seu chefe com um cliente, o verbo desce também: しゃちょうは おりません, “o presidente da empresa não está”.'),
+        mistake('Chamar o próprio chefe de さん com alguém de fora. Para o cliente, ele é só たなか.'),
+        check(pick('modestia-c3', ['Um cliente liga e pergunta pelo Tanaka, que trabalha com você. Diga que ele não está.', 'A customer calls and asks for Tanaka, who works with you. Say he is not in.'], ['たなかは おりません。', 'たなかさんは いらっしゃいません。', 'たなかさんは ございません。'], 'Diante de quem é de fora, Tanaka está do seu lado: sem さん, e com おる.', { spoken: { japanese: '田中は おりません。', reading: 'たなかは おりません。' } })),
+      ],
+      quiz: [
+        pick('modestia-q1', ['Qual é a forma de modéstia de みる?', 'What is the modest form of みる?'], ['はいけんする', 'ごらんに なる', 'うかがう', 'いただく'], 'はいけんする: eu vejo. ごらんに なる é o outro que vê.'),
+        pick('modestia-q2', ['Complete: “(Ao se apresentar) Eu me chamo Tanaka.”', 'Fill in: “(Introducing yourself) My name is Tanaka.”'], ['もうします', 'おっしゃいます', 'いらっしゃいます', 'まいります'], 'いう com modéstia: もうす.', { japanese: 'たなかと ＿＿。', spoken: { japanese: '田中と 申します。', reading: 'たなかと もうします。' } }),
+        pick('modestia-q3', ['O que significa?', 'What does it mean?'], [['Amanhã, às três, eu vou até aí.', 'I will come by tomorrow at three.'], ['O senhor vem amanhã às três?', 'Will you come tomorrow at three?'], ['Amanhã, às três, ele estará aqui.', 'He will be here tomorrow at three.'], ['Vou comer amanhã às três.', 'I will eat tomorrow at three.']], 'うかがう é visitar a pessoa, com modéstia: quem vai sou eu.', { japanese: 'あした さんじに うかがいます。', spoken: { japanese: '明日 三時に 伺います。', reading: 'あした さんじに うかがいます。' } }),
+        pick('modestia-q4', ['A bagagem é do cliente. O que o funcionário diz?', 'The bags are the customer’s. What does the clerk say?'], ['おにもつを おもちします。', 'おにもつを おもちに なります。', 'おにもつを もちなさい。', 'おにもつを めしあがります。'], 'O funcionário age para o cliente: お 〜する.', { spoken: { japanese: 'お荷物を お持ちします。', reading: 'おにもつを おもちします。' } }),
+        pick('modestia-q5', ['Complete com modéstia: “Vim do Brasil.”', 'Fill in modestly: “I have come from Brazil.”'], ['まいりました', 'いらっしゃいました', 'おっしゃいました', 'なさいました'], 'Quem veio foi você: まいる.', { japanese: 'ブラジルから ＿＿。', spoken: { japanese: 'ブラジルから 参りました。', reading: 'ブラジルから まいりました。' } }),
+        build('modestia-q6', ['Diga com modéstia: “Eu me chamo Ana.”', 'Say modestly: “My name is Ana.”'], ['アナと', 'もうします。'], ['アナを', 'おっしゃいます。'], 'と marca o nome dito, e もうす é o seu verbo.', { spoken: { japanese: 'アナと もうします。' } }),
       ],
     },
     // ---------------------------------------------------------------- concession, degree and substitution
@@ -1206,43 +1144,31 @@ export const n3: PathLevel = {
         en: 'The more I study, the more interesting it gets; I am so tired I cannot walk; it is not as hot as last year.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'Para “quanto mais…, mais…”, repita a palavra: primeiro com ば, depois na forma do dicionário + ほど. よめば よむほど, “quanto mais leio”. Com adjetivos em い: やすければ やすいほど. Com adjetivos em な: しずかなら しずかなほど.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'ほど sozinho mede o grau: “tanto que”, “a ponto de”. くらい (ou ぐらい) faz o mesmo e é muito comum na conversa: なきたいくらい うれしい, “tão feliz que dá vontade de chorar”.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'Com negativa, ほど compara: A は B ほど 〜ない, “A não é tão… quanto B”.',
-        },
-        {
-          kind: 'table',
-          head: ['Molde', 'Sentido', 'Exemplo'],
-          rows: [
-            ['〜ば 〜ほど', 'quanto mais…, mais…', 'れんしゅうすれば するほど じょうずに なる'],
-            ['〜ほど, 〜くらい', 'tanto que, a ponto de', 'なきたいほど うれしい'],
-            ['A は B ほど 〜ない', 'A não é tão… quanto B', 'きょうは きのうほど さむく ない'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '日本語は 勉強すれば するほど おもしろく なります。', reading: 'にほんごは べんきょうすれば するほど おもしろく なります。', romaji: 'nihongo wa benkyou sureba suru hodo omoshiroku narimasu', translation: { 'pt-BR': 'Quanto mais estudo japonês, mais interessante ele fica.', en: 'The more I study Japanese, the more interesting it gets.' } },
-            { japanese: '野菜は 新しければ 新しいほど おいしいです。', reading: 'やさいは あたらしければ あたらしいほど おいしいです。', romaji: 'yasai wa atarashikereba atarashii hodo oishii desu', translation: { 'pt-BR': 'Quanto mais fresca a verdura, mais gostosa.', en: 'The fresher vegetables are, the better they taste.' } },
-            { japanese: '疲れて、もう 一歩も 歩けないほどです。', reading: 'つかれて、もう いっぽも あるけないほどです。', romaji: 'tsukarete, mou ippo mo arukenai hodo desu', translation: { 'pt-BR': 'Estou tão cansado que não consigo dar nem mais um passo.', en: 'I am so tired I cannot take another step.' } },
-            { japanese: '泣きたいくらい うれしかったです。', reading: 'なきたいくらい うれしかったです。', romaji: 'nakitai kurai ureshikatta desu', translation: { 'pt-BR': 'Fiquei tão feliz que tive vontade de chorar.', en: 'I was so happy I could have cried.' } },
-            { japanese: '今年の 夏は 去年ほど 暑く ないです。', reading: 'ことしの なつは きょねんほど あつく ないです。', romaji: 'kotoshi no natsu wa kyonen hodo atsuku nai desu', translation: { 'pt-BR': 'Este verão não está tão quente quanto o do ano passado.', en: 'This summer is not as hot as last year’s.' } },
-            { japanese: '漢字は 思ったほど 難しく ありませんでした。', reading: 'かんじは おもったほど むずかしく ありませんでした。', romaji: 'kanji wa omotta hodo muzukashiku arimasen deshita', translation: { 'pt-BR': 'Os kanji não foram tão difíceis quanto eu pensava.', en: 'Kanji was not as hard as I thought.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'Para comparar, ほど pede negativa',
-          text: 'きょうは きのうほど さむく ない está certo. Na afirmativa, use より: きょうは きのうより さむい. ✗ きょうは きのうほど さむいです.',
-        },
+        text('ほど é uma régua: mede até onde uma coisa chega. Os três usos saem daí.'),
+        part('ば〜ほど: quanto mais…, mais…'),
+        text('Diga a palavra duas vezes: primeiro com ば, depois na forma do dicionário com ほど.'),
+        change(['よむ', 'よめば よむほど', 'quanto mais leio'], ['やすい', 'やすければ やすいほど', 'quanto mais barato'], ['しずか', 'しずかなら しずかなほど', 'quanto mais silencioso']),
+        examples(
+          line('日本語は 勉強すれば するほど おもしろく なります。', 'nihongo wa benkyou sureba suru hodo omoshiroku narimasu', ['Quanto mais estudo japonês, mais interessante ele fica.', 'The more I study Japanese, the more interesting it gets.'], 'にほんごは べんきょうすれば するほど おもしろく なります。'),
+          line('野菜は 新しければ 新しいほど おいしいです。', 'yasai wa atarashikereba atarashii hodo oishii desu', ['Quanto mais fresca a verdura, mais gostosa.', 'The fresher vegetables are, the better they taste.'], 'やさいは あたらしければ あたらしいほど おいしいです。'),
+        ),
+        check(pick('hodo-c1', ['Complete: “Quanto mais cedo, melhor.” はやい é cedo.', 'Fill in: “The earlier, the better.” はやい is early.'], ['はやいほど', 'はやければほど', 'はやくほど'], 'Primeiro com ば, depois o adjetivo inteiro + ほど.', { japanese: 'はやければ ＿＿ いいです。', spoken: { japanese: '早ければ 早いほど いいです。', reading: 'はやければ はやいほど いいです。' } })),
+        part('ほど e くらい: tanto que'),
+        text('Em vez de dizer “muito”, mostre o tamanho: tão feliz que dava vontade de chorar. Vem depois da forma comum, e aqui くらい (ou ぐらい) pode ficar no lugar de ほど.'),
+        examples(
+          line('泣きたいくらい うれしかったです。', 'nakitai kurai ureshikatta desu', ['Fiquei tão feliz que tive vontade de chorar.', 'I was so happy I could have cried.'], 'なきたいくらい うれしかったです。'),
+          line('疲れて、もう 一歩も 歩けないほどです。', 'tsukarete, mou ippo mo arukenai hodo desu', ['Estou tão cansado que não consigo dar nem mais um passo.', 'I am so tired I cannot take another step.'], 'つかれて、もう いっぽも あるけないほどです。'),
+        ),
+        text('Qual escolher? くらい é mais da conversa. ほど soa mais forte e aparece mais na escrita. Só くらい serve para o que é pouco: “pelo menos isso”.'),
+        examples(line('自分の 部屋くらい、自分で 掃除して ください。', 'jibun no heya kurai, jibun de souji shite kudasai', ['Pelo menos o seu próprio quarto, limpe você mesmo.', 'At least clean your own room yourself.'], 'じぶんの へやくらい、じぶんで そうじして ください。')),
+        check(pick('hodo-c2', ['Complete: “Pelo menos um cumprimento, diga!” あいさつ é cumprimento.', 'Fill in: “At least say hello!” あいさつ is a greeting.'], ['くらい', 'ほど', 'より'], 'Um cumprimento é o mínimo: só くらい serve.', { japanese: 'あいさつ＿＿ して ください。', spoken: { japanese: 'あいさつくらい して ください。' } })),
+        part('ほど 〜ない: não tão… quanto'),
+        text('Com o “não” no fim, a régua compara: A não chega até B.'),
+        examples(
+          line('今年の 夏は 去年ほど 暑く ないです。', 'kotoshi no natsu wa kyonen hodo atsuku nai desu', ['Este verão não está tão quente quanto o do ano passado.', 'This summer is not as hot as last year’s.'], 'ことしの なつは きょねんほど あつく ないです。'),
+          line('漢字は 思ったほど 難しく ありませんでした。', 'kanji wa omotta hodo muzukashiku arimasen deshita', ['Os kanji não foram tão difíceis quanto eu pensava.', 'Kanji was not as hard as I thought.'], 'かんじは おもったほど むずかしく ありませんでした。'),
+        ),
+        mistake('Comparar com ほど numa frase afirmativa: ✗ きょうは きのうほど さむいです. Sem o “não”, use より: きのうより さむいです.'),
       ],
       quiz: [
         {
@@ -1301,44 +1227,24 @@ export const n3: PathLevel = {
         en: 'I went in my father’s place; I teach Portuguese and learn Japanese in exchange; after thinking it over, I decided.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'かわりに quer dizer “no lugar de”, “em vez de”. Com substantivo, use の かわりに: ちちの かわりに. Com verbo, a forma do dicionário: でんしゃに のる かわりに、あるいた.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'Também pode ser “em troca”: uma coisa compensa a outra. ポルトガルごを おしえる かわりに、にほんごを おしえて もらう.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'けっか é “resultado”. た けっか liga uma ação ao que ela produziu: “depois de…, o resultado foi”. その けっか, no começo da frase, retoma o que veio antes: “como resultado”.',
-        },
-        {
-          kind: 'table',
-          head: ['Forma', 'Sentido', 'Exemplo'],
-          rows: [
-            ['の かわりに', 'no lugar de (alguém, algo)', 'ちちの かわりに いく'],
-            ['る かわりに', 'em vez de fazer', 'でんしゃに のる かわりに あるく'],
-            ['かわりに (troca)', 'em troca de', 'おしえる かわりに おしえて もらう'],
-            ['た けっか', 'depois de fazer, o resultado foi', 'かんがえた けっか、やめた'],
-            ['その けっか', 'como resultado (no começo da frase)', 'その けっか、…'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '父の 代わりに、私が 会議に 出ました。', reading: 'ちちの かわりに、わたしが かいぎに でました。', romaji: 'chichi no kawari ni, watashi ga kaigi ni demashita', translation: { 'pt-BR': 'Fui à reunião no lugar do meu pai.', en: 'I attended the meeting in my father’s place.' } },
-            { japanese: 'エレベーターに 乗る 代わりに、階段を 使って います。', reading: 'エレベーターに のる かわりに、かいだんを つかって います。', romaji: 'erebeetaa ni noru kawari ni, kaidan o tsukatte imasu', translation: { 'pt-BR': 'Em vez de pegar o elevador, uso a escada.', en: 'Instead of taking the lift, I use the stairs.' } },
-            { japanese: '友だちに ポルトガル語を 教える 代わりに、日本語を 教えて もらって います。', reading: 'ともだちに ポルトガルごを おしえる かわりに、にほんごを おしえて もらって います。', romaji: 'tomodachi ni porutogarugo o oshieru kawari ni, nihongo o oshiete moratte imasu', translation: { 'pt-BR': 'Ensino português a um amigo e, em troca, ele me ensina japonês.', en: 'I teach a friend Portuguese, and in exchange he teaches me Japanese.' } },
-            { japanese: 'よく 考えた 結果、会社を 辞める ことに しました。', reading: 'よく かんがえた けっか、かいしゃを やめる ことに しました。', romaji: 'yoku kangaeta kekka, kaisha o yameru koto ni shimashita', translation: { 'pt-BR': 'Depois de pensar bem, decidi sair da empresa.', en: 'After thinking it over carefully, I decided to quit my job.' } },
-            { japanese: '毎日 練習しました。その 結果、試合に 勝てました。', reading: 'まいにち れんしゅうしました。その けっか、しあいに かてました。', romaji: 'mainichi renshuu shimashita. sono kekka, shiai ni katemashita', translation: { 'pt-BR': 'Treinei todos os dias. Como resultado, consegui ganhar o jogo.', en: 'I practised every day. As a result, I was able to win the match.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'けっか pede passado',
-          text: 'O resultado vem depois da ação, então o verbo antes de けっか fica no passado: しらべた けっか, nunca ✗ しらべる けっか. Com substantivo, use の: しけんの けっか.',
-        },
+        part('かわりに: uma coisa no lugar da outra'),
+        text('かわり é “substituto”. Depois de substantivo leva の. Depois de verbo, vem direto, na forma do dicionário.'),
+        examples(
+          line('父の 代わりに、私が 会議に 出ました。', 'chichi no kawari ni, watashi ga kaigi ni demashita', ['Fui à reunião no lugar do meu pai.', 'I attended the meeting in my father’s place.'], 'ちちの かわりに、わたしが かいぎに でました。'),
+          line('エレベーターに 乗る 代わりに、階段を 使って います。', 'erebeetaa ni noru kawari ni, kaidan o tsukatte imasu', ['Em vez de pegar o elevador, uso a escada.', 'Instead of taking the lift, I use the stairs.'], 'エレベーターに のる かわりに、かいだんを つかって います。'),
+        ),
+        check(pick('kawari-c1', ['Complete: “Usei mel no lugar de açúcar.” さとう é açúcar, はちみつ é mel.', 'Fill in: “I used honey instead of sugar.” さとう is sugar, はちみつ is honey.'], ['さとうの かわりに', 'さとう かわりに', 'さとうの けっか'], 'Substantivo + の + かわりに.', { japanese: '＿＿ はちみつを つかいました。', spoken: { japanese: '砂糖の 代わりに はちみつを 使いました。', reading: 'さとうの かわりに はちみつを つかいました。' } })),
+        part('A mesma palavra numa troca'),
+        text('Às vezes as duas coisas acontecem, e uma paga a outra: “em troca”. A forma não muda. Quem decide é o sentido: dá para fazer as duas?'),
+        examples(line('友だちに ポルトガル語を 教える 代わりに、日本語を 教えて もらって います。', 'tomodachi ni porutogarugo o oshieru kawari ni, nihongo o oshiete moratte imasu', ['Ensino português a um amigo e, em troca, ele me ensina japonês.', 'I teach a friend Portuguese, and in exchange he teaches me Japanese.'], 'ともだちに ポルトガルごを おしえる かわりに、にほんごを おしえて もらって います。')),
+        part('けっか: o que saiu disso'),
+        text('けっか é “resultado”. Depois da forma た, liga o que se fez ao que veio disso. その けっか, no começo de outra frase, é “como resultado”.'),
+        examples(
+          line('よく 考えた 結果、会社を 辞める ことに しました。', 'yoku kangaeta kekka, kaisha o yameru koto ni shimashita', ['Depois de pensar bem, decidi sair da empresa.', 'After thinking it over carefully, I decided to quit my job.'], 'よく かんがえた けっか、かいしゃを やめる ことに しました。'),
+          line('毎日 練習しました。その 結果、試合に 勝てました。', 'mainichi renshuu shimashita. sono kekka, shiai ni katemashita', ['Treinei todos os dias. Como resultado, consegui ganhar o jogo.', 'I practised every day. As a result, I was able to win the match.'], 'まいにち れんしゅうしました。その けっか、しあいに かてました。'),
+        ),
+        mistake('Deixar o verbo no presente antes de けっか: ✗ しらべる けっか. O resultado vem depois da ação, então ela já aconteceu: しらべた けっか.'),
+        check(pick('kawari-c2', ['Complete: “Depois de conversar com o professor, decidi estudar no Japão.”', 'Fill in: “After talking with my teacher, I decided to study in Japan.”'], ['そうだんした けっか', 'そうだんする けっか', 'そうだんする かわりに'], 'Forma た + けっか: da conversa saiu a decisão.', { japanese: 'せんせいに ＿＿、にほんに りゅうがくする ことに しました。', spoken: { japanese: '先生に 相談した 結果、日本に 留学する ことに しました。', reading: 'せんせいに そうだんした けっか、にほんに りゅうがくする ことに しました。' } })),
       ],
       quiz: [
         {

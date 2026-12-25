@@ -126,26 +126,14 @@ export function LessonBlocks({ blocks, wide = false, voice = true }: LessonBlock
             );
           case 'table':
             return (
-              <div key={i} className="overflow-x-auto border border-pg-line-2">
-                <table className="w-full">
-                  <thead>
-                    <tr>
-                      {block.head.map(cell => (
-                        <th key={cell} className="text-left font-hand text-[17px] text-pg-red-ink px-3.5 py-2 whitespace-nowrap border-l first:border-l-0 border-pg-line-2">
-                          {cell}
-                        </th>
-                      ))}
-                    </tr>
+              <div key={i} className="pl-table" data-wide={block.head.length > 2 || undefined}>
+                <table role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">{block.head.map((cell, c) => <th key={c} role="columnheader">{cell}</th>)}</tr>
                   </thead>
-                  <tbody className="[&>tr]:border-t [&>tr]:border-pg-line-2">
+                  <tbody role="rowgroup">
                     {block.rows.map((row, r) => (
-                      <tr key={r}>
-                        {row.map((cell, c) => (
-                          <td key={c} className="px-3.5 py-2.5 align-top border-l first:border-l-0 border-pg-line-2">
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
+                      <tr key={r} role="row">{row.map((cell, c) => <td key={c} role="cell" data-head={(c > 0 && block.head[c]) || undefined}>{cell}</td>)}</tr>
                     ))}
                   </tbody>
                 </table>

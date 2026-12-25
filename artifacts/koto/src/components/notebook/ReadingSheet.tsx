@@ -74,7 +74,7 @@ export function ReadingSheet({ items, onMarked }: ReadingSheetProps) {
         {sheet.map((kana, i) => {
           const mark = marked ? (isRight(kana) ? 'right' : 'wrong') : undefined;
           return (
-            <li key={kana.id} data-mark={mark} style={{ '--n': i } as React.CSSProperties}>
+            <li key={kana.id} data-wide={kana.character.length > 1 || undefined} data-mark={mark} style={{ '--n': i } as React.CSSProperties}>
               <span className="nb-square"><span lang="ja" className="nb-glyph">{kana.character}</span></span>
               <input
                 value={answers[kana.id] ?? ''}

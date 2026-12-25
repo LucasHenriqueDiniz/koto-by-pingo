@@ -283,43 +283,41 @@ export const level1: PathLevel = {
       id: 'kore-sore-are',
       title: { 'pt-BR': 'これ, それ, あれ: isto, isso, aquilo', en: 'これ, それ, あれ: this, that, that over there' },
       summary: {
-        'pt-BR': 'Quatro prefixos que mostram onde as coisas estão: こ, そ, あ e ど.',
-        en: 'Four prefixes that say where things are: こ, そ, あ and ど.',
+        'pt-BR': 'O que é isso?, esta pessoa, onde fica o banheiro?: apontar para coisas, pessoas e lugares.',
+        en: 'What is that?, this person, where is the toilet?: pointing at things, people and places.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'O japonês aponta para as coisas com quatro prefixos: こ (perto de quem fala), そ (perto de quem ouve), あ (longe dos dois) e ど (a pergunta). Com eles se formam três séries de palavras.',
-        },
-        {
-          kind: 'table',
-          head: ['', 'こ: perto de mim', 'そ: perto de você', 'あ: longe dos dois', 'ど: pergunta'],
-          rows: [
-            ['coisa (sozinha)', 'これ isto', 'それ isso', 'あれ aquilo', 'どれ qual?'],
-            ['antes de um substantivo', 'この este', 'その esse', 'あの aquele', 'どの qual?'],
-            ['lugar', 'ここ aqui', 'そこ aí', 'あそこ lá', 'どこ onde?'],
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'これ, それ e あれ ficam sozinhos, no lugar da coisa: これは ほんです (isto é um livro). この, その e あの nunca ficam sozinhos: sempre vem um substantivo logo depois, como この ひと (esta pessoa).',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'これは ほんです。', romaji: 'kore wa hon desu', translation: { 'pt-BR': 'Isto é um livro.', en: 'This is a book.' } },
-            { japanese: 'それは なんですか。', romaji: 'sore wa nan desu ka', translation: { 'pt-BR': 'O que é isso (perto de você)?', en: 'What is that (near you)?' } },
-            { japanese: 'あれは がっこうです。', romaji: 'are wa gakkou desu', translation: { 'pt-BR': 'Aquilo (lá longe) é uma escola.', en: 'That (over there) is a school.' } },
-            { japanese: 'この ひとは せんせいです。', romaji: 'kono hito wa sensei desu', translation: { 'pt-BR': 'Esta pessoa é professora.', en: 'This person is a teacher.' } },
-            { japanese: 'ここは えきです。', romaji: 'koko wa eki desu', translation: { 'pt-BR': 'Aqui é a estação.', en: 'This is the station.' } },
-            { japanese: 'トイレは どこですか。', romaji: 'toire wa doko desu ka', translation: { 'pt-BR': 'Onde fica o banheiro?', en: 'Where is the toilet?' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'Português também tem isso',
-          text: '“Isto, isso, aquilo” e “aqui, aí, lá” funcionam quase igual: こ é “isto/aqui”, そ é “isso/aí”, あ é “aquilo/lá”. A diferença é que o japonês respeita a regra com mais cuidado, inclusive na fala.',
-        },
+        text('No fim desta aula você aponta para uma coisa e pergunta o que é.'),
+        examples(
+          line('それは なんですか。', 'sore wa nan desu ka', ['O que é isso?', 'What is that?']),
+          line('これは ほんです。', 'kore wa hon desu', ['Isto é um livro.', 'This is a book.']),
+        ),
+        part('これ, それ, あれ: a coisa'),
+        text('Em português existe “isto”, “isso” e “aquilo”. O japonês divide igual, e leva a distância a sério: こ é perto de mim, そ é perto de você, あ é longe dos dois.'),
+        walk(
+          line('それは なんですか。', 'sore wa nan desu ka', ['O que é isso?', 'What is that?']),
+          stop('topic', 'は', 'assunto', 'それは', 'isso', 'A coisa está perto de você, não de mim.'),
+          arrival('なんですか', 'é o quê?', 'なん é “o quê”, e か faz a pergunta.'),
+        ),
+        examples(line('あれは がっこうです。', 'are wa gakkou desu', ['Aquilo é uma escola.', 'That over there is a school.'])),
+        check(pick('kosoado-c1', ['Você mostra a caneta que está na sua mão. Complete: “Isto é uma caneta.”', 'You show the pen in your hand. Fill in: “This is a pen.”'], ['これ', 'それ', 'あれ'], 'Está com você: こ.', { japanese: '＿＿は ペンです。', spoken: { japanese: 'これは ペンです。' } })),
+        part('この, その, あの: a coisa com o nome'),
+        text('Quando você diz o nome da coisa, れ vira の: この ほん, “este livro”. この nunca fica sozinho: o nome vem logo depois.'),
+        walk(
+          line('この ひとは せんせいです。', 'kono hito wa sensei desu', ['Esta pessoa é professora.', 'This person is a teacher.']),
+          stop('topic', 'は', 'assunto', 'この ひとは', 'esta pessoa', 'この gruda em ひと. A placa vem depois dos dois.'),
+          arrival('せんせいです', 'é professora', 'A chegada de sempre.'),
+        ),
+        mistake('Dizer これ ほん para “este livro”. Com o nome depois, é この ほん.'),
+        check(pick('kosoado-c2', ['Complete: “Aquela pessoa é estudante.”', 'Fill in: “That person over there is a student.”'], ['あの', 'あれ', 'この'], 'ひと vem logo depois, então é a forma com の. Longe dos dois é あ.', { japanese: '＿＿ ひとは がくせいです。', spoken: { japanese: 'あの ひとは がくせいです。' } })),
+        part('ここ, そこ, あそこ: o lugar'),
+        text('Aqui, aí, lá. Para perguntar “onde”, use どこ.'),
+        examples(
+          line('トイレは どこですか。', 'toire wa doko desu ka', ['Onde fica o banheiro?', 'Where is the toilet?']),
+          line('ここは えきです。', 'koko wa eki desu', ['Aqui é a estação.', 'This is the station.']),
+        ),
+        check(pick('kosoado-c3', ['Você aponta para o fundo do corredor. Complete: “O banheiro é lá.”', 'You point down the corridor. Fill in: “The toilet is over there.”'], ['あそこ', 'あれ', 'ここ'], 'É um lugar, longe dos dois: あそこ.', { japanese: 'トイレは ＿＿です。', spoken: { japanese: 'トイレは あそこです。' } })),
+        { kind: 'table', head: ['Onde está', 'Palavras'], rows: [['こ: perto de mim', 'これ, この, ここ'], ['そ: perto de você', 'それ, その, そこ'], ['あ: longe dos dois', 'あれ, あの, あそこ'], ['ど: pergunta', 'どれ (qual), どの (qual, com nome), どこ (onde)']] },
         tip('Sem “o”, “a” e “um”', 'O japonês não tem artigo, e o plural quase nunca aparece: ほん pode ser “livro”, “o livro”, “um livro” ou “livros”. Quem diz qual é a conversa.'),
       ],
       quiz: [
