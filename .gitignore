@@ -75,3 +75,4 @@ wrangler.toml
 
 # The voices: models, takes and recordings (scripts/voices/README.md)
 /.voices/
+__pycache__/
