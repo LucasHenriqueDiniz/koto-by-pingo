@@ -1,6 +1,7 @@
 import type { PathLevel } from '../../types/path';
 // .ts extensions let the content check import this file under plain Node.
 import { sameInEveryLocale as ja } from '../../strings/locale.ts';
+import { change, check, examples, line, mistake, part, pick, text } from './write.ts';
 
 /**
  * N2: the grammar of the second JLPT level, after N3. Much of it belongs to writing and formal speech,
@@ -320,42 +321,31 @@ export const n2: PathLevel = {
         en: 'The flat is small and far away too; I will decide after talking with my family; when working in Japan, keigo matters.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'うえ quer dizer “em cima”. うえに empilha uma coisa sobre a outra: “além disso”, “e ainda”. As duas partes vão na mesma direção: duas coisas boas ou duas ruins. Vem depois da forma comum; adjetivos em な levam な, e substantivos levam の ou である: しずかな うえに, びじんである うえに.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'た + うえで é “depois de fazer, e com base nisso”: primeiro um passo necessário, depois a decisão ou a ação. Soa mais cuidadoso que てから. Com substantivo, fica の うえ(で): かくにんの うえ, comum em avisos.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'Com a forma do dicionário, うえで é outra coisa: “para”, “quando se trata de”. Costuma vir com たいせつだ, ひつようだ ou もんだいが ある: にほんで はたらく うえで、けいごは たいせつだ.',
-        },
-        {
-          kind: 'table',
-          head: ['Forma', 'Sentido', 'Exemplo'],
-          rows: [
-            ['うえに', 'além disso (mesma direção)', 'せまい うえに、たかい'],
-            ['た + うえで', 'depois de (com cuidado), e então', 'そうだんした うえで きめる'],
-            ['る + うえで', 'para, quando se trata de', 'はたらく うえで たいせつな こと'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'この 部屋は 狭い うえに、駅からも 遠い。', reading: 'この へやは せまい うえに、えきからも とおい。', romaji: 'kono heya wa semai ue ni, eki kara mo tooi', translation: { 'pt-BR': 'Este apartamento é pequeno e, além disso, fica longe da estação.', en: 'This flat is small, and on top of that it is far from the station.' } },
-            { japanese: '今日は 雨が 降って いる うえに、風も 強い。', reading: 'きょうは あめが ふって いる うえに、かぜも つよい。', romaji: 'kyou wa ame ga futte iru ue ni, kaze mo tsuyoi', translation: { 'pt-BR': 'Hoje está chovendo e, além disso, venta forte.', en: 'Today it is raining, and the wind is strong too.' } },
-            { japanese: '家族と よく 相談した うえで、決めたいと 思います。', reading: 'かぞくと よく そうだんした うえで、きめたいと おもいます。', romaji: 'kazoku to yoku soudan shita ue de, kimetai to omoimasu', translation: { 'pt-BR': 'Quero decidir depois de conversar bem com a família.', en: 'I would like to decide after talking it over with my family.' } },
-            { japanese: '内容を 確認した うえで、サインして ください。', reading: 'ないようを かくにんした うえで、サインして ください。', romaji: 'naiyou o kakunin shita ue de, sain shite kudasai', translation: { 'pt-BR': 'Assine depois de conferir o conteúdo.', en: 'Please sign after checking the contents.' } },
-            { japanese: '日本で 働く うえで、敬語は とても 大切です。', reading: 'にほんで はたらく うえで、けいごは とても たいせつです。', romaji: 'Nihon de hataraku ue de, keigo wa totemo taisetsu desu', translation: { 'pt-BR': 'Para trabalhar no Japão, o keigo é muito importante.', en: 'When it comes to working in Japan, keigo is very important.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'うえに soma, não contrasta',
-          text: 'Com うえに, as duas partes vão para o mesmo lado: せまい うえに、たかい (dois defeitos). Para um defeito e uma vantagem, use けど: ✗ せまい うえに、やすい. O certo é せまいけど、やすい.',
-        },
+        text('うえ é “em cima”. As três formas põem uma coisa em cima de outra. O que muda é o que está embaixo.'),
+        part('うえに: uma coisa em cima da outra'),
+        text('“E ainda por cima…”. As duas partes vão na mesma direção: dois defeitos ou duas qualidades. Vem depois da forma comum; adjetivo em な leva な.'),
+        examples(
+          line('この 部屋は 狭い うえに、駅からも 遠い。', 'kono heya wa semai ue ni, eki kara mo tooi', ['Este apartamento é pequeno e, além disso, fica longe da estação.', 'This flat is small, and on top of that it is far from the station.'], 'この へやは せまい うえに、えきからも とおい。'),
+          line('今日は 雨が 降って いる うえに、風も 強い。', 'kyou wa ame ga futte iru ue ni, kaze mo tsuyoi', ['Hoje está chovendo e, além disso, venta forte.', 'Today it is raining, and the wind is strong too.'], 'きょうは あめが ふって いる うえに、かぜも つよい。'),
+        ),
+        mistake('Usar うえに para um defeito e uma vantagem: ✗ せまい うえに、やすい. Isso é “mas”: せまいけど、やすい.'),
+        check(pick('ue-c1', ['Complete: “O professor Tanaka é gentil e, além disso, …”', 'Fill in: “Mr Tanaka is kind, and on top of that…”'], ['おしえかたも じょうずだ', 'とても きびしくて こわい', 'じゅぎょうは つまらない'], 'Gentil é qualidade. O que vem em cima também tem de ser: ele ensina bem.', { japanese: 'たなかせんせいは やさしい うえに、＿＿。', spoken: { japanese: '田中先生は 優しい うえに、教え方も 上手だ。', reading: 'たなかせんせいは やさしい うえに、おしえかたも じょうずだ。' } })),
+        part('た + うえで: com essa base, então'),
+        text('Primeiro um passo necessário, já feito. Em cima dele vem a decisão. Soa mais cuidadoso que てから, e combina com contrato, consulta e escolha.'),
+        examples(
+          line('家族と よく 相談した うえで、決めたいと 思います。', 'kazoku to yoku soudan shita ue de, kimetai to omoimasu', ['Quero decidir depois de conversar bem com a família.', 'I would like to decide after talking it over with my family.'], 'かぞくと よく そうだんした うえで、きめたいと おもいます。'),
+          line('内容を 確認した うえで、サインして ください。', 'naiyou o kakunin shita ue de, sain shite kudasai', ['Assine depois de conferir o conteúdo.', 'Please sign after checking the contents.'], 'ないようを かくにんした うえで、サインして ください。'),
+        ),
+        text('Com substantivo fica の うえ, comum em avisos: かくにんの うえ, “após conferir”.'),
+        part('る + うえで: quando se trata de'),
+        text('Agora o verbo não aconteceu: ele é o assunto, o terreno onde se pisa. O resto da frase diz o que importa ali, quase sempre com たいせつだ ou ひつようだ.'),
+        examples(
+          line('日本で 働く うえで、敬語は とても 大切です。', 'Nihon de hataraku ue de, keigo wa totemo taisetsu desu', ['Para trabalhar no Japão, o keigo é muito importante.', 'When it comes to working in Japan, keigo is very important.'], 'にほんで はたらく うえで、けいごは とても たいせつです。'),
+          line('外国語を 勉強する うえで、辞書は 必要だ。', 'gaikokugo o benkyou suru ue de, jisho wa hitsuyou da', ['Para estudar uma língua estrangeira, o dicionário é necessário.', 'When studying a foreign language, a dictionary is necessary.'], 'がいこくごを べんきょうする うえで、じしょは ひつようだ。'),
+        ),
+        text('Na dúvida, olhe o verbo antes: た é “depois de”, る é “quando se trata de”.'),
+        check(pick('ue-c2', ['O que うえで quer dizer aqui? せいかつする é viver, levar a vida.', 'What does うえで mean here? せいかつする is to live one’s daily life.'], [['para viver, quando se vive', 'when it comes to living'], ['depois de ter vivido', 'after having lived'], ['além de viver', 'on top of living']], 'せいかつする está na forma do dicionário: “quando se trata de”.', { japanese: 'せいかつする うえで、みずは たいせつだ。', spoken: { japanese: '生活する うえで、水は 大切だ。', reading: 'せいかつする うえで、みずは たいせつだ。' } })),
+        check(pick('ue-c3', ['Complete: “Vou responder depois de pensar bem.”', 'Fill in: “I will answer after thinking it over.”'], ['かんがえた うえで', 'かんがえる うえで', 'かんがえる うえに'], 'Primeiro pensar, já feito, e então responder: た + うえで.', { japanese: 'よく ＿＿、へんじします。', spoken: { japanese: 'よく 考えた うえで、返事します。', reading: 'よく かんがえた うえで、へんじします。' } })),
       ],
       quiz: [
         {
@@ -789,48 +779,32 @@ export const n2: PathLevel = {
       id: 'mono-da',
       title: { 'pt-BR': 'ものだ e もので: é assim mesmo, eu costumava, foi por isso', en: 'ものだ and もので: that is how it is, I used to, that is why' },
       summary: {
-        'pt-BR': 'O tempo passa rápido; eu nadava neste rio quando criança; não se fala mal dos outros; desculpe, o trem atrasou.',
-        en: 'Time flies; I used to swim in this river as a child; you should not speak ill of others; sorry, the train was late.',
+        'pt-BR': 'O tempo passa rápido; eu nadava neste rio quando criança; desculpe, o trem atrasou.',
+        en: 'Time flies; I used to swim in this river as a child; sorry, the train was late.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'ものだ fala da natureza das coisas, do que é assim mesmo: じかんが たつのは はやい ものだ, “o tempo passa rápido”. A frase そういう ものだ quer dizer “é assim que as coisas são”.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'Com よく e a forma た, ものだ lembra um hábito do passado, com saudade: こどもの ころ、よく この かわで およいだ ものだ. Com a forma do dicionário, também diz o que se deve fazer segundo o bom senso; ものでは ない é o que não se deve fazer.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'もので e ものですから dão um motivo com tom de desculpa, para explicar por que algo deu errado: でんしゃが おくれた もので、ちこくしました. São da fala educada; entre amigos, vira もんで.',
-        },
-        {
-          kind: 'table',
-          head: ['Forma', 'Uso', 'Exemplo'],
-          rows: [
-            ['ものだ', 'como as coisas são', 'じかんが たつのは はやい ものだ'],
-            ['よく 〜た ものだ', 'hábito antigo, com saudade', 'よく この かわで およいだ ものだ'],
-            ['る ものだ / ものでは ない', 'o que se deve (ou não) fazer', 'ひとの わるくちを いう ものでは ない'],
-            ['もので / ものですから', 'motivo, com tom de desculpa', 'でんしゃが おくれた もので'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '時間が たつのは 早い ものですね。', reading: 'じかんが たつのは はやい ものですね。', romaji: 'jikan ga tatsu no wa hayai mono desu ne', translation: { 'pt-BR': 'Como o tempo passa rápido, não é?', en: 'Time really flies, doesn’t it?' } },
-            { japanese: '子どもの ころは、よく この 川で 泳いだ ものだ。', reading: 'こどもの ころは、よく この かわで およいだ ものだ。', romaji: 'kodomo no koro wa, yoku kono kawa de oyoida mono da', translation: { 'pt-BR': 'Quando eu era criança, nadava muito neste rio.', en: 'When I was a child, I often used to swim in this river.' } },
-            { japanese: '人の 話は 最後まで 聞く ものです。', reading: 'ひとの はなしは さいごまで きく ものです。', romaji: 'hito no hanashi wa saigo made kiku mono desu', translation: { 'pt-BR': 'A gente deve ouvir os outros até o fim.', en: 'You should hear people out to the end.' } },
-            { japanese: '人の 悪口を 言う ものでは ない。', reading: 'ひとの わるくちを いう ものでは ない。', romaji: 'hito no warukuchi o iu mono de wa nai', translation: { 'pt-BR': 'Não se fala mal dos outros.', en: 'You should not speak ill of others.' } },
-            { japanese: '電車が 遅れた もので、遅く なって しまいました。すみません。', reading: 'でんしゃが おくれた もので、おそく なって しまいました。すみません。', romaji: 'densha ga okureta mono de, osoku natte shimaimashita. sumimasen', translation: { 'pt-BR': 'O trem atrasou, por isso cheguei tarde. Desculpe.', en: 'The train was delayed, so I am late. I am sorry.' } },
-            { japanese: '急に 用事が できた ものですから、今日は 先に 失礼します。', reading: 'きゅうに ようじが できた ものですから、きょうは さきに しつれいします。', romaji: 'kyuu ni youji ga dekita mono desu kara, kyou wa saki ni shitsurei shimasu', translation: { 'pt-BR': 'Surgiu um compromisso de repente, então hoje vou sair mais cedo.', en: 'Something has suddenly come up, so I will leave early today.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'Lembrança é de hábito antigo',
-          text: 'よく 〜た ものだ é para algo que se repetia, tempos atrás. Para um fato único, use só a forma た: ✗ きのう この かわで およいだ ものだ. O certo é きのう この かわで およいだ.',
-        },
+        text('もの é “coisa”. No fim da frase, ものだ é o nosso “é assim que as coisas são”. Olhe a forma que vem antes: ela diz qual é o uso.'),
+        part('る ou adjetivo + ものだ: é assim mesmo'),
+        text('Fala de como as coisas são em geral, não de um caso. Com uma ação, vira conselho: é assim que se faz.'),
+        examples(
+          line('時間が たつのは 早い ものですね。', 'jikan ga tatsu no wa hayai mono desu ne', ['Como o tempo passa rápido, não é?', 'Time really flies, doesn’t it?'], 'じかんが たつのは はやい ものですね。'),
+          line('人の 話は 最後まで 聞く ものです。', 'hito no hanashi wa saigo made kiku mono desu', ['A gente deve ouvir os outros até o fim.', 'You should hear people out to the end.'], 'ひとの はなしは さいごまで きく ものです。'),
+          line('人の 悪口を 言う ものでは ない。', 'hito no warukuchi o iu mono de wa nai', ['Não se fala mal dos outros.', 'You should not speak ill of others.'], 'ひとの わるくちを いう ものでは ない。'),
+        ),
+        text('É conselho para todo mundo, como o nosso “não se fala mal dos outros”. Para um conselho a uma pessoa só, há o ことだ, da próxima aula.'),
+        check(pick('mono-c1', ['O que significa?', 'What does it mean?'], [['Todo mundo erra: é assim mesmo.', 'Everyone makes mistakes: that is how it is.'], ['Todo mundo errava antigamente.', 'Everyone used to make mistakes.'], ['Alguém errou esta coisa.', 'Someone got this thing wrong.']], 'まちがえる está na forma do dicionário: ものだ fala de como as coisas são.', { japanese: 'だれでも まちがえる ものだ。', spoken: { japanese: '誰でも 間違える ものだ。', reading: 'だれでも まちがえる ものだ。' } })),
+        part('よく + た + ものだ: eu costumava'),
+        text('Com o passado, é saudade: algo que se repetia, tempos atrás. O よく ajuda a mostrar a repetição.'),
+        examples(line('子どもの ころは、よく この 川で 泳いだ ものだ。', 'kodomo no koro wa, yoku kono kawa de oyoida mono da', ['Quando eu era criança, nadava muito neste rio.', 'When I was a child, I often used to swim in this river.'], 'こどもの ころは、よく この かわで およいだ ものだ。')),
+        mistake('Usar para um fato único: ✗ きのう この かわで およいだ ものだ. Ontem foi uma vez só: およいだ, sem ものだ.'),
+        check(pick('mono-c2', ['Complete: “Quando era estudante, eu lia muito.”', 'Fill in: “When I was a student, I used to read a lot.”'], ['よんだ ものだ', 'よむ ものだ', 'よんだ もので'], 'Hábito antigo: よく + forma た + ものだ.', { japanese: 'がくせいの ころは、よく ほんを ＿＿。', spoken: { japanese: '学生の ころは、よく 本を 読んだ ものだ。', reading: 'がくせいの ころは、よく ほんを よんだ ものだ。' } })),
+        part('もので, no meio da frase: é que…'),
+        text('Aqui もの explica um motivo, com tom de desculpa. Depois dele vem o que deu errado. ものですから é o mesmo, mais educado.'),
+        examples(
+          line('電車が 遅れた もので、遅く なって しまいました。すみません。', 'densha ga okureta mono de, osoku natte shimaimashita. sumimasen', ['O trem atrasou, por isso cheguei tarde. Desculpe.', 'The train was delayed, so I am late. I am sorry.'], 'でんしゃが おくれた もので、おそく なって しまいました。すみません。'),
+          line('急に 用事が できた ものですから、今日は 先に 失礼します。', 'kyuu ni youji ga dekita mono desu kara, kyou wa saki ni shitsurei shimasu', ['Surgiu um compromisso de repente, então hoje vou sair mais cedo.', 'Something has suddenly come up, so I will leave early today.'], 'きゅうに ようじが できた ものですから、きょうは さきに しつれいします。'),
+        ),
+        text('Como é desculpa, a frase não termina em ordem nem em convite. Para isso, use から.'),
       ],
       quiz: [
         {
@@ -988,43 +962,28 @@ export const n2: PathLevel = {
         en: 'The game goes ahead rain or shine; the job is open to any age; it is not only children who like it.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'に かかわらず é “sem importar”, “independentemente de”. Vem depois de palavras que cobrem várias possibilidades, como てんこう (o tempo), ねんれい (a idade) e せいべつ (homem ou mulher), ou de um par de opostos: すききらい, さんかするか しないか.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'を とわず quer dizer o mesmo e é muito comum em anúncios e ofertas de emprego: ねんれいを とわず, “qualquer idade”. とう é “perguntar”, “levar em conta”. As duas são formais.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'に かぎらず é diferente: “não só”, “não se limita a”. Diz que algo vale para X e também para outros: こどもに かぎらず、おとなにも にんきが ある.',
-        },
-        {
-          kind: 'table',
-          head: ['Forma', 'Sentido', 'Exemplo'],
-          rows: [
-            ['に かかわらず', 'sem importar (várias possibilidades, opostos)', 'てんこうに かかわらず'],
-            ['を とわず', 'independentemente de (anúncios)', 'ねんれいを とわず'],
-            ['に かぎらず', 'não só, não se limita a', 'こどもに かぎらず、おとなも'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '試合は 天候に かかわらず 行われます。', reading: 'しあいは てんこうに かかわらず おこなわれます。', romaji: 'shiai wa tenkou ni kakawarazu okonawaremasu', translation: { 'pt-BR': 'O jogo acontece independentemente do tempo.', en: 'The game will go ahead regardless of the weather.' } },
-            { japanese: '参加するか しないかに かかわらず、メールで 返事を ください。', reading: 'さんかするか しないかに かかわらず、メールで へんじを ください。', romaji: 'sanka suru ka shinai ka ni kakawarazu, meeru de henji o kudasai', translation: { 'pt-BR': 'Participando ou não, responda por e-mail, por favor.', en: 'Whether or not you will take part, please reply by email.' } },
-            { japanese: 'この 仕事は 年齢や 経験を 問わず、誰でも 応募できます。', reading: 'この しごとは ねんれいや けいけんを とわず、だれでも おうぼできます。', romaji: 'kono shigoto wa nenrei ya keiken o towazu, dare demo oubo dekimasu', translation: { 'pt-BR': 'Qualquer pessoa pode se candidatar a esta vaga, sem importar idade ou experiência.', en: 'Anyone can apply for this job, regardless of age or experience.' } },
-            { japanese: 'この 公園は 季節を 問わず、多くの 人が 訪れる。', reading: 'この こうえんは きせつを とわず、おおくの ひとが おとずれる。', romaji: 'kono kouen wa kisetsu o towazu, ooku no hito ga otozureru', translation: { 'pt-BR': 'Este parque recebe muitos visitantes em qualquer estação do ano.', en: 'This park draws many visitors whatever the season.' } },
-            { japanese: 'この アニメは 子どもに 限らず、大人にも 人気が ある。', reading: 'この アニメは こどもに かぎらず、おとなにも にんきが ある。', romaji: 'kono anime wa kodomo ni kagirazu, otona ni mo ninki ga aru', translation: { 'pt-BR': 'Este anime faz sucesso não só com crianças, mas também com adultos.', en: 'This anime is popular not only with children but with adults too.' } },
-            { japanese: '日本に 限らず、多くの 国で 子どもの 数が 減って いる。', reading: 'にほんに かぎらず、おおくの くにで こどもの かずが へって いる。', romaji: 'Nihon ni kagirazu, ooku no kuni de kodomo no kazu ga hette iru', translation: { 'pt-BR': 'Não só no Japão, mas em muitos países, o número de crianças está diminuindo.', en: 'Not only in Japan but in many countries, the number of children is falling.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'に かかわらず ou にも かかわらず?',
-          text: 'Um も muda tudo. あめにも かかわらず é “apesar da chuva”: choveu. てんこうに かかわらず é “faça sol ou chuva”. E に かかわらず pede uma palavra com várias possibilidades: ✗ あめに かかわらず.',
-        },
+        part('に かかわらず: seja qual for, o resultado é o mesmo'),
+        text('Vem depois de uma palavra que cobre várias possibilidades, como てんこう (o tempo) e ねんれい (a idade), ou de um par de opostos.'),
+        examples(
+          line('試合は 天候に かかわらず 行われます。', 'shiai wa tenkou ni kakawarazu okonawaremasu', ['O jogo acontece independentemente do tempo.', 'The game will go ahead regardless of the weather.'], 'しあいは てんこうに かかわらず おこなわれます。'),
+          line('参加するか しないかに かかわらず、メールで 返事を ください。', 'sanka suru ka shinai ka ni kakawarazu, meeru de henji o kudasai', ['Participando ou não, responda por e-mail, por favor.', 'Whether or not you will take part, please reply by email.'], 'さんかするか しないかに かかわらず、メールで へんじを ください。'),
+        ),
+        mistake('Pôr um fato só antes de に かかわらず: ✗ あめに かかわらず. Se choveu e o jogo aconteceu assim mesmo, entra um も: あめにも かかわらず, “apesar da chuva”.'),
+        check(pick('kakawa-c1', ['Nevou, e ele veio assim mesmo. Qual completa?', 'It snowed, and he came anyway. Which one fits?'], ['にも かかわらず', 'に かかわらず', 'を とわず'], 'A neve é um fato: “apesar de”, com も.', { japanese: 'ゆき＿＿、かれは きた。', spoken: { japanese: '雪にも かかわらず、彼は 来た。', reading: 'ゆきにも かかわらず、かれは きた。' } })),
+        part('を とわず: aqui não se pergunta'),
+        text('とう é “perguntar”. ねんれいを とわず é “não perguntamos a idade”: qualquer uma é aceita. É a língua dos anúncios e das vagas.'),
+        examples(
+          line('この 仕事は 年齢や 経験を 問わず、誰でも 応募できます。', 'kono shigoto wa nenrei ya keiken o towazu, dare demo oubo dekimasu', ['Qualquer pessoa pode se candidatar a esta vaga, sem importar idade ou experiência.', 'Anyone can apply for this job, regardless of age or experience.'], 'この しごとは ねんれいや けいけんを とわず、だれでも おうぼできます。'),
+          line('この 公園は 季節を 問わず、多くの 人が 訪れる。', 'kono kouen wa kisetsu o towazu, ooku no hito ga otozureru', ['Este parque recebe muitos visitantes em qualquer estação do ano.', 'This park draws many visitors whatever the season.'], 'この こうえんは きせつを とわず、おおくの ひとが おとずれる。'),
+        ),
+        { kind: 'table', head: ['Vem antes', 'Use'], rows: [['idade, estação, experiência, sexo', 'os dois servem'], ['“se vai ou não”: するか しないか', 'に かかわらず'], ['anúncio: “aceitamos qualquer…”', 'を とわず é o mais comum']] },
+        part('に かぎらず: não só'),
+        text('かぎる é “limitar”. A coisa vale para X e passa do limite: vale para outros também. Por isso a segunda parte costuma ter も.'),
+        examples(
+          line('この アニメは 子どもに 限らず、大人にも 人気が ある。', 'kono anime wa kodomo ni kagirazu, otona ni mo ninki ga aru', ['Este anime faz sucesso não só com crianças, mas também com adultos.', 'This anime is popular not only with children but with adults too.'], 'この アニメは こどもに かぎらず、おとなにも にんきが ある。'),
+          line('日本に 限らず、多くの 国で 子どもの 数が 減って いる。', 'Nihon ni kagirazu, ooku no kuni de kodomo no kazu ga hette iru', ['Não só no Japão, mas em muitos países, o número de crianças está diminuindo.', 'Not only in Japan but in many countries, the number of children is falling.'], 'にほんに かぎらず、おおくの くにで こどもの かずが へって いる。'),
+        ),
+        check(pick('kakawa-c2', ['Complete: “Não só no domingo, no sábado também fica cheio.”', 'Fill in: “It gets crowded not only on Sundays but on Saturdays too.”'], ['に かぎらず', 'に かかわらず', 'を とわず'], 'Domingo é um exemplo, e vale para mais dias: “não só”.', { japanese: 'にちようび＿＿、どようびも こんで いる。', spoken: { japanese: '日曜日に 限らず、土曜日も 混んで いる。', reading: 'にちようびに かぎらず、どようびも こんで いる。' } })),
       ],
       quiz: [
         {
@@ -1083,44 +1042,26 @@ export const n2: PathLevel = {
         en: 'I walked taking in the view; I know it is bad for me but I keep at it; the city is convenient but expensive; the pay is good but the days off are few.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'つつ vem depois do verbo sem ます e quer dizer “enquanto”, como ながら, só que no estilo escrito: けしきを たのしみつつ あるく. Quem faz as duas ações é o mesmo.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'つつも é “embora”, “mesmo sabendo”: a pessoa faz uma coisa que contradiz a outra. わるいと しりつつも、やめられない. Às vezes つつ sozinho já tem esse sentido: わるいと おもいつつ.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'いっぽう(で) contrapõe duas coisas, que podem ser diferentes: “por outro lado”, “enquanto”. Também mostra duas atividades ao mesmo tempo: かいしゃで はたらく いっぽうで、しょうせつも かく. はんめん, mais formal, mostra as duas faces de uma mesma coisa, uma boa e uma ruim.',
-        },
-        {
-          kind: 'table',
-          head: ['Forma', 'Sentido', 'Exemplo'],
-          rows: [
-            ['verbo sem ます + つつ', 'enquanto (escrito)', 'たのしみつつ あるく'],
-            ['verbo sem ます + つつも', 'embora, mesmo sabendo', 'しりつつも やめられない'],
-            ['いっぽう(で)', 'por outro lado; ao mesmo tempo', 'あには そとが すきな いっぽう、おとうとは…'],
-            ['はんめん', 'a outra face da mesma coisa', 'きゅうりょうが いい はんめん、いそがしい'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: '景色を 楽しみつつ、ゆっくり 山道を 歩いた。', reading: 'けしきを たのしみつつ、ゆっくり やまみちを あるいた。', romaji: 'keshiki o tanoshimitsutsu, yukkuri yamamichi o aruita', translation: { 'pt-BR': 'Caminhei devagar pela trilha da montanha, apreciando a paisagem.', en: 'I walked slowly along the mountain path, taking in the view.' } },
-            { japanese: '体に 悪いと 知りつつも、つい 夜遅くまで ゲームを して しまう。', reading: 'からだに わるいと しりつつも、つい よるおそくまで ゲームを して しまう。', romaji: 'karada ni warui to shiritsutsu mo, tsui yoru osoku made geemu o shite shimau', translation: { 'pt-BR': 'Sei que faz mal à saúde, mas acabo jogando videogame até tarde.', en: 'I know it is bad for me, but I end up playing games until late at night.' } },
-            { japanese: '早く 返事を しなければと 思いつつ、もう 一週間も たって しまった。', reading: 'はやく へんじを しなければと おもいつつ、もう いっしゅうかんも たって しまった。', romaji: 'hayaku henji o shinakereba to omoitsutsu, mou isshuukan mo tatte shimatta', translation: { 'pt-BR': 'Eu pensava em responder logo, mas já se passou uma semana.', en: 'I kept meaning to reply soon, but a whole week has already gone by.' } },
-            { japanese: '都会の 生活は 便利な 一方で、お金が かかる。', reading: 'とかいの せいかつは べんりな いっぽうで、おかねが かかる。', romaji: 'tokai no seikatsu wa benri na ippou de, okane ga kakaru', translation: { 'pt-BR': 'A vida na cidade grande é prática, mas, por outro lado, custa caro.', en: 'City life is convenient, but on the other hand it is expensive.' } },
-            { japanese: '兄は 外で 遊ぶのが 好きな 一方、弟は 家で 本を 読むのが 好きだ。', reading: 'あには そとで あそぶのが すきな いっぽう、おとうとは いえで ほんを よむのが すきだ。', romaji: 'ani wa soto de asobu no ga suki na ippou, otouto wa ie de hon o yomu no ga suki da', translation: { 'pt-BR': 'Meu irmão mais velho gosta de brincar na rua; já o mais novo gosta de ler em casa.', en: 'My older brother likes playing outside, while my younger brother likes reading at home.' } },
-            { japanese: 'この 仕事は 給料が いい 反面、休みが 少ない。', reading: 'この しごとは きゅうりょうが いい はんめん、やすみが すくない。', romaji: 'kono shigoto wa kyuuryou ga ii hanmen, yasumi ga sukunai', translation: { 'pt-BR': 'Este trabalho paga bem, mas, por outro lado, tem poucas folgas.', en: 'This job pays well, but on the other hand there are few days off.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'はんめん é uma coisa só',
-          text: 'はんめん mostra dois lados de uma mesma coisa. Para comparar duas pessoas ou coisas diferentes, use いっぽう: ✗ あには せが たかい はんめん、おとうとは ひくい. O certo é あには せが たかい いっぽう、おとうとは ひくい.',
-        },
+        part('つつ: o ながら da escrita'),
+        text('Vem depois do verbo sem ます. Quem faz as duas ações é a mesma pessoa.'),
+        examples(line('景色を 楽しみつつ、ゆっくり 山道を 歩いた。', 'keshiki o tanoshimitsutsu, yukkuri yamamichi o aruita', ['Caminhei devagar pela trilha da montanha, apreciando a paisagem.', 'I walked slowly along the mountain path, taking in the view.'], 'けしきを たのしみつつ、ゆっくり やまみちを あるいた。')),
+        part('つつも: a cabeça diz uma coisa, a mão faz outra'),
+        text('“Mesmo sabendo”, “embora pense”. Por isso quase sempre vem depois de しる ou おもう. O も às vezes cai, e o sentido continua: おもいつつ.'),
+        examples(
+          line('体に 悪いと 知りつつも、つい 夜遅くまで ゲームを して しまう。', 'karada ni warui to shiritsutsu mo, tsui yoru osoku made geemu o shite shimau', ['Sei que faz mal à saúde, mas acabo jogando videogame até tarde.', 'I know it is bad for me, but I end up playing games until late at night.'], 'からだに わるいと しりつつも、つい よるおそくまで ゲームを して しまう。'),
+          line('早く 返事を しなければと 思いつつ、もう 一週間も たって しまった。', 'hayaku henji o shinakereba to omoitsutsu, mou isshuukan mo tatte shimatta', ['Eu pensava em responder logo, mas já se passou uma semana.', 'I kept meaning to reply soon, but a whole week has already gone by.'], 'はやく へんじを しなければと おもいつつ、もう いっしゅうかんも たって しまった。'),
+        ),
+        check(pick('tsutsu-c1', ['Complete: “Sei que é perigoso, mas acabo correndo.” あぶない é perigoso.', 'Fill in: “I know it is dangerous, but I end up running.” あぶない is dangerous.'], ['しりつつも', 'しるつつも', 'しったつつも'], 'O verbo perde o ます: しります, しりつつも.', { japanese: 'あぶないと ＿＿、つい はしって しまう。', spoken: { japanese: '危ないと 知りつつも、つい 走って しまう。', reading: 'あぶないと しりつつも、つい はしって しまう。' } })),
+        part('いっぽうで e はんめん: por outro lado'),
+        text('いっぽう(で) põe duas coisas lado a lado. Podem ser duas pessoas, dois fatos ou duas atividades. はんめん é mais estreito: a mesma coisa vista por dois lados, um bom e um ruim, como uma moeda.'),
+        examples(
+          line('兄は 外で 遊ぶのが 好きな 一方、弟は 家で 本を 読むのが 好きだ。', 'ani wa soto de asobu no ga suki na ippou, otouto wa ie de hon o yomu no ga suki da', ['Meu irmão mais velho gosta de brincar na rua; já o mais novo gosta de ler em casa.', 'My older brother likes playing outside, while my younger brother likes reading at home.'], 'あには そとで あそぶのが すきな いっぽう、おとうとは いえで ほんを よむのが すきだ。'),
+          line('都会の 生活は 便利な 一方で、お金が かかる。', 'tokai no seikatsu wa benri na ippou de, okane ga kakaru', ['A vida na cidade grande é prática, mas, por outro lado, custa caro.', 'City life is convenient, but on the other hand it is expensive.'], 'とかいの せいかつは べんりな いっぽうで、おかねが かかる。'),
+          line('この 仕事は 給料が いい 反面、休みが 少ない。', 'kono shigoto wa kyuuryou ga ii hanmen, yasumi ga sukunai', ['Este trabalho paga bem, mas, por outro lado, tem poucas folgas.', 'This job pays well, but on the other hand there are few days off.'], 'この しごとは きゅうりょうが いい はんめん、やすみが すくない。'),
+        ),
+        { kind: 'table', head: ['Quantas coisas?', 'Use'], rows: [['duas pessoas ou coisas diferentes', 'só いっぽう'], ['uma coisa, dois lados opostos', 'os dois servem']] },
+        mistake('Comparar duas pessoas com はんめん: ✗ あには せが たかい はんめん、おとうとは ひくい. São dois irmãos: いっぽう.'),
+        check(pick('tsutsu-c2', ['Este remédio funciona bem, mas dá sono. Qual completa?', 'This medicine works well, but it makes you sleepy. Which one fits?'], ['はんめん', 'つつ', 'つつも'], 'Um remédio só, com um lado bom e um ruim.', { japanese: 'この くすりは よく きく ＿＿、ねむく なる。', spoken: { japanese: 'この 薬は よく 効く 反面、眠く なる。', reading: 'この くすりは よく きく はんめん、ねむく なる。' } })),
       ],
       quiz: [
         {
@@ -1376,44 +1317,25 @@ export const n2: PathLevel = {
         en: 'I am unable to say; at this rate, there could be an accident; it is hard to believe; there is no way to get in touch.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'As quatro formas vêm depois do verbo sem ます. かねる é uma recusa educada: “não posso”, “não tenho como”, mesmo querendo. É muito usada no atendimento ao cliente: わかりかねます, “não sei informar”; おこたえしかねます, “não posso responder”.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'かねない avisa que algo ruim pode muito bem acontecer: じこに なりかねない, “pode acabar em acidente”. Soa formal e só serve para resultados ruins.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'がたい é “difícil de”, quando a dificuldade é emocional: しんじがたい (difícil de acreditar), ゆるしがたい (difícil de perdoar). Para dificuldade física ou prática, use にくい: かたくて たべにくい. ようが ない é “não há como”, por falta de meios: れんらくしようが ない.',
-        },
-        {
-          kind: 'table',
-          head: ['Forma', 'Sentido', 'Exemplo'],
-          rows: [
-            ['かねる', 'não posso (recusa educada)', 'わかりかねます'],
-            ['かねない', 'pode muito bem (algo ruim)', 'じこに なりかねない'],
-            ['がたい', 'difícil de (aceitar, acreditar)', 'しんじがたい'],
-            ['ようが ない', 'não há como', 'れんらくしようが ない'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'その 件に ついては、私からは お答えしかねます。', reading: 'その けんに ついては、わたしからは おこたえしかねます。', romaji: 'sono ken ni tsuite wa, watashi kara wa okotae shikanemasu', translation: { 'pt-BR': 'Sobre esse assunto, não posso responder.', en: 'I am afraid I cannot answer on that matter.' } },
-            { japanese: '申し訳ございませんが、担当の 者が おりませんので、わかりかねます。', reading: 'もうしわけございませんが、たんとうの ものが おりませんので、わかりかねます。', romaji: 'moushiwake gozaimasen ga, tantou no mono ga orimasen node, wakarikanemasu', translation: { 'pt-BR': 'Sinto muito, mas o responsável não está, então não sei informar.', en: 'I am very sorry, but the person in charge is not here, so I am unable to say.' } },
-            { japanese: 'この ままでは、大きな 事故に なりかねない。', reading: 'この ままでは、おおきな じこに なりかねない。', romaji: 'kono mama de wa, ookina jiko ni narikanenai', translation: { 'pt-BR': 'Desse jeito, pode acabar em um acidente grave.', en: 'At this rate, it could well lead to a serious accident.' } },
-            { japanese: 'そんな ことを 言ったら、誤解されかねないよ。', reading: 'そんな ことを いったら、ごかいされかねないよ。', romaji: 'sonna koto o ittara, gokai sarekanenai yo', translation: { 'pt-BR': 'Se você disser isso, podem te entender mal.', en: 'If you say that, you could well be misunderstood.' } },
-            { japanese: 'あの 優しい 人が うそを つくとは 信じがたい。', reading: 'あの やさしい ひとが うそを つくとは しんじがたい。', romaji: 'ano yasashii hito ga uso o tsuku to wa shinjigatai', translation: { 'pt-BR': 'É difícil acreditar que uma pessoa tão gentil minta.', en: 'It is hard to believe that such a kind person would lie.' } },
-            { japanese: '連絡先が わからないので、連絡しようが ない。', reading: 'れんらくさきが わからないので、れんらくしようが ない。', romaji: 'renrakusaki ga wakaranai node, renraku shiyou ga nai', translation: { 'pt-BR': 'Não sei o contato dele, então não há como avisar.', en: 'I do not have his contact details, so there is no way to reach him.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'A forma engana',
-          text: 'かねる parece afirmativo, mas quer dizer “não posso”. かねない parece negativo, mas quer dizer “pode acontecer”. わかりかねます é “não sei informar”; なりかねない é “pode acabar assim”.',
-        },
+        text('As quatro vêm depois do verbo sem ます: わかり, なり, しんじ, れんらくし. São dois pares, e o primeiro engana.'),
+        part('かねる e かねない: o par que engana'),
+        text('かねる parece afirmativo e quer dizer “não posso”. É a recusa educada de quem atende o público. かねない parece negativo e quer dizer “pode muito bem acontecer”, só para coisa ruim.'),
+        change(['わかりかねます', 'não sei informar', 'recusa educada'], ['なりかねない', 'pode acabar assim', 'aviso de perigo']),
+        examples(
+          line('申し訳ございませんが、担当の 者が おりませんので、わかりかねます。', 'moushiwake gozaimasen ga, tantou no mono ga orimasen node, wakarikanemasu', ['Sinto muito, mas o responsável não está, então não sei informar.', 'I am very sorry, but the person in charge is not here, so I am unable to say.'], 'もうしわけございませんが、たんとうの ものが おりませんので、わかりかねます。'),
+          line('この ままでは、大きな 事故に なりかねない。', 'kono mama de wa, ookina jiko ni narikanenai', ['Desse jeito, pode acabar em um acidente grave.', 'At this rate, it could well lead to a serious accident.'], 'この ままでは、おおきな じこに なりかねない。'),
+          line('そんな ことを 言ったら、誤解されかねないよ。', 'sonna koto o ittara, gokai sarekanenai yo', ['Se você disser isso, podem te entender mal.', 'If you say that, you could well be misunderstood.'], 'そんな ことを いったら、ごかいされかねないよ。'),
+        ),
+        mistake('Usar かねない para esperança: ✗ ごうかくしかねない. Para “pode ser que passe”, diga ごうかくするかもしれない.'),
+        check(pick('kane-c1', ['Um cliente pede desconto e você não pode dar. O que diz?', 'A customer asks for a discount and you cannot give one. What do you say?'], ['それは できかねます。', 'それは できかねません。', 'それは できがたいです。'], 'Recusa educada: かねます, sem negativa.', { spoken: { japanese: 'それは できかねます。' } })),
+        part('がたい e ようが ない: difícil ou impossível'),
+        text('がたい é o que o coração não aceita: difícil de acreditar, de perdoar, de esquecer. ようが ない é falta de meio: você quer, mas não há como.'),
+        examples(
+          line('あの 優しい 人が うそを つくとは 信じがたい。', 'ano yasashii hito ga uso o tsuku to wa shinjigatai', ['É difícil acreditar que uma pessoa tão gentil minta.', 'It is hard to believe that such a kind person would lie.'], 'あの やさしい ひとが うそを つくとは しんじがたい。'),
+          line('連絡先が わからないので、連絡しようが ない。', 'renrakusaki ga wakaranai node, renraku shiyou ga nai', ['Não sei o contato dele, então não há como avisar.', 'I do not have his contact details, so there is no way to reach him.'], 'れんらくさきが わからないので、れんらくしようが ない。'),
+        ),
+        text('Para dificuldade do corpo ou das mãos, é にくい, do N4: かたくて たべにくい, “dura, difícil de comer”.'),
+        check(pick('kane-c2', ['A máquina quebrou e não há peças. Complete: “Não há como consertar.” なおす é consertar.', 'The machine broke and there are no parts. Fill in: “There is no way to fix it.” なおす is to fix.'], ['なおしようが ない', 'なおしがたい', 'なおしかねない'], 'Falta o meio: ようが ない.', { japanese: 'ぶひんが ないので、＿＿。', spoken: { japanese: '部品が ないので、直しようが ない。', reading: 'ぶひんが ないので、なおしようが ない。' } })),
       ],
       quiz: [
         {

@@ -19,6 +19,8 @@ const GLYPHS: Record<string, string> = {
   'forma-causativa': 'させる',
   'causativa-passiva': 'させられる',
   'keigo-basico': '敬語',
+  'keigo-modestia': '申す',
+  'ni-itatte': 'にいたる',
   'ni-chigainai': 'おそれがある',
   'ni-kakawarazu': 'をとわず',
   'to-ie-domo': 'とはいえ',
@@ -29,7 +31,7 @@ const GLYPHS: Record<string, string> = {
 
 /** Four characters or more go in two lines of the square, and the space says where: a word is never cut in the middle. */
 const IN_TWO_LINES = new Map(
-  ['かった ほん', 'ても いい', 'させ られる', 'て います', 'ま しょう', 'て あげる', 'て しまう', 'ように なる', 'ことに する', 'おかげ で', 'に ついて', 'て ほしい', 'かわり に', 'わけが ない', 'おそれ がある', 'だけで なく', 'に とって', 'に しては', 'を とわず', 'に つれて', 'に おいて', 'が さいご', 'までも ない', 'とは いえ', 'てやま ない', 'の きわみ', 'と あって', 'にも まして', 'きらい がある', 'を もって', 'しまつ だ'].map(lines => [lines.replace(' ', ''), lines.split(' ')]),
+  ['かった ほん', 'ても いい', 'させ られる', 'て います', 'ま しょう', 'て あげる', 'て しまう', 'ように なる', 'ことに する', 'おかげ で', 'に ついて', 'て ほしい', 'かわり に', 'わけが ない', 'おそれ がある', 'だけで なく', 'に とって', 'に しては', 'を とわず', 'に つれて', 'に おいて', 'が さいご', 'までも ない', 'とは いえ', 'てやま ない', 'の きわみ', 'と あって', 'にも まして', 'きらい がある', 'を もって', 'しまつ だ', 'を よそに', 'に いたる', 'に たえる'].map(lines => [lines.replace(' ', ''), lines.split(' ')]),
 );
 
 const characterOf = new Map(allKana.map(kana => [kana.id, kana.character]));
