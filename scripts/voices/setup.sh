@@ -6,7 +6,7 @@ mkdir -p .voices/tmp .voices/models && cd .voices
 export TMPDIR="$PWD/tmp" PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
 [ -x venv/bin/python ] || python3 -m venv venv
 venv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch
-venv/bin/pip install -q 'piper-tts[ja]==1.9.2' transformers huggingface_hub loguru praat-parselmouth sherpa-onnx lameenc soundfile
+venv/bin/pip install -q 'piper-tts[ja]==1.9.2' transformers huggingface_hub loguru praat-parselmouth sherpa-onnx onnx lameenc soundfile
 venv/bin/pip install -q --no-deps kokoro==0.9.4
 get() { [ -s "models/$1" ] || { curl -sfL --retry 3 -o "models/$1.part" "$2" && mv "models/$1.part" "models/$1"; }; }
 hf=https://huggingface.co
