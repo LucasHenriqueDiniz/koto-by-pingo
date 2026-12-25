@@ -32,6 +32,13 @@ const CURE_DOLLY = {
   20: { video: 'xLkY6whr7T4', minutes: 12, page: '20-directionals-それ-その-そんな-そう-etc' },
 } as const;
 
+/** Only lesson 2 has subtitles written in Portuguese. For the others YouTube offers a machine translation, listed only
+ * once some subtitle is on, and it does not always load (seen on 2026-12-25: the menu was there, the request got a 429). */
+const WRITTEN_SUBTITLES = 'O vídeo tem legenda em português: engrenagem, “Legendas/CC”, “Português”.';
+const MACHINE_SUBTITLES =
+  'Legenda em português, no computador: ligue a legenda, abra a engrenagem, “Legendas/CC”, “Tradução automática” e “Português”. ' +
+  'Quem traduz é uma máquina: ela erra, e às vezes não carrega.';
+
 export function cureDolly(lesson: keyof typeof CURE_DOLLY, what: string): ExternalLink {
   const { video, minutes, page } = CURE_DOLLY[lesson];
   return {
@@ -39,6 +46,7 @@ export function cureDolly(lesson: keyof typeof CURE_DOLLY, what: string): Extern
     label: `Cure Dolly, aula ${lesson}`,
     about: `em inglês, vídeo de ${minutes} min, para quem quer o porquê`,
     what,
+    subtitles: lesson === 2 ? WRITTEN_SUBTITLES : MACHINE_SUBTITLES,
     transcript: `https://kellenok.github.io/cure-script/${encodeURIComponent(page)}.html`,
   };
 }

@@ -47,6 +47,8 @@ export interface ExternalLink {
   about: string;
   /** What to look at there, and where it differs from our lesson. pt-BR. */
   what: string;
+  /** How to get subtitles in Portuguese, when `href` is a video in English. pt-BR. */
+  subtitles?: string;
   /** The same lesson in writing, when `href` is a video. */
   transcript?: string;
 }
