@@ -3,6 +3,7 @@ import { APP_NAME } from '@/constants/brand';
 import { colourOf, THIS_AREA } from '@/family/family';
 import { AreaSwitch } from './AreaSwitch';
 import { BrandLogo } from './BrandLogo';
+import { HeaderMenu } from './HeaderMenu';
 import { ShellIcon } from './ShellIcon';
 import { StreakChip } from './StreakChip';
 import { useStrings } from '../../contexts/LocaleContext';
@@ -16,11 +17,16 @@ interface NavLink {
   testId: string;
 }
 
+const PATH_LINK: NavLink = { href: '/trilha', label: 'path', testId: 'trilha' };
+
+/** What is practised one kind at a time shares a place in the bar: with every page in it, a laptop had no room left. */
+const PRACTICE_LINKS: (NavLink & { label: 'kana' | 'kanji' | 'vocabulary'; glyph: string })[] = [
+  { href: '/kana', label: 'kana', testId: 'kana', glyph: 'あ' },
+  { href: '/kanji', label: 'kanji', testId: 'kanji', glyph: '字' },
+  { href: '/vocabulario', label: 'vocabulary', testId: 'vocabulário', glyph: '語' },
+];
+
 const NAV_LINKS: NavLink[] = [
-  { href: '/trilha', label: 'path', testId: 'trilha' },
-  { href: '/kana', label: 'kana', testId: 'kana' },
-  { href: '/kanji', label: 'kanji', testId: 'kanji' },
-  { href: '/vocabulario', label: 'vocabulary', testId: 'vocabulário' },
   { href: '/simulados', label: 'exams', testId: 'simulados' },
   { href: '/guias', label: 'guides', testId: 'guias' },
   { href: '/progresso', label: 'progress', testId: 'progresso' },
@@ -44,6 +50,20 @@ export function TopBar({ guardNav, hideOnPhone = false }: TopBarProps) {
   const { accounts } = usePlatform();
   const session = accounts.useSessionState();
   const nav = useStrings().common.nav;
+  const isHere = (href: string) => location === href || location.startsWith(`${href}/`);
+
+  const page = (link: NavLink) => (
+    <Link
+      key={link.href}
+      href={link.href}
+      onClick={guardNav}
+      aria-current={isHere(link.href) ? 'page' : undefined}
+      className="pg-nav-page"
+      data-testid={`nav-link-${link.testId}`}
+    >
+      {nav[link.label]}
+    </Link>
+  );
 
   const settings = (className: string, testId: string) => (
     <Link
@@ -70,18 +90,36 @@ export function TopBar({ guardNav, hideOnPhone = false }: TopBarProps) {
         </div>
 
         <nav aria-label={nav.mainLabel} className="pg-nav">
-          {NAV_LINKS.map(link => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={guardNav}
-              aria-current={location === link.href || location.startsWith(`${link.href}/`) ? 'page' : undefined}
-              className="pg-nav-page"
-              data-testid={`nav-link-${link.testId}`}
-            >
-              {nav[link.label]}
-            </Link>
-          ))}
+          {page(PATH_LINK)}
+          <HeaderMenu
+            kind="page"
+            testId="nav-practice"
+            current={PRACTICE_LINKS.some(link => isHere(link.href))}
+            summary={
+              <>
+                {nav.practice}
+                <ShellIcon name="chevronRight" size={16} />
+              </>
+            }
+          >
+            {PRACTICE_LINKS.map(link => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={guardNav}
+                  aria-current={isHere(link.href) ? 'page' : undefined}
+                  data-testid={`nav-link-${link.testId}`}
+                >
+                  <span className="pg-switch-glyph font-japanese" lang="ja" aria-hidden="true">{link.glyph}</span>
+                  <span>
+                    <strong>{nav[link.label]}</strong>
+                    <span>{nav.practiceAbout[link.label]}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </HeaderMenu>
+          {NAV_LINKS.map(page)}
           {settings('', 'nav-link-configurações')}
           {accounts.available && (
             <div className="pg-account">

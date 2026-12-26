@@ -12,7 +12,7 @@ it('has this site and the others, each in a group of the menu', () => {
   const canonical = /<link rel="canonical" href="([^"]+)"/.exec(read('../../index.html'))![1];
   expect(THIS_AREA?.url).toBe(canonical);
   expect(OTHER_AREAS.length).toBeGreaterThanOrEqual(3);
-  expect(FAMILY_GROUPS.flatMap(group => group.areas)).toHaveLength(OTHER_AREAS.length + 1);
+  expect(FAMILY_GROUPS.flatMap(group => group.areas).filter(area => area.status !== 'soon')).toHaveLength(OTHER_AREAS.length + 1);
   for (const place of [FAMILY_FRONT, THIS_AREA, ...OTHER_AREAS]) {
     expect(place.url).toMatch(/^https:\/\/([a-z]+\.)?pingoestudos\.com\//);
     expect(place.about && place.aboutEn).toBeTruthy();

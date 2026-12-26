@@ -41,7 +41,8 @@ Vocabulary, kanji and mock-exam questions: use the `learning-content` skill.
 
 `AppLayout` → `ResponsiveAppShell` handles all of it, with the bars of the family ([ecosystem.md](ecosystem.md), "The
 shell"). `TopBar` is on top everywhere (66px, 78px from 1024px: `--app-header-h`, which a sticky bar below it uses as its
-`top`) and holds the navigation from 1024px (`lg`), with seven pages at most: there is no room for an eighth. Below that, `MobileBottomNav`, the tab bar, on tablets too. The footer is on every size.
+`top`) and holds the navigation from 1024px (`lg`): five places and no room for a sixth, with Kana, Kanji and Vocabulário
+under "Treinos". Below that, `MobileBottomNav`, the tab bar, on tablets too. The footer is on every size.
 `/entrar` renders outside the shell.
 
 `/` is the invitation (`LandingPage`) for a newcomer and the study home (`HomePage`) for whoever already studied in

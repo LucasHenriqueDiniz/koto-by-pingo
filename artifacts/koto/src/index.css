@@ -463,9 +463,9 @@
 }
 
 /*
- * The family's bar (family/shell.css) holds more here: the seven pages of this area and the settings. On a phone the
- * streak is narrower for the settings to fit, and the narrowest keep the face without the word; on a small laptop
- * "Progresso" is only the streak, which leads there too, and "Entrar" only its icon.
+ * The family's bar (family/shell.css) holds more here: the pages of this area and the settings. On a phone the streak is
+ * narrower for the settings to fit, and the narrowest keep the face without the word; on a small laptop "Entrar" is only
+ * its icon.
  */
 @media (max-width: 559.98px) {
   .app-topbar .pg-header-inner { gap: 8px; }
@@ -485,10 +485,6 @@
 }
 
 @media (min-width: 1024px) and (max-width: 1279.98px) {
-  .app-topbar .pg-nav { gap: 2px; }
-  .app-topbar .pg-nav-page { padding-inline: 7px; }
-  .app-topbar .pg-nav-page[href='/progresso'] { display: none; }
-  .app-topbar .pg-streak-chip[aria-current] { box-shadow: inset 0 0 0 2px var(--shell-blue-line); }
   .app-topbar .pg-account { width: 48px; margin-left: 4px; }
   .app-topbar .pg-enter { width: 48px; padding-inline: 0; }
   .app-topbar .pg-enter span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

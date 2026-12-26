@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Link, useLocation } from 'wouter';
+import { Link } from 'wouter';
 import { useStudyStreak } from '../../hooks/useStudyStreak';
 import { useStrings } from '../../contexts/LocaleContext';
 
@@ -48,7 +48,6 @@ function Flame({ state }: { state: FlameState }) {
  * (services/progress, getStudyStreak). The prerendered page has the flame out and no number, in a box of the same size.
  */
 export function StreakChip({ guardNav }: { guardNav: (e: React.MouseEvent) => void }) {
-  const [location] = useLocation();
   const streak = useStudyStreak();
   const nav = useStrings().common.nav;
   const state: FlameState = !streak || streak.days === 0 ? 'out' : streak.today ? 'lit' : 'waiting';
@@ -59,7 +58,6 @@ export function StreakChip({ guardNav }: { guardNav: (e: React.MouseEvent) => vo
       className="pg-streak-chip"
       data-state={state}
       aria-label={nav.streak(streak)}
-      aria-current={location === '/progresso' ? 'page' : undefined}
       onClick={guardNav}
       data-testid="top-bar-streak"
     >

@@ -20,11 +20,11 @@ other address:
 | `head-96.webp`: Pingo's head, cut out | `public/pingo-head-96.webp` |
 
 - **Never edit the copies.** Change the file in `concursos-app`, publish that site, then run
-  `pnpm --filter @workspace/koto run family:update` here and look at the header. A new area (Spanish) is one line of
-  `areas.json`.
+  `pnpm --filter @workspace/koto run family:update` here and look at the header. A new area is one line of `areas.json`;
+  with `"status": "soon"`, as Spanish has, the menu says its name and "Em breve", with no link.
 - `family:check` fails when the copy is behind. `.github/workflows/family-shell.yml` runs it once a day.
 - Before it is published: `node scripts/family-shell.mjs --from <concursos-app>/public/site/family`.
-- What is only this area's (the seven pages and the settings in the bar) is in `src/index.css`, after "The family's bar".
+- What is only this area's (the settings in the bar, the narrow screens) is in `src/index.css`, after "The family's bar".
 - The markup is written twice, in `components/layout/` here and in `src/features/site/components/` there. So are the
   flame and the icons of the bars (`StreakChip.tsx`, `ShellIcon.tsx`).
 

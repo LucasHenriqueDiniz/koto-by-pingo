@@ -16,6 +16,13 @@ export const common = {
     kanji: 'Kanji',
     vocabulary: 'Vocabulário',
     vocabularyTraining: 'Treino Vocab',
+    /** The menu of the header that holds the three above, and what it says under each. */
+    practice: 'Treinos',
+    practiceAbout: {
+      kana: 'Hiragana e katakana',
+      kanji: 'Os primeiros, do N5 e do N4',
+      vocabulary: 'Palavras para ouvir e ler',
+    },
     exams: 'Simulados',
     guides: 'Guias',
     progress: 'Progresso',

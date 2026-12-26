@@ -15,6 +15,12 @@ export const common: typeof source = {
     kanji: 'Kanji',
     vocabulary: 'Vocabulary',
     vocabularyTraining: 'Vocab practice',
+    practice: 'Practice',
+    practiceAbout: {
+      kana: 'Hiragana and katakana',
+      kanji: 'The first ones, from N5 and N4',
+      vocabulary: 'Words to hear and read',
+    },
     exams: 'Mock exams',
     guides: 'Guides',
     progress: 'Progress',

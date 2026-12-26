@@ -236,7 +236,8 @@
   border-top: 2px solid var(--shell-line);
 }
 
-.pg-switch-menu a {
+.pg-switch-menu a,
+.pg-switch-soon {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -258,12 +259,46 @@
   outline-offset: -4px;
 }
 
-.pg-switch-menu img {
+.pg-switch-menu img,
+.pg-switch-glyph {
   flex: none;
   width: 38px;
   height: 38px;
   border-radius: 11px;
   background: var(--area);
+}
+
+/* A page of the area, in a menu of its own: a letter in the place of Pingo's head. */
+.pg-switch-menu .pg-switch-glyph {
+  display: grid;
+  place-items: center;
+  color: var(--area-on);
+  font-size: 21px;
+  line-height: 1;
+}
+
+/* An area that is not open yet: its name and "Em breve", and nothing to press. */
+.pg-switch-soon {
+  color: var(--shell-text-3);
+  cursor: default;
+}
+
+.pg-switch-soon img {
+  background: var(--shell-text-3);
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.pg-switch-soon > span {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--shell-chip);
+  color: var(--shell-chip-text);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .pg-switch-menu strong {
@@ -308,25 +343,27 @@
 .pg-switch[data-kind='nav'] summary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 0;
-  padding: 10px 16px;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 12px;
   border: 2px solid transparent;
   border-radius: 14px;
   color: var(--shell-text-2);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-decoration: none;
   text-transform: uppercase;
   transition: background-color 0.15s ease;
 }
 
 /* The pages of an area that keeps its menu in the bar, written as the side menu of the others. */
-.pg-nav-page {
+.pg-nav-page,
+.pg-switch[data-kind='page'] summary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
   min-height: 44px;
   padding: 9px 11px;
   border: 2px solid transparent;
@@ -342,13 +379,14 @@
 
 .pg-nav-page:hover,
 .pg-nav-link:hover,
-.pg-switch[data-kind='nav'] summary:hover {
+.pg-switch:is([data-kind='nav'], [data-kind='page']) summary:hover {
   background: var(--shell-hover);
   color: var(--shell-text);
 }
 
 .pg-nav-page[aria-current],
-.pg-nav-link[aria-current] {
+.pg-nav-link[aria-current],
+.pg-switch[data-kind='page'] summary[aria-current] {
   border-color: var(--shell-blue-line);
   background: var(--shell-blue-wash);
   color: var(--shell-blue);
