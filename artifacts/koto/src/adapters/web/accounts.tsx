@@ -3,7 +3,7 @@ import { ClerkProvider, Show, SignIn, UserButton, useAuth } from '@clerk/react';
 import { ptBR } from '@clerk/localizations';
 import type { Accounts } from '../../ports/accounts';
 import type { Locale } from '../../strings/locale';
-import { ACCOUNTS_ENABLED, CLERK_PUBLISHABLE_KEY, useCurrentUser } from '../../services/auth/auth.clerk';
+import { ACCOUNTS_ENABLED, CLERK_PUBLISHABLE_KEY, useCurrentUser, useSessionState } from '../../services/auth/auth.clerk';
 import { createNoAccounts } from '../none/accounts';
 
 /**
@@ -15,10 +15,12 @@ export function createWebAccounts(): Accounts {
   return {
     available: true,
     useCurrentUser,
+    useSessionState,
     useGetToken: () => useAuth().getToken,
     SignedIn: ({ children }) => <Show when="signed-in">{children}</Show>,
     SignedOut: ({ children }) => <Show when="signed-out">{children}</Show>,
-    UserButton: () => <UserButton />,
+    // The size of the family's avatar (family/shell.css, .pg-account).
+    UserButton: () => <UserButton appearance={{ elements: { userButtonAvatarBox: { width: '40px', height: '40px' } } }} />,
     SignInForm: () => (
       <SignIn
         routing="hash"

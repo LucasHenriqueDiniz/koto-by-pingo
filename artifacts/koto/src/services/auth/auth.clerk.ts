@@ -1,4 +1,5 @@
 import { useUser, useClerk } from '@clerk/react';
+import { hasSessionCookie } from './auth.cookie';
 import { ANONYMOUS_SESSION } from './auth.anonymous';
 import type { AuthUser, AuthSession } from './auth.types';
 
@@ -45,6 +46,13 @@ export function useCurrentUser(): AuthSession {
   };
 
   return { user: authUser, isAuthenticated: true };
+}
+
+/** Before Clerk answers, its cookie tells whether there is a session to wait for. */
+export function useSessionState(): 'out' | 'checking' | 'in' {
+  const { isSignedIn, isLoaded } = useUser();
+  if (isLoaded) return isSignedIn ? 'in' : 'out';
+  return typeof document !== 'undefined' && hasSessionCookie(document.cookie) ? 'checking' : 'out';
 }
 
 export function useSignOut() {

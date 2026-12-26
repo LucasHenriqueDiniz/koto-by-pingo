@@ -4,6 +4,7 @@ import { Surface } from '../components/kit';
 import { MaterialIcon, type MaterialIconName } from '../components/ui/MaterialIcon';
 import { APP_NAME } from '../constants/brand';
 import { BrandLogo } from '../components/layout/BrandLogo';
+import { colourOf, THIS_AREA } from '../family/family';
 import { updatePageSEO } from '../utils/seo';
 import { useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
@@ -34,10 +35,10 @@ export function LoginPage() {
   return (
     <div className="k-page min-h-screen flex flex-col">
       {/* No app shell here: a bar with the way back and the brand, as on the family's sign-in. */}
-      <div className="border-b border-pg-line-2 bg-[var(--pg-bar)]">
-        <div className="max-w-6xl mx-auto h-16 px-[var(--pg-gutter)] lg:px-10 flex items-center justify-between gap-4">
-          <Link href="/" className="rounded-xl" aria-label={strings.common.nav.logoLabel(APP_NAME)}>
-            <BrandLogo />
+      <div className="pg-header" style={colourOf(THIS_AREA)}>
+        <div className="pg-header-inner justify-between">
+          <Link href="/" className="pg-logo" aria-label={strings.common.nav.logoLabel(APP_NAME)}>
+            <BrandLogo tag />
           </Link>
           <Link href="/" className="pg-lesson-close" aria-label={t.back}>
             <MaterialIcon name="close" size={26} />

@@ -10,6 +10,11 @@ export interface Accounts {
   available: boolean;
   /** The current session. The anonymous visitor while it loads, and where there is no sign-in. */
   useCurrentUser(): AuthSession;
+  /**
+   * Where the session is, for the header: `checking` while this browser has a session that is still being read. A
+   * visitor with none is `out` from the first frame.
+   */
+  useSessionState(): 'out' | 'checking' | 'in';
   /** Returns the function that reads the session token, which is null when nobody is signed in. */
   useGetToken(): () => Promise<string | null>;
   /** Renders its children only for a signed-in user. */

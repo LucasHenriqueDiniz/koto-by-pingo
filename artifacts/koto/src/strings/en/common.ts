@@ -15,6 +15,12 @@ export const common: typeof source = {
     kanji: 'Kanji',
     vocabulary: 'Vocabulary',
     vocabularyTraining: 'Vocab practice',
+    practice: 'Practice',
+    practiceAbout: {
+      kana: 'Hiragana and katakana',
+      kanji: 'The first ones, from N5 and N4',
+      vocabulary: 'Words to hear and read',
+    },
     exams: 'Mock exams',
     guides: 'Guides',
     progress: 'Progress',
@@ -22,6 +28,12 @@ export const common: typeof source = {
     signIn: 'Sign in',
     myAccount: 'My account',
     mainLabel: 'Main navigation',
+    skip: 'Skip to the content',
+    switchArea: ', switch to another Pingo',
+    streak: (streak: { days: number; today: boolean } | null) =>
+      !streak ? 'Your progress'
+      : streak.days === 0 ? 'Your progress: no days in a row yet'
+      : `Your progress: ${streak.days} ${streak.days === 1 ? 'day' : 'days'} in a row${streak.today ? '' : ', nothing practised today yet'}`,
     logoLabel: (name: string) => `${name}: home page`,
     breadcrumbLabel: 'You are here',
   },

@@ -1,4 +1,4 @@
-import { storageGet, storageSet } from '../../utils/storage';
+import { storageClear, storageGet, storageSet } from '../../utils/storage';
 import { dateKey } from '../review/leitner';
 import { addToDay, attemptDays, collapseSessions, countAnswered, dayOf, foldAttempts, type AttemptLog } from './history';
 import type {
@@ -65,14 +65,39 @@ export function onProgressNotSaved(listener: () => void): () => void {
   };
 }
 
+type Change = 'saved' | 'erased';
+const changeListeners = new Set<(change: Change) => void>();
+
+/** Calls `listener` each time progress is stored or erased in this tab. Returns the way to stop. */
+export function onProgressChange(listener: (change: Change) => void): () => void {
+  changeListeners.add(listener);
+  return () => {
+    changeListeners.delete(listener);
+  };
+}
+
+function tell(change: Change): void {
+  for (const listener of changeListeners) listener(change);
+}
+
+function saved(): true {
+  tell('saved');
+  return true;
+}
+
+export function eraseProgress(): void {
+  storageClear();
+  tell('erased');
+}
+
 /**
  * Writes what `build` returns. When it does not fit, makes room and tries a smaller one; then it warns.
  * Says whether it was stored.
  */
 function save(key: string, build: (keep: Limits) => unknown): boolean {
-  if (storageSet(key, build(KEEP))) return true;
+  if (storageSet(key, build(KEEP))) return saved();
   makeRoom();
-  if (storageSet(key, build(KEEP_WHEN_FULL))) return true;
+  if (storageSet(key, build(KEEP_WHEN_FULL))) return saved();
   if (!warned && onNotSaved) {
     warned = true;
     onNotSaved();

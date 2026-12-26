@@ -16,6 +16,13 @@ export const common = {
     kanji: 'Kanji',
     vocabulary: 'Vocabulário',
     vocabularyTraining: 'Treino Vocab',
+    /** The menu of the header that holds the three above, and what it says under each. */
+    practice: 'Treinos',
+    practiceAbout: {
+      kana: 'Hiragana e katakana',
+      kanji: 'Os primeiros, do N5 e do N4',
+      vocabulary: 'Palavras para ouvir e ler',
+    },
     exams: 'Simulados',
     guides: 'Guias',
     progress: 'Progresso',
@@ -23,6 +30,14 @@ export const common = {
     signIn: 'Entrar',
     myAccount: 'Minha conta',
     mainLabel: 'Navegação principal',
+    skip: 'Pular para o conteúdo',
+    /** Read after the area's name, on the tag that opens the family's menu: "Japonês, trocar de Pingo". */
+    switchArea: ', trocar de Pingo',
+    /** The flame at the end of the bar, which leads to the progress. Null: not known yet. */
+    streak: (streak: { days: number; today: boolean } | null) =>
+      !streak ? 'Seu progresso'
+      : streak.days === 0 ? 'Seu progresso: nenhum dia seguido ainda'
+      : `Seu progresso: ${streak.days} ${streak.days === 1 ? 'dia seguido' : 'dias seguidos'}${streak.today ? '' : ', hoje ainda sem treino'}`,
     /** The logo's link: "Pingo Japonês: página inicial". */
     logoLabel: (name: string) => `${name}: página inicial`,
     breadcrumbLabel: 'Você está aqui',
