@@ -1,0 +1,33 @@
+name: Family shell
+
+# The header, the tab bar and the list of the Pingo areas are a copy of what pingoestudos.com publishes
+# (artifacts/koto/scripts/family-shell.mjs). Once a day this says whether the copy is behind; it fails then, and
+# `pnpm --filter @workspace/koto run family:update` brings it up to date. It is apart from CI on purpose: a change in the
+# family must not hold back a pull request that has nothing to do with it.
+on:
+  schedule:
+    - cron: "40 9 * * *"
+  pull_request:
+    paths:
+      - 'artifacts/koto/src/family/**'
+      - 'artifacts/koto/public/pingo-head-96.webp'
+      - 'artifacts/koto/scripts/family-shell.mjs'
+      - '.github/workflows/family-shell.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: The copy is the one on the air
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node artifacts/koto/scripts/family-shell.mjs --check

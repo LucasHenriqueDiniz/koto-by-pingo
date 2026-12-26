@@ -565,21 +565,32 @@ export function getWeeklyActivity(): DailyActivity[] {
   return days;
 }
 
+export interface StudyStreak {
+  days: number;
+  /** Whether today is one of them already. */
+  today: boolean;
+}
+
 /**
  * Days in a row with some practice, whatever its kind, counting back from today; a day not studied
  * yet today does not break it, so it counts from yesterday then. Real data, like the weekly activity:
  * it does not depend on gamification.
  */
-export function getStudyStreak(): number {
-  const days = getStudyDays();
+export function getStreak(): StudyStreak {
+  const studied = getStudyDays();
   const day = new Date();
-  if (!days[dateKey(day)]) day.setDate(day.getDate() - 1);
-  let streak = 0;
-  while (days[dateKey(day)]) {
-    streak += 1;
+  const today = Boolean(studied[dateKey(day)]);
+  if (!today) day.setDate(day.getDate() - 1);
+  let days = 0;
+  while (studied[dateKey(day)]) {
+    days += 1;
     day.setDate(day.getDate() - 1);
   }
-  return streak;
+  return { days, today };
+}
+
+export function getStudyStreak(): number {
+  return getStreak().days;
 }
 
 export interface HeatmapDay {

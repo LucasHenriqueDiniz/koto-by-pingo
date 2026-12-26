@@ -1,7 +1,8 @@
 import { Link } from 'wouter';
 import { BrandLogo } from './BrandLogo';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import { APP_NAME, PINGO_FAMILY } from '@/constants/brand';
+import { APP_NAME } from '@/constants/brand';
+import { colourOf, OTHER_AREAS, THIS_AREA } from '@/family/family';
 import { LooseKana } from '@/components/notebook/HeaderScenes';
 import { Pose } from '@/components/ui/Pose';
 import { useStrings } from '../../contexts/LocaleContext';
@@ -48,9 +49,9 @@ export function Footer() {
       <div className="max-w-6xl mx-auto px-[var(--pg-gutter)] lg:px-10 pt-9 pb-10 lg:pt-14 lg:pb-12">
         <div className="grid gap-9 lg:grid-cols-[340px_1fr] lg:gap-20 items-start">
           {/* The label on the cover. */}
-          <div className="max-w-[340px] rounded-xl bg-[#fcfcfa] dark:bg-[#f4f1ea] px-5 pt-4 pb-4 text-[#17171b] [&_.text-pg-red-ink]:text-[#c01420]">
-            <Link href="/" aria-label={nav.logoLabel(APP_NAME)} className="inline-flex items-center min-h-11 rounded-lg focus-visible:outline-[#17171b]!">
-              <BrandLogo />
+          <div className="max-w-[340px] rounded-xl bg-[#fcfcfa] dark:bg-[#f4f1ea] px-5 pt-4 pb-4 text-[#17171b]">
+            <Link href="/" aria-label={nav.logoLabel(APP_NAME)} className="pg-logo [--shell-word:#e11d2a] focus-visible:outline-[#17171b]!" style={colourOf(THIS_AREA)}>
+              <BrandLogo tag />
             </Link>
             <p className="mt-2 border-t border-[#e6aaa8] pt-3 leading-snug">{footer.blurb}</p>
           </div>
@@ -85,10 +86,10 @@ export function Footer() {
             <nav aria-label={footer.familyHeading} data-testid="footer-family">
               <h2 className={headingClass}>{footer.familyHeading}</h2>
               <ul>
-                {PINGO_FAMILY.map(app => (
-                  <li key={app.href}>
-                    <a href={app.href} target="_blank" rel="noopener" className={linkClass}>
-                      {app.name}
+                {OTHER_AREAS.map(area => (
+                  <li key={area.key}>
+                    <a href={area.url} target="_blank" rel="noopener" className={linkClass}>
+                      Pingo {area.name}
                       <MaterialIcon name="open_in_new" size={16} />
                     </a>
                   </li>

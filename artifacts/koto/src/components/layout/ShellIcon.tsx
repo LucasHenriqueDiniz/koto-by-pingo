@@ -1,0 +1,73 @@
+import type { ReactNode } from 'react';
+
+/**
+ * The icons of the family's bars, drawn with the round strokes of pingoestudos.com (`site-icons.web.tsx` in the
+ * `concursos-app` repo), so the header and the tab bar are the same on every Pingo site. Inside the pages the icons are
+ * `<MaterialIcon>`.
+ */
+const PATHS = {
+  home: (
+    <>
+      <path d="M4 11.5 12 5l8 6.5" />
+      <path d="M6.5 10v8.5a1 1 0 0 0 1 1H10v-5h4v5h2.5a1 1 0 0 0 1-1V10" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v13H6.5A1.5 1.5 0 0 0 5 18.5z" />
+      <path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19" />
+      <path d="M9 8.5h6" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
+  chart: <path d="M5 19.5V11M10 19.5V5.5M15 19.5v-6M20 19.5V9" />,
+  user: (
+    <>
+      <circle cx="12" cy="8.5" r="3.75" />
+      <path d="M4.75 19.75a7.25 7.25 0 0 1 14.5 0" />
+    </>
+  ),
+  chevronRight: <path d="m10 6 6 6-6 6" />,
+  /** These two are this site's own: the path, and the settings. */
+  path: (
+    <>
+      <circle cx="6" cy="18" r="2.25" />
+      <circle cx="18" cy="6" r="2.25" />
+      <path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" />
+    </>
+  ),
+  gear: (
+    <>
+      <circle cx="12" cy="12" r="2.4" />
+      <circle cx="12" cy="12" r="6.1" />
+      <path d="M12 3.4v2.4M12 18.2v2.4M3.4 12h2.4M18.2 12h2.4M5.9 5.9l1.7 1.7M16.4 16.4l1.7 1.7M18.1 5.9l-1.7 1.7M7.6 16.4l-1.7 1.7" />
+    </>
+  ),
+} satisfies Record<string, ReactNode>;
+
+export type ShellIconName = keyof typeof PATHS;
+
+export function ShellIcon({ name, size }: { name: ShellIconName; size: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="pg-icon"
+      fill="none"
+      focusable="false"
+      height={size}
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2.4}
+      viewBox="0 0 24 24"
+      width={size}
+    >
+      {PATHS[name]}
+    </svg>
+  );
+}

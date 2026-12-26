@@ -12,7 +12,8 @@ Japanese word こと, _koto_, in learning content is another matter), and do not
 identifiers without a migration.
 
 - `artifacts/koto/` is the app: React 19 + Vite + TypeScript, prerendered to static HTML at build.
-- The product name and the links to the other Pingo apps are in `src/constants/brand.ts`.
+- The product name is in `src/constants/brand.ts`. The header, the tab bar and the list of the other Pingo apps are the
+  family's: `src/family/` is a copy, never edited here (`docs/claude/ecosystem.md`, "The shell").
 - `cloudflare/` is an optional backend (Workers + D1) that syncs progress to a signed-in account.
 - Progress lives in `localStorage`. Every drill works with no account and no backend; signing in
   (Clerk) only adds the sync.

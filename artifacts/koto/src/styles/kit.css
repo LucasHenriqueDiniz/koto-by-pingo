@@ -6,10 +6,20 @@
  */
 @font-face {
   font-family: 'Nunito';
-  font-weight: 900;
+  font-weight: 700 900;
   font-display: swap;
-  src: url(/fonts/nunito-black.woff2) format('woff2');
+  src: url(/fonts/nunito.woff2) format('woff2');
   unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D, U+2026;
+}
+
+/* Arial resized to Nunito's width, as on pingoestudos.com, so the swap to the web font moves nothing. */
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 99%;
+  ascent-override: 100%;
+  descent-override: 35%;
+  line-gap-override: 0%;
 }
 
 :root {

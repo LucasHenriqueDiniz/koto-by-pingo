@@ -1,10 +1,10 @@
 import { Link } from 'wouter';
 import { EditorialPage, EditorialSection } from '../components/ui/EditorialPage';
 import { usePageSEO } from '../hooks/usePageSEO';
-import { PINGO_FAMILY } from '@/constants/brand';
+import { OTHER_AREAS } from '@/family/family';
 import { usePlatform } from '../contexts/PlatformContext';
 
-const [ENEM, CNH] = PINGO_FAMILY;
+const urlOf = (key: string) => OTHER_AREAS.find(area => area.key === key)?.url;
 
 const TECHNOLOGY =
   'O Pingo Japonês é um aplicativo web desenvolvido com tecnologias modernas e funciona diretamente no ' +
@@ -39,8 +39,8 @@ export function AboutPage() {
         <p>
           O Pingo Japonês faz parte do <a href="https://pingoestudos.com/">Pingo</a>,
           uma família brasileira de apps de estudo gratuitos. Na mesma família estão
-          o <a href={ENEM.href}>{ENEM.name}</a>, com as provas anteriores
-          do ENEM, e o <a href={CNH.href}>{CNH.name}</a>, com as questões
+          o <a href={urlOf('enem')}>Pingo ENEM</a>, com as provas anteriores
+          do ENEM, e o <a href={urlOf('cnh')}>Pingo CNH</a>, com as questões
           oficiais da prova teórica da CNH. O mascote Pingo — um pinguim azul-marinho — é o símbolo da marca e aparece
           aqui como Pingo-sensei, guia dos estudos de japonês.
         </p>

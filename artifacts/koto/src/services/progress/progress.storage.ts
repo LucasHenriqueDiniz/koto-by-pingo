@@ -65,14 +65,29 @@ export function onProgressNotSaved(listener: () => void): () => void {
   };
 }
 
+const savedListeners = new Set<() => void>();
+
+/** Calls `listener` each time progress is stored in this tab. Returns the way to stop. */
+export function onProgressSaved(listener: () => void): () => void {
+  savedListeners.add(listener);
+  return () => {
+    savedListeners.delete(listener);
+  };
+}
+
+function saved(): true {
+  for (const listener of savedListeners) listener();
+  return true;
+}
+
 /**
  * Writes what `build` returns. When it does not fit, makes room and tries a smaller one; then it warns.
  * Says whether it was stored.
  */
 function save(key: string, build: (keep: Limits) => unknown): boolean {
-  if (storageSet(key, build(KEEP))) return true;
+  if (storageSet(key, build(KEEP))) return saved();
   makeRoom();
-  if (storageSet(key, build(KEEP_WHEN_FULL))) return true;
+  if (storageSet(key, build(KEEP_WHEN_FULL))) return saved();
   if (!warned && onNotSaved) {
     warned = true;
     onNotSaved();

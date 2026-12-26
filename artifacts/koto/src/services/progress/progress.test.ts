@@ -318,6 +318,18 @@ describe('study days', () => {
     expect(app.getStudyStreak()).toBe(2);
   });
 
+  it('tell the header when today starts to count', async () => {
+    const app = await open(new FakeStorage(week()));
+    expect(app.getStreak()).toEqual({ days: 2, today: false });
+    const seen: unknown[] = [];
+    const stop = app.onProgressSaved(() => seen.push(app.getStreak()));
+    app.recordKanaAttempt('h-ku', true);
+    expect(seen).toEqual([{ days: 3, today: true }]);
+    stop();
+    app.recordKanaAttempt('h-ku', true);
+    expect(seen).toHaveLength(1);
+  });
+
   it('are filled only once', async () => {
     const storage = new FakeStorage(week());
     for (let visit = 1; visit <= 3; visit++) {

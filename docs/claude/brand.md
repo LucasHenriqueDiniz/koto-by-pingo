@@ -4,16 +4,20 @@ How a page is drawn is in [art-standard.md](art-standard.md), which wins where t
 it yet follow the notebook described here.
 
 - **Name:** "Pingo Japonês", one of the Pingo apps (`pingoestudos.com`). It was "Koto" until 2026-12-13 (D12).
-  The name and the links to Pingo ENEM and Pingo CNH live in `src/constants/brand.ts`; a page title reads
+  The name lives in `src/constants/brand.ts` and the other Pingo apps in `src/family/`; a page title reads
   "<topic> · Pingo Japonês" (`utils/seo.ts`). The copyright line names "Pingo Estudos", as the family site does.
 - **Look:** a Japanese school notebook (December 2026): off-white paper, black ink, rose ruling and one red, the
   stamp's. Every kana sits in its square with a dotted cross and its reading in the margin; Pingo's stamp marks
   what is mastered, a folded red corner what is to review, and the footer is the notebook's red cover. Green is
   only for a right answer. Light by default; dark is a choice in the settings. Below 1024px the site behaves like
   an app (brand bar, tab bar, one column); from 1024px like a site (navigation on top, several columns, footer).
-- **Logo:** Pingo's head on the brand red, the red word "Pingo" in the family's Nunito (a 1 KB font with those five
-  letters) and "Japonês" in the notebook's hand (`<BrandLogo>`; `BRAND_WORD` and `BRAND_TAG` in
-  `constants/brand.ts`). `<BrandMark>` is the head alone. The words are text, so a rename touches no artwork.
+  The navigation is in the middle of the header, where the other areas have a column at the left: the scenes and the
+  notebook take the whole width of the screen, and a column would cut 270px from them.
+- **Bars and logo:** the header and the tab bar are the family's, the same to the pixel as on pingoestudos.com:
+  Nunito, white (dark in the dark theme), blue for where you are, and the area's tag. They are not drawn here
+  ([ecosystem.md](ecosystem.md), "The shell"). The logo (`<BrandLogo>`) is Pingo's head on this area's pink,
+  `#C9246F`, the red word "Pingo" and "Japonês" in the pink tag. Pink stays in the bars and the logo: the pages keep
+  their one red. `<BrandMark>` is the head on the brand red, as in the favicon.
 - **Colours:** in `src/index.css`: red `#E11D2A`, ink, paper, the ruling (`--pg-line-2`) and green. The family's
   other tones (sky, beak, grape) still exist as tokens, all of them ink here, so a page with an old `data-tone`
   brings no second colour in. Use the tokens, not the hex.
@@ -52,7 +56,7 @@ it yet follow the notebook described here.
 | `public/pingo-sit-{400,720}.webp` | Pingo awake on the front page and the home (`<LivePingo>`): the `laptop` pose with the laptop turned into a red notebook and no eyes, which the component draws. `pingo-jump-*` is the end of the same scene |
 | `public/pingo-{celebrate,crying,happy}-360.webp` | The family's small stickers (`constants/stickers.ts`, `<Sticker>`): `celebrate` after a right answer and a finished round, `crying` after a wrong one, `happy` beside "Dica do Pingo". Copied from `concursos-app`, `public/site/` |
 | `public/pingo-stamp.webp` | The red stamp of a mastered kana, a finished step and a day of practice (`<Stamp>`) |
-| `public/pingo-logo-96.webp` | The head in the logo of the top bar and the footer: the family header's own file (`concursos-app`, `public/site/pingo-icon-96.webp`), so the logo is the same as on pingoestudos.com |
+| `public/pingo-head-96.webp` | The head, cut out, in the logo and in each line of the family's menu, over the area's colour: a copy of the family's file (`scripts/family-shell.mjs`) |
 | `public/pingo-icon-128.webp` | The mark alone (`<BrandMark>`) on the About and sign-in pages, drawn for the favicon in PR #46 on the old red |
 | `public/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | The browser and home-screen icons |
 | `public/og-image.png` | The picture a shared link shows (1200 × 630, set in `index.html`) |
