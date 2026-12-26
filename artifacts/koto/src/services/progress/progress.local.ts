@@ -1,4 +1,4 @@
-import { storageGet, storageSet, storageClear } from '../../utils/storage';
+import { storageGet, storageSet } from '../../utils/storage';
 import { generateId } from '../../utils/scoring';
 import { dateKey } from '../review/leitner';
 import { countAnswered, tallyItems, type ItemTally } from './history';
@@ -9,6 +9,7 @@ import {
   VOCAB_LOG,
   addAttempt,
   ensureStudyDays,
+  eraseProgress,
   getLog,
   getSessions,
   getStudyDays,
@@ -736,7 +737,7 @@ export function hasStudied(): boolean {
 
 // ---------- RESET ----------
 export function resetAllProgress(): void {
-  storageClear();
+  eraseProgress();
 }
 
 // ---------- REMOTE SYNC ----------

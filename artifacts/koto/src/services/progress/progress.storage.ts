@@ -1,4 +1,4 @@
-import { storageGet, storageSet } from '../../utils/storage';
+import { storageClear, storageGet, storageSet } from '../../utils/storage';
 import { dateKey } from '../review/leitner';
 import { addToDay, attemptDays, collapseSessions, countAnswered, dayOf, foldAttempts, type AttemptLog } from './history';
 import type {
@@ -65,19 +65,29 @@ export function onProgressNotSaved(listener: () => void): () => void {
   };
 }
 
-const savedListeners = new Set<() => void>();
+type Change = 'saved' | 'erased';
+const changeListeners = new Set<(change: Change) => void>();
 
-/** Calls `listener` each time progress is stored in this tab. Returns the way to stop. */
-export function onProgressSaved(listener: () => void): () => void {
-  savedListeners.add(listener);
+/** Calls `listener` each time progress is stored or erased in this tab. Returns the way to stop. */
+export function onProgressChange(listener: (change: Change) => void): () => void {
+  changeListeners.add(listener);
   return () => {
-    savedListeners.delete(listener);
+    changeListeners.delete(listener);
   };
 }
 
+function tell(change: Change): void {
+  for (const listener of changeListeners) listener(change);
+}
+
 function saved(): true {
-  for (const listener of savedListeners) listener();
+  tell('saved');
   return true;
+}
+
+export function eraseProgress(): void {
+  storageClear();
+  tell('erased');
 }
 
 /**

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { getStreak, type StudyStreak } from '../services/progress/progress.local';
-import { onProgressSaved } from '../services/progress/progress.storage';
+import { onProgressChange } from '../services/progress/progress.storage';
 
 /**
- * The days in a row with some practice, kept up to date as the answers are saved. Null in the prerender, where there is
+ * The days in a row with some practice, kept up to date as the answers are saved and when the progress is
+ * erased. Null in the prerender, where there is
  * no browser to ask.
  */
 export function useStudyStreak(): StudyStreak | null {
@@ -16,13 +17,15 @@ export function useStudyStreak(): StudyStreak | null {
       if (mounted) setStreak(getStreak());
     };
     // Once today counts, another answer changes nothing. The update comes later because a page may save while it draws.
-    const stop = counted ? undefined : onProgressSaved(() => queueMicrotask(update));
+    const stop = onProgressChange(change => {
+      if (!counted || change === 'erased') queueMicrotask(update);
+    });
     // A tab left open since yesterday counts again when it is back.
     const onShow = () => document.visibilityState === 'visible' && update();
     document.addEventListener('visibilitychange', onShow);
     return () => {
       mounted = false;
-      stop?.();
+      stop();
       document.removeEventListener('visibilitychange', onShow);
     };
   }, [counted]);

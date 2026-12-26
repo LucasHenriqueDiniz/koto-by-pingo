@@ -7,12 +7,6 @@ name: Family shell
 on:
   schedule:
     - cron: "40 9 * * *"
-  pull_request:
-    paths:
-      - 'artifacts/koto/src/family/**'
-      - 'artifacts/koto/public/pingo-head-96.webp'
-      - 'artifacts/koto/scripts/family-shell.mjs'
-      - '.github/workflows/family-shell.yml'
   workflow_dispatch:
 
 permissions:

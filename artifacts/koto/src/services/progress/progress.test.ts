@@ -322,12 +322,14 @@ describe('study days', () => {
     const app = await open(new FakeStorage(week()));
     expect(app.getStreak()).toEqual({ days: 2, today: false });
     const seen: unknown[] = [];
-    const stop = app.onProgressSaved(() => seen.push(app.getStreak()));
+    const stop = app.onProgressChange(() => seen.push(app.getStreak()));
     app.recordKanaAttempt('h-ku', true);
     expect(seen).toEqual([{ days: 3, today: true }]);
+    app.resetAllProgress();
+    expect(seen.at(-1)).toEqual({ days: 0, today: false });
     stop();
     app.recordKanaAttempt('h-ku', true);
-    expect(seen).toHaveLength(1);
+    expect(seen).toHaveLength(2);
   });
 
   it('are filled only once', async () => {

@@ -22,16 +22,17 @@ const check = args.includes('--check');
 const from = args.includes('--from') ? args[args.indexOf('--from') + 1] : FAMILY;
 if (!from) throw new Error('--from needs a folder');
 
-/** What the family has now, or null when its site does not answer: that is no reason to fail a check. */
+/**
+ * What the family has now, or null when its site is down: that is no reason to fail a check. A file that is not at its
+ * address is one, or a move would leave the copy behind with nobody told.
+ */
 async function published(name) {
   if (!from.startsWith('https://')) return readFile(path.join(from, name));
-  try {
-    const response = await fetch(`${from}/${name}`, { signal: AbortSignal.timeout(20_000) });
-    if (response.ok && !response.headers.get('content-type')?.startsWith('text/html')) return Buffer.from(await response.arrayBuffer());
-    console.warn(`${from}/${name} answered ${response.status}`);
-  } catch (error) {
-    console.warn(`${from}/${name}: ${error.message}`);
-  }
+  const url = `${from}/${name}`;
+  const response = await fetch(url, { signal: AbortSignal.timeout(20_000) }).catch(error => ({ ok: false, status: 503, statusText: error.message }));
+  if (response.ok && !response.headers.get('content-type')?.startsWith('text/html')) return Buffer.from(await response.arrayBuffer());
+  if (response.status < 500) throw new Error(`${url} is not there: it answered ${response.status}`);
+  console.warn(`${url} answered ${response.status} ${response.statusText}`);
   return null;
 }
 
