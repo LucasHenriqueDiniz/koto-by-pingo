@@ -38,6 +38,12 @@ Writing progress:
 |-----|---------|
 | `app_settings` | `AppSettings`: theme, sounds, `voice` (who reads Japanese aloud: an id of `data/voices.ts`, or `'device'`; `null`, or an id no longer offered, is the first voice; read it through `services/voice/voiceChoice.ts`), romaji, daily goal, `autoCollapseSidebarInTraining` (kept in the format, unused since the side menu went away), `language` (`'auto' \| 'pt-BR' \| 'en'`), and the daily reminder: `dailyReminders` (on or off) and `dailyReminderTime` (`{ hour, minute }`, 19:00 until chosen). The default language is `'pt-BR'`, never `'auto'`: a crawler with an English device has to get the pt-BR page it indexes. The reminder is only offered in the Android app, and what is saved here is the wish: the alarm itself lives in Android, so `resetAllProgress()` callers cancel it too (`hooks/useStudyProgress.ts`). Android only, too: `adsAgeGroup` (`'under-18' \| 'adult' \| null`), the answer to the one age question, which only picks whether ads are personalised, and `adsAgeAsked`, so the question is put once |
 
+**The account's ads** (`services/plan/plan.local.ts`)
+
+| Key | Content |
+|-----|---------|
+| `ad_free` | `{ until, account }`, an ISO 8601 date and the id of the account it belongs to: until then this browser asks for no ad, because the account signed in here has none. Read by the script before the AdSense tag in `index.html` too. Goes when the person signs out or changes account. Never written while `VITE_PINGO_ACCOUNT_API_URL` is not set (`docs/deploy.md`) |
+
 **UI preferences** (`useLocalStorage`)
 
 | Key | Content |

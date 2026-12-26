@@ -2,6 +2,7 @@ import { Switch, Route, Redirect, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { AdFreeAccount } from './components/ads/AdFreeAccount';
 import { AppLayout } from './components/layout/AppLayout';
 import { HomePage } from './pages/HomePage';
 import { LetterPage, PathLevelPage, PathPage, PathStepPage, PlacementPage } from './pages/PathRoutes';
@@ -138,6 +139,7 @@ function App({ ssrPath }: AppProps = {}) {
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath} aroundNav={travel}>
             <Router />
           </WouterRouter>
+          <AdFreeAccount />
           <Toaster />
         </ActiveSessionProvider>
       </TooltipProvider>
