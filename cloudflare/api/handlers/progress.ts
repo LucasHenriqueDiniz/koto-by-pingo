@@ -66,7 +66,8 @@ export async function syncProgress(env: Env, userId: string, origin: string | nu
 
   // These are totals, not events, so two devices cannot be added up. The longer history wins;
   // otherwise a device that has just started would erase the other one's.
-  const wordProgress = (body.wordProgress ?? []).filter(word => after(state?.reset_at, word.lastSeen));
+  // Nor do they say how much of them is from before a reset, so after one that device has to update first.
+  const wordProgress = state?.reset_at ? [] : (body.wordProgress ?? []);
   for (const word of wordProgress) {
     statements.push(
       env.DB.prepare(

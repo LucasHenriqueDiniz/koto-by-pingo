@@ -149,7 +149,12 @@ test('the site of before still syncs, is seen by the new one, and does not bring
 
   await resetProgress(env, 'u1', null);
   const later = new Date(Date.now() + 1_000).toISOString();
-  await syncProgress(env, 'u1', null, { ...payload, kana: [...payload.kana!, { kanaId: 'h-u', correct: true, timestamp: later }] });
+  await syncProgress(env, 'u1', null, {
+    ...payload,
+    kana: [...payload.kana!, { kanaId: 'h-u', correct: true, timestamp: later }],
+    // Seen again after the reset, with the answers from before it still in the total.
+    wordProgress: [{ ...payload.wordProgress![0], lastSeen: later }],
+  });
   const second = await read();
   assert.deepEqual([second.kana.map((row: unknown[]) => row[0]), second.words, second.exams, second.sessions], [['h-u'], [], [], []]);
 });
