@@ -13,7 +13,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { PACKAGE, adb, byTestId, check, click, consoleMessages, install, open, screenshot as shoot, until } from './android-device.mjs';
+import { PACKAGE, adb, byTestId, check, click, consoleMessages, goOnline, install, open, screenshot as shoot, until } from './android-device.mjs';
 
 const [apk, outDir] = process.argv.slice(2);
 if (!apk || !outDir) throw new Error('usage: node scripts/android-ads.mjs <apk> <outDir>');
@@ -102,8 +102,7 @@ async function expect(page, route, wanted, what = route, prepare) {
 
 const activity = install(apk);
 adb('shell', 'pm', 'clear', PACKAGE);
-adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable');
-await until('the device to be online', () => !shell('dumpsys', 'connectivity').includes('Active default network: none'));
+await goOnline();
 adb('logcat', '-c');
 
 let page = await open(activity);
@@ -203,7 +202,9 @@ await sleep(1000);
 adb('shell', 'am', 'force-stop', PACKAGE);
 page = await open(activity);
 await sleep(8000);
-check('a second start shows no consent form', !consentButton());
+// Android sometimes kills `uiautomator dump` on a busy emulator (exit code 137): look again then.
+const { form } = await until('a look at the screen', () => ({ form: consentButton() }));
+check('a second start shows no consent form', !form);
 check('a second start does not ask the age again', (await page(`${byTestId('ads-age-question')} === null`)) === true);
 await expect(page, '/kana', true, '/kana, after a restart');
 screenshot('7-after-restart');

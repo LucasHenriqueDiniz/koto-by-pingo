@@ -43,6 +43,40 @@ export function check(what, ok, detail = '') {
   console.log(`ok  ${what} ${detail}`);
 }
 
+/** Asks a name server for Google's consent host, as the app would: true when the device got an address. */
+function resolvesNames() {
+  let answer;
+  try {
+    answer = adb('shell', 'ping -c 1 -W 1 fundingchoicesmessages.google.com 2>&1; true');
+  } catch {
+    return false;
+  }
+  return answer.startsWith('PING ');
+}
+
+const airplaneMode = state => adb('shell', 'cmd', 'connectivity', 'airplane-mode', state);
+
+export async function goOnline() {
+  airplaneMode('disable');
+  await until('the device to be online', resolvesNames, 120);
+}
+
+/**
+ * Takes the network away, and returns only once it is gone. "Active default network: none" does not
+ * say so: a device that has just started prints it before its first connection, and goes on to connect
+ * for some seconds with airplane mode already on. So the network has to be there first, and then stay
+ * away for a while.
+ */
+export async function goOffline() {
+  await goOnline();
+  airplaneMode('enable');
+  let misses = 0;
+  await until('the device to go offline', () => {
+    misses = resolvesNames() ? 0 : misses + 1;
+    return misses >= 8;
+  }, 90);
+}
+
 /** Installs the APK and returns its launcher entry, as "<package>/<activity class>". */
 export function install(apk) {
   adb('install', '-r', apk);
