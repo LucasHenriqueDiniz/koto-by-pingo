@@ -7,6 +7,7 @@ import { createAndroidAds, resolveBannerUnit, TEST_BANNER_UNIT } from './adapter
 import { createAndroidReminders } from './adapters/android/reminders';
 import { createAndroidSpeech } from './adapters/android/speech';
 import { withVoices } from './adapters/recorded/withVoices';
+import { travel } from './components/scene/travel';
 import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { restoreDailyReminder } from './services/reminders/dailyReminder';
@@ -34,8 +35,9 @@ const ads = createAndroidAds({
 const platform: Platform = {
   accounts: createAndroidAccounts(),
   ads,
-  // A tap on the reminder opens the kana trainer, the shortest way into a drill.
-  reminders: createAndroidReminders({ onOpen: () => navigate('/kana/treinar') }),
+  // A tap on the reminder opens the kana trainer, the shortest way into a drill. Through `travel`, as the
+  // router's own links go: a bare navigate keeps the scroll of the page the app was left on.
+  reminders: createAndroidReminders({ onOpen: () => travel(navigate, '/kana/treinar') }),
   speech: withVoices(createAndroidSpeech()),
   hasLanding: false,
 };

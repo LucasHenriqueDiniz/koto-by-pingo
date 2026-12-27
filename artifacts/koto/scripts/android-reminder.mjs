@@ -192,6 +192,7 @@ async function run() {
   const exact = await page(
     `window.Capacitor.nativePromise('LocalNotifications', 'getPending', {}).then(({ notifications }) => notifications.map(notification => notification.isExactNotification))`,
   );
+  // The emulator runs Android 16, where the app cannot set an exact alarm without asking.
   check('the plugin holds it as an inexact notification', exact.length === 1 && exact[0] === false);
   await screenshotSetting(page, 'reminder-2-on');
   shell('input', 'keyevent', 'HOME');
@@ -208,7 +209,12 @@ async function run() {
   await until(`the app to open ${TRAINER}`, async () => (await page('location.pathname')) === TRAINER);
   check(`tapping the reminder starts the app on ${TRAINER}`, true);
   await until('the reminder to leave the shade', () => !reminderShown());
-  alarms = pendingAlarms();
+  // The app's start sets the alarm again (restoreDailyReminder), and the plugin cancels the old one
+  // before it sets the new one: a look in between finds none.
+  alarms = await until('the next alarm to be set', () => {
+    const pending = pendingAlarms();
+    return pending.length === 1 && pending;
+  }, 15);
   check('the tapped reminder leaves the shade, and the next one is set', alarms.length === 1, `(${alarms[0]})`);
   await screenshotOfPage('reminder-4-trainer');
   check('started from the reminder, the app draws the trainer', true);
@@ -216,6 +222,8 @@ async function run() {
   // 3. The same with the app still open, behind the home screen.
   await goTo(page, SETTINGS, 'setting-reminder-time');
   target = await setReminderAhead(page, 1);
+  await page('window.scrollTo(0, document.documentElement.scrollHeight)');
+  check('the settings are left scrolled down', (await page('window.scrollY')) > 100);
   const openPid = appPid();
   shell('input', 'keyevent', 'HOME');
   await until('the app to leave the front', () => !onTop().includes(PACKAGE));
@@ -232,6 +240,7 @@ async function run() {
     true,
     keptRunning ? '(the same process, kept in the background)' : '(Android had ended the process: it started again)',
   );
+  check('the trainer opens at its top', (await page('window.scrollY')) === 0);
   await until('the reminder to leave the shade', () => !reminderShown());
   await screenshotOfPage('reminder-6-trainer-again');
   check('brought back by the reminder, the app draws the trainer', true);

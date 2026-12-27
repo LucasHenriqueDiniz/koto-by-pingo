@@ -30,7 +30,7 @@ pnpm run test                             # also in CI: the app's and the API's 
 ```
 
 There is no linter. A change is done when the app's `build` passes and, if it shows on screen, you have
-seen it in the browser. `pnpm run test` and CI run the tests, which need no network: the API's
+seen it: the site in the browser, the app on a phone with the `screens` skill. `pnpm run test` and CI run the tests, which need no network: the API's
 (`cloudflare/api/*.test.ts`, on Node's test runner) and the app's (`artifacts/koto/src/**/*.test.ts`, on
 Vitest), which cover how progress is stored and sent, not the screens. A change to a stored format needs
 a test with data in the old one (`src/test/progress-2026-12.json`). Changes to learning data have their

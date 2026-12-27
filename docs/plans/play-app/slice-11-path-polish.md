@@ -16,10 +16,10 @@ Asked for by the owner and measured in the screen audit of 2026-12-19. Paths are
 4. **The step page in the same frame as the others:** their header, and on a desktop the width and the side column they have (`pages/PathStepPage.tsx:62`).
 5. **One ending, not two.** The "done" panel repeats the quiz result, and leaves the next step's button below the fold (`PathStepPage.tsx:126`). The kana count stays in sight during practice (`:76`).
 6. **The placement test:** header and body lined up on a desktop (`pages/PlacementPage.tsx:297`), and the confirm button in reach on a phone (`:241`).
-7. **Small things found beside it:** りゃ spilling out of its tile (`components/kana/modes/WordBuilderMode.tsx:158`); the exam text that promises a time bar phones do not show (`strings/pt-BR/exams.ts:72`); "Clique" on a touch screen (`strings/pt-BR/kana.ts:68,88`, `kanji.ts:112,129`, `vocabulary.ts:120,140`).
+7. **Small things found beside it:** りゃ spilling out of its tile (`components/kana/modes/WordBuilderMode.tsx:158`); the exam text that promises a time bar phones do not show (`strings/pt-BR/exams.ts:72`); "Clique" on a touch screen (`strings/pt-BR/kana.ts:68,88`, `kanji.ts:112,129`, `vocabulary.ts:120,140`); on a Galaxy J6 on 2026-12-19, the band kept for the ad stayed empty for over a minute above the tab bar, with no ad (test build of 17/12; the reason was not looked for).
 
 **Tests**
 - The app's `build` passes. `/trilha#…` still scrolls to its level.
-- Seen at 390x844, 360x640 and 1440x900: the path with no progress, in the middle and finished; a kana step and a lesson step from start to end; the placement test to its result.
+- Seen on the phone with the `screens` skill, and at 1440x900 in the browser: the path with no progress, in the middle and finished; a kana step and a lesson step from start to end; the placement test to its result.
 
 **Done when** the list is done or crossed out with a reason, with before and after in the PR.
