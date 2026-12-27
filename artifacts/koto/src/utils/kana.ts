@@ -48,3 +48,9 @@ export function listeningOptions(current: KanaItem): KanaItem[] {
   const others = allKana.filter(k => k.script === current.script && kanaSound(k) !== kanaSound(current));
   return shuffle([current, ...pickDistinct(others, 3, kanaSound)]);
 }
+
+/** The romaji of the kana and of three others of its script, in random order, for the quick choice. No two are the same: じ and ぢ are both `ji`. */
+export function romajiOptions(current: KanaItem): string[] {
+  const others = allKana.filter(k => k.script === current.script && k.romaji !== current.romaji);
+  return shuffle([current, ...pickDistinct(others, 3, k => k.romaji)]).map(k => k.romaji);
+}
