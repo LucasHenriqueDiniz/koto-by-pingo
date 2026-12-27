@@ -76,9 +76,15 @@ function screenNodes() {
   });
 }
 
-/** Touches the first view on the screen that matches, as a finger would. */
+/** Touches the first view on the screen that matches, as a finger would, once it stands still: a dialog that is still opening misses the touch. */
 async function tap(what, matches) {
-  const node = await until(what, () => screenNodes().find(matches), 30);
+  let last;
+  const node = await until(what, () => {
+    const seen = screenNodes().find(matches);
+    const still = seen && last && seen.x === last.x && seen.y === last.y;
+    last = seen;
+    return still && seen;
+  }, 30);
   shell('input', 'tap', String(node.x), String(node.y));
 }
 
