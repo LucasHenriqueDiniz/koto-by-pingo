@@ -24,7 +24,7 @@ import { useActiveSession } from '../../contexts/ActiveSessionContext';
 import { useStrings } from '../../contexts/LocaleContext';
 import { getSettings, updateSettings, type AgeGroup } from '../../services/settings/settings.local';
 import type { Ads, AdSlotProps } from '../../ports/ads';
-import { createBanner } from './banner';
+import { RETRY_MS, createBanner } from './banner';
 import { createTurn } from './turn';
 
 /**
@@ -215,6 +215,8 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
   void AdMob.addListener(BannerAdPluginEvents.FailedToLoad, ({ code, message }) => {
     console.warn(`ad banner failed to load: ${code} ${message}`);
     banner.failed();
+    // For who stays on the same screen; any other screen asks by itself.
+    setTimeout(scheduleSync, RETRY_MS);
   });
 
   async function applyConsent(info: AdmobConsentInfo) {

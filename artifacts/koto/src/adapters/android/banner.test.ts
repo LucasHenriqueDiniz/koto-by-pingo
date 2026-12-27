@@ -1,5 +1,5 @@
 import type { BannerAdOptions } from '@capacitor-community/admob';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { RETRY_MS, createBanner } from './banner';
 
 /** The plugin as BannerExecutor.java behaves: an ad that fails takes its view away, and hiding with no view is refused. */
@@ -36,7 +36,6 @@ const fail = () => {
 };
 
 beforeEach(() => {
-  vi.spyOn(console, 'warn').mockImplementation(() => {});
   plugin = new FakePlugin();
   band = null;
   clock = 1_000;
@@ -95,6 +94,23 @@ describe('the ad banner', () => {
     await banner.sync(page);
     await banner.sync(drill);
     expect(band).toBe(null);
+  });
+
+  it('hides over a drill even a banner it was told had failed', async () => {
+    await banner.sync(page);
+    // The failure of the one before, told after a new one took its place.
+    banner.failed();
+    await banner.sync(drill);
+    expect([plugin.view, band]).toEqual(['hidden', null]);
+  });
+
+  it('takes the space for an ad that came, on the second try, before it was shown', async () => {
+    await banner.sync(page);
+    fail();
+    clock += RETRY_MS;
+    plugin.resumeBanner = async () => banner.loaded();
+    await banner.sync(page);
+    expect(band).toBe(60);
   });
 
   it('keeps the space under a dialog, without the ad', async () => {

@@ -238,6 +238,7 @@ try {
       check(`question ${asked + 1} of the placement test, in block ${blocks}, is alone and on the screen`, false, JSON.stringify(question));
     }
     asked += 1;
+    if (asked > 70) throw new Error('the placement test does not move on');
     if (blocks === 2 && asked === 12) screenshot('13-placement-block-2');
     await page(`scrollTo(0, 200); ${byTestId(`placement-option-${pick}`)}.click()`);
   }

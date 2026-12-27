@@ -27,17 +27,19 @@ export function createBanner(plugin: BannerPlugin, setBand: (heightDp: number | 
   /** The options of the banner the plugin holds, shown or hidden; null with none. */
   let held: string | null = null;
   let visible = false;
+  /** Whether one was ever asked for. */
+  let used = false;
   let height = MIN_BANNER_DP;
   let failedAt: number | null = null;
 
   async function hide() {
-    if (!visible) return;
+    if (!used) return;
     visible = false;
     try {
+      // Even when none should be there: a failure told late may be about a banner already replaced.
       await plugin.hideBanner();
-    } catch (error) {
+    } catch {
       // There is none to hide.
-      console.warn('the ad banner was already gone', error);
       held = null;
     }
   }
@@ -61,6 +63,7 @@ export function createBanner(plugin: BannerPlugin, setBand: (heightDp: number | 
       const key = JSON.stringify(options);
       if (key !== held) {
         held = key;
+        used = true;
         try {
           await plugin.showBanner(options);
         } catch (error) {
@@ -72,6 +75,8 @@ export function createBanner(plugin: BannerPlugin, setBand: (heightDp: number | 
       if (!visible && held !== null) await plugin.resumeBanner();
       // It may have failed meanwhile.
       visible = held !== null;
+      // The ad may have come before this line, on a second try that waited for it to take its space.
+      if (visible && failedAt === null) setBand(height);
     },
     resized(next: number) {
       if (!visible || next <= 0) return;
