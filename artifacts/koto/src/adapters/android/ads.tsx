@@ -85,6 +85,9 @@ const GAP_DP = 24;
 /** The anchored adaptive banner is 50 to 90 dp tall depending on the width; 60 on a common phone. */
 const MIN_BANNER_DP = 60;
 
+/** What Radix puts on the body while a dialog or a menu holds the page still (react-remove-scroll). */
+const MODAL_ATTRIBUTE = 'data-scroll-locked';
+
 interface AdsState {
   /** Consent is settled and the SDK started: ads may be requested. */
   ready: boolean;
@@ -155,6 +158,10 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
   const phoneLayout = window.matchMedia(PHONE_LAYOUT);
   phoneLayout.addEventListener('change', () => scheduleSync());
 
+  /** A dialog over the page (the writing board, a menu): the banner is a native view, and would sit on top of it. */
+  const isCovered = () => document.body.hasAttribute(MODAL_ATTRIBUTE);
+  new MutationObserver(scheduleSync).observe(document.body, { attributeFilter: [MODAL_ATTRIBUTE] });
+
   const bannerOptions = (): BannerAdOptions => ({
     adId: bannerUnit,
     adSize: BannerAdSize.ADAPTIVE_BANNER,
@@ -176,14 +183,22 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
     }
   }
 
+  async function hideBanner() {
+    if (!visible) return;
+    await AdMob.hideBanner();
+    visible = false;
+  }
+
   async function syncBanner() {
     // Held while the age question is open: the banner would sit over the dialog.
     if (!(state.ready && claims > 0 && getSettings().adsAgeAsked)) {
-      if (visible) {
-        await AdMob.hideBanner();
-        visible = false;
-      }
+      await hideBanner();
       setBand(null);
+      return;
+    }
+    // The band stays, so the page under the dialog does not move.
+    if (isCovered()) {
+      await hideBanner();
       return;
     }
     // The space first, at the height the ad will have, so the page does not jump when it arrives.

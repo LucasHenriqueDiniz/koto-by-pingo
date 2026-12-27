@@ -11,7 +11,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { app } from '../src/strings/pt-BR/app.ts';
+// The emulator is in English, and so is the app on its first start.
+import { app } from '../src/strings/en/app.ts';
 import { PACKAGE, adb, attach, byTestId, check, click, consoleErrors, install, onTop, open, screenshot as shoot, until } from './android-device.mjs';
 
 const [apk, outDir] = process.argv.slice(2);

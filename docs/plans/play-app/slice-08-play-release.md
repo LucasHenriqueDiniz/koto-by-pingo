@@ -1,5 +1,5 @@
 ---
-status: todo
+status: doing
 kanban: edbf2887-87be-4e8f-ade2-b79eeb27ccdd
 due_date: 2026-12-31
 ---
@@ -13,6 +13,9 @@ due_date: 2026-12-31
 - a release job that builds with the real AdMob ids from the Actions secrets `ADMOB_APP_ID` and `VITE_ADMOB_BANNER_UNIT` (slice 4, `docs/deploy.md`), and never hands them to a debug build;
 - the Data safety form saying the app uses the advertising ID: play-services-ads puts `com.google.android.gms.permission.AD_ID` in the APK;
 - a closed test, then production access.
+
+**Ready since 2026-12-27:** the kit in `store/` (texts, images, answers to the Console's forms) and the release job (slice
+10). Left for the owner: approve the two titles, create the app in the Console, make the upload key, find the testers.
 
 **Needs**
 - Slices 3–7.

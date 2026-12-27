@@ -11,7 +11,7 @@ import { travel } from './components/scene/travel';
 import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { restoreDailyReminder } from './services/reminders/dailyReminder';
-import { getSettings } from './services/settings/settings.local';
+import { followDeviceLanguage, getSettings } from './services/settings/settings.local';
 import { appCatalogues } from './strings/app';
 import { pickLocale } from './strings/locale';
 import type { Platform } from './ports/platform';
@@ -42,6 +42,8 @@ const platform: Platform = {
   hasLanding: false,
   isApp: true,
 };
+
+followDeviceLanguage();
 
 const deviceLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
 const initialLocale = pickLocale(getSettings().language, deviceLanguages);
