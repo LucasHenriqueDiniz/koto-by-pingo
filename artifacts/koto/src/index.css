@@ -881,6 +881,11 @@ html[data-ad-band] body::after {
   .nb-choice:hover { background: var(--pg-ice); }
   .nb-choice[aria-pressed='true'] { border-color: hsl(var(--foreground)); background: hsl(var(--foreground)); color: hsl(var(--background)); }
 
+  /* Two side by side on a small phone: "Flashcards" fits in one piece. */
+  @media (max-width: 389px) {
+    .nb-choice { gap: 0 7px; padding-inline: 9px; font-size: 15px; }
+  }
+
   @media (min-width: 640px) {
     .nb-choice > span:last-child { display: block; }
     .nb-choice[aria-pressed='true'] > span:last-child { color: inherit; }

@@ -500,6 +500,11 @@
     .k-page .pg-toc.pg-toc { top: calc(var(--app-header-h) + 30px); padding: 18px 10px 16px; }
     .lp-petals i { width: 24px; height: 20px; --far: 250px; }
   }
+  /* Three notes in the narrow half of a small computer: "Aprendendo" fits in one piece. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .k-numbers[data-count='3'] { gap: 14px; }
+    .k-numbers[data-count='3'] > div { padding-inline: 12px 8px !important; }
+  }
 }
 
 @keyframes lp-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.014, 0.984); } }
