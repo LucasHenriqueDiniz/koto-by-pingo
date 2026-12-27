@@ -56,6 +56,13 @@ describe('the step to go on with', () => {
     expect(app.nextStepIndex(STEPS, app.getPathStepStatuses(STEPS))).toBe(2);
   });
 
+  it('is still the first for a newcomer whose drill asked a few kana of a later step', async () => {
+    const app = await open();
+    const steps = STEPS.map(step => (step.id === 'hiragana-2' ? { ...step, kanaIds: ['h-sa', 'h-shi', 'h-su', 'h-se', 'h-so'] } : step));
+    for (const id of ['h-sa', 'h-su']) app.recordKanaAttempt(id, true, { mode: 'typing', group: 'basic' });
+    expect(app.nextStepIndex(steps, app.getPathStepStatuses(steps))).toBe(0);
+  });
+
   it('is none at the end of the path', async () => {
     const app = await open({ 'koto:path_progress': Object.fromEntries(STEPS.map(step => [step.id, { testedOut: true }])) });
     expect(app.nextStepIndex(STEPS, app.getPathStepStatuses(STEPS))).toBe(-1);

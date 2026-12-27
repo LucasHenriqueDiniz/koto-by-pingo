@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react';
 import { useStrings } from '../../contexts/LocaleContext';
+import { useKeyboardRoom } from '../../hooks/useKeyboardRoom';
 
 interface KanaInputProps {
   value: string;
@@ -19,6 +20,7 @@ export function KanaInput({
   className,
 }: KanaInputProps) {
   const ref = useRef<HTMLInputElement>(null);
+  useKeyboardRoom(ref);
   const defaultPlaceholder = useStrings().kana.input.placeholder;
 
   useEffect(() => {

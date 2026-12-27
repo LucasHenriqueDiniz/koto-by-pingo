@@ -19,6 +19,16 @@ const open = () => openApp(activity);
 
 const attempts = page => page(`(JSON.parse(localStorage.getItem('koto:kana_progress'))?.attempts ?? []).length`);
 
+const isKeyboardOpen = () => /mInputShown=true/.test(adb('shell', 'dumpsys', 'input_method'));
+
+/** A finger on it, where `click` is only the page's own event. */
+async function tap(id) {
+  adb('shell', 'uiautomator', 'dump', '/data/local/tmp/ui.xml');
+  const [, left, top] = adb('exec-out', 'cat', '/data/local/tmp/ui.xml').match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/).map(Number);
+  const [x, y] = await page(`(() => { const box = ${byTestId(id)}.getBoundingClientRect(); return [box.x + box.width / 2, box.y + box.height / 2].map(n => Math.round(n * devicePixelRatio)); })()`);
+  adb('shell', 'input', 'tap', String(left + x), String(top + y));
+}
+
 const activity = install(apk);
 adb('shell', 'pm', 'clear', PACKAGE);
 await goOffline();
@@ -106,6 +116,25 @@ adb('shell', 'input', 'keyevent', 'BACK');
 await until('the back button to close the dialog', () => page(`document.querySelector('[role="dialog"]') === null`));
 check('the back button closes a dialog and stays on the page', (await page('location.pathname')) === '/kanji/aprender');
 
+// With the keyboard open, the kana asked, the field and the button that checks it are all on what is left of the screen.
+adb('shell', 'settings', 'put', 'secure', 'show_ime_with_hard_keyboard', '1');
+await page(`localStorage.setItem('koto:kana_train_mode', '"typing"'); history.pushState(null, '', '/kana/treinar')`);
+await until('the field to type in', () => page(`${byTestId('kana-input')} !== null`));
+await sleep(1500);
+if (!isKeyboardOpen()) await tap('kana-input');
+await until('the keyboard', isKeyboardOpen, 20);
+await sleep(1500);
+screenshot('8-keyboard');
+const room = await page(`JSON.stringify({ height: innerHeight, bar: ${byTestId('session-bar')}.getBoundingClientRect().bottom, boxes: ['kana-character-display', 'kana-input', 'kana-submit-btn'].map(id => document.querySelector('[data-testid="' + id + '"]').getBoundingClientRect()).map(({ top, bottom }) => [top, bottom]) })`);
+const { height, bar, boxes: [asked, typed, checks] } = JSON.parse(room);
+check('with the keyboard open, the kana, the field and the button are on the screen', [asked, typed].every(([top, bottom]) => top >= bar && bottom <= checks[0]) && checks[1] <= height, room);
+adb('shell', 'input', 'text', 'zz');
+await tap('kana-submit-btn');
+await until('the answer to a real tap on the button, over the keyboard', () => page(`${byTestId('kana-next-btn')} !== null`), 10);
+check('the button over the keyboard takes the first tap', true);
+if (isKeyboardOpen()) adb('shell', 'input', 'keyevent', 'BACK');
+await until('the keyboard to close', () => !isKeyboardOpen(), 20);
+
 // The question before leaving a drill has Android's own words, in the phone's language (MainActivity.java).
 adb('shell', 'cmd', 'locale', 'set-app-locales', PACKAGE, '--locales', 'pt-BR');
 await sleep(2000);
@@ -113,7 +142,7 @@ await sleep(2000);
 page = await open();
 await page(`setTimeout(() => { window.answered = confirm('leave?'); }, 0); true`);
 await sleep(2000);
-screenshot('8-confirm');
+screenshot('9-confirm');
 adb('shell', 'uiautomator', 'dump', '/data/local/tmp/ui.xml');
 check('its buttons are in the language of the phone', /text="cancelar"/i.test(adb('exec-out', 'cat', '/data/local/tmp/ui.xml')));
 adb('shell', 'input', 'keyevent', 'BACK');
@@ -136,6 +165,6 @@ if (noVoice === null) {
   const said = await until('the no-voice hint', hint, 15);
   check('a lesson example speaks, or says why not', true, `(it said: ${said})`);
 }
-screenshot('9-lesson');
+screenshot('10-lesson');
 
 process.exit(0);
