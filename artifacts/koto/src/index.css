@@ -1575,16 +1575,16 @@ html[data-ad-band] body::after {
     }
 
     /* The same for a kana or a word on squared paper. */
-    @media (max-height: 700px) {
+    @media (max-height: 700px) and (max-width: 767.98px) {
       [data-focus] .nb-ask { gap: 14px; }
-      [data-focus] .nb-ask-sheet { --side: 132px; }
+      [data-focus] .nb-ask:where(:not([data-long])) .nb-ask-sheet { --side: 132px; }
       [data-focus] .nb-ask-band { min-height: 38px; padding-block: 2px; }
     }
 
     /* The phone's keyboard is open (hooks/useKeyboardRoom.ts): the question beside its field, and the buttons right over
        the keyboard, all in what is left of the screen. */
     html[data-keyboard] [data-focus] .pg-answer-bar { bottom: var(--keyboard-h, 0px); padding-block: 10px; }
-    html[data-keyboard] :is(.pg-answer-hint, .pg-qmain > :has(> .pg-qtitle), .pg-field > :not(input)) { display: none !important; }
+    html[data-keyboard] :is(.pg-answer-hint:not(:has(strong)), .pg-qmain > :has(> .pg-qtitle), .pg-field > :not(input)) { display: none !important; }
     html[data-keyboard] .pg-field input { font-size: 18px; }
     html[data-keyboard] .nb-ask .pg-options-legend { font-size: 16px; }
     html[data-keyboard] .pg-qlayout { padding-top: 10px; }
