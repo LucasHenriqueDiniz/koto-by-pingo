@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allKana } from '../data/kana';
-import { checkAnswer, listeningOptions, spellingsOf } from './kana';
+import { checkAnswer, listeningOptions, romajiOptions, spellingsOf } from './kana';
 
 const kana = (character: string) => allKana.find(k => k.character === character)!;
 
@@ -35,6 +35,19 @@ describe('the options of the listening mode', () => {
   it('can still show を and ぢ', () => {
     expect(listeningOptions(kana('を')).map(k => k.character)).toContain('を');
     expect(listeningOptions(kana('ぢ')).map(k => k.character)).toContain('ぢ');
+  });
+});
+
+describe('the options of the quick choice', () => {
+  it('are four different romaji, with the answer among them', () => {
+    const wrong: string[] = [];
+    for (const current of allKana) {
+      for (let round = 0; round < 200; round++) {
+        const options = romajiOptions(current);
+        if (options.length !== 4 || new Set(options).size !== 4 || !options.includes(current.romaji)) wrong.push(`${current.character}: ${options}`);
+      }
+    }
+    expect(wrong).toEqual([]);
   });
 });
 

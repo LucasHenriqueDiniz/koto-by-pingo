@@ -1,7 +1,6 @@
 import { useState, useCallback, useMemo } from 'react';
 import type { KanaItem } from '../../../types/kana';
-import { allKana } from '../../../data/kana';
-import { shuffle } from '../../../utils/scoring';
+import { romajiOptions } from '../../../utils/kana';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { useKanaQueue } from '../../../hooks/useKanaQueue';
 import { Ask } from '../../practice/Ask';
@@ -21,12 +20,7 @@ export function MultipleChoiceMode({ items }: MultipleChoiceModeProps) {
   const t = strings.kana;
   const p = strings.practice;
 
-  const options = useMemo(() => {
-    if (!current) return [];
-    const pool = allKana.filter(k => k.script === current.script && k.romaji !== current.romaji);
-    const distractors = shuffle(pool).slice(0, 3).map(k => k.romaji);
-    return shuffle([current.romaji, ...distractors]);
-  }, [current]);
+  const options = useMemo(() => (current ? romajiOptions(current) : []), [current]);
 
   const handleSelect = useCallback((romaji: string) => {
     if (!current || selected) return;
