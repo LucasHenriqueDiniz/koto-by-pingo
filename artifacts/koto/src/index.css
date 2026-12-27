@@ -1402,6 +1402,10 @@ html[data-ad-band] body::after {
     [data-compact] > .pg-option { gap: 9px; padding-inline: 10px; }
     [data-compact] > .pg-option .pg-option-status { position: absolute; top: -9px; right: -7px; width: 26px; height: 26px; }
   }
+  /* The same beside the square of a question, where two columns leave about 90px next to the tick ("substantivo"). */
+  @media (min-width: 1280px) {
+    .nb-ask:not([data-long]) .pg-option:not([data-variant]) .pg-option-status { position: absolute; top: -9px; right: -7px; width: 26px; height: 26px; }
+  }
   @media (max-width: 389px) {
     [data-compact] > .pg-option .pg-option-body { font-size: 20px !important; }
   }
