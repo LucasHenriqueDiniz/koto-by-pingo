@@ -1238,6 +1238,7 @@ html[data-ad-band] body::after {
     .nb-ask:not([data-long], [data-draw]) { gap: 26px; }
     .nb-ask:not([data-long], [data-draw], [data-card]) { grid-template-columns: 208px minmax(0, 1fr); }
     .nb-ask:not([data-long], [data-draw], [data-card]) .nb-ask-sheet { --side: 204px; }
+    .nb-ask[data-card]:not([data-long]) .nb-ask-sheet[data-count='2'] { --side: 124px; }
     .nb-ask:not([data-long], [data-draw]) .pg-options > .grid:not(:has([data-variant='tile'])) { grid-template-columns: minmax(0, 1fr) !important; }
   }
 
