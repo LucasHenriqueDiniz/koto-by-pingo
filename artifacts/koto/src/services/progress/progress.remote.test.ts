@@ -42,8 +42,7 @@ function accountServer() {
 type Server = ReturnType<typeof accountServer>;
 
 /** A browser of its own, with its own clock. */
-async function device(server: Server, { content = {}, clock = 0, user = 'u' as string | null }: { content?: Record<string, unknown>; clock?: number; user?: string | null } = {}) {
-  const storage = new FakeStorage(content);
+async function device(server: Server, { content = {}, clock = 0, user = 'u' as string | null, storage = new FakeStorage(content) }: { content?: Record<string, unknown>; clock?: number; user?: string | null; storage?: FakeStorage } = {}) {
   vi.resetModules();
   vi.stubGlobal('localStorage', storage);
   const app = {
@@ -325,6 +324,23 @@ describe('erased progress', () => {
     expect(server.db.prepare('SELECT COUNT(*) AS n FROM kana_attempts').get()!.n).toBe(0);
   });
 
+  it('in one tab is not undone by another that was open', async () => {
+    const server = accountServer();
+    const tab = await device(server, { content: weekOfPractice });
+    await tab.sync();
+    const other = await device(server, { storage: tab.storage });
+    server.now += DAY;
+    other.use().resetAllProgress();
+    // The account erases it, and the internet goes before the tab reads it again.
+    server.answer = request => (request.startsWith('GET') ? 'offline' : 'ok');
+    expect(await other.sync({})).toBe('error');
+    server.answer = () => 'ok';
+    tab.use().recordKanaAttempt('h-new', true);
+    expect(await tab.sync({})).toBe('saved');
+    expect(tab.progress().kana.attempts.map(a => a.kanaId)).toEqual(['h-new']);
+    expect(server.db.prepare('SELECT COUNT(*) AS n FROM kana_attempts').get()!.n).toBe(1);
+  });
+
   it('signed out is only of this device', async () => {
     const server = accountServer();
     const phone = await device(server, { content: weekOfPractice });
@@ -361,6 +377,33 @@ describe('whose progress it is', () => {
     expect(server.requests).toEqual([]);
     expect(await shared.sync({ check: true, join: true })).toBe('saved');
     expect(await shared.sync()).toBe('saved');
+  });
+
+  it("one person's yes is not the next one's", async () => {
+    const server = accountServer();
+    const shared = await device(server, { content: weekOfPractice, user: 'first' });
+    await shared.sync();
+    server.db.exec('DELETE FROM kana_attempts');
+    server.before = async () => {
+      server.before = undefined;
+      // The first presses the button and signs out while a request is still out.
+      void shared.use().syncProgress({ check: true, join: true });
+      shared.signIn('second');
+      void shared.use().syncProgress({ check: true });
+    };
+    expect(await shared.sync()).toBe('someone-elses');
+    expect(server.db.prepare('SELECT COUNT(*) AS n FROM kana_attempts').get()!.n).toBe(0);
+  });
+
+  it("is never sent with another person's session", async () => {
+    const server = accountServer();
+    const phone = await device(server, { content: weekOfPractice });
+    const token = (sub: string) => `h.${btoa(JSON.stringify({ sub }))}.s`;
+    phone.use().setAccount({ userId: 'u', getToken: async () => token('other') });
+    expect(await phone.sync()).toBe('error');
+    expect(server.requests).toEqual([]);
+    phone.use().setAccount({ userId: 'u', getToken: async () => token('u') });
+    expect(await phone.sync()).toBe('saved');
   });
 
   it('sent by the button of before counts as of that account', async () => {

@@ -247,7 +247,7 @@ export function getStudyDays(): Record<string, number> {
 /** `koto:account_sync`: the account this browser's progress belongs to, and where the two were last equal. */
 export interface AccountLink {
   userId: string;
-  /** The account's revision this device last read or wrote. */
+  /** The account's revision this device last read or wrote; -1 when it has to read again. */
   revision: number;
   /** The resets this device already knows of, as the account dates them. */
   resets: Partial<Record<ResetScope, string | null>>;

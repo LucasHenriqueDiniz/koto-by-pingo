@@ -75,10 +75,23 @@ function setStatus(state: SyncStatus['state']): void {
  * account this device is linked to.
  */
 export function setAccount(next: { userId: string; getToken: GetToken } | null, checking = false): void {
-  if (next?.userId !== account?.userId) known = null;
-  account = next;
+  if (next?.userId !== account?.userId) {
+    known = null;
+    // What the last person asked for, `join` above all, is not the next one's wish.
+    queued = null;
+  }
+  account = next && { userId: next.userId, getToken: () => tokenOf(next) };
   setSignedInUser(next?.userId ?? (checking ? getAccountLink()?.userId ?? null : null));
   if (!next) setStatus('idle');
+}
+
+/** The session's token, or null when it is already somebody else's: Clerk may change the session before the page hears of it. */
+async function tokenOf({ userId, getToken }: { userId: string; getToken: GetToken }): Promise<string | null> {
+  const token = await getToken();
+  const payload = token?.split('.')[1];
+  if (!payload) return token;
+  const { sub } = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) as { sub?: string };
+  return sub === userId ? token : null;
 }
 
 /**
@@ -182,7 +195,8 @@ async function sendResets(userId: string, getToken: GetToken): Promise<void> {
     // This device already did it: what it has now is from after.
     const link = getAccountLink();
     const mine = link?.userId === userId ? link : null;
-    setAccountLink({ userId, revision: mine?.revision ?? 0, resets: { ...mine?.resets, [reset.scope]: resetAt }, print: null });
+    // No revision: another tab must not go on from what it saw before the reset.
+    setAccountLink({ userId, revision: -1, resets: { ...mine?.resets, [reset.scope]: resetAt }, print: null });
     removePendingReset(reset);
   }
 }
