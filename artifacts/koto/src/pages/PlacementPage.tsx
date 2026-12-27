@@ -120,7 +120,7 @@ function BlockRun({
           <>
             <div key={question.id} className="pg-statement grid gap-2">
               <p className="font-bold">{question.prompt[locale]}</p>
-              {question.japanese && <p lang="ja" className="font-japanese text-3xl"><Japanese text={question.japanese} /></p>}
+              {question.japanese && <p lang="ja" className="font-japanese text-3xl max-lg:[@media(max-height:800px)]:text-[22px] max-lg:[@media(max-height:800px)]:leading-[1.4]"><Japanese text={question.japanese} /></p>}
             </div>
             {choices(strings.path.quiz.pick)}
           </>

@@ -45,7 +45,9 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
     skip();
   }, [skip]);
 
-  const outcome = feedback === 'idle' ? null : feedback;
+  const isSkipped = feedback === 'skipped';
+  // "I don't know" is no mistake: the answer comes with neither the red nor the green.
+  const outcome = feedback === 'correct' || feedback === 'wrong' ? feedback : null;
   const title = useFeedbackTitle(outcome, sessionTotal);
 
   if (!current) {
@@ -56,7 +58,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
     <div className="grid gap-[18px]">
       <Ask
         text={current.character}
-        note={showRomajiHint ? current.romaji : undefined}
+        note={showRomajiHint || isSkipped ? current.romaji : undefined}
         answer={current.romaji}
         outcome={outcome}
         data-testid="kana-character-display"
@@ -81,11 +83,11 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
 
       <AnswerBar
         outcome={outcome}
-        hint={t.typing.hint}
+        hint={isSkipped ? <strong className="text-foreground">{t.typing.readAs(current.romaji)}</strong> : t.typing.hint}
         title={title}
         message={outcome === 'wrong' ? p.answerWas(current.romaji) : p.correctMessage}
       >
-        {outcome ? (
+        {feedback !== 'idle' ? (
           <NextButton outcome={outcome} onClick={handleNext} data-testid="kana-next-btn" />
         ) : (
           <>

@@ -36,7 +36,7 @@ export const kana = {
     onlyWeak: 'Apenas problemáticos',
   },
   input: {
-    placeholder: 'Digite o romaji...',
+    placeholder: 'Romaji',
   },
   canvas: {
     clear: 'Limpar',
@@ -111,6 +111,8 @@ export const kana = {
     /** Precedes the romaji shown as a hint. */
     reading: 'Leitura: ',
     dontKnow: 'Não sei',
+    /** The answer, after "Não sei". */
+    readAs: (romaji: string) => `Lê-se “${romaji}”.`,
     hint: 'Digite a leitura e confira.',
   },
   wordBuilder: {

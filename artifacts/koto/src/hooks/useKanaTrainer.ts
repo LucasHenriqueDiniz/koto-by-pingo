@@ -4,7 +4,8 @@ import { checkAnswer } from '../utils/kana';
 import { recordKanaAttempt } from '../services/progress/progress.local';
 import { useKanaQueue } from './useKanaQueue';
 
-type FeedbackState = 'idle' | 'correct' | 'wrong';
+/** `skipped`: "I don't know", with the answer on the screen until the next one. */
+type FeedbackState = 'idle' | 'correct' | 'wrong' | 'skipped';
 
 /** Typing mode: shows the kana, the user types the romaji. */
 export function useKanaTrainer(items: KanaItem[]) {
@@ -31,9 +32,8 @@ export function useKanaTrainer(items: KanaItem[]) {
       recordKanaAttempt(current.id, false, { mode: 'typing', skipped: true, group: current.group });
     }
     registerSkip();
-    setFeedback('idle');
-    queueNext();
-  }, [current, registerSkip, queueNext]);
+    setFeedback('skipped');
+  }, [current, registerSkip]);
 
   const resetQueue = useCallback((newItems: KanaItem[]) => {
     setFeedback('idle');

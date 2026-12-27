@@ -1279,6 +1279,8 @@ html[data-ad-band] body::after {
     line-height: 1.3;
   }
 
+  .pg-options-range { display: none; margin-left: auto; color: hsl(var(--text-secondary)); font-size: 15px; font-weight: 500; }
+
   .pg-keys-hint {
     display: none;
     color: hsl(var(--muted-foreground));
@@ -1556,6 +1558,28 @@ html[data-ad-band] body::after {
     }
 
     [data-focus] .pg-qlayout { padding-bottom: 220px; }
+
+    /* A question with written options (the placement test, an exam): with less screen, the head on one line and everything
+       closer, so that the options are not cut right at the bar, as if there were no more of them. */
+    @media (max-height: 800px) {
+      [data-focus] .pg-qmain:has(.pg-statement) { gap: 10px; }
+      [data-focus] .pg-qmain:has(.pg-statement) .pg-qtitle { font-size: 19px; }
+      [data-focus] .pg-qmain:has(.pg-statement) .pg-qtitle-topic { margin-top: 2px; font-size: 15px; }
+      [data-focus] .pg-qmain .pg-statement { padding-block: 8px 10px; line-height: 1.45; }
+      [data-focus] .pg-qmain:has(.pg-statement) .pg-options { gap: 8px; }
+      [data-focus] .pg-qmain:has(.pg-statement) .pg-options-range { display: inline; }
+      [data-focus] .pg-qmain:has(.pg-statement) .pg-option { min-height: 50px; padding-block: 5px; margin-bottom: 3px; }
+      [data-focus] .pg-qlayout:has(.pg-statement) { padding-top: 12px; }
+      [data-focus] .pg-qmain:has(.pg-statement) .pg-answer-hint { display: none; }
+      [data-focus] .pg-qmain:has(.pg-statement) .pg-answer-bar:not([data-state]) { padding-block: 10px calc(10px + var(--app-answer-safe, 0px)); }
+    }
+
+    /* The same for a kana or a word on squared paper. */
+    @media (max-height: 700px) {
+      [data-focus] .nb-ask { gap: 14px; }
+      [data-focus] .nb-ask-sheet { --side: 132px; }
+      [data-focus] .nb-ask-band { min-height: 38px; padding-block: 2px; }
+    }
 
     /* The phone's keyboard is open (hooks/useKeyboardRoom.ts): the question beside its field, and the buttons right over
        the keyboard, all in what is left of the screen. */
