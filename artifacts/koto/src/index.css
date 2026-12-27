@@ -1397,6 +1397,15 @@ html[data-ad-band] body::after {
     height: 24px;
   }
 
+  /* Short answers two by two on a phone: the tick goes to the corner, or a word of three letters is cut to fit it. */
+  @media (max-width: 479px) {
+    [data-compact] > .pg-option { gap: 9px; padding-inline: 10px; }
+    [data-compact] > .pg-option .pg-option-status { position: absolute; top: -9px; right: -7px; width: 26px; height: 26px; }
+  }
+  @media (max-width: 389px) {
+    [data-compact] > .pg-option .pg-option-body { font-size: 20px !important; }
+  }
+
   /* A half of a pair to match: centred, no key. A matched pair stays, quieter, with a dot of its colour. */
   .pg-option[data-variant='pair'] {
     justify-content: center;

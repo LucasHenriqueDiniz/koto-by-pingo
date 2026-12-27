@@ -91,7 +91,7 @@ export function ChoiceList({
           </span>
         )}
       </p>
-      <div className={`grid gap-x-3 gap-y-2 ${grid}`}>
+      <div className={`grid gap-x-3 gap-y-2 ${grid}`} data-compact={(compact && variant !== 'tile') || undefined}>
         {choices.map((choice, i) => {
           const mark = markOf(choice.id, selectedId, correctId);
           return (
