@@ -161,6 +161,7 @@ function StudyFrame({
 function ShowCards({ title, items, onDone, onQuit }: { title: string; items: StudyItem[]; onDone: () => void; onQuit: () => void }) {
   const t = useStrings().jlpt.study;
   const [index, setIndex] = useState(0);
+  useTopOf(index);
   const last = index + 1 === items.length;
   return (
     <StudyFrame title={title} topic={t.showTitle} progress={{ current: index + 1, total: items.length }} onQuit={onQuit}>
@@ -210,6 +211,7 @@ function QuizRound({
   const p = strings.practice;
   const [queue, setQueue] = useState<StudyItem[]>(() => shuffle(items));
   const [index, setIndex] = useState(0);
+  useTopOf(index);
   const [selected, setSelected] = useState<string | null>(null);
   const [answered, setAnswered] = useState<ReadonlySet<string>>(() => new Set());
   const [right, setRight] = useState(0);

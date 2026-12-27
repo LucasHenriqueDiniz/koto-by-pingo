@@ -186,31 +186,35 @@ screenshot('10-lesson');
 
 // The placement test on a small phone, 360x740: its button is on the first screen, and every question opens at its top,
 // wherever the page before it was scrolled to.
-adb('shell', 'wm', 'size', '1080x2220');
-adb('shell', 'wm', 'density', '480');
-await sleep(2000);
-page = await open();
-await page(`history.pushState(null, '', '/trilha/nivelamento')`);
-await until('the placement test', () => page(`${byTestId('placement-start')} !== null`));
-await sleep(1500);
-screenshot('11-placement');
-const start = JSON.parse(await page(`JSON.stringify({ width: innerWidth, bottom: ${byTestId('placement-start')}.getBoundingClientRect().bottom, bar: document.querySelector('.pg-tabbar').getBoundingClientRect().top })`));
-check('the button that starts the placement test is on the first screen of a small phone', start.width === 360 && start.bottom <= start.bar, JSON.stringify(start));
-/** Scrolls down, taps, and says where the question that comes up is. */
-const questionAfter = async id => {
-  await page('scrollTo(0, 300)');
-  await sleep(300);
-  const from = await page('scrollY');
-  await click(page, id);
-  await sleep(1000);
-  return { from, ...JSON.parse(await page(`JSON.stringify({ top: document.querySelector('.nb-ask-sheet').getBoundingClientRect().top, bottom: document.querySelector('.nb-ask-sheet').getBoundingClientRect().bottom, bar: ${byTestId('session-bar')}.getBoundingClientRect().bottom, height: innerHeight })`)) };
-};
-for (const [what, id] of [['first', 'placement-start'], ['second', 'placement-dont-know']]) {
-  const asked = await questionAfter(id);
-  screenshot(`12-placement-${what}`);
-  check(`the kana of the ${what} question is on the screen`, asked.from > 0 && asked.top >= asked.bar && asked.bottom <= asked.height, JSON.stringify(asked));
+try {
+  adb('shell', 'wm', 'size', '1080x2220');
+  adb('shell', 'wm', 'density', '480');
+  await sleep(2000);
+  page = await open();
+  await page(`history.pushState(null, '', '/trilha/nivelamento')`);
+  await until('the placement test', () => page(`${byTestId('placement-start')} !== null`));
+  await page('scrollTo(0, 0)');
+  await sleep(1500);
+  screenshot('11-placement');
+  const start = JSON.parse(await page(`JSON.stringify({ width: innerWidth, bottom: ${byTestId('placement-start')}.getBoundingClientRect().bottom, bar: document.querySelector('.pg-tabbar').getBoundingClientRect().top })`));
+  check('the button that starts the placement test is on the first screen of a small phone', start.width === 360 && start.bottom <= start.bar, JSON.stringify(start));
+  /** Scrolls down, taps, and says where the question that comes up is. */
+  const questionAfter = async id => {
+    await page('scrollTo(0, 300)');
+    await sleep(300);
+    const from = await page('scrollY');
+    await click(page, id);
+    await sleep(1000);
+    return { from, ...JSON.parse(await page(`JSON.stringify({ top: document.querySelector('.nb-ask-sheet').getBoundingClientRect().top, bottom: document.querySelector('.nb-ask-sheet').getBoundingClientRect().bottom, bar: ${byTestId('session-bar')}.getBoundingClientRect().bottom, height: innerHeight })`)) };
+  };
+  for (const [what, id] of [['first', 'placement-start'], ['second', 'placement-dont-know']]) {
+    const asked = await questionAfter(id);
+    screenshot(`12-placement-${what}`);
+    check(`the kana of the ${what} question is on the screen`, asked.from > 0 && asked.top >= asked.bar && asked.bottom <= asked.height, JSON.stringify(asked));
+  }
+} finally {
+  adb('shell', 'wm', 'size', 'reset');
+  adb('shell', 'wm', 'density', 'reset');
 }
-adb('shell', 'wm', 'size', 'reset');
-adb('shell', 'wm', 'density', 'reset');
 
 process.exit(0);
