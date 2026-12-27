@@ -109,6 +109,8 @@ check('the back button closes a dialog and stays on the page', (await page('loca
 // The question before leaving a drill has Android's own words, in the phone's language (MainActivity.java).
 adb('shell', 'cmd', 'locale', 'set-app-locales', PACKAGE, '--locales', 'pt-BR');
 await sleep(2000);
+// Android restarts the app for it.
+page = await open();
 await page(`setTimeout(() => { window.answered = confirm('leave?'); }, 0); true`);
 await sleep(2000);
 screenshot('8-confirm');
