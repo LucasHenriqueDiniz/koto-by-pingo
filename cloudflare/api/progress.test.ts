@@ -1,22 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
 import { syncProgress } from './handlers/progress.ts';
 import { syncPayloadSchema } from './schemas.ts';
-import type { Env } from './types.ts';
+import { testDatabase } from './testing/database.ts';
 
-/** D1 is SQLite: this is the part of it `syncProgress` uses, over the real migrations. */
 function database() {
-  const db = new DatabaseSync(':memory:');
-  const migrations = new URL('../migrations/', import.meta.url);
-  for (const file of readdirSync(migrations).sort()) db.exec(readFileSync(new URL(file, migrations), 'utf8'));
+  const { db, env } = testDatabase(fileURLToPath(new URL('../migrations', import.meta.url)));
   db.exec("INSERT INTO users (id, display_name) VALUES ('u1', 'Test')");
-  const DB = {
-    prepare: (sql: string) => ({ bind: (...values: (string | number | null)[]) => () => db.prepare(sql).run(...values) }),
-    batch: async (statements: (() => void)[]) => statements.forEach(run => run()),
-  };
-  return { db, env: { DB } as unknown as Env };
+  return { db, env };
 }
 
 test('a session sent again while it grew keeps its longest version', async () => {

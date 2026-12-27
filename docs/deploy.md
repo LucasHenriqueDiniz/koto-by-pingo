@@ -145,7 +145,9 @@ emulator is one already. Logcat prints a phone's hashed id when UMP is asked.
 ## Bindings and secrets
 
 `DB` binds the `koto_by_pingo` D1 database, declared in the config with its id.
-Both migrations are already recorded in `d1_migrations`; the nine tables exist.
+Migrations are applied by hand (`npx wrangler d1 migrations apply koto_by_pingo --remote`, from
+`cloudflare/`), before the merge that needs them: they only add, so the Worker on the air keeps working.
+Write down the way back first: `npx wrangler d1 time-travel info koto_by_pingo`.
 
 No Clerk secret is needed in production. `cloudflare/api/auth.ts` verifies each
 session token against the public JWKS of the Pingo instance, picking the key by
