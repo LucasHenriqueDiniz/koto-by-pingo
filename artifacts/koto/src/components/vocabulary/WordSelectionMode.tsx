@@ -57,6 +57,9 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
 
   const outcome = selected === null ? null : selected === current.romaji ? 'correct' : 'wrong';
 
+  // "konnichiwa" does not fit in half a phone: with a long one, the readings go one under the other.
+  const hasLongReading = options.some(option => option.length > 6);
+
   return (
     <div className="grid gap-[18px]">
       <Ask
@@ -74,7 +77,8 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
           correctId={current.romaji}
           onPick={handleSelect}
           bodyClassName="font-hand text-[22px]"
-          compact
+          compact={!hasLongReading}
+          columns={hasLongReading ? 1 : 2}
         />
       </Ask>
 

@@ -881,12 +881,18 @@ html[data-ad-band] body::after {
   .nb-choice:hover { background: var(--pg-ice); }
   .nb-choice[aria-pressed='true'] { border-color: hsl(var(--foreground)); background: hsl(var(--foreground)); color: hsl(var(--background)); }
 
+  /* Two side by side on a small phone: "Flashcards" fits in one piece. */
+  @media (max-width: 389px) {
+    .nb-choice { gap: 0 7px; padding-inline: 9px; font-size: 15px; }
+  }
+
   @media (min-width: 640px) {
     .nb-choice > span:last-child { display: block; }
     .nb-choice[aria-pressed='true'] > span:last-child { color: inherit; }
   }
 
-  /* A mock exam in the list: the level, its parts, the total and the way in; a line across from 1024px. */
+  /* A mock exam in the list: the level, its parts, the total and the way in; a line across from 1024px.
+     The parts stay two by two: the page is never wide enough for the names of all four in a line. */
   .nb-exam { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 20px; padding: 22px 0; }
   .nb-exam-level { display: flex; align-items: baseline; gap: 12px; }
   .nb-exam-total { justify-self: end; display: grid; text-align: right; line-height: 1.35; }
@@ -898,7 +904,7 @@ html[data-ad-band] body::after {
   @media (min-width: 1024px) {
     .nb-exam { grid-template-columns: 132px minmax(0, 1fr) 140px auto; column-gap: 36px; padding: 20px 0; }
     .nb-exam-level { flex-direction: column; gap: 2px; }
-    .nb-exam-sections { order: 0; grid-column: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .nb-exam-sections { order: 0; grid-column: auto; }
     .nb-exam-total { justify-self: start; text-align: left; }
     .nb-exam > .pg-btn { grid-column: auto; min-width: 178px; }
   }
@@ -1226,6 +1232,16 @@ html[data-ad-band] body::after {
     .nb-ask[data-draw] > :nth-child(2) { grid-area: 1 / 1 / span 2; }
   }
 
+  /* A small computer, with the side column beside: a smaller square, and the answers one under the other, or their words
+     are left with two letters a line. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .nb-ask:not([data-long], [data-draw]) { gap: 26px; }
+    .nb-ask:not([data-long], [data-draw], [data-card]) { grid-template-columns: 208px minmax(0, 1fr); }
+    .nb-ask:not([data-long], [data-draw], [data-card]) .nb-ask-sheet { --side: 204px; }
+    .nb-ask[data-card]:not([data-long]) .nb-ask-sheet[data-count='2'] { --side: 124px; }
+    .nb-ask:not([data-long], [data-draw]) .pg-options > .grid:not(:has([data-variant='tile'])) { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+
   /* A study card on its pile: squared in front, ruled behind. */
   .nb-flip { position: relative; justify-self: center; width: min(100%, 520px); margin: 10px 0 14px; cursor: pointer; perspective: 1200px; }
   .nb-flip::before, .nb-flip::after { content: ''; position: absolute; inset: 0; border: 1.5px solid var(--pg-line-2); border-radius: 12px; background: var(--pg-surface); }
@@ -1379,6 +1395,19 @@ html[data-ad-band] body::after {
     right: 8px;
     width: 24px;
     height: 24px;
+  }
+
+  /* Short answers two by two on a phone: the tick goes to the corner, or a word of three letters is cut to fit it. */
+  @media (max-width: 479px) {
+    [data-compact] > .pg-option { gap: 9px; padding-inline: 10px; }
+    [data-compact] > .pg-option .pg-option-status { position: absolute; top: -9px; right: -7px; width: 26px; height: 26px; }
+  }
+  /* The same beside the square of a question, where two columns leave about 90px next to the tick ("substantivo"). */
+  @media (min-width: 1280px) {
+    .nb-ask:not([data-long]) .pg-option:not([data-variant]) .pg-option-status { position: absolute; top: -9px; right: -7px; width: 26px; height: 26px; }
+  }
+  @media (max-width: 389px) {
+    [data-compact] > .pg-option .pg-option-body { font-size: 20px !important; }
   }
 
   /* A half of a pair to match: centred, no key. A matched pair stays, quieter, with a dot of its colour. */
