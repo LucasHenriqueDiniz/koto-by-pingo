@@ -10,6 +10,8 @@ import config from '../capacitor.config.ts';
 /** The test build: android/app/build.gradle adds the suffix to debug builds. */
 export const PACKAGE = `${config.appId}.debug`;
 const DEVTOOLS_PORT = 9222;
+/** An open confirm() stops the page, and with it every answer. */
+const ANSWER_MS = 60_000;
 
 export const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', maxBuffer: 2 ** 26 });
 
@@ -130,7 +132,9 @@ export async function attach() {
         return;
       }
       id += 1;
+      const timer = setTimeout(() => reject(new Error(`no answer from the page (is a question open over it?): ${expression.slice(0, 120)}`)), ANSWER_MS);
       pending.set(id, ({ result, error }) => {
+        clearTimeout(timer);
         if (error || result.exceptionDetails) reject(new Error(JSON.stringify(error ?? result.exceptionDetails)));
         else resolve(result.result.value);
       });

@@ -81,7 +81,9 @@ check('the listening mode speaks, or says why not', true, noVoice === null ? '(i
 await sleep(500);
 screenshot('4-listening');
 
-// The way to what the site has in its footer.
+// The way to what the site has in its footer. Out of the drill first: the app asks before leaving one by a link.
+adb('shell', 'input', 'keyevent', 'BACK');
+await until('the back button to leave the drill', async () => (await page('location.pathname')) === '/');
 await click(page, 'mobile-link-configurações');
 await page(`${byTestId('settings-about')}.scrollIntoView({ block: 'center' })`);
 await sleep(1000);
