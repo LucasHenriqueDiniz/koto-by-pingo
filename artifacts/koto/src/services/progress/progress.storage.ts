@@ -1,4 +1,4 @@
-import { storageClear, storageGet, storageSet } from '../../utils/storage';
+import { storageClear, storageGet, storageRemove, storageSet } from '../../utils/storage';
 import { dateKey } from '../review/leitner';
 import { addToDay, attemptDays, collapseSessions, countAnswered, dayOf, foldAttempts, type AttemptLog } from './history';
 import type {
@@ -8,6 +8,9 @@ import type {
   StudySessionRecord,
   VocabAttemptRecord,
 } from './progress.types';
+import { joinProgress, type Limits, type Progress, type ResetScope } from './progress.merge';
+import type { LessonReviews } from '../review/lessons';
+import type { ReviewCard } from '../review/leitner';
 import type { PathStepRecord } from '../../types/path';
 
 /**
@@ -31,6 +34,8 @@ export const KEYS = {
   STUDY_DAYS: 'study_days',
   TRACING: 'tracing_practice',
   REMOTE_SYNC: 'remote_sync',
+  ACCOUNT: 'account_sync',
+  RESETS: 'account_resets',
   PATH: 'path_progress',
 } as const;
 
@@ -38,12 +43,6 @@ export const KEYS = {
 export const REVIEW_CARDS_KEY = 'review_cards';
 /** When each lesson of the path comes back, kept by services/review/lessons.local.ts. */
 export const LESSON_REVIEW_KEY = 'lesson_review';
-
-interface Limits {
-  /** Attempts listed one by one in each of the kana, kanji and vocabulary histories. */
-  attempts: number;
-  sessions: number;
-}
 
 /**
  * The browser gives the site about 5 million characters. An attempt takes about 115 and a session about
@@ -65,7 +64,8 @@ export function onProgressNotSaved(listener: () => void): () => void {
   };
 }
 
-type Change = 'saved' | 'erased';
+/** `joined`: progress of another device came from the account. */
+type Change = 'saved' | 'erased' | 'joined';
 const changeListeners = new Set<(change: Change) => void>();
 
 /** Calls `listener` each time progress is stored or erased in this tab. Returns the way to stop. */
@@ -85,8 +85,12 @@ function saved(): true {
   return true;
 }
 
+/** Erases everything. The request for the account, when there is one to erase too, is stored first and stays. */
 export function eraseProgress(): void {
-  storageClear();
+  rememberReset('all');
+  storageClear([KEYS.ACCOUNT, KEYS.RESETS]);
+  // Signed out, this device forgets the account; signing in brings back what the account has.
+  if (!signedInUser) storageRemove(KEYS.ACCOUNT);
   tell('erased');
 }
 
@@ -237,4 +241,144 @@ export function getStudyDays(): Record<string, number> {
   }
   for (const exam of storageGet<ExamAttemptRecord[]>(KEYS.EXAMS) ?? []) addToDay(days, dayOf(exam.completedAt), countAnswered(exam));
   return days;
+}
+
+// ---------- THE ACCOUNT ----------
+/** `koto:account_sync`: the account this browser's progress belongs to, and where the two were last equal. */
+export interface AccountLink {
+  userId: string;
+  /** The account's revision this device last read or wrote; -1 when it has to read again. */
+  revision: number;
+  /** The resets this device already knows of, as the account dates them. */
+  resets: Partial<Record<ResetScope, string | null>>;
+  /** What the device had when both were equal (`fingerprint`); null while something is still to be sent. */
+  print: string | null;
+  /** When that was, by this device's clock. */
+  savedAt?: string;
+}
+
+/** `koto:account_resets`: what was erased here and the account does not know yet. */
+export interface PendingReset {
+  userId: string;
+  scope: ResetScope;
+  at: string;
+}
+
+/** Who is signed in, so a reset knows whether an account has to hear of it. Set by `progress.remote.ts`. */
+let signedInUser: string | null = null;
+
+export function setSignedInUser(userId: string | null): void {
+  signedInUser = userId;
+}
+
+export function getAccountLink(): AccountLink | null {
+  return storageGet<AccountLink>(KEYS.ACCOUNT);
+}
+
+export function setAccountLink(link: AccountLink): void {
+  storageSet(KEYS.ACCOUNT, link);
+}
+
+/** Whose progress this browser has, when it was ever sent to an account. `unknown`: sent before December 2026, when nobody wrote down to which. */
+export function progressOwner(): string | 'unknown' | null {
+  const link = getAccountLink();
+  if (link) return link.userId;
+  const copy = storageGet<string | boolean>(KEYS.REMOTE_SYNC);
+  return copy === true ? 'unknown' : copy || null;
+}
+
+/** Whether the progress here was joined with another account than `userId`'s: then it is not theirs to send. */
+export function isSomeoneElses(userId: string): boolean {
+  const owner = progressOwner();
+  return owner !== null && owner !== 'unknown' && owner !== userId;
+}
+
+export function getPendingResets(): PendingReset[] {
+  return storageGet<PendingReset[]>(KEYS.RESETS) ?? [];
+}
+
+export function removePendingReset(done: PendingReset): void {
+  const left = getPendingResets().filter(r => !(r.userId === done.userId && r.scope === done.scope && r.at === done.at));
+  if (left.length) storageSet(KEYS.RESETS, left);
+  else storageRemove(KEYS.RESETS);
+}
+
+/** Keeps when the learner erased something, for the account to erase it too, even if the internet is down now. */
+export function rememberReset(scope: ResetScope): void {
+  if (!signedInUser || isSomeoneElses(signedInUser)) return;
+  storageSet(KEYS.RESETS, [...getPendingResets(), { userId: signedInUser, scope, at: new Date().toISOString() }]);
+}
+
+/** This device's progress, as it is joined with the account's. */
+export function readProgress(): Progress {
+  return {
+    kana: getLog(KANA_LOG),
+    kanji: getLog(KANJI_LOG),
+    vocab: getLog(VOCAB_LOG),
+    words: storageGet<Progress['words']>(KEYS.WORD_PROGRESS) ?? {},
+    exams: storageGet<ExamAttemptRecord[]>(KEYS.EXAMS) ?? [],
+    sessions: getSessions(),
+    path: storageGet<Progress['path']>(KEYS.PATH) ?? {},
+    lessonCards: storageGet<LessonReviews>(LESSON_REVIEW_KEY)?.cards ?? {},
+    cards: storageGet<Record<string, ReviewCard>>(REVIEW_CARDS_KEY) ?? {},
+    days: getRecordedDays(),
+  };
+}
+
+/** `progress` joined with another device's, cut to what a device keeps. */
+export function joinWith(progress: Progress, other: Progress): Progress {
+  return joinProgress(progress, other, KEEP);
+}
+
+/**
+ * Replaces this device's progress. Each key is a whole of its own, so being stopped between two only leaves
+ * the rest for the next time. False when the browser has no room for all of it.
+ */
+export function storeProgress(progress: Progress): boolean {
+  const before = readProgress();
+  let changed = false;
+  let stored = true;
+  const put = <T>(key: string, old: T, value: T, smaller?: T) => {
+    if (JSON.stringify(old) === JSON.stringify(value)) return;
+    changed = true;
+    if (storageSet(key, value)) return;
+    makeRoom();
+    if (!storageSet(key, smaller ?? value)) stored = false;
+  };
+  const putLog = <A extends LoggedAttempt>(log: LogSpec<A>, old: AttemptLog<A>, value: AttemptLog<A>) =>
+    put(log.key, old, value, foldAttempts(value, KEEP_WHEN_FULL.attempts, log.idOf));
+
+  // First the days, always written: without the key they would be counted from the path and the sessions, which
+  // may now be another device's too.
+  if (JSON.stringify(before) !== JSON.stringify(progress) && !storageSet(KEYS.STUDY_DAYS, progress.days)) {
+    makeRoom();
+    if (!storageSet(KEYS.STUDY_DAYS, progress.days)) return false;
+  }
+  if (JSON.stringify(before.days) !== JSON.stringify(progress.days)) changed = true;
+  put(KEYS.PATH, before.path, progress.path);
+  if (JSON.stringify(before.lessonCards) !== JSON.stringify(progress.lessonCards)) {
+    put(LESSON_REVIEW_KEY, {}, { ...storageGet<LessonReviews>(LESSON_REVIEW_KEY), cards: progress.lessonCards });
+  }
+  put(REVIEW_CARDS_KEY, before.cards, progress.cards);
+  put(KEYS.WORD_PROGRESS, before.words, progress.words);
+  put(KEYS.EXAMS, before.exams, progress.exams);
+  putLog(KANA_LOG, before.kana, progress.kana);
+  putLog(KANJI_LOG, before.kanji, progress.kanji);
+  putLog(VOCAB_LOG, before.vocab, progress.vocab);
+  put(KEYS.SESSIONS, before.sessions, progress.sessions, progress.sessions.slice(-KEEP_WHEN_FULL.sessions));
+  if (changed) tell('joined');
+  return stored;
+}
+
+/** A short text that changes when the progress does, to tell on the next visit whether anything is left to send. */
+export function fingerprint(progress: Progress): string {
+  const text = JSON.stringify(progress);
+  let a = 0xdeadbeef;
+  let b = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    a = Math.imul(a ^ code, 2654435761);
+    b = Math.imul(b ^ code, 1597334677);
+  }
+  return `${text.length}.${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}`;
 }

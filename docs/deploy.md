@@ -113,7 +113,7 @@ pingoestudos.com uses, so Pingo Japonês and pingoestudos.com share accounts: on
 sign-up works on both. Before that the site ran on "Koto", a Clerk development
 instance (`pk_test_…`). Its accounts do not carry over: progress synced under one
 stays in D1 under that old user id. The progress is still in the browser's
-localStorage, and the banner on `/progresso` sends a copy of it to the new account.
+localStorage, and goes to the new account on the next sign-in.
 
 The key is set on the Pages project, never in a file. The Worker needs nothing
 from Clerk but public values (below).

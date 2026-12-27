@@ -107,6 +107,7 @@ export const app: typeof source = {
         "This permanently deletes your kana, kanji, vocabulary and mock exam attempts saved on this device. This can't be undone.",
       cancel: 'Cancel',
       confirm: 'Confirm reset',
+      accountToo: "You're signed in, so this also deletes it from your account and your other devices.",
     },
   },
   weeklyChart: {
@@ -114,17 +115,18 @@ export const app: typeof source = {
     weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   },
   syncBanner: {
-    title: 'Copy of your progress in your account',
-    prompt: 'You can keep a copy of the progress on this device in your account.',
-    promptAgain: 'Your account already has a copy. What you practise later only gets into it when you send it again.',
+    title: 'Progress in your account',
+    saved: when => `Saved to your account. Last time: ${when}.`,
+    syncing: 'Saving to your account...',
+    error: "We couldn't save to your account yet. Your progress is on this device, and the app tries again by itself.",
+    errorSince: when =>
+      `We couldn't save to your account just now. The last time was ${when}. What came after is on this device, and the app tries again by itself.`,
+    someoneElses: "The progress on this device belongs to another account. Nothing was sent. If it's yours too, add it to this account.",
     scope:
-      'It includes your kana, vocabulary and mock exam results, and the log of your study sessions. Results from kanji, the learning path and the JLPT lists stay on this device only. The copy does not show up on another device yet.',
-    done: 'Copy sent to your account.',
-    error: "Couldn't send the copy right now. Please try again.",
-    syncing: 'Sending...',
+      'What you practise goes to your account by itself and shows up on your other devices.',
+    sync: 'Save now',
     retry: 'Try again',
-    sync: 'Send a copy',
-    syncAgain: 'Send again',
+    join: 'Add to this account',
   },
   settings: {
     seoTitle: 'Settings',
@@ -175,7 +177,7 @@ export const app: typeof source = {
       title: 'Account and data',
       progressLink: 'View progress and reset data',
       manage: 'Manage account',
-      signInToSync: 'Sign in to keep a copy',
+      signInToSync: 'Sign in to have your progress on other devices',
     },
     ads: {
       title: 'Ads',
@@ -205,16 +207,16 @@ export const app: typeof source = {
   signIn: {
     back: 'Go back without signing in',
     seoTitle: 'Sign in',
-    seoDescription: 'Sign in to your Pingo Japonês account to keep a copy of your Japanese progress.',
+    seoDescription: 'Sign in to your Pingo Japonês account and carry on practising Japanese on any device.',
     heroLine1: 'Learn Japanese',
     heroLine2: 'the right way.',
     heroSubtitle: 'Kana, vocabulary and listening — all in one place.',
     features: {
       adaptive: 'Practice adapted to your level',
-      progress: 'A copy of your progress kept in your account',
+      progress: 'The same progress on all your devices',
       listening: 'Listening and pronunciation practice',
     },
     optionalNote:
-      'Signing in is optional: Pingo Japonês works without an account. With one, you can keep a copy of your progress, which does not show up on another device yet.',
+      'Signing in is optional: Pingo Japonês works without an account. With one, your progress is saved to your account and shows up on your other devices.',
   },
 };

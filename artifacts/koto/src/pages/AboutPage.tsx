@@ -10,8 +10,7 @@ const TECHNOLOGY =
   'O Pingo Japonês é um aplicativo web desenvolvido com tecnologias modernas e funciona diretamente no ' +
   'navegador. O progresso fica salvo no dispositivo, sem necessidade de criar conta.';
 const OPTIONAL_ACCOUNT =
-  ' Entrar é opcional: com uma conta, você pode guardar uma cópia do progresso, que por enquanto não aparece ' +
-  'em outro dispositivo.';
+  ' Entrar é opcional: com uma conta, o progresso também é salvo nela e aparece nos seus outros dispositivos.';
 
 export function AboutPage() {
   const { accounts } = usePlatform();

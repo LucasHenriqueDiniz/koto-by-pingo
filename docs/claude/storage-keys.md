@@ -1,6 +1,6 @@
 # localStorage keys (all prefixed `koto:`)
 
-`resetAllProgress()` clears every `koto:` key, preferences included.
+`resetAllProgress()` clears every `koto:` key, preferences included, but the two that tell the account of it (`account_sync`, `account_resets`).
 
 **Progress** (`services/progress/progress.local.ts`, written through `progress.storage.ts`)
 
@@ -16,18 +16,25 @@
 | `study_days` | `Record<YYYY-MM-DD, number>`, local days: answers of the lesson quizzes and the JLPT lists, which keep no dated answer. Read it through `getStudyDays()`, which adds the attempts and the mock exams by their own dates; the streak, the week and the calendar come from there |
 | `tracing_practice` | `Record<kanaId, number>`: times "mark as practised" was hit, and times the kana was written on the notebook's board |
 | `kana_handwriting` | `Record<kanaId, string[]>`: the learner's own last writing of a kana, an SVG path per stroke on KanjiVG's 109 × 109 square. Decoration of the kana tables: no metric reads it. Read and written by `services/progress/handwriting.local.ts` only. Not synced to the account |
-| `remote_sync` | the id of the user whose account this browser last sent a copy to. `true` in browsers that sent one before December 2026: nobody knows to which account |
-| `review_cards` | `Record<cardId, ReviewCard>`: spaced review of the JLPT lists (`services/review/`). Ids are `w:<level>:<word id>` (a few JMdict entries are on two levels) and `k:<kanji>`; a card is `{ box, due, seen, lapses }`, `due` a local `YYYY-MM-DD`. Not synced to the account |
-| `lesson_review` | `LessonReviews`: `{ cards: Record<stepId, ReviewCard>, day?: { date, answered, skipped } }`, the lessons of the path that come back days later (`services/review/lessons.ts`), and what was done with today's letter. A passed lesson with no card gets one the next time the home is opened, at most three due on a day. Not synced to the account, as `path_progress` |
-| `path_progress` | `Record<stepId, PathStepRecord>`: best quiz score, first completion and tested-out flag per step of the path (`/trilha`). Kana steps store nothing here unless tested out; their state comes from `kana_progress`. Not synced to the account |
+| `account_sync` | `AccountLink`: whose account this progress is joined with, the account's `revision` last seen, the `resets` already applied here, and `print`, a fingerprint of the progress when the two were equal (`null` while something is still to be sent). Stays through a reset |
+| `account_resets` | `PendingReset[]`: what was erased here and the account has not been told yet. Stays through a reset |
+| `remote_sync` | only read. The id of the user whose account got a copy from the button there was until December 2026, or `true`: nobody knows whose |
+| `review_cards` | `Record<cardId, ReviewCard>`: spaced review of the JLPT lists (`services/review/`). Ids are `w:<level>:<word id>` (a few JMdict entries are on two levels) and `k:<kanji>`; a card is `{ box, due, seen, lapses }`, `due` a local `YYYY-MM-DD` |
+| `lesson_review` | `LessonReviews`: `{ cards: Record<stepId, ReviewCard>, day?: { date, answered, skipped } }`, the lessons of the path that come back days later (`services/review/lessons.ts`), and what was done with today's letter. A passed lesson with no card gets one the next time the home is opened, at most three due on a day. The cards go to the account; `day` stays on the device |
+| `path_progress` | `Record<stepId, PathStepRecord>`: best quiz score, first completion and tested-out flag per step of the path (`/trilha`). Kana steps store nothing here unless tested out; their state comes from `kana_progress` |
 
 Writing progress:
 
 - `saveProgress` (or `addAttempt` for the three histories), never `storageSet`: when the browser has no
   room it shrinks the history and tries again, and if that fails the app warns the learner, once per visit.
-- **`archive`** is `{ items: Record<id, [answered, right, skipped]>, days: Record<YYYY-MM-DD, attempts> }`.
+- With an account, all of this goes to it and comes back joined with other devices'
+  (`progress.remote.ts`; the rules are in `progress.merge.ts`), except `exams_in_progress`,
+  `tracing_practice` and `kana_handwriting`. A new kind of progress needs a rule there, a column or table
+  in `cloudflare/migrations/`, and a place in `delete-account.sql`.
+- **`archive`** is `{ items: Record<id, [answered, right, skipped]>, days: Record<YYYY-MM-DD, attempts>, before? }`:
+  everything from before `before`. Read that date with `archiveStart`: older archives do not have it.
   Read the history through `tallyItems` and `attemptDays` (`history.ts`), which count both parts; a loop
-  over `attempts` alone misses the older ones. An archived attempt no longer goes to the account.
+  over `attempts` alone misses the older ones. An archived attempt goes to the account in the totals, no longer one by one.
 - A tab may still be open on the previous version, which reads an object, changes the part it knows and
   writes it all back. So a format change adds an optional field, never replaces a shape, and what leaves
   one part of an object enters the other in the same write.

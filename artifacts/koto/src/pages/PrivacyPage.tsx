@@ -19,8 +19,8 @@ export function PrivacyPage() {
       <EditorialSection title="1. Resumo">
         <p>
           Você usa o Pingo Japonês sem criar conta. Nesse caso, o seu progresso de estudo fica só no seu
-          navegador. Se você decidir entrar com uma conta, pode enviar uma cópia do progresso para os nossos
-          servidores. O site é hospedado na Cloudflare e pode exibir anúncios do Google AdSense. Cada um desses serviços está descrito abaixo. O responsável pelos dados desta política
+          navegador. Se você decidir entrar com uma conta, o progresso também é enviado, automaticamente, para os
+          nossos servidores, para aparecer nos seus outros dispositivos. O site é hospedado na Cloudflare e pode exibir anúncios do Google AdSense. Cada um desses serviços está descrito abaixo. O responsável pelos dados desta política
           (o controlador, na LGPD) é Lucas Henrique Diniz Ostroski, que mantém o site.
         </p>
       </EditorialSection>
@@ -33,8 +33,9 @@ export function PrivacyPage() {
           saem do seu dispositivo.
         </p>
         <p>
-          Você pode apagá-los a qualquer momento pela função "Resetar progresso" ou limpando os dados do site
-          nas configurações do navegador.
+          Você pode apagá-los a qualquer momento pela função "Resetar progresso", que, com a conta aberta, apaga
+          também o progresso guardado na conta. Limpar os dados do site nas configurações do navegador apaga só o que
+          está no dispositivo.
         </p>
       </EditorialSection>
 
@@ -50,13 +51,23 @@ export function PrivacyPage() {
         </p>
       </EditorialSection>
 
-      <EditorialSection title="4. Cópia do progresso na conta">
+      <EditorialSection title="4. Progresso guardado na conta">
         <p>
-          Com a conta conectada, você pode enviar uma cópia do progresso. Ela só é enviada quando você usa o
-          botão de enviar, na página Progresso. Nesse caso guardamos, associados à sua
-          conta: o seu identificador de usuário, nome e e-mail, as tentativas de kana e vocabulário, as sessões
-          de estudo e os resultados de simulados. Esses dados ficam num banco de dados da Cloudflare (D1) e são
-          usados só para guardar essa cópia. Por enquanto, o site não a mostra em outro dispositivo.
+          Com a conta aberta, o envio é automático: ao entrar, ao abrir o site e depois de cada treino. Isso inclui o
+          progresso que já estava no dispositivo quando você entrou. Guardamos, associados ao seu identificador de
+          usuário: as tentativas de kana, kanji e vocabulário e os totais delas, as notas das aulas da trilha, os
+          cartões de revisão e quando voltam, os resultados de simulados, as sessões e os dias de estudo. Não vão para
+          a conta o simulado pela metade, os traços que você desenhou e as suas preferências.
+        </p>
+        <p>
+          Esses dados ficam num banco de dados da Cloudflare (D1) e servem só para mostrar o mesmo progresso nos
+          dispositivos em que você entrar. Quem enviou uma cópia pelo botão que existia até dezembro de 2026 tem
+          também o nome e o e-mail guardados com ela.
+        </p>
+        <p>
+          Para parar o envio, saia da conta: o progresso continua no dispositivo. Ao resetar o progresso com a conta
+          aberta, guardamos a data do pedido, para que os seus outros dispositivos também apaguem o deles. Para excluir
+          tudo o que a conta guarda, veja o item 7.
         </p>
       </EditorialSection>
 

@@ -28,9 +28,10 @@ export function storageRemove(key: string): void {
   }
 }
 
-export function storageClear(): void {
+/** Removes every key of the app but the ones in `except`. */
+export function storageClear(except: readonly string[] = []): void {
   try {
-    const keys = Object.keys(localStorage).filter(k => k.startsWith(PREFIX));
+    const keys = Object.keys(localStorage).filter(k => k.startsWith(PREFIX) && !except.includes(k.slice(PREFIX.length)));
     keys.forEach(k => localStorage.removeItem(k));
   } catch {
     // ignore

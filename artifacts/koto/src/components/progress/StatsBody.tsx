@@ -5,6 +5,8 @@ import { MaterialIcon } from '../ui/MaterialIcon';
 import type { Figure } from '../ui/Figures';
 import { ProgressBar } from '../ui/ProgressBar';
 import { accuracyTone } from '../../constants/tones';
+import { useStrings } from '../../contexts/LocaleContext';
+import { usePlatform } from '../../contexts/PlatformContext';
 
 interface AccuracyRow {
   id: string;
@@ -66,12 +68,14 @@ interface ResetRowProps {
 
 /** Throws the area's history away; the second press confirms it. */
 export function ResetRow({ title, text, reset, confirm, cancel, onReset, testIdPrefix }: ResetRowProps) {
+  const { isAuthenticated } = usePlatform().accounts.useCurrentUser();
+  const { accountToo } = useStrings().app.progress.reset;
   const [asking, setAsking] = useState(false);
   return (
     <Sheet as="section" className="flex items-center justify-between flex-wrap gap-x-10 gap-y-4">
       <div className="min-w-0">
         <h2 className="text-[17px]! tracking-normal!">{title}</h2>
-        <p className="text-(--color-text-secondary)">{text}</p>
+        <p className="text-(--color-text-secondary)">{text}{isAuthenticated && ` ${accountToo}`}</p>
       </div>
       <div className="flex items-center gap-2.5">
         {asking && (

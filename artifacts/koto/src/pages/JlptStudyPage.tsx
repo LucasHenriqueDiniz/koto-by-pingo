@@ -13,6 +13,7 @@ import { Sticker } from '../components/practice/Sticker';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { useJlptList } from '../hooks/useJlptList';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { usePlatform } from '../contexts/PlatformContext';
 import { useSpeak } from '../hooks/useSpeak';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
@@ -291,6 +292,7 @@ function QuizRound({
 /** /vocabulario/jlpt/:level/estudar — learn a level's words and kanji ten at a time, then review them on a Leitner schedule. */
 export function JlptStudyPage() {
   const params = useParams<{ level: string }>();
+  const { isAuthenticated } = usePlatform().accounts.useCurrentUser();
   const allStrings = useStrings();
   const strings = allStrings.jlpt;
   const t = strings.study;
@@ -474,7 +476,7 @@ export function JlptStudyPage() {
             ))}
           </ol>
           <p className="leading-relaxed">{t.howItWorks}</p>
-          <p className="text-(--color-text-secondary)">{t.localOnly}</p>
+          <p className="text-(--color-text-secondary)">{isAuthenticated ? t.inAccount : t.localOnly}</p>
         </Sheet>
       </div>
     );

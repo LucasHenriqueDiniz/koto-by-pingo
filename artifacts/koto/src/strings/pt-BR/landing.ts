@@ -113,7 +113,7 @@ export const landing = {
       noSignUp: {
         title: 'Sem cadastro',
         description:
-          'Seu progresso fica salvo no navegador, sem criar conta. Se você entrar, pode guardar uma cópia na sua conta.',
+          'Seu progresso fica salvo no navegador, sem criar conta. Se você entrar, ele também vai para a sua conta.',
       },
       accuracy: {
         title: 'Progresso visível',
@@ -144,7 +144,7 @@ export const landing = {
       internet: {
         question: 'Preciso de internet?',
         answer:
-          'Para abrir o site, sim. Seu progresso fica salvo no navegador, e, se você entrar, pode guardar uma cópia na sua conta.',
+          'Para abrir o site, sim. Seu progresso fica salvo no navegador, e, se você entrar, vai também para a sua conta quando houver internet.',
       },
       whereToStart: {
         question: 'Por onde começo?',
@@ -156,7 +156,7 @@ export const landing = {
       },
       savedProgress: {
         question: 'Meu progresso fica salvo?',
-        answer: 'Sim, tudo fica salvo no seu dispositivo. Se você entrar, pode guardar uma cópia na sua conta, que por enquanto não aparece em outro dispositivo.',
+        answer: 'Sim, tudo fica salvo no seu dispositivo. Se você entrar, ele também fica na sua conta e aparece nos seus outros dispositivos.',
       },
       level: {
         question: 'Para qual nível de japonês?',
