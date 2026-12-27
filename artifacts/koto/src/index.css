@@ -1556,6 +1556,17 @@ html[data-ad-band] body::after {
     }
 
     [data-focus] .pg-qlayout { padding-bottom: 220px; }
+
+    /* The phone's keyboard is open (hooks/useKeyboardRoom.ts): the question beside its field, and the buttons right over
+       the keyboard, all in what is left of the screen. */
+    html[data-keyboard] [data-focus] .pg-answer-bar { bottom: var(--keyboard-h, 0px); padding-block: 10px; }
+    html[data-keyboard] :is(.pg-answer-hint, .pg-qmain > :has(> .pg-qtitle), .pg-field > :not(input)) { display: none !important; }
+    html[data-keyboard] .pg-field input { font-size: 18px; }
+    html[data-keyboard] .nb-ask .pg-options-legend { font-size: 16px; }
+    html[data-keyboard] .pg-qlayout { padding-top: 10px; }
+    html[data-keyboard] .nb-ask { grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+    html[data-keyboard] .nb-ask .nb-ask-sheet { --side: calc(108px / var(--n, 1)); width: 112px; }
+    html[data-keyboard] .nb-ask-band { min-height: 32px; padding-block: 0; }
   }
 
   .pg-answer-bar[data-state='correct'] { border-color: var(--pg-green); background: var(--pg-green-wash); }

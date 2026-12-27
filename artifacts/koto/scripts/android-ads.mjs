@@ -76,6 +76,18 @@ async function goTo(page, route) {
   check(`${route} is a page of the app`, (await page(`document.querySelector('[data-testid=page-not-found]') !== null`)) === false);
 }
 
+/** What someone can tap that stays at the bottom of the screen as the page scrolls, and is under the ad's band: it has to be nothing. */
+const underBand = page => page(`(() => {
+  const band = parseFloat(getComputedStyle(document.body, '::after').height);
+  const top = innerHeight - band;
+  // One that sticks to the top scrolls up and out of the band.
+  const holds = ({ position, bottom }) => position === 'fixed' || (position === 'sticky' && bottom !== 'auto');
+  const stays = element => element && element !== document.body && (holds(getComputedStyle(element)) || stays(element.parentElement));
+  return [...document.querySelectorAll('a, button')]
+    .filter(element => !element.closest('.pg-tabbar') && element.checkVisibility() && stays(element) && element.getBoundingClientRect().bottom > top)
+    .map(element => element.textContent.trim().slice(0, 40));
+})()`);
+
 const report = [];
 /** Opens a route and asserts that it shows a banner or not, within a wait long enough for an ad to load. */
 async function expect(page, route, wanted, what = route, prepare) {
@@ -92,6 +104,8 @@ async function expect(page, route, wanted, what = route, prepare) {
     await sleep(3000);
     state = await bannerState(page);
   }
+  const hidden = wanted ? await underBand(page) : [];
+  check(`${what}: no button that stays on the screen is under the ad`, hidden.length === 0, hidden.join(' | '));
   const ok = wanted ? showing(state) : absent(state);
   report.push(`| ${what} | ${wanted ? 'yes' : 'no'} | ${state.band ? 'yes' : 'no'} | ${state.present ? (state.visible ? `visible ${state.size}` : 'hidden') : 'none'} | ${ok ? 'ok' : 'FAILED'} |`);
   check(`${what}: ${wanted ? 'a banner' : 'no banner'}`, ok, JSON.stringify(state));

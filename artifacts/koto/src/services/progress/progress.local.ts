@@ -678,7 +678,7 @@ export interface PathStepStatus {
   total: number;
   bestScore?: number;
   testedOut: boolean;
-  /** Something of it was answered, done or not: a kana of the step, or its quiz. */
+  /** It was taken up, done or not: its quiz was answered, or at least half of its kana were. A few kana that a drill of the whole table happened to ask are not it. */
   started: boolean;
   /** It entered the path behind the learner, who is not called back to it: a place already complete stays complete. */
   addedBehind: boolean;
@@ -704,7 +704,7 @@ export function getPathStepStatuses(steps: PathOutlineStep[]): Record<string, Pa
       const kanaIds = step.kanaIds ?? [];
       const mastered = kanaIds.filter(isMastered).length;
       const total = kanaIds.length;
-      statuses[step.id] = { addedBehind: false, done: testedOut || mastered === total, mastered, total, testedOut, started: kanaIds.some(id => (kanaStats[id]?.attempts ?? 0) > 0) };
+      statuses[step.id] = { addedBehind: false, done: testedOut || mastered === total, mastered, total, testedOut, started: kanaIds.filter(id => (kanaStats[id]?.attempts ?? 0) > 0).length * 2 >= Math.max(total, 1) };
     } else {
       const bestScore = record.bestScore;
       statuses[step.id] = { addedBehind: false, done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut, started: bestScore !== undefined };
