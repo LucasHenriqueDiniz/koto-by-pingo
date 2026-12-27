@@ -9,7 +9,7 @@ idioma padrão. `node store/check-kit.mjs` confere os tamanhos, as imagens e os 
 Aprender Japonês e JLPT: Pingo
 ```
 
-**Falta o Lucas aprovar.** Segue o que ele aprovou para o ENEM em 26/12/2026: o que se digita vem primeiro, e a marca
+**Aprovado pelo Lucas em 27/12/2026.** Segue o que ele aprovou para o ENEM em 26/12/2026: o que se digita vem primeiro, e a marca
 fecha. "Aprender japonês" é a busca medida em português (`docs/pitches/play-app.md`). O nome embaixo do ícone continua
 Pingo Japonês. Reserva: `Pingo Japonês: Hiragana e JLPT`.
 
@@ -94,7 +94,7 @@ Primeira versão do Pingo Japonês: trilha do zero ao N1, hiragana, katakana, ka
 | E-mail | `suporte@pingoestudos.com` | O mesmo do app (`src/constants/contact.ts`) |
 | Telefone | vazio | Opcional |
 | Site | `https://pingoestudos.com` | O AdMob procura o `app-ads.txt` no domínio do site da ficha, e ele está lá |
-| Política de privacidade | `https://pingoestudos.com/privacidade` | **Só depois de ela citar o Pingo Japonês**: veja `play-console.md` |
+| Política de privacidade | `https://pingoestudos.com/privacidade` | A da família, que cita o Pingo Japonês desde 27/12/2026 |
 | Ícone | `store/play-icon-512.png` | 512×512 |
 | Recurso gráfico | `store/feature-graphic-pt-BR.png` | 1024×500 |
 | Capturas de telefone | `store/screenshots/pt-BR/`, na ordem do número | 1080×1920 |

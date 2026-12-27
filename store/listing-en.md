@@ -12,7 +12,7 @@ lessons nor shows one.
 Hiragana, Kanji & JLPT: Pingo
 ```
 
-**The owner has not approved it yet.** What people type comes first and the brand last, as in the Portuguese one. The
+**Approved by the owner on 2026-12-27.** What people type comes first and the brand last, as in the Portuguese one. The
 name under the icon is still Pingo Japonês.
 
 ## Short description (max 80)
