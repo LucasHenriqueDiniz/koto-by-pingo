@@ -192,5 +192,10 @@ export const path = {
       text: 'Faça o teste de nivelamento e comece do seu nível.',
       cta: 'Fazer o teste',
     },
+    /** The app's first question, on its first start; its title and the way to the test are the banner's. */
+    firstQuestion: {
+      text: 'Um teste curto mostra por onde começar. Se preferir, faça depois: ele fica na Trilha até você começar o primeiro passo.',
+      fromZero: 'Começar do zero',
+    },
   },
 };

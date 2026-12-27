@@ -167,6 +167,9 @@ async function run() {
   // 1. The permission denied.
   let page = await open(activity);
   const pid = appPid();
+  await until('the question about the level', () => page(`${byTestId('level-question')} !== null`));
+  await click(page, 'level-zero');
+  await until('the path', async () => (await page('location.pathname')) === '/trilha');
   await goTo(page, SETTINGS, 'setting-reminder');
   check('the reminder starts off, with nothing scheduled', !(await reminderIsOn(page)) && pendingAlarms().length === 0);
   await click(page, 'setting-reminder');

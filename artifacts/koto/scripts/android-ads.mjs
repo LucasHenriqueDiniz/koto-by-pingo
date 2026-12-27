@@ -158,6 +158,17 @@ check('no ad is requested while the form waits', !adsRequested() && !nativeBanne
 // Closed without leaving the drill: the next start asks.
 adb('shell', 'am', 'force-stop', PACKAGE);
 let page = await open(activity);
+// A new install asks about the level first, with nothing of the ads over the question or over the test it leads to.
+await until('the question about the level', () => page(`${byTestId('level-question')} !== null`));
+await sleep(12_000);
+const { over } = await until('a look at the screen', () => ({ over: consentButton() }));
+check('no consent form over the question about the level', !over);
+await click(page, 'level-test');
+await until('the placement test', () => page(`location.pathname === '/trilha/nivelamento' && ${byTestId('placement-start')} !== null && ${byTestId('level-question')} === null`));
+await sleep(5000);
+const { during } = await until('a look at the screen', () => ({ during: consentButton() }));
+check('no consent form over the placement test', !during);
+await goTo(page, '/trilha');
 await consentForm();
 check('closed during the drill, the app shows the form on the next start', true);
 

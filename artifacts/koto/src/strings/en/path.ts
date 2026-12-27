@@ -182,5 +182,9 @@ export const path: typeof source = {
       text: 'Take the placement test and start at your level.',
       cta: 'Take the test',
     },
+    firstQuestion: {
+      text: 'A short test finds where to start. You can also take it later: it stays on the Path until you start the first step.',
+      fromZero: 'Start from zero',
+    },
   },
 };

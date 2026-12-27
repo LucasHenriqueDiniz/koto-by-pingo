@@ -46,8 +46,21 @@ for (const font of ['Zen Kaku Gothic New', 'Klee Kana', 'Klee One', 'Material Sy
   const faces = await page(`document.fonts.load("24px '${font}'", 'あa字').then(faces => faces.filter(f => f.status === 'loaded').length)`);
   check(`the font "${font}" is in the app`, faces > 0);
 }
-await sleep(2000);
+// The first question of a new install. The back button closes it, and neither leaves the app nor brings it back later.
+await until('the question about the level', () => page(`${byTestId('level-question')} !== null`));
+await sleep(1000);
+screenshot('0-level-question');
+adb('shell', 'input', 'keyevent', 'BACK');
+await until('the back button to close the question', () => page(`${byTestId('level-question')} === null`));
+check('the back button closes the first question and stays on the home', onTop().includes(PACKAGE) && (await page('location.pathname')) === '/');
+await sleep(1000);
 screenshot('1-home');
+// The WebView writes to the disk a few seconds later.
+await sleep(6000);
+adb('shell', 'am', 'force-stop', PACKAGE);
+page = await open();
+await sleep(3000);
+check('the first question is asked once', await page(`${byTestId('level-question')} === null`));
 
 await click(page, 'quick-multiple_choice');
 await until('the answer options', () => page(`document.querySelector('[data-testid^="kana-mc-option-"]') !== null`));

@@ -27,6 +27,10 @@ const screen = () => {
   return adb('exec-out', 'cat', '/data/local/tmp/ui.xml');
 };
 try {
+  // A new install opens on its first question, over the home.
+  await until('the first question', () => /Já sabe um pouco|Already know some/.test(screen()), 120);
+  screenshot(outDir, 'release-question');
+  adb('shell', 'input', 'keyevent', 'BACK');
   // Two words of the tab bar, in either language: the app opens in the device's.
   await until('the home of the app', () => /Trilha|Path/.test(screen()) && /Progress/.test(screen()), 120);
 } finally {

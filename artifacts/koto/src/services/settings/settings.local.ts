@@ -26,6 +26,8 @@ export interface AppSettings {
   adsAgeGroup: AgeGroup | null;
   /** Whether the age question was put once already, answered or not: it is not put again. */
   adsAgeAsked: boolean;
+  /** Whether the Android app put its first question once already, whether the person knows some Japanese (adapters/android/LevelQuestion.tsx). */
+  levelAsked: boolean;
 }
 
 const KEY = 'app_settings';
@@ -41,6 +43,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   language: 'pt-BR',
   adsAgeGroup: null,
   adsAgeAsked: false,
+  levelAsked: false,
 };
 
 export function getSettings(): AppSettings {

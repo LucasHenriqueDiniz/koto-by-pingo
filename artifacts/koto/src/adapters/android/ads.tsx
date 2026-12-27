@@ -70,8 +70,8 @@ const DRILL_ROUTES = [
 
 export const isDrillRoute = (path: string) => DRILL_ROUTES.some(route => route.test(path));
 
-/** Whether the screen is free of a drill: what the banner, the consent form and the age question all ask. */
-function useOutsideDrill(): boolean {
+/** Whether the screen is free of a drill: what the banner, the consent form and the app's questions all ask. */
+export function useOutsideDrill(): boolean {
   const [path] = useLocation();
   const { isSessionActive } = useActiveSession();
   return !isSessionActive && !isDrillRoute(path);
@@ -113,7 +113,7 @@ export interface AndroidAds extends Ads {
    * requested and the next start asks again.
    */
   start(): Promise<void>;
-  /** Tells the consent form where the user is. Render it once, inside the app's router and session. */
+  /** Tells the consent form where the user is; until it is on the page, the form waits. Render it once, inside the app's router and session. */
   DrillWatch: ComponentType;
   /** The one age question, asked once after ads start, outside a drill. Render it once, inside the app's router and session. */
   AgeQuestion: ComponentType;
