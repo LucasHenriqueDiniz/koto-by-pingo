@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { LetterCard } from '@/components/home/LetterCard';
+import { MoreToStudy } from '@/components/home/MoreToStudy';
 import { ResumeStage } from '@/components/home/ResumeStage';
 import { Sheet, Surface, Tag, type Tint } from '@/components/kit';
 import { KanaSquare } from '@/components/notebook/KanaTable';
@@ -22,6 +23,7 @@ import {
 } from '../services/progress/progress.local';
 import { getLetter, letterSkipped, skipLetter } from '../services/review/lessons.local';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
+import { usePlatform } from '../contexts/PlatformContext';
 import { meaningIn } from '../strings/locale';
 import type { Strings } from '../strings';
 import type { KanaTrainingMode } from '../types/kana';
@@ -59,6 +61,7 @@ export function HomePage() {
   const home = t.app.home;
   const { locale } = useLocale();
   const speak = useSpeak();
+  const { isApp } = usePlatform();
 
   useEffect(() => {
     updatePageSEO(home.seoTitle, home.seoDescription);
@@ -197,6 +200,8 @@ export function HomePage() {
             <MaterialIcon name="volume_up" size={24} />
           </button>
         </section>
+
+        {isApp && <MoreToStudy />}
       </Surface>
     </>
   );

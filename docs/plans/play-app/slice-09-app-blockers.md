@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 due_date: 2026-12-28
 ---
 
@@ -8,6 +8,11 @@ due_date: 2026-12-28
 ![On the left, the exams page wider than the screen. On the right, the age question, which points to settings nobody can open](captures/2026-12-19-app-blockers.jpg)
 
 Found in the screen audit of 2026-12-19, on the app build at 390x844. Paths are under `artifacts/koto/src/`.
+
+**Done on 2026-12-27.** Items 1 and 2 were already in `main`. Found on the way and done too: the app called itself a
+site in some texts, the strokes of the kanji needed the network, the back button left the page under an open dialog, and
+the question before leaving a drill had an English button. Still open: the family's policy (item 3) has to name this app
+before the listing links to it (`concursos-app`).
 
 **Delivers**
 1. **A way into the settings on a phone.** The only link to `/configuracoes` is in the desktop side menu (`components/layout/SideNav.tsx:34`), so the reminder, the theme, the language and the ad choices are out of reach, and the age question sends people there. A gear in `components/layout/TopBar.tsx`, on the app and on the phone site.

@@ -1,7 +1,9 @@
 import { EditorialPage, EditorialSection } from '../components/ui/EditorialPage';
 import { usePageSEO } from '../hooks/usePageSEO';
+import { usePlatform } from '../contexts/PlatformContext';
 
 export function TermsPage() {
+  const { isApp } = usePlatform();
   usePageSEO('Termos de Uso', 'Termos de uso do Pingo Japonês — condições de utilização do aplicativo.');
 
   return (
@@ -31,7 +33,7 @@ export function TermsPage() {
       <EditorialSection title="4. Limitação de responsabilidade">
         <p>
           O Pingo Japonês é disponibilizado "como está", sem garantias de qualquer natureza. Não nos
-          responsabilizamos por perdas de progresso decorrentes de limpeza de dados do navegador,
+          responsabilizamos por perdas de progresso decorrentes de limpeza de dados do {isApp ? 'aplicativo' : 'navegador'},
           troca de dispositivo ou qualquer outro fator técnico. O conteúdo educacional é elaborado com
           cuidado, mas pode conter imprecisões que serão corrigidas conforme identificadas.
         </p>

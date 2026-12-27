@@ -18,7 +18,13 @@ const THEME_OPTIONS: { value: AppSettings['theme']; icon: MaterialIconName }[] =
   { value: 'system', icon: 'contrast' },
 ];
 
-const GOAL_OPTIONS = [5, 10, 15, 20, 30];
+const ABOUT_LINKS: { href: string; label: 'about' | 'privacy' | 'terms' | 'contact' | 'credits'; icon: MaterialIconName }[] = [
+  { href: '/sobre', label: 'about', icon: 'info' },
+  { href: '/privacidade', label: 'privacy', icon: 'privacy_tip' },
+  { href: '/termos', label: 'terms', icon: 'article' },
+  { href: '/contato', label: 'contact', icon: 'mail' },
+  { href: '/creditos', label: 'credits', icon: 'library_books' },
+];
 
 /** Each language is named in itself, whatever the interface speaks, so a reader can always find their own. */
 const LANGUAGE_NAMES: Record<Locale, string> = {
@@ -41,7 +47,7 @@ function Section({ title, children, 'data-testid': testId }: { title: string; ch
 const LINE = 'flex items-center gap-3 min-h-[60px] py-2 font-bold hover:bg-pg-ice transition-colors';
 
 export function SettingsPage() {
-  const { accounts, ads } = usePlatform();
+  const { accounts, ads, isApp } = usePlatform();
   const { user, isAuthenticated } = accounts.useCurrentUser();
   const [settings, setSettings] = useState<AppSettings>(() => getSettings());
   const strings = useStrings();
@@ -133,28 +139,9 @@ export function SettingsPage() {
         </Sheet>
 
         <div className="k-pair">
-          <Section title={t.study.title}>
-            <div className="grid gap-2.5">
-              <div className="flex justify-between items-baseline">
-                <span className="font-bold">{t.study.dailyGoal}</span>
-                <span className="font-hand text-[22px] leading-none text-pg-red-ink">{settings.dailyGoalMinutes} min</span>
-              </div>
-              <div className="grid grid-cols-5 gap-2" role="group" aria-label={t.study.dailyGoal}>
-                {GOAL_OPTIONS.map(min => (
-                  <button
-                    key={min}
-                    onClick={() => patch({ dailyGoalMinutes: min })}
-                    type="button"
-                    aria-pressed={settings.dailyGoalMinutes === min}
-                    className="pg-chip justify-center"
-                    data-testid={`goal-${min}`}
-                  >
-                    {min}
-                  </button>
-                ))}
-              </div>
-            </div>
-            {reminder.available && (
+          {/* Only where the platform has a reminder: the Android app. */}
+          {reminder.available && (
+            <Section title={t.study.title}>
               <div className="pg-ruled">
                 <SettingsToggleRow
                   icon="notifications"
@@ -185,8 +172,8 @@ export function SettingsPage() {
                   </p>
                 )}
               </div>
-            )}
-          </Section>
+            </Section>
+          )}
 
           {/* Language: 'auto' follows the device; choosing one switches the interface at once */}
           <Section title={t.language.title}>
@@ -236,24 +223,6 @@ export function SettingsPage() {
                 })}
               </div>
             </div>
-            <div className="pg-ruled">
-              <SettingsToggleRow
-                icon="translate"
-                label={t.appearance.romaji.label}
-                description={t.appearance.romaji.description}
-                checked={settings.showRomajiEverywhere}
-                onCheckedChange={v => patch({ showRomajiEverywhere: v })}
-                data-testid="setting-romaji"
-              />
-              <SettingsToggleRow
-                icon="volume_up"
-                label={t.appearance.sound.label}
-                description={t.appearance.sound.description}
-                checked={settings.soundEffects}
-                onCheckedChange={v => patch({ soundEffects: v })}
-                data-testid="setting-sound"
-              />
-            </div>
           </Section>
 
           {accountSection}
@@ -261,6 +230,22 @@ export function SettingsPage() {
           {ads.Settings && (
             <Section title={t.ads.title} data-testid="settings-ads">
               <ads.Settings />
+            </Section>
+          )}
+          {/* On the site these are in the footer, which the app does not have. */}
+          {isApp && (
+            <Section title={t.about.title} data-testid="settings-about">
+              <ul className="pg-ruled">
+                {ABOUT_LINKS.map(link => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={LINE} data-testid={`settings-link-${link.label}`}>
+                      <MaterialIcon name={link.icon} size={24} />
+                      <span className="flex-1">{strings.common.footer[link.label]}</span>
+                      <MaterialIcon name="arrow_forward" size={20} className="text-pg-red-ink" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </Section>
           )}
         </div>

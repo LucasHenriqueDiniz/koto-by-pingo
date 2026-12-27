@@ -86,7 +86,7 @@ export function TopBar({ guardNav, hideOnPhone = false }: TopBarProps) {
           <Link href="/" aria-label={nav.logoLabel(APP_NAME)} className="pg-logo" onClick={guardNav}>
             <BrandLogo />
           </Link>
-          <AreaSwitch />
+          <AreaSwitch guardNav={guardNav} />
         </div>
 
         <nav aria-label={nav.mainLabel} className="pg-nav">

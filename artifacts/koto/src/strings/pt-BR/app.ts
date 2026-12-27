@@ -50,6 +50,13 @@ export const app = {
     dayStudied: (date: string) => `${date}: treinou`,
     dayMissed: (date: string) => `${date}: sem treino`,
     wordOfDay: 'Palavra do dia',
+    /** Only in the Android app: the areas its tab bar does not have. */
+    more: {
+      title: 'Mais para estudar',
+      kana: 'A tabela, os treinos e a revisão',
+      kanji: 'Os primeiros, do N5 e do N4',
+      guides: 'Leituras curtas que explicam o porquê',
+    },
   },
   progress: {
     seoTitle: 'Progresso',
@@ -146,7 +153,7 @@ export const app = {
   },
   settings: {
     seoTitle: 'Configurações',
-    seoDescription: 'Ajuste tema, sons e preferências do Pingo Japonês.',
+    seoDescription: 'Ajuste o tema, a voz e as preferências do Pingo Japonês.',
     title: 'Configurações',
     description: 'Personalize sua experiência no Pingo Japonês.',
     profile: {
@@ -159,7 +166,6 @@ export const app = {
     },
     study: {
       title: 'Estudo',
-      dailyGoal: 'Meta diária',
       /** Only where the platform has a reminder: the Android app. */
       reminder: {
         label: 'Lembrete diário',
@@ -178,14 +184,6 @@ export const app = {
         dark: 'Escuro',
         system: 'Auto',
       },
-      romaji: {
-        label: 'Mostrar romaji por padrão',
-        description: 'Exibe a leitura romaji como dica.',
-      },
-      sound: {
-        label: 'Sons de feedback',
-        description: 'Toque ao acertar ou errar.',
-      },
     },
     language: {
       title: 'Idioma da Interface',
@@ -199,6 +197,8 @@ export const app = {
       manage: 'Gerenciar conta',
       signInToSync: 'Entrar para ter o progresso em outros dispositivos',
     },
+    /** The pages about the app, only in the Android app: the site has them in its footer. */
+    about: { title: 'Sobre o app' },
     /** Only where the app shows AdMob ads: the Android app. */
     ads: {
       title: 'Anúncios',

@@ -3,13 +3,16 @@ import { MobileBottomNav } from './MobileBottomNav';
 import { Footer } from './Footer';
 import { useActiveSession } from '../../contexts/ActiveSessionContext';
 import { useStrings } from '../../contexts/LocaleContext';
+import { usePlatform } from '../../contexts/PlatformContext';
 
 /**
  * The frame of every page, the family's (family/shell.css). From 1024px: the top bar with the whole navigation, and the
- * footer. Below it: the brand bar on top and the tab bar at the bottom, like an app.
+ * footer. Below it: the brand bar on top and the tab bar at the bottom, like an app. The Android app has no footer:
+ * what it leads to is on the home (MoreToStudy) and in the settings.
  */
 export function ResponsiveAppShell({ children }: { children: React.ReactNode }) {
   const { isSessionActive, isSessionFocused, isSessionKept } = useActiveSession();
+  const { isApp } = usePlatform();
   const t = useStrings();
 
   /** Leaving a page in the middle of a training session asks first: most sessions would be lost. */
@@ -32,8 +35,8 @@ export function ResponsiveAppShell({ children }: { children: React.ReactNode }) 
           {children}
         </main>
 
-        {/* Hidden while a training or mock-exam session is active. */}
-        {!isSessionActive && <Footer />}
+        {/* Hidden while a training or mock-exam session is active. An app has no website's footer. */}
+        {!isSessionActive && !isApp && <Footer />}
       </div>
 
       {!isSessionFocused && <MobileBottomNav guardNav={guardNav} />}

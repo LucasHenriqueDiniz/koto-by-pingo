@@ -1,7 +1,8 @@
 import { Link } from 'wouter';
 import { MaterialIcon } from '../ui/MaterialIcon';
 import { useLocale } from '../../contexts/LocaleContext';
-import type { HubGuide as HubGuideContent } from '../../types/guides';
+import { usePlatform } from '../../contexts/PlatformContext';
+import type { HubGuide as HubGuideContent, SaidByPlatform } from '../../types/guides';
 
 /**
  * The guidance block a hub shows below its tool: how to use it, tips for Brazilians, and a FAQ.
@@ -12,7 +13,9 @@ import type { HubGuide as HubGuideContent } from '../../types/guides';
  */
 export function HubGuide({ guide }: { guide: HubGuideContent }) {
   const { locale } = useLocale();
+  const { isApp } = usePlatform();
   if (locale !== 'pt-BR') return null;
+  const say = (text: SaidByPlatform) => (typeof text === 'string' ? text : text[isApp ? 'app' : 'site']);
 
   return (
     <section className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:gap-14" data-testid="hub-guide">
@@ -20,9 +23,9 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
         <h2 className="pg-section-title">{guide.howTo.heading}</h2>
         <ol className="grid gap-3 text-[17px] leading-relaxed max-w-[76ch]">
           {guide.howTo.steps.map((step, i) => (
-            <li key={step} className="grid grid-cols-[34px_minmax(0,1fr)]">
+            <li key={i} className="grid grid-cols-[34px_minmax(0,1fr)]">
               <span aria-hidden="true" className="font-hand text-[24px] leading-[1.15] text-pg-red-ink">{i + 1}</span>
-              {step}
+              {say(step)}
             </li>
           ))}
         </ol>
@@ -46,7 +49,7 @@ export function HubGuide({ guide }: { guide: HubGuideContent }) {
           {guide.faq.map(item => (
             <div key={item.question} className="max-lg:border-b border-pg-line-2 max-lg:py-4">
               <dt><h3 className="text-[17px] mb-0.5">{item.question}</h3></dt>
-              <dd className="text-(--color-text-secondary) leading-relaxed">{item.answer}</dd>
+              <dd className="text-(--color-text-secondary) leading-relaxed">{say(item.answer)}</dd>
             </div>
           ))}
         </dl>

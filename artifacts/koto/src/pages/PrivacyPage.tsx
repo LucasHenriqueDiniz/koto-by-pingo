@@ -1,19 +1,19 @@
-import { type ReactNode } from 'react';
 import { Link } from 'wouter';
+import { AppPrivacy } from '../components/content/AppPrivacy';
+import { ExternalLink } from '../components/ui/ExternalLink';
 import { EditorialPage, EditorialSection } from '../components/ui/EditorialPage';
+import { usePlatform } from '../contexts/PlatformContext';
 import { usePageSEO } from '../hooks/usePageSEO';
 
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
-  );
-}
-
+/** The installed app keeps and sends other things than the site, so it has a policy of its own. */
 export function PrivacyPage() {
+  const { isApp } = usePlatform();
   usePageSEO('Política de Privacidade', 'Política de privacidade do Pingo Japonês — como seus dados são tratados.');
 
+  return isApp ? <AppPrivacy /> : <SitePrivacy />;
+}
+
+function SitePrivacy() {
   return (
     <EditorialPage title="Política de Privacidade" description="Última atualização: dezembro de 2026">
       <EditorialSection title="1. Resumo">

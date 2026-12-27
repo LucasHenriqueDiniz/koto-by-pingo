@@ -7,6 +7,17 @@ const cache = new Map<string, string[] | 'not-found'>();
 let kana: Promise<Record<string, string[]>> | undefined;
 let kanaAtHand: Record<string, string[]> | undefined;
 
+/**
+ * The kanji of the kanji pages, only in the installed app (kanjiStrokes.json, by the same script): it is used with no
+ * network, and there the board to write on would stay empty. The site asks the CDN for them one by one.
+ */
+let kanji: Promise<Record<string, string[]>> | undefined;
+function loadKanji(): Promise<Record<string, string[]>> {
+  if (import.meta.env.MODE !== 'android') return Promise.resolve({});
+  kanji ??= import('./kanjiStrokes.json').then(file => file.default as Record<string, string[]>);
+  return kanji;
+}
+
 /** Fetches the strokes of the kana ahead, so a page that opens on one has them in its first render. */
 export function loadKana(): Promise<Record<string, string[]>> {
   kana ??= import('./kanaStrokes.json').then(
@@ -24,6 +35,9 @@ const isKana = (character: string) => /[\u3041-\u30ff]/.test(character);
 async function fetchCharacter(character: string): Promise<string[]> {
   if (isKana(character)) {
     const strokes = (await loadKana())[character];
+    if (strokes) return strokes;
+  } else {
+    const strokes = (await loadKanji())[character];
     if (strokes) return strokes;
   }
 

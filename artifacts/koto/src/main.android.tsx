@@ -12,7 +12,7 @@ import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { restoreDailyReminder } from './services/reminders/dailyReminder';
 import { getSettings } from './services/settings/settings.local';
-import { catalogues } from './strings';
+import { appCatalogues } from './strings/app';
 import { pickLocale } from './strings/locale';
 import type { Platform } from './ports/platform';
 // The kanji, bundled: the app has to open with no network. The interface font, the icons and the
@@ -40,6 +40,7 @@ const platform: Platform = {
   reminders: createAndroidReminders({ onOpen: () => travel(navigate, '/kana/treinar') }),
   speech: withVoices(createAndroidSpeech()),
   hasLanding: false,
+  isApp: true,
 };
 
 const deviceLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
@@ -47,23 +48,26 @@ const initialLocale = pickLocale(getSettings().language, deviceLanguages);
 
 void ads.start();
 
-void restoreDailyReminder(platform.reminders, catalogues[initialLocale].app.reminder).catch(error =>
+void restoreDailyReminder(platform.reminders, appCatalogues[initialLocale].app.reminder).catch(error =>
   console.error('could not restore the daily reminder', error),
 );
 
-// Without this, the back button on the first screen does nothing at all.
+// Without this, the back button on the first screen does nothing at all. What is open over the page closes first, as
+// everywhere in Android: a dialog, a drawer and the menu of the bar all close on Esc.
 void CapacitorApp.addListener('backButton', ({ canGoBack }) => {
-  if (canGoBack) window.history.back();
+  if (document.querySelector('[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"], details.pg-switch[open]')) {
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  } else if (canGoBack) window.history.back();
   else void CapacitorApp.minimizeApp();
 });
 
 createRoot(document.getElementById('root')!).render(
   <PlatformProvider platform={platform}>
-    <LocaleProvider initialLocale={initialLocale} deviceLanguages={deviceLanguages}>
+    <LocaleProvider initialLocale={initialLocale} deviceLanguages={deviceLanguages} catalogues={appCatalogues}>
       <App>
         <ads.DrillWatch />
+        <ads.AgeQuestion />
       </App>
-      <ads.AgeQuestion />
     </LocaleProvider>
   </PlatformProvider>,
 );

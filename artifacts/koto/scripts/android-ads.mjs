@@ -170,6 +170,14 @@ await until('the consent form to close', () => !consentButton(), 30);
 await until('the age question', () => page(`${byTestId('ads-age-question')} !== null`), 30);
 await sleep(1000);
 screenshot('2-age-question');
+// The question is never over a drill: it goes when one opens, and is back on the first screen outside it.
+await page(`history.pushState(null, '', '/kana/treinar')`);
+await until('the age question to leave the drill alone', () => page(`location.pathname === '/kana/treinar' && ${byTestId('ads-age-question')} === null`), 15);
+await sleep(3000);
+check('no age question over a drill', await page(`${byTestId('ads-age-question')} === null`));
+check('a question the drill hid does not count as asked', (await page(`JSON.parse(localStorage.getItem('koto:app_settings') ?? '{}').adsAgeAsked === true`)) === false);
+await page(`history.pushState(null, '', '/kana')`);
+await until('the age question again, outside the drill', () => page(`${byTestId('ads-age-question')} !== null`), 15);
 const duringAge = await bannerState(page);
 check('no banner while the age question is open', absent(duringAge), JSON.stringify(duringAge));
 await click(page, 'ads-age-under-18');

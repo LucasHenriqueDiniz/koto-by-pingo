@@ -42,7 +42,9 @@ Vocabulary, kanji and mock-exam questions: use the `learning-content` skill.
 `AppLayout` → `ResponsiveAppShell` handles all of it, with the bars of the family ([ecosystem.md](ecosystem.md), "The
 shell"). `TopBar` is on top everywhere (66px, 78px from 1024px: `--app-header-h`, which a sticky bar below it uses as its
 `top`) and holds the navigation from 1024px (`lg`): five places and no room for a sixth, with Kana, Kanji and Vocabulário
-under "Treinos". Below that, `MobileBottomNav`, the tab bar, on tablets too. The footer is on every size.
+under "Treinos". Below that, `MobileBottomNav`, the tab bar, on tablets too. The footer is on every size, and only
+on the site: in the Android app (`isApp` of `usePlatform()`) Kana, Kanji and the guides are at the end of the home
+(`components/home/MoreToStudy.tsx`) and the pages about the app in the settings.
 `/entrar` renders outside the shell.
 
 `/` is the invitation (`LandingPage`) for a newcomer and the study home (`HomePage`) for whoever already studied in

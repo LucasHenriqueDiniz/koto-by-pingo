@@ -50,7 +50,10 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       },
       {
         question: 'Meu progresso fica salvo?',
-        answer: 'Fica, no navegador deste aparelho, sem precisar de conta. Entrar na conta é opcional e permite guardar nela uma cópia do progresso, que por enquanto não aparece em outro dispositivo. Limpar os dados do navegador apaga o que estiver guardado nele.',
+        answer: {
+          site: 'Fica, no navegador deste aparelho, sem precisar de conta. Entrar na conta é opcional e permite guardar nela uma cópia do progresso, que por enquanto não aparece em outro dispositivo. Limpar os dados do navegador apaga o que estiver guardado nele.',
+          app: 'Fica, neste aparelho, sem precisar de conta. Apagar os dados do app ou desinstalar o app apaga o progresso.',
+        },
       },
     ],
     readMore: {
@@ -217,7 +220,10 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       steps: [
         'Digite na busca uma palavra em kanji, kana, romaji ou português. O resultado muda enquanto você escreve.',
         'As palavras disponíveis são do N5, em nove categorias: saudações, números, família, comida, cores, tempo, lugares, verbos e adjetivos. Clique numa categoria para filtrar ou em Todas para voltar.',
-        'Alterne entre grade e lista. A grade mostra a palavra, a leitura em kana, o significado e o status; a lista acrescenta o romaji e os pontos de domínio. Nas duas, o botão de áudio lê a palavra com a voz em japonês do seu navegador.',
+        {
+          site: 'Alterne entre grade e lista. A grade mostra a palavra, a leitura em kana, o significado e o status; a lista acrescenta o romaji e os pontos de domínio. Nas duas, o botão de áudio lê a palavra com a voz em japonês do seu navegador.',
+          app: 'Alterne entre grade e lista. A grade mostra a palavra, a leitura em kana, o significado e o status; a lista acrescenta o romaji e os pontos de domínio. Nas duas, o botão de áudio lê a palavra em japonês.',
+        },
         'O status vem do seu treino: Nova (nunca treinada), Aprendendo ou Dominada, depois de 5 tentativas com 85% ou mais de acerto. Os contadores do topo somam cada grupo.',
         'Para praticar, o botão Treinar abre quatro modos: Flashcards, Múltipla escolha, Ligar pares e Seleção de leitura. Lá dá para filtrar por categoria e por palavras novas, difíceis ou dominadas.',
       ],
@@ -250,7 +256,10 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       },
       {
         question: 'O áudio não toca. O que faço?',
-        answer: 'O som vem da síntese de voz do navegador e depende de uma voz em japonês instalada no aparelho. Se não ouvir nada, confira o volume, tente outro navegador ou adicione o idioma japonês nas configurações de voz do sistema.',
+        answer: {
+          site: 'O som vem da síntese de voz do navegador e depende de uma voz em japonês instalada no aparelho. Se não ouvir nada, confira o volume, tente outro navegador ou adicione o idioma japonês nas configurações de voz do sistema.',
+          app: 'As vozes gravadas do Pingo Japonês precisam de internet. Sem ela, ou se você escolheu a voz do aparelho, quem lê é a voz japonesa instalada nele. Se não ouvir nada, confira o volume e a internet, ou instale o idioma japonês nas configurações de voz do celular.',
+        },
       },
       {
         question: 'Por que a palavra aparece com kanji e com kana?',
@@ -306,7 +315,10 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
       },
       {
         question: 'Onde vejo meus resultados anteriores?',
-        answer: 'No Histórico de simulados, nesta página, aparecem as tentativas mais recentes com data, nota e número de acertos. Como o resto do progresso, ele fica guardado no navegador deste aparelho.',
+        answer: {
+          site: 'No Histórico de simulados, nesta página, aparecem as tentativas mais recentes com data, nota e número de acertos. Como o resto do progresso, ele fica guardado no navegador deste aparelho.',
+          app: 'No Histórico de simulados, nesta página, aparecem as tentativas mais recentes com data, nota e número de acertos. Como o resto do progresso, ele fica guardado neste aparelho.',
+        },
       },
     ],
     readMore: {

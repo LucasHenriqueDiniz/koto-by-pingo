@@ -12,6 +12,7 @@ The decision and its limits are in `docs/architecture/ARCHITECTURE.md`, "Interfa
 | `pt-BR/<namespace>.ts` | the source catalogue for one area: `export const kana = { … }` |
 | `en/<namespace>.ts` | the same keys: `export const kana: typeof source = { … }` |
 | `index.ts` | `Strings` (the catalogue type) and `catalogues` |
+| `app.ts` | what the Android app says in other words than the site ("aparelho", not "navegador"; "toque", not "clique") |
 
 Namespaces: `common` (shell, 404, contact), `landing`, `kana`, `kanji`, `vocabulary`, `exams`, `app`
 (home, progress, settings, sign-in).

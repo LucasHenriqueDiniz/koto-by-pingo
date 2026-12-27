@@ -25,6 +25,7 @@ const platform: Platform = {
   reminders: createWebReminders(),
   speech: withVoices(createWebSpeech(window.speechSynthesis)),
   hasLanding: true,
+  isApp: false,
 };
 
 // The interface language. createRoot below replaces the prerendered pt-BR markup instead of
