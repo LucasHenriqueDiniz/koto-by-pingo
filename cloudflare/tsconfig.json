@@ -6,5 +6,5 @@
     "types": ["@cloudflare/workers-types"]
   },
   "include": ["api"],
-  "exclude": ["api/**/*.test.ts"]
+  "exclude": ["api/**/*.test.ts", "api/testing"]
 }

@@ -34,6 +34,10 @@ To set up another Cloudflare account:
 - `migrations/0001_initial.sql` — initial schema (users, sessions, attempts, exams)
 - `migrations/0002_word_progress_and_preferences.sql` — per-word progress, kana attempt
   metadata (mode/group/skipped) and user preferences
+- `migrations/0003_account_sync.sql` — what the two-way sync needs: kanji, the path, review cards,
+  study days, the totals of old attempts, and one `account_state` row per account
+- `delete-account.sql` — everything one account has, for a request to delete it
+- `api/testing/database.ts` — D1 for tests: SQLite over the real migrations
 - `api/index.ts` — the Worker entrypoint (router)
 - `api/auth.ts` — Clerk session-token verification against the instance's public JWKS (`jose`),
   with a `CLERK_SECRET_KEY` fallback for local development, and the user upsert
@@ -49,15 +53,24 @@ To set up another Cloudflare account:
 All of them require `Authorization: Bearer <Clerk token>`.
 
 ```
-POST   /api/progress/sync         — syncs local progress (one-shot, right after login)
-GET    /api/progress              — reads the progress stored on the account
-DELETE /api/progress/reset         — resets the account's progress
+GET    /api/account/progress      — the whole progress; with ?since=<revision>, only whether it changed
+POST   /api/account/progress      — what a device has and the account does not, made on a revision
+DELETE /api/progress/reset        — erases the progress; ?scope=kana|kanji for one module, ?age=<ms> since it was asked
+POST   /api/progress/sync         — the copy the site before December 2026 sends from a button
+GET    /api/progress              — a summary of the account; the app does not call it
 POST   /api/kana/attempt          — records one kana attempt
 POST   /api/vocab/attempt         — records one vocabulary attempt
 POST   /api/exam/attempt          — saves a mock-exam result
 GET    /api/user/preferences      — reads the user's preferences
 PUT    /api/user/preferences      — saves the user's preferences
 ```
+
+**Two devices on one account.** A device reads the account, joins it with its own progress
+(`artifacts/koto/src/services/progress/progress.merge.ts` has the rules) and posts the difference with the
+`baseRevision` it read. Every write moves `account_state.revision`; a post made on another revision gets
+a 409 and stores nothing, and the device reads again. So the rules are in one place, and a repeated or
+lost request is harmless. A reset keeps its date in `account_state`: a device that was away finds it and
+erases what it has from before, instead of bringing it back.
 
 `/api/progress/sync` is safe to repeat with the same history: the id of each row comes from the record
 itself, so one that is already stored is skipped, and the summary is counted from the stored rows. A
@@ -67,11 +80,11 @@ time; the Worker refuses more than 10,000 in one request.
 Note that the error bodies these endpoints return are pt-BR strings, because they surface in the
 app's own interface.
 
-The five that carry a body parse it against a schema before any handler runs, so a rejected
+The ones that carry a body parse it against a schema before any handler runs, so a rejected
 request creates no row — not even the user's. A 400 carries the pt-BR `error` plus an `issues`
 array naming each failing field by path (`sessions.3.module`), which is Zod's own English and is
-aimed at whoever is holding the failing request. The three that carry no body read no query
-parameters either, so there is nothing on them to check. Why hand-written schemas rather than a
+aimed at whoever is holding the failing request. The rows of `POST /api/account/progress` are the exception: a bad one is left
+out and the others are stored, because the app sends by itself and would send it again for ever. Why hand-written schemas rather than a
 generated one: `docs/plans/api-sync/slice-04-runtime-validation.md`.
 
 ## Local development
@@ -164,11 +177,8 @@ because `docs/plans/api-sync/slice-01-round-trip.md` proves itself with a live q
 counts it. When real users arrive and it is in the way:
 
 ```bash
-npx wrangler d1 execute koto_by_pingo --remote --config cloudflare/wrangler.toml \
-  --command "DELETE FROM user_preferences WHERE user_id = 'test-bypass-user';
-             DELETE FROM user_progress_summary WHERE user_id = 'test-bypass-user';
-             DELETE FROM users WHERE id = 'test-bypass-user'"
+npx wrangler d1 execute koto_by_pingo --remote --command "$(sed 's/USER_ID/test-bypass-user/' delete-account.sql)"
 ```
 
 Nothing cascades in this schema: while another table still has a row of that user, D1 refuses the last
-statement. `DELETE /api/progress/reset` clears the other tables, so call it first.
+statement. The same file answers a learner's request to delete their data; a test fails when it misses a table.
