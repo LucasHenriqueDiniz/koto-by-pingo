@@ -104,10 +104,14 @@ adb('shell', 'input', 'keyevent', 'BACK');
 await until('the back button to close the dialog', () => page(`document.querySelector('[role="dialog"]') === null`));
 check('the back button closes a dialog and stays on the page', (await page('location.pathname')) === '/kanji/aprender');
 
-// The question before leaving a drill is Android's own dialog (MainActivity.java).
+// The question before leaving a drill has Android's own words, in the phone's language (MainActivity.java).
+adb('shell', 'cmd', 'locale', 'set-app-locales', PACKAGE, '--locales', 'pt-BR');
+await sleep(2000);
 await page(`setTimeout(() => { window.answered = confirm('leave?'); }, 0); true`);
 await sleep(2000);
 screenshot('8-confirm');
+adb('shell', 'uiautomator', 'dump', '/data/local/tmp/ui.xml');
+check('its buttons are in the language of the phone', /text="cancelar"/i.test(adb('exec-out', 'cat', '/data/local/tmp/ui.xml')));
 adb('shell', 'input', 'keyevent', 'BACK');
 await until('the question to be answered', () => page('window.answered === false'));
 check('backing out of a question answers no', true);

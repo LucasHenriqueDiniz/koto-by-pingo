@@ -258,7 +258,7 @@ export const HUB_GUIDES: Record<HubGuideId, HubGuide> = {
         question: 'O áudio não toca. O que faço?',
         answer: {
           site: 'O som vem da síntese de voz do navegador e depende de uma voz em japonês instalada no aparelho. Se não ouvir nada, confira o volume, tente outro navegador ou adicione o idioma japonês nas configurações de voz do sistema.',
-          app: 'Com internet, quem lê são as vozes gravadas do Pingo Japonês. Sem internet, é a voz japonesa do aparelho, se houver uma instalada. Se não ouvir nada, confira o volume e a internet, ou instale o idioma japonês nas configurações de voz do celular.',
+          app: 'As vozes gravadas do Pingo Japonês precisam de internet. Sem ela, ou se você escolheu a voz do aparelho, quem lê é a voz japonesa instalada nele. Se não ouvir nada, confira o volume e a internet, ou instale o idioma japonês nas configurações de voz do celular.',
         },
       },
       {

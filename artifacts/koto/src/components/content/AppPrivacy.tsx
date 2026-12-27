@@ -13,7 +13,8 @@ export function AppPrivacy() {
       <EditorialSection title="1. Resumo">
         <p>
           O aplicativo não tem conta nem cadastro. O que você estuda fica no seu aparelho, e nós não recebemos nada
-          disso. O app mostra anúncios do Google AdMob, que recebe dados do aparelho para isso. O responsável pelos
+          disso. O app mostra anúncios do Google AdMob, que recebe dados do aparelho para isso, e busca na internet as
+          vozes gravadas (item 5). O responsável pelos
           dados desta política (o controlador, na LGPD) é Lucas Henrique Diniz Ostroski.
         </p>
         <p>
@@ -32,8 +33,9 @@ export function AppPrivacy() {
           desliga o backup nas configurações do Android.
         </p>
         <p>
-          Para apagar os treinos, use "Resetar", na página <Link href="/progresso">Progresso</Link>. Para apagar
-          tudo o que está no aparelho, limpe os dados do app nas configurações do Android ou desinstale o app.
+          Para apagar tudo isso, inclusive as preferências e a resposta de idade, use "Resetar", na página{' '}
+          <Link href="/progresso">Progresso</Link>. Limpar os dados do app nas configurações do Android, ou desinstalar
+          o app, também apaga.
         </p>
       </EditorialSection>
 

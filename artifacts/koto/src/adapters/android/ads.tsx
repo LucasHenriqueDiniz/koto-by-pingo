@@ -347,11 +347,13 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
   function AgeQuestion() {
     const t = useStrings().app.adsAge;
     const { ready } = useAdsState();
-    const [asked, setAsked] = useState(() => getSettings().adsAgeAsked);
+    // Read at every render, not kept: the settings answer it too, and erasing the progress erases the answer.
+    const { adsAgeAsked: asked } = getSettings();
+    const [, setAnswered] = useState(0);
     const outside = useOutsideDrill();
     const answer = (ageGroup: AgeGroup | null) => {
       updateSettings({ adsAgeGroup: ageGroup, adsAgeAsked: true });
-      setAsked(true);
+      setAnswered(count => count + 1);
       scheduleSync();
     };
 
