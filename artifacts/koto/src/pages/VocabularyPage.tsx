@@ -18,6 +18,7 @@ import { updatePageSEO } from '../utils/seo';
 import { wordsInScope, type WordScope } from '../utils/words';
 import { getVocabStats } from '../services/progress/progress.local';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { useTopOf } from '../hooks/useTopOf';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { useStrings } from '../contexts/LocaleContext';
 
@@ -47,6 +48,7 @@ export function VocabularyPage() {
   const [inMode, setInMode] = useState(false);
   const [showConfig, setShowConfig] = useState(false);
   useRegisterActiveSession(inMode, { focus: true });
+  useTopOf(inMode ? 'drill' : 'modes');
   const strings = useStrings();
   const practice = strings.practice;
 

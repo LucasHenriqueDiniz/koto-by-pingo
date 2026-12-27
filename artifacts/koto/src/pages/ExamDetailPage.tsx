@@ -13,6 +13,7 @@ import { examSteps, scoreAttempt } from '../services/exams/examRun';
 import { getExamInProgress } from '../services/exams/inProgress.local';
 import type { ExamInProgress } from '../services/progress/progress.types';
 import { calcAccuracy } from '../utils/scoring';
+import { useTopOf } from '../hooks/useTopOf';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { SessionBar } from '../components/practice/SessionBar';
@@ -220,6 +221,7 @@ export function ExamDetailPage() {
 function ExamView({ exam }: { exam: Exam }) {
   const { run, isStored, finished, start, resume, answer, moveTo, leave, finish, retrySave, closeResult } = useExamRun(exam);
   useRegisterActiveSession(run !== null, { focus: true, kept: isStored });
+  useTopOf(run ? run.position : finished ? 'result' : 'intro');
   const t = useStrings();
   const { locale } = useLocale();
   /** The feedback's title after an answer, varied by the question's number. */

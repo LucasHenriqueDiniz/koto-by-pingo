@@ -21,10 +21,15 @@ const attempts = page => page(`(JSON.parse(localStorage.getItem('koto:kana_progr
 
 const isKeyboardOpen = () => /mInputShown=true/.test(adb('shell', 'dumpsys', 'input_method'));
 
+/** What is on the screen, as a screen reader sees it. Android sometimes kills the dump on a busy emulator (exit code 137): it looks again then. */
+const screenXml = () => until('a look at the screen', () => {
+  adb('shell', 'uiautomator', 'dump', '/data/local/tmp/ui.xml');
+  return adb('exec-out', 'cat', '/data/local/tmp/ui.xml');
+}, 30);
+
 /** A finger on it, where `click` is only the page's own event. */
 async function tap(id) {
-  adb('shell', 'uiautomator', 'dump', '/data/local/tmp/ui.xml');
-  const [, left, top] = adb('exec-out', 'cat', '/data/local/tmp/ui.xml').match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/).map(Number);
+  const [, left, top] = (await screenXml()).match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/).map(Number);
   const [x, y] = await page(`(() => { const box = ${byTestId(id)}.getBoundingClientRect(); return [box.x + box.width / 2, box.y + box.height / 2].map(n => Math.round(n * devicePixelRatio)); })()`);
   adb('shell', 'input', 'tap', String(left + x), String(top + y));
 }
@@ -156,8 +161,7 @@ page = await open();
 await page(`setTimeout(() => { window.answered = confirm('leave?'); }, 0); true`);
 await sleep(2000);
 screenshot('9-confirm');
-adb('shell', 'uiautomator', 'dump', '/data/local/tmp/ui.xml');
-check('its buttons are in the language of the phone', /text="cancelar"/i.test(adb('exec-out', 'cat', '/data/local/tmp/ui.xml')));
+check('its buttons are in the language of the phone', /text="cancelar"/i.test(await screenXml()));
 adb('shell', 'input', 'keyevent', 'BACK');
 await until('the question to be answered', () => page('window.answered === false'));
 check('backing out of a question answers no', true);
@@ -179,5 +183,34 @@ if (noVoice === null) {
   check('a lesson example speaks, or says why not', true, `(it said: ${said})`);
 }
 screenshot('10-lesson');
+
+// The placement test on a small phone, 360x740: its button is on the first screen, and every question opens at its top,
+// wherever the page before it was scrolled to.
+adb('shell', 'wm', 'size', '1080x2220');
+adb('shell', 'wm', 'density', '480');
+await sleep(2000);
+page = await open();
+await page(`history.pushState(null, '', '/trilha/nivelamento')`);
+await until('the placement test', () => page(`${byTestId('placement-start')} !== null`));
+await sleep(1500);
+screenshot('11-placement');
+const start = JSON.parse(await page(`JSON.stringify({ width: innerWidth, bottom: ${byTestId('placement-start')}.getBoundingClientRect().bottom, bar: document.querySelector('.pg-tabbar').getBoundingClientRect().top })`));
+check('the button that starts the placement test is on the first screen of a small phone', start.width === 360 && start.bottom <= start.bar, JSON.stringify(start));
+/** Scrolls down, taps, and says where the question that comes up is. */
+const questionAfter = async id => {
+  await page('scrollTo(0, 300)');
+  await sleep(300);
+  const from = await page('scrollY');
+  await click(page, id);
+  await sleep(1000);
+  return { from, ...JSON.parse(await page(`JSON.stringify({ top: document.querySelector('.nb-ask-sheet').getBoundingClientRect().top, bottom: document.querySelector('.nb-ask-sheet').getBoundingClientRect().bottom, bar: ${byTestId('session-bar')}.getBoundingClientRect().bottom, height: innerHeight })`)) };
+};
+for (const [what, id] of [['first', 'placement-start'], ['second', 'placement-dont-know']]) {
+  const asked = await questionAfter(id);
+  screenshot(`12-placement-${what}`);
+  check(`the kana of the ${what} question is on the screen`, asked.from > 0 && asked.top >= asked.bar && asked.bottom <= asked.height, JSON.stringify(asked));
+}
+adb('shell', 'wm', 'size', 'reset');
+adb('shell', 'wm', 'density', 'reset');
 
 process.exit(0);

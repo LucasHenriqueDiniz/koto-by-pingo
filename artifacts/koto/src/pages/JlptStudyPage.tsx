@@ -15,6 +15,7 @@ import { useJlptList } from '../hooks/useJlptList';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
 import { useSpeak } from '../hooks/useSpeak';
+import { useTopOf } from '../hooks/useTopOf';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { JLPT_LISTS, isJlptListLevel } from '../data/jlptLists';
 import { meaningIn, type Locale } from '../strings/locale';
@@ -304,6 +305,7 @@ export function JlptStudyPage() {
   const [deck, setDeck] = useState<Deck>('words');
   const [cards, setCards] = useState<Record<string, ReviewCard>>(() => getReviewCards());
   const [phase, setPhase] = useState<Phase>({ kind: 'overview' });
+  useTopOf(phase.kind);
 
   usePageSEO(summary ? t.seoTitle(label) : strings.list.notFoundTitle, summary ? t.seoDescription(label) : undefined, {
     notFound: !summary,
