@@ -29,6 +29,8 @@ export const PLACEMENT_QUESTION = `(() => {
   const label = option => option.querySelector('.pg-option-body').textContent;
   return {
     key: statements.length ? { prompt: statements[0].querySelector('p').textContent } : { kana: sheets[0].querySelector('.sr-only').textContent },
+    /** Options that can be read whole, over the bar at the bottom. */
+    whole: options.filter(option => option.getBoundingClientRect().bottom <= document.querySelector('.pg-answer-bar').getBoundingClientRect().top).length,
     questions: statements.length + sheets.length,
     options: options.map(label),
     inView: asked.getBoundingClientRect().top >= bar - 1 && asked.getBoundingClientRect().top < innerHeight,

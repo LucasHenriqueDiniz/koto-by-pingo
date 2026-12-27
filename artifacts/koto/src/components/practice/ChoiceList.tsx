@@ -85,6 +85,8 @@ export function ChoiceList({
     <div className="pg-options" role="group" aria-label={typeof legend === 'string' ? legend : undefined}>
       <p className="pg-options-legend">
         <span>{legend}</span>
+        {/* On a short phone the last options may be under the answer bar: this says how far they go. */}
+        {!answered && choices.length > 1 && <span aria-hidden="true" className="pg-options-range">A–{KEYS[choices.length - 1]}</span>}
         {!answered && choices.length > 1 && (
           <span aria-hidden="true" className="pg-keys-hint">
             <kbd>A</kbd>–<kbd>{KEYS[choices.length - 1]}</kbd> {t.keysPick}

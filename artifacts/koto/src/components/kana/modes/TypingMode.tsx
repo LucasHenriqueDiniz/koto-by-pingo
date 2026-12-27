@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import type { KanaItem } from '../../../types/kana';
 import { useKanaTrainer } from '../../../hooks/useKanaTrainer';
 import { KanaInput } from '../KanaInput';
@@ -7,6 +7,8 @@ import { SessionStats } from '../../practice/SessionStats';
 import { MaterialIcon } from '../../ui/MaterialIcon';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../../practice/AnswerBar';
 import { useStrings } from '../../../contexts/LocaleContext';
+
+const DOUBLE_TAP_MS = 400;
 
 interface TypingModeProps {
   items: KanaItem[];
@@ -35,17 +37,24 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
     submit(inputValue);
   }, [inputValue, submit]);
 
+  const skippedAt = useRef(0);
+
   const handleNext = useCallback(() => {
+    // "Próximo" comes up under the finger that tapped "Não sei": a double tap would pass over the answer.
+    if (Date.now() - skippedAt.current < DOUBLE_TAP_MS) return;
     setInputValue('');
     next();
   }, [next]);
 
   const handleSkip = useCallback(() => {
     setInputValue('');
+    skippedAt.current = Date.now();
     skip();
   }, [skip]);
 
-  const outcome = feedback === 'idle' ? null : feedback;
+  const isSkipped = feedback === 'skipped';
+  // "I don't know" is no mistake: the answer comes with neither the red nor the green.
+  const outcome = feedback === 'correct' || feedback === 'wrong' ? feedback : null;
   const title = useFeedbackTitle(outcome, sessionTotal);
 
   if (!current) {
@@ -56,7 +65,7 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
     <div className="grid gap-[18px]">
       <Ask
         text={current.character}
-        note={showRomajiHint ? current.romaji : undefined}
+        note={showRomajiHint || isSkipped ? current.romaji : undefined}
         answer={current.romaji}
         outcome={outcome}
         data-testid="kana-character-display"
@@ -81,11 +90,11 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
 
       <AnswerBar
         outcome={outcome}
-        hint={t.typing.hint}
+        hint={isSkipped ? <strong className="text-foreground">{t.typing.readAs(current.romaji)}</strong> : t.typing.hint}
         title={title}
         message={outcome === 'wrong' ? p.answerWas(current.romaji) : p.correctMessage}
       >
-        {outcome ? (
+        {feedback !== 'idle' ? (
           <NextButton outcome={outcome} onClick={handleNext} data-testid="kana-next-btn" />
         ) : (
           <>

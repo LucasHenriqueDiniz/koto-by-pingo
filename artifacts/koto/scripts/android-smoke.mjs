@@ -151,6 +151,15 @@ adb('shell', 'input', 'text', 'zz');
 await tap('kana-submit-btn');
 await until('the answer to a real tap on the button, over the keyboard', () => page(`${byTestId('kana-next-btn')} !== null`), 10);
 check('the button over the keyboard takes the first tap', true);
+// "I don't know" shows the answer before the next kana.
+await click(page, 'kana-next-btn');
+await until('the next kana', () => page(`${byTestId('kana-skip-btn')} !== null`));
+await click(page, 'kana-skip-btn');
+await until('the way on after "I do not know"', () => page(`${byTestId('kana-next-btn')} !== null`), 10);
+await sleep(1000);
+screenshot('8-dont-know');
+const told = await page(`${byTestId('answer-bar')}.textContent`);
+check('"I do not know" shows the answer', /reads “[a-z]+”/.test(told), told);
 if (isKeyboardOpen()) adb('shell', 'input', 'keyevent', 'BACK');
 await until('the keyboard to close', () => !isKeyboardOpen(), 20);
 
@@ -222,6 +231,8 @@ try {
   await click(page, 'placement-start');
   const answers = placementAnswers('pt-BR');
   let asked = 0;
+  /** Questions with every option over the bar, with no scrolling. */
+  let whole = 0;
   let blocks = 1;
   for (;;) {
     await sleep(150);
@@ -233,16 +244,19 @@ try {
     }
     const question = await until('a question', async () => JSON.parse(await page(`JSON.stringify(${PLACEMENT_QUESTION})`)));
     const pick = rightOption(answers, question);
-    if (question.questions !== 1 || question.options.length > 4 || !question.inView || pick < 0) {
+    if (question.questions !== 1 || question.options.length > 4 || !question.inView || question.whole < 1 || pick < 0) {
       screenshot('failure-placement');
       check(`question ${asked + 1} of the placement test, in block ${blocks}, is alone and on the screen`, false, JSON.stringify(question));
     }
     asked += 1;
+    if (question.whole === question.options.length) whole += 1;
     if (asked > 70) throw new Error('the placement test does not move on');
     if (blocks === 2 && asked === 12) screenshot('13-placement-block-2');
     await page(`scrollTo(0, 200); ${byTestId(`placement-option-${pick}`)}.click()`);
   }
   check('the whole placement test asks one question at a time, each on the screen', blocks === 7 && asked > 40, `(${asked} questions in ${blocks} blocks)`);
+  // Two in three as measured; one in three before the head and the options got closer.
+  check('on a small phone most questions show all their options at once', whole / asked > 0.5, `(${whole} of ${asked})`);
 } finally {
   adb('shell', 'wm', 'size', 'reset');
   adb('shell', 'wm', 'density', 'reset');

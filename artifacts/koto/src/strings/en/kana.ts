@@ -36,7 +36,7 @@ export const kana: typeof source = {
     onlyWeak: 'Tricky ones only',
   },
   input: {
-    placeholder: 'Type the romaji...',
+    placeholder: 'Romaji',
   },
   canvas: {
     clear: 'Clear',
@@ -101,6 +101,7 @@ export const kana: typeof source = {
     prompt: 'Type the romaji for this kana',
     reading: 'Reading: ',
     dontKnow: "I don't know",
+    readAs: (romaji: string) => `It reads “${romaji}”.`,
     hint: 'Type the reading and check.',
   },
   wordBuilder: {
