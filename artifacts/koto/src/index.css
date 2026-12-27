@@ -1232,6 +1232,15 @@ html[data-ad-band] body::after {
     .nb-ask[data-draw] > :nth-child(2) { grid-area: 1 / 1 / span 2; }
   }
 
+  /* A small computer, with the side column beside: a smaller square, and the answers one under the other, or their words
+     are left with two letters a line. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .nb-ask:not([data-long], [data-draw]) { gap: 26px; }
+    .nb-ask:not([data-long], [data-draw], [data-card]) { grid-template-columns: 208px minmax(0, 1fr); }
+    .nb-ask:not([data-long], [data-draw], [data-card]) .nb-ask-sheet { --side: 204px; }
+    .nb-ask:not([data-long], [data-draw]) .pg-options > .grid:not(:has([data-variant='tile'])) { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+
   /* A study card on its pile: squared in front, ruled behind. */
   .nb-flip { position: relative; justify-self: center; width: min(100%, 520px); margin: 10px 0 14px; cursor: pointer; perspective: 1200px; }
   .nb-flip::before, .nb-flip::after { content: ''; position: absolute; inset: 0; border: 1.5px solid var(--pg-line-2); border-radius: 12px; background: var(--pg-surface); }
