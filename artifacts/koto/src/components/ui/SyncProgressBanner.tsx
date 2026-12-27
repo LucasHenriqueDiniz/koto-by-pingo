@@ -27,7 +27,7 @@ export function SyncProgressBanner() {
   }[state];
 
   return (
-    <div className="flex items-center justify-between flex-wrap gap-x-8 gap-y-3 rounded-xl border-2 border-foreground px-5 py-4" data-testid="sync-progress-banner">
+    <div className="flex items-center justify-between flex-wrap gap-x-8 gap-y-3 rounded-xl border-2 border-foreground bg-card px-5 py-4" data-testid="sync-progress-banner">
       <div className="flex items-center gap-3">
         <MaterialIcon name={state === 'error' ? 'warning' : 'cloud_upload'} size={28} className="flex-shrink-0" />
         <div>

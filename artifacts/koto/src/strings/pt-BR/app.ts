@@ -139,7 +139,7 @@ export const app = {
     /** This browser's progress was last sent to another account. */
     someoneElses: 'O progresso deste dispositivo é de outra conta. Nada foi enviado. Se ele também é seu, junte-o a esta conta.',
     scope:
-      'O que você treina vai para a conta sozinho e aparece nos seus outros dispositivos. Só ficam aqui o simulado pela metade, os traços que você desenhou e as suas preferências.',
+      'O que você treina vai para a conta sozinho e aparece nos seus outros dispositivos.',
     sync: 'Salvar agora',
     retry: 'Tentar de novo',
     join: 'Juntar a esta conta',

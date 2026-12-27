@@ -123,7 +123,7 @@ export const app: typeof source = {
       `We couldn't save to your account just now. The last time was ${when}. What came after is on this device, and the app tries again by itself.`,
     someoneElses: "The progress on this device belongs to another account. Nothing was sent. If it's yours too, add it to this account.",
     scope:
-      'What you practise goes to your account by itself and shows up on your other devices. Only half-finished mock exams, the strokes you drew and your preferences stay here.',
+      'What you practise goes to your account by itself and shows up on your other devices.',
     sync: 'Save now',
     retry: 'Try again',
     join: 'Add to this account',
