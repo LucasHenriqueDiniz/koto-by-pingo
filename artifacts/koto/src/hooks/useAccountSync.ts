@@ -16,7 +16,7 @@ const CHECK_AGAIN_MS = 5 * 60_000;
  */
 export function useAccountSync(): void {
   const { accounts } = usePlatform();
-  const { user } = accounts.useCurrentUser();
+  const { user, isAuthenticated } = accounts.useCurrentUser();
   const session = accounts.useSessionState();
   const getToken = accounts.useGetToken();
   const [location] = useLocation();
@@ -24,7 +24,8 @@ export function useAccountSync(): void {
   token.current = getToken;
   /** Something was practised and not sent yet. */
   const waiting = useRef(false);
-  const userId = user?.id;
+  // A visitor is a user too, with an id of its own.
+  const userId = isAuthenticated ? user?.id : undefined;
 
   useEffect(() => {
     if (!userId) {
