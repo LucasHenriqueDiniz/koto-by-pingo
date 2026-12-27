@@ -1,6 +1,8 @@
-import type { ExternalLink, PathLevel } from '../../types/path';
+import type { PathLevel } from '../../types/path';
 // .ts extensions let the content check import this file under plain Node.
 import { sameInEveryLocale as ja } from '../../strings/locale.ts';
+import { cureDolly, nhk } from './furtherReading.ts';
+import { arrival, bare, build, change, check, examples, hidden, line, mistake, part, pick, stop, text, tip, walk } from './write.ts';
 
 /**
  * Level 1: first words, the noun sentence and the basic particles. Examples are in kana with a space
@@ -8,28 +10,13 @@ import { sameInEveryLocale as ja } from '../../strings/locale.ts';
  * Romaji spells particles as they are read: は wa, を o, へ e.
  */
 
-/**
- * Optional deeper study; links only, nothing copied (neither the videos nor the transcript have a licence).
- * The transcript is a fan's; the channel is Cure Dolly's own.
- */
-const CURE_DOLLY: ExternalLink[] = [
-  {
-    href: 'https://kellenok.github.io/cure-script/',
-    label: 'Cure Dolly: a gramática japonesa explicada do zero (transcrição das aulas, feita por fãs, em inglês)',
-  },
-  {
-    href: 'https://www.youtube.com/channel/UCkdmU8hGK4Fg3LghTVtKltQ',
-    label: 'Organic Japanese with Cure Dolly: o canal oficial, com as aulas em vídeo (em inglês)',
-  },
-];
-
 export const level1: PathLevel = {
   id: 'nivel-1',
   badge: '1',
   title: { 'pt-BR': 'Primeiras frases', en: 'First sentences' },
   summary: {
-    'pt-BR': 'Cumprimentos, a frase “X は Y です”, perguntas, これ/それ/あれ e as partículas の, も, を, に, へ, で, と e が.',
-    en: 'Greetings, the “X は Y です” sentence, questions, これ/それ/あれ and the particles の, も, を, に, へ, で, と and が.',
+    'pt-BR': 'Cumprimentos, a frase “X は Y です”, perguntas, これ/それ/あれ, os números, as horas, o preço, as datas e as partículas の, も, を, に, へ, で, と e が.',
+    en: 'Greetings, the “X は Y です” sentence, questions, これ/それ/あれ, numbers, the time, prices, dates and the particles の, も, を, に, へ, で, と and が.',
   },
   tools: [
     { href: '/vocabulario', label: { 'pt-BR': 'Vocabulário', en: 'Vocabulary' } },
@@ -136,7 +123,6 @@ export const level1: PathLevel = {
           explanation: 'いいえ é “não”; はい é “sim”. Cuidado para não confundir com いい (bom).',
         },
       ],
-      furtherReading: CURE_DOLLY,
     },
     // ---------------------------------------------------------------- 2
     {
@@ -144,96 +130,55 @@ export const level1: PathLevel = {
       id: 'x-wa-y-desu',
       title: { 'pt-BR': 'X は Y です: a primeira frase', en: 'X は Y です: the first sentence' },
       summary: {
-        'pt-BR': 'O tópico com は e o “é / sou” educado com です.',
-        en: 'The topic with は and the polite “is / am” with です.',
+        'pt-BR': 'Dizer quem você é: o assunto com は, o “sou” no fim com です, e o “eu” que some.',
+        en: 'Say who you are: the topic with は, “am” at the end with です, and the “I” that disappears.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'A frase mais útil do começo tem a forma X は Y です: “quanto a X, é Y”. A partícula は marca o tópico, aquilo de que a frase está falando. です fecha a frase de forma educada e faz o papel de “é”, “sou” ou “são”.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'わたしは がくせいです。', romaji: 'watashi wa gakusei desu', translation: { 'pt-BR': 'Eu sou estudante.', en: 'I am a student.' } },
-            { japanese: 'わたしは マリアです。', romaji: 'watashi wa Maria desu', translation: { 'pt-BR': 'Eu sou a Maria.', en: 'I am Maria.' } },
-            { japanese: 'わたしは ブラジルじんです。', romaji: 'watashi wa burajirujin desu', translation: { 'pt-BR': 'Eu sou brasileiro(a).', en: 'I am Brazilian.' } },
-            { japanese: 'たなかさんは せんせいです。', romaji: 'Tanaka-san wa sensei desu', translation: { 'pt-BR': 'O(A) Tanaka é professor(a).', en: 'Tanaka is a teacher.' } },
-            { japanese: 'きょうは にちようびです。', romaji: 'kyou wa nichiyoubi desu', translation: { 'pt-BR': 'Hoje é domingo.', en: 'Today is Sunday.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'Escreve は, lê “wa”',
-          text: 'Quando は é partícula, ela se lê “wa”. Dentro de palavras continua “ha”: はな (hana, flor). É só ler a frase em voz alta algumas vezes que acostuma.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'O japonês não tem artigo (o, a, um) nem plural obrigatório: がくせい pode ser “estudante”, “o estudante” ou “estudantes”. E ele deixa de fora o que já está claro. Se todos sabem que você fala de si, basta がくせいです (“sou estudante”).',
-        },
-        {
-          kind: 'tip',
-          title: 'さん é para os outros',
-          text: 'さん vai depois do nome de outra pessoa, como “senhor” ou “senhora”, e serve para homens e mulheres. Nunca use さん no seu próprio nome.',
-        },
+        text('No fim desta aula você se apresenta em japonês.'),
+        examples(
+          line('はじめまして。', 'hajimemashite', ['Muito prazer.', 'Nice to meet you.']),
+          line('わたしは マリアです。', 'watashi wa Maria desu', ['Eu sou a Maria.', 'I am Maria.']),
+        ),
+        part('O “sou” fica no fim'),
+        text('A frase em japonês é uma caminhada. A chegada diz o que a pessoa é, ou o que acontece.'),
+        walk(
+          line('わたしは がくせいです。', 'watashi wa gakusei desu', ['Eu sou estudante.', 'I am a student.']),
+          stop('topic', 'は', 'assunto', 'わたしは', 'eu', 'Estou falando de mim.'),
+          arrival('がくせいです', 'estudante sou', 'がくせい é estudante. です é o “sou” educado, e fecha a frase.'),
+        ),
+        text('です serve para sou, é, somos e são: não muda com a pessoa.'),
+        check(pick('desu-c1', ['きょう é hoje, にちようび é domingo. Como se diz “Hoje é domingo”?', 'きょう is today, にちようび is Sunday. How do you say “Today is Sunday”?'], ['きょうは にちようびです。', 'きょうは です にちようび。', 'ですは きょう にちようび。'], 'です fica na chegada.', { spoken: { japanese: 'きょうは にちようびです。' } })),
+        part('A placa は diz o assunto'),
+        text('は vem colada depois da palavra e avisa: “é disto que vou falar”. Como placa, ela se lê “wa”. Dentro de uma palavra continua “ha”, como em はな (flor).'),
+        walk(
+          line('たなかさんは せんせいです。', 'Tanaka-san wa sensei desu', ['O(A) Tanaka é professor(a).', 'Tanaka is a teacher.']),
+          stop('topic', 'は', 'assunto', 'たなかさんは', 'Tanaka', 'Agora o assunto é o Tanaka. さん vai no nome dos outros, nunca no seu.'),
+          arrival('せんせいです', 'professor é', 'O que ele é: professor.'),
+        ),
+        mistake('Achar que は quer dizer “é”. Quem faz esse papel é です.'),
+        check(pick('desu-c2', ['Ponha a placa: “Eu sou brasileiro.”', 'Put the sign: “I am Brazilian.”'], ['は', 'です', 'さん'], 'ブラジル é Brasil; com じん no fim, é a pessoa de lá.', { japanese: 'わたし＿＿ ブラジルじんです。', spoken: { japanese: 'わたしは ブラジルじんです。' } })),
+        part('O assunto pode sumir'),
+        text('Você já faz isso: diz “sou estudante”, sem o “eu”. No japonês é ainda mais comum. A placa continua ali, escondida.'),
+        walk(
+          line('がくせいです。', 'gakusei desu', ['Sou estudante.', 'I am a student.']),
+          hidden('わたしは', 'は', '(eu)', 'Ninguém falou, mas todos sabem de quem é a conversa.'),
+          arrival('がくせいです', 'estudante sou', 'Uma frase inteira, com uma palavra e です.'),
+        ),
+        text('Uma diferença: “sou” já conta que é você. です não conta: pode ser eu, você ou o Tanaka. Quem responde é a conversa.'),
+        check(pick('desu-c3', ['Perguntam a você sobre o Tanaka, e você responde: せんせいです。 Quem é professor?', 'You are asked about Tanaka, and you answer: せんせいです。 Who is a teacher?'], [['O Tanaka', 'Tanaka'], ['Você', 'You'], ['Quem perguntou', 'The person who asked']], 'A pergunta era sobre ele, então o assunto escondido é ele.')),
       ],
       quiz: [
-        {
-          id: 'desu-q1',
-          prompt: { 'pt-BR': 'Complete com a partícula certa.', en: 'Fill in the right particle.' },
-          japanese: 'わたし＿＿ がくせいです。',
-          options: [ja('は'), ja('を'), ja('か'), ja('へ')],
-          answer: 0,
-          explanation: 'は marca o tópico: “quanto a mim, (sou) estudante”. Na frase X は Y です, o X sempre vem com は.',
-        },
-        {
-          id: 'desu-q2',
-          prompt: { 'pt-BR': 'Como se lê a partícula は em わたしは?', en: 'How is the particle は read in わたしは?' },
-          options: [ja('wa'), ja('ha'), ja('ba'), ja('a')],
-          answer: 0,
-          explanation: 'Como partícula, は se lê “wa”: watashi wa.',
-        },
-        {
-          id: 'desu-q3',
-          prompt: { 'pt-BR': 'O que significa a frase?', en: 'What does the sentence mean?' },
-          japanese: 'たなかさんは せんせいです。',
-          options: [
-            { 'pt-BR': 'O Tanaka é professor.', en: 'Tanaka is a teacher.' },
-            { 'pt-BR': 'Eu sou o Tanaka.', en: 'I am Tanaka.' },
-            { 'pt-BR': 'O Tanaka é estudante.', en: 'Tanaka is a student.' },
-            { 'pt-BR': 'O professor chama Tanaka?', en: 'Is the teacher called Tanaka?' },
-          ],
-          answer: 0,
-          explanation: 'たなかさん é o tópico (com は) e せんせい é o que se diz dele: “o Tanaka é professor”.',
-        },
-        {
-          id: 'desu-q4',
-          prompt: { 'pt-BR': 'Como dizer “Eu sou brasileiro”?', en: 'How do you say “I am Brazilian”?' },
-          options: [ja('わたしは ブラジルじんです。'), ja('わたしは ブラジルです。'), ja('わたしを ブラジルじんです。'), ja('ブラジルじんは わたしです。')],
-          answer: 0,
-          explanation: 'じん depois de um país forma a nacionalidade: ブラジルじん. わたしは ブラジルです fala do país, não da nacionalidade (ao pé da letra, “eu sou o Brasil”), e ブラジルじんは わたしです muda o tópico: “o brasileiro sou eu”.',
-        },
-        {
-          id: 'desu-q5',
-          prompt: { 'pt-BR': 'Você se chama Maria. Como se apresenta?', en: 'Your name is Maria. How do you introduce yourself?' },
-          options: [ja('わたしは マリアです。'), ja('わたしは マリアさんです。'), ja('マリアさんは わたしです。'), ja('わたしを マリアです。')],
-          answer: 0,
-          explanation: 'さん é para o nome dos outros, nunca para o seu: わたしは マリアです.',
-        },
-        {
-          id: 'desu-q6',
-          prompt: { 'pt-BR': 'Qual é o papel de です no fim da frase?', en: 'What does です do at the end of the sentence?' },
-          options: [
-            { 'pt-BR': 'Fecha a frase de forma educada, como “é” ou “sou”', en: 'It ends the sentence politely, like “is” or “am”' },
-            { 'pt-BR': 'Marca o tópico', en: 'It marks the topic' },
-            { 'pt-BR': 'Transforma a frase em pergunta', en: 'It turns the sentence into a question' },
-            { 'pt-BR': 'Coloca a frase no passado', en: 'It puts the sentence in the past' },
-          ],
-          answer: 0,
-          explanation: 'です é o “é / sou” educado. Quem marca o tópico é は, e quem faz a pergunta é か, da próxima lição.',
-        },
+        pick('desu-q1', ['Complete com a placa certa.', 'Fill in the right sign.'], ['は', 'を', 'か', 'へ'], 'は marca o assunto: “quanto a mim, sou estudante”.', { japanese: 'わたし＿＿ がくせいです。', spoken: { japanese: 'わたしは がくせいです。' } }),
+        pick('desu-q2', ['Como se lê は em わたしは?', 'How is は read in わたしは?'], ['wa', 'ha', 'ba', 'a'], 'Como placa, は se lê “wa”: watashi wa.'),
+        pick('desu-q3', ['O que significa a frase?', 'What does the sentence mean?'], [['O Tanaka é professor.', 'Tanaka is a teacher.'], ['Eu sou o Tanaka.', 'I am Tanaka.'], ['O Tanaka é estudante.', 'Tanaka is a student.'], ['O professor se chama Tanaka?', 'Is the teacher called Tanaka?']], 'たなかさん é o assunto (com は) e せんせい é o que se diz dele.', { japanese: 'たなかさんは せんせいです。', spoken: { japanese: 'たなかさんは せんせいです。' } }),
+        pick('desu-q4', ['Como dizer “Eu sou brasileiro”?', 'How do you say “I am Brazilian”?'], ['わたしは ブラジルじんです。', 'わたしは ブラジルです。', 'わたしを ブラジルじんです。', 'わたしは です ブラジルじん。'], 'じん depois de um país forma a nacionalidade: ブラジルじん. Sem じん, a frase fala do país.', { spoken: { japanese: 'わたしは ブラジルじんです。' } }),
+        build('desu-q7', ['Você é a Maria. Apresente-se: “Eu sou a Maria.”', 'You are Maria. Introduce yourself: “I am Maria.”'], ['わたしは', 'マリアです。'], ['マリアさんです。', 'わたしを'], 'さん é só para o nome dos outros.', { spoken: { japanese: 'わたしは マリアです。' }, also: [['マリアです。']] }),
+        build('desu-q8', ['Diga: “O Tanaka é professor.”', 'Say: “Tanaka is a teacher.”'], ['たなかさんは', 'せんせいです。'], ['せんせいは', 'わたしは'], 'O assunto é o Tanaka, e です fecha a frase.', { spoken: { japanese: 'たなかさんは せんせいです。' } }),
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(2, 'Apresentar-se com です, e por que わたしは quase sempre some da frase.'),
+        cureDolly(3, 'Por que は é “quanto a…” e não “é”. Ela usa だ, a forma informal de です.'),
+      ],
     },
     // ---------------------------------------------------------------- 3
     {
@@ -328,7 +273,9 @@ export const level1: PathLevel = {
           explanation: 'です e depois か: にほんじんですか (é japonês?).',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(1, 'A pergunta com か, em “onde fica?”. A palavra どこ (onde) é da nossa próxima lição.'),
+      ],
     },
     // ---------------------------------------------------------------- 4
     {
@@ -336,43 +283,42 @@ export const level1: PathLevel = {
       id: 'kore-sore-are',
       title: { 'pt-BR': 'これ, それ, あれ: isto, isso, aquilo', en: 'これ, それ, あれ: this, that, that over there' },
       summary: {
-        'pt-BR': 'Quatro prefixos que mostram onde as coisas estão: こ, そ, あ e ど.',
-        en: 'Four prefixes that say where things are: こ, そ, あ and ど.',
+        'pt-BR': 'O que é isso?, esta pessoa, onde fica o banheiro?: apontar para coisas, pessoas e lugares.',
+        en: 'What is that?, this person, where is the toilet?: pointing at things, people and places.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'O japonês aponta para as coisas com quatro prefixos: こ (perto de quem fala), そ (perto de quem ouve), あ (longe dos dois) e ど (a pergunta). Com eles se formam três séries de palavras.',
-        },
-        {
-          kind: 'table',
-          head: ['', 'こ: perto de mim', 'そ: perto de você', 'あ: longe dos dois', 'ど: pergunta'],
-          rows: [
-            ['coisa (sozinha)', 'これ isto', 'それ isso', 'あれ aquilo', 'どれ qual?'],
-            ['antes de um substantivo', 'この este', 'その esse', 'あの aquele', 'どの qual?'],
-            ['lugar', 'ここ aqui', 'そこ aí', 'あそこ lá', 'どこ onde?'],
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'これ, それ e あれ ficam sozinhos, no lugar da coisa: これは ほんです (isto é um livro). この, その e あの nunca ficam sozinhos: sempre vem um substantivo logo depois, como この ひと (esta pessoa).',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'これは ほんです。', romaji: 'kore wa hon desu', translation: { 'pt-BR': 'Isto é um livro.', en: 'This is a book.' } },
-            { japanese: 'それは なんですか。', romaji: 'sore wa nan desu ka', translation: { 'pt-BR': 'O que é isso (perto de você)?', en: 'What is that (near you)?' } },
-            { japanese: 'あれは がっこうです。', romaji: 'are wa gakkou desu', translation: { 'pt-BR': 'Aquilo (lá longe) é uma escola.', en: 'That (over there) is a school.' } },
-            { japanese: 'この ひとは せんせいです。', romaji: 'kono hito wa sensei desu', translation: { 'pt-BR': 'Esta pessoa é professora.', en: 'This person is a teacher.' } },
-            { japanese: 'ここは えきです。', romaji: 'koko wa eki desu', translation: { 'pt-BR': 'Aqui é a estação.', en: 'This is the station.' } },
-            { japanese: 'トイレは どこですか。', romaji: 'toire wa doko desu ka', translation: { 'pt-BR': 'Onde fica o banheiro?', en: 'Where is the toilet?' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'Português também tem isso',
-          text: '“Isto, isso, aquilo” e “aqui, aí, lá” funcionam quase igual: こ é “isto/aqui”, そ é “isso/aí”, あ é “aquilo/lá”. A diferença é que o japonês respeita a regra com mais cuidado, inclusive na fala.',
-        },
+        text('No fim desta aula você aponta para uma coisa e pergunta o que é.'),
+        examples(
+          line('それは なんですか。', 'sore wa nan desu ka', ['O que é isso?', 'What is that?']),
+          line('これは ほんです。', 'kore wa hon desu', ['Isto é um livro.', 'This is a book.']),
+        ),
+        part('これ, それ, あれ: a coisa'),
+        text('Em português existe “isto”, “isso” e “aquilo”. O japonês divide igual, e leva a distância a sério: こ é perto de mim, そ é perto de você, あ é longe dos dois.'),
+        walk(
+          line('それは なんですか。', 'sore wa nan desu ka', ['O que é isso?', 'What is that?']),
+          stop('topic', 'は', 'assunto', 'それは', 'isso', 'A coisa está perto de você, não de mim.'),
+          arrival('なんですか', 'é o quê?', 'なん é “o quê”, e か faz a pergunta.'),
+        ),
+        examples(line('あれは がっこうです。', 'are wa gakkou desu', ['Aquilo é uma escola.', 'That over there is a school.'])),
+        check(pick('kosoado-c1', ['Você mostra a caneta que está na sua mão. Complete: “Isto é uma caneta.”', 'You show the pen in your hand. Fill in: “This is a pen.”'], ['これ', 'それ', 'あれ'], 'Está com você: こ.', { japanese: '＿＿は ペンです。', spoken: { japanese: 'これは ペンです。' } })),
+        part('この, その, あの: a coisa com o nome'),
+        text('Quando você diz o nome da coisa, れ vira の: この ほん, “este livro”. この nunca fica sozinho: o nome vem logo depois.'),
+        walk(
+          line('この ひとは せんせいです。', 'kono hito wa sensei desu', ['Esta pessoa é professora.', 'This person is a teacher.']),
+          stop('topic', 'は', 'assunto', 'この ひとは', 'esta pessoa', 'この gruda em ひと. A placa vem depois dos dois.'),
+          arrival('せんせいです', 'é professora', 'A chegada de sempre.'),
+        ),
+        mistake('Dizer これ ほん para “este livro”. Com o nome depois, é この ほん.'),
+        check(pick('kosoado-c2', ['Complete: “Aquela pessoa é estudante.”', 'Fill in: “That person over there is a student.”'], ['あの', 'あれ', 'この'], 'ひと vem logo depois, então é a forma com の. Longe dos dois é あ.', { japanese: '＿＿ ひとは がくせいです。', spoken: { japanese: 'あの ひとは がくせいです。' } })),
+        part('ここ, そこ, あそこ: o lugar'),
+        text('Aqui, aí, lá. Para perguntar “onde”, use どこ.'),
+        examples(
+          line('トイレは どこですか。', 'toire wa doko desu ka', ['Onde fica o banheiro?', 'Where is the toilet?']),
+          line('ここは えきです。', 'koko wa eki desu', ['Aqui é a estação.', 'This is the station.']),
+        ),
+        check(pick('kosoado-c3', ['Você aponta para o fundo do corredor. Complete: “O banheiro é lá.”', 'You point down the corridor. Fill in: “The toilet is over there.”'], ['あそこ', 'あれ', 'ここ'], 'É um lugar, longe dos dois: あそこ.', { japanese: 'トイレは ＿＿です。', spoken: { japanese: 'トイレは あそこです。' } })),
+        { kind: 'table', head: ['Onde está', 'Palavras'], rows: [['こ: perto de mim', 'これ, この, ここ'], ['そ: perto de você', 'それ, その, そこ'], ['あ: longe dos dois', 'あれ, あの, あそこ'], ['ど: pergunta', 'どれ (qual), どの (qual, com nome), どこ (onde)']] },
+        tip('Sem “o”, “a” e “um”', 'O japonês não tem artigo, e o plural quase nunca aparece: ほん pode ser “livro”, “o livro”, “um livro” ou “livros”. Quem diz qual é a conversa.'),
       ],
       quiz: [
         {
@@ -429,9 +375,112 @@ export const level1: PathLevel = {
           explanation: 'その (esse) vem sempre com um substantivo: その ほん. それ, そこ e どれ ficam sozinhos.',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(9, 'Perguntar o que é uma coisa com これ, それ e あれ.'),
+        cureDolly(20, 'A lógica de こ, そ, あ e ど. Pare quando chegar em こんな: o resto fica para bem mais tarde.'),
+      ],
     },
     // ---------------------------------------------------------------- 5
+    {
+      kind: 'lesson',
+      id: 'numeros-e-horas',
+      added: '2026-12-26',
+      title: { 'pt-BR': 'なんじ: números até 12 e as horas', en: 'なんじ: numbers up to 12 and the time' },
+      summary: {
+        'pt-BR': 'Contar de 1 a 12, perguntar e dizer as horas, e “e meia” com はん.',
+        en: 'Count from 1 to 12, ask and tell the time, and “half past” with はん.',
+      },
+      blocks: [
+        text('No fim desta aula você pergunta e responde as horas.'),
+        examples(
+          line('いま なんじですか。', 'ima nanji desu ka', ['Que horas são agora?', 'What time is it now?']),
+          line('さんじです。', 'sanji desu', ['São três horas.', 'It is three o’clock.']),
+        ),
+        part('De 1 a 12'),
+        text('Toque para ouvir. Depois do dez, é só somar: 11 é “dez-um”.'),
+        {
+          kind: 'numbers',
+          items: [
+            { label: '1', japanese: 'いち', romaji: 'ichi' }, { label: '2', japanese: 'に', romaji: 'ni' }, { label: '3', japanese: 'さん', written: '三', romaji: 'san' },
+            { label: '4', japanese: 'よん', romaji: 'yon' }, { label: '5', japanese: 'ご', romaji: 'go' }, { label: '6', japanese: 'ろく', romaji: 'roku' },
+            { label: '7', japanese: 'なな', romaji: 'nana' }, { label: '8', japanese: 'はち', romaji: 'hachi' }, { label: '9', japanese: 'きゅう', romaji: 'kyuu' },
+            { label: '10', japanese: 'じゅう', romaji: 'juu' }, { label: '11', japanese: 'じゅういち', romaji: 'juuichi' }, { label: '12', japanese: 'じゅうに', romaji: 'juuni' },
+          ],
+        },
+        text('O 4, o 7 e o 9 mudam de nome em algumas palavras. As horas são uma delas.'),
+        part('A hora é número + じ'),
+        text('さん e じ: さんじ, três horas. Três horários mudam o número:'),
+        {
+          kind: 'numbers',
+          items: [
+            { label: '4h', japanese: 'よじ', romaji: 'yoji', odd: true }, { label: '7h', japanese: 'しちじ', romaji: 'shichiji', odd: true }, { label: '9h', japanese: 'くじ', romaji: 'kuji', odd: true },
+          ],
+        },
+        check(pick('hora-c1', ['Que horas são?', 'What time is it?'], ['よじ', 'よんじ', 'しじ'], '4 horas é よじ.', { clock: [4, 0], spoken: { japanese: 'よじ' } })),
+        part('E meia: はん'),
+        text('Ponha はん (metade) depois da hora: さんじはん, três e meia.'),
+        check(pick('hora-c2', ['Que horas são?', 'What time is it?'], ['しちじはん', 'しちはんじ', 'はんしちじ'], 'Primeiro a hora, depois はん.', { clock: [7, 30], spoken: { japanese: 'しちじはん' } })),
+        tip('Para perguntar a alguém', 'Comece com すみません (com licença): すみません、いま なんじですか。'),
+      ],
+      quiz: [
+        pick('hora-q1', ['Que número é este?', 'Which number is this?'], ['11', '12', '10', '1'], 'じゅう (dez) e いち (um): onze.', { japanese: 'じゅういち', spoken: { japanese: 'じゅういち' } }),
+        pick('hora-q2', ['Que horas são?', 'What time is it?'], ['くじ', 'きゅうじ', 'ごじ', 'じゅうじ'], '9 horas é くじ: aqui o 9 muda de きゅう para く.', { clock: [9, 0], spoken: { japanese: 'くじ' } }),
+        pick('hora-q3', ['Que horas são?', 'What time is it?'], ['ろくじはん', 'ろくじ', 'しちじはん', 'はんろくじ'], 'ろくじ e はん depois: seis e meia.', { clock: [6, 30], spoken: { japanese: 'ろくじはん' } }),
+        pick('hora-q4', ['O que significa a pergunta?', 'What does the question mean?'], [['Que horas são agora?', 'What time is it now?'], ['O que é isto?', 'What is this?'], ['Que dia é hoje?', 'What day is it today?'], ['Onde fica?', 'Where is it?']], 'なんじ é “que horas”: なん (que) e じ (hora). いま é “agora”.', { japanese: 'いま なんじですか。', spoken: { japanese: 'いま なんじですか。' } }),
+        build('hora-q5', ['テスト é prova. Diga: “A prova é às nove.”', 'テスト is a test. Say: “The test is at nine.”'], ['テストは', 'くじです。'], ['きゅうじです。', 'テストを'], '9 horas é くじ, e です fecha a frase.', { spoken: { japanese: 'テストは くじです。' } }),
+        build('hora-q6', ['Pergunte a alguém: “Com licença, que horas são agora?”', 'Ask someone: “Excuse me, what time is it now?”'], ['すみません、', 'いま', 'なんじですか。'], ['なんですか。'], 'なんじ pergunta a hora. なんですか seria “o que é?”.', { spoken: { japanese: 'すみません、いま なんじですか。' } }),
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'quanto-custa',
+      added: '2026-12-26',
+      title: { 'pt-BR': 'いくら: números grandes e quanto custa', en: 'いくら: big numbers and how much it is' },
+      summary: {
+        'pt-BR': 'Contar até 10.000, perguntar o preço e pedir “este, por favor”.',
+        en: 'Count up to 10,000, ask the price and say “this one, please”.',
+      },
+      blocks: [
+        text('No fim desta aula você pergunta o preço, entende a resposta e compra.'),
+        examples(
+          line('これは いくらですか。', 'kore wa ikura desu ka', ['Quanto custa isto?', 'How much is this?']),
+          line('ごひゃくえんです。', 'gohyaku en desu', ['São 500 ienes.', 'It is 500 yen.']),
+        ),
+        part('Dezena, cem, mil'),
+        text('Os números de 1 a 9 você já tem. Agora é só pôr na frente: 20 é “dois-dez”, 500 é “cinco-cem”.'),
+        { kind: 'numbers', items: [
+          { label: '10', japanese: 'じゅう', romaji: 'juu' }, { label: '20', japanese: 'にじゅう', romaji: 'nijuu' }, { label: '50', japanese: 'ごじゅう', romaji: 'gojuu' },
+          { label: '100', japanese: 'ひゃく', romaji: 'hyaku' }, { label: '200', japanese: 'にひゃく', romaji: 'nihyaku' }, { label: '500', japanese: 'ごひゃく', romaji: 'gohyaku' },
+          { label: '1.000', japanese: 'せん', romaji: 'sen' }, { label: '2.000', japanese: 'にせん', romaji: 'nisen' }, { label: '10.000', japanese: 'いちまん', romaji: 'ichiman' },
+        ] },
+        text('Cem e mil não levam o “um”: ひゃく, せん. Dez mil leva: いちまん.'),
+        check(pick('kau-c1', ['Que número é este?', 'Which number is this?'], ['350', '530', '305'], 'さんびゃく é 300, e ごじゅう é 50. O ひゃく muda de som depois do さん.', { japanese: 'さんびゃく ごじゅう', spoken: { japanese: 'さんびゃく ごじゅう' } })),
+        text('Nas centenas e nos milhares, estes cinco mudam de som:'),
+        { kind: 'numbers', items: [
+          { label: '300', japanese: 'さんびゃく', romaji: 'sanbyaku', odd: true }, { label: '600', japanese: 'ろっぴゃく', romaji: 'roppyaku', odd: true }, { label: '800', japanese: 'はっぴゃく', romaji: 'happyaku', odd: true },
+          { label: '3.000', japanese: 'さんぜん', romaji: 'sanzen', odd: true }, { label: '8.000', japanese: 'はっせん', romaji: 'hassen', odd: true },
+        ] },
+        part('Perguntar e comprar'),
+        walk(
+          line('コーヒーは いくらですか。', 'koohii wa ikura desu ka', ['Quanto custa o café?', 'How much is the coffee?']),
+          stop('topic', 'は', 'assunto', 'コーヒーは', 'o café', 'A conversa é sobre o café.'),
+          arrival('いくらですか', 'quanto é?', 'いくら é “quanto”, só para preço.'),
+        ),
+        text('Na resposta, えん (iene, o dinheiro do Japão) vem colado no número: ひゃくえん, せんえん.'),
+        examples(line('これを ください。', 'kore o kudasai', ['Este, por favor.', 'This one, please.'])),
+        text('ください é “me dê, por favor”. Por enquanto, guarde a frase inteira: coisa + を + ください. A placa を ganha uma aula só dela, a dos verbos.'),
+        check(pick('kau-c2', ['みず é água. Como se pede “Água, por favor”?', 'みず is water. How do you say “Water, please”?'], ['みずを ください。', 'みずは いくらですか。', 'みずを くださいですか。'], 'O que você quer, com を, e ください no fim.', { spoken: { japanese: 'みずを ください。' } })),
+      ],
+      quiz: [
+        pick('kau-q1', ['Quanto custa?', 'How much is it?'], [['500 ienes', '500 yen'], ['50 ienes', '50 yen'], ['5.000 ienes', '5,000 yen'], ['600 ienes', '600 yen']], 'ご é 5, e ひゃく é 100.', { japanese: 'ごひゃくえんです。', spoken: { japanese: 'ごひゃくえんです。' } }),
+        pick('kau-q2', ['Quanto custa?', 'How much is it?'], [['3.000 ienes', '3,000 yen'], ['300 ienes', '300 yen'], ['4.000 ienes', '4,000 yen'], ['30.000 ienes', '30,000 yen']], 'せん é mil. Depois de さん, vira ぜん.', { japanese: 'さんぜんえんです。', spoken: { japanese: 'さんぜんえんです。' } }),
+        pick('kau-q3', ['O que significa?', 'What does it mean?'], [['Quanto custa isto?', 'How much is this?'], ['O que é isto?', 'What is this?'], ['De quem é isto?', 'Whose is this?'], ['Que horas são?', 'What time is it?']], 'いくら é “quanto”.', { japanese: 'これは いくらですか。', spoken: { japanese: 'これは いくらですか。' } }),
+        pick('kau-q4', ['Como se diz 10.000?', 'How do you say 10,000?'], ['いちまん', 'じゅうせん', 'まん', 'じゅうまん'], 'O japonês tem uma palavra para dez mil: まん. E ela leva o いち.', { spoken: { japanese: 'いちまん' } }),
+        build('kau-q5', ['Pergunte: “Quanto custa o café?”', 'Ask: “How much is the coffee?”'], ['コーヒーは', 'いくらですか。'], ['なんじですか。', 'コーヒーを'], 'O café é o assunto, e いくら pergunta o preço. なんじ é “que horas”.', { spoken: { japanese: 'コーヒーは いくらですか。' } }),
+        build('kau-q6', ['Você escolheu. Diga: “Este, por favor.”', 'You have chosen. Say: “This one, please.”'], ['これを', 'ください。'], ['いくら', 'これは'], 'O que você quer leva を.', { spoken: { japanese: 'これを ください。' } }),
+      ],
+    },
+    // ---------------------------------------------------------------- 6
     {
       kind: 'lesson',
       id: 'particula-no',
@@ -523,9 +572,11 @@ export const level1: PathLevel = {
           explanation: 'A origem vem primeiro, ligada por の: ブラジルの コーヒー.',
         },
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(8, 'O の para apresentar alguém: ともだちの あやかさん, “minha amiga Ayaka”.'),
+      ],
     },
-    // ---------------------------------------------------------------- 6
+    // ---------------------------------------------------------------- 7
     {
       kind: 'lesson',
       id: 'particula-mo',
@@ -615,327 +666,244 @@ export const level1: PathLevel = {
           explanation: 'も fica logo depois de quem também é: わたしも. わたしは ブラジルじんもです não existe, e com か no fim a resposta virava pergunta.',
         },
       ],
-      furtherReading: CURE_DOLLY,
     },
-    // ---------------------------------------------------------------- 7
+    // ---------------------------------------------------------------- 8
     {
       kind: 'lesson',
       id: 'verbos-e-wo',
       title: { 'pt-BR': 'Verbos em ます e o objeto com を', en: 'ます verbs and the object with を' },
       summary: {
-        'pt-BR': 'Como, não como, comi, não comi; e a partícula を.',
-        en: 'I eat, I don’t eat, I ate, I didn’t eat; and the particle を.',
+        'pt-BR': 'Como, não como, o que você lê?: o verbo na chegada e a placa を.',
+        en: 'I eat, I don’t eat, what do you read?: the verb at the arrival, and the sign を.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'Em japonês, o verbo vem no fim da frase. A forma em ます é a educada, a que se usa com quem não é da família ou amigo próximo. Ela muda o final para negar e para ir ao passado.',
-        },
-        {
-          kind: 'table',
-          head: ['', 'presente / futuro', 'negativa', 'passado', 'passado negativo'],
-          rows: [
-            ['comer', 'たべます', 'たべません', 'たべました', 'たべませんでした'],
-            ['beber', 'のみます', 'のみません', 'のみました', 'のみませんでした'],
-            ['ver', 'みます', 'みません', 'みました', 'みませんでした'],
-            ['ler', 'よみます', 'よみません', 'よみました', 'よみませんでした'],
-            ['fazer', 'します', 'しません', 'しました', 'しませんでした'],
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'Não há um futuro separado: たべます é “como” ou “vou comer”, conforme o contexto. A partícula を marca o objeto, a coisa que recebe a ação. Escreve-se を e lê-se “o”. A ordem básica é: quem は, o quê を, verbo.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'パンを たべます。', romaji: 'pan o tabemasu', translation: { 'pt-BR': 'Como pão. / Vou comer pão.', en: 'I eat bread. / I will eat bread.' } },
-            { japanese: 'わたしは コーヒーを のみません。', romaji: 'watashi wa koohii o nomimasen', translation: { 'pt-BR': 'Eu não bebo café.', en: 'I don’t drink coffee.' } },
-            { japanese: 'きのう えいがを みました。', romaji: 'kinou eiga o mimashita', translation: { 'pt-BR': 'Ontem vi um filme.', en: 'Yesterday I watched a film.' } },
-            { japanese: 'しゅくだいを しませんでした。', romaji: 'shukudai o shimasen deshita', translation: { 'pt-BR': 'Não fiz a lição de casa.', en: 'I didn’t do my homework.' } },
-            { japanese: 'なにを よみますか。', romaji: 'nani o yomimasu ka', translation: { 'pt-BR': 'O que você vai ler?', en: 'What will you read?' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'を só existe como partícula',
-          text: 'Hoje を quase só aparece como partícula. O som “o” dentro das palavras se escreve お: おちゃ, おかし.',
-        },
+        text('No fim desta aula você diz o que faz e o que não faz.'),
+        examples(
+          line('なにを よみますか。', 'nani o yomimasu ka', ['O que você vai ler?', 'What will you read?']),
+          line('ほんを よみます。', 'hon o yomimasu', ['Vou ler um livro.', 'I will read a book.']),
+        ),
+        part('A ação fica na chegada'),
+        text('Em português: “como pão”. Em japonês, a ação espera o fim: “pão como”.'),
+        walk(
+          line('わたしは パンを たべます。', 'watashi wa pan o tabemasu', ['Eu como pão.', 'I eat bread.']),
+          stop('topic', 'は', 'assunto', 'わたしは', 'eu', 'Estou falando de mim.'),
+          stop('object', 'を', 'o que se come', 'パンを', 'pão', 'を marca aquilo que recebe a ação. Lê-se “o”.'),
+          arrival('たべます', 'como', 'A ação. O final ます é educado, como o です.'),
+        ),
+        text('O verbo não muda com a pessoa: たべます é como, come, comemos e comem. E serve também para o futuro: “vou comer”.'),
+        check(pick('wo-c1', ['コーヒー é café, のみます é beber. Como se diz “Bebo café”?', 'コーヒー is coffee, のみます is to drink. How do you say “I drink coffee”?'], ['コーヒーを のみます。', 'のみます コーヒーを。', 'コーヒーは のみますを。'], 'O café leva を, e a ação fica no fim.', { spoken: { japanese: 'コーヒーを のみます。' } })),
+        part('Para dizer “não”: ません'),
+        text('Só a chegada muda: ます vira ません.'),
+        change(['たべます', 'たべません', 'como, não como'], ['のみます', 'のみません', 'bebo, não bebo'], ['みます', 'みません', 'vejo, não vejo'], ['よみます', 'よみません', 'leio, não leio'], ['します', 'しません', 'faço, não faço']),
+        examples(line('わたしは コーヒーを のみません。', 'watashi wa koohii o nomimasen', ['Eu não bebo café.', 'I don’t drink coffee.'])),
+        mistake('Procurar uma palavra para “não” antes do verbo. Em japonês, o “não” é o final do verbo.'),
+        check(pick('wo-c2', ['えいが é filme. Como se diz “Não vejo filmes”?', 'えいが is film. How do you say “I don’t watch films”?'], ['えいがを みません。', 'えいがを みます。', 'いいえ えいがを みます。'], 'み fica, e ます vira ません.', { spoken: { japanese: 'えいがを みません。' } })),
+        tip('を só existe como placa', 'Hoje を quase só aparece como partícula. O som “o” dentro das palavras se escreve お: おちゃ, おかし.'),
       ],
       quiz: [
-        {
-          id: 'wo-q1',
-          prompt: { 'pt-BR': 'Complete: “Como pão.”', en: 'Fill in: “I eat bread.”' },
-          japanese: 'パン＿＿ たべます。',
-          options: [ja('を'), ja('の'), ja('か'), ja('へ')],
-          answer: 0,
-          explanation: 'パン é o que se come, o objeto, então leva を.',
-        },
-        {
-          id: 'wo-q2',
-          prompt: { 'pt-BR': 'Como se lê a partícula を?', en: 'How is the particle を read?' },
-          options: [ja('o'), ja('wa'), ja('e'), ja('n')],
-          answer: 0,
-          explanation: 'を se lê “o”, igual a お. Por isso o rōmaji escreve “pan o tabemasu”.',
-        },
-        {
-          id: 'wo-q3',
-          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: 'きのう えいがを みました。',
-          options: [
-            { 'pt-BR': 'Ontem vi um filme.', en: 'Yesterday I watched a film.' },
-            { 'pt-BR': 'Amanhã vou ver um filme.', en: 'Tomorrow I will watch a film.' },
-            { 'pt-BR': 'Ontem não vi um filme.', en: 'Yesterday I didn’t watch a film.' },
-            { 'pt-BR': 'Ontem fiz um filme.', en: 'Yesterday I made a film.' },
-          ],
-          answer: 0,
-          explanation: 'きのう é “ontem” e みました é o passado de みます (ver).',
-        },
-        {
-          id: 'wo-q4',
-          prompt: { 'pt-BR': 'Como dizer “Não bebo café”?', en: 'How do you say “I don’t drink coffee”?' },
-          options: [ja('コーヒーを のみません。'), ja('コーヒーを のみました。'), ja('コーヒーを のみませんでした。'), ja('コーヒーを のみます。')],
-          answer: 0,
-          explanation: 'のみません é a negativa do presente. のみませんでした é “não bebi”, e のみました é “bebi”.',
-        },
-        {
-          id: 'wo-q5',
-          prompt: { 'pt-BR': 'O que significa たべませんでした?', en: 'What does たべませんでした mean?' },
-          japanese: 'たべませんでした',
-          options: [
-            { 'pt-BR': 'não comi', en: 'I didn’t eat' },
-            { 'pt-BR': 'não como', en: 'I don’t eat' },
-            { 'pt-BR': 'comi', en: 'I ate' },
-            { 'pt-BR': 'vou comer', en: 'I will eat' },
-          ],
-          answer: 0,
-          explanation: 'ません é a negação e でした leva ao passado: ませんでした é “não (fiz)”.',
-        },
-        {
-          id: 'wo-q6',
-          prompt: { 'pt-BR': 'Onde fica o verbo numa frase em japonês?', en: 'Where does the verb go in a Japanese sentence?' },
-          options: [
-            { 'pt-BR': 'No fim', en: 'At the end' },
-            { 'pt-BR': 'No começo', en: 'At the beginning' },
-            { 'pt-BR': 'Logo depois do sujeito', en: 'Right after the subject' },
-            { 'pt-BR': 'Em qualquer lugar', en: 'Anywhere' },
-          ],
-          answer: 0,
-          explanation: 'O verbo fecha a frase, e as partículas mostram o papel de cada palavra antes dele.',
-        },
+        pick('wo-q1', ['Complete: “Como pão.”', 'Fill in: “I eat bread.”'], ['を', 'の', 'か', 'へ'], 'O pão recebe a ação, então leva を.', { japanese: 'パン＿＿ たべます。', spoken: { japanese: 'パンを たべます。' } }),
+        pick('wo-q2', ['Como se lê a partícula を?', 'How is the particle を read?'], ['o', 'wa', 'e', 'n'], 'を se lê “o”, igual a お: pan o tabemasu.'),
+        pick('wo-q6', ['Onde fica o verbo numa frase em japonês?', 'Where does the verb go in a Japanese sentence?'], [['No fim', 'At the end'], ['No começo', 'At the beginning'], ['Logo depois do assunto', 'Right after the topic'], ['Em qualquer lugar', 'Anywhere']], 'O verbo é a chegada, e fecha a frase.'),
+        pick('wo-q7', ['O que significa?', 'What does it mean?'], [['O que você vai ler?', 'What will you read?'], ['Você vai ler?', 'Will you read?'], ['Que livro é este?', 'Which book is this?'], ['Não vou ler.', 'I won’t read.']], 'なに é “o quê”, leva を porque é o que se lê, e か faz a pergunta.', { japanese: 'なにを よみますか。', spoken: { japanese: 'なにを よみますか。' } }),
+        build('wo-q4', ['Diga: “Eu não bebo café.”', 'Say: “I don’t drink coffee.”'], ['わたしは', 'コーヒーを', 'のみません。'], ['のみます。', 'コーヒーか'], 'O café leva を, e ません diz o “não”.', { spoken: { japanese: 'わたしは コーヒーを のみません。' }, also: [['コーヒーを', 'のみません。'], ['コーヒーを', 'わたしは', 'のみません。']] }),
+        build('wo-q8', ['しゅくだい é lição de casa. Diga: “Vou fazer a lição de casa.”', 'しゅくだい is homework. Say: “I will do my homework.”'], ['しゅくだいを', 'します。'], ['しません。', 'しゅくだいは'], 'します é fazer, e a lição leva を.', { spoken: { japanese: 'しゅくだいを します。' } }),
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(4, 'Dizer o que você vai fazer, com を e a forma em ます. Os grupos de verbos ficam para o N5.'),
+        cureDolly(2, 'O que を faz e por que o “eu” some. Ela usa たべる, a forma do dicionário, no lugar de たべます.'),
+      ],
     },
-    // ---------------------------------------------------------------- 8
+    {
+      kind: 'lesson',
+      id: 'ontem-mashita',
+      added: '2026-12-26',
+      title: { 'pt-BR': 'ました: ontem comi, ontem não comi', en: 'ました: I ate, I didn’t eat' },
+      summary: {
+        'pt-BR': 'O passado dos verbos em ます: vi um filme, não fiz a lição.',
+        en: 'The past of ます verbs: I watched a film, I didn’t do my homework.',
+      },
+      blocks: [
+        text('No fim desta aula você conta o que fez ontem.'),
+        examples(
+          line('きのう なにを しましたか。', 'kinou nani o shimashita ka', ['O que você fez ontem?', 'What did you do yesterday?']),
+          line('えいがを みました。', 'eiga o mimashita', ['Vi um filme.', 'I watched a film.']),
+        ),
+        part('Já foi: ます vira ました'),
+        walk(
+          line('きのう えいがを みました。', 'kinou eiga o mimashita', ['Ontem vi um filme.', 'Yesterday I watched a film.']),
+          bare('quando', 'きのう', 'ontem', 'きのう não leva placa. Palavras como ontem, hoje e amanhã ficam sozinhas.'),
+          stop('object', 'を', 'o que se vê', 'えいがを', 'filme', 'A placa é a mesma de antes.'),
+          arrival('みました', 'vi', 'み continua. ました diz que já aconteceu.'),
+        ),
+        text('É um final só para todas as pessoas: みました é vi, viu, vimos e viram.'),
+        check(pick('mashita-c1', ['Como se diz “Comi pão”?', 'How do you say “I ate bread”?'], ['パンを たべました。', 'パンを たべます。', 'パンを たべません。'], 'たべます, como. たべました, comi.', { spoken: { japanese: 'パンを たべました。' } })),
+        part('Não foi: ませんでした'),
+        text('Pegue o “não” que você já sabe, ません, e ponha でした no fim.'),
+        change(['たべません', 'たべませんでした', 'não como, não comi'], ['しません', 'しませんでした', 'não faço, não fiz']),
+        examples(line('しゅくだいを しませんでした。', 'shukudai o shimasen deshita', ['Não fiz a lição de casa.', 'I didn’t do my homework.'])),
+        text('でした também é o passado de です: がくせいでした é “eu era estudante”.'),
+        check(pick('mashita-c2', ['Como se diz “Não bebi café”?', 'How do you say “I didn’t drink coffee”?'], ['コーヒーを のみませんでした。', 'コーヒーを のみません。', 'コーヒーを のみました。'], 'ません é “não”, e でした leva ao passado.', { spoken: { japanese: 'コーヒーを のみませんでした。' } })),
+      ],
+      quiz: [
+        pick('mashita-q1', ['O que significa?', 'What does it mean?'], [['Ontem vi um filme.', 'Yesterday I watched a film.'], ['Amanhã vou ver um filme.', 'Tomorrow I will watch a film.'], ['Ontem não vi um filme.', 'Yesterday I didn’t watch a film.'], ['Ontem fiz um filme.', 'Yesterday I made a film.']], 'きのう é “ontem”, e みました é o passado de みます.', { japanese: 'きのう えいがを みました。', spoken: { japanese: 'きのう えいがを みました。' } }),
+        pick('mashita-q2', ['O que significa?', 'What does it mean?'], [['não comi', 'I didn’t eat'], ['não como', 'I don’t eat'], ['comi', 'I ate'], ['vou comer', 'I will eat']], 'ません é o “não”, e でした leva ao passado.', { japanese: 'たべませんでした', spoken: { japanese: 'たべませんでした' } }),
+        pick('mashita-q3', ['Qual é o passado de よみます (ler)?', 'What is the past of よみます (to read)?'], ['よみました', 'よみませんでした', 'よみます', 'よみません'], 'ます vira ました.', { spoken: { japanese: 'よみました' } }),
+        pick('mashita-q4', ['Complete: “Ontem não fiz a lição de casa.”', 'Fill in: “I didn’t do my homework yesterday.”'], ['しませんでした', 'しません', 'しました', 'します'], 'きのう é ontem, e o “não” do passado é ませんでした.', { japanese: 'きのう しゅくだいを ＿＿。', spoken: { japanese: 'きのう しゅくだいを しませんでした。' } }),
+        build('mashita-q5', ['Diga: “Ontem li um livro.”', 'Say: “Yesterday I read a book.”'], ['きのう', 'ほんを', 'よみました。'], ['よみます。', 'ほんは'], 'O livro leva を, e ました diz que já foi.', { spoken: { japanese: 'きのう ほんを よみました。' }, also: [['ほんを', 'きのう', 'よみました。']] }),
+        build('mashita-q6', ['Pergunte: “O que você fez ontem?”', 'Ask: “What did you do yesterday?”'], ['きのう', 'なにを', 'しましたか。'], ['しますか。', 'なには'], 'なに leva を, porque é o que se faz. しましたか pergunta sobre o passado.', { spoken: { japanese: 'きのう なにを しましたか。' }, also: [['なにを', 'きのう', 'しましたか。']] }),
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'dias-e-datas',
+      added: '2026-12-26',
+      title: { 'pt-BR': 'いつ: dias da semana e datas', en: 'いつ: days of the week and dates' },
+      summary: {
+        'pt-BR': 'Quando é a prova, em que dia da semana, e o seu aniversário.',
+        en: 'When the test is, on what day of the week, and your birthday.',
+      },
+      blocks: [
+        text('No fim desta aula você pergunta “quando?” e diz o dia do seu aniversário.'),
+        examples(
+          line('テストは いつですか。', 'tesuto wa itsu desu ka', ['Quando é a prova?', 'When is the test?']),
+          line('きんようびです。', 'kin’youbi desu', ['É na sexta-feira.', 'It is on Friday.']),
+        ),
+        part('Os dias da semana'),
+        text('Todos terminam em ようび, “dia da semana”. Só o começo muda.'),
+        { kind: 'numbers', items: [
+          { label: 'seg', japanese: 'げつようび', romaji: 'getsuyoubi' }, { label: 'ter', japanese: 'かようび', romaji: 'kayoubi' }, { label: 'qua', japanese: 'すいようび', romaji: 'suiyoubi' },
+          { label: 'qui', japanese: 'もくようび', romaji: 'mokuyoubi' }, { label: 'sex', japanese: 'きんようび', romaji: 'kin’youbi' }, { label: 'sáb', japanese: 'どようび', romaji: 'doyoubi' }, { label: 'dom', japanese: 'にちようび', romaji: 'nichiyoubi' },
+        ] },
+        tip('Um jeito de guardar', 'Os nomes vêm da lua, do fogo, da água, da árvore, do ouro, da terra e do sol, nesta ordem. Segunda, げつようび, é o dia da lua.'),
+        check(pick('dia-c1', ['Que dia é hoje?', 'What day is it today?'], [['Quarta-feira', 'Wednesday'], ['Quinta-feira', 'Thursday'], ['Domingo', 'Sunday']], 'すい é da água, e abre a quarta-feira.', { japanese: 'きょうは すいようびです。', spoken: { japanese: 'きょうは すいようびです。' } })),
+        part('Mês e dia'),
+        text('O mês é número + がつ: いちがつ, janeiro. Do dia 11 em diante, o dia é quase sempre número + にち: じゅうごにち, dia 15. Fogem disso o 14 (じゅうよっか), o 20 (はつか) e o 24 (にじゅうよっか).'),
+        walk(
+          line('たんじょうびは ごがつ じゅうごにちです。', 'tanjoubi wa gogatsu juugonichi desu', ['Meu aniversário é 15 de maio.', 'My birthday is May 15.']),
+          hidden('わたしの', 'の', '(meu)', 'Dá para dizer わたしの たんじょうびは. Se é claro que é o seu, não precisa.'),
+          stop('topic', 'は', 'assunto', 'たんじょうびは', 'aniversário', 'A conversa é sobre o aniversário.'),
+          arrival('ごがつ じゅうごにちです', 'é 15 de maio', 'Primeiro o mês, depois o dia. É o contrário do português.'),
+        ),
+        text('Três meses mudam o número:'),
+        { kind: 'numbers', items: [
+          { label: 'abr', japanese: 'しがつ', romaji: 'shigatsu', odd: true }, { label: 'jul', japanese: 'しちがつ', romaji: 'shichigatsu', odd: true }, { label: 'set', japanese: 'くがつ', romaji: 'kugatsu', odd: true },
+        ] },
+        check(pick('dia-c2', ['Como se diz “20 de abril”? O dia 20 tem nome próprio: はつか.', 'How do you say “April 20”? The 20th has its own name: はつか.'], ['しがつ はつか', 'はつか しがつ', 'よんがつ はつか'], 'Primeiro o mês, e abril é しがつ.', { spoken: { japanese: 'しがつ はつか' } })),
+        part('Do dia 1 ao dia 10'),
+        text('Estes têm nomes próprios. Não precisa decorar hoje: volte aqui quando precisar.'),
+        { kind: 'numbers', items: [
+          { label: 'dia 1', japanese: 'ついたち', written: '一日', romaji: 'tsuitachi' }, { label: 'dia 2', japanese: 'ふつか', written: '二日', romaji: 'futsuka' }, { label: 'dia 3', japanese: 'みっか', written: '三日', romaji: 'mikka' }, { label: 'dia 4', japanese: 'よっか', written: '四日', romaji: 'yokka' }, { label: 'dia 5', japanese: 'いつか', written: '五日', romaji: 'itsuka' },
+          { label: 'dia 6', japanese: 'むいか', written: '六日', romaji: 'muika' }, { label: 'dia 7', japanese: 'なのか', written: '七日', romaji: 'nanoka' }, { label: 'dia 8', japanese: 'ようか', written: '八日', romaji: 'youka' }, { label: 'dia 9', japanese: 'ここのか', written: '九日', romaji: 'kokonoka' }, { label: 'dia 10', japanese: 'とおか', written: '十日', romaji: 'tooka' },
+        ] },
+      ],
+      quiz: [
+        pick('dia-q1', ['Que dia é este?', 'Which day is this?'], [['Domingo', 'Sunday'], ['Segunda-feira', 'Monday'], ['Terça-feira', 'Tuesday'], ['Sábado', 'Saturday']], 'にち é do sol, e abre o domingo.', { japanese: 'にちようび', spoken: { japanese: 'にちようび' } }),
+        pick('dia-q2', ['O que significa?', 'What does it mean?'], [['Quando é a prova?', 'When is the test?'], ['Quanto custa a prova?', 'How much is the test?'], ['A que horas é a prova?', 'What time is the test?'], ['O que é uma prova?', 'What is a test?']], 'いつ é “quando”.', { japanese: 'テストは いつですか。', spoken: { japanese: 'テストは いつですか。' } }),
+        pick('dia-q3', ['Que mês é しちがつ?', 'Which month is しちがつ?'], [['Julho', 'July'], ['Janeiro', 'January'], ['Abril', 'April'], ['Setembro', 'September']], 'しち é 7, igual em しちじ, sete horas.', { spoken: { japanese: 'しちがつ' } }),
+        pick('dia-q4', ['Como se diz “9 de setembro”? O dia 9 é ここのか.', 'How do you say “September 9”? The 9th is ここのか.'], ['くがつ ここのか', 'ここのか くがつ', 'きゅうがつ ここのか', 'くじ ここのか'], 'Setembro é くがつ, e o mês vem primeiro.', { spoken: { japanese: 'くがつ ここのか' } }),
+        build('dia-q5', ['Diga: “A prova é na sexta-feira.”', 'Say: “The test is on Friday.”'], ['テストは', 'きんようびです。'], ['きんようびを', 'いつですか。'], 'O dia fica na chegada, com です.', { spoken: { japanese: 'テストは きんようびです。' } }),
+        build('dia-q6', ['Diga: “Meu aniversário é 15 de maio.”', 'Say: “My birthday is May 15.”'], ['わたしの', 'たんじょうびは', 'ごがつ', 'じゅうごにちです。'], ['ごじ', 'たんじょうびを'], 'Mês primeiro, dia depois.', { spoken: { japanese: 'わたしの たんじょうびは ごがつ じゅうごにちです。' }, also: [['たんじょうびは', 'ごがつ', 'じゅうごにちです。']] }),
+      ],
+    },
+    // ---------------------------------------------------------------- 9
     {
       kind: 'lesson',
       id: 'particulas-ni-e',
       title: { 'pt-BR': 'に e へ: para onde e quando', en: 'に and へ: where to and when' },
       summary: {
-        'pt-BR': 'O destino de quem vai, vem ou volta, e a hora em que algo acontece.',
-        en: 'The destination of going, coming and returning, and the time something happens.',
+        'pt-BR': 'Vou para a escola, acordo às sete: に marca o ponto de chegada e a hora do relógio.',
+        en: 'I go to school, I get up at seven: に marks the destination and the time on the clock.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'に e へ marcam o destino com verbos de movimento: いきます (ir), きます (vir), かえります (voltar). Com destino, as duas funcionam: がっこうに いきます e がっこうへ いきます dizem “vou para a escola”. へ se escreve へ e se lê “e”.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'がっこうに いきます。', romaji: 'gakkou ni ikimasu', translation: { 'pt-BR': 'Vou para a escola.', en: 'I go to school.' } },
-            { japanese: 'にほんへ いきます。', romaji: 'Nihon e ikimasu', translation: { 'pt-BR': 'Vou para o Japão.', en: 'I am going to Japan.' } },
-            { japanese: 'うちに かえります。', romaji: 'uchi ni kaerimasu', translation: { 'pt-BR': 'Volto para casa.', en: 'I go back home.' } },
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'に também marca um momento exato: a hora, o dia da semana, a data. Palavras de tempo relativas, como きょう (hoje), あした (amanhã) e まいにち (todo dia), não levam に.',
-        },
-        {
-          kind: 'table',
-          head: ['Levam に', 'Não levam に'],
-          rows: [
-            ['しちじに (às sete)', 'きょう (hoje)'],
-            ['にちようびに (no domingo)', 'あした (amanhã)'],
-            ['ごがつに (em maio)', 'まいにち (todo dia)'],
-          ],
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'しちじに おきます。', romaji: 'shichiji ni okimasu', translation: { 'pt-BR': 'Acordo às sete.', en: 'I get up at seven.' } },
-            { japanese: 'にちようびに えいがを みます。', romaji: 'nichiyoubi ni eiga o mimasu', translation: { 'pt-BR': 'No domingo vou ver um filme.', en: 'On Sunday I will watch a film.' } },
-            { japanese: 'あした とうきょうに いきます。', romaji: 'ashita Toukyou ni ikimasu', translation: { 'pt-BR': 'Amanhã vou a Tóquio.', en: 'Tomorrow I am going to Tokyo.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'Mais uma partícula que muda de som',
-          text: 'Como は (wa) e を (o), a partícula へ tem leitura própria: “e”. Dentro de palavras, へ continua “he”: へや (heya, quarto).',
-        },
+        text('No fim desta aula você diz aonde vai e a que horas.'),
+        examples(
+          line('がっこうに いきます。', 'gakkou ni ikimasu', ['Vou para a escola.', 'I go to school.']),
+          line('しちじに おきます。', 'shichiji ni okimasu', ['Acordo às sete.', 'I get up at seven.']),
+        ),
+        part('に: o ponto onde você chega'),
+        walk(
+          line('あした とうきょうに いきます。', 'ashita Toukyou ni ikimasu', ['Amanhã vou a Tóquio.', 'Tomorrow I am going to Tokyo.']),
+          bare('quando', 'あした', 'amanhã', 'Sem placa: amanhã depende do dia em que se fala.'),
+          stop('place', 'に', 'para onde', 'とうきょうに', 'Tóquio', 'に é o ponto onde a viagem termina.'),
+          arrival('いきます', 'vou', 'いきます é ir. O destino é に.'),
+        ),
+        text('Três verbos andam com essa placa: いきます (ir), きます (vir) e かえります (voltar).'),
+        examples(line('うちに かえります。', 'uchi ni kaerimasu', ['Volto para casa.', 'I go back home.'])),
+        text('Com destino, você também vai ouvir へ, que aponta a direção. As duas estão certas. Como placa, へ se lê “e”.'),
+        examples(line('にほんへ いきます。', 'Nihon e ikimasu', ['Vou para o Japão.', 'I am going to Japan.'])),
+        check(pick('ni-c1', ['えき é estação. Complete: “Vou para a estação.”', 'えき is station. Fill in: “I am going to the station.”'], ['に', 'を', 'は'], 'A estação é o destino.', { japanese: 'えき＿＿ いきます。', spoken: { japanese: 'えきに いきます。' } })),
+        part('に: o ponto no relógio'),
+        text('A hora também é um ponto. Hora, dia da semana e mês levam に, como o “às” e o “no” do português.'),
+        examples(line('にちようびに えいがを みます。', 'nichiyoubi ni eiga o mimasu', ['No domingo vou ver um filme.', 'On Sunday I will watch a film.'])),
+        text('Já きょう (hoje), あした (amanhã), きのう (ontem) e まいにち (todo dia) ficam sem placa. Em português também: ninguém diz “no amanhã”.'),
+        mistake('Pôr に em tudo que é tempo. Nessas frases não se diz あしたに: é só あした.'),
+        check(pick('ni-c2', ['Complete: “Volto às seis.”', 'Fill in: “I go back at six.”'], ['に', 'へ', 'を'], 'Seis horas é um ponto no relógio. へ só serve para lugar.', { japanese: 'ろくじ＿＿ かえります。', spoken: { japanese: 'ろくじに かえります。' } })),
       ],
       quiz: [
-        {
-          id: 'ni-q1',
-          prompt: { 'pt-BR': 'Complete: “Vou para a escola.”', en: 'Fill in: “I go to school.”' },
-          japanese: 'がっこう＿＿ いきます。',
-          options: [ja('に'), ja('を'), ja('の'), ja('か')],
-          answer: 0,
-          explanation: 'O destino de いきます leva に (ou へ, que não está entre as opções).',
-        },
-        {
-          id: 'ni-q2',
-          prompt: { 'pt-BR': 'Como se lê へ em にほんへ いきます?', en: 'How is へ read in にほんへ いきます?' },
-          options: [ja('e'), ja('he'), ja('ha'), ja('we')],
-          answer: 0,
-          explanation: 'Como partícula, へ se lê “e”: Nihon e ikimasu.',
-        },
-        {
-          id: 'ni-q3',
-          prompt: { 'pt-BR': 'Complete: “Acordo às sete.”', en: 'Fill in: “I get up at seven.”' },
-          japanese: 'しちじ＿＿ おきます。',
-          options: [ja('に'), ja('を'), ja('へ'), ja('の')],
-          answer: 0,
-          explanation: 'Uma hora exata leva に. へ só marca destino, nunca tempo.',
-        },
-        {
-          id: 'ni-q4',
-          prompt: { 'pt-BR': 'Qual frase está certa?', en: 'Which sentence is correct?' },
-          options: [
-            ja('あした とうきょうに いきます。'),
-            ja('あしたに とうきょうに いきます。'),
-            ja('あした とうきょうを いきます。'),
-            ja('あしたに とうきょう いきます。'),
-          ],
-          answer: 0,
-          explanation: 'あした é tempo relativo e não leva に; o destino とうきょう leva に.',
-        },
-        {
-          id: 'ni-q5',
-          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: 'うちに かえります。',
-          options: [
-            { 'pt-BR': 'Volto para casa.', en: 'I go back home.' },
-            { 'pt-BR': 'Estou em casa.', en: 'I am at home.' },
-            { 'pt-BR': 'Saio de casa.', en: 'I leave home.' },
-            { 'pt-BR': 'Compro uma casa.', en: 'I buy a house.' },
-          ],
-          answer: 0,
-          explanation: 'かえります é “voltar”, e に marca para onde: うちに, para casa.',
-        },
-        {
-          id: 'ni-q6',
-          prompt: { 'pt-BR': 'Qual destas palavras de tempo leva に?', en: 'Which of these time words takes に?' },
-          options: [ja('しちじ'), ja('あした'), ja('きょう'), ja('まいにち')],
-          answer: 0,
-          explanation: 'しちじ (sete horas) é um momento exato. あした, きょう e まいにち são relativos e ficam sem に.',
-        },
+        pick('ni-q1', ['Complete: “Vou para a escola.”', 'Fill in: “I go to school.”'], ['に', 'を', 'の', 'か'], 'O destino de いきます leva に. へ também estaria certo.', { japanese: 'がっこう＿＿ いきます。', spoken: { japanese: 'がっこうに いきます。' } }),
+        pick('ni-q2', ['Como se lê へ em にほんへ いきます?', 'How is へ read in にほんへ いきます?'], ['e', 'he', 'ha', 'we'], 'Como placa, へ se lê “e”. Dentro de palavras continua “he”, como em へや (quarto).'),
+        pick('ni-q4', ['Qual frase está certa?', 'Which sentence is correct?'], ['あした とうきょうに いきます。', 'あしたに とうきょうに いきます。', 'あした とうきょうを いきます。', 'あしたに とうきょう いきます。'], 'あした fica sem placa, e o destino leva に.', { spoken: { japanese: 'あした とうきょうに いきます。' } }),
+        pick('ni-q6', ['Qual destas palavras de tempo leva に?', 'Which of these time words takes に?'], ['しちじ', 'あした', 'きょう', 'まいにち'], 'しちじ é um ponto no relógio. Hoje, amanhã e todo dia ficam sem placa.'),
+        build('ni-q7', ['Diga: “Acordo às sete.”', 'Say: “I get up at seven.”'], ['しちじに', 'おきます。'], ['しちじを', 'しちじへ'], 'A hora leva に.', { spoken: { japanese: 'しちじに おきます。' } }),
+        build('ni-q8', ['Diga: “No domingo vou para o Japão.”', 'Say: “On Sunday I am going to Japan.”'], ['にちようびに', 'にほんに', 'いきます。'], ['にほんを', 'にちようびへ'], 'Duas placas に: o dia e o destino.', { spoken: { japanese: 'にちようびに にほんに いきます。' }, also: [['にほんに', 'にちようびに', 'いきます。']] }),
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(6, 'Perguntar se o trem vai para onde você quer, com に.'),
+        cureDolly(8, 'に como o alvo da ação, e a diferença para へ. Não fala de horas, e usa いく no lugar de いきます.'),
+      ],
     },
-    // ---------------------------------------------------------------- 9
+    // ---------------------------------------------------------------- 10
     {
       kind: 'lesson',
       id: 'particula-de',
       title: { 'pt-BR': 'で: onde a ação acontece, e com quê', en: 'で: where an action happens, and by what means' },
       summary: {
-        'pt-BR': 'Estudo na biblioteca, vou de ônibus, como com hashi.',
-        en: 'I study at the library, I go by bus, I eat with chopsticks.',
+        'pt-BR': 'Estudo na biblioteca, vou de ônibus, como com hashi: o palco e a ferramenta da ação.',
+        en: 'I study at the library, I go by bus, I eat with chopsticks: the stage and the tool of an action.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'で marca o lugar onde uma ação acontece. Compare com に: に é para onde você vai, で é onde você faz alguma coisa.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'としょかんで べんきょうします。', romaji: 'toshokan de benkyou shimasu', translation: { 'pt-BR': 'Estudo na biblioteca.', en: 'I study at the library.' } },
-            { japanese: 'うちで ばんごはんを たべます。', romaji: 'uchi de bangohan o tabemasu', translation: { 'pt-BR': 'Janto em casa.', en: 'I have dinner at home.' } },
-            { japanese: 'としょかんに いきます。', romaji: 'toshokan ni ikimasu', translation: { 'pt-BR': 'Vou à biblioteca.', en: 'I go to the library.' } },
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'で também marca o meio ou a ferramenta: o transporte (“de ônibus”), o instrumento (“com hashi”) e a língua (“em japonês”).',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'バスで がっこうに いきます。', romaji: 'basu de gakkou ni ikimasu', translation: { 'pt-BR': 'Vou para a escola de ônibus.', en: 'I go to school by bus.' } },
-            { japanese: 'はしで たべます。', romaji: 'hashi de tabemasu', translation: { 'pt-BR': 'Como com hashi.', en: 'I eat with chopsticks.' } },
-            { japanese: 'にほんごで はなします。', romaji: 'nihongo de hanashimasu', translation: { 'pt-BR': 'Falo em japonês.', en: 'I speak in Japanese.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'Estar em um lugar é outra história',
-          text: 'Para dizer onde algo ou alguém está (existe), o lugar leva に, não で. Isso aparece na lição do が, com あります e います.',
-        },
+        text('No fim desta aula você diz onde faz as coisas, e com quê.'),
+        part('で: o palco da ação'),
+        walk(
+          line('としょかんで べんきょうします。', 'toshokan de benkyou shimasu', ['Estudo na biblioteca.', 'I study at the library.']),
+          stop('place', 'で', 'onde se faz', 'としょかんで', 'na biblioteca', 'A biblioteca é o palco: a ação acontece ali dentro.'),
+          arrival('べんきょうします', 'estudo', 'べんきょうします é estudar. É uma ação, por isso o lugar leva で.'),
+        ),
+        text('Em português, “na escola” serve para tudo. Em japonês, olhe para a chegada. Se é ir, vir ou voltar, o lugar é o destino: に. Se é fazer algo, o lugar é o palco: で.'),
+        examples(
+          line('としょかんに いきます。', 'toshokan ni ikimasu', ['Vou à biblioteca.', 'I go to the library.']),
+          line('うちで ばんごはんを たべます。', 'uchi de bangohan o tabemasu', ['Janto em casa.', 'I have dinner at home.']),
+        ),
+        mistake('Traduzir “em” sempre por に. “Como em casa” é うちで たべます, porque comer é uma ação.'),
+        check(pick('de-c1', ['Complete: “Leio um livro na escola.”', 'Fill in: “I read a book at school.”'], ['で', 'に', 'を'], 'Ler é uma ação, e a escola é o palco.', { japanese: 'がっこう＿＿ ほんを よみます。', spoken: { japanese: 'がっこうで ほんを よみます。' } })),
+        part('で: a ferramenta'),
+        text('A mesma placa marca com o que você faz: o transporte, o instrumento e a língua. Em português são três palavras: “de” ônibus, “com” hashi, “em” japonês.'),
+        walk(
+          line('バスで がっこうに いきます。', 'basu de gakkou ni ikimasu', ['Vou para a escola de ônibus.', 'I go to school by bus.']),
+          stop('place', 'で', 'com quê', 'バスで', 'de ônibus', 'O ônibus é a ferramenta da viagem.'),
+          stop('place', 'に', 'para onde', 'がっこうに', 'escola', 'O destino continua com に.'),
+          arrival('いきます', 'vou', 'As duas placas cabem na mesma frase.'),
+        ),
+        examples(
+          line('はしで たべます。', 'hashi de tabemasu', ['Como com hashi.', 'I eat with chopsticks.']),
+          line('にほんごで はなします。', 'nihongo de hanashimasu', ['Falo em japonês.', 'I speak in Japanese.']),
+        ),
+        check(pick('de-c2', ['でんしゃ é trem. Como se diz “Volto de trem”?', 'でんしゃ is train. How do you say “I go back by train”?'], ['でんしゃで かえります。', 'でんしゃに かえります。', 'でんしゃを かえります。'], 'O trem é o meio, e não o destino.', { spoken: { japanese: 'でんしゃで かえります。' } })),
       ],
       quiz: [
-        {
-          id: 'de-q1',
-          prompt: { 'pt-BR': 'Complete: “Estudo na biblioteca.”', en: 'Fill in: “I study at the library.”' },
-          japanese: 'としょかん＿＿ べんきょうします。',
-          options: [ja('で'), ja('に'), ja('を'), ja('の')],
-          answer: 0,
-          explanation: 'Estudar é uma ação, e o lugar de uma ação leva で.',
-        },
-        {
-          id: 'de-q2',
-          prompt: { 'pt-BR': 'Complete: “Vou para a escola de ônibus.”', en: 'Fill in: “I go to school by bus.”' },
-          japanese: 'バス＿＿ がっこうに いきます。',
-          options: [ja('で'), ja('に'), ja('を'), ja('の')],
-          answer: 0,
-          explanation: 'O meio de transporte leva で: バスで.',
-        },
-        {
-          id: 'de-q3',
-          prompt: { 'pt-BR': 'Como dizer “Vou à biblioteca”?', en: 'How do you say “I go to the library”?' },
-          options: [ja('としょかんに いきます。'), ja('としょかんで いきます。'), ja('としょかんを いきます。'), ja('としょかんの いきます。')],
-          answer: 0,
-          explanation: 'Para onde se vai leva に. としょかんで いきます não faz sentido: で é onde uma ação acontece.',
-        },
-        {
-          id: 'de-q4',
-          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: 'はしで たべます。',
-          options: [
-            { 'pt-BR': 'Como com hashi.', en: 'I eat with chopsticks.' },
-            { 'pt-BR': 'Como hashi.', en: 'I eat chopsticks.' },
-            { 'pt-BR': 'Não como com hashi.', en: 'I don’t eat with chopsticks.' },
-            { 'pt-BR': 'Compro hashi.', en: 'I buy chopsticks.' },
-          ],
-          answer: 0,
-          explanation: 'で marca o instrumento: com hashi. “Como hashi” seria はしを たべます.',
-        },
-        {
-          id: 'de-q5',
-          prompt: { 'pt-BR': 'O que significa?', en: 'What does it mean?' },
-          japanese: 'にほんごで はなします。',
-          options: [
-            { 'pt-BR': 'Falo em japonês.', en: 'I speak in Japanese.' },
-            { 'pt-BR': 'Falo com japoneses.', en: 'I speak with Japanese people.' },
-            { 'pt-BR': 'Falo do Japão.', en: 'I talk about Japan.' },
-            { 'pt-BR': 'Estudo japonês.', en: 'I study Japanese.' },
-          ],
-          answer: 0,
-          explanation: 'A língua usada leva で: にほんごで, em japonês.',
-        },
-        {
-          id: 'de-q6',
-          prompt: { 'pt-BR': 'Complete: “Janto em casa.”', en: 'Fill in: “I have dinner at home.”' },
-          japanese: 'うち＿＿ ばんごはんを たべます。',
-          options: [ja('で'), ja('に'), ja('を'), ja('へ')],
-          answer: 0,
-          explanation: 'Jantar é uma ação; o lugar onde ela acontece leva で.',
-        },
+        pick('de-q1', ['Complete: “Estudo na biblioteca.”', 'Fill in: “I study at the library.”'], ['で', 'に', 'を', 'の'], 'Estudar é uma ação, e o lugar de uma ação leva で.', { japanese: 'としょかん＿＿ べんきょうします。', spoken: { japanese: 'としょかんで べんきょうします。' } }),
+        pick('de-q3', ['Como dizer “Vou à biblioteca”?', 'How do you say “I go to the library”?'], ['としょかんに いきます。', 'としょかんで いきます。', 'としょかんを いきます。', 'としょかんの いきます。'], 'A biblioteca é o destino: に.', { spoken: { japanese: 'としょかんに いきます。' } }),
+        pick('de-q4', ['O que significa?', 'What does it mean?'], [['Como com hashi.', 'I eat with chopsticks.'], ['Como hashi.', 'I eat chopsticks.'], ['Não como com hashi.', 'I don’t eat with chopsticks.'], ['Compro hashi.', 'I buy chopsticks.']], 'で marca a ferramenta. “Como hashi” seria はしを たべます.', { japanese: 'はしで たべます。', spoken: { japanese: 'はしで たべます。' } }),
+        pick('de-q5', ['O que significa?', 'What does it mean?'], [['Falo em japonês.', 'I speak in Japanese.'], ['Falo com japoneses.', 'I talk to Japanese people.'], ['Falo do Japão.', 'I talk about Japan.'], ['Estudo japonês.', 'I study Japanese.']], 'A língua usada leva で: em japonês.', { japanese: 'にほんごで はなします。', spoken: { japanese: 'にほんごで はなします。' } }),
+        build('de-q7', ['Diga: “Vou para a escola de ônibus.”', 'Say: “I go to school by bus.”'], ['バスで', 'がっこうに', 'いきます。'], ['バスに', 'がっこうで'], 'O ônibus é o meio (で), e a escola é o destino (に).', { spoken: { japanese: 'バスで がっこうに いきます。' }, also: [['がっこうに', 'バスで', 'いきます。']] }),
+        build('de-q8', ['Diga: “Janto em casa.”', 'Say: “I have dinner at home.”'], ['うちで', 'ばんごはんを', 'たべます。'], ['うちに', 'ばんごはんは'], 'Comer é uma ação, então a casa é o palco: うちで.', { spoken: { japanese: 'うちで ばんごはんを たべます。' }, also: [['ばんごはんを', 'うちで', 'たべます。']] }),
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(5, 'Os dois usos de で lado a lado: o meio (pelo rádio) e o lugar (na universidade).'),
+        cureDolly('8b', 'A pergunta que cada partícula responde. で vem no fim: “onde foi feito?” e “com quê?”.'),
+      ],
     },
-    // ---------------------------------------------------------------- 10
+    // ---------------------------------------------------------------- 11
     {
       kind: 'lesson',
       id: 'particula-to',
@@ -1017,112 +985,147 @@ export const level1: PathLevel = {
           explanation: 'と liga os dois, を marca o que foi comprado, e かいました é o passado. ペンの ノート seria “o caderno da caneta”.',
         },
       ],
-      furtherReading: CURE_DOLLY,
     },
-    // ---------------------------------------------------------------- 11
+    // ---------------------------------------------------------------- 12
     {
       kind: 'lesson',
       id: 'particula-ga',
-      title: { 'pt-BR': 'が: o sujeito, “há” e “gostar”', en: 'が: the subject, “there is” and “to like”' },
+      title: { 'pt-BR': 'が: o que tem, e onde está', en: 'が: what there is, and where it is' },
       summary: {
-        'pt-BR': 'あります e います, すき, e as perguntas com だれ e なに.',
-        en: 'あります and います, すき, and questions with だれ and なに.',
+        'pt-BR': 'Tem um cachorro no parque, o livro está em cima da mesa: あります, います e as posições.',
+        en: 'There is a dog in the park, the book is on the table: あります, います and positions.',
       },
       blocks: [
-        {
-          kind: 'paragraph',
-          text: 'が marca o sujeito: quem faz a ação ou o que existe. A diferença completa entre は e が leva tempo para assentar. Por enquanto, use が nos três casos desta lição e は para dizer de que você está falando.',
-        },
-        {
-          kind: 'paragraph',
-          text: 'Primeiro caso: dizer que algo existe. あります é para coisas e plantas; います é para pessoas e animais. O lugar onde algo está leva に.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'へやに テレビが あります。', romaji: 'heya ni terebi ga arimasu', translation: { 'pt-BR': 'Há uma televisão no quarto.', en: 'There is a television in the room.' } },
-            { japanese: 'こうえんに いぬが います。', romaji: 'kouen ni inu ga imasu', translation: { 'pt-BR': 'Há um cachorro no parque.', en: 'There is a dog in the park.' } },
-            { japanese: 'あした テストが あります。', romaji: 'ashita tesuto ga arimasu', translation: { 'pt-BR': 'Amanhã tem prova.', en: 'There is a test tomorrow.' } },
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'Segundo caso: gostar e entender. Com すき (gostar), きらい (não gostar) e わかります (entender), a coisa leva が.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'わたしは ねこが すきです。', romaji: 'watashi wa neko ga suki desu', translation: { 'pt-BR': 'Eu gosto de gatos.', en: 'I like cats.' } },
-            { japanese: 'にほんごが わかります。', romaji: 'nihongo ga wakarimasu', translation: { 'pt-BR': 'Entendo japonês.', en: 'I understand Japanese.' } },
-          ],
-        },
-        {
-          kind: 'paragraph',
-          text: 'Terceiro caso: perguntas em que “quem” ou “o quê” é o sujeito. A palavra de pergunta leva が, nunca は, e a resposta também usa が.',
-        },
-        {
-          kind: 'examples',
-          items: [
-            { japanese: 'だれが きますか。', romaji: 'dare ga kimasu ka', translation: { 'pt-BR': 'Quem vem?', en: 'Who is coming?' } },
-            { japanese: 'たなかさんが きます。', romaji: 'Tanaka-san ga kimasu', translation: { 'pt-BR': 'O Tanaka vem.', en: 'Tanaka is coming.' } },
-          ],
-        },
-        {
-          kind: 'tip',
-          title: 'あります ou います?',
-          text: 'Pergunte se o que existe se mexe sozinho: pessoa e animal, います; coisa, planta e evento, あります. Por isso テストが あります: uma prova é um evento. Atenção: o lugar de um evento leva で, como numa ação: がっこうで テストが あります.',
-        },
+        text('No fim desta aula você diz o que tem num lugar, e onde as coisas estão.'),
+        part('“Tem”: が aponta o que está lá'),
+        walk(
+          line('へやに テレビが あります。', 'heya ni terebi ga arimasu', ['Há uma televisão no quarto.', 'There is a television in the room.']),
+          stop('place', 'に', 'em que lugar', 'へやに', 'no quarto', 'Você já conhece に. Aqui ela marca onde algo está.'),
+          stop('subject', 'が', 'o que está', 'テレビが', 'TV', 'O que está lá? A TV.'),
+          arrival('あります', 'tem', 'あります: existe, tem.'),
+        ),
+        text('あります só conta que a TV está lá: ninguém faz nada com ela. Por isso ela leva が, e não を.'),
+        text('Para gente e bicho, a chegada é います. Para coisa, planta e evento, como uma prova, é あります.'),
+        examples(
+          line('こうえんに いぬが います。', 'kouen ni inu ga imasu', ['Há um cachorro no parque.', 'There is a dog in the park.']),
+          line('あした テストが あります。', 'ashita tesuto ga arimasu', ['Amanhã tem prova.', 'There is a test tomorrow.']),
+        ),
+        text('Só um cuidado: um evento acontece, e o lugar dele leva で, como numa ação: がっこうで テストが あります.'),
+        check(pick('ga-c1', ['ねこ é gato. Complete: “Tem um gato no quarto.”', 'ねこ is cat. Fill in: “There is a cat in the room.”'], ['います', 'あります', 'です'], 'Gato é bicho: います.', { japanese: 'へやに ねこが ＿＿。', spoken: { japanese: 'へやに ねこが います。' } })),
+        part('Em cima, embaixo, dentro'),
+        text('A posição é um nome, e se liga com の: つくえの うえ é “em cima da mesa”.'),
+        { kind: 'table', head: ['Posição', 'Em português'], rows: [['うえ', 'em cima'], ['した', 'embaixo'], ['なか', 'dentro'], ['まえ', 'na frente'], ['となり', 'ao lado']] },
+        walk(
+          line('ほんは つくえの うえに あります。', 'hon wa tsukue no ue ni arimasu', ['O livro está em cima da mesa.', 'The book is on the table.']),
+          stop('topic', 'は', 'assunto', 'ほんは', 'o livro', 'Onde está o livro? Ele já é o assunto, então leva は.'),
+          stop('place', 'に', 'em que lugar', 'つくえの うえに', 'em cima da mesa', 'O lugar inteiro leva uma placa só: に.'),
+          arrival('あります', 'está', 'O mesmo あります. Em português ele vira “tem” ou “está”.'),
+        ),
+        mistake('Pôr a posição antes, como em “em cima da mesa”. ✗ うえの つくえ seria “a mesa de cima”. Primeiro a mesa, depois a posição: つくえの うえ.'),
+        check(pick('ga-c4', ['いす é cadeira. Como se diz “embaixo da cadeira”?', 'いす is chair. How do you say “under the chair”?'], ['いすの した', 'したの いす', 'いすに した'], 'Primeiro a cadeira, depois a posição, com の no meio.', { spoken: { japanese: 'いすの した' } })),
       ],
       quiz: [
-        {
-          id: 'ga-q1',
-          prompt: { 'pt-BR': 'Complete: “Há um cachorro no parque.”', en: 'Fill in: “There is a dog in the park.”' },
-          japanese: 'こうえんに いぬ＿＿ います。',
-          options: [ja('が'), ja('を'), ja('で'), ja('と')],
-          answer: 0,
-          explanation: 'O que existe é o sujeito de います, e leva が.',
-        },
-        {
-          id: 'ga-q2',
-          prompt: { 'pt-BR': 'Complete: “Há uma televisão no quarto.”', en: 'Fill in: “There is a television in the room.”' },
-          japanese: 'へやに テレビが ＿＿。',
-          options: [ja('あります'), ja('います'), ja('です'), ja('いきます')],
-          answer: 0,
-          explanation: 'Uma televisão é uma coisa, então あります. います é para pessoas e animais.',
-        },
-        {
-          id: 'ga-q3',
-          prompt: { 'pt-BR': 'Complete: “Eu gosto de gatos.”', en: 'Fill in: “I like cats.”' },
-          japanese: 'わたしは ねこ＿＿ すきです。',
-          options: [ja('が'), ja('に'), ja('で'), ja('へ')],
-          answer: 0,
-          explanation: 'Com すき, a coisa de que se gosta leva が.',
-        },
-        {
-          id: 'ga-q4',
-          prompt: { 'pt-BR': 'Como perguntar “Quem vem?”', en: 'How do you ask “Who is coming?”' },
-          options: [ja('だれが きますか。'), ja('だれは きますか。'), ja('だれを きますか。'), ja('だれで きますか。')],
-          answer: 0,
-          explanation: 'Quando “quem” é o sujeito, ele leva が. だれは não se usa.',
-        },
-        {
-          id: 'ga-q5',
-          prompt: { 'pt-BR': 'Complete: “Amanhã tem prova.”', en: 'Fill in: “There is a test tomorrow.”' },
-          japanese: 'あした テスト＿＿ あります。',
-          options: [ja('が'), ja('を'), ja('で'), ja('へ')],
-          answer: 0,
-          explanation: 'O que existe (a prova) leva が, e um evento usa あります.',
-        },
-        {
-          id: 'ga-q6',
-          prompt: { 'pt-BR': 'Complete: “Há um cachorro no parque.”', en: 'Fill in: “There is a dog in the park.”' },
-          japanese: 'こうえん＿＿ いぬが います。',
-          options: [ja('に'), ja('で'), ja('を'), ja('が')],
-          answer: 0,
-          explanation: 'Para dizer onde uma pessoa, um animal ou uma coisa está, o lugar leva に. で é para o lugar de uma ação (ou de um evento).',
-        },
+        pick('ga-q1', ['Complete: “Há um cachorro no parque.”', 'Fill in: “There is a dog in the park.”'], ['が', 'を', 'で', 'と'], 'O que está lá leva が.', { japanese: 'こうえんに いぬ＿＿ います。', spoken: { japanese: 'こうえんに いぬが います。' } }),
+        pick('ga-q2', ['Complete: “Há uma televisão no quarto.”', 'Fill in: “There is a television in the room.”'], ['あります', 'います', 'です', 'いきます'], 'Uma televisão é uma coisa, então あります. います é para pessoas e animais.', { japanese: 'へやに テレビが ＿＿。', spoken: { japanese: 'へやに テレビが あります。' } }),
+        pick('ga-q6', ['Complete: “Tem um gato no quarto.”', 'Fill in: “There is a cat in the room.”'], ['に', 'で', 'を', 'が'], 'Para dizer onde alguém ou algo está, o lugar leva に. で é para o lugar de uma ação ou de um evento.', { japanese: 'へや＿＿ ねこが います。', spoken: { japanese: 'へやに ねこが います。' } }),
+        pick('ga-q9', ['かばん é bolsa. Onde está o celular?', 'かばん is bag. Where is the phone?'], [['Dentro da bolsa', 'Inside the bag'], ['Em cima da bolsa', 'On the bag'], ['Ao lado da bolsa', 'Next to the bag'], ['Embaixo da bolsa', 'Under the bag']], 'なか é dentro. スマホ é celular.', { japanese: 'スマホは かばんの なかに あります。', spoken: { japanese: 'スマホは かばんの なかに あります。' } }),
+        build('ga-q8', ['Diga: “Há uma televisão no quarto.”', 'Say: “There is a television in the room.”'], ['へやに', 'テレビが', 'あります。'], ['います。', 'テレビを'], 'O lugar com に, o que está lá com が, e あります no fim.', { spoken: { japanese: 'へやに テレビが あります。' }, also: [['テレビが', 'へやに', 'あります。']] }),
+        build('ga-q10', ['Diga: “O livro está em cima da mesa.”', 'Say: “The book is on the table.”'], ['ほんは', 'つくえの', 'うえに', 'あります。'], ['います。', 'うえの'], 'Primeiro a mesa, depois の e a posição. A placa に fecha o lugar.', { spoken: { japanese: 'ほんは つくえの うえに あります。' }, also: [['つくえの', 'うえに', 'ほんは', 'あります。']] }),
       ],
-      furtherReading: CURE_DOLLY,
+      furtherReading: [
+        nhk(21, 'Dizer onde você está, com います, e a diferença para あります.'),
+        nhk(23, 'Dizer do que você gosta, com が すきです.'),
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'gostar-suki',
+      added: '2026-12-26',
+      title: { 'pt-BR': 'すき: gostar, entender, e は ou が', en: 'すき: liking, understanding, and は or が' },
+      summary: {
+        'pt-BR': 'Gosto de gatos, entendo japonês, a Maria sou eu.',
+        en: 'I like cats, I understand Japanese, Maria is me.',
+      },
+      blocks: [
+        text('No fim desta aula você diz do que gosta e pergunta do que o outro gosta.'),
+        part('Gostar: o gato me agrada'),
+        text('Em português há dois jeitos: “eu gosto de gatos” e “gatos me agradam”. O japonês usa o segundo.'),
+        walk(
+          line('わたしは ねこが すきです。', 'watashi wa neko ga suki desu', ['Eu gosto de gatos.', 'I like cats.']),
+          stop('topic', 'は', 'assunto', 'わたしは', 'para mim', 'De quem é o gosto? Meu.'),
+          stop('subject', 'が', 'o que agrada', 'ねこが', 'gatos', 'O que me agrada? Gatos.'),
+          arrival('すきです', 'agradam', 'すき não é verbo: quer dizer “que agrada”. Por isso leva です.'),
+        ),
+        examples(
+          line('なにが すきですか。', 'nani ga suki desu ka', ['Do que você gosta?', 'What do you like?']),
+          line('にほんごが わかります。', 'nihongo ga wakarimasu', ['Entendo japonês.', 'I understand Japanese.']),
+        ),
+        text('わかります (entender) segue o mesmo caminho: o japonês “fica claro” para mim.'),
+        mistake('Pôr を, porque em português o gato parece receber o “gosto”. Com すき, use が.'),
+        check(pick('ga-c2', ['Complete: “Gosto de tênis.”', 'Fill in: “I like tennis.”'], ['が', 'を', 'に'], 'O tênis é o que agrada.', { japanese: 'テニス＿＿ すきです。', spoken: { japanese: 'テニスが すきです。' } })),
+        part('Não gosto, não entendo'),
+        text('すき e わかります negam cada um do seu jeito, e os dois você já conhece.'),
+        change(['すきです', 'すきじゃないです', 'gosto, não gosto'], ['わかります', 'わかりません', 'entendo, não entendo']),
+        text('No “não”, a coisa costuma levar は: ねこは すきじゃないです. Existe também きらい, “detesto”. É forte: use com cuidado.'),
+        part('は ou が?'),
+        text('Compare. O português também muda a frase aqui.'),
+        examples(
+          line('わたしは マリアです。', 'watashi wa Maria desu', ['Eu sou a Maria. (você se apresenta)', 'I am Maria. (you introduce yourself)']),
+          line('わたしが マリアです。', 'watashi ga Maria desu', ['A Maria sou eu. (perguntaram qual é ela)', 'I am Maria. (they asked which one she is)']),
+        ),
+        text('は diz de quem é a conversa. が aponta: é este, e não outro. Por isso, em “quem vem?”, quem leva が: だれが きますか.'),
+        check(pick('ga-c3', ['Numa sala de espera, perguntam: “Quem é a Maria?” Diga: “A Maria sou eu.”', 'In a waiting room, someone asks: “Which one is Maria?” Say: “I am.”'], ['わたしが マリアです。', 'わたしは マリアです。', 'わたしを マリアです。'], 'A pergunta é “qual?”, e が aponta.', { spoken: { japanese: 'わたしが マリアです。' } })),
+      ],
+      quiz: [
+        pick('suki-q1', ['O que significa?', 'What does it mean?'], [['Do que você gosta?', 'What do you like?'], ['O que é isto?', 'What is this?'], ['O que você entende?', 'What do you understand?'], ['Quem gosta?', 'Who likes it?']], 'なに é “o quê”, e すき, “que agrada”.', { japanese: 'なにが すきですか。', spoken: { japanese: 'なにが すきですか。' } }),
+        pick('suki-q2', ['Complete: “Entendo japonês.”', 'Fill in: “I understand Japanese.”'], ['が', 'を', 'に', 'で'], 'O japonês “fica claro” para mim: が, como em すき.', { japanese: 'にほんご＿＿ わかります。', spoken: { japanese: 'にほんごが わかります。' } }),
+        pick('ga-q4', ['Como perguntar “Quem vem?”', 'How do you ask “Who is coming?”'], ['だれが きますか。', 'だれは きますか。', 'だれを きますか。', 'だれで きますか。'], 'Quando “quem” faz a ação, ele leva が, e não は.', { spoken: { japanese: 'だれが きますか。' } }),
+        pick('suki-q3', ['Como se diz “Não entendo”?', 'How do you say “I don’t understand”?'], ['わかりません。', 'わかりじゃないです。', 'わかります。', 'すきじゃないです。'], 'わかります é verbo, então o “não” é ません.', { spoken: { japanese: 'わかりません。' } }),
+        build('ga-q7', ['Diga: “Eu gosto de gatos.”', 'Say: “I like cats.”'], ['わたしは', 'ねこが', 'すきです。'], ['ねこを', 'すきます。'], 'Para mim, gatos agradam: ねこが すきです.', { spoken: { japanese: 'わたしは ねこが すきです。' }, also: [['ねこが', 'すきです。']] }),
+        build('suki-q4', ['Pergunte: “Você gosta de música?” おんがく é música.', 'Ask: “Do you like music?” おんがく is music.'], ['おんがくが', 'すきですか。'], ['おんがくを', 'わかりますか。'], 'O que agrada leva が, e か faz a pergunta.', { spoken: { japanese: 'おんがくが すきですか。' } }),
+      ],
+    },
+    {
+      kind: 'lesson',
+      id: 'revisao-nivel-1',
+      added: '2026-12-26',
+      title: { 'pt-BR': 'Revisão: o seu dia em japonês', en: 'Review: your day in Japanese' },
+      summary: {
+        'pt-BR': 'Um dia inteiro com tudo o que você já sabe, e oito exercícios que misturam as placas.',
+        en: 'A whole day with everything you know so far, and eight exercises that mix the signs.',
+      },
+      blocks: [
+        text('Aqui não há nada novo. Toque em cada frase, tente entender, e só depois leia a tradução.'),
+        part('Um dia inteiro'),
+        examples(
+          line('しちじに おきます。', 'shichiji ni okimasu', ['Acordo às sete.', 'I get up at seven.']),
+          line('パンと たまごを たべます。', 'pan to tamago o tabemasu', ['Como pão e ovo.', 'I eat bread and eggs.']),
+          line('バスで がっこうに いきます。', 'basu de gakkou ni ikimasu', ['Vou para a escola de ônibus.', 'I go to school by bus.']),
+          line('ろくじに うちに かえります。', 'rokuji ni uchi ni kaerimasu', ['Volto para casa às seis.', 'I go home at six.']),
+        ),
+        walk(
+          line('がっこうで ともだちと にほんごを べんきょうします。', 'gakkou de tomodachi to nihongo o benkyou shimasu', ['Na escola, estudo japonês com um amigo.', 'At school, I study Japanese with a friend.']),
+          stop('place', 'で', 'onde', 'がっこうで', 'na escola', 'O palco da ação.'),
+          stop('place', 'と', 'quem', 'ともだちと', 'com um amigo', 'Quem está junto.'),
+          stop('object', 'を', 'o quê', 'にほんごを', 'japonês', 'O que recebe a ação.'),
+          arrival('べんきょうします', 'estudo', 'Três placas, uma chegada. Você já lê uma frase assim.'),
+        ),
+        part('Qual placa eu uso?'),
+        { kind: 'table', head: ['Placa', 'Quando'], rows: [
+          ['は', 'o assunto da conversa'], ['が', 'o que tem, o que agrada'], ['を', 'o que recebe a ação'], ['に', 'para onde, a que horas, onde está'], ['で', 'onde se faz, com quê'], ['と', '“e”, “com”'], ['の', '“de”'], ['も', '“também”'],
+        ] },
+        text('No teste, cada explicação diz de que aula a frase veio. Errou uma? Volte só nessa aula.'),
+      ],
+      quiz: [
+        build('rev1-q1', ['Diga: “Vou para a escola de ônibus.”', 'Say: “I go to school by bus.”'], ['バスで', 'がっこうに', 'いきます。'], ['バスに', 'がっこうで'], 'Com quê: で. Para onde: に. Aulas de に e de で.', { spoken: { japanese: 'バスで がっこうに いきます。' }, also: [['がっこうに', 'バスで', 'いきます。']] }),
+        build('rev1-q2', ['Diga: “Ontem comi pão e ovo.”', 'Say: “Yesterday I ate bread and eggs.”'], ['きのう', 'パンと', 'たまごを', 'たべました。'], ['たべます。', 'パンも'], 'と junta os dois, e ました leva ao passado. Aulas de と e de ました.', { spoken: { japanese: 'きのう パンと たまごを たべました。' }, also: [['パンと', 'たまごを', 'きのう', 'たべました。']] }),
+        build('rev1-q3', ['Diga: “O livro da Maria está em cima da mesa.”', 'Say: “Maria’s book is on the table.”'], ['マリアさんの', 'ほんは', 'つくえの', 'うえに', 'あります。'], ['います。'], 'Livro é coisa: あります. Aulas de の e de が.', { spoken: { japanese: 'マリアさんの ほんは つくえの うえに あります。' }, also: [['つくえの', 'うえに', 'マリアさんの', 'ほんは', 'あります。']] }),
+        build('rev1-q4', ['Diga: “Eu também gosto de gatos.”', 'Say: “I like cats too.”'], ['わたしも', 'ねこが', 'すきです。'], ['ねこを', 'わたしは'], 'も entra no lugar de は. Aulas de も e de すき.', { spoken: { japanese: 'わたしも ねこが すきです。' } }),
+        build('rev1-q5', ['Pergunte: “A que horas você volta para casa?”', 'Ask: “What time do you go home?”'], ['なんじに', 'うちに', 'かえりますか。'], ['いくらに', 'うちを'], 'A hora leva に, e o destino também. Aulas das horas e de に.', { spoken: { japanese: 'なんじに うちに かえりますか。' }, also: [['うちに', 'なんじに', 'かえりますか。']] }),
+        pick('rev1-q6', ['O que significa?', 'What does it mean?'], [['Ontem não vi filme.', 'I didn’t watch a film yesterday.'], ['Amanhã não vou ver filme.', 'I won’t watch a film tomorrow.'], ['Ontem vi um filme.', 'I watched a film yesterday.'], ['Não vejo filmes.', 'I don’t watch films.']], 'ませんでした é o “não” do passado. Aula de ました.', { japanese: 'きのう えいがを みませんでした。', spoken: { japanese: 'きのう えいがを みませんでした。' } }),
+        pick('rev1-q7', ['Complete: “Janto em casa.”', 'Fill in: “I have dinner at home.”'], ['で', 'に', 'を', 'が'], 'Comer é uma ação, e a casa é o palco. Aula de で.', { japanese: 'うち＿＿ ばんごはんを たべます。', spoken: { japanese: 'うちで ばんごはんを たべます。' } }),
+        pick('rev1-q8', ['Quem gosta do quê?', 'Who likes what?'], [['O Tanaka gosta de gatos.', 'Tanaka likes cats.'], ['Os gatos gostam do Tanaka.', 'Cats like Tanaka.'], ['O Tanaka tem gatos.', 'Tanaka has cats.'], ['O Tanaka é um gato.', 'Tanaka is a cat.']], 'は é de quem se fala, e が é o que agrada. Aula de すき.', { japanese: 'たなかさんは ねこが すきです。', spoken: { japanese: 'たなかさんは ねこが すきです。' } }),
+      ],
     },
   ],
 };

@@ -1,9 +1,11 @@
 import { useState, useCallback, useEffect } from 'react';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
+import { readingOptions } from '../../utils/words';
 import { recordWordAttempt } from '../../services/progress/progress.local';
 import { ChoiceList } from '../practice/ChoiceList';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../practice/AnswerBar';
+import { Ask } from '../practice/Ask';
 import { SessionStats } from '../practice/SessionStats';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { meaningIn } from '../../strings/locale';
@@ -14,13 +16,6 @@ interface WordSelectionModeProps {
   onAttempt?: (correct: boolean) => void;
 }
 
-function buildReadingOptions(correct: VocabularyWord, pool: VocabularyWord[]): string[] {
-  const distractors = shuffle(pool.filter(w => w.id !== correct.id))
-    .slice(0, 3)
-    .map(w => w.romaji);
-  return shuffle([correct.romaji, ...distractors]);
-}
-
 export function WordSelectionMode({ words, showTranslationHint, onAttempt }: WordSelectionModeProps) {
   const strings = useStrings();
   const t = strings.vocabulary;
@@ -28,7 +23,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
   const { locale } = useLocale();
   const [queue] = useState(() => shuffle([...words]));
   const [index, setIndex] = useState(0);
-  const [options, setOptions] = useState<string[]>(() => buildReadingOptions(queue[0], words));
+  const [options, setOptions] = useState<string[]>(() => readingOptions(queue[0]));
   const [selected, setSelected] = useState<string | null>(null);
   const [correct, setCorrect] = useState(0);
   const [total, setTotal] = useState(0);
@@ -37,9 +32,9 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
   const title = useFeedbackTitle(selected === null ? null : selected === current.romaji ? 'correct' : 'wrong', total);
 
   useEffect(() => {
-    setOptions(buildReadingOptions(current, words));
+    setOptions(readingOptions(current));
     setSelected(null);
-  }, [index, current, words]);
+  }, [index, current]);
 
   const handleSelect = useCallback((option: string) => {
     if (selected) return;
@@ -64,24 +59,24 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
 
   return (
     <div className="grid gap-[18px]">
-      <div className="pg-statement grid justify-items-center gap-2 py-6 lg:py-8 text-center" data-testid="word-selection-question">
-        <span key={current.id} lang="ja" className="font-japanese text-6xl leading-tight animate-in fade-in zoom-in-95 duration-200">
-          {current.japanese}
-        </span>
-        {showTranslationHint && (
-          <span className="pg-chip">{meaningIn(current, locale)}</span>
-        )}
-      </div>
-
-      <ChoiceList
-        legend={t.session.readingQuestion}
-        choices={options.map(option => ({ id: option, label: option, 'data-testid': `word-selection-option-${option}` }))}
-        selectedId={selected}
-        correctId={current.romaji}
-        onPick={handleSelect}
-        bodyClassName="font-mono text-lg"
-        compact
-      />
+      <Ask
+        text={current.japanese}
+        note={showTranslationHint ? meaningIn(current, locale) : undefined}
+        answer={showTranslationHint ? `${current.romaji} · ${meaningIn(current, locale)}` : current.romaji}
+        outcome={outcome}
+        data-testid="word-selection-question"
+      >
+        {showTranslationHint && <span className="sr-only">{meaningIn(current, locale)}</span>}
+        <ChoiceList
+          legend={t.session.readingQuestion}
+          choices={options.map(option => ({ id: option, label: option, 'data-testid': `word-selection-option-${option}` }))}
+          selectedId={selected}
+          correctId={current.romaji}
+          onPick={handleSelect}
+          bodyClassName="font-hand text-[22px]"
+          compact
+        />
+      </Ask>
 
       <AnswerBar
         outcome={outcome}
@@ -90,7 +85,7 @@ export function WordSelectionMode({ words, showTranslationHint, onAttempt }: Wor
         message={
           outcome === 'wrong' ? (
             <>
-              {t.session.correctReadingWas} <span className="font-mono">{current.romaji}</span> (<span lang="ja" className="font-japanese">{current.kana}</span>).
+              {t.session.correctReadingWas} {current.romaji} (<span lang="ja" className="font-japanese">{current.kana}</span>).
             </>
           ) : (
             p.correctMessage

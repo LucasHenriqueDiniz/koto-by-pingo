@@ -1,0 +1,11 @@
+import { writeFileSync } from 'node:fs';
+import { DAY, NIGHT } from './palette.mjs';
+import { MAPS, ORDER, island, mark } from './map.mjs';
+const [out, view, night] = process.argv.slice(2);
+const c = night ? NIGHT : DAY;
+const { picture } = island(view, c, Boolean(night));
+const { core, total, h, spots } = MAPS[view];
+const data = body => `data:image/svg+xml;base64,${Buffer.from(body).toString('base64')}`;
+const w = view === 'wide' ? 262 : 186;
+writeFileSync(out, `<!doctype html><meta charset="utf-8"><style>body{margin:0;width:${core}px;height:${h}px;position:relative;overflow:hidden;font:700 14px system-ui}*{position:absolute}</style><img src="${data(picture)}" style="left:${-(total - core) / 2}px;top:0">` + spots.map(([x, y], i) => `<img src="${data(mark(ORDER[i], c, Boolean(night)))}" style="left:${x - w / 2}px;top:${y - w * 0.75}px;width:${w}px"><div style="left:${x - 84}px;top:${y + 6}px;width:168px;height:52px;border:3px solid #141829;border-radius:14px;background:#fffdf6">${i}</div>`).join(''));
+console.log('map', view, h, (picture.length / 1024).toFixed(0), 'KB');

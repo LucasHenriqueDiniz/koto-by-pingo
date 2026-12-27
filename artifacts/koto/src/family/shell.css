@@ -1,0 +1,617 @@
+/*
+ * The family's shell: the bar on top, the area's tag and its menu, the buttons at the right and the tab bar of a
+ * phone. One file for every Pingo site, so that going from one to another is not felt. It is written here, in
+ * `concursos-app`, and published with pingoestudos.com; Pingo Japonês (`koto-by-pingo`) keeps a copy
+ * (`docs/site-pattern.md`, "A casca da família").
+ *
+ * It reads nothing of the site around it: its colours are the `--shell-*` below, and the area's come from
+ * `areas.json` as `--area`, `--area-edge` and `--area-on`. The site brings the font, 'Nunito', and says where the tab
+ * bar goes.
+ */
+
+:root {
+  /* Without the line under it. */
+  --shell-bar: 64px;
+  --shell-gutter: 20px;
+  --shell-font: 'Nunito', 'Nunito Fallback', ui-rounded, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --shell-bg: rgba(255, 255, 255, 0.94);
+  --shell-paper: #ffffff;
+  --shell-text: #0f1115;
+  --shell-text-2: #4f5866;
+  --shell-text-3: #5f6875;
+  --shell-line: #e4e9f0;
+  --shell-line-2: #d3dbe6;
+  --shell-hover: #f1f7fd;
+  --shell-chosen: #e3effb;
+  --shell-blue: #1d4ed8;
+  --shell-blue-wash: #dbeafe;
+  --shell-blue-line: #9cc0fa;
+  --shell-word: #e11d2a;
+  --shell-chip: #e8eef7;
+  --shell-chip-text: #434c59;
+  --shell-shade: rgba(15, 17, 21, 0.32);
+}
+
+/* A site with a dark theme marks it on <html>. */
+.dark {
+  --shell-bg: rgba(15, 17, 21, 0.94);
+  --shell-paper: #1b1f26;
+  --shell-text: #f5f7fa;
+  --shell-text-2: #b3bcc9;
+  --shell-text-3: #a4aebc;
+  --shell-line: #2b313b;
+  --shell-line-2: #3d4553;
+  --shell-hover: #222732;
+  --shell-chosen: #262e3b;
+  --shell-blue: #a9c8ff;
+  --shell-blue-wash: #17294a;
+  --shell-blue-line: #34548f;
+  --shell-word: #ff4d59;
+  --shell-chip: #262c36;
+  --shell-chip-text: #d5dbe4;
+  --shell-shade: rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --shell-bar: 76px;
+    --shell-gutter: 40px;
+  }
+}
+
+/* ---------- The bar ---------- */
+
+.pg-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 2px solid var(--shell-line);
+  background: var(--shell-bg);
+  -webkit-backdrop-filter: saturate(1.5) blur(12px);
+  backdrop-filter: saturate(1.5) blur(12px);
+  color: var(--shell-text);
+  font-family: var(--shell-font);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.pg-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1280px;
+  height: var(--shell-bar);
+  margin: 0 auto;
+  padding: 0 var(--shell-gutter);
+}
+
+/* What the keyboard is on, the same ring as in the rest of the family. */
+.pg-header :focus-visible,
+.pg-tabbar :focus-visible {
+  outline: 3px solid var(--shell-blue);
+  outline-offset: 3px;
+}
+
+.pg-skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #0f1115;
+  color: #fff;
+  font-family: var(--shell-font);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.pg-skip:focus {
+  top: 12px;
+}
+
+/* ---------- The mark, and the area's tag ---------- */
+
+.pg-brandbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-radius: 14px;
+  text-decoration: none;
+}
+
+/* Pingo's head, cut out: the colour under it is the area's, so a new area needs no drawing. */
+.pg-logo img {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--area);
+  box-shadow: 0 3px 0 var(--area-edge);
+}
+
+.pg-logo-word {
+  color: var(--shell-word);
+  font-family: var(--shell-font);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pg-switch {
+  position: relative;
+}
+
+.pg-switch summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pg-switch summary::-webkit-details-marker {
+  display: none;
+}
+
+.pg-switch-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px 5px 10px;
+  border-radius: 10px;
+  background: var(--area);
+  box-shadow: 0 3px 0 var(--area-edge);
+  color: var(--area-on);
+  font-family: var(--shell-font);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+/* The same tag where it opens nothing: a sign-in page, a footer. */
+.pg-switch-name[data-still] {
+  padding-right: 10px;
+}
+
+.pg-switch summary .pg-icon:last-child {
+  transform: rotate(90deg);
+  transition: transform 0.18s ease;
+}
+
+.pg-switch[open] summary .pg-icon:last-child {
+  transform: rotate(-90deg);
+}
+
+.pg-switch-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  width: min(300px, calc(100vw - 40px));
+  max-height: calc(100vh - var(--shell-bar) - 24px);
+  max-height: calc(100dvh - var(--shell-bar) - 24px);
+  margin: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 2px solid var(--shell-line-2);
+  border-radius: 20px;
+  background: var(--shell-paper);
+  box-shadow:
+    0 5px 0 var(--shell-line-2),
+    0 24px 48px -16px var(--shell-shade);
+  list-style: none;
+}
+
+.pg-switch-group {
+  padding: 12px 14px 4px;
+  color: var(--shell-text-3);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Between groups, and before the way to the front page. */
+.pg-switch-menu > li[data-first] {
+  border-top: 2px solid var(--shell-line);
+}
+
+.pg-switch-menu a,
+.pg-switch-soon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 7px 14px;
+  color: var(--shell-text);
+  text-decoration: none;
+}
+
+.pg-switch-menu a:hover {
+  background: var(--shell-hover);
+}
+
+.pg-switch-menu a[aria-current] {
+  background: var(--shell-chosen);
+}
+
+.pg-header .pg-switch-menu a:focus-visible {
+  outline-offset: -4px;
+}
+
+.pg-switch-menu img,
+.pg-switch-glyph {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--area);
+}
+
+/* A page of the area, in a menu of its own: a letter in the place of Pingo's head. */
+.pg-switch-menu .pg-switch-glyph {
+  display: grid;
+  place-items: center;
+  color: var(--area-on);
+  font-size: 21px;
+  line-height: 1;
+}
+
+/* An area that is not open yet: its name and "Em breve", and nothing to press. */
+.pg-switch-soon {
+  color: var(--shell-text-3);
+  cursor: default;
+}
+
+.pg-switch-soon img {
+  background: var(--shell-text-3);
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.pg-switch-soon > span {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--shell-chip);
+  color: var(--shell-chip-text);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pg-switch-menu strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.pg-switch-menu a span span {
+  display: block;
+  color: var(--shell-text-2);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* A phone opens the menu across the bar, not under the name. */
+@media (max-width: 719px) {
+  .pg-switch {
+    position: static;
+  }
+
+  .pg-switch .pg-switch-menu {
+    left: var(--shell-gutter);
+    right: var(--shell-gutter);
+    width: auto;
+  }
+}
+
+/* ---------- The middle, from 1024px ---------- */
+
+.pg-nav {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* The areas, on the family's front page. */
+.pg-nav-link,
+.pg-switch[data-kind='nav'] summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: var(--shell-text-2);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease;
+}
+
+/* The pages of an area that keeps its menu in the bar, written as the side menu of the others. */
+.pg-nav-page,
+.pg-switch[data-kind='page'] summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: var(--shell-text-2);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.pg-nav-page:hover,
+.pg-nav-link:hover,
+.pg-switch:is([data-kind='nav'], [data-kind='page']) summary:hover {
+  background: var(--shell-hover);
+  color: var(--shell-text);
+}
+
+.pg-nav-page[aria-current],
+.pg-nav-link[aria-current],
+.pg-switch[data-kind='page'] summary[aria-current] {
+  border-color: var(--shell-blue-line);
+  background: var(--shell-blue-wash);
+  color: var(--shell-blue);
+}
+
+/* ---------- The buttons at the right ---------- */
+
+/* A fixed box, so "Entrar" and the avatar take the same room and nothing moves when one takes the other's place. */
+.pg-account {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  width: 128px;
+  height: 48px;
+  margin-left: 8px;
+}
+
+.pg-enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 4px;
+  padding: 8px 18px;
+  border: 2px solid var(--shell-line-2);
+  border-radius: 16px;
+  background: var(--shell-paper);
+  box-shadow: 0 4px 0 var(--shell-line-2);
+  color: var(--shell-blue);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pg-enter:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--shell-line-2);
+}
+
+/* One icon alone. */
+.pg-header-key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: var(--shell-text-2);
+  transition: background-color 0.15s ease;
+}
+
+.pg-header-key:hover {
+  background: var(--shell-hover);
+  color: var(--shell-text);
+}
+
+.pg-header-key[aria-current] {
+  border-color: var(--shell-blue-line);
+  background: var(--shell-blue-wash);
+  color: var(--shell-blue);
+}
+
+/* The days in a row, and the way to the page of the person's progress. One size in every state. */
+.pg-streak-chip {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 999px;
+  background: var(--shell-chip);
+  color: var(--shell-chip-text);
+  font-family: var(--shell-font);
+  font-size: 18px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.pg-streak-chip[data-state='waiting'] {
+  background: #ffe9c2;
+  color: #7a3a00;
+}
+
+.pg-streak-chip[data-state='lit'] {
+  background: #ffc56b;
+  color: #4a2000;
+}
+
+.pg-streak-chip:hover .pg-flame {
+  rotate: -8deg;
+}
+
+.pg-streak-chip .pg-flame {
+  width: 24px;
+  transition: rotate 0.15s ease;
+}
+
+.pg-streak-chip > span {
+  animation: pg-streak-hop 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes pg-streak-hop {
+  from {
+    transform: translateY(-10px) scale(1.4);
+  }
+}
+
+.pg-flame {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.pg-flame[data-state='lit'] .pg-flame-body {
+  transform-origin: 50% 95%;
+  animation: pg-flame-sway 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes pg-flame-sway {
+  0% {
+    transform: scaleY(1) skewX(-3deg);
+  }
+  50% {
+    transform: scaleY(1.06) skewX(1deg);
+  }
+  100% {
+    transform: scaleY(0.98) skewX(3deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-logo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .pg-logo-word {
+    font-size: 30px;
+  }
+
+  .pg-nav {
+    display: flex;
+  }
+
+  .pg-header .pg-streak-chip {
+    height: 48px;
+    margin-left: -14px;
+  }
+
+  /* The front page has the areas in the middle of the bar. */
+  .pg-switch[data-kind='front'] {
+    display: none;
+  }
+}
+
+/* ---------- The tab bar of a phone and of a tablet ---------- */
+
+.pg-tabbar {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--shell-line);
+  background: var(--shell-paper);
+  font-family: var(--shell-font);
+  line-height: 1.5;
+}
+
+.pg-tab {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  max-width: 120px;
+  min-height: 54px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  color: var(--shell-text-3);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pg-tab[aria-current='page'] {
+  border-color: var(--shell-blue-line);
+  background: var(--shell-blue-wash);
+  color: var(--shell-blue);
+}
+
+@media (min-width: 1024px) {
+  .pg-tabbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-header *,
+  .pg-tabbar *,
+  .pg-streak-chip,
+  .pg-streak-chip * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

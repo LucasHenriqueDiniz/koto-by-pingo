@@ -1,5 +1,24 @@
-import { storageGet, storageSet, storageClear } from '../../utils/storage';
+import { storageGet, storageSet } from '../../utils/storage';
 import { generateId } from '../../utils/scoring';
+import { dateKey } from '../review/leitner';
+import { countAnswered, tallyItems, type ItemTally } from './history';
+import {
+  KANA_LOG,
+  KANJI_LOG,
+  KEYS,
+  VOCAB_LOG,
+  addAttempt,
+  ensureStudyDays,
+  eraseProgress,
+  getLog,
+  getSessions,
+  getStudyDays,
+  keepingStudyDays,
+  recordStudy,
+  rememberReset,
+  saveProgress,
+  saveSessions,
+} from './progress.storage';
 import { vocabulary } from '../../data/vocabulary';
 import { allKana, KANA_GROUPS } from '../../data/kana';
 import { kanji, KANJI_LEVELS } from '../../data/kanji';
@@ -18,24 +37,54 @@ import type {
 import type { WordAttemptInput, WeakReason } from '../../types/vocabulary';
 import type { KanaGroup, KanaTrainingMode } from '../../types/kana';
 import type { KanjiJlptLevel, KanjiTrainingMode } from '../../types/kanji';
-import type { PathStep, PathStepRecord } from '../../types/path';
+import type { PathOutlineStep, PathStepRecord } from '../../types/path';
 import { PASS_SCORE } from '../../data/path/score';
+import { PATH_OUTLINE } from '../../data/path/outline';
 
-const KEYS = {
-  KANA: 'kana_progress',
-  KANJI: 'kanji_progress',
-  VOCAB: 'vocab_progress',
-  WORD_PROGRESS: 'word_progress',
-  EXAMS: 'exam_attempts',
-  SESSIONS: 'sessions',
-  TRACING: 'tracing_practice',
-  REMOTE_SYNC: 'remote_sync',
-  PATH: 'path_progress',
-} as const;
+export { getSessions };
+
+/** Answers and skips of a whole history, and how many were right. */
+function totalsOf(tally: Record<string, ItemTally>): { answered: number; skipped: number; correct: number } {
+  const totals = { answered: 0, skipped: 0, correct: 0 };
+  for (const item of Object.values(tally)) {
+    totals.answered += item.attempts;
+    totals.skipped += item.skipped;
+    totals.correct += item.correct;
+  }
+  return totals;
+}
+
+/** Right answers over answers given, 0–100. */
+function accuracyOf(tally: Record<string, ItemTally>): number {
+  const { answered, correct } = totalsOf(tally);
+  return answered === 0 ? 0 : Math.round((correct / answered) * 100);
+}
+
+/** item id → { attempts, correct }, without the items that were only skipped. */
+function statsMapOf(tally: Record<string, ItemTally>): Record<string, { attempts: number; correct: number }> {
+  const map: Record<string, { attempts: number; correct: number }> = {};
+  for (const [id, { attempts, correct }] of Object.entries(tally)) {
+    if (attempts > 0) map[id] = { attempts, correct };
+  }
+  return map;
+}
+
+/** item id → times skipped. */
+function skipMapOf(tally: Record<string, ItemTally>): Record<string, number> {
+  const map: Record<string, number> = {};
+  for (const [id, { skipped }] of Object.entries(tally)) {
+    if (skipped > 0) map[id] = skipped;
+  }
+  return map;
+}
 
 // ---------- KANA ----------
 export function getKanaProgress(): KanaProgress {
-  return storageGet<KanaProgress>(KEYS.KANA) ?? { attempts: [], lastUpdated: '' };
+  return getLog(KANA_LOG);
+}
+
+function kanaTally(): Record<string, ItemTally> {
+  return tallyItems(getKanaProgress(), KANA_LOG.idOf);
 }
 
 export function recordKanaAttempt(
@@ -43,8 +92,7 @@ export function recordKanaAttempt(
   correct: boolean,
   opts?: { mode?: KanaTrainingMode; skipped?: boolean; group?: KanaGroup },
 ): void {
-  const progress = getKanaProgress();
-  progress.attempts.push({
+  addAttempt(KANA_LOG, {
     kanaId,
     correct,
     timestamp: new Date().toISOString(),
@@ -52,47 +100,28 @@ export function recordKanaAttempt(
     ...(opts?.mode ? { mode: opts.mode } : {}),
     ...(opts?.group ? { group: opts.group } : {}),
   });
-  progress.lastUpdated = new Date().toISOString();
-  storageSet(KEYS.KANA, progress);
 }
 
 export function getKanaMistakes(): Record<string, number> {
-  const { attempts } = getKanaProgress();
   const mistakes: Record<string, number> = {};
-  for (const a of attempts) {
-    if (!a.skipped && !a.correct) mistakes[a.kanaId] = (mistakes[a.kanaId] ?? 0) + 1;
+  for (const [kanaId, { attempts, correct }] of Object.entries(kanaTally())) {
+    if (attempts > correct) mistakes[kanaId] = attempts - correct;
   }
   return mistakes;
 }
 
 export function getKanaAccuracy(): number {
-  const { attempts } = getKanaProgress();
-  const counted = attempts.filter(a => !a.skipped);
-  if (counted.length === 0) return 0;
-  return Math.round((counted.filter(a => a.correct).length / counted.length) * 100);
+  return accuracyOf(kanaTally());
 }
 
 /** Per-kana stats map: kanaId → { attempts, correct } (skipped attempts do not count). */
 export function getKanaStatsMap(): Record<string, { attempts: number; correct: number }> {
-  const { attempts } = getKanaProgress();
-  const map: Record<string, { attempts: number; correct: number }> = {};
-  for (const a of attempts) {
-    if (a.skipped) continue;
-    if (!map[a.kanaId]) map[a.kanaId] = { attempts: 0, correct: 0 };
-    map[a.kanaId].attempts += 1;
-    if (a.correct) map[a.kanaId].correct += 1;
-  }
-  return map;
+  return statsMapOf(kanaTally());
 }
 
 /** Per-kana skip count: kanaId → number of times skipped. */
 export function getKanaSkipMap(): Record<string, number> {
-  const { attempts } = getKanaProgress();
-  const map: Record<string, number> = {};
-  for (const a of attempts) {
-    if (a.skipped) map[a.kanaId] = (map[a.kanaId] ?? 0) + 1;
-  }
-  return map;
+  return skipMapOf(kanaTally());
 }
 
 /** Detailed stats for one character (attempts, correct, wrong, skips, accuracy). */
@@ -139,7 +168,8 @@ export function getKanaGroupStats(): KanaGroupStats[] {
 
 /** Resets kana progress only (keeps vocabulary, mock exams and sessions). */
 export function resetKanaProgress(): void {
-  storageSet(KEYS.KANA, { attempts: [], lastUpdated: new Date().toISOString() });
+  rememberReset('kana');
+  saveProgress(KEYS.KANA, { attempts: [], lastUpdated: new Date().toISOString() });
 }
 
 export function getWeakKana(ids: string[], limit = 50): string[] {
@@ -193,7 +223,11 @@ export function getKanaStats() {
 
 // ---------- KANJI ----------
 export function getKanjiProgress(): KanjiProgress {
-  return storageGet<KanjiProgress>(KEYS.KANJI) ?? { attempts: [], lastUpdated: '' };
+  return getLog(KANJI_LOG);
+}
+
+function kanjiTally(): Record<string, ItemTally> {
+  return tallyItems(getKanjiProgress(), KANJI_LOG.idOf);
 }
 
 export function recordKanjiAttempt(
@@ -201,8 +235,7 @@ export function recordKanjiAttempt(
   correct: boolean,
   opts?: { mode?: KanjiTrainingMode; skipped?: boolean; jlptLevel?: KanjiJlptLevel },
 ): void {
-  const progress = getKanjiProgress();
-  progress.attempts.push({
+  addAttempt(KANJI_LOG, {
     kanjiId,
     correct,
     timestamp: new Date().toISOString(),
@@ -210,31 +243,16 @@ export function recordKanjiAttempt(
     ...(opts?.mode ? { mode: opts.mode } : {}),
     ...(opts?.jlptLevel ? { jlptLevel: opts.jlptLevel } : {}),
   });
-  progress.lastUpdated = new Date().toISOString();
-  storageSet(KEYS.KANJI, progress);
 }
 
 /** Per-kanji stats map: kanjiId → { attempts, correct } (skipped attempts do not count). */
 export function getKanjiStatsMap(): Record<string, { attempts: number; correct: number }> {
-  const { attempts } = getKanjiProgress();
-  const map: Record<string, { attempts: number; correct: number }> = {};
-  for (const a of attempts) {
-    if (a.skipped) continue;
-    if (!map[a.kanjiId]) map[a.kanjiId] = { attempts: 0, correct: 0 };
-    map[a.kanjiId].attempts += 1;
-    if (a.correct) map[a.kanjiId].correct += 1;
-  }
-  return map;
+  return statsMapOf(kanjiTally());
 }
 
 /** Per-kanji skip count: kanjiId → number of times skipped. */
 export function getKanjiSkipMap(): Record<string, number> {
-  const { attempts } = getKanjiProgress();
-  const map: Record<string, number> = {};
-  for (const a of attempts) {
-    if (a.skipped) map[a.kanjiId] = (map[a.kanjiId] ?? 0) + 1;
-  }
-  return map;
+  return skipMapOf(kanjiTally());
 }
 
 /** Detailed stats for one kanji (attempts, correct, wrong, skips, accuracy). */
@@ -282,7 +300,8 @@ export function getKanjiLevelStats(): KanjiLevelStats[] {
 
 /** Resets kanji progress only (keeps kana, vocabulary, mock exams and sessions). */
 export function resetKanjiProgress(): void {
-  storageSet(KEYS.KANJI, { attempts: [], lastUpdated: new Date().toISOString() });
+  rememberReset('kanji');
+  keepingStudyDays(() => saveProgress(KEYS.KANJI, { attempts: [], lastUpdated: new Date().toISOString() }));
 }
 
 export function getWeakKanji(ids: string[], limit = 50): string[] {
@@ -335,21 +354,20 @@ export function getKanjiStats() {
 }
 
 export function getKanjiAccuracy(): number {
-  const { attempts } = getKanjiProgress();
-  const counted = attempts.filter(a => !a.skipped);
-  if (counted.length === 0) return 0;
-  return Math.round((counted.filter(a => a.correct).length / counted.length) * 100);
+  return accuracyOf(kanjiTally());
 }
 
 // ---------- LEGACY VOCAB (aggregate) ----------
 export function getVocabProgress(): VocabProgress {
-  return storageGet<VocabProgress>(KEYS.VOCAB) ?? { attempts: [], lastUpdated: '' };
+  return getLog(VOCAB_LOG);
+}
+
+function vocabTally(): Record<string, ItemTally> {
+  return tallyItems(getVocabProgress(), VOCAB_LOG.idOf);
 }
 
 export function getVocabAccuracy(): number {
-  const { attempts } = getVocabProgress();
-  if (attempts.length === 0) return 0;
-  return Math.round((attempts.filter(a => a.correct).length / attempts.length) * 100);
+  return accuracyOf(vocabTally());
 }
 
 // ---------- WORD-LEVEL PROGRESS ----------
@@ -379,13 +397,10 @@ export function recordWordAttempt(input: WordAttemptInput): void {
     map[input.wordId].weakReasons[input.weakReason] += 1;
   }
 
-  storageSet(KEYS.WORD_PROGRESS, map);
+  saveProgress(KEYS.WORD_PROGRESS, map);
 
   // Also update legacy aggregate progress
-  const legacyProg = getVocabProgress();
-  legacyProg.attempts.push({ vocabId: input.wordId, correct: input.correct, timestamp: now });
-  legacyProg.lastUpdated = now;
-  storageSet(KEYS.VOCAB, legacyProg);
+  addAttempt(VOCAB_LOG, { vocabId: input.wordId, correct: input.correct, timestamp: now });
 }
 
 export function recordVocabAttempt(vocabId: string, correct: boolean): void {
@@ -448,42 +463,48 @@ export function getExamAttempts(): ExamAttemptRecord[] {
   return storageGet<ExamAttemptRecord[]>(KEYS.EXAMS) ?? [];
 }
 
-export function saveExamAttempt(attempt: Omit<ExamAttemptRecord, 'id'>): ExamAttemptRecord {
+/**
+ * Says whether it was stored. An exam open in two tabs can be finished in both: it stays one attempt, the
+ * one with more answers.
+ */
+export function saveExamAttempt(attempt: ExamAttemptRecord): boolean {
   const attempts = getExamAttempts();
-  const full: ExamAttemptRecord = { ...attempt, id: generateId() };
-  attempts.push(full);
-  storageSet(KEYS.EXAMS, attempts);
-  return full;
+  const at = attempts.findIndex(a => a.id === attempt.id);
+  if (at === -1) attempts.push(attempt);
+  else if (countAnswered(attempt) > countAnswered(attempts[at])) attempts[at] = attempt;
+  return saveProgress(KEYS.EXAMS, attempts);
 }
 
 // ---------- SESSIONS ----------
-export function getSessions(): StudySessionRecord[] {
-  return storageGet<StudySessionRecord[]>(KEYS.SESSIONS) ?? [];
-}
-
+/**
+ * Stores a session, or updates it: a drill saves its running session on every answer, so closing the
+ * tab loses nothing. The module and the start say which session it is.
+ */
 export function saveSession(session: Omit<StudySessionRecord, 'id'>): void {
   const sessions = getSessions();
-  sessions.push({ ...session, id: generateId() });
-  storageSet(KEYS.SESSIONS, sessions);
+  const at = sessions.findIndex(s => s.module === session.module && s.startedAt === session.startedAt);
+  if (at === -1) sessions.push({ ...session, id: generateId() });
+  else sessions[at] = { ...session, id: sessions[at].id };
+  saveSessions(sessions);
 }
 
 // ---------- SUMMARY ----------
 export function getProgressSummary() {
-  const kanaProg = getKanaProgress();
-  const kanjiProg = getKanjiProgress();
-  const vocabProg = getVocabProgress();
+  const kana = totalsOf(kanaTally());
+  const kanjiTotals = totalsOf(kanjiTally());
+  const vocab = totalsOf(vocabTally());
   const exams = getExamAttempts();
   const sessions = getSessions();
   const vocabStats = getVocabStats();
   const kanaStats = getKanaStats();
   const kanjiStats = getKanjiStats();
 
-  const kanaTotal = kanaProg.attempts.length;
-  const kanaCorrect = kanaProg.attempts.filter(a => a.correct).length;
-  const kanjiTotal = kanjiProg.attempts.length;
-  const kanjiCorrect = kanjiProg.attempts.filter(a => a.correct).length;
-  const vocabTotal = vocabProg.attempts.length;
-  const vocabCorrect = vocabProg.attempts.filter(a => a.correct).length;
+  const kanaTotal = kana.answered + kana.skipped;
+  const kanaCorrect = kana.correct;
+  const kanjiTotal = kanjiTotals.answered + kanjiTotals.skipped;
+  const kanjiCorrect = kanjiTotals.correct;
+  const vocabTotal = vocab.answered + vocab.skipped;
+  const vocabCorrect = vocab.correct;
   const totalAttempts = kanaTotal + kanjiTotal + vocabTotal;
   const totalCorrect = kanaCorrect + kanjiCorrect + vocabCorrect;
 
@@ -508,6 +529,8 @@ export function getProgressSummary() {
     overallAccuracy: totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0,
     examsCompleted: exams.length,
     sessionsCount: sessions.length,
+    /** Whether there is any practice to show: a drill, a lesson's quiz, a JLPT list or a mock exam. */
+    hasStudied: totalAttempts > 0 || exams.length > 0 || Object.keys(getStudyDays()).length > 0,
     topMistakes,
     vocabStats,
     kanaStats,
@@ -515,44 +538,27 @@ export function getProgressSummary() {
   };
 }
 
-// ---------- WEEKLY ACTIVITY (real data derived from attempts) ----------
+// ---------- ACTIVITY (real data: every kind of practice, from getStudyDays) ----------
 export interface DailyActivity {
-  /** ISO date (YYYY-MM-DD) of the day. */
+  /** Local date (YYYY-MM-DD) of the day. */
   date: string;
   /** Day of the week, 0 = Sunday to 6 = Saturday (`Date.getDay()`); the interface names it. */
   weekday: number;
-  /** Total attempts (kana + vocabulary) recorded on that day. */
+  /** Answers recorded on that day, over every kind of practice. */
   count: number;
   /** Whether this day is today. */
   isToday: boolean;
 }
 
-/**
- * Activity for the last 7 days (today included), aggregating kana and vocabulary
- * attempts by local date. Fully real data — it does not depend on gamification.
- */
+/** Activity for the last 7 days (today included), by local date. It does not depend on gamification. */
 export function getWeeklyActivity(): DailyActivity[] {
-  const kana = getKanaProgress().attempts;
-  const kanjiAttempts = getKanjiProgress().attempts;
-  const vocab = getVocabProgress().attempts;
-
-  const counts: Record<string, number> = {};
-  const tally = (timestamp: string) => {
-    const d = new Date(timestamp);
-    if (Number.isNaN(d.getTime())) return;
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    counts[key] = (counts[key] ?? 0) + 1;
-  };
-  kana.forEach(a => tally(a.timestamp));
-  kanjiAttempts.forEach(a => tally(a.timestamp));
-  vocab.forEach(a => tally(a.timestamp));
-
+  const counts = getStudyDays();
   const today = new Date();
   const days: DailyActivity[] = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date(today);
     d.setDate(today.getDate() - i);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const key = dateKey(d);
     days.push({
       date: key,
       weekday: d.getDay(),
@@ -563,31 +569,32 @@ export function getWeeklyActivity(): DailyActivity[] {
   return days;
 }
 
-/**
- * Days in a row with at least one attempt (kana, kanji or vocabulary), counting back from today;
- * a day not studied yet today does not break it, so it counts from yesterday then. Real data, like
- * the weekly activity: it does not depend on gamification.
- */
-export function getStudyStreak(): number {
-  const days = new Set<string>();
-  const keyOf = (d: Date) =>
-    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const tally = (timestamp: string) => {
-    const d = new Date(timestamp);
-    if (!Number.isNaN(d.getTime())) days.add(keyOf(d));
-  };
-  getKanaProgress().attempts.forEach(a => tally(a.timestamp));
-  getKanjiProgress().attempts.forEach(a => tally(a.timestamp));
-  getVocabProgress().attempts.forEach(a => tally(a.timestamp));
+export interface StudyStreak {
+  days: number;
+  /** Whether today is one of them already. */
+  today: boolean;
+}
 
+/**
+ * Days in a row with some practice, whatever its kind, counting back from today; a day not studied
+ * yet today does not break it, so it counts from yesterday then. Real data, like the weekly activity:
+ * it does not depend on gamification.
+ */
+export function getStreak(): StudyStreak {
+  const studied = getStudyDays();
   const day = new Date();
-  if (!days.has(keyOf(day))) day.setDate(day.getDate() - 1);
-  let streak = 0;
-  while (days.has(keyOf(day))) {
-    streak += 1;
+  const today = Boolean(studied[dateKey(day)]);
+  if (!today) day.setDate(day.getDate() - 1);
+  let days = 0;
+  while (studied[dateKey(day)]) {
+    days += 1;
     day.setDate(day.getDate() - 1);
   }
-  return streak;
+  return { days, today };
+}
+
+export function getStudyStreak(): number {
+  return getStreak().days;
 }
 
 export interface HeatmapDay {
@@ -596,28 +603,11 @@ export interface HeatmapDay {
   isToday: boolean;
 }
 
-/**
- * Activity calendar for the last N weeks (Mon–Sun), aggregating kana and
- * vocabulary attempts by local date. Fully real data — it does not depend on gamification.
- */
+/** Activity calendar for the last N weeks (Mon–Sun), by local date. It does not depend on gamification. */
 export function getActivityHeatmap(weeks = 10): HeatmapDay[][] {
-  const kana = getKanaProgress().attempts;
-  const kanjiAttempts = getKanjiProgress().attempts;
-  const vocab = getVocabProgress().attempts;
-
-  const counts: Record<string, number> = {};
-  const tally = (timestamp: string) => {
-    const d = new Date(timestamp);
-    if (Number.isNaN(d.getTime())) return;
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    counts[key] = (counts[key] ?? 0) + 1;
-  };
-  kana.forEach(a => tally(a.timestamp));
-  kanjiAttempts.forEach(a => tally(a.timestamp));
-  vocab.forEach(a => tally(a.timestamp));
-
+  const counts = getStudyDays();
   const today = new Date();
-  const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const todayKey = dateKey(today);
   // Monday of the current week.
   const mondayOffset = (today.getDay() + 6) % 7;
   const currentMonday = new Date(today);
@@ -631,7 +621,7 @@ export function getActivityHeatmap(weeks = 10): HeatmapDay[][] {
     for (let d = 0; d < 7; d++) {
       const day = new Date(weekStart);
       day.setDate(weekStart.getDate() + d);
-      const key = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+      const key = dateKey(day);
       week.push({ date: key, count: counts[key] ?? 0, isToday: key === todayKey });
     }
     result.push(week);
@@ -647,7 +637,7 @@ export function getTracingPracticeMap(): Record<string, number> {
 export function recordTracingPractice(kanaId: string): void {
   const map = getTracingPracticeMap();
   map[kanaId] = (map[kanaId] ?? 0) + 1;
-  storageSet(KEYS.TRACING, map);
+  saveProgress(KEYS.TRACING, map);
 }
 
 // ---------- LEARNING PATH ----------
@@ -656,8 +646,10 @@ export function getPathProgress(): Record<string, PathStepRecord> {
   return storageGet<Record<string, PathStepRecord>>(KEYS.PATH) ?? {};
 }
 
-/** Saves a lesson quiz result (0–100): keeps the best score and dates the first pass. */
-export function recordPathQuiz(stepId: string, score: number): PathStepRecord {
+/** Saves a finished lesson quiz: its score (0–100), keeping the best and dating the first pass, and its questions in today's study. */
+export function recordPathQuiz(stepId: string, score: number, questions: number): PathStepRecord {
+  // Before the first pass is dated: the first study days are filled from those dates.
+  ensureStudyDays();
   const progress = getPathProgress();
   const previous = progress[stepId] ?? {};
   const record: PathStepRecord = {
@@ -666,7 +658,7 @@ export function recordPathQuiz(stepId: string, score: number): PathStepRecord {
   };
   if (!record.completedAt && score >= PASS_SCORE) record.completedAt = new Date().toISOString();
   progress[stepId] = record;
-  storageSet(KEYS.PATH, progress);
+  if (saveProgress(KEYS.PATH, progress)) recordStudy(questions);
   return record;
 }
 
@@ -675,7 +667,7 @@ export function markPathTestedOut(stepIds: string[]): void {
   if (stepIds.length === 0) return;
   const progress = getPathProgress();
   for (const id of stepIds) progress[id] = { ...progress[id], testedOut: true };
-  storageSet(KEYS.PATH, progress);
+  saveProgress(KEYS.PATH, progress);
 }
 
 export interface PathStepStatus {
@@ -686,14 +678,18 @@ export interface PathStepStatus {
   total: number;
   bestScore?: number;
   testedOut: boolean;
+  /** Something of it was answered, done or not: a kana of the step, or its quiz. */
+  started: boolean;
+  /** It entered the path behind the learner, who is not called back to it: a place already complete stays complete. */
+  addedBehind: boolean;
 }
 
 /**
  * The state of each step, keyed by step id. A kana step is done when every kana is mastered (the module-wide
  * criterion: ≥ 5 attempts, ≥ 85%); a lesson step when its best quiz score reaches PASS_SCORE. A step the placement
- * test marked as tested out is done either way. Reads storage once for the whole list.
+ * test marked as tested out is done either way. Reads storage once for the whole list, which comes in the path's order.
  */
-export function getPathStepStatuses(steps: PathStep[]): Record<string, PathStepStatus> {
+export function getPathStepStatuses(steps: PathOutlineStep[]): Record<string, PathStepStatus> {
   const records = getPathProgress();
   const kanaStats = getKanaStatsMap();
   const isMastered = (id: string) => {
@@ -705,28 +701,44 @@ export function getPathStepStatuses(steps: PathStep[]): Record<string, PathStepS
     const record = records[step.id] ?? {};
     const testedOut = record.testedOut === true;
     if (step.kind === 'kana') {
-      const mastered = step.kanaIds.filter(isMastered).length;
-      const total = step.kanaIds.length;
-      statuses[step.id] = { done: testedOut || mastered === total, mastered, total, testedOut };
+      const kanaIds = step.kanaIds ?? [];
+      const mastered = kanaIds.filter(isMastered).length;
+      const total = kanaIds.length;
+      statuses[step.id] = { addedBehind: false, done: testedOut || mastered === total, mastered, total, testedOut, started: kanaIds.some(id => (kanaStats[id]?.attempts ?? 0) > 0) };
     } else {
       const bestScore = record.bestScore;
-      statuses[step.id] = { done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut };
+      statuses[step.id] = { addedBehind: false, done: testedOut || (bestScore ?? 0) >= PASS_SCORE, mastered: 0, total: 0, bestScore, testedOut, started: bestScore !== undefined };
     }
   }
+  // Behind the learner: a later step, or all that its place had, was passed before the day this one entered the path, or
+  // marked by a placement test that did not know it.
+  steps.forEach((step, i) => {
+    const { added } = step;
+    if (!added || statuses[step.id].done) return;
+    const passedBefore = ({ id }: PathOutlineStep) => {
+      const { testedOut, completedAt } = records[id] ?? {};
+      return testedOut === true || (completedAt !== undefined && completedAt < added);
+    };
+    const before = PATH_OUTLINE.find(level => level.steps.some(({ id }) => id === step.id))?.steps.filter(other => !other.added || other.added < added);
+    statuses[step.id].addedBehind = steps.slice(i + 1).some(passedBefore) || (!!before?.length && before.every(passedBefore));
+  });
   return statuses;
+}
+
+/** The index of the step to go on with: the first one left halfway, else the first not done, and what was added behind the learner last. -1 at the end of the path. */
+export function nextStepIndex(steps: PathOutlineStep[], statuses: Record<string, PathStepStatus>): number {
+  const halfway = steps.findIndex(step => statuses[step.id]?.started && !statuses[step.id].done && !statuses[step.id].addedBehind);
+  if (halfway >= 0) return halfway;
+  const ahead = steps.findIndex(step => !statuses[step.id]?.done && !statuses[step.id]?.addedBehind);
+  return ahead >= 0 ? ahead : steps.findIndex(step => !statuses[step.id]?.done);
+}
+
+/** Whether anything was studied in this browser: the front door then opens on what to continue, not on the invitation. */
+export function hasStudied(): boolean {
+  return Object.keys(getStudyDays()).length > 0 || Object.keys(getPathProgress()).length > 0;
 }
 
 // ---------- RESET ----------
 export function resetAllProgress(): void {
-  storageClear();
-}
-
-// ---------- REMOTE SYNC ----------
-/** Whether local progress has already been pushed to the cloud account (D1). */
-export function hasSyncedToRemote(): boolean {
-  return storageGet<boolean>(KEYS.REMOTE_SYNC) ?? false;
-}
-
-export function markSyncedToRemote(): void {
-  storageSet(KEYS.REMOTE_SYNC, true);
+  eraseProgress();
 }

@@ -43,7 +43,7 @@ Koto talks to its platform through four ports. Each build has its own compositio
 |---|---|---|
 | `ads` | AdSense slot | AdMob banner behind UMP consent |
 | `reminders` | none (no-op) | local notification |
-| `speech` | Web Speech API | device TTS, through a Capacitor plugin |
+| `speech` | recorded voices, over the Web Speech API | recorded voices, over the device TTS, through a Capacitor plugin |
 | `accounts` | Clerk | none (D7) |
 
 Since slice 4 (2026-12-16) the app has its own `ads` adapter, `src/adapters/android/ads.tsx`.

@@ -11,15 +11,15 @@ export const kana = {
     handakuten: 'Handakuten (゜)',
     yoon: 'Yōon (ゃゅょ)',
   },
-  /** One entry per KanaTrainingMode: the card title, its one-line description and the tag chip. */
+  /** One entry per KanaTrainingMode: the card title, and its one-line description. */
   modes: {
-    typing: { label: 'Digitação', description: 'Digite o romaji do kana', tag: 'Escrita' },
-    flashcards: { label: 'Flashcards', description: 'Vire a carta e avalie', tag: 'Clássico' },
-    multiple_choice: { label: 'Escolha rápida', description: 'Escolha o romaji certo', tag: 'Rápido' },
-    matching_pairs: { label: 'Combinar pares', description: 'Combine kana e romaji', tag: 'Memória' },
-    listening: { label: 'Escuta', description: 'Ouça e responda', tag: 'Áudio' },
-    word_builder: { label: 'Montar palavra', description: 'Monte palavras com kana', tag: 'Vocabulário' },
-    tracing: { label: 'Traçado', description: 'Veja e pratique o desenho', tag: 'Traçado' },
+    typing: { label: 'Digitação', description: 'Digite o romaji do kana' },
+    flashcards: { label: 'Flashcards', description: 'Vire a carta e avalie' },
+    multiple_choice: { label: 'Escolha rápida', description: 'Escolha o romaji certo' },
+    matching_pairs: { label: 'Combinar pares', description: 'Combine kana e romaji' },
+    listening: { label: 'Escuta', description: 'Ouça e responda' },
+    word_builder: { label: 'Montar palavra', description: 'Monte palavras com kana' },
+    tracing: { label: 'Traçado', description: 'Veja e pratique o desenho' },
   },
   subNav: {
     label: 'Navegação de Kana',
@@ -34,9 +34,6 @@ export const kana = {
     script: 'Script',
     groups: 'Grupos',
     onlyWeak: 'Apenas problemáticos',
-  },
-  grid: {
-    neverSeen: 'nunca visto',
   },
   input: {
     placeholder: 'Digite o romaji...',
@@ -75,6 +72,9 @@ export const kana = {
   },
   listening: {
     prompt: 'Ouça e escolha o kana correto',
+    /** The answer bar when there is no Japanese voice (common.speech.noVoice is on the screen too). */
+    noVoiceHint: 'Sem som, sua resposta não conta.',
+    skip: 'Pular',
   },
   multipleChoice: {
     prompt: 'Escolha o romaji correto',
@@ -122,8 +122,9 @@ export const kana = {
     nextWord: 'Próxima palavra',
   },
   hub: {
-    seoTitle: 'Kana',
-    seoDescription: 'Aprenda, treine e acompanhe seu progresso em hiragana e katakana.',
+    seoTitle: 'Hiragana e katakana: aprender e treinar',
+    seoDescription:
+      'Treine hiragana e katakana em 7 modos, veja o que você já domina e revise os difíceis. Grátis e sem conta.',
     title: 'Kana',
     description: 'Hiragana e katakana: aprenda, treine e acompanhe seu progresso.',
     configure: 'Configurar',
@@ -145,13 +146,14 @@ export const kana = {
     review: 'Revisar',
   },
   learn: {
-    seoTitle: 'Aprender Kana',
+    seoTitle: 'Tabela de hiragana e katakana com romaji',
     seoDescription:
-      'Tabela de referência de hiragana e katakana organizada por grupos e linhas, com exemplos de palavras.',
-    title: 'Aprender Kana',
+      'Tabela de hiragana e katakana por grupos e linhas, com romaji, ordem dos traços e exemplos de palavras.',
+    title: 'Tabela de hiragana e katakana',
     description: 'Consulte a tabela de hiragana e katakana organizada por grupos e linhas.',
     noItems: 'Nenhum caractere disponível para este filtro.',
-    viewStrokeOrder: 'Ver ordem dos traços',
+    /** Folded under each chart: a word for each kana. */
+    examples: 'Uma palavra para cada kana',
     strokeOrder: 'Ordem dos traços',
     romaji: (romaji: string) => `Romaji: ${romaji}`,
     strokeHint: 'Acompanhe a animação e depois pratique em Treinar > Traçado.',

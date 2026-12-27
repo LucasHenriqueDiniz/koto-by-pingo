@@ -15,11 +15,11 @@ export const vocabulary: typeof source = {
     adjetivos: 'Adjectives',
   },
   library: {
-    seoTitle: 'Vocabulary — Library',
+    seoTitle: 'Japanese vocabulary: lists from N5 to N1',
     seoDescription:
-      'Explore N5 Japanese vocabulary: search, filter by category and hear how each word is pronounced.',
+      'Japanese words with reading, meaning and pronunciation, and the full JLPT lists, from N5 to N1.',
     title: 'Vocabulary',
-    description: 'Explore and listen to the words on your path.',
+    description: 'Explore and listen to the words on your path, or open the full list of each JLPT level.',
     practiceCta: 'Practice',
     wordBank: 'Word bank',
     wordCountSuffix: count => plural(count, ' word · ', ' words · '),
@@ -86,7 +86,8 @@ export const vocabulary: typeof source = {
     sessionScore: (correct, total) => `${correct}/${total} correct this session`,
     wordCount: count => `${count} ${plural(count, 'word', 'words')}`,
     translationHint: 'Show the translation as a hint',
-    noWords: 'No words found for this filter.',
+    noWords: 'No words match these filters. Pick another scope or category.',
+    onlyOneWord: 'Only one word matches these filters, and matching pairs needs at least two. Pick other filters or another mode.',
     config: {
       title: 'Settings',
       description: 'Choose which words go into practice',

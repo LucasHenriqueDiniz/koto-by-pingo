@@ -2,10 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'wouter';
 import { useKanjiFilters } from '../hooks/useKanjiFilters';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import { useKanjiModeCopy } from '../components/kanji/KanjiModeSelector';
+import { KANJI_MODES, KANJI_MODE_ICONS, useKanjiModeCopy } from '../components/kanji/KanjiModeSelector';
 import { KANJI_MODE_COMPONENTS } from '../components/kanji/modes';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { AdSlot } from '../components/ads/AdSlot';
+import { ModeSwitch } from '../components/practice/ModeSwitch';
 import { SessionBar } from '../components/practice/SessionBar';
 import { PracticeHead, PracticeLayout, PingoTip, SessionCard } from '../components/practice/PracticeLayout';
 import {
@@ -25,7 +26,7 @@ export function KanjiTrainPage() {
   useRegisterActiveSession(true, { focus: true });
 
   const { level, setLevel, onlyWeak, setOnlyWeak, filteredItems } = useKanjiFilters();
-  const [trainMode] = useLocalStorage<KanjiTrainingMode>('kanji_train_mode', 'flashcards');
+  const [trainMode, setTrainMode] = useLocalStorage<KanjiTrainingMode>('kanji_train_mode', 'flashcards');
   const [trainerKey, setTrainerKey] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
   const t = useStrings();
@@ -49,16 +50,21 @@ export function KanjiTrainPage() {
     resetTrainer();
   }, [setOnlyWeak, resetTrainer]);
 
+  const handleModeChange = useCallback((mode: KanjiTrainingMode) => {
+    setTrainMode(mode);
+    resetTrainer();
+  }, [setTrainMode, resetTrainer]);
+
   const ModeComponent = KANJI_MODE_COMPONENTS[trainMode];
 
   const modeLabel = modeCopy(trainMode).label;
   const openSettings = () => setShowFilters(true);
 
   return (
-    <div>
+    <div className="k-page k-session">
       <SessionBar
         exit={{ href: '/kanji' }}
-        title={level}
+        title={`${t.kanji.hub.title} ${level}`}
         action={
           <button type="button" onClick={openSettings} aria-label={train.settings} className="pg-lesson-close" data-testid="kanji-train-configure-phone">
             <MaterialIcon name="tune" size={24} />
@@ -67,18 +73,24 @@ export function KanjiTrainPage() {
       />
 
       <PracticeLayout
+        paper
         aside={
           <>
-            <SessionCard heading={modeLabel} label={level}>
-              <Link href="/kanji" className="pg-btn pg-btn-ghost" data-testid="kanji-train-exit">
+            <SessionCard heading={`${t.kanji.hub.title} ${level}`}>
+              <Link href="/kanji" className="pg-btn" data-testid="kanji-train-exit">
                 <MaterialIcon name="arrow_back" size={18} />
                 {train.exit}
               </Link>
-              <button type="button" onClick={openSettings} className="pg-btn pg-btn-sky" data-testid="kanji-train-configure">
+              <button type="button" onClick={openSettings} className="pg-btn" data-testid="kanji-train-configure">
                 <MaterialIcon name="tune" size={18} />
                 {train.settings}
               </button>
             </SessionCard>
+            <ModeSwitch
+              modes={KANJI_MODES.map(mode => ({ id: mode, icon: KANJI_MODE_ICONS[mode], title: modeCopy(mode).label }))}
+              current={trainMode}
+              onPick={handleModeChange}
+            />
             <PingoTip>{t.practice.tips.kanji}</PingoTip>
           </>
         }
@@ -89,7 +101,6 @@ export function KanjiTrainPage() {
             { label: t.kanji.hub.title, href: '/kanji' },
             { label: modeLabel },
           ]}
-          chips={[{ label: level, tone: 'grape' }]}
           title={modeLabel}
         />
 
@@ -107,7 +118,7 @@ export function KanjiTrainPage() {
           </SheetHeader>
           <div className="mt-6 space-y-5">
             <div>
-              <p className="text-sm font-medium text-foreground mb-2">{filters.jlptLevel}</p>
+              <p className="pg-label mb-2">{filters.jlptLevel}</p>
               <div className="flex flex-wrap gap-2">
                 {KANJI_LEVELS_AVAILABLE.map(l => (
                   <button
@@ -115,8 +126,7 @@ export function KanjiTrainPage() {
                     type="button"
                     onClick={() => handleLevelChange(l)}
                     aria-pressed={level === l}
-                    className="pg-chip cursor-pointer"
-                    data-tone={level === l ? 'sky' : undefined}
+                    className="pg-chip"
                     data-testid={`kanji-level-${l}`}
                   >
                     {l}
@@ -125,12 +135,12 @@ export function KanjiTrainPage() {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-sm font-medium text-foreground cursor-pointer w-fit">
+            <label className="flex items-center gap-3 min-h-11 font-bold cursor-pointer w-fit">
               <input
                 type="checkbox"
                 checked={onlyWeak}
                 onChange={e => handleOnlyWeakChange(e.target.checked)}
-                className="h-4 w-4 rounded border-border accent-[var(--pg-red)]"
+                className="size-6 accent-(--pg-red)"
                 data-testid="kanji-only-weak-checkbox"
               />
               {filters.onlyWeak}

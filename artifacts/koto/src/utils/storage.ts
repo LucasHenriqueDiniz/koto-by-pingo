@@ -10,11 +10,13 @@ export function storageGet<T>(key: string): T | null {
   }
 }
 
-export function storageSet<T>(key: string, value: T): void {
+/** False when the browser refused: the site's storage is full or blocked. The old value is still there. */
+export function storageSet<T>(key: string, value: T): boolean {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    return true;
   } catch {
-    // silently fail if storage is full
+    return false;
   }
 }
 
@@ -26,9 +28,10 @@ export function storageRemove(key: string): void {
   }
 }
 
-export function storageClear(): void {
+/** Removes every key of the app but the ones in `except`. */
+export function storageClear(except: readonly string[] = []): void {
   try {
-    const keys = Object.keys(localStorage).filter(k => k.startsWith(PREFIX));
+    const keys = Object.keys(localStorage).filter(k => k.startsWith(PREFIX) && !except.includes(k.slice(PREFIX.length)));
     keys.forEach(k => localStorage.removeItem(k));
   } catch {
     // ignore

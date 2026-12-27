@@ -1,9 +1,9 @@
 import { renderToString } from 'react-dom/server';
 import App from './App';
+import { withVoices } from './adapters/recorded/withVoices';
 import { createWebAccounts, WebAccountsProvider } from './adapters/web/accounts';
 import { createWebAds } from './adapters/web/ads';
 import { createWebReminders } from './adapters/web/reminders';
-import { createWebSpeech } from './adapters/web/speech';
 import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { PageMetaCollector, type PageMeta } from './hooks/usePageSEO';
@@ -25,7 +25,8 @@ const platform: Platform = {
   accounts: createWebAccounts(),
   ads: createWebAds({ showPlaceholders: false }),
   reminders: createWebReminders(),
-  speech: createWebSpeech(undefined),
+  // Nothing speaks here, and nothing is known of the device: the page is written as if it could read.
+  speech: withVoices({ isAvailable: () => true, speak() {}, stop() {} }),
   hasLanding: true,
 };
 

@@ -14,7 +14,7 @@ export function useKanaTrainer(items: KanaItem[]) {
 
   const submit = useCallback((input: string): boolean => {
     if (!current) return false;
-    const isCorrect = checkAnswer(input, current.romaji);
+    const isCorrect = checkAnswer(input, current);
     setFeedback(isCorrect ? 'correct' : 'wrong');
     recordKanaAttempt(current.id, isCorrect, { mode: 'typing', group: current.group });
     registerResult(isCorrect);
@@ -50,6 +50,5 @@ export function useKanaTrainer(items: KanaItem[]) {
     next,
     skip,
     resetQueue,
-    endSession: queue.endSession,
   };
 }

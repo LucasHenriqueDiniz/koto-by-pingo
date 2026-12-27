@@ -1,4 +1,4 @@
-import type { MaterialIconName } from '../ui/MaterialIcon';
+import { MaterialIcon, type MaterialIconName } from '../ui/MaterialIcon';
 import type { KanjiTrainingMode } from '../../types/kanji';
 import { useStrings } from '../../contexts/LocaleContext';
 import type { Strings } from '../../strings';
@@ -37,7 +37,7 @@ interface KanjiModeSelectorProps {
 export function KanjiModeSelector({ value, onChange }: KanjiModeSelectorProps) {
   const modeCopy = useKanjiModeCopy();
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" data-testid="kanji-mode-selector">
+    <div className="grid grid-cols-2 gap-2.5" data-testid="kanji-mode-selector">
       {KANJI_MODES.map(mode => {
         const active = value === mode;
         const copy = modeCopy(mode);
@@ -47,13 +47,12 @@ export function KanjiModeSelector({ value, onChange }: KanjiModeSelectorProps) {
             type="button"
             onClick={() => onChange(mode)}
             aria-pressed={active}
-            className={`rounded-[18px] border-2 px-3.5 py-3 text-left transition-colors ${
-              active ? 'border-pg-sky-line bg-pg-sky-wash' : 'border-pg-line-2 bg-(--pg-surface) hover:border-pg-sky-line'
-            }`}
+            className="nb-choice"
             data-testid={`kanji-mode-${mode}`}
           >
-            <p className={`text-[15px] font-black ${active ? 'text-pg-sky-ink' : 'text-foreground'}`}>{copy.label}</p>
-            <p className="hidden sm:block text-[13px] font-semibold leading-snug text-(--color-text-secondary) mt-0.5">{copy.description}</p>
+            <MaterialIcon name={KANJI_MODE_ICONS[mode]} filled={active} size={24} />
+            <strong>{copy.label}</strong>
+            <span>{copy.description}</span>
           </button>
         );
       })}

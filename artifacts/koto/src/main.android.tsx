@@ -6,6 +6,7 @@ import { createAndroidAccounts } from './adapters/android/accounts';
 import { createAndroidAds, resolveBannerUnit, TEST_BANNER_UNIT } from './adapters/android/ads';
 import { createAndroidReminders } from './adapters/android/reminders';
 import { createAndroidSpeech } from './adapters/android/speech';
+import { withVoices } from './adapters/recorded/withVoices';
 import { LocaleProvider } from './contexts/LocaleContext';
 import { PlatformProvider } from './contexts/PlatformContext';
 import { restoreDailyReminder } from './services/reminders/dailyReminder';
@@ -13,10 +14,9 @@ import { getSettings } from './services/settings/settings.local';
 import { catalogues } from './strings';
 import { pickLocale } from './strings/locale';
 import type { Platform } from './ports/platform';
-// The site's fonts (fonts.web.css), bundled: the app has to open with no network. Nunito, the
-// interface font, is self-hosted in public/fonts and declared in index.css, so it is bundled already.
-import '@fontsource-variable/noto-sans-jp/wght.css';
-import '@fontsource-variable/material-symbols-outlined/fill.css';
+// The kanji, bundled: the app has to open with no network. The interface font, the icons and the
+// kana are in public/fonts, declared in index.css, so they are in the app already.
+import './fonts.kanji.css';
 import './index.css';
 
 // Composition root of the Android app. `vite build --mode android` starts here instead of main.tsx
@@ -36,7 +36,7 @@ const platform: Platform = {
   ads,
   // A tap on the reminder opens the kana trainer, the shortest way into a drill.
   reminders: createAndroidReminders({ onOpen: () => navigate('/kana/treinar') }),
-  speech: createAndroidSpeech(),
+  speech: withVoices(createAndroidSpeech()),
   hasLanding: false,
 };
 

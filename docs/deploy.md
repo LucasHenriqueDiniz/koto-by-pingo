@@ -7,6 +7,7 @@ differently. Both deploy on a push to `main`; neither needs a secret in CI.
 | --- | --- | --- | --- |
 | Site | Pages `koto-by-pingo` | repo root, `pnpm run build` | `artifacts/koto/dist/public` |
 | API | Worker `koto-by-pingo` | root directory `cloudflare/`, `npx wrangler deploy` | the Worker itself |
+| Voices | R2 bucket `pingo-voices`, at `voz.pingoestudos.com` | `scripts/voices/`, by hand | `japones/v1/<voice>/<file>.mp3` |
 | Mockup sandbox | **none — deliberately** | `artifacts/mockup-sandbox` | not published |
 
 Same name, different products. The Pages project serves the site; the Worker
@@ -63,10 +64,22 @@ pingoestudos.com would be taken here too. A token with no `azp` passes, because 
 native app's may come without one.
 
 Leaving it empty is the failure worth knowing about. The request then goes to the
-app's own origin, where the SPA catch-all answers `200 text/html` for any path it
-does not recognise. `response.ok` is true, every status check passes, and the
+app's own origin, which answers with a page: `404.html` in production, and the
+app itself with a `200` on a local server. There `response.ok` is true, and the
 only symptom is `Unexpected token '<'` out of `response.json()`. `authedFetch`
 checks the content type for exactly this reason and names the cause instead.
+
+## Addresses, and the one header
+
+An address answers `200` when it has a file: every page in `public/sitemap.xml` is
+prerendered, and the routes only the browser can draw, such as `/kana/treinar`, are
+listed in `scripts/browser-routes.mjs`. Any other gets `404.html` with a `404`. A new
+route needs to be in one of the two: `src/routes.test.ts` fails without it.
+
+`public/_headers` sends `Strict-Transport-Security` for a year, without
+`includeSubDomains`: it binds the host that answered and no other. A browser that
+saw it refuses plain HTTP until then, so taking the line out is not enough to undo
+it: send `max-age=0` instead.
 
 ## The site's two build variables
 
@@ -100,9 +113,7 @@ pingoestudos.com uses, so Pingo Japonês and pingoestudos.com share accounts: on
 sign-up works on both. Before that the site ran on "Koto", a Clerk development
 instance (`pk_test_…`). Its accounts do not carry over: progress synced under one
 stays in D1 under that old user id. The progress is still in the browser's
-localStorage, but a browser that already used the sync banner will not offer it
-again, because the "synced" flag (`koto:remote_sync`) is per browser, not per
-account.
+localStorage, and goes to the new account on the next sign-in.
 
 The key is set on the Pages project, never in a file. The Worker needs nothing
 from Clerk but public values (below).
@@ -134,7 +145,9 @@ emulator is one already. Logcat prints a phone's hashed id when UMP is asked.
 ## Bindings and secrets
 
 `DB` binds the `koto_by_pingo` D1 database, declared in the config with its id.
-Both migrations are already recorded in `d1_migrations`; the nine tables exist.
+Migrations are applied by hand (`npx wrangler d1 migrations apply koto_by_pingo --remote`, from
+`cloudflare/`), before the merge that needs them: they only add, so the Worker on the air keeps working.
+Write down the way back first: `npx wrangler d1 time-travel info koto_by_pingo`.
 
 No Clerk secret is needed in production. `cloudflare/api/auth.ts` verifies each
 session token against the public JWKS of the Pingo instance, picking the key by
@@ -160,6 +173,25 @@ header: a token from another instance, an expired one, one minted on an origin
 not in the list above, or a JWKS the Worker cannot reach. When the client sends a
 token and still gets 401, decode the token (its payload is plain base64) and
 compare `iss` and `azp` with the lists above before debugging the client.
+
+## The recorded voices
+
+The mp3 files the app reads aloud with are in R2, in the bucket `pingo-voices`, which answers at
+`https://voz.pingoestudos.com` (a custom domain of the bucket; the `r2.dev` address stays off). A push does not
+touch them: they are made and sent by hand, and `scripts/voices/README.md` says how. They are not in the Pages
+project because they pass its 20,000 files, nor in git because nobody reads a diff of audio.
+
+```bash
+cd .voices/site                       # what pack.py wrote; upload.json lists each file and its key
+../../cloudflare/node_modules/.bin/wrangler r2 bulk put pingo-voices --remote --filename upload.json \
+  --content-type audio/mpeg --cache-control "public, max-age=31536000, immutable"
+```
+
+- **Cost:** R2 gives 10 GB and 10 million reads a month for free on the whole account, and reading out of it costs
+  nothing. Cloudflare's cache answers most of the reads before R2 does.
+- **If the bucket is gone or down**, the voice of the device reads. Nothing else depends on it.
+- **To go back to the voice of the device for everybody**, make `withVoices` return the device's speech
+  (`adapters/recorded/withVoices.ts`), or revert the pull request that added it.
 
 ## The mockup sandbox is not published, and that is a decision
 

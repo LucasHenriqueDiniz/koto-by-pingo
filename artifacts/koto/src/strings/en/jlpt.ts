@@ -50,6 +50,11 @@ export const jlpt: typeof source = {
     howItWorks:
       'A card you get right comes back after 1, 3, 7, 16, 35 and 90 days. Get it wrong and it comes back the next day. A card counts as learned once it can go a week without review.',
     localOnly: 'This study is saved on this device.',
+    inAccount: 'This study is saved on this device and in your account.',
+    /** The six boxes of the schedule, with how many cards are in each. */
+    boxesTitle: 'When each card comes back',
+    days: (days: number) => (days === 1 ? '1 day' : `${days} days`),
+    boxLabel: (cards: number, days: number) => `${cards} ${cards === 1 ? 'card comes back' : 'cards come back'} after ${days} ${days === 1 ? 'day' : 'days'}`,
     decks: { words: 'Words', kanji: 'Kanji' },
     stats: {
       learned: 'Learned',
@@ -98,6 +103,10 @@ export const jlpt: typeof source = {
       kanjidic: 'On and kun readings, stroke counts and English meanings of each kanji.',
       bluskyo: 'The JLPT kanji lists as spreadsheets.',
       kanjivg: 'The stroke order shown in the kana and kanji exercises.',
+      kokoro: 'The voice software that recorded Hana, Aiko and Kenji.',
+      koniwa: "Readings by the broadcaster's announcers, the base of the voices of Hana, Aiko and Kenji.",
+      librivox: "Public-domain readings, the base of Hiro's voice, recorded with the Piper software.",
+      kanjium: 'Checking the reading and the pitch of the JLPT words in the recorded voices.',
     },
     edrdg: {
       before: 'This site uses the ',

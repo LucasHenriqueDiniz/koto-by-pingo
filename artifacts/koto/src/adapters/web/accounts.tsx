@@ -3,7 +3,7 @@ import { ClerkProvider, Show, SignIn, UserButton, useAuth } from '@clerk/react';
 import { ptBR } from '@clerk/localizations';
 import type { Accounts } from '../../ports/accounts';
 import type { Locale } from '../../strings/locale';
-import { ACCOUNTS_ENABLED, CLERK_PUBLISHABLE_KEY, useCurrentUser } from '../../services/auth/auth.clerk';
+import { ACCOUNTS_ENABLED, CLERK_PUBLISHABLE_KEY, useCurrentUser, useSessionState } from '../../services/auth/auth.clerk';
 import { createNoAccounts } from '../none/accounts';
 
 /**
@@ -15,25 +15,27 @@ export function createWebAccounts(): Accounts {
   return {
     available: true,
     useCurrentUser,
+    useSessionState,
     useGetToken: () => useAuth().getToken,
     SignedIn: ({ children }) => <Show when="signed-in">{children}</Show>,
     SignedOut: ({ children }) => <Show when="signed-out">{children}</Show>,
-    UserButton: () => <UserButton />,
+    // The size of the family's avatar (family/shell.css, .pg-account).
+    UserButton: () => <UserButton appearance={{ elements: { userButtonAvatarBox: { width: '40px', height: '40px' } } }} />,
     SignInForm: () => (
       <SignIn
         routing="hash"
         appearance={{
           variables: {
             colorPrimary: '#e11d2a',
-            fontFamily: "'Nunito', ui-rounded, system-ui, sans-serif",
-            borderRadius: '1rem',
+            fontFamily: "'Zen Kaku Gothic New', system-ui, sans-serif",
+            borderRadius: '0.625rem',
           },
           elements: {
             rootBox: 'w-full',
             cardBox: 'w-full shadow-none',
-            card: 'shadow-none border-2 border-pg-line-2 rounded-[24px] bg-card',
+            card: 'shadow-none border border-pg-line-2 rounded-xl bg-card',
             headerTitle: 'font-black',
-            formButtonPrimary: 'font-black uppercase tracking-wide',
+            formButtonPrimary: 'font-black',
           },
         }}
       />

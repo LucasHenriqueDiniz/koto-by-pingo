@@ -58,8 +58,8 @@ export const kanji: KanjiItem[] = [
   { id: 'kj-044', character: '曜', onyomi: ['ヨウ'], kunyomi: [], meaningPt: 'dia da semana', meaningEn: 'day of the week', jlptLevel: 'N5', strokeCount: 18, examples: [{ japanese: '何曜日', reading: 'なんようび', meaningPt: 'que dia da semana', meaningEn: 'what day of the week' }] },
   { id: 'kj-045', character: '山', onyomi: ['サン'], kunyomi: ['やま'], meaningPt: 'montanha', meaningEn: 'mountain', jlptLevel: 'N5', strokeCount: 3, examples: [{ japanese: '富士山', reading: 'ふじさん', meaningPt: 'monte Fuji', meaningEn: 'Mount Fuji' }] },
   { id: 'kj-046', character: '川', onyomi: ['セン'], kunyomi: ['かわ'], meaningPt: 'rio', meaningEn: 'river', jlptLevel: 'N5', strokeCount: 3, examples: [{ japanese: '川', reading: 'かわ', meaningPt: 'rio', meaningEn: 'river' }] },
-  { id: 'kj-047', character: '天', onyomi: ['テン'], kunyomi: [], meaningPt: 'céu', meaningEn: 'sky / heaven', jlptLevel: 'N5', strokeCount: 4, examples: [{ japanese: '天気', reading: 'てんき', meaningPt: 'clima', meaningEn: 'weather' }] },
-  { id: 'kj-048', character: '気', onyomi: ['キ'], kunyomi: [], meaningPt: 'ar / espírito', meaningEn: 'air / spirit', jlptLevel: 'N5', strokeCount: 6, examples: [{ japanese: '天気', reading: 'てんき', meaningPt: 'clima', meaningEn: 'weather' }] },
+  { id: 'kj-047', character: '天', onyomi: ['テン'], kunyomi: [], meaningPt: 'céu', meaningEn: 'sky / heaven', jlptLevel: 'N5', strokeCount: 4, examples: [{ japanese: '天気', reading: 'てんき', meaningPt: 'tempo (clima)', meaningEn: 'weather' }] },
+  { id: 'kj-048', character: '気', onyomi: ['キ'], kunyomi: [], meaningPt: 'ar / espírito', meaningEn: 'air / spirit', jlptLevel: 'N5', strokeCount: 6, examples: [{ japanese: '天気', reading: 'てんき', meaningPt: 'tempo (clima)', meaningEn: 'weather' }] },
   { id: 'kj-049', character: '雨', onyomi: ['ウ'], kunyomi: ['あめ'], meaningPt: 'chuva', meaningEn: 'rain', jlptLevel: 'N5', strokeCount: 8, examples: [{ japanese: '雨', reading: 'あめ', meaningPt: 'chuva', meaningEn: 'rain' }] },
   { id: 'kj-050', character: '花', onyomi: ['カ'], kunyomi: ['はな'], meaningPt: 'flor', meaningEn: 'flower', jlptLevel: 'N5', strokeCount: 7, examples: [{ japanese: '花', reading: 'はな', meaningPt: 'flor', meaningEn: 'flower' }] },
 
@@ -164,7 +164,7 @@ export const kanji: KanjiItem[] = [
 
   // Qualities and comparisons
   { id: 'kj-131', character: '特', onyomi: ['トク'], kunyomi: [], meaningPt: 'especial', meaningEn: 'special', jlptLevel: 'N4', strokeCount: 10, examples: [{ japanese: '特に', reading: 'とくに', meaningPt: 'especialmente', meaningEn: 'especially' }] },
-  { id: 'kj-132', character: '別', onyomi: ['ベツ'], kunyomi: ['わか'], meaningPt: 'separado / diferente', meaningEn: 'separate / different', jlptLevel: 'N4', strokeCount: 7, examples: [{ japanese: '別に', reading: 'べつに', meaningPt: 'separadamente', meaningEn: 'separately' }] },
+  { id: 'kj-132', character: '別', onyomi: ['ベツ'], kunyomi: ['わか'], meaningPt: 'separado / diferente', meaningEn: 'separate / different', jlptLevel: 'N4', strokeCount: 7, examples: [{ japanese: '別に', reading: 'べつに', meaningPt: '(com negativa) nada em especial / separadamente', meaningEn: '(with a negative) nothing in particular / separately' }] },
   { id: 'kj-133', character: '同', onyomi: ['ドウ'], kunyomi: ['おな'], meaningPt: 'mesmo', meaningEn: 'same', jlptLevel: 'N4', strokeCount: 6, examples: [{ japanese: '同じ', reading: 'おなじ', meaningPt: 'mesmo', meaningEn: 'same' }] },
   { id: 'kj-134', character: '悪', onyomi: ['アク'], kunyomi: ['わる'], meaningPt: 'mau / ruim', meaningEn: 'bad / evil', jlptLevel: 'N4', strokeCount: 11, examples: [{ japanese: '悪い', reading: 'わるい', meaningPt: 'ruim', meaningEn: 'bad' }] },
 
@@ -172,7 +172,7 @@ export const kanji: KanjiItem[] = [
   { id: 'kj-135', character: '主', onyomi: ['シュ'], kunyomi: ['おも'], meaningPt: 'principal', meaningEn: 'main / master', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '主人', reading: 'しゅじん', meaningPt: 'marido / dono', meaningEn: 'husband / owner' }] },
   { id: 'kj-136', character: '世', onyomi: ['セ', 'セイ'], kunyomi: [], meaningPt: 'mundo / geração', meaningEn: 'world / generation', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '世界', reading: 'せかい', meaningPt: 'mundo', meaningEn: 'world' }] },
   { id: 'kj-137', character: '界', onyomi: ['カイ'], kunyomi: [], meaningPt: 'mundo / limite', meaningEn: 'world / boundary', jlptLevel: 'N4', strokeCount: 9, examples: [{ japanese: '世界', reading: 'せかい', meaningPt: 'mundo', meaningEn: 'world' }] },
-  { id: 'kj-138', character: '台', onyomi: ['ダイ'], kunyomi: [], meaningPt: 'plataforma / contador', meaningEn: 'platform / counter', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '台所', reading: 'だいどころ', meaningPt: 'cozinha', meaningEn: 'kitchen' }] },
+  { id: 'kj-138', character: '台', onyomi: ['ダイ'], kunyomi: [], meaningPt: 'plataforma / contador de máquinas e veículos', meaningEn: 'platform / counter for machines and vehicles', jlptLevel: 'N4', strokeCount: 5, examples: [{ japanese: '台所', reading: 'だいどころ', meaningPt: 'cozinha', meaningEn: 'kitchen' }] },
   { id: 'kj-139', character: '所', onyomi: ['ショ'], kunyomi: ['ところ'], meaningPt: 'lugar', meaningEn: 'place', jlptLevel: 'N4', strokeCount: 8, examples: [{ japanese: '台所', reading: 'だいどころ', meaningPt: 'cozinha', meaningEn: 'kitchen' }] },
 
   // Sound and culture

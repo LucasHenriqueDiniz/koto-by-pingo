@@ -1,9 +1,10 @@
 import type { Env } from './types';
 import { corsHeaders, jsonResponse } from './cors';
 import { requireUserId, ensureUser } from './auth';
-import { kanaAttemptSchema, wordAttemptSchema, examAttemptSchema, syncPayloadSchema, preferencesSchema } from './schemas';
+import { kanaAttemptSchema, wordAttemptSchema, examAttemptSchema, syncPayloadSchema, preferencesSchema, accountChangesSchema, resetQuerySchema } from './schemas';
 import { parseBody } from './validation';
-import { getProgress, syncProgress, resetProgress } from './handlers/progress';
+import { getProgress, syncProgress } from './handlers/progress';
+import { readAccount, resetProgress, writeAccount } from './handlers/account';
 import { recordKanaAttempt } from './handlers/kana';
 import { recordVocabAttempt } from './handlers/vocab';
 import { recordExamAttempt } from './handlers/exam';
@@ -11,17 +12,15 @@ import { getPreferences, putPreferences } from './handlers/preferences';
 
 /**
  * Every route that carries a body parses it here, before `ensureUser` and before any
- * handler runs — so a rejected request creates no row, not even the user's. The three
- * routes without a body (`GET /api/progress`, `DELETE /api/progress/reset`,
- * `GET /api/user/preferences`) read no query parameters either, so there is nothing on
- * them left to validate.
+ * handler runs — so a rejected request creates no row, not even the user's. Two routes read
+ * a query: `GET /api/account/progress` and `DELETE /api/progress/reset`.
  */
 async function route(request: Request, env: Env, origin: string | null): Promise<Response> {
   if (request.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders(origin) });
   }
 
-  const { pathname } = new URL(request.url);
+  const { pathname, searchParams } = new URL(request.url);
 
   const userId = await requireUserId(request, env);
   if (!userId) {
@@ -51,8 +50,24 @@ async function route(request: Request, env: Env, origin: string | null): Promise
   }
 
   if (pathname === '/api/progress/reset' && request.method === 'DELETE') {
+    const parsed = parseBody(resetQuerySchema, Object.fromEntries(searchParams), origin);
+    if (!parsed.ok) return parsed.response;
+
     await ensureUser(env.DB, userId);
-    return resetProgress(env, userId, origin);
+    return resetProgress(env, userId, origin, parsed.data.scope, parsed.data.age);
+  }
+
+  if (pathname === '/api/account/progress' && request.method === 'GET') {
+    const since = searchParams.get('since');
+    return readAccount(env, userId, origin, since === null ? null : Number(since));
+  }
+
+  if (pathname === '/api/account/progress' && request.method === 'POST') {
+    const parsed = parseBody(accountChangesSchema, body, origin);
+    if (!parsed.ok) return parsed.response;
+
+    await ensureUser(env.DB, userId);
+    return writeAccount(env, userId, origin, parsed.data);
   }
 
   if (pathname === '/api/kana/attempt' && request.method === 'POST') {

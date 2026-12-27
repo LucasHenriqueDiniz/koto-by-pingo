@@ -90,6 +90,11 @@ export async function attach() {
   let id = 0;
   const page = expression =>
     new Promise((resolve, reject) => {
+      // A closed socket drops what is sent to it without a word: say so, with the crash that may have closed it.
+      if (socket.readyState !== WebSocket.OPEN) {
+        reject(new Error(`the DevTools socket is closed; the app's crash log: ${adb('logcat', '-b', 'crash', '-d', '-t', '40') || 'empty'}`));
+        return;
+      }
       id += 1;
       pending.set(id, ({ result, error }) => {
         if (error || result.exceptionDetails) reject(new Error(JSON.stringify(error ?? result.exceptionDetails)));

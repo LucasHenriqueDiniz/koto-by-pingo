@@ -13,24 +13,26 @@ defects, before the owner looks.
 1. Write in one sentence what the person came to this screen to do, and its main action. There is one.
 2. Take a picture of the screen as it is and of two finished screens beside it. The new one must look like the
    same family.
-3. Build from what exists: `docs/claude/patterns.md` (pages, practice screens) and `docs/claude/brand.md`
-   (tones, `pg-*` classes). Ads: `CLAUDE.md` §4.
+3. Read `docs/claude/art-standard.md` and build from its pieces; where this page and it disagree, it wins. Then
+   `docs/claude/patterns.md` (pages, practice screens) and `docs/claude/brand.md` (words, colours). Ads:
+   `CLAUDE.md` §4.
 4. List the screen's states: loading, empty, error or offline, one item, many, long text, first use. Draw each.
 
 ## 2. What a good screen has
 
 - **The main action within the thumb's reach**, fixed at the bottom when it is a drill. Its result shows where
   the person is already looking, with no scrolling.
-- **One thing that stands out.** When everything is big, coloured or in a card, nothing is.
+- **One thing that stands out.** When everything is big, nothing is.
 - **Space that groups:** smallest between lines, larger between groups, largest between sections.
-- **Touch targets of 48 dp or more**, 8 dp apart. An icon-only button has an `aria-label`.
+- **Touch targets of 44px or more** (48 in the app), 8px apart. An icon-only button has an `aria-label`.
 - **Contrast of 4.5:1 for text**, 3:1 for icons and large text, in both themes.
 - **One meaning per colour**, and never colour alone: add an icon or a word.
 - **True, short copy**, through the catalogues in `src/strings/`. "Toque", not "Clique", on a phone. No
   "Mandou bem!" for someone who missed everything.
-- **The app is not the site in a box:** no website footer, nothing that needs a mouse, nothing under the status
+- **The app is not the site in a box:** nothing that needs a mouse, nothing under the status
   bar or Android's buttons, and the back button does what one expects.
 - **Japanese text is big enough to read**, in `font-japanese`, and never spills out of its tile.
+- **No word is cut in the middle**, at 360, 390, 1024, 1280 and 1366px wide.
 
 ## 3. Signs of a careless screen
 
@@ -38,7 +40,7 @@ Each asks for a second look; none is forbidden when the ticket asks for it.
 
 | Sign | Instead |
 |---|---|
-| A card inside a card, or a border around everything | a list with dividers, or just space |
+| A sheet inside a sheet | one sheet, with its lines |
 | A large header that pushes the task down | the task first |
 | An emoji as an icon | `<MaterialIcon>` |
 | A spinner on a blank screen, or "nothing here" before loading | the page's shape; empty only after the answer |

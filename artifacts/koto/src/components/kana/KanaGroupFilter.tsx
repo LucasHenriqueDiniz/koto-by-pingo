@@ -66,12 +66,12 @@ export function KanaGroupFilter({
         </div>
       </div>
 
-      <label className="flex items-center gap-2.5 text-[15px] font-extrabold text-foreground cursor-pointer w-fit">
+      <label className="flex items-center gap-3 min-h-11 font-bold cursor-pointer w-fit">
         <input
           type="checkbox"
           checked={onlyWeak}
           onChange={e => onOnlyWeakChange(e.target.checked)}
-          className="size-5 rounded accent-(--pg-sky)"
+          className="size-6 accent-(--pg-red)"
           data-testid="kana-only-weak-checkbox"
         />
         {t.filter.onlyWeak}

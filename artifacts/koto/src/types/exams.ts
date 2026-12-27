@@ -29,6 +29,9 @@ export interface Section {
   questions: Question[];
 }
 
+/** How an exam is taken: against the clock, as the real one, or as a practice with no clock. */
+export type ExamMode = 'timed' | 'practice';
+
 export interface Exam {
   id: string;
   slug: string;

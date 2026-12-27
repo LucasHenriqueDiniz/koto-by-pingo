@@ -46,7 +46,7 @@ export function KanaInput({
       id="kana-typing-input"
       className={
         className ??
-        'w-full text-center text-lg px-4 py-3 border-2 border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors disabled:opacity-50'
+        'w-full text-center text-lg px-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors disabled:opacity-50'
       }
       data-testid="kana-input"
     />
