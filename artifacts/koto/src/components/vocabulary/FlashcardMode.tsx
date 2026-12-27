@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { recordWordAttempt } from '../../services/progress/progress.local';
+import { useQuestionInView } from '../../hooks/useTopOf';
 import { shuffle } from '../../utils/scoring';
 import { categoryLabel } from '../../data/vocabulary';
 import { AnswerBar } from '../practice/AnswerBar';
@@ -20,6 +21,7 @@ export function FlashcardMode({ words, onAttempt }: FlashcardModeProps) {
   const { locale } = useLocale();
   const [queue] = useState(() => shuffle([...words]));
   const [index, setIndex] = useState(0);
+  useQuestionInView(index);
   const [flipped, setFlipped] = useState(false);
   const [correct, setCorrect] = useState(0);
   const [total, setTotal] = useState(0);

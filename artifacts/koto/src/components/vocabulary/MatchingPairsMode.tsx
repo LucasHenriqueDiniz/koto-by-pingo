@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { useQuestionInView } from '../../hooks/useTopOf';
 import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
 import { recordWordAttempt } from '../../services/progress/progress.local';
@@ -45,6 +46,7 @@ export function MatchingPairsMode({ words, pairMode = 'reading_and_meaning', onA
   const [correct, setCorrect] = useState(0);
   const [total, setTotal] = useState(0);
   const [batchDone, setBatchDone] = useState(false);
+  useQuestionInView(batchDone ? 'done' : 'board');
 
   const matched = batch.left.filter(i => i.state === 'correct').length;
 

@@ -15,7 +15,7 @@ due_date: 2026-12-31
 - a closed test, then production access.
 
 **Ready since 2026-12-27:** the kit in `store/` (texts, images, answers to the Console's forms) and the release job (slice
-10). Left for the owner: approve the two titles, create the app in the Console, make the upload key, find the testers.
+10). The owner approved the two titles that day. Left for the owner: create the app in the Console, make the upload key, find the testers.
 
 **Needs**
 - Slices 3–7.

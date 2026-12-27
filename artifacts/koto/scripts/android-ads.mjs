@@ -158,6 +158,17 @@ check('no ad is requested while the form waits', !adsRequested() && !nativeBanne
 // Closed without leaving the drill: the next start asks.
 adb('shell', 'am', 'force-stop', PACKAGE);
 let page = await open(activity);
+// A new install asks about the level first, with nothing of the ads over the question or over the test it leads to.
+await until('the question about the level', () => page(`${byTestId('level-question')} !== null`));
+await sleep(12_000);
+const { over } = await until('a look at the screen', () => ({ over: consentButton() }));
+check('no consent form over the question about the level', !over);
+await click(page, 'level-test');
+await until('the placement test', () => page(`location.pathname === '/trilha/nivelamento' && ${byTestId('placement-start')} !== null && ${byTestId('level-question')} === null`));
+await sleep(5000);
+const { during } = await until('a look at the screen', () => ({ during: consentButton() }));
+check('no consent form over the placement test', !during);
+await goTo(page, '/trilha');
 await consentForm();
 check('closed during the drill, the app shows the form on the next start', true);
 
@@ -282,6 +293,41 @@ check('a second start shows no consent form', !form);
 check('a second start does not ask the age again', (await page(`${byTestId('ads-age-question')} === null`)) === true);
 await expect(page, '/kana', true, '/kana, after a restart');
 screenshot('7-after-restart');
+
+// Ads allowed, and none comes: no network, a blocker, nothing to serve. The space goes, and a drill can be done to the end.
+adb('shell', 'am', 'force-stop', PACKAGE);
+page = await open(activity);
+await goTo(page, '/configuracoes');
+await until('the ads to be ready', () => page(`${byTestId('setting-ads-privacy')} !== null`), 60);
+await goOffline();
+const before = consoleMessages.length;
+const adFailures = () => consoleMessages.slice(before).filter(text => text.includes('ad banner failed')).length;
+await goTo(page, '/vocabulario');
+await until('the ad to fail', adFailures, 90);
+await sleep(1000);
+const without = await bannerState(page);
+screenshot('8-no-ad');
+check('an ad that does not come leaves no space behind', absent(without), JSON.stringify(without));
+await goTo(page, '/vocabulario/treinar');
+await click(page, 'vocab-mode-translation_quiz');
+for (let n = 1; n <= 5; n++) {
+  await until(`word ${n}`, () => page(`document.querySelector('[data-testid^="translation-quiz-option-"]:not(:disabled)') !== null`));
+  await sleep(300);
+  await page(`document.querySelector('[data-testid^="translation-quiz-option-"]').click()`);
+  await until('the answer', () => page(`${byTestId('translation-quiz-next-btn')} !== null`));
+  await sleep(500);
+  if (n === 1) screenshot('8-no-ad-drill');
+  const reachable = await page(`(() => {
+    const next = ${byTestId('translation-quiz-next-btn')};
+    const box = next.getBoundingClientRect();
+    return next.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+  })()`);
+  check(`with no ad, "next" can be tapped after word ${n}`, reachable && absent(await bannerState(page)));
+  await click(page, 'translation-quiz-next-btn');
+}
+await goOnline();
+await sleep(60_000);
+await expect(page, '/kana', true, '/kana, with the network back');
 
 // What the SDK logged: test ads, not real ones.
 const sdkLog = adb('logcat', '-d', '-v', 'brief', '-s', 'Ads:*', 'UserMessagingPlatform:*');

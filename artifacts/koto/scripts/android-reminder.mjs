@@ -76,9 +76,15 @@ function screenNodes() {
   });
 }
 
-/** Touches the first view on the screen that matches, as a finger would. */
+/** Touches the first view on the screen that matches, as a finger would, once it stands still: a dialog that is still opening misses the touch. */
 async function tap(what, matches) {
-  const node = await until(what, () => screenNodes().find(matches), 30);
+  let last;
+  const node = await until(what, () => {
+    const seen = screenNodes().find(matches);
+    const still = seen && last && seen.x === last.x && seen.y === last.y;
+    last = seen;
+    return still && seen;
+  }, 30);
   shell('input', 'tap', String(node.x), String(node.y));
 }
 
@@ -167,6 +173,9 @@ async function run() {
   // 1. The permission denied.
   let page = await open(activity);
   const pid = appPid();
+  await until('the question about the level', () => page(`${byTestId('level-question')} !== null`));
+  await click(page, 'level-zero');
+  await until('the path', async () => (await page('location.pathname')) === '/trilha');
   await goTo(page, SETTINGS, 'setting-reminder');
   check('the reminder starts off, with nothing scheduled', !(await reminderIsOn(page)) && pendingAlarms().length === 0);
   await click(page, 'setting-reminder');

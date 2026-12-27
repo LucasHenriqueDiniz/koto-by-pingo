@@ -4,6 +4,7 @@ import { PageTop, Sheet, Surface } from '../components/kit';
 import { Japanese } from '../components/ui/Japanese';
 import { MaterialIcon } from '../components/ui/MaterialIcon';
 import { usePageSEO } from '../hooks/usePageSEO';
+import { useTopOf } from '../hooks/useTopOf';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { PATH_LEVELS, stepHref } from '../data/path';
@@ -56,6 +57,7 @@ function BlockRun({
   const blockLabel = t.block(number, total, block.level.title[locale]);
 
   useRegisterActiveSession(true, { focus: true });
+  useTopOf(index);
 
   const answer = (choice: number | null) => {
     const nextRight = right + (choice === question.answer ? 1 : 0);
@@ -71,7 +73,8 @@ function BlockRun({
 
   const choices = (legend: string, compact = false) => (
     <ChoiceList
-      key={question.id}
+      // Not the statement's key: they are siblings, and with the same one React leaves old questions on the page.
+      key={`options-${question.id}`}
       legend={legend}
       choices={question.options.map((option, i) => ({
         id: String(i),
@@ -148,6 +151,7 @@ export function PlacementPage() {
   const [sizes] = useState(blockSizes);
 
   usePageSEO(t.seoTitle, t.seoDescription);
+  useTopOf(phase.kind);
 
   const start = () => setPhase({ kind: 'block', blocks: buildPlacementBlocks(), scores: [], index: 0 });
 
@@ -258,13 +262,14 @@ export function PlacementPage() {
     body = (
       <section className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-start" data-testid="placement-intro">
         <div className="grid gap-4 justify-items-start">
-          <p className="text-lg leading-relaxed">{t.intro}</p>
-          <p className="text-(--color-text-secondary)">{t.length(sizes.blocks, sizes.questions)}</p>
-          <p className="text-(--color-text-secondary)">{t.honest}</p>
-          <button type="button" onClick={start} className="pg-btn pg-btn-primary pg-btn-xl mt-2" data-testid="placement-start">
+          {/* The button before the explanation: on a phone it has to be on the first screen. */}
+          <p className="font-bold">{t.length(sizes.blocks, sizes.questions)}</p>
+          <p>{t.honest}</p>
+          <button type="button" onClick={start} className="pg-btn pg-btn-primary pg-btn-xl" data-testid="placement-start">
             {t.start}
             <MaterialIcon name="arrow_forward" size={22} />
           </button>
+          <p className="text-(--color-text-secondary) leading-relaxed mt-2">{t.intro}</p>
         </div>
         <ol className="pg-ruled">
           {PATH_LEVELS.filter(level => level.steps.length > 0).map(level => (

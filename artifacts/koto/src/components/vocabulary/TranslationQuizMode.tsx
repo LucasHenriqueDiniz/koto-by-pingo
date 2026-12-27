@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import type { VocabularyWord } from '../../types/vocabulary';
+import { useQuestionInView } from '../../hooks/useTopOf';
 import { shuffle } from '../../utils/scoring';
 import { meaningOptions } from '../../utils/words';
 import { recordWordAttempt } from '../../services/progress/progress.local';
@@ -22,6 +23,7 @@ export function TranslationQuizMode({ words, onAttempt }: TranslationQuizModePro
   const { locale } = useLocale();
   const [queue] = useState(() => shuffle([...words]));
   const [index, setIndex] = useState(0);
+  useQuestionInView(index);
   const [options, setOptions] = useState<VocabularyWord[]>(() => meaningOptions(queue[0], locale));
   const [selected, setSelected] = useState<string | null>(null);
   const [correct, setCorrect] = useState(0);

@@ -9,6 +9,7 @@
 import { mkdirSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { PACKAGE, adb, byTestId, check, click, consoleErrors, consoleMessages, goOffline, install, onTop, open as openApp, screenshot as shoot, until } from './android-device.mjs';
+import { PLACEMENT_QUESTION, placementAnswers, rightOption } from './placement-answers.mjs';
 
 const [apk, outDir] = process.argv.slice(2);
 if (!apk || !outDir) throw new Error('usage: node scripts/android-smoke.mjs <apk> <outDir>');
@@ -21,10 +22,15 @@ const attempts = page => page(`(JSON.parse(localStorage.getItem('koto:kana_progr
 
 const isKeyboardOpen = () => /mInputShown=true/.test(adb('shell', 'dumpsys', 'input_method'));
 
+/** What is on the screen, as a screen reader sees it. Android sometimes kills the dump on a busy emulator (exit code 137): it looks again then. */
+const screenXml = () => until('a look at the screen', () => {
+  adb('shell', 'uiautomator', 'dump', '/data/local/tmp/ui.xml');
+  return adb('exec-out', 'cat', '/data/local/tmp/ui.xml');
+}, 30);
+
 /** A finger on it, where `click` is only the page's own event. */
 async function tap(id) {
-  adb('shell', 'uiautomator', 'dump', '/data/local/tmp/ui.xml');
-  const [, left, top] = adb('exec-out', 'cat', '/data/local/tmp/ui.xml').match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/).map(Number);
+  const [, left, top] = (await screenXml()).match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/).map(Number);
   const [x, y] = await page(`(() => { const box = ${byTestId(id)}.getBoundingClientRect(); return [box.x + box.width / 2, box.y + box.height / 2].map(n => Math.round(n * devicePixelRatio)); })()`);
   adb('shell', 'input', 'tap', String(left + x), String(top + y));
 }
@@ -46,8 +52,21 @@ for (const font of ['Zen Kaku Gothic New', 'Klee Kana', 'Klee One', 'Material Sy
   const faces = await page(`document.fonts.load("24px '${font}'", 'あa字').then(faces => faces.filter(f => f.status === 'loaded').length)`);
   check(`the font "${font}" is in the app`, faces > 0);
 }
-await sleep(2000);
+// The first question of a new install. The back button closes it, and neither leaves the app nor brings it back later.
+await until('the question about the level', () => page(`${byTestId('level-question')} !== null`));
+await sleep(1000);
+screenshot('0-level-question');
+adb('shell', 'input', 'keyevent', 'BACK');
+await until('the back button to close the question', () => page(`${byTestId('level-question')} === null`));
+check('the back button closes the first question and stays on the home', onTop().includes(PACKAGE) && (await page('location.pathname')) === '/');
+await sleep(1000);
 screenshot('1-home');
+// The WebView writes to the disk a few seconds later.
+await sleep(6000);
+adb('shell', 'am', 'force-stop', PACKAGE);
+page = await open();
+await sleep(3000);
+check('the first question is asked once', await page(`${byTestId('level-question')} === null`));
 
 await click(page, 'quick-multiple_choice');
 await until('the answer options', () => page(`document.querySelector('[data-testid^="kana-mc-option-"]') !== null`));
@@ -143,8 +162,7 @@ page = await open();
 await page(`setTimeout(() => { window.answered = confirm('leave?'); }, 0); true`);
 await sleep(2000);
 screenshot('9-confirm');
-adb('shell', 'uiautomator', 'dump', '/data/local/tmp/ui.xml');
-check('its buttons are in the language of the phone', /text="cancelar"/i.test(adb('exec-out', 'cat', '/data/local/tmp/ui.xml')));
+check('its buttons are in the language of the phone', /text="cancelar"/i.test(await screenXml()));
 adb('shell', 'input', 'keyevent', 'BACK');
 await until('the question to be answered', () => page('window.answered === false'));
 check('backing out of a question answers no', true);
@@ -166,5 +184,68 @@ if (noVoice === null) {
   check('a lesson example speaks, or says why not', true, `(it said: ${said})`);
 }
 screenshot('10-lesson');
+
+// The placement test on a small phone, 360x740: its button is on the first screen, and every question opens at its top,
+// wherever the page before it was scrolled to.
+try {
+  adb('shell', 'wm', 'size', '1080x2220');
+  adb('shell', 'wm', 'density', '480');
+  await sleep(2000);
+  page = await open();
+  await page(`history.pushState(null, '', '/trilha/nivelamento')`);
+  await until('the placement test', () => page(`${byTestId('placement-start')} !== null`));
+  await page('scrollTo(0, 0)');
+  await sleep(1500);
+  screenshot('11-placement');
+  const start = JSON.parse(await page(`JSON.stringify({ width: innerWidth, bottom: ${byTestId('placement-start')}.getBoundingClientRect().bottom, bar: document.querySelector('.pg-tabbar').getBoundingClientRect().top })`));
+  check('the button that starts the placement test is on the first screen of a small phone', start.width === 360 && start.bottom <= start.bar, JSON.stringify(start));
+  /** Scrolls down, taps, and says where the question that comes up is. */
+  const questionAfter = async id => {
+    await page('scrollTo(0, 300)');
+    await sleep(300);
+    const from = await page('scrollY');
+    await click(page, id);
+    await sleep(1000);
+    return { from, ...JSON.parse(await page(`JSON.stringify({ top: document.querySelector('.nb-ask-sheet').getBoundingClientRect().top, bottom: document.querySelector('.nb-ask-sheet').getBoundingClientRect().bottom, bar: ${byTestId('session-bar')}.getBoundingClientRect().bottom, height: innerHeight })`)) };
+  };
+  for (const [what, id] of [['first', 'placement-start'], ['second', 'placement-dont-know']]) {
+    const asked = await questionAfter(id);
+    screenshot(`12-placement-${what}`);
+    check(`the kana of the ${what} question is on the screen`, asked.from > 0 && asked.top >= asked.bar && asked.bottom <= asked.height, JSON.stringify(asked));
+  }
+
+  // The whole test, answered right: one question at a time on the page, each at its top. From a clean start.
+  await page(`history.pushState(null, '', '/trilha')`);
+  await until('the path', () => page(`${byTestId('placement-dont-know')} === null`));
+  await page(`history.pushState(null, '', '/trilha/nivelamento')`);
+  await until('the placement test', () => page(`${byTestId('placement-start')} !== null`));
+  await click(page, 'placement-start');
+  const answers = placementAnswers('pt-BR');
+  let asked = 0;
+  let blocks = 1;
+  for (;;) {
+    await sleep(150);
+    if (await page(`${byTestId('placement-result')} !== null`)) break;
+    if (await page(`${byTestId('placement-continue')} !== null`)) {
+      blocks += 1;
+      await click(page, 'placement-continue');
+      continue;
+    }
+    const question = await until('a question', async () => JSON.parse(await page(`JSON.stringify(${PLACEMENT_QUESTION})`)));
+    const pick = rightOption(answers, question);
+    if (question.questions !== 1 || question.options.length > 4 || !question.inView || pick < 0) {
+      screenshot('failure-placement');
+      check(`question ${asked + 1} of the placement test, in block ${blocks}, is alone and on the screen`, false, JSON.stringify(question));
+    }
+    asked += 1;
+    if (asked > 70) throw new Error('the placement test does not move on');
+    if (blocks === 2 && asked === 12) screenshot('13-placement-block-2');
+    await page(`scrollTo(0, 200); ${byTestId(`placement-option-${pick}`)}.click()`);
+  }
+  check('the whole placement test asks one question at a time, each on the screen', blocks === 7 && asked > 40, `(${asked} questions in ${blocks} blocks)`);
+} finally {
+  adb('shell', 'wm', 'size', 'reset');
+  adb('shell', 'wm', 'density', 'reset');
+}
 
 process.exit(0);

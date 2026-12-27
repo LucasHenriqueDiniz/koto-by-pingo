@@ -8,14 +8,14 @@ telas do Console mudam com frequência; se um texto não bater, vale o motivo. O
 
 1. **Criar o app** com o nome da ficha, português (Brasil), App, sem custo, e conferir que o Console aceita o pacote
    `com.pingo.japones`. Se já for de outra pessoa, pare: o nome muda em três lugares (decisão D13) antes do primeiro envio.
-2. **A política da família precisa citar este app.** Hoje `https://pingoestudos.com/privacidade` cita só o ENEM, o CNH e o
-   Concursos. Ela é do repo `concursos-app` (`src/features/site/services/privacy-policy.ts`).
+2. **Feito: a política da família cita este app** desde 27/12/2026 (`https://pingoestudos.com/privacidade`): o pacote, as
+   vozes, a idade, os anúncios e o backup. Ela é do repo `concursos-app` (`src/features/site/services/privacy-policy.ts`).
 
 ## Formulários curtos
 
 | Formulário | Resposta | Motivo |
 |---|---|---|
-| Política de privacidade | `https://pingoestudos.com/privacidade` | Depois do passo 2 acima. Dentro do app, a dele está em Configurações › Privacidade |
+| Política de privacidade | `https://pingoestudos.com/privacidade` | A da família cita este app. Dentro do app, a dele está em Configurações › Privacidade |
 | Acesso ao app | Todas as funções estão disponíveis sem restrição | Não há login (`src/adapters/android/accounts.ts`) |
 | Anúncios | **Sim, contém anúncios** | Um banner do AdMob, só fora dos treinos (`src/adapters/android/ads.tsx`). Não há anúncio de tela cheia |
 | ID de publicidade | **Sim**. Finalidades: publicidade ou marketing, análise, prevenção a fraudes | O `play-services-ads` põe a permissão `AD_ID` no app |

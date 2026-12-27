@@ -4,6 +4,7 @@ import App from './App';
 import { navigate } from 'wouter/use-browser-location';
 import { createAndroidAccounts } from './adapters/android/accounts';
 import { createAndroidAds, resolveBannerUnit, TEST_BANNER_UNIT } from './adapters/android/ads';
+import { LevelQuestion } from './adapters/android/LevelQuestion';
 import { createAndroidReminders } from './adapters/android/reminders';
 import { createAndroidSpeech } from './adapters/android/speech';
 import { withVoices } from './adapters/recorded/withVoices';
@@ -67,8 +68,11 @@ createRoot(document.getElementById('root')!).render(
   <PlatformProvider platform={platform}>
     <LocaleProvider initialLocale={initialLocale} deviceLanguages={deviceLanguages} catalogues={appCatalogues}>
       <App>
-        <ads.DrillWatch />
-        <ads.AgeQuestion />
+        {/* First: the consent form and the age question wait for its answer. */}
+        <LevelQuestion>
+          <ads.DrillWatch />
+          <ads.AgeQuestion />
+        </LevelQuestion>
       </App>
     </LocaleProvider>
   </PlatformProvider>,
