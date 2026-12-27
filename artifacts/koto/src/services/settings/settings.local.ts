@@ -47,6 +47,11 @@ export function getSettings(): AppSettings {
   return { ...DEFAULT_SETTINGS, ...(storageGet<Partial<AppSettings>>(KEY) ?? {}) };
 }
 
+/** For the Android app, which no crawler reads: with no language chosen, it follows the phone's. Call it before anything reads the settings. */
+export function followDeviceLanguage(): void {
+  DEFAULT_SETTINGS.language = 'auto';
+}
+
 export function updateSettings(patch: Partial<AppSettings>): AppSettings {
   const next = { ...getSettings(), ...patch };
   storageSet(KEY, next);

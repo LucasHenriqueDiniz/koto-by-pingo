@@ -15,6 +15,11 @@ on:
       - 'pnpm-lock.yaml'
       - '.github/workflows/android.yml'
   workflow_dispatch:
+    inputs:
+      store_shots:
+        description: Only take the pictures for the Play listing (store/README.md)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -92,12 +97,14 @@ jobs:
 
       - name: Check the APK on it, with no network
         timeout-minutes: 10
+        if: ${{ !inputs.store_shots }}
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           node artifacts/koto/scripts/android-smoke.mjs "$APK" "$RUNNER_TEMP/screens"
 
       # Waits for three real notifications, a minute or two ahead each: about ten minutes.
       - name: Check the daily reminder on it
+        if: ${{ !inputs.store_shots }}
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           node artifacts/koto/scripts/android-reminder.mjs "$APK" "$RUNNER_TEMP/screens"
@@ -105,10 +112,17 @@ jobs:
       # The consent form once, then test banners only where CLAUDE.md §4 allows them (slice 4 of plan
       # play-app). It turns the network back on, which the smoke check took away. About seven minutes.
       - name: Check the ads on it
+        if: ${{ !inputs.store_shots }}
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           node artifacts/koto/scripts/android-ads.mjs "$APK" "$RUNNER_TEMP/screens"
           cat "$RUNNER_TEMP/screens/ads-report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Take the pictures for the Play listing
+        if: ${{ inputs.store_shots }}
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          node artifacts/koto/scripts/android-store-shots.mjs "$APK" "$RUNNER_TEMP/screens"
 
       # A closed DevTools socket is all a script sees when the app dies; the device's log says who killed it.
       - name: Keep the device's log of a failure

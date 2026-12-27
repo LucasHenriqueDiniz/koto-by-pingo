@@ -228,6 +228,17 @@ for (const [n, drill] of drills.entries()) {
   if (n === 0 || drill.what.includes('word_selection')) screenshot(`4-drill-${n}`);
 }
 
+// The writing board opens over a page with a banner: the banner leaves, and comes back with the page.
+await expect(page, '/kana/aprender', true, '/kana/aprender, before the writing board');
+await click(page, 'kana-learn-card-h-ki');
+await sleep(3000);
+const underBoard = nativeBanner();
+report.push(`| /kana/aprender, writing board open | no | - | ${underBoard.visible ? `visible ${underBoard.size}` : 'hidden'} | ${underBoard.visible ? 'FAILED' : 'ok'} |`);
+check('/kana/aprender, writing board open: no banner', !underBoard.visible, JSON.stringify(underBoard));
+screenshot('4-writing-board');
+adb('shell', 'input', 'keyevent', 'BACK');
+await until('the banner to come back after the board', async () => showing(await bannerState(page)), 45);
+
 // A mock exam: the intro has a banner, the exam itself none.
 await expect(page, '/simulados/jlpt-n5-mini', true, '/simulados/jlpt-n5-mini, intro');
 await click(page, 'exam-start-practice');

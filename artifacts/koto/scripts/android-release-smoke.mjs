@@ -27,8 +27,8 @@ const screen = () => {
   return adb('exec-out', 'cat', '/data/local/tmp/ui.xml');
 };
 try {
-  // The tab bar's words, in the language the app opens in.
-  await until('the home of the app', () => /Trilha/.test(screen()) && /Progresso/.test(screen()), 120);
+  // Two words of the tab bar, in either language: the app opens in the device's.
+  await until('the home of the app', () => /Trilha|Path/.test(screen()) && /Progress/.test(screen()), 120);
 } finally {
   screenshot(outDir, 'release-home');
 }
