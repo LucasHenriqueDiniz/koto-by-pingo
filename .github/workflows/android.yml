@@ -102,7 +102,7 @@ jobs:
           node artifacts/koto/scripts/android-reminder.mjs "$APK" "$RUNNER_TEMP/screens"
 
       # The consent form once, then test banners only where CLAUDE.md §4 allows them (slice 4 of plan
-      # play-app). It turns the network back on, which the smoke check took away. About five minutes.
+      # play-app). It turns the network back on, which the smoke check took away. About seven minutes.
       - name: Check the ads on it
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"

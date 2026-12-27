@@ -26,6 +26,7 @@ import { useActiveSession } from '../../contexts/ActiveSessionContext';
 import { useStrings } from '../../contexts/LocaleContext';
 import { getSettings, updateSettings, type AgeGroup } from '../../services/settings/settings.local';
 import type { Ads, AdSlotProps } from '../../ports/ads';
+import { createTurn } from './turn';
 
 /**
  * Google's test banner for Android (an adaptive one): https://developers.google.com/admob/android/test-ads.
@@ -71,6 +72,13 @@ const DRILL_ROUTES = [
 
 export const isDrillRoute = (path: string) => DRILL_ROUTES.some(route => route.test(path));
 
+/** Whether the screen is free of a drill: what the banner and the consent form both ask. */
+function useOutsideDrill(): boolean {
+  const [path] = useLocation();
+  const { isSessionActive } = useActiveSession();
+  return !isSessionActive && !isDrillRoute(path);
+}
+
 /** The tab bar's height below 1024px (index.css, --app-tabbar-h), without the system bar's inset: the plugin adds that. */
 const TAB_BAR_DP = 76;
 const PHONE_LAYOUT = '(max-width: 1023.98px)';
@@ -98,8 +106,14 @@ interface AndroidAdsOptions {
 }
 
 export interface AndroidAds extends Ads {
-  /** Settles consent (the UMP form on the first start), then starts the SDK. Never throws. */
+  /**
+   * Settles consent (the UMP form on the first start), then starts the SDK. Never throws. The form
+   * waits for a screen outside a drill, which `DrillWatch` tells; with none in this run, no ad is
+   * requested and the next start asks again.
+   */
   start(): Promise<void>;
+  /** Tells the consent form where the user is. Render it once, inside the app's router and session. */
+  DrillWatch: ComponentType;
   /** The one age question, asked once after ads start. Render it once, beside the app. */
   AgeQuestion: ComponentType;
 }
@@ -128,6 +142,9 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
       },
       () => state,
     );
+
+  /** When the consent form may cover the screen. */
+  const consentTurn = createTurn();
 
   /** How many `<AdSlot>`s on the screen want the banner. */
   let claims = 0;
@@ -237,7 +254,12 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
     try {
       // UMP comes first: a request before it would go out without the right legal basis in the EEA and UK.
       let info = await requestConsentInfo();
-      if (info.status === AdmobConsentStatus.REQUIRED) info = await AdMob.showConsentForm();
+      if (info.status === AdmobConsentStatus.REQUIRED) {
+        if (!consentTurn.isOpen()) console.info('the consent form waits for a screen outside a drill');
+        await consentTurn.whenOpen();
+        // The plugin fetches the form and shows it in one step, so a drill opened in between can still get it.
+        info = await AdMob.showConsentForm();
+      }
       await applyConsent(info);
     } catch (error) {
       // Offline, mostly: the app runs without ads until the next start.
@@ -255,10 +277,14 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
   }
 
   function Slot(_: AdSlotProps) {
-    const [path] = useLocation();
-    const { isSessionActive } = useActiveSession();
-    const wanted = !isSessionActive && !isDrillRoute(path);
+    const wanted = useOutsideDrill();
     useEffect(() => (wanted ? claim() : undefined), [wanted]);
+    return null;
+  }
+
+  function DrillWatch() {
+    const outside = useOutsideDrill();
+    useEffect(() => consentTurn.set(outside), [outside]);
     return null;
   }
 
@@ -353,5 +379,5 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
     );
   }
 
-  return { Slot, Settings, AgeQuestion, start };
+  return { Slot, Settings, DrillWatch, AgeQuestion, start };
 }
