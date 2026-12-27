@@ -60,19 +60,41 @@ export function attemptDays<A extends Attempt>(log: AttemptLog<A>): Record<strin
   return days;
 }
 
+/** The longer of two histories of one item: more answers and skips, then more right ones. */
+export function longerTally(a: AttemptArchive['items'][string], b: AttemptArchive['items'][string]): AttemptArchive['items'][string] {
+  const difference = a[0] + a[2] - (b[0] + b[2]) || a[0] - b[0] || a[1] - b[1];
+  return difference < 0 ? b : a;
+}
+
 /**
- * The same history with only the `keep` most recent attempts listed; the older ones become totals
- * per item and per day. `tallyItems` and `attemptDays` answer the same before and after. What is
- * lost is the single answer: its time, its mode, and its way to the account, which takes kana
- * answers one by one.
+ * The date everything before which is in the totals; undefined when there are none. An archive written before
+ * December 2026, or by a tab still open on that version, does not say: it took the first of the list.
+ */
+export function archiveStart<A extends Attempt>(log: AttemptLog<A>): string | undefined {
+  return log.archive && (log.archive.before ?? log.attempts[0]?.timestamp ?? '');
+}
+
+/**
+ * The same history with only the `keep` most recent attempts listed (more, when they share an instant); the
+ * older ones become totals per item and per day. `tallyItems` and `attemptDays` answer the same before and
+ * after. What is lost is the single answer: its time, its mode, and its way to the account one by one.
  */
 export function foldAttempts<A extends Attempt>(log: AttemptLog<A>, keep: number, idOf: (attempt: A) => string): AttemptLog<A> {
   const excess = log.attempts.length - keep;
   if (excess <= 0) return log;
-  const old: AttemptLog<A> = { ...log, attempts: log.attempts.slice(0, excess) };
+  // By time and not by place: a clock that was wrong for a while leaves them out of order.
+  return foldBefore(log, log.attempts.map(a => a.timestamp).sort()[excess], idOf);
+}
+
+/** The same history with every attempt from before `before` in the totals. */
+export function foldBefore<A extends Attempt>(log: AttemptLog<A>, before: string, idOf: (attempt: A) => string): AttemptLog<A> {
+  const start = archiveStart(log);
+  if (start !== undefined && start > before) before = start;
+  const old: AttemptLog<A> = { ...log, attempts: log.attempts.filter(a => a.timestamp < before) };
+  if (old.attempts.length === 0) return log;
   const items: AttemptArchive['items'] = {};
   for (const [id, t] of Object.entries(tallyItems(old, idOf))) items[id] = [t.attempts, t.correct, t.skipped];
-  return { ...log, attempts: log.attempts.slice(excess), archive: { items, days: attemptDays(old) } };
+  return { ...log, attempts: log.attempts.filter(a => a.timestamp >= before), archive: { items, days: attemptDays(old), before } };
 }
 
 /** Questions answered in a mock exam, whatever its score is over. */

@@ -6,8 +6,8 @@ import { INTERVAL_DAYS, answerCard, dateKey } from './leitner';
 import { todaysLetter, withPassedLessons, type LessonReviews, type LetterDay } from './lessons';
 
 /**
- * `koto:lesson_review`: when each passed lesson comes back, and what was done with today's letter. Kept like
- * `path_progress`, which it follows: on this device only. It never changes a lesson's score or its "done".
+ * `koto:lesson_review`: when each passed lesson comes back, and what was done with today's letter. The cards
+ * follow `path_progress` to the account; what was done with the letter is of this device. It never changes a lesson's score or its "done".
  */
 const read = (): LessonReviews => storageGet<LessonReviews>(LESSON_REVIEW_KEY) ?? { cards: {} };
 

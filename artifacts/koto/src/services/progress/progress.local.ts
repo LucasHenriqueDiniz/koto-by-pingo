@@ -15,6 +15,7 @@ import {
   getStudyDays,
   keepingStudyDays,
   recordStudy,
+  rememberReset,
   saveProgress,
   saveSessions,
 } from './progress.storage';
@@ -167,6 +168,7 @@ export function getKanaGroupStats(): KanaGroupStats[] {
 
 /** Resets kana progress only (keeps vocabulary, mock exams and sessions). */
 export function resetKanaProgress(): void {
+  rememberReset('kana');
   saveProgress(KEYS.KANA, { attempts: [], lastUpdated: new Date().toISOString() });
 }
 
@@ -298,6 +300,7 @@ export function getKanjiLevelStats(): KanjiLevelStats[] {
 
 /** Resets kanji progress only (keeps kana, vocabulary, mock exams and sessions). */
 export function resetKanjiProgress(): void {
+  rememberReset('kanji');
   keepingStudyDays(() => saveProgress(KEYS.KANJI, { attempts: [], lastUpdated: new Date().toISOString() }));
 }
 
@@ -738,17 +741,4 @@ export function hasStudied(): boolean {
 // ---------- RESET ----------
 export function resetAllProgress(): void {
   eraseProgress();
-}
-
-// ---------- REMOTE SYNC ----------
-/**
- * Whether this browser already sent a copy of the progress to this user's account (D1). Until December 2026 the
- * key held `true`, with no word on whose account it was: that counts as not sent, and sending again is harmless.
- */
-export function hasSyncedToRemote(userId: string): boolean {
-  return storageGet<string | boolean>(KEYS.REMOTE_SYNC) === userId;
-}
-
-export function markSyncedToRemote(userId: string): void {
-  storageSet(KEYS.REMOTE_SYNC, userId);
 }

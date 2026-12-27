@@ -119,6 +119,8 @@ export const app = {
         'Isso apaga permanentemente suas tentativas de kana, kanji, vocabulário e simulados salvas neste dispositivo. Essa ação não pode ser desfeita.',
       cancel: 'Cancelar',
       confirm: 'Confirmar reset',
+      /** After any reset's text, for who is signed in. */
+      accountToo: 'Como você está com a conta aberta, isso também apaga da conta e dos seus outros dispositivos.',
     },
   },
   weeklyChart: {
@@ -127,20 +129,20 @@ export const app = {
     weekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
   },
   syncBanner: {
-    title: 'Cópia do progresso na conta',
-    /** Before the first copy. */
-    prompt: 'Você pode guardar na sua conta uma cópia do progresso deste dispositivo.',
-    /** Once the account has a copy, which nothing updates by itself. */
-    promptAgain: 'Sua conta já tem uma cópia. O que você treinar depois só entra nela quando você enviar de novo.',
-    /** What the copy holds and what it does not do yet. */
+    title: 'Progresso na sua conta',
+    /** `when`: day and time, already in the reader's language. */
+    saved: (when: string) => `Salvo na conta. Última vez: ${when}.`,
+    syncing: 'Salvando na conta...',
+    error: 'Ainda não deu para salvar na conta. O progresso está neste dispositivo, e o app tenta de novo sozinho.',
+    errorSince: (when: string) =>
+      `Não deu para salvar na conta agora. A última vez foi em ${when}. O que veio depois está neste dispositivo, e o app tenta de novo sozinho.`,
+    /** This browser's progress was last sent to another account. */
+    someoneElses: 'O progresso deste dispositivo é de outra conta. Nada foi enviado. Se ele também é seu, junte-o a esta conta.',
     scope:
-      'Vão os resultados de kana, vocabulário e simulados, e o registro das sessões de estudo. Os resultados de kanji, da trilha e das listas JLPT ficam só neste dispositivo. A cópia ainda não aparece em outro dispositivo.',
-    done: 'Cópia enviada para a sua conta.',
-    error: 'Não foi possível enviar a cópia agora. Tente de novo.',
-    syncing: 'Enviando...',
+      'O que você treina vai para a conta sozinho e aparece nos seus outros dispositivos. Só ficam aqui o simulado pela metade, os traços que você desenhou e as suas preferências.',
+    sync: 'Salvar agora',
     retry: 'Tentar de novo',
-    sync: 'Enviar cópia',
-    syncAgain: 'Enviar de novo',
+    join: 'Juntar a esta conta',
   },
   settings: {
     seoTitle: 'Configurações',
@@ -195,7 +197,7 @@ export const app = {
       title: 'Conta e dados',
       progressLink: 'Ver progresso e resetar dados',
       manage: 'Gerenciar conta',
-      signInToSync: 'Entrar para guardar uma cópia',
+      signInToSync: 'Entrar para ter o progresso em outros dispositivos',
     },
     /** Only where the app shows AdMob ads: the Android app. */
     ads: {
@@ -233,17 +235,17 @@ export const app = {
     /** The X of the bar: back to the start without signing in. */
     back: 'Voltar sem entrar',
     seoTitle: 'Entrar',
-    seoDescription: 'Entre na sua conta do Pingo Japonês para guardar uma cópia do seu progresso de japonês.',
+    seoDescription: 'Entre na sua conta do Pingo Japonês e continue seus treinos de japonês em qualquer dispositivo.',
     /** The hero headline, split by a line break. */
     heroLine1: 'Aprenda japonês',
     heroLine2: 'do jeito certo.',
     heroSubtitle: 'Kana, vocabulário e escuta — tudo em um só lugar.',
     features: {
       adaptive: 'Treinos adaptativos por nível',
-      progress: 'Cópia do seu progresso guardada na conta',
+      progress: 'O mesmo progresso em todos os seus dispositivos',
       listening: 'Treino de escuta e pronúncia',
     },
     optionalNote:
-      'Entrar é opcional: o Pingo Japonês funciona sem conta. Com ela, você pode guardar uma cópia do seu progresso, que por enquanto não aparece em outro dispositivo.',
+      'Entrar é opcional: o Pingo Japonês funciona sem conta. Com ela, seu progresso é salvo na conta e aparece nos seus outros dispositivos.',
   },
 };

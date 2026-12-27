@@ -127,9 +127,11 @@ shared with pingoestudos.com, so without this list its tokens would be taken her
 - `src/services/auth/auth.clerk.ts` — `ACCOUNTS_ENABLED`, `useCurrentUser()`, `useSignOut()` (Clerk)
 - `src/adapters/web/accounts.tsx` — the accounts port on the site, which pages reach through
   `usePlatform().accounts` (`useGetToken()` included)
-- `src/services/progress/progress.remote.ts` — `syncProgressToRemote()` / `fetchProgressFromRemote()`
-- `src/components/ui/SyncProgressBanner.tsx` — the post-login banner on the dashboard that offers
-  to sync local progress to the account
+- `src/services/progress/progress.remote.ts` — reads the account, joins it with this device and sends
+  what is missing; `progress.merge.ts` has the rules
+- `src/hooks/useAccountSync.ts` — when that happens: on opening the app, at the end of a drill, and
+  when the tab or the internet comes back
+- `src/components/ui/SyncProgressBanner.tsx` — on `/progresso`, whether the account is up to date
 - The API base URL is configurable through `VITE_API_BASE_URL` (empty = same origin)
 
 ## Proving the sync round trip without a browser session

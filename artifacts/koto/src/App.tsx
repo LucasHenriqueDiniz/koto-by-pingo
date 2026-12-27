@@ -40,6 +40,7 @@ import { travel } from './components/scene/travel';
 import { applyTheme } from './services/settings/settings.local';
 import { ActiveSessionProvider } from './contexts/ActiveSessionContext';
 import { usePlatform } from './contexts/PlatformContext';
+import { useAccountSync, useJoinedProgress } from './hooks/useAccountSync';
 import { useProgressNotSavedNotice } from './hooks/useProgressNotSavedNotice';
 
 const queryClient = new QueryClient();
@@ -49,6 +50,8 @@ const SamplesPage = __SAMPLES__ ? lazy(() => import('./pages/SamplesPage')) : un
 
 function Router() {
   const { accounts, hasLanding } = usePlatform();
+  useAccountSync();
+  const joined = useJoinedProgress();
 
   return (
     <Switch>
@@ -57,7 +60,7 @@ function Router() {
       {hasLanding && (
         <Route path="/">
           <AppLayout>
-            <LandingPage />
+            <LandingPage key={joined} />
           </AppLayout>
         </Route>
       )}
@@ -66,16 +69,16 @@ function Router() {
 
       {/* Every other route inside the default layout */}
       <Route>
-        <AppShellRoutes />
+        <AppShellRoutes joined={joined} />
       </Route>
     </Switch>
   );
 }
 
-function AppShellRoutes() {
+function AppShellRoutes({ joined }: { joined: number }) {
   return (
     <AppLayout>
-      <Switch>
+      <Switch key={joined}>
         {/* Reached only on a platform without the landing page, which otherwise takes "/" above. */}
         <Route path="/" component={HomePage} />
         <Route path="/home" component={HomePage} />

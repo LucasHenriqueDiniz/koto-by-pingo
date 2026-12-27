@@ -1,68 +1,48 @@
-import { useState } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import { syncProgressToRemote } from '../../services/progress/progress.remote';
-import { hasSyncedToRemote, markSyncedToRemote } from '../../services/progress/progress.local';
-import { useStrings } from '../../contexts/LocaleContext';
+import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { usePlatform } from '../../contexts/PlatformContext';
-
-interface SyncProgressBannerProps {
-  hasLocalProgress: boolean;
-}
+import { useSyncStatus } from '../../hooks/useAccountSync';
+import { syncProgress } from '../../services/progress/progress.remote';
 
 /**
- * Offers a signed-in learner to send a copy of the local progress to the account (D1). It stays after a copy was
- * sent: the app sends nothing by itself, so this button is the only way for later practice to get there.
+ * Says whether the account has the progress of this device. The app sends it by itself (`useAccountSync`); the
+ * button is for who wants it sent now, and the only way to add progress last sent to somebody else's account.
  */
-export function SyncProgressBanner({ hasLocalProgress }: SyncProgressBannerProps) {
+export function SyncProgressBanner() {
   const { accounts } = usePlatform();
-  const { isAuthenticated, user } = accounts.useCurrentUser();
-  const getToken = accounts.useGetToken();
-  const [status, setStatus] = useState<'idle' | 'syncing' | 'done' | 'error'>('idle');
+  const { isAuthenticated } = accounts.useCurrentUser();
+  const { state, savedAt } = useSyncStatus();
+  const { locale } = useLocale();
   const t = useStrings().app.syncBanner;
 
-  if (!isAuthenticated || !user || !hasLocalProgress) return null;
+  if (!isAuthenticated) return null;
 
-  const hasCopy = hasSyncedToRemote(user.id);
-  const message = status === 'error' ? t.error : status === 'done' ? t.done : hasCopy ? t.promptAgain : t.prompt;
-
-  const handleSync = async () => {
-    setStatus('syncing');
-    try {
-      await syncProgressToRemote(getToken, { displayName: user.displayName, email: user.email });
-      markSyncedToRemote(user.id);
-      setStatus('done');
-    } catch {
-      setStatus('error');
-    }
-  };
+  const when = savedAt && new Date(savedAt).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const message = {
+    idle: t.syncing,
+    syncing: t.syncing,
+    saved: when ? t.saved(when) : t.syncing,
+    error: when ? t.errorSince(when) : t.error,
+    'someone-elses': t.someoneElses,
+  }[state];
 
   return (
     <div className="flex items-center justify-between flex-wrap gap-x-8 gap-y-3 rounded-xl border-2 border-foreground px-5 py-4" data-testid="sync-progress-banner">
       <div className="flex items-center gap-3">
-        <MaterialIcon name="cloud_upload" size={28} className="flex-shrink-0" />
+        <MaterialIcon name={state === 'error' ? 'warning' : 'cloud_upload'} size={28} className="flex-shrink-0" />
         <div>
           <p className="text-[17px] font-black">{t.title}</p>
           <p className="text-[15px] text-(--color-text-secondary)" role="status">{message}</p>
-          <p className="text-[15px] text-(--color-text-secondary)">{t.scope}</p>
+          {state !== 'someone-elses' && <p className="text-[15px] text-(--color-text-secondary)">{t.scope}</p>}
         </div>
       </div>
       <button
-        onClick={handleSync}
-        disabled={status === 'syncing'}
+        onClick={() => void syncProgress({ check: true, join: true })}
+        disabled={state === 'syncing'}
         className="pg-btn"
         data-testid="sync-progress-btn"
       >
-        {status === 'syncing' ? (
-          t.syncing
-        ) : status === 'error' ? (
-          <>
-            <MaterialIcon name="warning" size={20} /> {t.retry}
-          </>
-        ) : (
-          <>
-            <MaterialIcon name="cloud_upload" size={20} /> {hasCopy ? t.syncAgain : t.sync}
-          </>
-        )}
+        <MaterialIcon name="cloud_upload" size={20} /> {state === 'someone-elses' ? t.join : state === 'error' ? t.retry : t.sync}
       </button>
     </div>
   );

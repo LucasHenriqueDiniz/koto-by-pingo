@@ -16,7 +16,7 @@ identifiers without a migration.
   family's: `src/family/` is a copy, never edited here (`docs/claude/ecosystem.md`, "The shell").
 - `cloudflare/` is an optional backend (Workers + D1) that syncs progress to a signed-in account.
 - Progress lives in `localStorage`. Every drill works with no account and no backend; signing in
-  (Clerk) only adds the sync.
+  (Clerk) only adds the sync, which is automatic and goes both ways.
 - A push to `main` deploys both the site and the API to production (`docs/deploy.md`).
 
 ## Commands
@@ -72,7 +72,7 @@ in `App.tsx` from `import.meta.env.BASE_URL`; do not read it for that anywhere e
 ### 3. One auth service, one sync service
 Auth is `services/auth/auth.clerk.ts` on `@clerk/react` (its predecessor `@clerk/clerk-react` is
 discontinued: do not install it). Sync is `services/progress/progress.remote.ts`, calling the Workers API
-in `cloudflare/api/`. Extend these instead of adding a second one beside them.
+in `cloudflare/api/`; how two devices are joined is `progress.merge.ts`. Extend these instead of adding a second one beside them.
 
 ### 4. AdSense placement
 Every ad goes through `<AdSlot>` (`components/ads/AdSlot.tsx`), never an ad component directly. The page

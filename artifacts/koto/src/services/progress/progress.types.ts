@@ -11,6 +11,8 @@ export interface AttemptArchive {
   items: Record<string, [attempts: number, correct: number, skipped: number]>;
   /** Local day (YYYY-MM-DD) → attempts, skips included. */
   days: Record<string, number>;
+  /** The date everything before which is counted here, and nothing listed is. Missing in the older ones: read it with `archiveStart`. */
+  before?: string;
 }
 
 export interface KanaProgress {

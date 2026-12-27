@@ -18,7 +18,7 @@ export function useStudyStreak(): StudyStreak | null {
     };
     // Once today counts, another answer changes nothing. The update comes later because a page may save while it draws.
     const stop = onProgressChange(change => {
-      if (!counted || change === 'erased') queueMicrotask(update);
+      if (!counted || change !== 'saved') queueMicrotask(update);
     });
     // A tab left open since yesterday counts again when it is back.
     const onShow = () => document.visibilityState === 'visible' && update();

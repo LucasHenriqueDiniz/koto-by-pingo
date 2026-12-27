@@ -7,7 +7,7 @@ import type { JlptListLevel } from '../../types/jlpt';
  * `koto:review_cards`: the spaced-review state of every card the learner has started, by card id.
  * Ids are `w:<level>:<word id>` for a word of a JLPT list and `k:<kanji>` for a kanji. A word id is a
  * JMdict entry number, and a few entries are on two lists with different readings (開く あく on N5,
- * 空く あく on N4), so word cards carry the level. Local only: the account sync does not carry it yet.
+ * 空く あく on N4), so word cards carry the level.
  */
 const KEY = REVIEW_CARDS_KEY;
 

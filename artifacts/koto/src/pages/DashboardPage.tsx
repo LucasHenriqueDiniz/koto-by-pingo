@@ -26,6 +26,7 @@ import { KanjiTable } from '../components/notebook/KanjiTable';
 import { SelfWriting } from '../components/notebook/SelfWriting';
 import { Stamp } from '../components/notebook/Stamp';
 import { useStrings } from '../contexts/LocaleContext';
+import { usePlatform } from '../contexts/PlatformContext';
 import { updatePageSEO } from '../utils/seo';
 import { getKanaByScript, getKanaByGroup } from '../data/kana';
 import { getKanjiByLevel, KANJI_LEVELS_AVAILABLE } from '../data/kanji';
@@ -38,7 +39,6 @@ import {
   getActivityHeatmap,
   getWeakKana,
 } from '../services/progress/progress.local';
-import { hasProgressToSync } from '../services/progress/progress.remote';
 import type { KanaScript } from '../types/kana';
 import type { KanjiItem, KanjiJlptLevel } from '../types/kanji';
 
@@ -55,6 +55,7 @@ const REVIEWS_SHOWN = 4;
 
 export function DashboardPage() {
   const { summary, refresh, reset } = useStudyProgress();
+  const { isAuthenticated } = usePlatform().accounts.useCurrentUser();
   const [kanaSet, setKanaSet] = useState<KanaScript>('hiragana');
   const [pickedKanji, setPickedKanji] = useState<KanjiItem | null>(null);
   const [kanjiLevelView, setKanjiLevelView] = useState<KanjiJlptLevel>('N4');
@@ -132,7 +133,7 @@ export function DashboardPage() {
       {header}
 
       <Surface on="floor">
-        <SyncProgressBanner hasLocalProgress={hasProgressToSync()} />
+        <SyncProgressBanner />
 
         {/* The four numbers. */}
         <NumberNotes
@@ -264,7 +265,7 @@ export function DashboardPage() {
               <AlertDialogHeader>
                 <AlertDialogTitle>{t.reset.confirmTitle}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  {t.reset.confirmDescription}
+                  {t.reset.confirmDescription}{isAuthenticated && ` ${t.reset.accountToo}`}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
