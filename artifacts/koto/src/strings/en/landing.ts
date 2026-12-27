@@ -136,7 +136,7 @@ export const landing: typeof source = {
       internet: {
         question: 'Do I need an internet connection?',
         answer:
-          'To open the site, yes. Your progress is saved in your browser and, if you sign in, goes to your account too whenever you're online.',
+          'To open the site, yes. Your progress is saved in your browser and, if you sign in, goes to your account too whenever you are online.',
       },
       whereToStart: {
         question: 'Where do I start?',
