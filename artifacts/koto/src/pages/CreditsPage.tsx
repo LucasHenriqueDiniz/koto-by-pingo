@@ -1,18 +1,10 @@
-import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { EditorialPage, EditorialSection } from '../components/ui/EditorialPage';
+import { ExternalLink } from '../components/ui/ExternalLink';
 import { useStrings } from '../contexts/LocaleContext';
 import { CREDITED_SOURCES, EDRDG_LINKS, OPEN_DATA_LICENCE } from '../data/credits';
 import { JLPT_LISTS } from '../data/jlptLists';
-
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
-  );
-}
 
 /** /creditos — the open data Pingo Japonês uses, with authors and licences (JMdict and KANJIDIC2 require it). */
 export function CreditsPage() {

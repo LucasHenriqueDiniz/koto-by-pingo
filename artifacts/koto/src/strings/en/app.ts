@@ -44,6 +44,12 @@ export const app: typeof source = {
     dayStudied: (date: string) => `${date}: practised`,
     dayMissed: (date: string) => `${date}: no practice`,
     wordOfDay: 'Word of the day',
+    more: {
+      title: 'More to study',
+      kana: 'The chart, the drills and the review',
+      kanji: 'The first ones, from N5 and N4',
+      guides: 'Short reads on the why, in Portuguese',
+    },
   },
   progress: {
     seoTitle: 'Progress',
@@ -130,7 +136,7 @@ export const app: typeof source = {
   },
   settings: {
     seoTitle: 'Settings',
-    seoDescription: 'Adjust the theme, sounds and preferences of Pingo Japonês.',
+    seoDescription: 'Adjust the theme, the voice and the preferences of Pingo Japonês.',
     title: 'Settings',
     description: 'Make Pingo Japonês work the way you like.',
     profile: {
@@ -142,7 +148,6 @@ export const app: typeof source = {
     },
     study: {
       title: 'Study',
-      dailyGoal: 'Daily goal',
       reminder: {
         label: 'Daily reminder',
         description: 'One notification a day, at the time you choose, that opens the kana practice.',
@@ -159,14 +164,6 @@ export const app: typeof source = {
         dark: 'Dark',
         system: 'Auto',
       },
-      romaji: {
-        label: 'Show romaji by default',
-        description: 'Shows the romaji reading as a hint.',
-      },
-      sound: {
-        label: 'Feedback sounds',
-        description: 'Plays a sound when you get it right or wrong.',
-      },
     },
     language: {
       title: 'Interface language',
@@ -179,6 +176,7 @@ export const app: typeof source = {
       manage: 'Manage account',
       signInToSync: 'Sign in to have your progress on other devices',
     },
+    about: { title: 'About the app' },
     ads: {
       title: 'Ads',
       age: {

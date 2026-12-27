@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore, type ComponentType } from 'react';
 import { useLocation } from 'wouter';
+import { Cancel } from '@radix-ui/react-alert-dialog';
 import {
   AdMob,
   AdmobConsentDebugGeography,
@@ -13,11 +14,8 @@ import {
 } from '@capacitor-community/admob';
 import {
   AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
-  AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
@@ -72,15 +70,15 @@ const DRILL_ROUTES = [
 
 export const isDrillRoute = (path: string) => DRILL_ROUTES.some(route => route.test(path));
 
-/** Whether the screen is free of a drill: what the banner and the consent form both ask. */
+/** Whether the screen is free of a drill: what the banner, the consent form and the age question all ask. */
 function useOutsideDrill(): boolean {
   const [path] = useLocation();
   const { isSessionActive } = useActiveSession();
   return !isSessionActive && !isDrillRoute(path);
 }
 
-/** The tab bar's height below 1024px (index.css, --app-tabbar-h), without the system bar's inset: the plugin adds that. */
-const TAB_BAR_DP = 76;
+/** Where the banner ends below 1024px: 8 dp over the tab bar (index.css, --app-tabbar-h), so that a tap meant for a tab does not land on it. The plugin adds the system bar's inset. */
+const BANNER_BOTTOM_DP = 76;
 const PHONE_LAYOUT = '(max-width: 1023.98px)';
 /** A strip with nothing tappable between the page and the ad, as in Pingo ENEM and the QI app. */
 const GAP_DP = 24;
@@ -114,7 +112,7 @@ export interface AndroidAds extends Ads {
   start(): Promise<void>;
   /** Tells the consent form where the user is. Render it once, inside the app's router and session. */
   DrillWatch: ComponentType;
-  /** The one age question, asked once after ads start. Render it once, beside the app. */
+  /** The one age question, asked once after ads start, outside a drill. Render it once, inside the app's router and session. */
   AgeQuestion: ComponentType;
 }
 
@@ -161,7 +159,7 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
     adId: bannerUnit,
     adSize: BannerAdSize.ADAPTIVE_BANNER,
     position: BannerAdPosition.BOTTOM_CENTER,
-    margin: phoneLayout.matches ? TAB_BAR_DP : 0,
+    margin: phoneLayout.matches ? BANNER_BOTTOM_DP : 0,
     npa: nonPersonalised(getSettings().adsAgeGroup),
     isTesting: testing,
   });
@@ -343,13 +341,14 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
   }
 
   /**
-   * Asked once, when ads first start; closing it without an answer counts as under 18. Nobody is
+   * Asked once, when ads first start, and never over a drill; closing it without an answer counts as under 18. Nobody is
    * kept out: the answer only picks how ads are requested.
    */
   function AgeQuestion() {
     const t = useStrings().app.adsAge;
     const { ready } = useAdsState();
     const [asked, setAsked] = useState(() => getSettings().adsAgeAsked);
+    const outside = useOutsideDrill();
     const answer = (ageGroup: AgeGroup | null) => {
       updateSettings({ adsAgeGroup: ageGroup, adsAgeAsked: true });
       setAsked(true);
@@ -357,23 +356,28 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
     };
 
     return (
-      // An answer button closes the dialog too, after its own click has saved the answer: only a
-      // close with nothing saved (the skip button, the Escape key) counts as no answer.
-      <AlertDialog open={ready && !asked} onOpenChange={open => !open && !getSettings().adsAgeAsked && answer(null)}>
-        <AlertDialogContent data-testid="ads-age-question">
+      // Only a close with nothing saved (the skip button, the Escape key, Android's back) counts as no answer.
+      <AlertDialog open={ready && !asked && outside} onOpenChange={open => !open && !getSettings().adsAgeAsked && answer(null)}>
+        <AlertDialogContent
+          className="k-dialog sc-paper max-w-md outline-none"
+          data-testid="ads-age-question"
+          // The question itself gets the focus: on one of the answers, the ring would make it look chosen.
+          onOpenAutoFocus={event => {
+            event.preventDefault();
+            (event.currentTarget as HTMLElement).focus();
+          }}
+        >
           <AlertDialogHeader>
             <AlertDialogTitle>{t.title}</AlertDialogTitle>
             <AlertDialogDescription>{t.description}</AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel data-testid="ads-age-skip">{t.skip}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => answer('under-18')} data-testid="ads-age-under-18">
-              {t.under18}
-            </AlertDialogAction>
-            <AlertDialogAction onClick={() => answer('adult')} data-testid="ads-age-adult">
-              {t.adult}
-            </AlertDialogAction>
-          </AlertDialogFooter>
+          {/* Two answers side by side that look the same: none of them is the one we would rather hear. */}
+          <div className="grid grid-cols-2 gap-4">
+            <button type="button" className="pg-btn px-2!" onClick={() => answer('under-18')} data-testid="ads-age-under-18">{t.under18}</button>
+            <button type="button" className="pg-btn px-2!" onClick={() => answer('adult')} data-testid="ads-age-adult">{t.adult}</button>
+          </div>
+          {/* Radix's own, without the button look of the shared one. */}
+          <Cancel className="pg-link min-h-12 justify-self-center cursor-pointer" data-testid="ads-age-skip">{t.skip}</Cancel>
         </AlertDialogContent>
       </AlertDialog>
     );

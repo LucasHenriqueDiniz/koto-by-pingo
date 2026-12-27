@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { updateSettings } from '../services/settings/settings.local';
-import { catalogues, type Strings } from '../strings';
+import { catalogues as siteCatalogues, type Strings } from '../strings';
 import { pickLocale, type LanguagePreference, type Locale } from '../strings/locale';
 
 interface LocaleContextValue {
@@ -16,10 +16,12 @@ interface LocaleProviderProps {
   initialLocale: Locale;
   /** What 'auto' resolves against: navigator.languages in the browser, empty in the prerender. */
   deviceLanguages: readonly string[];
+  /** The installed app says some things in other words (strings/app.ts). The site's, unless given. */
+  catalogues?: Record<Locale, Strings>;
   children: ReactNode;
 }
 
-export function LocaleProvider({ initialLocale, deviceLanguages, children }: LocaleProviderProps) {
+export function LocaleProvider({ initialLocale, deviceLanguages, catalogues = siteCatalogues, children }: LocaleProviderProps) {
   const [locale, setLocale] = useState(initialLocale);
 
   const setPreference = useCallback(
@@ -37,7 +39,7 @@ export function LocaleProvider({ initialLocale, deviceLanguages, children }: Loc
 
   const value = useMemo(
     () => ({ locale, strings: catalogues[locale], setPreference }),
-    [locale, setPreference],
+    [catalogues, locale, setPreference],
   );
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }

@@ -81,6 +81,37 @@ check('the listening mode speaks, or says why not', true, noVoice === null ? '(i
 await sleep(500);
 screenshot('4-listening');
 
+// The way to what the site has in its footer.
+await click(page, 'mobile-link-configurações');
+await page(`${byTestId('settings-about')}.scrollIntoView({ block: 'center' })`);
+await sleep(1000);
+screenshot('5-settings-about');
+await click(page, 'settings-link-privacy');
+await until('the app\'s own privacy page', () => page(`document.querySelector('h1') !== null && document.body.innerText.includes('AdMob') && !document.body.innerText.includes('AdSense')`));
+check('no website footer', await page(`document.querySelector('footer') === null`));
+await page('scrollTo(0, 0)');
+await sleep(1000);
+screenshot('6-privacy');
+
+// A kanji to write, whose strokes come with the app; and the back button closes it, without leaving the page.
+await page(`history.pushState(null, '', '/kanji/aprender')`);
+await until('the kanji table', () => page(`document.querySelector('[data-testid^="kanji-learn-card-"]') !== null`));
+await page(`document.querySelector('[data-testid^="kanji-learn-card-"]').click()`);
+await until('the strokes of a kanji with no network', () => page(`document.querySelector('[role="dialog"] .nb-tray button:last-child')?.disabled === false`));
+await sleep(1000);
+screenshot('7-kanji-offline');
+adb('shell', 'input', 'keyevent', 'BACK');
+await until('the back button to close the dialog', () => page(`document.querySelector('[role="dialog"]') === null`));
+check('the back button closes a dialog and stays on the page', (await page('location.pathname')) === '/kanji/aprender');
+
+// The question before leaving a drill is Android's own dialog (MainActivity.java).
+await page(`setTimeout(() => { window.answered = confirm('leave?'); }, 0); true`);
+await sleep(2000);
+screenshot('8-confirm');
+adb('shell', 'input', 'keyevent', 'BACK');
+await until('the question to be answered', () => page('window.answered === false'));
+check('backing out of a question answers no', true);
+
 // A lesson with a table wider than the phone, and an example to listen to.
 await page(`history.pushState(null, '', '/trilha/nivel-1/kore-sore-are')`);
 await until('the lesson', () => page(`${byTestId('lesson-example-listen')} !== null`));
@@ -97,6 +128,6 @@ if (noVoice === null) {
   const said = await until('the no-voice hint', hint, 15);
   check('a lesson example speaks, or says why not', true, `(it said: ${said})`);
 }
-screenshot('5-lesson');
+screenshot('9-lesson');
 
 process.exit(0);

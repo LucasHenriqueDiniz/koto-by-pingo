@@ -38,11 +38,14 @@ export interface Guide {
   sources: GuideLink[];
 }
 
+/** A text that the installed app says in other words than the site, or one for both. */
+export type SaidByPlatform = string | { site: string; app: string };
+
 /** The guidance block below a hub's tool: how to use it, tips for Brazilians, and a FAQ. */
 export interface HubGuide {
-  howTo: { heading: string; steps: string[] };
+  howTo: { heading: string; steps: SaidByPlatform[] };
   tips: { heading: string; items: { term: string; text: string }[] };
-  faq: { question: string; answer: string }[];
+  faq: { question: string; answer: SaidByPlatform }[];
   /** The guide that goes deeper, linked at the end of the block. */
   readMore?: GuideLink;
 }

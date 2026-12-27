@@ -28,6 +28,7 @@ const platform: Platform = {
   // Nothing speaks here, and nothing is known of the device: the page is written as if it could read.
   speech: withVoices({ isAvailable: () => true, speak() {}, stop() {} }),
   hasLanding: true,
+  isApp: false,
 };
 
 /**

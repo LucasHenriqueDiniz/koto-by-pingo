@@ -17,4 +17,9 @@ export interface Platform {
    * app is past that, so there `/` is the study home.
    */
   hasLanding: boolean;
+  /**
+   * Whether this is the installed app rather than the site. The app has no footer, so the pages the footer leads to
+   * are on the home and in the settings, and its privacy page is its own.
+   */
+  isApp: boolean;
 }

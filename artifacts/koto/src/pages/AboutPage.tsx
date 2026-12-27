@@ -12,8 +12,13 @@ const TECHNOLOGY =
 const OPTIONAL_ACCOUNT =
   ' Entrar é opcional: com uma conta, o progresso também é salvo nela e aparece nos seus outros dispositivos.';
 
+const APP_TECHNOLOGY =
+  'O Pingo Japonês é um aplicativo para Android, e também um site, em japones.pingoestudos.com. Os treinos funcionam ' +
+  'sem internet; as vozes gravadas precisam dela, e sem ela quem lê é a voz japonesa do aparelho. O progresso fica ' +
+  'salvo no aparelho, sem conta, e não passa do site para o app nem do app para o site.';
+
 export function AboutPage() {
-  const { accounts } = usePlatform();
+  const { accounts, isApp } = usePlatform();
   usePageSEO('Sobre', 'Saiba mais sobre o Pingo Japonês, app grátis de treino de japonês para brasileiros, da família Pingo.');
 
   return (
@@ -52,7 +57,7 @@ export function AboutPage() {
         </p>
       </EditorialSection>
       <EditorialSection title="Tecnologia">
-        <p>{accounts.available ? TECHNOLOGY + OPTIONAL_ACCOUNT : TECHNOLOGY}</p>
+        <p>{isApp ? APP_TECHNOLOGY : accounts.available ? TECHNOLOGY + OPTIONAL_ACCOUNT : TECHNOLOGY}</p>
       </EditorialSection>
       <EditorialSection title="Contato">
         <p>
