@@ -886,7 +886,8 @@ html[data-ad-band] body::after {
     .nb-choice[aria-pressed='true'] > span:last-child { color: inherit; }
   }
 
-  /* A mock exam in the list: the level, its parts, the total and the way in; a line across from 1024px. */
+  /* A mock exam in the list: the level, its parts, the total and the way in; a line across from 1024px.
+     The parts stay two by two: the page is never wide enough for the names of all four in a line. */
   .nb-exam { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 20px; padding: 22px 0; }
   .nb-exam-level { display: flex; align-items: baseline; gap: 12px; }
   .nb-exam-total { justify-self: end; display: grid; text-align: right; line-height: 1.35; }
@@ -898,7 +899,7 @@ html[data-ad-band] body::after {
   @media (min-width: 1024px) {
     .nb-exam { grid-template-columns: 132px minmax(0, 1fr) 140px auto; column-gap: 36px; padding: 20px 0; }
     .nb-exam-level { flex-direction: column; gap: 2px; }
-    .nb-exam-sections { order: 0; grid-column: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .nb-exam-sections { order: 0; grid-column: auto; }
     .nb-exam-total { justify-self: start; text-align: left; }
     .nb-exam > .pg-btn { grid-column: auto; min-width: 178px; }
   }
