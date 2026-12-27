@@ -222,6 +222,8 @@ async function run() {
   // 3. The same with the app still open, behind the home screen.
   await goTo(page, SETTINGS, 'setting-reminder-time');
   target = await setReminderAhead(page, 1);
+  await page('window.scrollTo(0, document.documentElement.scrollHeight)');
+  check('the settings are left scrolled down', (await page('window.scrollY')) > 100);
   const openPid = appPid();
   shell('input', 'keyevent', 'HOME');
   await until('the app to leave the front', () => !onTop().includes(PACKAGE));
@@ -238,6 +240,7 @@ async function run() {
     true,
     keptRunning ? '(the same process, kept in the background)' : '(Android had ended the process: it started again)',
   );
+  check('the trainer opens at its top', (await page('window.scrollY')) === 0);
   await until('the reminder to leave the shade', () => !reminderShown());
   await screenshotOfPage('reminder-6-trainer-again');
   check('brought back by the reminder, the app draws the trainer', true);

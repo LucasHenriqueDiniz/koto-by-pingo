@@ -2,8 +2,9 @@
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["@cloudflare/workers-types"]
   },
   "include": ["api"],
-  "exclude": ["api/**/*.test.ts"]
+  "exclude": ["api/**/*.test.ts", "api/testing"]
 }

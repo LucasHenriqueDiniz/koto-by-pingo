@@ -1,0 +1,15 @@
+{
+  "front": { "name": "Todos os Pingos", "nameEn": "Every Pingo", "short": "Estudos", "about": "A página da família", "aboutEn": "The family's page, in Portuguese", "url": "https://pingoestudos.com/", "color": "#e11d2a", "edge": "#b0141f", "on": "#ffffff" },
+  "soon": { "name": "Em breve", "nameEn": "Coming soon" },
+  "groups": [
+    { "key": "provas", "name": "Provas", "nameEn": "Exams" },
+    { "key": "idiomas", "name": "Idiomas", "nameEn": "Languages", "icon": "speech" }
+  ],
+  "areas": [
+    { "key": "enem", "group": "provas", "name": "ENEM", "icon": "book", "status": "open", "about": "Provas de 2009 até a última", "aboutEn": "Brazil's university entrance exam", "url": "https://pingoestudos.com/enem/", "color": "#e11d2a", "edge": "#b0141f", "on": "#ffffff" },
+    { "key": "cnh", "group": "provas", "name": "CNH", "icon": "car", "status": "open", "about": "O banco oficial da prova teórica", "aboutEn": "Brazil's driving theory test", "url": "https://pingoestudos.com/cnh/", "color": "#f5b700", "edge": "#c08d00", "on": "#0f1115" },
+    { "key": "concursos", "group": "provas", "name": "Concursos", "icon": "briefcase", "status": "open", "about": "Provas aplicadas, por carreira", "aboutEn": "Brazil's civil service exams", "url": "https://pingoestudos.com/concursos/", "color": "#2563eb", "edge": "#1e40af", "on": "#ffffff" },
+    { "key": "japones", "group": "idiomas", "name": "Japonês", "icon": "speech", "status": "open", "about": "Do zero ao N1", "aboutEn": "From zero to N1", "url": "https://japones.pingoestudos.com/", "color": "#c9246f", "edge": "#951650", "on": "#ffffff" },
+    { "key": "espanhol", "group": "idiomas", "name": "Espanhol", "icon": "speech", "status": "soon", "about": "Do zero à conversa", "aboutEn": "From zero to a conversation", "url": "https://espanhol.pingoestudos.com/", "color": "#b45309", "edge": "#7f3a06", "on": "#ffffff" }
+  ]
+}

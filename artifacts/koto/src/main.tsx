@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { withVoices } from "./adapters/recorded/withVoices";
 import { createWebAccounts, WebAccountsProvider } from "./adapters/web/accounts";
 import { createWebAds } from "./adapters/web/ads";
 import { createWebReminders } from "./adapters/web/reminders";
@@ -11,8 +12,10 @@ import { isPathRoute, loadPathPages } from "./pages/PathRoutes";
 import { getSettings } from "./services/settings/settings.local";
 import { pickLocale } from "./strings/locale";
 import type { Platform } from "./ports/platform";
-import "./fonts.web.css";
 import "./index.css";
+
+// The kanji of the handwriting font: a long list of slices that nothing on the first screen waits for.
+void import("./fonts.kanji.css");
 
 // Composition root of the site. The Android app has its own, main.android.tsx, so neither bundle
 // carries the other's adapters.
@@ -20,7 +23,7 @@ const platform: Platform = {
   accounts: createWebAccounts(),
   ads: createWebAds({ showPlaceholders: import.meta.env.DEV }),
   reminders: createWebReminders(),
-  speech: createWebSpeech(window.speechSynthesis),
+  speech: withVoices(createWebSpeech(window.speechSynthesis)),
   hasLanding: true,
 };
 
@@ -51,4 +54,6 @@ void loadPrerenderedData(window.location.pathname).then(() => {
       </PlatformProvider>
     </WebAccountsProvider>,
   );
+  // The app is about to paint: the skeleton index.html put over the invitation goes.
+  requestAnimationFrame(() => delete document.documentElement.dataset.studied);
 });

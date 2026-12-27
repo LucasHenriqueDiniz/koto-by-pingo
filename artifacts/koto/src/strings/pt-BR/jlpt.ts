@@ -49,6 +49,11 @@ export const jlpt = {
     howItWorks:
       'Cada carta que você acerta volta depois de 1, 3, 7, 16, 35 e 90 dias. Se errar, ela volta no dia seguinte. Uma carta conta como aprendida quando já aguenta uma semana sem revisão.',
     localOnly: 'Este estudo fica salvo neste aparelho.',
+    inAccount: 'Este estudo fica salvo neste aparelho e na sua conta.',
+    /** The six boxes of the schedule, with how many cards are in each. */
+    boxesTitle: 'Quando cada carta volta',
+    days: (days: number) => (days === 1 ? '1 dia' : `${days} dias`),
+    boxLabel: (cards: number, days: number) => `${cards} ${cards === 1 ? 'carta volta' : 'cartas voltam'} depois de ${days} ${days === 1 ? 'dia' : 'dias'}`,
     decks: { words: 'Palavras', kanji: 'Kanji' },
     stats: {
       learned: 'Aprendidas',
@@ -98,6 +103,10 @@ export const jlpt = {
       kanjidic: 'Leituras on e kun, número de traços e significado em inglês de cada kanji.',
       bluskyo: 'As listas de kanji do JLPT em formato de planilha.',
       kanjivg: 'A ordem dos traços mostrada nos exercícios de kana e kanji.',
+      kokoro: 'O programa de voz que gravou a Hana, a Aiko e o Kenji.',
+      koniwa: 'Leituras feitas por locutores da emissora, que serviram de base para as vozes da Hana, da Aiko e do Kenji.',
+      librivox: 'Leituras em domínio público, que serviram de base para a voz do Hiro, gravada com o programa Piper.',
+      kanjium: 'Conferir a leitura e o tom das palavras do JLPT nas vozes gravadas.',
     },
     // The EDRDG's sample acknowledgement (edrdg.org/edrdg/sample.html), in pieces around its four links.
     edrdg: {

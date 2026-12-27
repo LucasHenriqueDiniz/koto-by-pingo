@@ -95,9 +95,8 @@ export const examAnswerSchema = z.object({
   questionId: identifier,
   /**
    * Empty means the question was left unanswered. The exam pages of 2026-06-10 to 2026-06-24
-   * saved it that way (`submitExam` in the app's `exams.local.ts`), and those attempts are
-   * still in people's browsers. A 400 rejects the whole sync, so refusing the empty string
-   * would leave them unable to sync anything, ever.
+   * saved it that way, and those attempts are still in people's browsers. A 400 rejects the
+   * whole sync, so refusing the empty string would leave them unable to sync anything, ever.
    */
   selectedOptionId: z.string().max(MAX_ID_LENGTH),
   isCorrect: z.boolean(),
@@ -109,6 +108,7 @@ export const examAttemptSchema = z
     examSlug: identifier,
     startedAt: timestamp,
     completedAt: timestamp.optional(),
+    mode: label.optional(),
     totalQuestions: count,
     correctAnswers: count,
     answers: collection(examAnswerSchema),
@@ -165,6 +165,74 @@ export const syncPayloadSchema = z.object({
   sessions: collection(studySessionSchema).optional(),
 });
 
+/** A local calendar day. */
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+const reviewCard = z.object({ box: count, due: day, seen: count, lapses: count });
+
+/** Item or day → numbers. */
+const totals = <T extends z.ZodTypeAny>(value: T) => z.record(z.string().min(1).max(MAX_ID_LENGTH), value);
+
+/** One object in one column: with every item of the site and ten years of days it is about 200 KB. */
+const MAX_ARCHIVE_ENTRIES = 20_000;
+const archiveSchema = z
+  .object({
+    module: z.enum(['kana', 'kanji', 'vocab']),
+    before: timestamp,
+    items: totals(z.tuple([count, count, count])),
+    days: totals(count),
+  })
+  .refine(archive => Object.keys(archive.items).length + Object.keys(archive.days).length <= MAX_ARCHIVE_ENTRIES);
+
+/**
+ * A list that leaves out the rows it cannot take. The app sends by itself and sends again what the account
+ * does not have, so one bad row from an old version, refused with the rest, would stop that device for good.
+ */
+const rows = <T extends z.ZodTypeAny>(item: T) =>
+  z
+    .array(z.unknown())
+    .max(MAX_COLLECTION_SIZE)
+    .transform((list): z.output<T>[] =>
+      list.flatMap(row => {
+        const parsed = item.safeParse(row);
+        return parsed.success ? [parsed.data] : [];
+      }),
+    )
+    .optional();
+
+/** What a device has and the account does not (`handlers/account.ts`). */
+export const accountChangesSchema = z.object({
+  /** The revision of the account the device joined its progress with. */
+  baseRevision: z.number().int().nonnegative(),
+  kana: rows(kanaAttemptSchema.extend({ timestamp })),
+  kanji: rows(
+    z.object({ kanjiId: identifier, correct: z.boolean(), timestamp, skipped: z.boolean().optional(), mode: label.optional(), jlptLevel: label.optional() }),
+  ),
+  vocab: rows(z.object({ vocabId: identifier, correct: z.boolean(), timestamp })),
+  archives: rows(archiveSchema),
+  words: rows(wordProgressSchema),
+  exams: rows(examAttemptSchema),
+  sessions: rows(studySessionSchema),
+  path: rows(
+    z.object({
+      stepId: identifier,
+      bestScore: z.number().int().min(0).max(100).optional(),
+      completedAt: timestamp.optional(),
+      testedOut: z.boolean().optional(),
+      review: reviewCard.optional(),
+    }),
+  ),
+  cards: rows(reviewCard.extend({ cardId: identifier })),
+  days: rows(z.object({ day, answers: count })),
+});
+
+/** The query of `DELETE /api/progress/reset`. None of it means everything, asked for now. */
+export const resetQuerySchema = z.object({
+  scope: z.enum(['all', 'kana', 'kanji']).default('all'),
+  /** At most ten years: past that it is a broken clock, not a request that waited. */
+  age: z.coerce.number().int().nonnegative().max(315_360_000_000).default(0),
+});
+
 /**
  * An object, and nothing else — the same check `putPreferences` did by hand, plus a size
  * it has to fit in. Measured in encoded bytes rather than `String.length`, which counts
@@ -184,3 +252,5 @@ export type StudySessionInput = z.infer<typeof studySessionSchema>;
 export type WordProgressInput = z.infer<typeof wordProgressSchema>;
 export type SyncPayload = z.infer<typeof syncPayloadSchema>;
 export type PreferencesInput = z.infer<typeof preferencesSchema>;
+export type AccountChanges = z.infer<typeof accountChangesSchema>;
+export type ResetScope = z.infer<typeof resetQuerySchema>['scope'];

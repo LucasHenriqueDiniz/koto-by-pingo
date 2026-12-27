@@ -11,6 +11,7 @@ export const practice: typeof source = {
   exit: 'Leave the session',
   settings: 'Settings',
   next: 'Next',
+  modesTitle: 'Ways to practise',
   tipTitle: 'Pingo\'s tip',
   stats: {
     attempts: 'attempts',

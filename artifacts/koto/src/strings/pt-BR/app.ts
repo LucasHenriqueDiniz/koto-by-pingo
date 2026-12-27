@@ -8,8 +8,22 @@ export const app = {
     seoDescription: 'Continue de onde parou: treine kana, vocabulário e simulados com progresso real, no seu ritmo.',
     greeting: 'Bora treinar japonês hoje?',
     lead: 'Um passo da trilha e um treino rápido por dia já fazem diferença.',
-    continuePath: 'Continuar a trilha',
     practiceKana: 'Treinar kana',
+    /** Under the squares of the next step. */
+    stepKana: 'Os kana deste passo',
+    /** Beside a lesson: the two steps that come next. */
+    upNext: 'Depois deste',
+    /** Pingo's letter: the lessons that come back days later. */
+    letter: {
+      title: 'Você ainda lembra?',
+      text: (questions: number) => (questions === 1 ? '1 pergunta de uma aula que você já fez.' : `${questions} perguntas de aulas que você já fez.`),
+      open: 'Abrir a cartinha',
+      skip: 'Hoje não',
+    },
+    reviewTitle: 'Para revisar',
+    reviewText: 'Os kana que você mais errou.',
+    review: 'Revisar',
+    startEyebrow: 'Primeiro passo da trilha',
     resumeEyebrow: 'Continue de onde parou',
     resume: 'Continuar',
     /** Over the progress bar of the next step's level: "Kana: ler do zero · 3 de 12 passos". */
@@ -59,7 +73,7 @@ export const app = {
       /** Unit next to this week's attempt count. */
       attemptsUnit: attempts,
       thisWeek: 'Esta semana',
-      weekScope: 'Kana + kanji + vocabulário',
+      weekScope: 'Todos os treinos',
     },
     kanaMastery: {
       title: 'Domínio de Kana',
@@ -84,6 +98,8 @@ export const app = {
       title: 'Próximas revisões',
       seeAll: 'Ver todas →',
       none: 'Nenhum kana difícil agora. Bom trabalho!',
+      /** Before the first kana answer, when "no hard kana" would be praise for nothing. */
+      noKanaYet: 'Treine kana, e os que você mais errar aparecem aqui.',
     },
     calendar: {
       title: 'Calendário de atividade',
@@ -103,6 +119,8 @@ export const app = {
         'Isso apaga permanentemente suas tentativas de kana, kanji, vocabulário e simulados salvas neste dispositivo. Essa ação não pode ser desfeita.',
       cancel: 'Cancelar',
       confirm: 'Confirmar reset',
+      /** After any reset's text, for who is signed in. */
+      accountToo: 'Como você está com a conta aberta, isso também apaga da conta e dos seus outros dispositivos.',
     },
   },
   weeklyChart: {
@@ -111,12 +129,20 @@ export const app = {
     weekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
   },
   syncBanner: {
-    title: 'Sincronize seu progresso',
-    prompt: 'Você tem progresso salvo neste dispositivo. Deseja vinculá-lo à sua conta?',
-    error: 'Não foi possível sincronizar agora. Tente novamente.',
-    syncing: 'Sincronizando...',
+    title: 'Progresso na sua conta',
+    /** `when`: day and time, already in the reader's language. */
+    saved: (when: string) => `Salvo na conta. Última vez: ${when}.`,
+    syncing: 'Salvando na conta...',
+    error: 'Ainda não deu para salvar na conta. O progresso está neste dispositivo, e o app tenta de novo sozinho.',
+    errorSince: (when: string) =>
+      `Não deu para salvar na conta agora. A última vez foi em ${when}. O que veio depois está neste dispositivo, e o app tenta de novo sozinho.`,
+    /** This browser's progress was last sent to another account. */
+    someoneElses: 'O progresso deste dispositivo é de outra conta. Nada foi enviado. Se ele também é seu, junte-o a esta conta.',
+    scope:
+      'O que você treina vai para a conta sozinho e aparece nos seus outros dispositivos.',
+    sync: 'Salvar agora',
     retry: 'Tentar de novo',
-    sync: 'Sincronizar',
+    join: 'Juntar a esta conta',
   },
   settings: {
     seoTitle: 'Configurações',
@@ -128,16 +154,12 @@ export const app = {
       guestName: 'Visitante',
       localOnly: 'Seu progresso fica salvo neste dispositivo.',
       levelBadge: 'Iniciante',
-      localBadge: 'Treino local 🔥',
+      localBadge: 'Treino local',
       signIn: 'Entrar',
     },
     study: {
       title: 'Estudo',
       dailyGoal: 'Meta diária',
-      collapseSidebar: {
-        label: 'Recolher menu durante o treino',
-        description: 'Esconde a barra lateral automaticamente ao iniciar um treino ou simulado.',
-      },
       /** Only where the platform has a reminder: the Android app. */
       reminder: {
         label: 'Lembrete diário',
@@ -175,7 +197,7 @@ export const app = {
       title: 'Conta e dados',
       progressLink: 'Ver progresso e resetar dados',
       manage: 'Gerenciar conta',
-      signInToSync: 'Entrar para sincronizar',
+      signInToSync: 'Entrar para ter o progresso em outros dispositivos',
     },
     /** Only where the app shows AdMob ads: the Android app. */
     ads: {
@@ -213,17 +235,17 @@ export const app = {
     /** The X of the bar: back to the start without signing in. */
     back: 'Voltar sem entrar',
     seoTitle: 'Entrar',
-    seoDescription: 'Entre na sua conta do Pingo Japonês para sincronizar seu progresso de japonês.',
+    seoDescription: 'Entre na sua conta do Pingo Japonês e continue seus treinos de japonês em qualquer dispositivo.',
     /** The hero headline, split by a line break. */
     heroLine1: 'Aprenda japonês',
     heroLine2: 'do jeito certo.',
     heroSubtitle: 'Kana, vocabulário e escuta — tudo em um só lugar.',
     features: {
       adaptive: 'Treinos adaptativos por nível',
-      progress: 'Progresso salvo na conta, em qualquer dispositivo',
+      progress: 'O mesmo progresso em todos os seus dispositivos',
       listening: 'Treino de escuta e pronúncia',
     },
     optionalNote:
-      'Entrar é opcional — o Pingo Japonês funciona sem conta. Faça login apenas para sincronizar seu progresso entre dispositivos.',
+      'Entrar é opcional: o Pingo Japonês funciona sem conta. Com ela, seu progresso é salvo na conta e aparece nos seus outros dispositivos.',
   },
 };

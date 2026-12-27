@@ -24,11 +24,11 @@ export const vocabulary = {
     adjetivos: 'Adjetivos',
   },
   library: {
-    seoTitle: 'Vocabulário — Biblioteca',
+    seoTitle: 'Vocabulário japonês: listas do N5 ao N1',
     seoDescription:
-      'Explore o vocabulário japonês N5: busque, filtre por categoria e ouça a pronúncia de cada palavra.',
+      'Palavras japonesas com leitura, significado em português e pronúncia, e as listas completas do JLPT, do N5 ao N1.',
     title: 'Vocabulário',
-    description: 'Explore e ouça as palavras do seu caminho.',
+    description: 'Explore e ouça as palavras do seu caminho, ou abra a lista completa de cada nível do JLPT.',
     practiceCta: 'Treinar',
     wordBank: 'Banco de palavras',
     /** Sits between the word count and the mastered count: "45 palavras · 0 dominadas". */
@@ -100,9 +100,11 @@ export const vocabulary = {
     /** Back to the mode cards, beside "Configurar". */
     exit: 'Modos',
     sessionScore: (correct: number, total: number) => `${correct}/${total} acertos nesta sessão`,
-    wordCount: (count: number) => `${count} palavras`,
+    wordCount: (count: number) => `${count} palavra${count !== 1 ? 's' : ''}`,
     translationHint: 'Mostrar tradução como dica',
-    noWords: 'Nenhuma palavra encontrada para este filtro.',
+    noWords: 'Nenhuma palavra com esses filtros. Escolha outro escopo ou outra categoria.',
+    /** In the matching mode. */
+    onlyOneWord: 'Só há uma palavra com esses filtros, e ligar pares precisa de pelo menos duas. Escolha outros filtros ou outro modo.',
     config: {
       title: 'Configuração',
       description: 'Filtre quais palavras entram no treino',

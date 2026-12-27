@@ -13,13 +13,13 @@ export const kana: typeof source = {
     yoon: 'Yōon (ゃゅょ)',
   },
   modes: {
-    typing: { label: 'Typing', description: 'Type the romaji for each kana', tag: 'Writing' },
-    flashcards: { label: 'Flashcards', description: 'Flip the card and rate yourself', tag: 'Classic' },
-    multiple_choice: { label: 'Multiple choice', description: 'Pick the right romaji', tag: 'Quick' },
-    matching_pairs: { label: 'Matching pairs', description: 'Match kana to romaji', tag: 'Memory' },
-    listening: { label: 'Listening', description: 'Listen and answer', tag: 'Audio' },
-    word_builder: { label: 'Word builder', description: 'Build words from kana', tag: 'Vocabulary' },
-    tracing: { label: 'Tracing', description: 'Study the shape and draw it', tag: 'Drawing' },
+    typing: { label: 'Typing', description: 'Type the romaji for each kana' },
+    flashcards: { label: 'Flashcards', description: 'Flip the card and rate yourself' },
+    multiple_choice: { label: 'Multiple choice', description: 'Pick the right romaji' },
+    matching_pairs: { label: 'Matching pairs', description: 'Match kana to romaji' },
+    listening: { label: 'Listening', description: 'Listen and answer' },
+    word_builder: { label: 'Word builder', description: 'Build words from kana' },
+    tracing: { label: 'Tracing', description: 'Study the shape and draw it' },
   },
   subNav: {
     label: 'Kana navigation',
@@ -34,9 +34,6 @@ export const kana: typeof source = {
     script: 'Script',
     groups: 'Groups',
     onlyWeak: 'Tricky ones only',
-  },
-  grid: {
-    neverSeen: 'never seen',
   },
   input: {
     placeholder: 'Type the romaji...',
@@ -72,6 +69,8 @@ export const kana: typeof source = {
   },
   listening: {
     prompt: 'Listen and pick the right kana',
+    noVoiceHint: "With no sound, your answer doesn't count.",
+    skip: 'Skip',
   },
   multipleChoice: {
     prompt: 'Pick the right romaji',
@@ -112,7 +111,7 @@ export const kana: typeof source = {
     nextWord: 'Next word',
   },
   hub: {
-    seoTitle: 'Kana',
+    seoTitle: 'Hiragana and katakana: learn and practice',
     seoDescription: 'Learn, practice and track your progress in hiragana and katakana.',
     title: 'Kana',
     description: 'Hiragana and katakana: learn, practice and track your progress.',
@@ -132,12 +131,12 @@ export const kana: typeof source = {
     review: 'Review',
   },
   learn: {
-    seoTitle: 'Learn kana',
-    seoDescription: 'A hiragana and katakana reference chart, organized by group and row, with example words.',
-    title: 'Learn kana',
+    seoTitle: 'Hiragana and katakana chart with romaji',
+    seoDescription: 'A hiragana and katakana chart by group and row, with romaji, stroke order and example words.',
+    title: 'Hiragana and katakana chart',
     description: 'Browse the hiragana and katakana chart, organized by group and row.',
     noItems: 'No characters available for this filter.',
-    viewStrokeOrder: 'See stroke order',
+    examples: 'A word for each kana',
     strokeOrder: 'Stroke order',
     romaji: (romaji: string) => `Romaji: ${romaji}`,
     strokeHint: 'Watch the animation, then practice it in Practice > Tracing.',

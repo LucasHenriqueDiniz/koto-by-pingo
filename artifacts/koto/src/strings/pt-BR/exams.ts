@@ -41,7 +41,7 @@ export const exams = {
       exam: 'Simulado',
       date: 'Data',
       score: 'Resultado',
-      time: 'Tempo',
+      correct: 'Acertos',
     },
     /** Beside the level code in a history row. */
     historyExam: 'Simulado',
@@ -64,6 +64,10 @@ export const exams = {
     },
     startTimed: 'Simulado cronometrado',
     startPractice: 'Treino livre, sem tempo',
+    inProgressTitle: 'Simulado em andamento',
+    resume: 'Continuar',
+    /** Above the two start buttons, when there is an exam to continue. */
+    startOver: 'Ou comece de novo. As respostas guardadas são apagadas.',
     coverageTitle: 'O que cai',
     /** Follows a section's question count. */
     aboutMinutes: (minutes: number) => ` · cerca de ${minutes} min`,
@@ -73,6 +77,8 @@ export const exams = {
       'No treino livre não há relógio. Use para estudar com calma, lendo cada explicação.',
       'Depois de escolher uma alternativa, a resposta certa e a explicação aparecem na hora. Você pode voltar às questões anteriores e trocar de seção pelas abas.',
       'No fim, o resultado mostra o acerto por seção e revê cada questão, com a sua resposta, a correta e o porquê.',
+      'A nota do simulado cronometrado é sobre todas as questões, inclusive as puladas. A do treino livre é só sobre as respondidas.',
+      'Se você sair no meio, suas respostas ficam guardadas neste navegador. Volte aqui e escolha "Continuar".',
       'O resultado fica salvo neste navegador e aparece no histórico da página de simulados.',
     ],
     disclaimer:
@@ -80,7 +86,7 @@ export const exams = {
   },
   session: {
     title: (level: string) => `Simulado · ${level}`,
-    quit: 'Abandonar',
+    quit: 'Sair',
     practiceBanner: 'Treino livre — sem limite de tempo',
     sectionQuestions: (count: number) => `${count} ${count === 1 ? 'questão' : 'questões'} nesta seção`,
     position: (current: number, total: number) => `Questão ${current} de ${total}`,
@@ -100,18 +106,28 @@ export const exams = {
   results: {
     title: 'Resultado · Simulado',
     scoreLabel: (level: string) => `Resultado · ${level} · não oficial`,
+    /** Follows the score's "%", here and in the history: what the score is over. */
+    scoreBasis: {
+      exam: 'de acerto na prova toda',
+      answered: 'de acerto nas respondidas',
+    },
     excellent: '✨ Excelente!',
     good: '👍 Bom!',
     keepPracticing: '💪 Continue praticando',
     correct: 'Corretas',
     incorrect: 'Incorretas',
     skipped: 'Puladas',
+    /** When the browser had no room for the result. */
+    notSaved:
+      'Este resultado não coube no navegador e não está no histórico. Libere espaço no aparelho e tente salvar de novo. Se você refizer o simulado antes disso, ele se perde.',
+    retrySave: 'Salvar de novo',
     bySectionTitle: 'Desempenho por seção',
     retake: 'Refazer simulado',
     back: 'Voltar',
     reviewTitle: 'Revisão das questões',
     /** Followed by the answer given. */
     yourAnswer: 'Sua resposta: ',
+    /** Also in place of the score of a section with no answer. */
     notAnswered: 'não respondida',
     /** Followed by the right answer. */
     correctAnswer: 'Correta: ',

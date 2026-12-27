@@ -3,9 +3,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AppLayout } from './components/layout/AppLayout';
-import { ScrollToTop } from './components/layout/ScrollToTop';
 import { HomePage } from './pages/HomePage';
-import { PathPage, PathStepPage, PlacementPage } from './pages/PathRoutes';
+import { LetterPage, PathLevelPage, PathPage, PathStepPage, PlacementPage } from './pages/PathRoutes';
 import LandingPage from './pages/LandingPage';
 import { KanaHubPage } from './pages/KanaHubPage';
 import { KanaLearnPage } from './pages/KanaLearnPage';
@@ -36,24 +35,32 @@ import { CreditsPage } from './pages/CreditsPage';
 import { LoginPage } from './pages/LoginPage';
 import { SettingsPage } from './pages/SettingsPage';
 import NotFound from '@/pages/not-found';
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
+import { travel } from './components/scene/travel';
 import { applyTheme } from './services/settings/settings.local';
 import { ActiveSessionProvider } from './contexts/ActiveSessionContext';
 import { usePlatform } from './contexts/PlatformContext';
+import { useAccountSync, useJoinedProgress } from './hooks/useAccountSync';
+import { useProgressNotSavedNotice } from './hooks/useProgressNotSavedNotice';
 
 const queryClient = new QueryClient();
 
+/** Only on a preview (vite.config.ts); elsewhere neither the route nor the page's file exists. */
+const SamplesPage = __SAMPLES__ ? lazy(() => import('./pages/SamplesPage')) : undefined;
+
 function Router() {
   const { accounts, hasLanding } = usePlatform();
+  useAccountSync();
+  const joined = useJoinedProgress();
 
   return (
     <Switch>
-      {/* The front door: the top bar, the tab bar and the footer, without the side navigation.
+      {/* The front door: the landing for a newcomer, the study home for whoever studied in this browser.
           The Android app has no landing page; its "/" is the study home (AppShellRoutes). */}
       {hasLanding && (
         <Route path="/">
-          <AppLayout sideNav={false}>
-            <LandingPage />
+          <AppLayout>
+            <LandingPage key={joined} />
           </AppLayout>
         </Route>
       )}
@@ -62,21 +69,23 @@ function Router() {
 
       {/* Every other route inside the default layout */}
       <Route>
-        <AppShellRoutes />
+        <AppShellRoutes joined={joined} />
       </Route>
     </Switch>
   );
 }
 
-function AppShellRoutes() {
+function AppShellRoutes({ joined }: { joined: number }) {
   return (
     <AppLayout>
-      <Switch>
+      <Switch key={joined}>
         {/* Reached only on a platform without the landing page, which otherwise takes "/" above. */}
         <Route path="/" component={HomePage} />
         <Route path="/home" component={HomePage} />
         <Route path="/trilha" component={PathPage} />
         <Route path="/trilha/nivelamento" component={PlacementPage} />
+        <Route path="/trilha/cartinha" component={LetterPage} />
+        <Route path="/trilha/:level" component={PathLevelPage} />
         <Route path="/trilha/:level/:step" component={PathStepPage} />
         <Route path="/kana" component={KanaHubPage} />
         <Route path="/kana/aprender" component={KanaLearnPage} />
@@ -107,6 +116,7 @@ function AppShellRoutes() {
         <Route path="/termos" component={TermsPage} />
         <Route path="/contato" component={ContactPage} />
         <Route path="/creditos" component={CreditsPage} />
+        {SamplesPage && <Route path="/amostra"><Suspense fallback={null}><SamplesPage /></Suspense></Route>}
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
@@ -122,13 +132,13 @@ function App({ ssrPath }: AppProps = {}) {
   useEffect(() => {
     applyTheme();
   }, []);
+  useProgressNotSavedNotice();
 
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ActiveSessionProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath}>
-            <ScrollToTop />
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath} aroundNav={travel}>
             <Router />
           </WouterRouter>
           <Toaster />

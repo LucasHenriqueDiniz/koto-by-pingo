@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, type CSSProperties } from 'react';
 import { MaterialIcon } from '@/components/ui/MaterialIcon';
-import { fetchStrokes } from '../../data/strokeData';
+import { useStrokes } from '../../hooks/useStrokes';
 import { useStrings } from '../../contexts/LocaleContext';
 
 interface StrokePathProps {
@@ -37,16 +37,14 @@ function StrokePath({ d, state, duration }: StrokePathProps) {
     <path
       ref={ref}
       d={d}
-      fill="none"
-      stroke={state === 'future' ? '#d4d4d8' : state === 'active' ? '#E5484D' : '#1a1a1a'}
-      strokeWidth={state === 'active' ? 4 : 3}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      className={state === 'future' ? 'nb-model' : 'nb-ink'}
+      style={state === 'active' ? { stroke: 'var(--pg-red)' } : undefined}
     />
   );
 }
 
 interface KanaStrokeViewerProps {
+  /** One character, or a combination such as きゃ: its two kana play one after the other. */
   character: string;
 }
 
@@ -55,135 +53,92 @@ const STROKE_PAUSE = 300;
 
 export function KanaStrokeViewer({ character }: KanaStrokeViewerProps) {
   const t = useStrings().kana.strokeViewer;
-  const [strokes, setStrokes] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+  const { glyphs, loading } = useStrokes(character);
+  const strokeTotal = glyphs.flat().length;
   const [revealed, setRevealed] = useState(0);
   const [playing, setPlaying] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
     setRevealed(0);
     setPlaying(false);
-    setStrokes([]);
-    if (timerRef.current) clearTimeout(timerRef.current);
-
-    fetchStrokes(character).then(paths => {
-      if (paths.length === 0) setNotFound(true);
-      else setStrokes(paths);
-      setLoading(false);
-    });
-
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
   }, [character]);
 
   useEffect(() => {
     if (!playing) return;
-    if (revealed >= strokes.length) { setPlaying(false); return; }
+    if (revealed >= strokeTotal) { setPlaying(false); return; }
 
     timerRef.current = setTimeout(() => {
       setRevealed(r => r + 1);
     }, STROKE_DURATION + STROKE_PAUSE);
 
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [playing, revealed, strokes.length]);
+  }, [playing, revealed, strokeTotal]);
 
   const handlePlay = useCallback(() => {
-    if (revealed >= strokes.length) {
+    if (revealed >= strokeTotal) {
       setRevealed(0);
       setTimeout(() => setPlaying(true), 50);
     } else {
       setPlaying(p => !p);
     }
-  }, [revealed, strokes.length]);
+  }, [revealed, strokeTotal]);
 
   const handleNext = useCallback(() => {
     setPlaying(false);
-    setRevealed(r => Math.min(r + 1, strokes.length));
-  }, [strokes.length]);
+    setRevealed(r => Math.min(r + 1, strokeTotal));
+  }, [strokeTotal]);
 
   const handleReset = useCallback(() => {
     setPlaying(false);
     setRevealed(0);
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-52 text-muted-foreground text-sm">
-        {t.loading}
-      </div>
-    );
-  }
+  if (loading) return <div role="status" aria-label={t.loading} className="pg-skeleton w-full max-w-[280px] aspect-[5/6] mx-auto" />;
 
-  if (notFound) {
-    return (
-      <div className="flex items-center justify-center h-52 text-muted-foreground text-sm text-center px-4">
-        {t.notFound}
-      </div>
-    );
-  }
+  if (strokeTotal === 0) return <p className="py-8 text-center text-(--color-text-secondary)">{t.notFound}</p>;
 
-  const allDone = revealed >= strokes.length;
+  const allDone = revealed >= strokeTotal;
 
   return (
-    <div className="flex flex-col items-center gap-3 w-full">
-      <div className="rounded-2xl bg-muted/20 border border-border p-2">
-        <svg
-          viewBox="0 0 109 109"
-          width={192}
-          height={192}
-          xmlns="http://www.w3.org/2000/svg"
-          style={{ display: 'block' }}
-        >
-          {strokes.map((d, i) => (
-            <StrokePath
-              key={i}
-              d={d}
-              state={i < revealed ? (i === revealed - 1 ? 'active' : 'done') : 'future'}
-              duration={STROKE_DURATION}
-            />
-          ))}
+    <div className="nb-canvas" style={{ '--side': glyphs.length > 1 ? '380px' : '280px' } as CSSProperties}>
+      <div className="nb-paper">
+        <svg viewBox={`0 0 ${109 * glyphs.length} 109`} aria-hidden="true">
+          {glyphs.map((strokes, g) => {
+            const before = glyphs.slice(0, g).flat().length;
+            return (
+              <g key={g} transform={`translate(${109 * g} 0)`}>
+                <path className="nb-cross" d="M54.5 3V106M3 54.5H106" />
+                {g > 0 && <path className="nb-divide" d="M0 0V109" />}
+                {strokes.map((d, i) => {
+                  const position = before + i;
+                  return (
+                    <StrokePath
+                      key={i}
+                      d={d}
+                      state={position < revealed ? (position === revealed - 1 ? 'active' : 'done') : 'future'}
+                      duration={STROKE_DURATION}
+                    />
+                  );
+                })}
+              </g>
+            );
+          })}
         </svg>
       </div>
 
-      <p className="text-xs text-muted-foreground">
-        {revealed === 0
-          ? t.strokeCount(strokes.length)
-          : allDone
-          ? t.complete
-          : t.strokeProgress(revealed, strokes.length)}
-      </p>
-
-      <div className="flex items-center gap-2">
-        <button
-          onClick={handleReset}
-          type="button"
-          className="pg-btn pg-btn-small size-11 p-0"
-          title={t.restart}
-          aria-label={t.restart}
-        >
-          <MaterialIcon name="skip_previous" size={20} />
-        </button>
-        <button
-          onClick={handlePlay}
-          type="button"
-          className="pg-btn pg-btn-sky pg-btn-small"
-        >
-          {playing ? <MaterialIcon name="pause" filled size={20} /> : <MaterialIcon name="play_arrow" filled size={20} />}
+      <div className="nb-tray" data-plain>
+        <button onClick={handlePlay} type="button">
+          <MaterialIcon name={playing ? 'pause' : 'play_arrow'} filled size={22} />
           {playing ? t.pause : allDone ? t.replay : revealed === 0 ? t.play : t.resume}
         </button>
-        <button
-          onClick={handleNext}
-          disabled={allDone}
-          type="button"
-          className="pg-btn pg-btn-small size-11 p-0"
-          title={t.nextStroke}
-          aria-label={t.nextStroke}
-        >
-          <MaterialIcon name="chevron_right" size={20} />
+        <button onClick={handleReset} type="button" title={t.restart} aria-label={t.restart}>
+          <MaterialIcon name="skip_previous" size={22} />
         </button>
+        <button onClick={handleNext} disabled={allDone} type="button" title={t.nextStroke} aria-label={t.nextStroke}>
+          <MaterialIcon name="chevron_right" size={22} />
+        </button>
+        <span>{revealed === 0 ? t.strokeCount(strokeTotal) : allDone ? t.complete : t.strokeProgress(revealed, strokeTotal)}</span>
       </div>
     </div>
   );

@@ -17,22 +17,50 @@ export const path = {
     continue: 'Continuar',
     start: 'Começar',
     allDone: 'Você concluiu todos os passos disponíveis. Continue revisando nas ferramentas de cada nível.',
+    /** Over the list of every step, by level. */
+    index: 'Todos os passos',
     levelProgress: (done: number, total: number) => `${done} de ${total} passos`,
     toolsHeading: 'Ferramentas deste nível',
-    /** Over the next step's circle on the path. */
-    startHere: 'Comece aqui',
-    progressTitle: 'Sua trilha',
+    again: 'Rever',
     stepsDone: 'passos feitos',
-    levelsDone: 'níveis completos',
-    /** The eyebrow of a level's banner: "Nível N5". */
+    /** Names the bar with the seven places of the journey, one per level. */
+    places: 'Lugares da viagem',
+    youAreHere: 'Você está aqui',
+    /** At the gate that ends a level. */
+    placeDone: (level: string) => `${level}: completo!`,
+    placeLeft: (steps: number) => (steps === 1 ? 'Falta 1 passo para a chegada' : `Faltam ${steps} passos para a chegada`),
+    /** Before a level's title, for a screen reader: "Nível N5". */
     levelLabel: (badge: string) => `Nível ${badge}`,
     lessonLanguageNote: '',
+  },
+  /** The page of a level: a place of the journey. */
+  level: {
+    /** Each says what its level teaches: the lists of words and the mock exams have pages of their own. */
+    seoTitle: {
+      'nivel-0': 'Hiragana e katakana do zero: 23 passos',
+      'nivel-1': 'Primeiras frases em japonês: 17 lições',
+      n5: 'Gramática do JLPT N5: 25 lições em ordem',
+      n4: 'Gramática do JLPT N4: 21 lições em ordem',
+      n3: 'Gramática do JLPT N3: 16 lições em ordem',
+      n2: 'Gramática do JLPT N2: 16 lições em ordem',
+      n1: 'Gramática do JLPT N1: 19 lições em ordem',
+    },
+    notFoundTitle: 'Nível não encontrado',
+    map: 'Mapa da trilha',
+    /** Names the links to the places before and after. */
+    others: 'Outros lugares',
+    next: 'Próximo lugar',
+    previous: 'Lugar anterior',
+    /** On the sign at the end of the last level, over the map of the whole path. */
+    fromTheTop: 'Daqui de cima se vê a viagem inteira',
   },
   status: {
     done: 'Feito',
     next: 'Próximo',
     todo: 'A fazer',
     testedOut: 'Já sabia',
+    /** A step that entered the path behind the learner. */
+    added: 'Aula nova',
     kanaProgress: (mastered: number, total: number) => `${mastered}/${total} kana dominados`,
     bestScore: (score: number) => `Melhor nota: ${score}%`,
   },
@@ -43,7 +71,8 @@ export const path = {
   step: {
     notFoundTitle: 'Passo não encontrado',
     notFoundText: 'Este passo não existe ou mudou de lugar.',
-    seoTitle: (title: string) => `${title} — Trilha`,
+    /** A short title does not say what it is; a long one has no room for more (Google shows about 60 characters). */
+    seoTitle: (title: string) => (title.length <= 26 ? `${title} — aula de japonês` : title),
     characters: 'Os kana deste passo',
     strokes: 'Ordem dos traços',
     strokesOf: (character: string) => `Ordem dos traços de ${character}`,
@@ -63,8 +92,45 @@ export const path = {
     doneTitle: 'Passo concluído!',
     doneText: 'Muito bem. Siga para o próximo passo quando quiser, e volte a este quando precisar relembrar.',
     nextStep: 'Próximo passo',
+    previousStep: 'Passo anterior',
+    /** Names the links to the steps before and after. */
+    turnPage: 'Outros passos',
     backToPath: 'Ver a trilha',
     furtherReading: 'Para ir além',
+    /** The written version of a video lesson. */
+    transcript: 'Ler a transcrição (de fãs)',
+    report: 'Achou um erro nesta aula?',
+    /** The subject of the message; `step` is "N5.4 (forma-nai)". */
+    reportSubject: (step: string) => `Erro na aula ${step}`,
+  },
+  lesson: {
+    part: (n: number, total: number) => `${n} de ${total}`,
+    /** The sentence drawn as a walk. */
+    walkHint: 'Toque numa placa.',
+    walk: 'Andar pela frase',
+    arrival: 'chegada',
+    hidden: 'escondida',
+    mistake: 'Brasileiro costuma errar',
+    right: 'Isso!',
+    tryAgain: 'Quase. Tente outra.',
+    clock: (time: string) => `Relógio marcando ${time}`,
+  },
+  /** Pingo's letter: questions about lessons passed days ago. */
+  letter: {
+    seoTitle: 'Você ainda lembra?',
+    seoDescription: 'Até três perguntas por dia sobre as aulas que você já fez na trilha de japonês.',
+    title: 'Você ainda lembra?',
+    lead: 'Perguntas de aulas que você já fez.',
+    from: 'Da aula:',
+    seeLesson: 'Rever esta aula',
+    result: (right: number, total: number) => `${right} de ${total} na memória`,
+    /** Over the list of the lessons and their days. */
+    backOn: 'Quando cada uma volta:',
+    inDays: (days: number) => (days === 1 ? 'amanhã' : `em ${days} dias`),
+    kept: 'Suas aulas continuam feitas, com a mesma nota.',
+    nothing: 'Nada para rever agora',
+    nothingText: 'Quando uma aula voltar, a cartinha aparece no seu início.',
+    home: 'Voltar ao início',
   },
   quiz: {
     heading: 'Teste rápido',
@@ -75,6 +141,10 @@ export const path = {
     pick: 'Escolha a resposta',
     /** Over the explanation shown once the question is answered. */
     explanation: 'Explicação',
+    sentence: 'Sua frase',
+    pieces: 'Peças',
+    check: 'Conferir',
+    buildHint: 'Toque nas peças na ordem. Toque de novo para tirar.',
     next: 'Próxima',
     finish: 'Ver resultado',
     answerWas: 'Resposta certa:',
