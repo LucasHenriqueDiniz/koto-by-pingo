@@ -8,7 +8,7 @@
 
 import { mkdirSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { PACKAGE, adb, byTestId, check, click, consoleErrors, install, onTop, open as openApp, screenshot as shoot, until } from './android-device.mjs';
+import { PACKAGE, adb, byTestId, check, click, consoleErrors, consoleMessages, goOffline, install, onTop, open as openApp, screenshot as shoot, until } from './android-device.mjs';
 
 const [apk, outDir] = process.argv.slice(2);
 if (!apk || !outDir) throw new Error('usage: node scripts/android-smoke.mjs <apk> <outDir>');
@@ -21,13 +21,16 @@ const attempts = page => page(`(JSON.parse(localStorage.getItem('koto:kana_progr
 
 const activity = install(apk);
 adb('shell', 'pm', 'clear', PACKAGE);
-adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable');
-await until('the device to go offline', () => adb('shell', 'dumpsys', 'connectivity').includes('Active default network: none'));
+await goOffline();
 
 let page = await open();
 check('a cold start with no network opens the study home', (await page('location.pathname')) === '/', await page('navigator.userAgent'));
 // Not navigator.onLine: without the ACCESS_NETWORK_STATE permission a WebView always says it is online.
 check('the app cannot reach the network', await page(`fetch('https://cdn.jsdelivr.net/', { mode: 'no-cors' }).then(() => false, () => true)`));
+// Google's consent form opens over any screen once its answer arrives, and then it takes the back
+// button. With no network the app gives up on it, and says so: from here on it cannot open.
+await until('the app to give up on ads for this run', () => consoleMessages.some(text => text.includes('ads stay off this run')), 120);
+check('with no network the app runs without ads, and no consent form is on its way', true);
 check('nothing links to the sign-in', (await page(`document.querySelectorAll('a[href="/entrar"]').length`)) === 0);
 for (const font of ['Zen Kaku Gothic New', 'Klee Kana', 'Klee One', 'Material Symbols Outlined']) {
   const faces = await page(`document.fonts.load("24px '${font}'", 'あa字').then(faces => faces.filter(f => f.status === 'loaded').length)`);
