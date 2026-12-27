@@ -118,25 +118,88 @@ localStorage, and goes to the new account on the next sign-in.
 The key is set on the Pages project, never in a file. The Worker needs nothing
 from Clerk but public values (below).
 
-## The Android app's AdMob ids
+## The Android release
 
-The Android app (plan play-app) is not deployed from here: `.github/workflows/android.yml` builds a
-debug APK on every pull request, and the Play release job comes with slice 8. Every build but that
-release serves Google's **test** ads, and must: a real ad in a test build is invalid traffic, the
-quickest way to get the AdMob account suspended.
+The Android app (plan play-app) does not go to Play from here. `.github/workflows/android.yml` builds a debug APK on
+every pull request; `.github/workflows/android-release.yml`, started by hand, builds the signed bundle (AAB) that the
+owner uploads in the Play Console. It checks the bundle first (`artifacts/koto/scripts/check-aab/`): package, version
+code, target SDK, key, permissions, pages of 16 KB, and that the ads are the ones asked for.
 
-The release job will take two Actions secrets, both from the AdMob app the owner creates:
+| `ads` | for | what is in it |
+| --- | --- | --- |
+| `test` (default) | the internal and the closed test | only Google's test ads. Strangers tap everything there, and a stranger's tap on a real ad is invalid traffic |
+| `real` | production, and nothing else | the owner's AdMob app and banner |
+
+A bundle with test ads is never promoted to production: build another one with `real`. The version code is the number of
+the run, so it rises on its own, and a run that failed only skips a number. **Never rename or recreate the workflow
+file:** its run number would go back to 1, and Play refuses a number it has seen.
+
+### What only the owner can do, once
+
+1. **Make the upload key**, on his own computer. The password is asked for twice and never typed in a command. For the
+   name and the other questions any answer does, since nobody sees it; the last one wants `yes` (or `sim`).
+
+   ```bash
+   mkdir -p ~/pingo-chaves && chmod 700 ~/pingo-chaves
+   keytool -genkeypair -v -storetype PKCS12 -keystore ~/pingo-chaves/pingo-japones-upload.keystore \
+     -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+   The alias has to be `upload`. Keep the file and the password in two safe places (a password manager and a copy off
+   this computer). If the key is lost, the app is not: with Play App Signing, which every new app uses, Google holds the
+   key that signs what people install, and the owner asks for a new upload key in the Console, which takes some days.
+2. **Store the two secrets.** The second command asks for the password; nothing is left in the shell's history.
+
+   ```bash
+   base64 < ~/pingo-chaves/pingo-japones-upload.keystore | gh secret set UPLOAD_KEYSTORE_BASE64 -R LucasHenriqueDiniz/koto-by-pingo
+   gh secret set UPLOAD_KEYSTORE_PASSWORD -R LucasHenriqueDiniz/koto-by-pingo
+   ```
+
+3. **Only before production:** create the app and a banner in the AdMob console, and store the two ids. The app's has a `~` in it, the
+   banner's a `/`; each command asks for its own.
+
+   ```bash
+   gh secret set ADMOB_APP_ID -R LucasHenriqueDiniz/koto-by-pingo
+   gh secret set VITE_ADMOB_BANNER_UNIT -R LucasHenriqueDiniz/koto-by-pingo
+   ```
+
+### Each release
+
+```bash
+gh workflow run android-release.yml -R LucasHenriqueDiniz/koto-by-pingo -f ads=test -f key=upload
+```
+
+It takes about ten minutes. When the run is green in the Actions tab, download the bundle of the newest one:
+
+```bash
+RUN=$(gh run list -R LucasHenriqueDiniz/koto-by-pingo --workflow android-release.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+gh run download "$RUN" -R LucasHenriqueDiniz/koto-by-pingo --dir ~/Downloads/pingo-japones-$RUN
+```
+
+To build again, start a new run: "Re-run" keeps the version code, so the job refuses it. The bundle stays 14 days, and
+one with the real ads a single day: the repository is public, so anyone signed in to GitHub can download it. The summary of the run has the SHA-256 of the key: from the second upload on, it has to be
+the same as in the Console (**App integrity → Upload key certificate**).
+
+`-f key=throwaway` needs no secret: it signs with a key made in the run and lost with it, to test the job itself. Its
+file is named `NOT-FOR-PLAY`, and it never takes the real ads. Do not upload it: the first upload decides which key Play
+takes from then on.
+
+**Secrets and a public repository.** The job runs only by hand, which takes write access. The keystore reaches one step
+and is erased at its end, the password never goes on a command line, and the third-party actions are pinned by commit.
+Without a key, Gradle refuses to build a release; it never falls back to the debug key.
+
+### The AdMob ids
 
 | variable | read by | value | without it |
 | --- | --- | --- | --- |
 | `ADMOB_APP_ID` | `android/app/build.gradle`, into the manifest | `ca-app-pub-…~…` | Google's test app |
 | `VITE_ADMOB_BANNER_UNIT` | `src/main.android.tsx`, inlined by Vite | `ca-app-pub-…/…` | Google's test banner |
 
-Both are checked for the right shape; anything else falls back to the test id. A debug build takes
-the test app id whatever is set. Neither is a secret in the strict sense (both end up in the APK),
-but they stay out of the repo so that no other build can pick them up. The banner id has to be set
-for `build:android`, the app id for Gradle; a build with only one of them fails to show ads, since
-a unit only serves its own app.
+Every build but a production one serves Google's **test** ads, and must: a real ad in a test build is invalid traffic,
+the quickest way to get the AdMob account suspended. Both ids are checked for the right shape; anything else falls back
+to the test id. A debug build takes the test app id whatever is set. Neither is a secret in the strict sense (both end
+up in the APK), but they stay out of the repo so that no other build can pick them up. A build with only one of them
+fails to show ads, since a unit only serves its own app; the check of the bundle fails it.
 
 `VITE_ADMOB_TEST_DEVICE_IDS` (hashed ids, comma-separated) is for a test build on a real phone:
 UMP's EEA simulation, which shows the consent form, only applies to a registered test device. An

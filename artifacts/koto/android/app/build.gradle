@@ -11,6 +11,11 @@ def admobTestAppId = 'ca-app-pub-3940256099942544~3347511713'
 def admobAppId = System.getenv('ADMOB_APP_ID') ?: ''
 if (!(admobAppId ==~ /ca-app-pub-\d+~\d+/)) admobAppId = admobTestAppId
 
+// The owner's upload key, only in the release job (.github/workflows/android-release.yml, docs/deploy.md): the path of
+// the keystore and its password, which is the key's too. Never the debug key: the checks at the end of this file.
+def uploadKeystore = System.getenv('UPLOAD_KEYSTORE_FILE') ?: ''
+def uploadPassword = System.getenv('UPLOAD_KEYSTORE_PASSWORD') ?: ''
+
 android {
     // The package of the Java code here: the same name as appId in capacitor.config.ts (decision D13).
     namespace = "com.pingo.japones"
@@ -19,7 +24,8 @@ android {
         applicationId capacitorConfig.appId
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
+        // Play refuses a number it has seen: the release job passes the number of its run.
+        versionCode((System.getenv('VERSION_CODE') ?: '1').toInteger())
         versionName "1.0"
         manifestPlaceholders = [admobAppId: admobAppId]
         aaptOptions {
@@ -38,6 +44,14 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            if (uploadKeystore) {
+                storeFile file(uploadKeystore)
+                storePassword uploadPassword
+                keyAlias 'upload'
+                keyPassword uploadPassword
+            }
+        }
     }
     buildTypes {
         debug {
@@ -47,6 +61,7 @@ android {
             manifestPlaceholders = [admobAppId: admobTestAppId]
         }
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
@@ -69,3 +84,11 @@ dependencies {
 }
 
 apply from: 'capacitor.build.gradle'
+
+// A release with no key fails here, with the reason, instead of coming out unsigned.
+gradle.taskGraph.whenReady { graph ->
+    def release = graph.allTasks.any { it.project == project && it.name ==~ /(bundle|package|sign|assemble)Release(Bundle)?/ }
+    if (release && !(uploadKeystore && uploadPassword)) {
+        throw new GradleException('A release needs UPLOAD_KEYSTORE_FILE and UPLOAD_KEYSTORE_PASSWORD (docs/deploy.md). It is never signed with the debug key.')
+    }
+}

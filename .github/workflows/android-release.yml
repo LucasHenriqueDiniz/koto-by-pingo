@@ -1,0 +1,171 @@
+name: Android release
+
+# Builds the signed bundle (AAB) for Play and checks it. Started by hand from the Actions tab, or with
+# `gh workflow run`; never by a push or a pull request, because it reads the upload key. It uploads nothing to Play:
+# download the artifact of the run and send it in the Play Console. The steps and the secrets: docs/deploy.md.
+
+run-name: "Android release: ${{ inputs.ads }} ads, ${{ inputs.key }} key"
+
+on:
+  workflow_dispatch:
+    inputs:
+      ads:
+        description: "test: for the internal and closed tests. real: for production only"
+        type: choice
+        options: [test, real]
+        default: test
+      key:
+        description: "upload: the owner's key. throwaway: a key made in this run, to test the job; Play refuses the file"
+        type: choice
+        options: [upload, throwaway]
+        default: upload
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    # Named on purpose: only then does Actions add `pipefail`.
+    shell: bash
+
+jobs:
+  aab:
+    name: Signed AAB
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ADS: ${{ inputs.ads }}
+      KEY: ${{ inputs.key }}
+      VERSION_CODE: ${{ github.run_number }}
+      KEYSTORE: ${{ github.workspace }}/../upload.keystore
+      ANDROID_AVD_HOME: /home/runner/.android/avd
+    steps:
+      # By commit, not by tag: this job holds the key that signs the app as its owner.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      # No cache on purpose, here and in Java: a cache can be written by the run of a pull request.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # Before the long part: what is missing is said at once.
+      - name: Check what the run was given
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ inputs.key == 'upload' && secrets.UPLOAD_KEYSTORE_BASE64 || '' }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ inputs.key == 'upload' && secrets.UPLOAD_KEYSTORE_PASSWORD || '' }}
+          ADMOB_APP_ID: ${{ inputs.ads == 'real' && secrets.ADMOB_APP_ID || '' }}
+          VITE_ADMOB_BANNER_UNIT: ${{ inputs.ads == 'real' && secrets.VITE_ADMOB_BANNER_UNIT || '' }}
+        run: |
+          if [ "$GITHUB_RUN_ATTEMPT" != 1 ]; then
+            echo "::error::A run started again keeps its version code, and Play refuses one it has seen. Start a new run."
+            exit 1
+          fi
+          if [ "$KEY" = throwaway ] && [ "$ADS" = real ]; then
+            echo "::error::Real ads never go into a build that is not for Play. Use the test ads with the throwaway key."
+            exit 1
+          fi
+          if [ "$KEY" = upload ] && { [ -z "$UPLOAD_KEYSTORE_BASE64" ] || [ -z "$UPLOAD_KEYSTORE_PASSWORD" ]; }; then
+            echo "::error::The secrets UPLOAD_KEYSTORE_BASE64 and UPLOAD_KEYSTORE_PASSWORD are missing. docs/deploy.md has the commands, under \"The Android release\"."
+            exit 1
+          fi
+          if [ "$ADS" = real ]; then node artifacts/koto/scripts/check-aab/check-aab.mjs --ads real; fi
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @workspace/koto run test
+
+      - name: Build the app
+        env:
+          VITE_ADMOB_BANNER_UNIT: ${{ inputs.ads == 'real' && secrets.VITE_ADMOB_BANNER_UNIT || '' }}
+        run: pnpm --filter @workspace/koto run build:android
+
+      - name: Build and sign the bundle
+        working-directory: artifacts/koto/android
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ inputs.key == 'upload' && secrets.UPLOAD_KEYSTORE_BASE64 || '' }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ inputs.key == 'upload' && secrets.UPLOAD_KEYSTORE_PASSWORD || '' }}
+          ADMOB_APP_ID: ${{ inputs.ads == 'real' && secrets.ADMOB_APP_ID || '' }}
+        run: |
+          trap 'rm -f "$KEYSTORE"' EXIT
+          umask 077
+          if [ "$KEY" = throwaway ]; then
+            UPLOAD_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+            echo "::add-mask::$UPLOAD_KEYSTORE_PASSWORD"
+            export UPLOAD_KEYSTORE_PASSWORD
+            keytool -genkeypair -keystore "$KEYSTORE" -storetype PKCS12 -storepass:env UPLOAD_KEYSTORE_PASSWORD \
+              -alias upload -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Throwaway key of one run'
+          else
+            base64 -d <<< "$UPLOAD_KEYSTORE_BASE64" > "$KEYSTORE"
+          fi
+          unset UPLOAD_KEYSTORE_BASE64
+          certificate="$(keytool -list -v -keystore "$KEYSTORE" -storepass:env UPLOAD_KEYSTORE_PASSWORD -alias upload | sed -n 's/^.*SHA256: //p' | head -n 1)"
+          test -n "$certificate"
+          UPLOAD_KEYSTORE_FILE="$KEYSTORE" ./gradlew bundleRelease --no-daemon
+          echo "CERTIFICATE=$certificate" >> "$GITHUB_ENV"
+          name="pingo-japones-$VERSION_CODE-$ADS-ads"
+          if [ "$KEY" = throwaway ]; then name="$name-NOT-FOR-PLAY"; fi
+          echo "AAB=$name.aab" >> "$GITHUB_ENV"
+          mv app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/$name.aab"
+
+      - name: Check the bundle
+        env:
+          ADMOB_APP_ID: ${{ inputs.ads == 'real' && secrets.ADMOB_APP_ID || '' }}
+          VITE_ADMOB_BANNER_UNIT: ${{ inputs.ads == 'real' && secrets.VITE_ADMOB_BANNER_UNIT || '' }}
+        run: |
+          node artifacts/koto/scripts/check-aab/check-aab.mjs --ads "$ADS" --version-code "$VERSION_CODE" --certificate "$CERTIFICATE" "$AAB" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$KEY" = throwaway ]; then
+            echo "Signed with a THROWAWAY key. Not for Play." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Upload key (SHA-256): $CERTIFICATE" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # What a phone gets from Play is made from the bundle, and only a release build is made this way: it has to open.
+      # Never with the real ads.
+      - name: Open the app of the bundle on an emulator
+        if: ${{ inputs.ads != 'real' }}
+        timeout-minutes: 15
+        run: |
+          curl -sSfLo "$RUNNER_TEMP/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $RUNNER_TEMP/bundletool.jar" | sha256sum -c -
+          java -jar "$RUNNER_TEMP/bundletool.jar" build-apks --mode=universal --bundle="$AAB" --output="$RUNNER_TEMP/app.apks" \
+            --ks=artifacts/koto/android/app/debug.keystore --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android
+          unzip -p "$RUNNER_TEMP/app.apks" universal.apk > "$RUNNER_TEMP/universal.apk"
+
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          image='system-images;android-36;google_apis;x86_64'
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          mkdir -p "$ANDROID_AVD_HOME" "$RUNNER_TEMP/screens"
+          "$sdk/sdkmanager" --install emulator "$image" > /dev/null
+          echo no | "$sdk/avdmanager" create avd --name koto --package "$image" --device pixel_6
+          nohup "$ANDROID_HOME/emulator/emulator" -avd koto -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          node artifacts/koto/scripts/android-release-smoke.mjs "$RUNNER_TEMP/universal.apk" "$RUNNER_TEMP/screens"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.AAB }}
+          path: ${{ env.AAB }}
+          if-no-files-found: error
+          # Anyone signed in to GitHub can download it: the one with the real ads does not stay.
+          retention-days: ${{ (inputs.key == 'throwaway' || inputs.ads == 'real') && 1 || 14 }}
+          compression-level: 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: release-screens
+          path: ${{ runner.temp }}/screens
+          if-no-files-found: ignore
+          retention-days: 14
