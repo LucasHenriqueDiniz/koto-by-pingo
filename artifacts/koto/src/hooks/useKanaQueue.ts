@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { shuffle } from '../utils/scoring';
 import { saveSession } from '../services/progress/progress.local';
+import { useQuestionInView } from './useTopOf';
 import type { StudySessionRecord } from '../services/progress/progress.types';
 
 function newSession() {
@@ -21,6 +22,7 @@ export function useKanaQueue<T>(items: T[], module: StudySessionRecord['module']
   const sessionRef = useRef(newSession());
 
   const current = queue[currentIndex % queue.length];
+  useQuestionInView(currentIndex);
 
   const reset = useCallback((newItems: T[]) => {
     setQueue(shuffle([...newItems]));

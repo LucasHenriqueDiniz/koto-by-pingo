@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo } from 'react';
+import { useQuestionInView } from '../../../hooks/useTopOf';
 import type { KanaItem } from '../../../types/kana';
 import { pickDistinct } from '../../../utils/rounds';
 import { shuffle } from '../../../utils/scoring';
@@ -36,6 +37,7 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
   const [correct, setCorrect] = useState(0);
   const [total, setTotal] = useState(0);
   const [batchDone, setBatchDone] = useState(false);
+  useQuestionInView(batchDone ? 'done' : 'board');
   const [matchColor, setMatchColor] = useState<Record<string, string>>({});
   const t = useStrings().kana.matching;
 

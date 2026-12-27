@@ -73,7 +73,8 @@ function BlockRun({
 
   const choices = (legend: string, compact = false) => (
     <ChoiceList
-      key={question.id}
+      // Not the statement's key: they are siblings, and with the same one React leaves old questions on the page.
+      key={`options-${question.id}`}
       legend={legend}
       choices={question.options.map((option, i) => ({
         id: String(i),

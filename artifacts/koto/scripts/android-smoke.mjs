@@ -9,6 +9,7 @@
 import { mkdirSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { PACKAGE, adb, byTestId, check, click, consoleErrors, consoleMessages, goOffline, install, onTop, open as openApp, screenshot as shoot, until } from './android-device.mjs';
+import { PLACEMENT_QUESTION, placementAnswers, rightOption } from './placement-answers.mjs';
 
 const [apk, outDir] = process.argv.slice(2);
 if (!apk || !outDir) throw new Error('usage: node scripts/android-smoke.mjs <apk> <outDir>');
@@ -212,6 +213,35 @@ try {
     screenshot(`12-placement-${what}`);
     check(`the kana of the ${what} question is on the screen`, asked.from > 0 && asked.top >= asked.bar && asked.bottom <= asked.height, JSON.stringify(asked));
   }
+
+  // The whole test, answered right: one question at a time on the page, each at its top. From a clean start.
+  await page(`history.pushState(null, '', '/trilha')`);
+  await until('the path', () => page(`${byTestId('placement-dont-know')} === null`));
+  await page(`history.pushState(null, '', '/trilha/nivelamento')`);
+  await until('the placement test', () => page(`${byTestId('placement-start')} !== null`));
+  await click(page, 'placement-start');
+  const answers = placementAnswers('pt-BR');
+  let asked = 0;
+  let blocks = 1;
+  for (;;) {
+    await sleep(150);
+    if (await page(`${byTestId('placement-result')} !== null`)) break;
+    if (await page(`${byTestId('placement-continue')} !== null`)) {
+      blocks += 1;
+      await click(page, 'placement-continue');
+      continue;
+    }
+    const question = await until('a question', async () => JSON.parse(await page(`JSON.stringify(${PLACEMENT_QUESTION})`)));
+    const pick = rightOption(answers, question);
+    if (question.questions !== 1 || question.options.length > 4 || !question.inView || pick < 0) {
+      screenshot('failure-placement');
+      check(`question ${asked + 1} of the placement test, in block ${blocks}, is alone and on the screen`, false, JSON.stringify(question));
+    }
+    asked += 1;
+    if (blocks === 2 && asked === 12) screenshot('13-placement-block-2');
+    await page(`scrollTo(0, 200); ${byTestId(`placement-option-${pick}`)}.click()`);
+  }
+  check('the whole placement test asks one question at a time, each on the screen', blocks === 7 && asked > 40, `(${asked} questions in ${blocks} blocks)`);
 } finally {
   adb('shell', 'wm', 'size', 'reset');
   adb('shell', 'wm', 'density', 'reset');

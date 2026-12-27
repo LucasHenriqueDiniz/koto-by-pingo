@@ -24,6 +24,7 @@ import { useActiveSession } from '../../contexts/ActiveSessionContext';
 import { useStrings } from '../../contexts/LocaleContext';
 import { getSettings, updateSettings, type AgeGroup } from '../../services/settings/settings.local';
 import type { Ads, AdSlotProps } from '../../ports/ads';
+import { createBanner } from './banner';
 import { createTurn } from './turn';
 
 /**
@@ -82,8 +83,6 @@ const BANNER_BOTTOM_DP = 76;
 const PHONE_LAYOUT = '(max-width: 1023.98px)';
 /** A strip with nothing tappable between the page and the ad, as in Pingo ENEM and the QI app. */
 const GAP_DP = 24;
-/** The anchored adaptive banner is 50 to 90 dp tall depending on the width; 60 on a common phone. */
-const MIN_BANNER_DP = 60;
 
 /** What Radix puts on the body while a dialog or a menu holds the page still (react-remove-scroll). */
 const MODAL_ATTRIBUTE = 'data-scroll-locked';
@@ -149,10 +148,6 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
 
   /** How many `<AdSlot>`s on the screen want the banner. */
   let claims = 0;
-  /** The options of the banner the plugin holds, shown or hidden; null before the first. */
-  let loadedKey: string | null = null;
-  let visible = false;
-  let bannerHeight = MIN_BANNER_DP;
   let initialised = false;
 
   const phoneLayout = window.matchMedia(PHONE_LAYOUT);
@@ -183,38 +178,14 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
     }
   }
 
-  async function hideBanner() {
-    if (!visible) return;
-    await AdMob.hideBanner();
-    visible = false;
-  }
-
-  async function syncBanner() {
-    // Held while the age question is open: the banner would sit over the dialog.
-    if (!(state.ready && claims > 0 && getSettings().adsAgeAsked)) {
-      await hideBanner();
-      setBand(null);
-      return;
-    }
-    // The band stays, so the page under the dialog does not move.
-    if (isCovered()) {
-      await hideBanner();
-      return;
-    }
-    // The space first, at the height the ad will have, so the page does not jump when it arrives.
-    const { height } = await AdMob.getAdaptiveBannerSize();
-    bannerHeight = Math.max(MIN_BANNER_DP, height, bannerHeight);
-    setBand(bannerHeight);
-    const options = bannerOptions();
-    const key = JSON.stringify(options);
-    if (key !== loadedKey) {
-      await AdMob.showBanner(options);
-      loadedKey = key;
-    }
-    // showBanner on a hidden banner changes it but leaves it hidden.
-    if (!visible) await AdMob.resumeBanner();
-    visible = true;
-  }
+  const banner = createBanner(AdMob, setBand);
+  const syncBanner = () =>
+    banner.sync({
+      // Held while the age question is open: the banner would sit over the dialog.
+      wanted: state.ready && claims > 0 && getSettings().adsAgeAsked,
+      covered: isCovered(),
+      options: bannerOptions(),
+    });
 
   // One change at a time, in order. The timer gathers what one navigation does (the old page's slot
   // lets go, the new page's slot asks) into one change.
@@ -236,15 +207,15 @@ export function createAndroidAds({ bannerUnit, testing, testDeviceIds = [] }: An
     };
   }
 
-  void AdMob.addListener(BannerAdPluginEvents.SizeChanged, ({ height }) => {
-    if (!visible || height <= 0) return;
-    bannerHeight = Math.max(bannerHeight, height);
-    setBand(bannerHeight);
+  void AdMob.addListener(BannerAdPluginEvents.SizeChanged, ({ height }) => banner.resized(height));
+  void AdMob.addListener(BannerAdPluginEvents.Loaded, () => {
+    console.info('ad banner loaded');
+    banner.loaded();
   });
-  void AdMob.addListener(BannerAdPluginEvents.Loaded, () => console.info('ad banner loaded'));
-  void AdMob.addListener(BannerAdPluginEvents.FailedToLoad, ({ code, message }) =>
-    console.warn(`ad banner failed to load: ${code} ${message}`),
-  );
+  void AdMob.addListener(BannerAdPluginEvents.FailedToLoad, ({ code, message }) => {
+    console.warn(`ad banner failed to load: ${code} ${message}`);
+    banner.failed();
+  });
 
   async function applyConsent(info: AdmobConsentInfo) {
     // The plugin does not export the enum this value belongs to; its members are their own names.
