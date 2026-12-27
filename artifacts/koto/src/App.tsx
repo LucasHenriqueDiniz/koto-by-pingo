@@ -35,7 +35,7 @@ import { CreditsPage } from './pages/CreditsPage';
 import { LoginPage } from './pages/LoginPage';
 import { SettingsPage } from './pages/SettingsPage';
 import NotFound from '@/pages/not-found';
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, type ReactNode } from 'react';
 import { travel } from './components/scene/travel';
 import { applyTheme } from './services/settings/settings.local';
 import { ActiveSessionProvider } from './contexts/ActiveSessionContext';
@@ -126,9 +126,11 @@ function AppShellRoutes({ joined }: { joined: number }) {
 interface AppProps {
   /** The path to render on the server (build-time prerender); unset in the browser. */
   ssrPath?: string;
+  /** What the platform keeps beside the pages, inside the router and the session; it draws nothing on the site. */
+  children?: ReactNode;
 }
 
-function App({ ssrPath }: AppProps = {}) {
+function App({ ssrPath, children }: AppProps = {}) {
   useEffect(() => {
     applyTheme();
   }, []);
@@ -140,6 +142,7 @@ function App({ ssrPath }: AppProps = {}) {
         <ActiveSessionProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath} aroundNav={travel}>
             <Router />
+            {children}
           </WouterRouter>
           <Toaster />
         </ActiveSessionProvider>

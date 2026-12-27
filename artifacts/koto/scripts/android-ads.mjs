@@ -13,7 +13,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { PACKAGE, adb, byTestId, check, click, consoleMessages, goOnline, install, open, screenshot as shoot, until } from './android-device.mjs';
+import { PACKAGE, adb, byTestId, check, click, consoleMessages, goOffline, goOnline, install, open, screenshot as shoot, until } from './android-device.mjs';
 
 const [apk, outDir] = process.argv.slice(2);
 if (!apk || !outDir) throw new Error('usage: node scripts/android-ads.mjs <apk> <outDir>');
@@ -102,25 +102,66 @@ async function expect(page, route, wanted, what = route, prepare) {
 
 const activity = install(apk);
 adb('shell', 'pm', 'clear', PACKAGE);
-await goOnline();
 adb('logcat', '-c');
 
-let page = await open(activity);
+/**
+ * Starts the app with a drill already on the screen when it asks Google about consent, which is what
+ * a slow network does to a person who goes straight to a drill. It opens with no network, so that
+ * start gives up on ads; then the page loads again, online, at the drill's address.
+ */
+async function openInDrill() {
+  adb('shell', 'am', 'force-stop', PACKAGE);
+  await goOffline();
+  let seen = consoleMessages.length;
+  const drillPage = await open(activity);
+  await until('the app to give up on ads offline', () => consoleMessages.slice(seen).some(text => text.includes('ads stay off this run')), 120);
+  await goOnline();
+  seen = consoleMessages.length;
+  // The browser's own replaceState: the router does not hear it, so no session starts before the reload.
+  await drillPage(`History.prototype.replaceState.call(history, null, '', '/kana/treinar'); setTimeout(() => location.reload(), 100); true`);
+  await until('the consent answer to arrive during the drill', () => consoleMessages.slice(seen).some(text => text.includes('the consent form waits')), 90);
+  check('the drill is on the screen', (await drillPage(`location.pathname === '/kana/treinar' && document.querySelector('nav, main') !== null`)) === true);
+  return drillPage;
+}
 
-// The first start: the consent form, and no banner until it is answered.
-const button = await until('the consent form', consentButton, 60).catch(error => {
+/** The SDK writes this line for every ad it asks for; the last check of this script proves that it does. */
+const adsRequested = () => /test device/i.test(adb('logcat', '-d', '-v', 'brief', '-s', 'Ads:*'));
+
+const consentForm = () => until('the consent form', consentButton, 60).catch(error => {
   save('ads-consent-missing.xml', adb('exec-out', 'cat', '/data/local/tmp/ui.xml'));
   screenshot('0-no-consent-form');
   throw error;
 });
+
+// The answer arrives in the middle of a drill: no form over it, and no ad asked for.
+await openInDrill();
+await sleep(12_000);
+const { early } = await until('a look at the screen', () => ({ early: consentButton() }));
+screenshot('0-consent-waits');
+check('no consent form over a drill', !early);
+check('no ad is requested while the form waits', !adsRequested() && !nativeBanner().present);
+
+// Closed without leaving the drill: the next start asks.
+adb('shell', 'am', 'force-stop', PACKAGE);
+let page = await open(activity);
+await consentForm();
+check('closed during the drill, the app shows the form on the next start', true);
+
+// Again in a drill, and this time out of it: the form opens on the first screen outside.
+page = await openInDrill();
+await sleep(5000);
+check('no ad is requested while the form waits, the second time', !adsRequested() && !nativeBanner().present);
+await goTo(page, '/kana');
+const button = await consentForm();
+check('the form opens on the first screen outside the drill', (await page('location.pathname')) === '/kana');
 await sleep(1500);
 screenshot('1-consent-form');
-check('the first start shows the consent form', true, `("${button.text}" at ${button.x},${button.y})`);
-// The page goes on under the form: a screen that has a slot still shows no banner.
-await page(`history.pushState(null, '', '/kana')`);
+check('the consent form shows', true, `("${button.text}" at ${button.x},${button.y})`);
+// The page goes on under the form: this screen has a slot, and still shows no banner.
 await sleep(4000);
 const beforeConsent = await bannerState(page);
 check('no banner before consent, even on a screen with a slot', absent(beforeConsent), JSON.stringify(beforeConsent));
+check('no ad is requested before consent', !adsRequested());
 report.push(`| /kana, consent form open | no | ${beforeConsent.band ? 'yes' : 'no'} | ${beforeConsent.present ? 'present' : 'none'} | ${absent(beforeConsent) ? 'ok' : 'FAILED'} |`);
 shell('input', 'tap', String(button.x), String(button.y));
 await until('the consent form to close', () => !consentButton(), 30);

@@ -60,7 +60,9 @@ void CapacitorApp.addListener('backButton', ({ canGoBack }) => {
 createRoot(document.getElementById('root')!).render(
   <PlatformProvider platform={platform}>
     <LocaleProvider initialLocale={initialLocale} deviceLanguages={deviceLanguages}>
-      <App />
+      <App>
+        <ads.DrillWatch />
+      </App>
       <ads.AgeQuestion />
     </LocaleProvider>
   </PlatformProvider>,
