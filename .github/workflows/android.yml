@@ -96,7 +96,7 @@ jobs:
           "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 
       - name: Check the APK on it, with no network
-        timeout-minutes: 10
+        timeout-minutes: 15
         if: ${{ !inputs.store_shots }}
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"

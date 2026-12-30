@@ -22,12 +22,14 @@ const HELPERS = `
   };
   /** Goes to a page and waits for its own title: a lesson's text comes in a file of its own. */
   const visit = async path => {
+    if (location.pathname === path) return rest(50);
     const old = document.querySelector('h1');
+    const was = old?.textContent;
     history.pushState(null, '', path);
     for (let i = 0; i < 200; i++) {
       await rest(50);
       const title = document.querySelector('h1');
-      if (title && (title !== old || !old.isConnected || title.textContent !== window.lastTitle)) { window.lastTitle = title.textContent; await rest(30); return; }
+      if (title && (title !== old || title.textContent !== was)) return rest(30);
     }
     throw new Error('did not open: ' + path);
   };
@@ -42,13 +44,17 @@ const inPage = (page, body) => page(`(async () => { ${HELPERS} ${body} })()`);
 const PAGES = ['/', '/trilha', '/simulados', '/kana', '/vocabulario', '/vocabulario/treinar', '/progresso', '/configuracoes'];
 const LESSONS = PATH_LEVELS.flatMap(level => [`/trilha/${level.id}`, ...level.steps.map(step => `/trilha/${level.id}/${step.id}`)]);
 
-/** The words of the N2 list with the longest pieces in their meaning, all due today: the least room an answer gets. */
+/** Every word is the answer twice, so each short one also comes up two by two, where it has the least room. */
+const QUESTIONS = 2 * vocabulary.length;
+
+/** The words of the N2 list with the longest pieces in their meaning, all due today: the least room an answer gets.
+ *  As many as the questions, so that each one is asked. */
 const longest = ({ meaningPt }) => Math.max(...meaningPt.split(/[^\p{L}]+/u).map(word => word.length));
 const N2 = JSON.parse(readFileSync(new URL('../src/data/open/jlpt/n2/words.json', import.meta.url), 'utf8'));
 const DUE = Object.fromEntries(
   N2.filter(word => word.written.length <= 2)
     .sort((a, b) => longest(b) - longest(a))
-    .slice(0, 100)
+    .slice(0, QUESTIONS)
     .map(word => [`w:n2:${word.id}`, { box: 1, due: '2020-01-01', seen: 1, lapses: 0 }]),
 );
 
@@ -58,9 +64,6 @@ const DRILLS = {
   translation_quiz: `await go('/vocabulario/treinar'); (await first('[data-testid="vocab-mode-translation_quiz"]')).click();`,
   review: `localStorage.setItem('koto:review_cards', ${JSON.stringify(JSON.stringify(DUE))}); await go('/vocabulario/jlpt/n2/estudar'); (await first('[data-testid="study-review"]')).click();`,
 };
-/** Every word is the answer twice, so each short one also comes up two by two, where it has the least room. */
-const QUESTIONS = 2 * vocabulary.length;
-
 /** No word is cut on the pages, nor in the answers of the drills, before and after each one. */
 export async function checkWords(page, where) {
   const cut = [];
@@ -71,6 +74,8 @@ export async function checkWords(page, where) {
       const cut = [];
       for (const path of ${JSON.stringify(routes.slice(i, i + 20))}) {
         await visit(path);
+        // Behind a dialog the page is hidden from the check, and it would pass without having been looked at.
+        if (document.querySelector('[role="dialog"], [role="alertdialog"]')) cut.push(path + ' is behind a dialog');
         for (const word of ${CUT_WORDS}) cut.push(path + ' ' + word);
       }
       return cut;
