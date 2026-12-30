@@ -111,6 +111,7 @@ this file and `docs/claude/` are the whole standard; the absence of `.claude/rul
 
 ## Read on demand
 
+- [recurring-defects.md](docs/claude/recurring-defects.md): planning, writing or reviewing a change: what has already broken here twice, how to avoid it and the test that catches it
 - [stack-and-layout.md](docs/claude/stack-and-layout.md): choosing a library, or finding where something lives
 - [patterns.md](docs/claude/patterns.md): pages, guides, layout, progress functions, training modes, filters, hooks
 - [lesson-style.md](docs/claude/lesson-style.md): writing or changing a grammar lesson of the path
