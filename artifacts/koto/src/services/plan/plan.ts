@@ -1,7 +1,7 @@
 /**
  * Whether the signed-in account has "Amigo do Pingo", the one plan of every Pingo. It is sold and kept by
  * pingoestudos.com (the `concursos-app` repo); this site only asks, to say "Grátis" or the star in the account's menu.
- * Asked once per visit and account, when the menu first opens, and kept in memory.
+ * Asked once per visit and account, as soon as the account is known, and kept in memory.
  */
 
 export const PLAN_URL = 'https://api.pingoestudos.com/api/me/plan';

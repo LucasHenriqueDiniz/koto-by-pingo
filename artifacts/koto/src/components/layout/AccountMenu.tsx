@@ -103,8 +103,13 @@ export function AccountMenu({ guardNav }: { guardNav: (event: MouseEvent) => voi
     if (!open) return;
     const stop = watchMenu(document, wrapRef.current, buttonRef.current, () => setOpen(false));
     wrapRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
-    if (userId) void plan.read(userId, getToken).then(found => setAnswer({ userId, mark: found }));
     return stop;
+  }, [open]);
+
+  // Asked before the menu opens, so that it opens whole: an item that arrives later moves the others under the pointer.
+  // Opening it only asks again when there was no session yet the first time.
+  useEffect(() => {
+    if (userId) void plan.read(userId, getToken).then(found => setAnswer({ userId, mark: found }));
     // `getToken` is a new function on every drawing.
   }, [open, userId]);
 
