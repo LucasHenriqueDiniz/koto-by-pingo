@@ -1412,6 +1412,7 @@ html[data-ad-band] body::after {
     .nb-ask:not([data-long]) .pg-option:not([data-variant]) .pg-option-status { position: absolute; top: -9px; right: -7px; width: 26px; height: 26px; }
   }
   @media (max-width: 389px) {
+    [data-compact] > .pg-option { gap: 8px; padding-inline: 8px; }
     [data-compact] > .pg-option .pg-option-body { font-size: 20px !important; }
   }
 
