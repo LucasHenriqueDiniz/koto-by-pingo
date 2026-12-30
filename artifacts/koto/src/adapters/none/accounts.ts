@@ -13,9 +13,10 @@ export function createNoAccounts(): Accounts {
     useCurrentUser: () => ANONYMOUS_SESSION,
     useSessionState: () => 'out',
     useGetToken: () => async () => null,
+    useSignOut: () => () => {},
+    useManageAccount: () => () => {},
     SignedIn: Nothing,
     SignedOut: ({ children }) => children,
-    UserButton: Nothing,
     SignInForm: Nothing,
   };
 }

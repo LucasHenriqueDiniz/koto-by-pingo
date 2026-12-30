@@ -52,6 +52,7 @@ export const MATERIAL_ICONS = [
   'local_fire_department',
   'lock',
   'login',
+  'logout',
   'mail',
   'manage_accounts',
   'menu_book',

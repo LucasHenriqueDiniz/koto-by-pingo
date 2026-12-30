@@ -21,8 +21,10 @@ export interface Accounts {
   SignedIn: ComponentType<{ children: ReactNode }>;
   /** Renders its children only once it is known that nobody is signed in. */
   SignedOut: ComponentType<{ children: ReactNode }>;
-  /** The avatar that opens the account menu. */
-  UserButton: ComponentType;
+  /** Returns the function that ends the session. */
+  useSignOut(): () => void;
+  /** Returns the function that opens the screen where the account itself is changed. */
+  useManageAccount(): () => void;
   /** The sign-in form, for `/entrar`. */
   SignInForm: ComponentType;
 }

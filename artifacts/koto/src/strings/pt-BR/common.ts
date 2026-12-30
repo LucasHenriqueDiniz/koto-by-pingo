@@ -42,6 +42,19 @@ export const common = {
     logoLabel: (name: string) => `${name}: página inicial`,
     breadcrumbLabel: 'Você está aqui',
   },
+  /** The avatar in the bar and the menu it opens, as on the other Pingo sites. */
+  account: {
+    button: (email: string) => `Conta Pingo: ${email}`,
+    signedInAs: 'Conectado como',
+    free: 'Grátis',
+    friend: 'Amigo do Pingo',
+    premium: 'Premium',
+    premiumSoon: 'Amigo do Pingo, em breve',
+    premiumOnSale: 'Seja Amigo do Pingo',
+    progress: 'Seu progresso',
+    account: 'Minha conta',
+    signOut: 'Sair',
+  },
   bottomNav: {
     label: 'Navegação mobile',
     home: 'Início',

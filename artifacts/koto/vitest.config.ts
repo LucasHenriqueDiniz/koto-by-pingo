@@ -1,3 +1,4 @@
+import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vitest/config';
 
@@ -6,6 +7,8 @@ import { defineConfig } from 'vitest/config';
 process.env.TZ = 'America/Sao_Paulo';
 
 export default defineConfig({
+  // For the tests that draw a component: its JSX is read as the site's build reads it.
+  plugins: [react()],
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },

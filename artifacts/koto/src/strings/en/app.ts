@@ -174,6 +174,7 @@ export const app: typeof source = {
       title: 'Account and data',
       progressLink: 'View progress and reset data',
       manage: 'Manage account',
+      signOut: 'Sign out',
       signInToSync: 'Sign in to have your progress on other devices',
     },
     about: { title: 'About the app' },
