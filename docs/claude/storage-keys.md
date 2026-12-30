@@ -45,6 +45,12 @@ Writing progress:
 |-----|---------|
 | `app_settings` | `AppSettings`: theme, `voice` (who reads Japanese aloud: an id of `data/voices.ts`, or `'device'`; `null`, or an id no longer offered, is the first voice; read it through `services/voice/voiceChoice.ts`), `language` (`'auto' \| 'pt-BR' \| 'en'`), and the daily reminder: `dailyReminders` (on or off) and `dailyReminderTime` (`{ hour, minute }`, 19:00 until chosen). The default language is `'pt-BR'`, never `'auto'`: a crawler with an English device has to get the pt-BR page it indexes. The Android app has no crawler, and its default is `'auto'`. The reminder is only offered in the Android app, and what is saved here is the wish: the alarm itself lives in Android, so `resetAllProgress()` callers cancel it too (`hooks/useStudyProgress.ts`). Android only, too: `adsAgeGroup` (`'under-18' \| 'adult' \| null`), the answer to the one age question, which only picks whether ads are personalised, and `adsAgeAsked`, so the question is put once; and `levelAsked`, the same for the app's first question, whether the person knows some Japanese (`adapters/android/LevelQuestion.tsx`), which is never put to who has progress. An older browser may still hold `soundEffects`, `showRomajiEverywhere`, `dailyGoalMinutes` and `autoCollapseSidebarInTraining`: nothing ever read them, and their switches left on 2026-12-27 |
 
+**The account's ads** (`services/plan/plan.local.ts`)
+
+| Key | Content |
+|-----|---------|
+| `ad_free` | `{ until, account }`, an ISO 8601 date and the id of the account it belongs to: until then this browser asks for no ad, because the account signed in here has none. Read by the script before the AdSense tag in `index.html` too. Goes when the person signs out or changes account. Never written while `VITE_PINGO_ACCOUNT_API_URL` is not set (`docs/deploy.md`) |
+
 **UI preferences** (`useLocalStorage`)
 
 | Key | Content |
