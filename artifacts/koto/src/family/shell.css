@@ -31,6 +31,15 @@
   --shell-chip: #e8eef7;
   --shell-chip-text: #434c59;
   --shell-shade: rgba(15, 17, 21, 0.32);
+  /* The person's circle, red by day and by night. */
+  --shell-red: #e11d2a;
+  --shell-red-edge: #b0141f;
+  /* The plan's gold. */
+  --shell-gold: #ff9b21;
+  --shell-gold-edge: #d97706;
+  --shell-gold-wash: #fff1de;
+  --shell-gold-line: #ffcf94;
+  --shell-gold-ink: #a3530a;
 }
 
 /* A site with a dark theme marks it on <html>. */
@@ -51,6 +60,9 @@
   --shell-chip: #262c36;
   --shell-chip-text: #d5dbe4;
   --shell-shade: rgba(0, 0, 0, 0.6);
+  --shell-gold-wash: #33240f;
+  --shell-gold-line: #6b4a1c;
+  --shell-gold-ink: #ffc56b;
 }
 
 @media (min-width: 1024px) {
@@ -434,6 +446,225 @@
 .pg-enter:active {
   transform: translateY(4px);
   box-shadow: 0 0 0 var(--shell-line-2);
+}
+
+/* ---------- The account: the avatar and its menu ---------- */
+
+.pg-avatar {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--shell-red);
+  box-shadow: 0 3px 0 var(--shell-red-edge);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.pg-avatar[data-empty] {
+  background: var(--shell-line);
+  box-shadow: 0 3px 0 var(--shell-line-2);
+  animation: pg-avatar-wait 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pg-avatar-wait {
+  to {
+    opacity: 0.55;
+  }
+}
+
+/* The sign of who is "Amigo do Pingo". */
+.pg-friend-star {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  fill: #ffc91f;
+  stroke: #141829;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.pg-avatar > .pg-friend-star {
+  position: absolute;
+  right: -7px;
+  bottom: -5px;
+}
+
+.pg-account-menu-wrap {
+  position: relative;
+}
+
+.pg-account-avatar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+  padding: 0 8px 0 4px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--shell-text-3);
+  cursor: pointer;
+}
+
+.pg-account-avatar:hover,
+.pg-account-avatar[aria-expanded='true'] {
+  background: var(--shell-hover);
+}
+
+.pg-account-avatar:disabled {
+  cursor: progress;
+}
+
+.pg-account-chevron {
+  transform: rotate(90deg);
+  transition: transform 0.15s ease;
+}
+
+.pg-account-avatar[aria-expanded='true'] .pg-account-chevron {
+  transform: rotate(-90deg);
+}
+
+.pg-account-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  width: max-content;
+  min-width: 260px;
+  max-width: min(320px, calc(100vw - 40px));
+  padding: 8px;
+  border: 2px solid var(--shell-line);
+  border-radius: 20px;
+  background: var(--shell-paper);
+  box-shadow: 0 18px 40px rgba(15, 17, 21, 0.16);
+  animation: pg-pop-in 0.16s ease both;
+}
+
+@keyframes pg-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pg-account-menu-who {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0 0 4px;
+  padding: 8px 12px 10px;
+  border-bottom: 2px solid var(--shell-line);
+  color: var(--shell-text-3);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* The e-mail and, at its right, "Grátis": one height with the tag or without it, so nothing moves when it arrives. */
+.pg-account-menu-mail {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 24px;
+}
+
+.pg-account-menu-mail strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--shell-text);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pg-account-menu-tag {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--shell-chip);
+  color: var(--shell-chip-text);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.pg-account-menu-friend {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 4px;
+  color: var(--shell-text);
+  font-size: 14px;
+}
+
+.pg-account-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--shell-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: left;
+  text-decoration: none;
+}
+
+.pg-account-menu-item:hover {
+  background: var(--shell-hover);
+}
+
+.pg-account-menu-item .pg-icon {
+  color: var(--shell-text-3);
+}
+
+/* The way to the plan, for who does not have it. */
+.pg-account-menu-premium,
+.pg-account-menu-premium:hover {
+  margin-bottom: 4px;
+  padding: 8px 10px;
+  border: 2px solid var(--shell-gold-line);
+  border-bottom: 4px solid var(--shell-gold-edge);
+  background: var(--shell-gold-wash);
+  color: var(--shell-gold-ink);
+}
+
+.pg-account-menu-premium:hover {
+  border-color: var(--shell-gold) var(--shell-gold) var(--shell-gold-edge);
+}
+
+.pg-account-menu-premium strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.pg-account-menu-premium span span {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 /* One icon alone. */

@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'wouter';
 import { APP_NAME } from '@/constants/brand';
 import { colourOf, THIS_AREA } from '@/family/family';
+import { AccountMenu } from './AccountMenu';
 import { AreaSwitch } from './AreaSwitch';
 import { BrandLogo } from './BrandLogo';
 import { HeaderMenu } from './HeaderMenu';
@@ -123,7 +124,7 @@ export function TopBar({ guardNav, hideOnPhone = false }: TopBarProps) {
           {settings('', 'nav-link-configurações')}
           {accounts.available && (
             <div className="pg-account">
-              {session === 'in' && <accounts.UserButton />}
+              {session === 'in' && <AccountMenu guardNav={guardNav} />}
               {session === 'out' && (
                 <Link href="/entrar" className="pg-enter" onClick={guardNav} data-testid="top-bar-sign-in">
                   <ShellIcon name="user" size={18} />

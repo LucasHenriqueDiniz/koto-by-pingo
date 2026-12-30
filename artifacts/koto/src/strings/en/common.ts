@@ -37,6 +37,18 @@ export const common: typeof source = {
     logoLabel: (name: string) => `${name}: home page`,
     breadcrumbLabel: 'You are here',
   },
+  account: {
+    button: email => `Pingo account: ${email}`,
+    signedInAs: 'Signed in as',
+    free: 'Free',
+    friend: 'Friend of Pingo',
+    premium: 'Premium',
+    premiumSoon: 'Friend of Pingo, coming soon',
+    premiumOnSale: 'Become a Friend of Pingo',
+    progress: 'Your progress',
+    account: 'My account',
+    signOut: 'Sign out',
+  },
   bottomNav: {
     label: 'Mobile navigation',
     home: 'Home',

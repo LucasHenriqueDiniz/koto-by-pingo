@@ -486,6 +486,9 @@
 
 @media (min-width: 1024px) and (max-width: 1279.98px) {
   .app-topbar .pg-account { width: 48px; margin-left: 4px; }
+  /* The circle alone fits there, as "Entrar" is its icon alone. */
+  .app-topbar .pg-account-avatar { padding: 0; }
+  .app-topbar .pg-account-chevron { display: none; }
   .app-topbar .pg-enter { width: 48px; padding-inline: 0; }
   .app-topbar .pg-enter span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }

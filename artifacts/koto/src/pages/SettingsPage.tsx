@@ -10,6 +10,7 @@ import { useDailyReminder } from '../hooks/useDailyReminder';
 import { updatePageSEO } from '../utils/seo';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
 import { usePlatform } from '../contexts/PlatformContext';
+import { initialOf } from '../services/account/initial';
 import { LOCALES, type LanguagePreference, type Locale } from '../strings/locale';
 
 const THEME_OPTIONS: { value: AppSettings['theme']; icon: MaterialIconName }[] = [
@@ -49,6 +50,8 @@ const LINE = 'flex items-center gap-3 min-h-[60px] py-2 font-bold hover:bg-pg-ic
 export function SettingsPage() {
   const { accounts, ads, isApp } = usePlatform();
   const { user, isAuthenticated } = accounts.useCurrentUser();
+  const manageAccount = accounts.useManageAccount();
+  const signOut = accounts.useSignOut();
   const [settings, setSettings] = useState<AppSettings>(() => getSettings());
   const strings = useStrings();
   const t = strings.app.settings;
@@ -75,9 +78,18 @@ export function SettingsPage() {
           </Link>
         </li>
         <accounts.SignedIn>
-          <li className="flex items-center gap-3 min-h-[60px] py-2">
-            <accounts.UserButton />
-            <span className="font-bold">{t.account.manage}</span>
+          <li>
+            <button type="button" onClick={manageAccount} className={`${LINE} w-full text-left cursor-pointer`} data-testid="settings-manage-account">
+              <MaterialIcon name="manage_accounts" size={24} />
+              <span className="flex-1">{t.account.manage}</span>
+              <MaterialIcon name="arrow_forward" size={20} className="text-pg-red-ink" />
+            </button>
+          </li>
+          <li>
+            <button type="button" onClick={signOut} className={`${LINE} w-full text-left cursor-pointer`} data-testid="settings-sign-out">
+              <MaterialIcon name="logout" size={24} />
+              <span className="flex-1">{t.account.signOut}</span>
+            </button>
           </li>
         </accounts.SignedIn>
         {accounts.available && (
@@ -111,9 +123,7 @@ export function SettingsPage() {
         {/* Who is studying here. */}
         <Sheet as="section" tape="red" className="flex flex-wrap items-center gap-x-5 gap-y-4">
           <accounts.SignedIn>
-            <div className="flex-shrink-0">
-              <accounts.UserButton />
-            </div>
+            <span className="pg-avatar" aria-hidden="true">{initialOf(user?.displayName, user?.email)}</span>
           </accounts.SignedIn>
           <accounts.SignedOut>
             <span className="nb-cell nb-cell-framed w-[84px]!" aria-hidden="true">

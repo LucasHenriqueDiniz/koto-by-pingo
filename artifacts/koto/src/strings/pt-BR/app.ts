@@ -195,6 +195,7 @@ export const app = {
       title: 'Conta e dados',
       progressLink: 'Ver progresso e resetar dados',
       manage: 'Gerenciar conta',
+      signOut: 'Sair',
       signInToSync: 'Entrar para ter o progresso em outros dispositivos',
     },
     /** The pages about the app, only in the Android app: the site has them in its footer. */
