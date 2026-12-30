@@ -7,8 +7,7 @@ import { SessionStats } from '../../practice/SessionStats';
 import { MaterialIcon } from '../../ui/MaterialIcon';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../../practice/AnswerBar';
 import { useStrings } from '../../../contexts/LocaleContext';
-
-const DOUBLE_TAP_MS = 400;
+import { isSecondTap } from '../../../utils/taps';
 
 interface TypingModeProps {
   items: KanaItem[];
@@ -37,18 +36,18 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
     submit(inputValue);
   }, [inputValue, submit]);
 
-  const skippedAt = useRef(0);
+  const skippedAt = useRef(-Infinity);
 
   const handleNext = useCallback(() => {
     // "Próximo" comes up under the finger that tapped "Não sei": a double tap would pass over the answer.
-    if (Date.now() - skippedAt.current < DOUBLE_TAP_MS) return;
+    if (isSecondTap(skippedAt.current)) return;
     setInputValue('');
     next();
   }, [next]);
 
   const handleSkip = useCallback(() => {
     setInputValue('');
-    skippedAt.current = Date.now();
+    skippedAt.current = performance.now();
     skip();
   }, [skip]);
 

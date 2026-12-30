@@ -4,6 +4,7 @@ import type { KanjiItem } from '../../../types/kanji';
 import { shuffle } from '../../../utils/scoring';
 import { recordKanjiAttempt } from '../../../services/progress/progress.local';
 import { PAIR_COLORS, PairBoard, PairRoundDone, type PairTile } from '../../practice/PairBoard';
+import { isShowingMiss, judgePair } from '../../practice/pairs';
 import { useLocale, useStrings } from '../../../contexts/LocaleContext';
 import { meaningIn } from '../../../strings/locale';
 
@@ -48,16 +49,14 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
 
   const handleLeftClick = useCallback((kanjiId: string) => {
     const item = batch.left.find(i => i.kanjiId === kanjiId);
-    if (!item || item.state === 'correct') return;
+    if (!item || item.state === 'correct' || isShowingMiss(batch.left)) return;
     setSelectedLeft(prev => prev === kanjiId ? null : kanjiId);
   }, [batch]);
 
   const handleRightClick = useCallback((kanjiId: string) => {
-    if (!selectedLeft) return;
-    const rightItem = batch.right.find(i => i.kanjiId === kanjiId);
-    if (!rightItem || rightItem.state === 'correct') return;
+    const isCorrect = judgePair(selectedLeft, kanjiId, batch.right, i => i.kanjiId);
+    if (selectedLeft === null || isCorrect === null) return;
 
-    const isCorrect = selectedLeft === kanjiId;
     const sourceKanji = itemMap.get(selectedLeft);
     if (sourceKanji) {
       recordKanjiAttempt(sourceKanji.id, isCorrect, { mode: 'matching_pairs', jlptLevel: sourceKanji.jlptLevel });

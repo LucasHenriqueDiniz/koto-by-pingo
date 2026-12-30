@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { PageTop, Sheet, Surface } from '../components/kit';
 import { Japanese } from '../components/ui/Japanese';
@@ -17,6 +17,7 @@ import { Ask } from '../components/practice/Ask';
 import { ChoiceList } from '../components/practice/ChoiceList';
 import { AnswerBar } from '../components/practice/AnswerBar';
 import { Sticker } from '../components/practice/Sticker';
+import { isSecondTap } from '../utils/taps';
 
 interface BlockScore {
   right: number;
@@ -53,6 +54,8 @@ function BlockRun({
   const { locale } = useLocale();
   const [index, setIndex] = useState(0);
   const [right, setRight] = useState(0);
+  // An answer goes straight to the next question, and the block starts under the finger that tapped for it.
+  const shownAt = useRef(performance.now());
   const question = block.questions[index];
   const blockLabel = t.block(number, total, block.level.title[locale]);
 
@@ -60,6 +63,8 @@ function BlockRun({
   useTopOf(index);
 
   const answer = (choice: number | null) => {
+    if (isSecondTap(shownAt.current)) return;
+    shownAt.current = performance.now();
     const nextRight = right + (choice === question.answer ? 1 : 0);
     if (index + 1 < block.questions.length) {
       setRight(nextRight);

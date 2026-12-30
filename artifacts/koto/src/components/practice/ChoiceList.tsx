@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { MaterialIcon } from '../ui/MaterialIcon';
 import { useStrings } from '../../contexts/LocaleContext';
+import { choiceForKey, KEYS } from './choiceKeys';
 
 export interface Choice {
   id: string;
@@ -31,8 +32,6 @@ interface ChoiceListProps {
   bodyClassName?: string;
 }
 
-const KEYS = ['A', 'B', 'C', 'D', 'E', 'F'];
-
 function markOf(id: string, selectedId: string | null, correctId: string | undefined): Mark | undefined {
   if (selectedId === null || correctId === undefined) return undefined;
   if (id === correctId) return 'correct';
@@ -60,12 +59,9 @@ export function ChoiceList({
   useEffect(() => {
     if (answered) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
-      const key = event.key.toUpperCase();
-      const index = /^[1-9]$/.test(key) ? Number(key) - 1 : KEYS.indexOf(key);
-      const choice = index >= 0 ? choices[index] : undefined;
+      const choice = choiceForKey(event, choices);
       if (!choice) return;
       event.preventDefault();
       onPick(choice.id);

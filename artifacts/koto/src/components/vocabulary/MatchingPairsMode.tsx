@@ -4,6 +4,7 @@ import type { VocabularyWord } from '../../types/vocabulary';
 import { shuffle } from '../../utils/scoring';
 import { recordWordAttempt } from '../../services/progress/progress.local';
 import { PairBoard, PairRoundDone, type PairTile } from '../practice/PairBoard';
+import { isShowingMiss, judgePair } from '../practice/pairs';
 import { useLocale, useStrings } from '../../contexts/LocaleContext';
 import { meaningIn, type Locale } from '../../strings/locale';
 
@@ -52,16 +53,14 @@ export function MatchingPairsMode({ words, pairMode = 'reading_and_meaning', onA
 
   const handleLeftClick = useCallback((wordId: string) => {
     const item = batch.left.find(i => i.wordId === wordId);
-    if (!item || item.state === 'correct') return;
+    if (!item || item.state === 'correct' || isShowingMiss(batch.left)) return;
     setSelectedLeft(prev => prev === wordId ? null : wordId);
   }, [batch]);
 
   const handleRightClick = useCallback((wordId: string) => {
-    if (!selectedLeft) return;
-    const rightItem = batch.right.find(i => i.wordId === wordId);
-    if (!rightItem || rightItem.state === 'correct') return;
+    const isCorrect = judgePair(selectedLeft, wordId, batch.right, i => i.wordId);
+    if (selectedLeft === null || isCorrect === null) return;
 
-    const isCorrect = selectedLeft === wordId;
     recordWordAttempt({
       wordId: selectedLeft,
       correct: isCorrect,
