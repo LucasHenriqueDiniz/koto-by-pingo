@@ -33,7 +33,7 @@ const HELPERS = `
   };
   const go = async path => { history.pushState(null, '', '/privacidade'); await rest(50); history.pushState(null, '', path); await rest(50); };
   /** Each tap of a finger is an event of its own, and React draws between two of them. */
-  const tap = async element => { element.click(); await rest(0); };
+  const tap = async element => { element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 })); await rest(0); };
   const stored = key => JSON.parse(localStorage.getItem('koto:' + key) ?? 'null');
 `;
 const inPage = (page, body) => page(`(async () => { ${HELPERS} ${body} })()`);
@@ -119,30 +119,47 @@ export async function checkSecondTaps(page) {
   `);
   check('a question takes one answer, the first', choice.saved === 1 && choice.picked === 1 && choice.first === 'true', JSON.stringify(choice));
 
-  const skipped = await inPage(page, `
-    localStorage.setItem('koto:kana_train_mode', '"typing"');
-    await go('/kana/treinar');
-    await tap(await first('[data-testid="kana-skip-btn"]'));
-    await tap(await first('[data-testid="kana-next-btn"]'));
-    await rest(100);
-    return document.querySelector('[data-testid="kana-next-btn"]') !== null;
-  `);
-  check('a double tap on "I do not know" does not pass over the answer', skipped);
+  // The button that goes on comes up under the finger that tapped for the answer.
+  for (const [button, typed] of [['kana-skip-btn', ''], ['kana-submit-btn', 'zz']]) {
+    const told = await inPage(page, `
+      localStorage.setItem('koto:kana_train_mode', '"typing"');
+      await go('/kana/treinar');
+      const field = await first('[data-testid="kana-input"]');
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(field, '${typed}');
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      await rest(50);
+      await tap(await first('[data-testid="${button}"]'));
+      const next = await first('[data-testid="kana-next-btn"]');
+      await tap(next);
+      await rest(100);
+      const stays = next.isConnected;
+      await rest(400);
+      await tap(next);
+      await rest(100);
+      return { stays, goesOn: !next.isConnected };
+    `);
+    check(`a double tap on ${button} does not pass over the answer, and a later tap goes on`, told.stays && told.goesOn, JSON.stringify(told));
+  }
 
-  const pairs = await inPage(page, `
-    localStorage.setItem('koto:kana_train_mode', '"matching_pairs"');
-    await go('/kana/treinar');
-    const left = await first('[data-testid^="kana-matching-left-"]');
-    const before = stored('kana_progress').attempts.length;
-    left.click();
-    await rest(50);
-    const id = left.dataset.testid.split('left-')[1];
-    const [wrong, other] = all('[data-testid^="kana-matching-right-"]').filter(tile => !tile.dataset.testid.endsWith('right-' + id));
-    for (const tile of [wrong, wrong, other]) await tap(tile);
-    await rest(100);
-    return stored('kana_progress').attempts.length - before;
-  `);
-  check('a wrong pair tapped twice is one mistake', pairs === 1, `(${pairs})`);
+  for (const [board, open, log] of [
+    ['kana-matching', `localStorage.setItem('koto:kana_train_mode', '"matching_pairs"'); await go('/kana/treinar');`, 'kana_progress'],
+    ['kanji-matching', `localStorage.setItem('koto:kanji_train_mode', '"matching_pairs"'); await go('/kanji/treinar');`, 'kanji_progress'],
+    ['matching', `await go('/vocabulario/treinar'); (await first('[data-testid="vocab-mode-matching_pairs"]')).click();`, 'vocab_progress'],
+  ]) {
+    const misses = await inPage(page, `
+      ${open}
+      const left = await first('[data-testid^="${board}-left-"]');
+      const count = () => stored('${log}')?.attempts.length ?? 0;
+      const before = count();
+      await tap(left);
+      const id = left.dataset.testid.split('left-')[1];
+      const [wrong, other] = all('[data-testid^="${board}-right-"]').filter(tile => !tile.dataset.testid.endsWith('right-' + id));
+      for (const tile of [wrong, wrong, other]) await tap(tile);
+      await rest(100);
+      return count() - before;
+    `);
+    check(`a wrong pair tapped twice is one mistake (${board})`, misses === 1, `(${misses})`);
+  }
 
   const placement = await inPage(page, `
     await go('/trilha/nivelamento');

@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import type { KanaItem } from '../../../types/kana';
 import { useKanaTrainer } from '../../../hooks/useKanaTrainer';
 import { KanaInput } from '../KanaInput';
@@ -7,7 +7,6 @@ import { SessionStats } from '../../practice/SessionStats';
 import { MaterialIcon } from '../../ui/MaterialIcon';
 import { AnswerBar, NextButton, useFeedbackTitle } from '../../practice/AnswerBar';
 import { useStrings } from '../../../contexts/LocaleContext';
-import { isSecondTap } from '../../../utils/taps';
 
 interface TypingModeProps {
   items: KanaItem[];
@@ -36,18 +35,13 @@ export function TypingMode({ items, showRomajiHint = false }: TypingModeProps) {
     submit(inputValue);
   }, [inputValue, submit]);
 
-  const skippedAt = useRef(-Infinity);
-
   const handleNext = useCallback(() => {
-    // "Próximo" comes up under the finger that tapped "Não sei": a double tap would pass over the answer.
-    if (isSecondTap(skippedAt.current)) return;
     setInputValue('');
     next();
   }, [next]);
 
   const handleSkip = useCallback(() => {
     setInputValue('');
-    skippedAt.current = performance.now();
     skip();
   }, [skip]);
 

@@ -1,7 +1,8 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { MaterialIcon } from '../ui/MaterialIcon';
 import { useStrings } from '../../contexts/LocaleContext';
 import { Sticker, preloadFeedbackStickers } from './Sticker';
+import { isSecondTap } from '../../utils/taps';
 
 export type AnswerOutcome = 'correct' | 'wrong';
 
@@ -70,12 +71,16 @@ interface NextButtonProps {
   'data-testid'?: string;
 }
 
-/** "Próximo" after a check: green after a hit, red after a miss, focused so Enter moves on. */
+/**
+ * "Próximo" after a check: green after a hit, red after a miss, focused so Enter moves on. It comes up under the finger
+ * that tapped "Verificar" or "Não sei", so a double tap there would pass over the answer. Enter (`detail` 0) never waits.
+ */
 export function NextButton({ outcome, onClick, label, ...props }: NextButtonProps) {
   const t = useStrings().practice;
   const tone = outcome === 'wrong' ? 'pg-btn-danger' : outcome === 'correct' ? 'pg-btn-success' : 'pg-btn-primary';
+  const shownAt = useRef(performance.now());
   return (
-    <button type="button" onClick={onClick} autoFocus className={`pg-btn ${tone}`} data-testid={props['data-testid']}>
+    <button type="button" onClick={event => { if (event.detail === 0 || !isSecondTap(shownAt.current)) onClick(); }} autoFocus className={`pg-btn ${tone}`} data-testid={props['data-testid']}>
       {label ?? t.next}
       <MaterialIcon name="arrow_forward" size={20} />
     </button>

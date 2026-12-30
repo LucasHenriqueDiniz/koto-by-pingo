@@ -53,7 +53,7 @@ describe('the score of a mock exam', () => {
 });
 
 describe('the score of each section', () => {
-  // The first section has four questions right, and the second two wrong. The others are blank.
+  // The first section is all right, and the second has two questions wrong. The rest is blank.
   const sizes = exam.sections.map(section => section.questions.length);
   const run = (mode: ExamMode) => runWith(mode, sizes[0], 2);
   const scores = (mode: ExamMode) => scoreSections(exam, run(mode)).map(({ section, percent, hasScore }) => [section.id, percent, hasScore]);

@@ -11,8 +11,4 @@ describe('a second tap', () => {
     expect(isSecondTap(1_000, 1_000 + DOUBLE_TAP_MS)).toBe(false);
     expect(isSecondTap(1_000, 60_000)).toBe(false);
   });
-
-  it('is never the first of all', () => {
-    expect(isSecondTap(-Infinity, 0)).toBe(false);
-  });
 });
