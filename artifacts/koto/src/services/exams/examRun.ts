@@ -55,3 +55,19 @@ export function scoreAttempt(attempt: ScoredAttempt): { percent: number; basis: 
     basis: countsSkipped ? 'exam' : 'answered',
   };
 }
+
+/** The score of each section of a finished run, over the same basis as the whole. */
+export function scoreSections(exam: Exam, run: ExamInProgress): { section: Section; percent: number; hasScore: boolean }[] {
+  const { basis } = scoreAttempt(gradeRun(exam, run));
+  const steps = examSteps(exam);
+  return exam.sections.map(section => {
+    const inSection = steps.filter(step => step.section === section);
+    const answered = inSection.filter(step => run.answers[step.key]);
+    const correct = answered.filter(step => run.answers[step.key] === step.question.correctOptionId).length;
+    return {
+      section,
+      percent: calcAccuracy(correct, basis === 'exam' ? inSection.length : answered.length),
+      hasScore: basis === 'exam' || answered.length > 0,
+    };
+  });
+}

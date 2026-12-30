@@ -4,7 +4,7 @@ import { getExamBySlug } from '../../data/mockExams';
 import weekOfPractice from '../../test/progress-2026-12.json';
 import type { ExamAttemptRecord, ExamInProgress } from '../progress/progress.types';
 import type { ExamMode } from '../../types/exams';
-import { examSteps, gradeRun, scoreAttempt } from './examRun';
+import { examSteps, gradeRun, scoreAttempt, scoreSections } from './examRun';
 
 const exam = getExamBySlug('jlpt-n5-mini')!;
 const steps = examSteps(exam);
@@ -49,5 +49,32 @@ describe('the score of a mock exam', () => {
 
   it('is a number in the empty attempts that older versions stored', () => {
     expect(scoreAttempt({ totalQuestions: 0, correctAnswers: 0, answers: [] }).percent).toBe(0);
+  });
+});
+
+describe('the score of each section', () => {
+  // The first section has four questions right, and the second two wrong. The others are blank.
+  const sizes = exam.sections.map(section => section.questions.length);
+  const run = (mode: ExamMode) => runWith(mode, sizes[0], 2);
+  const scores = (mode: ExamMode) => scoreSections(exam, run(mode)).map(({ section, percent, hasScore }) => [section.id, percent, hasScore]);
+  const ids = exam.sections.map(section => section.id);
+
+  it('counts a blank as a miss against the clock', () => {
+    expect(scores('timed')).toEqual(ids.map((id, i) => [id, i === 0 ? 100 : 0, true]));
+  });
+
+  it('is over the answered questions in a practice, and a section with none has no score', () => {
+    expect(scores('practice')).toEqual(ids.map((id, i) => [id, i === 0 ? 100 : 0, i < 2]));
+    const partly = scoreSections(exam, runWith('practice', sizes[0] + 1, 1));
+    expect(partly[1]).toMatchObject({ percent: 50, hasScore: true });
+  });
+
+  it.each(['timed', 'practice'] as const)('adds up to the whole (%s)', mode => {
+    const some = runWith(mode, sizes[0] + 1, 2);
+    const right = scoreSections(exam, some).reduce((sum, { section, percent }) => {
+      const over = mode === 'timed' ? section.questions.length : section.questions.filter(q => some.answers[`${section.id}/${q.id}`]).length;
+      return sum + Math.round((percent * over) / 100);
+    }, 0);
+    expect(right).toBe(gradeRun(exam, some).correctAnswers);
   });
 });
