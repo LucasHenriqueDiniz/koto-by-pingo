@@ -24,12 +24,13 @@ if (!from) throw new Error('--from needs a folder');
 
 /**
  * What the family has now, or null when its site is down: that is no reason to fail a check. A file that is not at its
- * address is one, or a move would leave the copy behind with nobody told.
+ * address is one, or a move would leave the copy behind with nobody told. The query is new each time, because
+ * Cloudflare keeps the file for a day and would answer with the one from before the last publication.
  */
 async function published(name) {
   if (!from.startsWith('https://')) return readFile(path.join(from, name));
   const url = `${from}/${name}`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(20_000) }).catch(error => ({ ok: false, status: 503, statusText: error.message }));
+  const response = await fetch(`${url}?at=${Date.now()}`, { signal: AbortSignal.timeout(20_000) }).catch(error => ({ ok: false, status: 503, statusText: error.message }));
   if (response.ok && !response.headers.get('content-type')?.startsWith('text/html')) return Buffer.from(await response.arrayBuffer());
   if (response.status < 500) throw new Error(`${url} is not there: it answered ${response.status}`);
   console.warn(`${url} answered ${response.status} ${response.statusText}`);
