@@ -155,6 +155,8 @@ check('the button over the keyboard takes the first tap', true);
 // "I don't know" shows the answer before the next kana.
 await click(page, 'kana-next-btn');
 await until('the next kana', () => page(`${byTestId('kana-skip-btn')} !== null`));
+// Two clicks of a script at once would count as one key pressed twice.
+await sleep(450);
 await click(page, 'kana-skip-btn');
 await until('the way on after "I do not know"', () => page(`${byTestId('kana-next-btn')} !== null`), 10);
 await sleep(1000);

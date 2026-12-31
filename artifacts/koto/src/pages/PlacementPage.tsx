@@ -17,7 +17,7 @@ import { Ask } from '../components/practice/Ask';
 import { ChoiceList } from '../components/practice/ChoiceList';
 import { AnswerBar } from '../components/practice/AnswerBar';
 import { Sticker } from '../components/practice/Sticker';
-import { isSecondTap } from '../utils/taps';
+import { holdSecondTap, isSecondTap } from '../utils/taps';
 
 interface BlockScore {
   right: number;
@@ -94,7 +94,8 @@ function BlockRun({
   );
 
   return (
-    <div className="k-page k-session" data-testid="placement-block">
+    // The last answer of a block opens another screen under the finger.
+    <div className="k-page k-session" data-testid="placement-block" onClickCapture={event => holdSecondTap(event.nativeEvent)}>
       <SessionBar exit={{ href: '/trilha' }} progress={progress} />
       <PracticeLayout
         paper
