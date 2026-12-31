@@ -312,7 +312,8 @@ await goTo(page, '/vocabulario/treinar');
 await click(page, 'vocab-mode-translation_quiz');
 for (let n = 1; n <= 5; n++) {
   await until(`word ${n}`, () => page(`document.querySelector('[data-testid^="translation-quiz-option-"]:not(:disabled)') !== null`));
-  await sleep(300);
+  // Two clicks of a script at once would count as one key pressed twice (src/utils/taps.ts).
+  await sleep(450);
   await page(`document.querySelector('[data-testid^="translation-quiz-option-"]').click()`);
   await until('the answer', () => page(`${byTestId('translation-quiz-next-btn')} !== null`));
   await sleep(500);

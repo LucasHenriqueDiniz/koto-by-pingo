@@ -40,26 +40,25 @@ const HELPERS = `
     element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 }));
     await rest(0);
   };
+  /** A click dated \`at\`: a slow device then does not turn a double tap into two taps, nor the clicks of a script into one. */
+  const clickAt = (target, at, detail, clientX = 0, clientY = 0) => {
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, detail, clientX, clientY });
+    Object.defineProperty(event, 'timeStamp', { value: at });
+    target?.dispatchEvent(event);
+  };
   /** A double tap of a finger: the second one lands on whatever is there by then. */
   const doubleTap = async element => {
     const box = element.getBoundingClientRect();
     // Not the middle: where one button becomes two, that is the gap between them.
-    const [clientX, clientY] = [box.x + box.width * 0.75, box.y + box.height / 2];
-    const at = target => target?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, clientX, clientY }));
-    at(element);
+    const [x, y] = [box.x + box.width * 0.75, box.y + box.height / 2];
+    const at = performance.now();
+    clickAt(element, at, 1, x, y);
     await rest(60);
-    at(document.elementFromPoint(clientX, clientY));
+    clickAt(document.elementFromPoint(x, y), at + 60, 1, x, y);
     await rest(100);
   };
-  /** A click of a script counts as a key's, and two of them at once as a key pressed twice: this lets the time go by. */
-  const passTime = ms => {
-    if (window.passed === undefined) {
-      window.passed = 0;
-      const now = performance.now.bind(performance);
-      performance.now = () => now() + window.passed;
-    }
-    window.passed += ms;
-  };
+  /** Enter on a button, a second after the one before. */
+  const enter = element => clickAt(element, window.lastEnter = Math.max(window.lastEnter ?? 0, performance.now()) + 1000, 0);
   const stored = key => JSON.parse(localStorage.getItem('koto:' + key) ?? 'null');
 `;
 const inPage = (page, body) => page(`(async () => { ${HELPERS} ${body} })()`);
@@ -84,9 +83,9 @@ const DUE = Object.fromEntries(
 
 /** The drills whose answers are words, and how to get to the first question. */
 const DRILLS = {
-  word_selection: `await go('/vocabulario/treinar'); (await first('[data-testid="vocab-mode-word_selection"]')).click();`,
-  translation_quiz: `await go('/vocabulario/treinar'); (await first('[data-testid="vocab-mode-translation_quiz"]')).click();`,
-  review: `localStorage.setItem('koto:review_cards', ${JSON.stringify(JSON.stringify(DUE))}); await go('/vocabulario/jlpt/n2/estudar'); (await first('[data-testid="study-review"]')).click();`,
+  word_selection: `await go('/vocabulario/treinar'); enter(await first('[data-testid="vocab-mode-word_selection"]'));`,
+  translation_quiz: `await go('/vocabulario/treinar'); enter(await first('[data-testid="vocab-mode-translation_quiz"]'));`,
+  review: `localStorage.setItem('koto:review_cards', ${JSON.stringify(JSON.stringify(DUE))}); await go('/vocabulario/jlpt/n2/estudar'); enter(await first('[data-testid="study-review"]'));`,
 };
 /** No word is cut on the pages, nor in the answers of the drills, before and after each one. */
 export async function checkWords(page, where) {
@@ -120,11 +119,10 @@ export async function checkWords(page, where) {
         const options = '.pg-options .pg-option:not(:disabled)';
         await first(options);
         for (const word of ${CUT_WORDS}) cut.add(word);
-        all(options)[asked % 4].click();
+        enter(all(options)[asked % 4]);
         const next = await first('.pg-answer-actions :is([data-testid$="-next-btn"], [data-testid="study-next"])');
         for (const word of ${CUT_WORDS}) cut.add(word + ' (answered)');
-        passTime(1000);
-        next.click();
+        enter(next);
         await rest(0);
       }
       Math.random = random;
@@ -196,13 +194,31 @@ export async function checkSecondTaps(page) {
   const byKey = await inPage(page, `
     localStorage.setItem('koto:kana_train_mode', '"typing"');
     await go('/kana/treinar');
-    (await first('[data-testid="kana-skip-btn"]')).click();
+    await first('[data-testid="kana-skip-btn"]');
+    const at = performance.now();
+    clickAt(document.querySelector('[data-testid="kana-skip-btn"]'), at, 0);
     const next = await first('[data-testid="kana-next-btn"]');
-    next.click();
+    clickAt(next, at + 60, 0);
     await rest(100);
     return next.isConnected;
   `);
   check('Enter pressed twice on "I do not know" does not pass over the answer', byKey, `(${byKey})`);
+
+  // The first tap on "next" comes too soon after the answer and does nothing: it must not hold the one after it.
+  const again = await inPage(page, `
+    localStorage.setItem('koto:kana_train_mode', '"multiple_choice"');
+    await go('/kana/treinar');
+    await tap(await first('.pg-options .pg-option'));
+    const next = await first('[data-testid="kana-mc-next-btn"]');
+    await tap(next);
+    const refused = next.isConnected;
+    await rest(450);
+    const box = next.getBoundingClientRect();
+    clickAt(next, performance.now() - 200, 1, box.x + box.width / 2, box.y + box.height / 2);
+    await rest(100);
+    return { refused, goesOn: !next.isConnected };
+  `);
+  check('a tap that did nothing does not hold the next one', again.refused && again.goesOn, JSON.stringify(again));
 
   for (const [cards, open, log] of [
     ['kana-flashcard', `localStorage.setItem('koto:kana_train_mode', '"flashcards"'); await go('/kana/treinar');`, 'kana_progress'],
@@ -233,21 +249,32 @@ export async function checkSecondTaps(page) {
   const exam = await inPage(page, `
     await go('/simulados/jlpt-n5-mini');
     (await first('[data-testid="exam-start-practice"]')).click();
-    const option = await first('[data-testid="exam-option-0"]');
+    await first('[data-testid="exam-option-0"]');
     const asked = () => document.querySelector('.pg-statement')?.textContent;
+    const press = async selector => { await rest(450); await tap(await first(selector)); await rest(100); };
+    const twice = async id => { await rest(450); await doubleTap(await first('[data-testid="' + id + '"]')); };
     const one = asked();
-    await rest(500);
-    await tap(option);
-    await rest(500);
-    await doubleTap(await first('[data-testid="exam-next"]'));
+    await press('[data-testid="exam-option-0"]');
+    await twice('exam-next');
     const two = asked();
-    await rest(500);
-    const back = document.querySelector('[data-testid="exam-previous"]');
-    if (back) await tap(back);
-    await rest(100);
-    return { moved: two !== one, back: asked() === one };
+    await press('[data-testid="exam-previous"]');
+    const back = asked() === one;
+    // Between two questions already answered the button is the same one, and every quick tap counts.
+    await press('[data-testid="exam-next"]');
+    await press('[data-testid="exam-option-0"]');
+    await press('.nb-index button');
+    await twice('exam-next');
+    const three = asked();
+    // To the last question and back one: there "next" becomes "finish" under the finger.
+    await press('.nb-index li:last-child button');
+    for (let at; at !== asked();) { at = asked(); if (document.querySelectorAll('[data-testid="exam-session"] [aria-hidden] > .rounded-full:last-child.border-pg-red').length === 0) await press('[data-testid="exam-skip"]'); }
+    await press('[data-testid="exam-previous"]');
+    const before = asked();
+    await twice('exam-skip');
+    return { next: two !== one && back, quick: three !== one && three !== two, ends: document.querySelector('[data-testid="exam-session"]') === null, last: asked() !== before };
   `);
-  check('a double tap on "next" of a mock exam goes on by one question', exam.moved && exam.back, JSON.stringify(exam));
+  check('a double tap on "next" of a mock exam goes on by one question, and never ends it', exam.next && exam.last && !exam.ends, JSON.stringify(exam));
+  check('quick taps go through the answered questions of a mock exam', exam.quick, JSON.stringify(exam));
 
   const placement = await inPage(page, `
     await go('/trilha/nivelamento');

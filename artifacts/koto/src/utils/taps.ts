@@ -12,25 +12,36 @@ export function isSecondTap(since: number, now = performance.now()): boolean {
 /** How far from the first tap the second one of a double tap can land, in CSS pixels. */
 const SAME_SPOT_PX = 40;
 
-/** What a click says of where it came from. `detail` is 0 when a key made it. */
-export type Click = Pick<MouseEvent, 'clientX' | 'clientY' | 'detail'>;
-
-/**
- * Whether `second` is the other half of the gesture of `first`, `elapsed` ms later: a tap at the same spot, or a key
- * pressed again on the buttons of the bar (`inBar`), which take the focus from one another.
- */
-export function isSameGesture(first: Click, second: Click, elapsed: number, inBar: boolean): boolean {
-  if (elapsed >= DOUBLE_TAP_MS) return false;
-  if (first.detail === 0 || second.detail === 0) return first.detail === second.detail && inBar;
-  return Math.hypot(second.clientX - first.clientX, second.clientY - first.clientY) < SAME_SPOT_PX;
+/** A click, as far as telling a double tap goes. */
+export interface Press {
+  x: number;
+  y: number;
+  /** When it was made, not when the page got to it: a slow phone may take longer than a double tap to draw. */
+  at: number;
+  byKey: boolean;
+  /** What it pressed. */
+  button: unknown;
 }
 
-let held: { click: Click; at: number } | null = null;
+/**
+ * Whether `second` is the other half of the gesture of `first`: right after it, at the same spot or by the same key, but
+ * on something that was not there before. On the same button it is a choice made twice, as in going fast through a list.
+ */
+export function isSameGesture(first: Press, second: Press): boolean {
+  if (first.button === second.button || first.byKey !== second.byKey || second.at - first.at >= DOUBLE_TAP_MS) return false;
+  return first.byKey || Math.hypot(second.x - first.x, second.y - first.y) < SAME_SPOT_PX;
+}
+
+let held: Press | null = null;
+
+function pressOf(event: MouseEvent): Press {
+  const button = event.target instanceof Element ? event.target.closest('button, a') : null;
+  // `detail` is 0 when a key made the click.
+  return { x: event.clientX, y: event.clientY, at: event.timeStamp, byKey: event.detail === 0, button };
+}
 
 function dropSecond(event: MouseEvent): void {
-  if (!held) return;
-  const inBar = event.target instanceof Element && event.target.closest('.pg-answer-actions') !== null;
-  if (!isSameGesture(held.click, event, performance.now() - held.at, inBar)) return;
+  if (!held || !isSameGesture(held, pressOf(event))) return;
   event.preventDefault();
   event.stopImmediatePropagation();
 }
@@ -39,8 +50,8 @@ function dropSecond(event: MouseEvent): void {
  * Call it with a click that changes what is under the finger: the second half of a double tap then does nothing,
  * whatever came up there. It listens on the window, since the click may take its own button, or the whole drill, away.
  */
-export function holdSecondTap({ clientX, clientY, detail }: Click): void {
-  held = { click: { clientX, clientY, detail }, at: performance.now() };
+export function holdSecondTap(event: MouseEvent): void {
+  held = pressOf(event);
   // The same function is only added once.
   window.addEventListener('click', dropSecond, { capture: true });
 }

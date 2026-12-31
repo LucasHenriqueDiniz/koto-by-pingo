@@ -381,14 +381,15 @@ function ExamView({ exam }: { exam: Exam }) {
 
           <AnswerBar outcome={outcome} hint={t.practice.pickHint} title={feedbackTitle(outcome, questionIdx)}>
             {isAnswered ? (
-              <NextButton outcome={outcome} onClick={goNextQuestion} label={isLast ? session.finish : session.next} data-testid="exam-next" />
+              // "Finish" is another button, not "next" with a new label: the second half of a double tap does not press it.
+              <NextButton key={isLast ? 'finish' : 'next'} outcome={outcome} onClick={goNextQuestion} label={isLast ? session.finish : session.next} data-testid="exam-next" />
             ) : (
               <>
                 <button type="button" onClick={goPrevQuestion} disabled={isFirst} className="pg-btn" data-testid="exam-previous">
                   <MaterialIcon name="arrow_back" size={18} />
                   <span className="max-sm:sr-only">{session.previous}</span>
                 </button>
-                <button type="button" onClick={goNextQuestion} className="pg-btn" data-testid="exam-skip">
+                <button key={isLast ? 'finish' : 'next'} type="button" onClick={goNextQuestion} className="pg-btn" data-testid="exam-skip">
                   {isLast ? session.finish : session.next}
                   <MaterialIcon name="arrow_forward" size={18} />
                 </button>
