@@ -51,7 +51,10 @@ function dropSecond(event: MouseEvent): void {
  * whatever came up there. It listens on the window, since the click may take its own button, or the whole drill, away.
  */
 export function holdSecondTap(event: MouseEvent): void {
-  held = pressOf(event);
+  const press = pressOf(event);
+  // A finger that missed the buttons changed nothing, and its next tap is the one that counts.
+  if (!press.button) return;
+  held = press;
   // The same function is only added once.
   window.addEventListener('click', dropSecond, { capture: true });
 }

@@ -46,13 +46,14 @@ const HELPERS = `
     Object.defineProperty(event, 'timeStamp', { value: at });
     target?.dispatchEvent(event);
   };
-  /** A double tap of a finger: the second one lands on whatever is there by then. */
-  const doubleTap = async element => {
+  /** A double tap of a finger: the second one lands on whatever is there by then. \`slow\` ms go by before the page draws. */
+  const doubleTap = async (element, slow = 0) => {
     const box = element.getBoundingClientRect();
     // Not the middle: where one button becomes two, that is the gap between them.
     const [x, y] = [box.x + box.width * 0.75, box.y + box.height / 2];
     const at = performance.now();
     clickAt(element, at, 1, x, y);
+    while (performance.now() < at + slow);
     await rest(60);
     clickAt(document.elementFromPoint(x, y), at + 60, 1, x, y);
     await rest(100);
@@ -246,6 +247,34 @@ export async function checkSecondTaps(page) {
     check(`a double tap on a card neither grades it nor shows the next one (${cards})`, card.saved === 0 && card.asks && card.graded === 1 && card.hidden, JSON.stringify(card));
   }
 
+  for (const kind of ['kana', 'kanji']) {
+    const traced = await inPage(page, `
+      localStorage.setItem('koto:${kind}_train_mode', '"tracing"');
+      await go('/${kind}/treinar');
+      const button = await first('[data-testid="${kind}-tracing-practiced"]');
+      const count = () => stored('${kind}_progress')?.attempts.length ?? 0;
+      const before = count();
+      await rest(450);
+      await doubleTap(button);
+      return count() - before;
+    `);
+    check(`a double tap on "practiced" counts one character (${kind})`, traced === 1, `(${traced})`);
+  }
+
+  const cards = await inPage(page, `
+    await go('/vocabulario/jlpt/n5/estudar');
+    (await first('[data-testid="study-learn"]')).click();
+    const next = '[data-testid="study-show-next"]';
+    const label = (await first(next)).textContent;
+    const total = Number(document.querySelector('[data-testid="answer-bar"] .pg-answer-hint').textContent.match(/\\d+/g).at(-1));
+    for (let i = 0; i < total - 2; i++) { await tap(await first(next)); await rest(30); }
+    const before = document.querySelector(next).textContent;
+    await rest(450);
+    await doubleTap(document.querySelector(next));
+    return { total, onNext: before === label, last: document.querySelector(next) !== null && document.querySelector(next).textContent !== label };
+  `);
+  check('a double tap does not pass over the last of the new cards', cards.onNext && cards.last, JSON.stringify(cards));
+
   const exam = await inPage(page, `
     await go('/simulados/jlpt-n5-mini');
     (await first('[data-testid="exam-start-practice"]')).click();
@@ -287,9 +316,24 @@ export async function checkSecondTaps(page) {
     const at = number();
     for (const id of ['option-0', 'option-0', 'dont-know']) await tap(document.querySelector('[data-testid="placement-' + id + '"]'));
     await rest(100);
-    return { from: at, to: number(), moved: kana !== document.querySelector('.nb-ask-sheet .sr-only').textContent };
+    const told = { from: at, to: number(), moved: kana !== document.querySelector('.nb-ask-sheet .sr-only').textContent };
+    await rest(450);
+    await doubleTap(document.querySelector('[data-testid="placement-dont-know"]'), 600);
+    told.slow = number();
+    await rest(450);
+    // A finger that missed: between two options, then on one.
+    const option = document.querySelector('[data-testid="placement-option-0"]');
+    const box = option.getBoundingClientRect();
+    clickAt(option.parentElement, performance.now(), 1, box.x + 20, box.bottom + 4);
+    await rest(60);
+    clickAt(option, performance.now(), 1, box.x + 20, box.bottom - 4);
+    await rest(100);
+    told.missed = number();
+    return told;
   `);
   check('a double tap in the placement test answers one question', placement.from === '1' && placement.to === '2' && placement.moved, JSON.stringify(placement));
+  check('nor does it answer two on a slow phone', placement.slow === '3', JSON.stringify(placement));
+  check('a tap between two options does not hold the next one', placement.missed === '4', JSON.stringify(placement));
 
   // The end of a block takes the bar away, and the tabs come up in its place.
   const ended = await inPage(page, `

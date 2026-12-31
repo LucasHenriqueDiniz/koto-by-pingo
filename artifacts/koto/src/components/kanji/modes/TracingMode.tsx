@@ -93,7 +93,8 @@ export function TracingMode({ items }: TracingModeProps) {
         <button type="button" onClick={() => next()} className="pg-btn">
           {copy.skip}
         </button>
-        <button type="button" onClick={handlePracticed} className="pg-btn pg-btn-primary">
+        {/* A button for each character, so a double tap does not count the next one as well (utils/taps.ts). */}
+        <button key={current.id} type="button" onClick={handlePracticed} className="pg-btn pg-btn-primary" data-testid="kanji-tracing-practiced">
           {copy.markPracticed}
         </button>
       </AnswerBar>

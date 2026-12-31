@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { PageTop, Sheet, Surface } from '../components/kit';
 import { Japanese } from '../components/ui/Japanese';
@@ -61,6 +61,10 @@ function BlockRun({
 
   useRegisterActiveSession(true, { focus: true });
   useTopOf(index);
+  // Counted from when the question is drawn, which on a slow phone is long after the tap.
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, [index]);
 
   const answer = (choice: number | null) => {
     if (isSecondTap(shownAt.current)) return;
