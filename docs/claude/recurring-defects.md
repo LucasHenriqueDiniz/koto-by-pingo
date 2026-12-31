@@ -7,7 +7,7 @@ A path with no root is under `artifacts/koto/src/`.
 
 1. **Two options of a question, or two items of a round, read or sound the same (or the round has a single pair), and a right answer is recorded as wrong.**
    - Avoid: pick with `pickDistinct` (`utils/rounds.ts`), comparing what is shown or heard (romaji, sound, text), in `romajiOptions` and `listeningOptions` (`utils/kana.ts`), `optionsFor` (`utils/words.ts`) and `components/kana/modes/MatchingPairsMode.tsx`.
-   - Test: `utils/kana.test.ts`, `utils/words.test.ts`, `components/kana/modes/MatchingPairsMode.test.ts`.
+   - Test: `utils/kana.test.ts`, `utils/words.test.ts`, `components/kana/modes/MatchingPairsMode.test.ts`; for the options written by hand, `data/questions.test.ts` (lessons and mock exams) and `data/path/placement.test.ts`.
    - Happened in: `89d0ef8`, `4741ece`, `33cd86f`, `d30a995`.
 2. **The same event is saved or sent twice with no stable identity (a random id, or an effect cleaned up on every answer), and the history or a count doubles.**
    - Avoid: save a session once per module and start in `hooks/useKanaQueue.ts` (`saveSession`, in `services/progress/progress.local.ts`); use ids that are stable per user and record in `cloudflare/api/handlers/progress.ts` (`stableIds`, in `cloudflare/api/ids.ts`) and `run.id` in `hooks/useExamRun.ts`; keep the merge in `services/progress/progress.merge.ts` safe to run twice.
@@ -18,8 +18,8 @@ A path with no root is under `artifacts/koto/src/`.
    - Test: `adapters/web/speech.test.ts`.
    - Happened in: `bdc53b9`, `4ad1cf8`, `33cd86f`.
 4. **The first answer is not locked, and a second tap, click or tab changes it or records it again.**
-   - Avoid: disable the options once there is an answer (`answered`, in `components/practice/ChoiceList.tsx`); keep `if (selected) return` in `MultipleChoiceMode.tsx` and `if (now.answers[now.position]) return` in `hooks/useExamRun.ts`; hold the double tap in `TypingMode.tsx`, which used to skip the answer.
-   - Test: `hooks/useExamRun.test.ts` (the first answer across tabs); `ChoiceList` and `TypingMode` have none.
+   - Avoid: disable the options once there is an answer (`answered`, in `components/practice/ChoiceList.tsx`); keep `if (selected) return` in `MultipleChoiceMode.tsx` and `if (now.answers[now.position]) return` in `hooks/useExamRun.ts`; put every button of a drill in `AnswerBar` (`components/practice/AnswerBar.tsx`), which drops the second half of a double tap with `holdSecondTap` (`utils/taps.ts`), wherever it lands: without it, it passed over the answer, graded a card not yet read, skipped a question of a mock exam and left the placement test by the tabs; call the same where an answer opens another screen (`pages/PlacementPage.tsx`); it lets quick taps on the same button through, so give a `key` to a button that stays in place and starts to mean something else (the last card, "finish", the next character to trace); on the matching boards ask `judgePair` (`components/practice/pairs.ts`), which counts no tap while a miss is on the screen.
+   - Test: `hooks/useExamRun.test.ts` (the first answer across tabs), `components/practice/ChoiceList.test.ts`, `components/practice/choiceKeys.test.ts` (a key held down), `components/practice/pairs.test.ts`, `utils/taps.test.ts`; on the screens themselves, `checkSecondTaps` in `artifacts/koto/scripts/drill-checks.mjs`, which `android-smoke.mjs` runs.
    - Happened in: `0cb2b12`, `83732ef`, `efabe4b`.
 5. **A grid or flex item with no limit on its minimum width grows to its content (a table, a Japanese quote, a long text) and pushes the page sideways on a phone.**
    - Avoid: put `minmax(0, 1fr)` or `min-width: 0` on every grid and flex item that holds a table or a long text (the pattern is in `index.css`), and check `scrollWidth <= clientWidth` at 360px.
@@ -27,7 +27,7 @@ A path with no root is under `artifacts/koto/src/`.
    - Happened in: `192e9cf`, `383f595`, `830177c`, `36acb75`.
 6. **Fixed columns squeeze the text, or a Japanese word does not wrap as a word: words are cut in half, or the letters get too small to read.**
    - Avoid: use `word-break: keep-all` with `overflow-wrap` for Japanese (`index.css`, `components/path/StepTitle.tsx`) and a minimum column width in `components/practice/ChoiceList.tsx` and in the media queries of `index.css`; never two narrow columns for Japanese.
-   - Test: none.
+   - Test: `checkWords` in `artifacts/koto/scripts/drill-checks.mjs`, which `android-smoke.mjs` runs at 360, 1100 and 1280px: every lesson, the main pages and the answers of the vocabulary drills and of the N2 review. Only a browser breaks lines, so `pnpm run test` does not see it. The other drills, the guides and the mock exam's questions are not in it.
    - Happened in: `830177c`, `36acb75`, `51ae383`.
 7. **Public routes are kept in a second list beside the sitemap, `_redirects` and the prerender, and the lists drift apart: a wrong slug answers 200, or a guide goes stale.**
    - Avoid: derive the lists from `artifacts/koto/public/sitemap.xml` and `artifacts/koto/scripts/browser-routes.mjs`, let `artifacts/koto/scripts/prerender.mjs` fail on `notFound` or a wrong origin, and use `usePageSEO`.

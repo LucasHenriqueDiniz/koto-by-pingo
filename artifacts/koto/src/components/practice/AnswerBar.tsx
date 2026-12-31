@@ -1,7 +1,8 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { MaterialIcon } from '../ui/MaterialIcon';
 import { useStrings } from '../../contexts/LocaleContext';
 import { Sticker, preloadFeedbackStickers } from './Sticker';
+import { holdSecondTap, isSecondTap } from '../../utils/taps';
 
 export type AnswerOutcome = 'correct' | 'wrong';
 
@@ -22,6 +23,7 @@ interface AnswerBarProps {
  * The bar under the answers, as on a question of pingoestudos.com: a hint and the action while the
  * learner answers, then Pingo with the verdict in green or red. It sticks to the bottom of the screen
  * (index.css, `.pg-answer-bar`); its container must leave it room at the sides (`--pg-gutter`).
+ * Its buttons take each other's place, and the tabs take theirs when the drill ends: a double tap on one is one tap.
  */
 export function AnswerBar({ outcome, hint, title, message, children }: AnswerBarProps) {
   useEffect(() => {
@@ -49,7 +51,7 @@ export function AnswerBar({ outcome, hint, title, message, children }: AnswerBar
             hint && <p className="pg-answer-hint">{hint}</p>
           )}
         </div>
-        {children && <div className="pg-answer-actions">{children}</div>}
+        {children && <div className="pg-answer-actions" onClickCapture={event => holdSecondTap(event.nativeEvent)}>{children}</div>}
       </div>
     </div>
   );
@@ -70,12 +72,16 @@ interface NextButtonProps {
   'data-testid'?: string;
 }
 
-/** "Próximo" after a check: green after a hit, red after a miss, focused so Enter moves on. */
+/**
+ * "Próximo" after a check: green after a hit, red after a miss, focused so Enter moves on. A tap right after it comes up
+ * was meant for the option before it. Enter (`detail` 0) does not wait: it is how a typed answer goes on.
+ */
 export function NextButton({ outcome, onClick, label, ...props }: NextButtonProps) {
   const t = useStrings().practice;
   const tone = outcome === 'wrong' ? 'pg-btn-danger' : outcome === 'correct' ? 'pg-btn-success' : 'pg-btn-primary';
+  const shownAt = useRef(performance.now());
   return (
-    <button type="button" onClick={onClick} autoFocus className={`pg-btn ${tone}`} data-testid={props['data-testid']}>
+    <button type="button" onClick={event => { if (event.detail === 0 || !isSecondTap(shownAt.current)) onClick(); }} autoFocus className={`pg-btn ${tone}`} data-testid={props['data-testid']}>
       {label ?? t.next}
       <MaterialIcon name="arrow_forward" size={20} />
     </button>

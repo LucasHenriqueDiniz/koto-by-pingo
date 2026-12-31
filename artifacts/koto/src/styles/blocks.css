@@ -157,6 +157,11 @@
   .hm-numbers dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; height: 100%; }
   .hm-numbers dl > div { display: flex; flex-direction: column-reverse; justify-content: center; padding: 13px 11px 13px 13px; font-size: 15.5px; line-height: 1.2; }
   .hm-numbers strong { font-size: 35px; line-height: 1.05; }
+  /* Three side by side on a narrow phone: the longest word of a label needs the room (recurring-defects.md, 6). */
+  @media (max-width: 389px) {
+    .hm-numbers dl { gap: 10px; }
+    .hm-numbers dl > div { padding-inline: 8px; font-size: 14px; }
+  }
   .hm-letter { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 12px 16px; }
   :is(.hm-letter, .lt-end) > .art { width: 100%; aspect-ratio: 372 / 252; rotate: -5deg; }
   .hm-letter-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; grid-column: 1 / -1; }

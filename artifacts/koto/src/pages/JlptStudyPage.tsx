@@ -170,6 +170,8 @@ function ShowCards({ title, items, onDone, onQuit }: { title: string; items: Stu
         <VoiceButton className="justify-self-start" />
         <AnswerBar outcome={null} hint={t.count(index + 1, items.length)}>
           <button
+            // Another button on the last card: the second half of a double tap does not start the quiz (utils/taps.ts).
+            key={last ? 'start' : 'next'}
             type="button"
             onClick={() => (last ? onDone() : setIndex(index + 1))}
             autoFocus

@@ -5,6 +5,7 @@ import { pickDistinct } from '../../../utils/rounds';
 import { shuffle } from '../../../utils/scoring';
 import { recordKanaAttempt } from '../../../services/progress/progress.local';
 import { PAIR_COLORS, PairBoard, PairRoundDone, type PairTile } from '../../practice/PairBoard';
+import { isShowingMiss, judgePair } from '../../practice/pairs';
 import { useStrings } from '../../../contexts/LocaleContext';
 
 
@@ -47,16 +48,14 @@ export function MatchingPairsMode({ items }: MatchingPairsModeProps) {
 
   const handleLeftClick = useCallback((kanaId: string) => {
     const item = batch.left.find(i => i.kanaId === kanaId);
-    if (!item || item.state === 'correct') return;
+    if (!item || item.state === 'correct' || isShowingMiss(batch.left)) return;
     setSelectedLeft(prev => prev === kanaId ? null : kanaId);
   }, [batch]);
 
   const handleRightClick = useCallback((kanaId: string) => {
-    if (!selectedLeft) return;
-    const rightItem = batch.right.find(i => i.kanaId === kanaId);
-    if (!rightItem || rightItem.state === 'correct') return;
+    const isCorrect = judgePair(selectedLeft, kanaId, batch.right, i => i.kanaId);
+    if (selectedLeft === null || isCorrect === null) return;
 
-    const isCorrect = selectedLeft === kanaId;
     const sourceKana = itemMap.get(selectedLeft);
     if (sourceKana) {
       recordKanaAttempt(sourceKana.id, isCorrect, { mode: 'matching_pairs', group: sourceKana.group });

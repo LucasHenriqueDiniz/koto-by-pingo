@@ -9,6 +9,7 @@
 import { mkdirSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { PACKAGE, adb, byTestId, check, click, consoleErrors, consoleMessages, goOffline, install, onTop, open as openApp, screenshot as shoot, until } from './android-device.mjs';
+import { checkSecondTaps, checkWords } from './drill-checks.mjs';
 import { PLACEMENT_QUESTION, placementAnswers, rightOption } from './placement-answers.mjs';
 
 const [apk, outDir] = process.argv.slice(2);
@@ -154,6 +155,8 @@ check('the button over the keyboard takes the first tap', true);
 // "I don't know" shows the answer before the next kana.
 await click(page, 'kana-next-btn');
 await until('the next kana', () => page(`${byTestId('kana-skip-btn')} !== null`));
+// Two clicks of a script at once would count as one key pressed twice.
+await sleep(450);
 await click(page, 'kana-skip-btn');
 await until('the way on after "I do not know"', () => page(`${byTestId('kana-next-btn')} !== null`), 10);
 await sleep(1000);
@@ -193,6 +196,8 @@ if (noVoice === null) {
   check('a lesson example speaks, or says why not', true, `(it said: ${said})`);
 }
 screenshot('10-lesson');
+
+await checkSecondTaps(page);
 
 // The placement test on a small phone, 360x740: its button is on the first screen, and every question opens at its top,
 // wherever the page before it was scrolled to.
@@ -235,7 +240,8 @@ try {
   let whole = 0;
   let blocks = 1;
   for (;;) {
-    await sleep(150);
+    // A tap in the first moments of a question is taken for the second one of a double tap (src/utils/taps.ts).
+    await sleep(450);
     if (await page(`${byTestId('placement-result')} !== null`)) break;
     if (await page(`${byTestId('placement-continue')} !== null`)) {
       blocks += 1;
@@ -257,6 +263,16 @@ try {
   check('the whole placement test asks one question at a time, each on the screen', blocks === 7 && asked > 40, `(${asked} questions in ${blocks} blocks)`);
   // Two in three as measured; one in three before the head and the options got closer.
   check('on a small phone most questions show all their options at once', whole / asked > 0.5, `(${whole} of ${asked})`);
+
+  // Only a browser breaks lines. The two computer widths are where the answers had the least room: with the column beside
+  // them, and two by two next to the square.
+  await checkWords(page, 'at 360px');
+  for (const width of [1100, 1280]) {
+    adb('shell', 'wm', 'size', `${width}x1600`);
+    adb('shell', 'wm', 'density', '160');
+    await until(`a screen ${width}px wide`, () => page(`innerWidth === ${width}`));
+    await checkWords(page, `at ${width}px`);
+  }
 } finally {
   adb('shell', 'wm', 'size', 'reset');
   adb('shell', 'wm', 'density', 'reset');

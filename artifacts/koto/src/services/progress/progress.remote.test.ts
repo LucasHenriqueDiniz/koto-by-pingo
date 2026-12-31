@@ -9,7 +9,8 @@ const NOON = Date.parse('2026-12-27T15:00:00.000Z');
 const DAY = 86_400_000;
 const PATH = '/api/account/progress';
 
-type Answer = 'ok' | 'offline' | 'lost';
+/** A number is the API refusing with that status; `page` is a web page where the API should be. */
+type Answer = 'ok' | 'offline' | 'lost' | 'page' | 401 | 500;
 
 /** One account, its database, and the internet between it and the devices. */
 function accountServer() {
@@ -27,6 +28,8 @@ function accountServer() {
       await this.before?.(request);
       const outcome = this.answer(request);
       if (outcome === 'offline') throw new TypeError('Failed to fetch');
+      if (outcome === 'page') return new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html' } });
+      if (typeof outcome === 'number') return Response.json({ error: 'refused' }, { status: outcome });
       const headers = new Headers(init.headers);
       headers.set('X-Test-Bypass', 'test');
       const deviceTime = Date.now();
@@ -58,7 +61,7 @@ async function device(server: Server, { content = {}, clock = 0, user = 'u' as s
     vi.setSystemTime(server.now + clock);
     return app;
   };
-  const signIn = (as: string | null) => use().setAccount(as ? { userId: as, getToken: async () => 'token' } : null);
+  const signIn = (as: string | null) => use().setAccount(as ? { userId: as, getToken: async () => as } : null);
   signIn(user);
   return {
     storage,
@@ -248,6 +251,66 @@ describe('a bad internet', () => {
       expect(first.path.s?.bestScore ?? 0).toBe(best);
     }
   }, 20_000);
+});
+
+describe('an API that refuses', () => {
+  it.each([401, 500, 'page'] as const)('leaves everything here, and takes it all once when it is well again (%s)', async how => {
+    for (const fails of ['GET', 'POST'] as const) {
+      const server = accountServer();
+      const phone = await device(server, { content: weekOfPractice });
+      const before = phone.progress();
+      server.answer = request => (request.startsWith(fails) ? how : 'ok');
+      expect(await phone.sync()).toBe('error');
+      expect(phone.progress()).toEqual(before);
+      server.answer = () => 'ok';
+      expect(await phone.sync()).toBe('saved');
+      const laptop = await device(server);
+      await laptop.sync();
+      expect(laptop.progress()).toEqual(before);
+    }
+  });
+});
+
+describe('leaving the account while the progress is on its way', () => {
+  /** The first person's account, and the second's behind the same address. */
+  function twoAccounts() {
+    const first = accountServer();
+    const second = accountServer();
+    const fetch = first.fetch;
+    first.fetch = (path, init) => (new Headers(init.headers).get('Authorization') === 'Bearer second' ? second.fetch(path, init) : fetch.call(first, path, init));
+    return { first, second };
+  }
+  const attemptsIn = (server: Server) => server.db.prepare('SELECT COUNT(*) AS n FROM kana_attempts').get()!.n;
+
+  it.each([
+    ['GET', null],
+    ['POST', null],
+    ['GET', 'second'],
+    ['POST', 'second'],
+  ] as const)('keeps it here and out of other accounts (during the %s, then %s)', async (during, next) => {
+    const { first, second } = twoAccounts();
+    const phone = await device(first, { content: weekOfPractice, user: 'first' });
+    await phone.sync();
+    phone.use().recordKanaAttempt('h-new', true);
+    const before = phone.progress();
+    first.before = async request => {
+      if (!request.startsWith(during)) return;
+      first.before = undefined;
+      phone.signIn(next);
+      // As the app does for whoever signs in.
+      if (next) void phone.use().syncProgress({ check: true });
+    };
+    expect(await phone.sync()).toBe(next ? 'someone-elses' : 'idle');
+    expect(first.before).toBeUndefined();
+    expect(phone.progress()).toEqual(before);
+    expect(second.requests).toEqual([]);
+
+    phone.signIn('first');
+    expect(await phone.sync()).toBe('saved');
+    expect(phone.progress()).toEqual(before);
+    expect(attemptsIn(first)).toBe(before.kana.attempts.length);
+    expect(attemptsIn(second)).toBe(0);
+  });
 });
 
 describe('erased progress', () => {

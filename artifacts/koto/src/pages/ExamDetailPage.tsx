@@ -9,10 +9,9 @@ import { SECTION_ICONS } from './ExamsPage';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { countQuestions, getExamBySlug, mockExams } from '../data/mockExams';
 import { useExamRun } from '../hooks/useExamRun';
-import { examSteps, scoreAttempt } from '../services/exams/examRun';
+import { examSteps, scoreAttempt, scoreSections } from '../services/exams/examRun';
 import { getExamInProgress } from '../services/exams/inProgress.local';
 import type { ExamInProgress } from '../services/progress/progress.types';
-import { calcAccuracy } from '../utils/scoring';
 import { useTopOf } from '../hooks/useTopOf';
 import { useRegisterActiveSession } from '../contexts/ActiveSessionContext';
 import { useLocale, useStrings } from '../contexts/LocaleContext';
@@ -382,14 +381,15 @@ function ExamView({ exam }: { exam: Exam }) {
 
           <AnswerBar outcome={outcome} hint={t.practice.pickHint} title={feedbackTitle(outcome, questionIdx)}>
             {isAnswered ? (
-              <NextButton outcome={outcome} onClick={goNextQuestion} label={isLast ? session.finish : session.next} data-testid="exam-next" />
+              // "Finish" is another button, not "next" with a new label: the second half of a double tap does not press it.
+              <NextButton key={isLast ? 'finish' : 'next'} outcome={outcome} onClick={goNextQuestion} label={isLast ? session.finish : session.next} data-testid="exam-next" />
             ) : (
               <>
                 <button type="button" onClick={goPrevQuestion} disabled={isFirst} className="pg-btn" data-testid="exam-previous">
                   <MaterialIcon name="arrow_back" size={18} />
                   <span className="max-sm:sr-only">{session.previous}</span>
                 </button>
-                <button type="button" onClick={goNextQuestion} className="pg-btn" data-testid="exam-skip">
+                <button key={isLast ? 'finish' : 'next'} type="button" onClick={goNextQuestion} className="pg-btn" data-testid="exam-skip">
                   {isLast ? session.finish : session.next}
                   <MaterialIcon name="arrow_forward" size={18} />
                 </button>
@@ -408,17 +408,12 @@ function ExamView({ exam }: { exam: Exam }) {
   const results = t.exams.results;
   const { attempt, isSaved, run: { mode, answers } } = finished;
   const { percent: accuracy, basis } = scoreAttempt(attempt);
-  const sectionResults = exam.sections.map(section => {
-    const inSection = steps.filter(step => step.section === section);
-    const answered = inSection.filter(step => answers[step.key]);
-    const correct = answered.filter(step => answers[step.key] === step.question.correctOptionId).length;
-    return {
-      id: section.id,
-      name: section.title[locale],
-      score: calcAccuracy(correct, basis === 'exam' ? inSection.length : answered.length),
-      hasScore: basis === 'exam' || answered.length > 0,
-    };
-  });
+  const sectionResults = scoreSections(exam, finished.run).map(({ section, percent, hasScore }) => ({
+    id: section.id,
+    name: section.title[locale],
+    score: percent,
+    hasScore,
+  }));
 
 
   return (

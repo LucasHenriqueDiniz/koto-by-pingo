@@ -51,6 +51,7 @@
     .pl-walk-sign small { max-width: 58px; font-size: 11.5px; }
     .pl-walk-gloss { font-size: 13px; }
     .pl-walk-scene [data-role='arrival'] .pl-walk-sign, .pl-walk-scene svg { width: 60px; }
+    .pl-walk-scene [data-role='arrival'] small { padding-inline: 3px; }
   }
 
   /* ---------- the exercises ---------- */
